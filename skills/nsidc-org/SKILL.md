@@ -12,7 +12,7 @@ This API allows programmers to build National Snow and Ice Data Center data and 
 
 ### Suggest search terms based on a partial query
 
-`data.nsidc_swaggerdocs.search` · `GET /suggest` · passed 3/3 live tests, ~435 ms
+`data.nsidc_swaggerdocs.search` · `GET /suggest` · passed 3/3 live tests, ~581 ms
 
 In NSIDC Search and the Arctic Data Explorer, this endpoint is queried whenever the user types into the search terms box, and the returned suggestions are displayed in a dropdown beneath the search terms box. The q parameter and returned JSON follow the specifications of the OpenSearch Suggestions 1.0 extension.
 

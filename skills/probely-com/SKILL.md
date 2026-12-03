@@ -12,7 +12,7 @@ Probely is a Web Vulnerability Scanning suite for Agile Teams. It provides conti
 
 ### Subscription plans
 
-`web.probely_plan.list` · `GET /plans/` · passed 3/3 live tests, ~334 ms
+`web.probely_plan.list` · `GET /plans/` · passed 3/3 live tests, ~265 ms
 
 Example:
 
@@ -25,8 +25,7 @@ Example:
 
 ## Site map
 
-Crawled 3 page(s) on https://probely.com.
-Forms found: 1 (0 search).
+Crawled 1 page(s) on https://probely.com.
 
 ## Not used
 

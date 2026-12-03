@@ -12,7 +12,7 @@ The Shutterstock API provides access to Shutterstock's library of media, as well
 
 ### Echo text
 
-`media.shutterstock_test.search` · `GET /v2/test` · passed 3/3 live tests, ~48 ms
+`media.shutterstock_test.search` · `GET /v2/test` · passed 3/3 live tests, ~26 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Validate input
 
-`media.shutterstock_test.get` · `GET /v2/test/validate` · passed 3/3 live tests, ~80 ms
+`media.shutterstock_test.get` · `GET /v2/test/validate` · passed 3/3 live tests, ~113 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

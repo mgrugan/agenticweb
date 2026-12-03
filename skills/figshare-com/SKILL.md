@@ -12,7 +12,7 @@ Figshare apiv2. Using Swagger 2.0
 
 ### Public Categories
 
-`data.figshare_other.list` · `GET /categories` · passed 3/3 live tests, ~335 ms
+`data.figshare_other.list` · `GET /categories` · passed 3/3 live tests, ~271 ms
 
 Returns a list of public categories
 
@@ -27,7 +27,7 @@ Example:
 
 ### Public Licenses
 
-`data.figshare_other2.list` · `GET /licenses` · passed 3/3 live tests, ~118 ms
+`data.figshare_other2.list` · `GET /licenses` · passed 3/3 live tests, ~76 ms
 
 Returns a list of public licenses
 
@@ -42,7 +42,8 @@ Example:
 
 ## Site map
 
-Crawled 0 page(s) on https://figshare.com.
+Crawled 3 page(s) on https://figshare.com.
+Forms found: 2 (2 search).
 
 ## Not used
 

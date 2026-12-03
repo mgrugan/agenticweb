@@ -12,7 +12,7 @@ This API provides cacheable and straightforward access to Wikimedia content and 
 
 ### Gets availability of featured feed content for the apps by wiki domain
 
-`media.wikimedia_feed_content_availability.get` · `GET /feed/availability` · passed 3/3 live tests, ~40 ms
+`media.wikimedia_feed_content_availability.get` · `GET /feed/availability` · passed 3/3 live tests, ~48 ms
 
 Gets availability of featured feed content for the apps by wiki domain. Stability: [experimental](https://www.mediawiki.org/wiki/API_versioning#Experimental)
 

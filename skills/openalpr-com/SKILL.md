@@ -12,7 +12,7 @@ The OpenALPR CarCheck API allows you to send images to the cloud for processing.
 
 ### Get a list of available results for plate and vehicle recognition
 
-`developer.openalpr_config.get` · `GET /config` · passed 3/3 live tests, ~48 ms
+`developer.openalpr_config.get` · `GET /config` · passed 3/3 live tests, ~51 ms
 
 Example:
 

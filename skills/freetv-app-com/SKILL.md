@@ -12,7 +12,7 @@ A plugin that allows the user to obtain and summary latest news using ChatGPT. I
 
 ### Query the latest news
 
-`media.freetv_services.list` · `GET /services` · passed 3/3 live tests, ~329 ms
+`media.freetv_services.list` · `GET /services` · passed 3/3 live tests, ~58 ms
 
 Get the current latest news to user
 

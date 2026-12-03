@@ -12,7 +12,7 @@ This is the Handwrytten API for sending cards written in the handwriting of your
 
 ### Lists the countries to which Handwritten can mail, their associated country I…
 
-`text.handwrytten_countries.get` · `GET /countries/list` · passed 3/3 live tests, ~83 ms
+`text.handwrytten_countries.get` · `GET /countries/list` · passed 3/3 live tests, ~271 ms
 
 Lists the countries to which Handwritten can mail, their associated country ID and any costs
 
@@ -27,7 +27,7 @@ Example:
 
 ### Lists Handwryting styles available for use
 
-`text.handwrytten_fonts.get` · `GET /fonts/list` · passed 3/3 live tests, ~454 ms
+`text.handwrytten_fonts.get` · `GET /fonts/list` · passed 3/3 live tests, ~289 ms
 
 Example:
 
@@ -40,7 +40,7 @@ Example:
 
 ### Lists fonts available for use with the card customizer
 
-`text.handwrytten_customizer.get` · `GET /fonts/listForCustomizer` · passed 3/3 live tests, ~400 ms
+`text.handwrytten_customizer.get` · `GET /fonts/listForCustomizer` · passed 3/3 live tests, ~177 ms
 
 Example:
 
@@ -53,7 +53,7 @@ Example:
 
 ### List template categories
 
-`text.handwrytten_templates.get` · `GET /templateCategories/list` · passed 3/3 live tests, ~101 ms
+`text.handwrytten_templates.get` · `GET /templateCategories/list` · passed 3/3 live tests, ~175 ms
 
 Lists the common template categories of all users. As you are not logged in, this is what you are limited to.
 

@@ -12,7 +12,7 @@ AMBIT REST web services [eNanoMapper profile] with free text & faceted search
 
 ### Apache Solr powered search
 
-`data.ideaconsult_enanomap_search.search` · `GET /select` · passed 3/3 live tests, ~422 ms
+`data.ideaconsult_enanomap_search.search` · `GET /select` · passed 3/3 live tests, ~259 ms
 
 GET is simpler to use, but imposes restrictions on the complexity and the lenght of the parameters.
 

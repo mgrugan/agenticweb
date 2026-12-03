@@ -12,7 +12,7 @@ Clubhouse API
 
 ### Clubhouse uses this to check for updates when app is not installed from App S…
 
-`social.clubhouseapi_check_for_update.get` · `GET /check_for_update` · passed 3/3 live tests, ~64 ms
+`social.clubhouseapi_check_for_update.get` · `GET /check_for_update` · passed 3/3 live tests, ~22 ms
 
 Clubhouse uses this to check for updates when app is not installed from App Store (eg TestFlight)
 

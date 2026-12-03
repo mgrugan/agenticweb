@@ -12,7 +12,7 @@
 
 ### Search APIs
 
-`developer.swaggerhub_apis.search` · `GET /apis` · passed 3/3 live tests, ~856 ms
+`developer.swaggerhub_apis.search` · `GET /apis` · passed 3/3 live tests, ~158 ms
 
 This is a convenience alias for `GET /specs?specType=API`.
 
@@ -38,7 +38,7 @@ Example:
 
 ### Search domains
 
-`developer.swaggerhub_domains.search` · `GET /domains` · passed 3/3 live tests, ~859 ms
+`developer.swaggerhub_domains.search` · `GET /domains` · passed 3/3 live tests, ~184 ms
 
 This is a convenience alias for `GET /specs?specType=DOMAIN`.
 
@@ -64,7 +64,7 @@ Example:
 
 ### Retrieve a list of currently defined APIs, domains, and templates in APIs.jso…
 
-`developer.swaggerhub_apis2.search` · `GET /specs` · passed 3/3 live tests, ~98 ms
+`developer.swaggerhub_apis2.search` · `GET /specs` · passed 3/3 live tests, ~76 ms
 
 Retrieve a list of currently defined APIs, domains, and templates in APIs.json format
 

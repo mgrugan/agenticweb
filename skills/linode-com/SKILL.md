@@ -12,7 +12,7 @@
 
 ### Managed Database Engines List
 
-`developer.linode_databases.list` · `GET /databases/engines` · passed 3/3 live tests, ~637 ms
+`developer.linode_databases.list` · `GET /databases/engines` · passed 3/3 live tests, ~2303 ms
 
 Display all available Managed Database engine types and versions. Engine IDs are used when creating new Managed Databases.
 
@@ -34,7 +34,7 @@ Example:
 
 ### Managed Database Types List
 
-`developer.linode_databases2.list` · `GET /databases/types` · passed 3/3 live tests, ~815 ms
+`developer.linode_databases2.list` · `GET /databases/types` · passed 3/3 live tests, ~719 ms
 
 Display all Managed Database node types. The type and number of nodes determine the resources and price of a Managed Database instance. Each Managed Database can have one node type. In the case of a high availabilty Database, all nodes are provisioned according to the chosen type.
 
@@ -56,7 +56,7 @@ Example:
 
 ### Kernels List
 
-`developer.linode_linode_instances.list` · `GET /linode/kernels` · passed 3/3 live tests, ~162 ms
+`developer.linode_linode_instances.list` · `GET /linode/kernels` · passed 3/3 live tests, ~159 ms
 
 Lists available Kernels.
 
@@ -78,7 +78,7 @@ Example:
 
 ### Types List
 
-`developer.linode_linode_types.list` · `GET /linode/types` · passed 3/3 live tests, ~147 ms
+`developer.linode_linode_types.list` · `GET /linode/types` · passed 3/3 live tests, ~253 ms
 
 Returns collection of Linode Types, including pricing and specifications for each Type. These are used when [creating](/docs/api/linode-instances/#linode-create) or [resizing](/docs/api/linode-instances/#linode-resize) Linodes.
 
@@ -93,7 +93,7 @@ Example:
 
 ### Longview Subscriptions List
 
-`developer.linode_longview.list` · `GET /longview/subscriptions` · passed 3/3 live tests, ~108 ms
+`developer.linode_longview.list` · `GET /longview/subscriptions` · passed 3/3 live tests, ~89 ms
 
 Returns a paginated list of available Longview Subscriptions. This is a public endpoint and requires no authentication.
 
@@ -115,7 +115,7 @@ Example:
 
 ### Regions List
 
-`developer.linode_regions.list` · `GET /regions` · passed 3/3 live tests, ~199 ms
+`developer.linode_regions.list` · `GET /regions` · passed 3/3 live tests, ~274 ms
 
 Lists the Regions available for Linode services. Not all services are guaranteed to be available in all Regions.
 

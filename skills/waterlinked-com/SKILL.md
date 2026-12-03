@@ -10,11 +10,11 @@ API for the Water Linked Underwater GPS. For more details: http://www.waterlinke
 
 ## Actions
 
-### Get about
+### Temperature about
 
-`places.waterlinked_about.get` · `GET /api/v1/about` · passed 3/3 live tests, ~114 ms
+`places.waterlinked_about.get` · `GET /api/v1/about/temperature` · passed 3/3 live tests, ~195 ms
 
-Get about information
+Get board temperature
 
 Example:
 
@@ -25,39 +25,9 @@ Example:
 }
 ```
 
-### Status about
-
-`places.waterlinked_about.list` · `GET /api/v1/about/status` · passed 3/3 live tests, ~113 ms
-
-Get current IMU and GPS status
-
-Example:
-
-```json
-{
-  "action": "places.waterlinked_about.list",
-  "inputs": {}
-}
-```
-
-### Temperature about
-
-`places.waterlinked_about2.get` · `GET /api/v1/about/temperature` · passed 3/3 live tests, ~1030 ms
-
-Get board temperature
-
-Example:
-
-```json
-{
-  "action": "places.waterlinked_about2.get",
-  "inputs": {}
-}
-```
-
 ### GetAntennaConfig config
 
-`places.waterlinked_config.get` · `GET /api/v1/config/antenna` · passed 3/3 live tests, ~113 ms
+`places.waterlinked_config.get` · `GET /api/v1/config/antenna` · passed 3/3 live tests, ~258 ms
 
 Get Antenna configuration
 
@@ -72,7 +42,7 @@ Example:
 
 ### Get config
 
-`places.waterlinked_config2.get` · `GET /api/v1/config/generic` · passed 3/3 live tests, ~275 ms
+`places.waterlinked_config2.get` · `GET /api/v1/config/generic` · passed 3/3 live tests, ~216 ms
 
 Get generic configuration
 
@@ -87,7 +57,7 @@ Example:
 
 ### GetIP config
 
-`places.waterlinked_config3.get` · `GET /api/v1/config/ip` · passed 3/3 live tests, ~1447 ms
+`places.waterlinked_config3.get` · `GET /api/v1/config/ip` · passed 3/3 live tests, ~176 ms
 
 Get IP configuration
 
@@ -100,6 +70,36 @@ Example:
 }
 ```
 
+### ListReceiver config
+
+`places.waterlinked_config.list` · `GET /api/v1/config/receivers/` · passed 3/3 live tests, ~265 ms
+
+(Re)Load current receiver settings and return them
+
+Example:
+
+```json
+{
+  "action": "places.waterlinked_config.list",
+  "inputs": {}
+}
+```
+
+### GetWIFI config
+
+`places.waterlinked_config4.get` · `GET /api/v1/config/wifi` · passed 3/3 live tests, ~90 ms
+
+Get WIFI configuration
+
+Example:
+
+```json
+{
+  "action": "places.waterlinked_config4.get",
+  "inputs": {}
+}
+```
+
 ## Site map
 
 Crawled 3 page(s) on https://waterlinked.com.
@@ -107,6 +107,8 @@ Forms found: 2 (0 search).
 
 ## Not used
 
+- `/api/v1/about`: housekeeping endpoint (health/version), not useful to people
+- `/api/v1/about/status`: housekeeping endpoint (health/version), not useful to people
 - `/api/v1/config/receivers/{ID}`: needs inputs we can't fill without guessing (e.g. a record ID)
 - `/api/v1/poi/{ID}`: needs inputs we can't fill without guessing (e.g. a record ID)
 - `/api/`: failed live test: not JSON

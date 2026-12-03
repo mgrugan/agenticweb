@@ -12,7 +12,7 @@ REFUGE is a web application that seeks to provide safe restroom access for trans
 
 ### Get all restroom records ordered by date descending
 
-`data.refugerestrooms_restrooms.list` · `GET /v1/restrooms` · passed 3/3 live tests, ~1857 ms
+`data.refugerestrooms_restrooms.list` · `GET /v1/restrooms` · passed 3/3 live tests, ~866 ms
 
 Get all restroom records ordered by date descending.
 
@@ -37,7 +37,7 @@ Example:
 
 ### Perform full-text search of restroom records
 
-`data.refugerestrooms_restrooms.search` · `GET /v1/restrooms/search` · passed 3/3 live tests, ~10403 ms
+`data.refugerestrooms_restrooms.search` · `GET /v1/restrooms/search` · passed 3/3 live tests, ~8609 ms
 
 Perform full-text search of restroom records.
 
@@ -64,7 +64,7 @@ Example:
 
 ### Search by location
 
-`data.refugerestrooms_restrooms.get` · `GET /v1/restrooms/by_location` · passed 3/3 live tests, ~1700 ms
+`data.refugerestrooms_restrooms.get` · `GET /v1/restrooms/by_location` · passed 3/3 live tests, ~1065 ms
 
 Search by location.
 

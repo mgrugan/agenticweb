@@ -12,7 +12,7 @@ This API returns all of North America’s prognosticating animals and their year
 
 ### Root
 
-`web.groundhog_day_info.get` · `GET /api/v1` · passed 3/3 live tests, ~723 ms
+`web.groundhog_day_info.get` · `GET /api/v1` · passed 3/3 live tests, ~52 ms
 
 Returns a welcome message.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Get all groundhogs
 
-`web.groundhog_day_groundhogs.list` · `GET /api/v1/groundhogs` · passed 3/3 live tests, ~403 ms
+`web.groundhog_day_groundhogs.list` · `GET /api/v1/groundhogs` · passed 3/3 live tests, ~44 ms
 
 Returns all prognosticating animals with their known predictions.
 
@@ -47,7 +47,7 @@ Example:
 
 ### Get predictions for a given year
 
-`web.groundhog_day_predictions.list` · `GET /api/v1/predictions` · passed 3/3 live tests, ~57 ms
+`web.groundhog_day_predictions.list` · `GET /api/v1/predictions` · passed 3/3 live tests, ~26 ms
 
 Get all predictions for a given year.
 

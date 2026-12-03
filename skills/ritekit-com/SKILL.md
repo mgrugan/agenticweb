@@ -12,7 +12,7 @@ RiteKit API is based on REST principles. Authentication uses standard OAuth 2.0 
 
 ### Trending Hashtags
 
-`social.ritekit_trending.get` · `GET /v1/search/trending` · passed 3/3 live tests, ~1123 ms
+`social.ritekit_trending.get` · `GET /v1/search/trending` · passed 3/3 live tests, ~1789 ms
 
 Returns list of hashtags currently trending on Twitter
 

@@ -12,7 +12,7 @@ Webcomic of romance, sarcasm, math, and language.
 
 ### Fetch current comic and metadata
 
-`media.xkcd_info.get` · `GET /info.0.json` · passed 3/3 live tests, ~18 ms
+`media.xkcd_info.get` · `GET /info.0.json` · passed 3/3 live tests, ~5 ms
 
 Fetch current comic and metadata.
 

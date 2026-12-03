@@ -12,7 +12,7 @@
 
 ### Marketdata
 
-`data.corrently_greenpowerindex_gr_nstromind.get` · `GET /gsi/marketdata` · passed 3/3 live tests, ~156 ms
+`data.corrently_greenpowerindex_gr_nstromind.get` · `GET /gsi/marketdata` · passed 3/3 live tests, ~113 ms
 
 Compatible to awattar (https://api.awattar.de/v1/marketdata) API interface but data comes from GreenPowerIndex instead of EPEXSpot.
 
@@ -31,7 +31,7 @@ Example:
 
 ### Prediction
 
-`data.corrently_greenpowerindex_gr_nstromind2.get` · `GET /gsi/prediction` · passed 3/3 live tests, ~145 ms
+`data.corrently_greenpowerindex_gr_nstromind2.get` · `GET /gsi/prediction` · passed 3/3 live tests, ~98 ms
 
 Retrieval the GreenPowerIndex (GrünstromIndex) for a given city (by zipcode) in Germany.
 
@@ -57,6 +57,7 @@ Publishes llms.txt.
 
 ## Not used
 
+- `/wim/status`: housekeeping endpoint (health/version), not useful to people
 - `/alternative/easee/lastSessions`: failed live test: HTTP 500
 - `/alternative/ocpp/lastSessions`: failed live test: HTTP 500
 - `/alternative/openmeter/activities`: failed live test: HTTP 500

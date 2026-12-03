@@ -12,7 +12,7 @@
 
 ### List Supported Currencies
 
-`shopping.velopayments_currencies.list` · `GET /v2/currencies` · passed 3/3 live tests, ~50 ms
+`shopping.velopayments_currencies.list` · `GET /v2/currencies` · passed 3/3 live tests, ~226 ms
 
 List the supported currencies.
 
@@ -27,7 +27,7 @@ Example:
 
 ### List Supported Countries
 
-`shopping.velopayments_countries.list` · `GET /v2/supportedCountries` · passed 3/3 live tests, ~54 ms
+`shopping.velopayments_countries.list` · `GET /v2/supportedCountries` · passed 3/3 live tests, ~161 ms
 
 List the supported countries.
 

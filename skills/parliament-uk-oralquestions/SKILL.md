@@ -12,7 +12,7 @@ An API that allows querying all tabled oral and written questions, and motions f
 
 ### Returns a list of Early Day Motions
 
-`data.parliament_oralquest_early_day_motions.get` · `GET /EarlyDayMotions/list` · passed 3/3 live tests, ~351 ms
+`data.parliament_oralquest_early_day_motions.get` · `GET /EarlyDayMotions/list` · passed 3/3 live tests, ~259 ms
 
 Get a list of Early Day Motions which meet the specified criteria. Only supports Published and Withdrawn status.
 
@@ -44,7 +44,7 @@ Example:
 
 ### Returns a list of oral questions
 
-`data.parliament_oralquest_oral_questions.get` · `GET /oralquestions/list` · passed 3/3 live tests, ~1065 ms
+`data.parliament_oralquest_oral_questions.get` · `GET /oralquestions/list` · passed 3/3 live tests, ~974 ms
 
 A list of oral questions meeting the specified criteria.
 
@@ -71,7 +71,7 @@ Example:
 
 ### Returns a list of oral question times
 
-`data.parliament_oralquest_oral_question_times.get` · `GET /oralquestiontimes/list` · passed 3/3 live tests, ~108 ms
+`data.parliament_oralquest_oral_question_times.get` · `GET /oralquestiontimes/list` · passed 3/3 live tests, ~71 ms
 
 A list of oral question times meeting the specified criteria.
 

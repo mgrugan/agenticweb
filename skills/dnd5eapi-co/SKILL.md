@@ -12,7 +12,7 @@
 
 ### Get all resource URLs
 
-`data.dnd5eapi_common.get` · `GET /api` · passed 3/3 live tests, ~119 ms
+`data.dnd5eapi_common.get` · `GET /api` · passed 3/3 live tests, ~58 ms
 
 Making a request to the API's base URL returns an object containing available endpoints.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Get list of monsters with optional filtering
 
-`data.dnd5eapi_monsters.list` · `GET /api/monsters` · passed 3/3 live tests, ~137 ms
+`data.dnd5eapi_monsters.list` · `GET /api/monsters` · passed 3/3 live tests, ~43 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Get list of spells with optional filtering
 
-`data.dnd5eapi_spells.list` · `GET /api/spells` · passed 3/3 live tests, ~176 ms
+`data.dnd5eapi_spells.list` · `GET /api/spells` · passed 3/3 live tests, ~37 ms
 
 Get list of spells with optional filtering.
 
@@ -64,7 +64,7 @@ Example:
 
 ### Get an ability score by index
 
-`data.dnd5eapi_character_data.get` · `GET /api/ability-scores/{index}` · passed 3/3 live tests, ~125 ms
+`data.dnd5eapi_character_data.get` · `GET /api/ability-scores/{index}` · passed 3/3 live tests, ~61 ms
 
 # Ability Score Represents one of the six abilities that describes a creature's physical and mental characteristics. The three main rolls of the game - the ability check, the saving throw, and the attack roll - rely on the ability scores. [[SRD p76](https://media.wizards.com/2016/downloads/DND/SRD-OGL_V5.1.pdf#page=76)]
 
@@ -85,7 +85,7 @@ Example:
 
 ### Get an alignment by index
 
-`data.dnd5eapi_character_data2.get` · `GET /api/alignments/{index}` · passed 3/3 live tests, ~118 ms
+`data.dnd5eapi_character_data2.get` · `GET /api/alignments/{index}` · passed 3/3 live tests, ~50 ms
 
 # Alignment A typical creature in the game world has an alignment, which broadly describes its moral and personal attitudes. Alignment is a combination of two factors: one identifies morality (good, evil, or neutral), and the other describes attitudes toward society and order (lawful, chaotic, or neutral). Thus, nine distinct alignments define the possible combinations.[[SRD p58](https://media.wiz
 
@@ -106,7 +106,7 @@ Example:
 
 ### Get a background by index
 
-`data.dnd5eapi_character_data3.get` · `GET /api/backgrounds/{index}` · passed 3/3 live tests, ~193 ms
+`data.dnd5eapi_character_data3.get` · `GET /api/backgrounds/{index}` · passed 3/3 live tests, ~127 ms
 
 # Background Every story has a beginning. Your character's background reveals where you came from, how you became an adventurer, and your place in the world. Choosing a background provides you with important story cues about your character's identity. [[SRD p60](https://media.wizards.com/2016/downloads/DND/SRD-OGL_V5.1.pdf#page=60)] _Note:_ acolyte is the only background included in the SRD.
 

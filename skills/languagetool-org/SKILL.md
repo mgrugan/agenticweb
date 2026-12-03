@@ -12,7 +12,7 @@ Check texts for style and grammar issues with LanguageTool. Please consider the 
 
 ### Get a list of supported languages
 
-`text.languagetool_languages.list` · `GET /languages` · passed 3/3 live tests, ~143 ms
+`text.languagetool_languages.list` · `GET /languages` · passed 3/3 live tests, ~172 ms
 
 Get a list of supported languages.
 

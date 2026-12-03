@@ -12,7 +12,7 @@ News API
 
 ### Returns the top level content for the home page
 
-`data.gov_bc_ca_news_home.get` · `GET /api/Home` · passed 3/3 live tests, ~428 ms
+`data.gov_bc_ca_news_home.get` · `GET /api/Home` · passed 3/3 live tests, ~165 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get all ministries
 
-`data.gov_bc_ca_news_ministries.list` · `GET /api/Ministries` · passed 3/3 live tests, ~806 ms
+`data.gov_bc_ca_news_ministries.list` · `GET /api/Ministries` · passed 3/3 live tests, ~219 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Get all resource links
 
-`data.gov_bc_ca_news_resourcelinks.list` · `GET /api/ResourceLinks` · passed 3/3 live tests, ~659 ms
+`data.gov_bc_ca_news_resourcelinks.list` · `GET /api/ResourceLinks` · passed 3/3 live tests, ~105 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Example:
 
 ### Get all Sectors
 
-`data.gov_bc_ca_news_sectors.list` · `GET /api/Sectors` · passed 3/3 live tests, ~419 ms
+`data.gov_bc_ca_news_sectors.list` · `GET /api/Sectors` · passed 3/3 live tests, ~81 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Example:
 
 ### Get all Slides
 
-`data.gov_bc_ca_news_slides.list` · `GET /api/Slides` · passed 3/3 live tests, ~896 ms
+`data.gov_bc_ca_news_slides.list` · `GET /api/Slides` · passed 3/3 live tests, ~427 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -107,7 +107,7 @@ Example:
 
 ### Get all Tags
 
-`data.gov_bc_ca_news_tags.list` · `GET /api/Tags` · passed 3/3 live tests, ~951 ms
+`data.gov_bc_ca_news_tags.list` · `GET /api/Tags` · passed 3/3 live tests, ~115 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
