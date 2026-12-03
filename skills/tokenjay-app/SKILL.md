@@ -12,7 +12,7 @@ Please see usage policies on tokenjay.app
 
 ### Lists known peers sorted by block height
 
-`finance.tokenjay_peerdetection.get` · `GET /peers/list` · passed 3/3 live tests, ~123 ms
+`finance.tokenjay_peerdetection.get` · `GET /peers/list` · passed 3/3 live tests, ~229 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -28,32 +28,6 @@ Example:
   "inputs": {
     "limit": 50
   }
-}
-```
-
-### Lists price and available volume for SigmaRSV
-
-`finance.tokenjay_ageusd.get` · `GET /sigrsv/price` · passed 3/3 live tests, ~869 ms
-
-Example:
-
-```json
-{
-  "action": "finance.tokenjay_ageusd.get",
-  "inputs": {}
-}
-```
-
-### Lists price and available volume for SigmaUSD
-
-`finance.tokenjay_ageusd2.get` · `GET /sigusd/price` · passed 3/3 live tests, ~125 ms
-
-Example:
-
-```json
-{
-  "action": "finance.tokenjay_ageusd2.get",
-  "inputs": {}
 }
 ```
 
@@ -76,5 +50,7 @@ Crawled 3 page(s) on https://tokenjay.app.
 - `/mosaik/babelfee/notificationcheck`: failed live test: HTTP 500
 - `/mosaik/boxconsolidation/`: failed live test: HTTP 500
 - `/mosaik/tokenburn`: failed live test: HTTP 500
-- `/tokens/listBlocked`: failed live test: empty list
+- `/sigrsv/price`: failed live test: timeout
+- `/sigusd/price`: failed live test: timeout
+- …and 1 more
 

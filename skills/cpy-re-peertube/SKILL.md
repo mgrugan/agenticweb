@@ -12,7 +12,7 @@ The PeerTube API is built on HTTP(S) and is RESTful. You can use your favorite H
 
 ### List accounts
 
-`social.cpy_re_peertube_accounts.list` · `GET /api/v1/accounts` · passed 3/3 live tests, ~225 ms
+`social.cpy_re_peertube_accounts.list` · `GET /api/v1/accounts` · passed 3/3 live tests, ~188 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,27 +31,9 @@ Example:
 }
 ```
 
-### Get block status of accounts/hosts
-
-`social.cpy_re_peertube_account_blocks.list` · `GET /api/v1/blocklist/status` · passed 3/3 live tests, ~119 ms
-
-| Input | Required | Type | Tested with |
-|---|---|---|---|
-| `accounts` | no | array |  |
-| `hosts` | no | array |  |
-
-Example:
-
-```json
-{
-  "action": "social.cpy_re_peertube_account_blocks.list",
-  "inputs": {}
-}
-```
-
 ### Get instance public configuration
 
-`social.cpy_re_peertube_config.get` · `GET /api/v1/config` · passed 3/3 live tests, ~150 ms
+`social.cpy_re_peertube_config.get` · `GET /api/v1/config` · passed 3/3 live tests, ~123 ms
 
 Example:
 
@@ -62,22 +44,9 @@ Example:
 }
 ```
 
-### Get instance "About" information
-
-`social.cpy_re_peertube_config2.get` · `GET /api/v1/config/about` · passed 3/3 live tests, ~123 ms
-
-Example:
-
-```json
-{
-  "action": "social.cpy_re_peertube_config2.get",
-  "inputs": {}
-}
-```
-
 ### Get instance custom homepage
 
-`social.cpy_re_peertube_homepage.get` · `GET /api/v1/custom-pages/homepage/instance` · passed 3/3 live tests, ~120 ms
+`social.cpy_re_peertube_homepage.get` · `GET /api/v1/custom-pages/homepage/instance` · passed 3/3 live tests, ~100 ms
 
 Example:
 
@@ -90,7 +59,7 @@ Example:
 
 ### Login prerequisite
 
-`social.cpy_re_peertube_session.get` · `GET /api/v1/oauth-clients/local` · passed 3/3 live tests, ~119 ms
+`social.cpy_re_peertube_session.get` · `GET /api/v1/oauth-clients/local` · passed 3/3 live tests, ~100 ms
 
 You need to retrieve a client id and secret before [logging in](#operation/getOAuthToken).
 
@@ -100,6 +69,52 @@ Example:
 {
   "action": "social.cpy_re_peertube_session.get",
   "inputs": {}
+}
+```
+
+### List instances following the server
+
+`social.cpy_re_peertube_instance_follows.list` · `GET /api/v1/server/followers` · passed 3/3 live tests, ~188 ms
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `state` | no | string (pending, accepted) |  |
+| `actorType` | no | string (Person, Application, Group, Service, Organization) |  |
+| `start` | no | integer |  |
+| `count` | no | integer | `15` |
+| `sort` | no | string |  |
+
+Example:
+
+```json
+{
+  "action": "social.cpy_re_peertube_instance_follows.list",
+  "inputs": {
+    "count": 15
+  }
+}
+```
+
+### List instances followed by the server
+
+`social.cpy_re_peertube_instance_follows.get` · `GET /api/v1/server/following` · passed 3/3 live tests, ~163 ms
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `state` | no | string (pending, accepted) |  |
+| `actorType` | no | string (Person, Application, Group, Service, Organization) |  |
+| `start` | no | integer |  |
+| `count` | no | integer | `15` |
+| `sort` | no | string |  |
+
+Example:
+
+```json
+{
+  "action": "social.cpy_re_peertube_instance_follows.get",
+  "inputs": {
+    "count": 15
+  }
 }
 ```
 
@@ -113,6 +128,8 @@ Crawled 3 page(s) on https://joinpeertube.org.
 - `/api/v1/abuses/{abuseId}/messages`: requires authentication
 - `/api/v1/accounts/{name}/followers`: requires authentication
 - `/api/v1/accounts/{name}/ratings`: requires authentication
+- `/api/v1/blocklist/status`: housekeeping endpoint (health/version), not useful to people
+- `/api/v1/config/about`: housekeeping endpoint (health/version), not useful to people
 - `/api/v1/config/custom`: requires authentication
 - `/api/v1/jobs/{state}`: requires authentication
 - `/api/v1/plugins`: requires authentication
@@ -122,7 +139,5 @@ Crawled 3 page(s) on https://joinpeertube.org.
 - `/api/v1/server/audit-logs`: requires authentication
 - `/api/v1/server/blocklist/accounts`: requires authentication
 - `/api/v1/server/blocklist/servers`: requires authentication
-- `/api/v1/server/logs`: requires authentication
-- `/api/v1/server/redundancy/videos`: requires authentication
 - …and 35 more
 

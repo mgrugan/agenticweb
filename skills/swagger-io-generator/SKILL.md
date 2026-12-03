@@ -12,7 +12,7 @@ This is an online swagger codegen server. You can find out more at https://githu
 
 ### Gets languages supported by the client generator
 
-`developer.swagger_generator_clients.list` · `GET /gen/clients` · passed 3/3 live tests, ~34 ms
+`developer.swagger_generator_clients.list` · `GET /gen/clients` · passed 3/3 live tests, ~17 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Gets languages supported by the server generator
 
-`developer.swagger_generator_servers.list` · `GET /gen/servers` · passed 3/3 live tests, ~36 ms
+`developer.swagger_generator_servers.list` · `GET /gen/servers` · passed 3/3 live tests, ~23 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Returns options for a client library
 
-`developer.swagger_generator_clients.get` · `GET /gen/clients/{language}` · passed 3/3 live tests, ~476 ms
+`developer.swagger_generator_clients.get` · `GET /gen/clients/{language}` · passed 3/3 live tests, ~18 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Example:
 
 ### Returns options for a server framework
 
-`developer.swagger_generator_servers.get` · `GET /gen/servers/{framework}` · passed 3/3 live tests, ~37 ms
+`developer.swagger_generator_servers.get` · `GET /gen/servers/{framework}` · passed 3/3 live tests, ~39 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

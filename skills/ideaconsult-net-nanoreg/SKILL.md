@@ -12,7 +12,7 @@ AMBIT REST web services [eNanoMapper profile] with free text & faceted search
 
 ### Apache Solr powered search
 
-`data.ideaconsult_nanoreg_search.search` · `GET /select` · passed 3/3 live tests, ~150 ms
+`data.ideaconsult_nanoreg_search.search` · `GET /select` · passed 3/3 live tests, ~261 ms
 
 GET is simpler to use, but imposes restrictions on the complexity and the lenght of the parameters.
 
@@ -36,7 +36,7 @@ Example:
 
 ### Search endpoint summary
 
-`data.ideaconsult_nanoreg_studies.get` · `GET /enm/{db}/query/study` · passed 3/3 live tests, ~804 ms
+`data.ideaconsult_nanoreg_studies.get` · `GET /enm/{db}/query/study` · passed 3/3 live tests, ~282 ms
 
 Returns endpoint summary
 
@@ -59,7 +59,7 @@ Example:
 
 ### List substances
 
-`data.ideaconsult_nanoreg_substances.search` · `GET /enm/{db}/substance` · passed 3/3 live tests, ~153 ms
+`data.ideaconsult_nanoreg_substances.search` · `GET /enm/{db}/substance` · passed 3/3 live tests, ~185 ms
 
 Returns a list of substances, according to the search criteria
 
@@ -89,7 +89,7 @@ Example:
 
 ### Details of multiple studies
 
-`data.ideaconsult_nanoreg_studies.search` · `GET /enm/{db}/investigation` · passed 3/3 live tests, ~189 ms
+`data.ideaconsult_nanoreg_studies.search` · `GET /enm/{db}/investigation` · passed 3/3 live tests, ~174 ms
 
 Multiple studies in tabular form
 

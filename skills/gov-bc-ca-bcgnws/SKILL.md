@@ -12,7 +12,7 @@ This REST API provides searchable access to information about geographical names
 
 ### Get all feature categories
 
-`data.gov_bc_ca_bcgnws_feature_taxonomy.list` · `GET /featureCategories` · passed 3/3 live tests, ~102 ms
+`data.gov_bc_ca_bcgnws_feature_taxonomy.list` · `GET /featureCategories` · passed 3/3 live tests, ~194 ms
 
 Gets a list of all feature categories used by the BC Geographical Names Information System (BCGNIS). Note: there are three levels of classification in the BCGNIS feature taxonomy: classes, categories and types. A type is a subset of a category, and a category is a subset of a class.
 
@@ -33,7 +33,7 @@ Example:
 
 ### Get all feature classes
 
-`data.gov_bc_ca_bcgnws_feature_taxonomy2.list` · `GET /featureClasses` · passed 3/3 live tests, ~848 ms
+`data.gov_bc_ca_bcgnws_feature_taxonomy2.list` · `GET /featureClasses` · passed 3/3 live tests, ~143 ms
 
 Gets a list of all feature classes used by the BC Geographical Names Information System (BCGNIS). Note: there are three levels of classification in the BCGNIS feature taxonomy: classes, categories and types. A type is a subset of a category, and a category is a subset of a class.
 
@@ -54,7 +54,7 @@ Example:
 
 ### Get all feature types
 
-`data.gov_bc_ca_bcgnws_feature_taxonomy3.list` · `GET /featureTypes` · passed 3/3 live tests, ~1449 ms
+`data.gov_bc_ca_bcgnws_feature_taxonomy3.list` · `GET /featureTypes` · passed 3/3 live tests, ~177 ms
 
 Gets a list of all feature types used by the BC Geographical Names Information System (BCGNIS). Note: there are three levels of classification in the BCGNIS feature taxonomy: classes, categories and types. A type is a subset of a category, and a category is a subset of a class.
 
@@ -75,7 +75,7 @@ Example:
 
 ### Get all name authorities
 
-`data.gov_bc_ca_bcgnws_name_authority.list` · `GET /nameAuthorities` · passed 3/3 live tests, ~102 ms
+`data.gov_bc_ca_bcgnws_name_authority.list` · `GET /nameAuthorities` · passed 3/3 live tests, ~167 ms
 
 Gets a list of all name authorities responsible for naming decisions of the geographical names in the BC Geographical Names Information System (BCGNIS)
 
@@ -96,7 +96,7 @@ Example:
 
 ### Search for names affected by recent naming decision
 
-`data.gov_bc_ca_bcgnws_search.get` · `GET /names/decisions/recent` · passed 3/3 live tests, ~109 ms
+`data.gov_bc_ca_bcgnws_search.get` · `GET /names/decisions/recent` · passed 3/3 live tests, ~148 ms
 
 Search for information about geographical names affected by naming 'decisions' made by the BC Geographical Names Office (naming authority) within the last X days.
 
@@ -128,7 +128,7 @@ Example:
 
 ### Search for names affected by naming decisions in a given year
 
-`data.gov_bc_ca_bcgnws_search2.get` · `GET /names/decisions/year` · passed 3/3 live tests, ~677 ms
+`data.gov_bc_ca_bcgnws_search2.get` · `GET /names/decisions/year` · passed 3/3 live tests, ~147 ms
 
 Search for information about geographical names affected by naming 'decisions' made by the BC Geographical Names Office (naming authority) in a given year.
 

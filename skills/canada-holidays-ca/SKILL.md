@@ -5,14 +5,14 @@ This API lists all 31 public holidays for all 13 provinces and territories in Ca
 - **Category:** data
 - **Website:** https://canada-holidays.ca/api
 - **API:** https://canada-holidays.ca
-- **robots.txt:** 4 rules apply
+- **robots.txt:** 5 rules apply
 - **Learned:** 2026-12-03 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Root
 
-`data.canada_holidays_ca_info.get` · `GET /api/v1` · passed 3/3 live tests, ~123 ms
+`data.canada_holidays_ca_info.get` · `GET /api/v1` · passed 3/3 live tests, ~77 ms
 
 Returns a welcome message.
 

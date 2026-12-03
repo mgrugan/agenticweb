@@ -12,7 +12,7 @@ Convert an OSGB36 easting and northing (British National Grid) to WGS84 latitude
 
 ### Returns latitude and longitude for the given easting and northing
 
-`places.getthedata_bng2latlo_bng2latlong.get` · `GET /bng2latlong/{easting}/{northing}` · passed 3/3 live tests, ~135 ms
+`places.getthedata_bng2latlo_bng2latlong.get` · `GET /bng2latlong/{easting}/{northing}` · passed 3/3 live tests, ~2094 ms
 
 Takes an OSGB36 easting and northing (British National Grid) and returns the geographically equivalent WGS84 latitude and longitude. #### A successful request returns the following fields: * status - this will be `ok` * easting - the easting provided in the request * northing - the northing provided in the request * latitude - the latitude of the converted coordinates * longitude - the longitude o
 

@@ -12,7 +12,7 @@ API to get and search for information regarding Bills, their stages, associated 
 
 ### Returns a list of Bill types
 
-`data.parliament_bills_billtypes.list` · `GET /api/v1/BillTypes` · passed 3/3 live tests, ~94 ms
+`data.parliament_bills_billtypes.list` · `GET /api/v1/BillTypes` · passed 3/3 live tests, ~45 ms
 
 Returns a list of Bill types.
 
@@ -33,7 +33,7 @@ Example:
 
 ### Returns a list of Bills
 
-`data.parliament_bills_bills.list` · `GET /api/v1/Bills` · passed 3/3 live tests, ~699 ms
+`data.parliament_bills_bills.list` · `GET /api/v1/Bills` · passed 3/3 live tests, ~44 ms
 
 Returns a list of Bills.
 
@@ -66,7 +66,7 @@ Example:
 
 ### Returns a list of publication types
 
-`data.parliament_bills_publicationtypes.list` · `GET /api/v1/PublicationTypes` · passed 3/3 live tests, ~89 ms
+`data.parliament_bills_publicationtypes.list` · `GET /api/v1/PublicationTypes` · passed 3/3 live tests, ~71 ms
 
 Returns a list of publication types.
 
@@ -86,7 +86,7 @@ Example:
 
 ### Returns a list of Sittings
 
-`data.parliament_bills_sittings.list` · `GET /api/v1/Sittings` · passed 3/3 live tests, ~422 ms
+`data.parliament_bills_sittings.list` · `GET /api/v1/Sittings` · passed 3/3 live tests, ~95 ms
 
 Returns a list of Sittings.
 
@@ -109,7 +109,7 @@ Example:
 
 ### Returns a list of Bill stages
 
-`data.parliament_bills_stages.list` · `GET /api/v1/Stages` · passed 3/3 live tests, ~89 ms
+`data.parliament_bills_stages.list` · `GET /api/v1/Stages` · passed 3/3 live tests, ~79 ms
 
 Returns a list of Bill stages.
 

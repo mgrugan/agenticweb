@@ -12,7 +12,7 @@ An API that provides names for colors based on their hex value
 
 ### Get all colors of the default color name list
 
-`developer.color_pizza_lists.list` · `GET /lists/` · passed 3/3 live tests, ~88 ms
+`developer.color_pizza_lists.list` · `GET /lists/` · passed 3/3 live tests, ~31 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get all colors of the default color name list
 
-`developer.color_pizza_names.list` · `GET /names/` · passed 3/3 live tests, ~178 ms
+`developer.color_pizza_names.list` · `GET /names/` · passed 3/3 live tests, ~140 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -49,6 +49,6 @@ Crawled 2 page(s) on https://elastiq.ch.
 
 ## Not used
 
+- `/`: housekeeping endpoint (health/version), not useful to people
 - `/swatch/`: needs inputs we can't fill without guessing (e.g. a record ID)
-- `/`: failed live test: response exceeds 1000000 bytes
 

@@ -12,7 +12,7 @@ La estandarización de la conexión con cualquier banco en tiempo real.
 
 ### Lista de bancos soportados
 
-`finance.afterbanks_forms.list` · `GET /forms` · passed 3/3 live tests, ~674 ms
+`finance.afterbanks_forms.list` · `GET /forms` · passed 3/3 live tests, ~519 ms
 
 Obtén una lista completa de los bancos soportados, así como los nombres de los campos necesarios para dibujar un formulario de login similar al oritinal del banco.
 

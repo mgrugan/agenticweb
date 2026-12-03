@@ -12,7 +12,7 @@ These endpoints constitute the functionality exposed by Bungie.net, both for mor
 
 ### Returns the current version of the manifest as a json object
 
-`media.bungie_destiny2.get` · `GET /Destiny2/Manifest/` · passed 3/3 live tests, ~95 ms
+`media.bungie_destiny2.get` · `GET /Destiny2/Manifest/` · passed 3/3 live tests, ~83 ms
 
 Returns the current version of the manifest as a json object.
 
@@ -27,13 +27,32 @@ Example:
 
 ### List of available localization cultures
 
-`media.bungie_item.list` · `GET /GetAvailableLocales/` · passed 3/3 live tests, ~165 ms
+`media.bungie_item.list` · `GET /GetAvailableLocales/` · passed 3/3 live tests, ~208 ms
 
 Example:
 
 ```json
 {
   "action": "media.bungie_item.list",
+  "inputs": {}
+}
+```
+
+### Gets any active global alert for display in the forum banners, help pages, etc
+
+`media.bungie_item2.list` · `GET /GlobalAlerts/` · passed 3/3 live tests, ~72 ms
+
+Gets any active global alert for display in the forum banners, help pages, etc. Usually used for DOC alerts.
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `includestreaming` | no | boolean |  |
+
+Example:
+
+```json
+{
+  "action": "media.bungie_item2.list",
   "inputs": {}
 }
 ```

@@ -12,7 +12,7 @@ Random sentences from the complete works of H.P. Lovecraft. CORS-enabled.
 
 ### List all books
 
-`text.randomlovecraft_books.list` · `GET /books` · passed 3/3 live tests, ~143 ms
+`text.randomlovecraft_books.list` · `GET /books` · passed 3/3 live tests, ~101 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### A random sentence
 
-`text.randomlovecraft_sentences.list` · `GET /sentences` · passed 3/3 live tests, ~165 ms
+`text.randomlovecraft_sentences.list` · `GET /sentences` · passed 3/3 live tests, ~116 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -12,7 +12,7 @@ Use MotaWord API to post and track your translation projects.
 
 ### List of supported file formats
 
-`text.motaword_static.list` · `GET /formats` · passed 3/3 live tests, ~721 ms
+`text.motaword_static.list` · `GET /formats` · passed 3/3 live tests, ~146 ms
 
 Get a list of supported formats for documents, style guides and extensions.
 
@@ -27,7 +27,7 @@ Example:
 
 ### List of supported languages
 
-`text.motaword_static2.list` · `GET /languages` · passed 3/3 live tests, ~58 ms
+`text.motaword_static2.list` · `GET /languages` · passed 3/3 live tests, ~111 ms
 
 Get a list of supported languages
 
@@ -46,6 +46,7 @@ Crawled 0 page(s) on https://motaword.com.
 
 ## Not used
 
+- `/`: housekeeping endpoint (health/version), not useful to people
 - `/async/download`: requires authentication
 - `/blogs`: requires authentication
 - `/commissions`: requires authentication
@@ -60,6 +61,5 @@ Crawled 0 page(s) on https://motaword.com.
 - `/continuous_projects/{projectId}/invoices`: requires authentication
 - `/continuous_projects/{projectId}/progress`: requires authentication
 - `/continuous_projects/{projectId}/strings`: requires authentication
-- `/continuous_projects/{projectId}/strings/cached`: requires authentication
 - …and 35 more
 

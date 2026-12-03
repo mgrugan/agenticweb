@@ -12,7 +12,7 @@ Wikipedia for Web APIs. Repository of API definitions in OpenAPI format. **Warni
 
 ### Get basic metrics
 
-`data.apis_guru_apis.get` · `GET /metrics.json` · passed 3/3 live tests, ~192 ms
+`data.apis_guru_apis.get` · `GET /metrics.json` · passed 3/3 live tests, ~156 ms
 
 Some basic metrics for the entire directory. Just stunning numbers to put on a front page and are intended purely for WoW effect :)
 
@@ -27,7 +27,7 @@ Example:
 
 ### List all providers
 
-`data.apis_guru_apis2.get` · `GET /providers.json` · passed 3/3 live tests, ~190 ms
+`data.apis_guru_apis2.get` · `GET /providers.json` · passed 3/3 live tests, ~189 ms
 
 List all the providers in the directory
 
@@ -42,7 +42,7 @@ Example:
 
 ### List all APIs for a particular provider
 
-`data.apis_guru_apis3.get` · `GET /{provider}.json` · passed 3/3 live tests, ~266 ms
+`data.apis_guru_apis3.get` · `GET /{provider}.json` · passed 3/3 live tests, ~156 ms
 
 List all APIs in the directory for a particular providerName Returns links to the individual API entry for each API.
 
@@ -63,7 +63,7 @@ Example:
 
 ### List all serviceNames for a particular provider
 
-`data.apis_guru_apis4.get` · `GET /{provider}/services.json` · passed 3/3 live tests, ~248 ms
+`data.apis_guru_apis4.get` · `GET /{provider}/services.json` · passed 3/3 live tests, ~145 ms
 
 List all serviceNames in the directory for a particular providerName
 

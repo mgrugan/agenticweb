@@ -12,7 +12,7 @@
 
 ### Get ChEMBL activities
 
-`data.ebi_ac_activities.list` · `GET /activities` · passed 3/3 live tests, ~249 ms
+`data.ebi_ac_activities.list` · `GET /activities` · passed 3/3 live tests, ~155 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Example:
 
 ### Get ChEMBL assays
 
-`data.ebi_ac_assays.list` · `GET /assays` · passed 3/3 live tests, ~322 ms
+`data.ebi_ac_assays.list` · `GET /assays` · passed 3/3 live tests, ~104 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Example:
 
 ### Drugs collected from Drugbank
 
-`data.ebi_ac_drugs.list` · `GET /drugs` · passed 3/3 live tests, ~1362 ms
+`data.ebi_ac_drugs.list` · `GET /drugs` · passed 3/3 live tests, ~275 ms
 
 drugs collected from Drugbank
 
@@ -87,7 +87,7 @@ Example:
 
 ### Get EFO diseases data
 
-`data.ebi_ac_efo_disease_terms.get` · `GET /efo` · passed 3/3 live tests, ~399 ms
+`data.ebi_ac_efo_disease_terms.get` · `GET /efo` · passed 3/3 live tests, ~98 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Example:
 
 ### Get HPO phenotypes data
 
-`data.ebi_ac_hpo.get` · `GET /hpo` · passed 3/3 live tests, ~931 ms
+`data.ebi_ac_hpo.get` · `GET /hpo` · passed 3/3 live tests, ~458 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -136,7 +136,7 @@ Example:
 
 ### Molecular Interactions collected from IntAct
 
-`data.ebi_ac_intact.get` · `GET /intact` · passed 3/3 live tests, ~324 ms
+`data.ebi_ac_intact.get` · `GET /intact` · passed 3/3 live tests, ~215 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -12,7 +12,7 @@ A simple HTTP Request & Response Service. Run locally: $ docker run -p 80:80 ken
 
 ### Returns anything passed in request data
 
-`developer.httpbin_anything.get` · `GET /anything` · passed 3/3 live tests, ~818 ms
+`developer.httpbin_anything.get` · `GET /anything` · passed 3/3 live tests, ~4 ms
 
 Returns anything passed in request data.
 
@@ -25,9 +25,24 @@ Example:
 }
 ```
 
+### Returns Brotli-encoded data
+
+`developer.httpbin_response_formats.get` · `GET /brotli` · passed 3/3 live tests, ~6 ms
+
+Returns Brotli-encoded data.
+
+Example:
+
+```json
+{
+  "action": "developer.httpbin_response_formats.get",
+  "inputs": {}
+}
+```
+
 ### Returns a 304 if an If-Modified-Since header or If-None-Match is present. Ret…
 
-`developer.httpbin_response_inspection.get` · `GET /cache` · passed 3/3 live tests, ~35 ms
+`developer.httpbin_response_inspection.get` · `GET /cache` · passed 3/3 live tests, ~5 ms
 
 Returns a 304 if an If-Modified-Since header or If-None-Match is present. Returns the same as a GET otherwise.
 
@@ -42,7 +57,7 @@ Example:
 
 ### Returns cookie data
 
-`developer.httpbin_cookies.list` · `GET /cookies` · passed 3/3 live tests, ~1129 ms
+`developer.httpbin_cookies.list` · `GET /cookies` · passed 3/3 live tests, ~5 ms
 
 Returns cookie data.
 
@@ -57,7 +72,7 @@ Example:
 
 ### Deletes cookie(s) as provided by the query string and redirects to cookie list
 
-`developer.httpbin_cookies.get` · `GET /cookies/delete` · passed 3/3 live tests, ~409 ms
+`developer.httpbin_cookies.get` · `GET /cookies/delete` · passed 3/3 live tests, ~11 ms
 
 Deletes cookie(s) as provided by the query string and redirects to cookie list.
 
@@ -76,7 +91,7 @@ Example:
 
 ### Sets cookie(s) as provided by the query string and redirects to cookie list
 
-`developer.httpbin_cookies2.get` · `GET /cookies/set` · passed 3/3 live tests, ~735 ms
+`developer.httpbin_cookies2.get` · `GET /cookies/set` · passed 3/3 live tests, ~9 ms
 
 Sets cookie(s) as provided by the query string and redirects to cookie list.
 
@@ -89,21 +104,6 @@ Example:
 ```json
 {
   "action": "developer.httpbin_cookies2.get",
-  "inputs": {}
-}
-```
-
-### Returns Deflate-encoded data
-
-`developer.httpbin_response_formats.get` · `GET /deflate` · passed 3/3 live tests, ~37 ms
-
-Returns Deflate-encoded data.
-
-Example:
-
-```json
-{
-  "action": "developer.httpbin_response_formats.get",
   "inputs": {}
 }
 ```
@@ -129,5 +129,4 @@ Crawled 3 page(s) on https://kennethreitz.org.
 - `/redirect-to`: needs inputs we can't fill without guessing (e.g. a record ID)
 - `/status/{codes}`: needs inputs we can't fill without guessing (e.g. a record ID)
 - `/bearer`: failed live test: HTTP 401
-- …and 1 more
 

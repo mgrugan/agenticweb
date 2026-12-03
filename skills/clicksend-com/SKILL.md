@@ -12,7 +12,7 @@ This is the official API documentation for ClickSend.com Below you will find a c
 
 ### Get all Countries
 
-`messaging.clicksend_countries.list` · `GET /countries` · passed 3/3 live tests, ~256 ms
+`messaging.clicksend_countries.list` · `GET /countries` · passed 3/3 live tests, ~263 ms
 
 Example:
 
