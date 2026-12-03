@@ -27,7 +27,7 @@ It is not a chatbot. Models are used only to *find and compile* workflows (and, 
 
 | Path | Purpose |
 | --- | --- |
-| `apps/web` | Next.js App Router dashboard (Overview, Action Explorer, Discovery, Workflow Studio, Executions, Compute, Analytics, Integrations, API Playground, Permissions, Settings) |
+| `apps/web` | Next.js app with three surfaces: the admin dashboard (`/`: Overview, Action Explorer, Discovery, Workflow Studio, Executions, Compute, Analytics, Integrations, API Playground, Permissions, Settings), the consumer app (`/app`: search, plain-language forms and results, confirmation before anything that changes something) and a company page (`/app/business`: self-serve API key, MCP and REST setup) |
 | `apps/api` | Fastify REST API, OpenAPI/Swagger, auth, rate limiting, repair scheduling |
 | `apps/worker` | BullMQ consumers for discovery and benchmark jobs, heartbeats, graceful drain; benchmark CLI |
 | `packages/shared-types` | Zod schemas, enums, DTOs, workflow DSL, queue contracts |
@@ -164,7 +164,9 @@ const { items } = await iae.searchActions({ query: "track order" });
 const res = await iae.execute({ action: items[0]!.key, inputs: { orderId: "ORD-123" }, idempotencyKey: crypto.randomUUID() });
 ```
 
-MCP server, which exposes validated read-only and sandbox actions as MCP tools over stdio:
+Hosted MCP endpoint: `POST /mcp` on the API (Streamable HTTP, stateless). Connect any MCP client that supports remote servers with `Authorization: Bearer <API key>`; every active action is exposed as a tool and runs through the normal execution path (scopes, grants, verification, receipts). Keys issued from `/app/business` can only search and run actions, and run in the sandbox environment.
+
+Local MCP server, which exposes validated read-only and sandbox actions as MCP tools over stdio:
 
 ```bash
 IAE_API_KEY=iae_... IAE_API_URL=http://localhost:4000 pnpm --filter @iae/integrations mcp

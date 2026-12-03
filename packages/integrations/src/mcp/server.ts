@@ -46,7 +46,12 @@ export function isExposable(a: ActionDTO): boolean {
   return a.status === "active" && a.sideEffect !== "write_irreversible";
 }
 
-export async function createActionMcpServer(backend: McpBackend): Promise<McpServer> {
+export interface McpServerOptions {
+  /** Which environment each tool executes in. Default: reads in production, writes in the sandbox. */
+  environmentFor?: (action: ActionDTO) => "sandbox" | "production";
+}
+
+export async function createActionMcpServer(backend: McpBackend, opts: McpServerOptions = {}): Promise<McpServer> {
   const server = new McpServer({ name: "internet-action-engine", version: "0.1.0" });
   const actions = (await backend.listActions()).filter(isExposable);
   for (const action of actions) {
@@ -57,7 +62,7 @@ export async function createActionMcpServer(backend: McpBackend): Promise<McpSer
       }
     }
     // Writes are only ever exposed against the sandbox environment.
-    const environment = action.sideEffect === "read" ? "production" : "sandbox";
+    const environment = opts.environmentFor ? opts.environmentFor(action) : action.sideEffect === "read" ? "production" : "sandbox";
     server.registerTool(
       toolNameFor(action.key),
       {

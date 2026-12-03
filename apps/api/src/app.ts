@@ -10,6 +10,7 @@ import { createRuntime, type Database } from "@iae/database";
 import { QUEUES } from "@iae/shared-types";
 import type { ApiConfig } from "./config.js";
 import { authHook, type AppContext } from "./context.js";
+import { mcpRoutes } from "./routes/mcp.js";
 import { registerErrorHandler } from "./errors.js";
 import { QueueRepairScheduler } from "./repair.js";
 import { adminRoutes } from "./routes/admin.js";
@@ -86,7 +87,7 @@ export async function buildApp(opts: BuildOptions): Promise<{ app: FastifyInstan
     await auth(req, reply);
   });
 
-  for (const routes of [registryRoutes, discoveryRoutes, executionRoutes, workflowRoutes, adminRoutes, systemRoutes]) {
+  for (const routes of [registryRoutes, discoveryRoutes, executionRoutes, workflowRoutes, adminRoutes, systemRoutes, mcpRoutes]) {
     await app.register(async (scope) => routes(scope, ctx));
   }
 
