@@ -147,7 +147,7 @@ function Legend() {
   return (
     <div className="c-legend" aria-hidden>
       <span>
-        <i className="engine" /> Action Engine (measured)
+        <i className="engine" /> Nexa (measured)
       </span>
       <span>
         <i className="frontier" /> Frontier AI model doing the task itself (estimated)
@@ -204,7 +204,7 @@ export function Methodology({ stats }: { stats: PublicStats }) {
   return (
     <>
       <p>
-        <b>Action Engine.</b>{" "}
+        <b>Nexa.</b>{" "}
         {stats.executions.source === "measured"
           ? `Averaged from the last ${stats.executions.measured} verified tasks on the live system: ${fmtUsd(stats.executions.avgCostUsd)} and ${fmtSec(stats.executions.avgSeconds)} per task.`
           : `Our standard compute charge (${fmtUsd(stats.executions.avgCostUsd)} per task) until enough real tasks have run to measure.`}{" "}
@@ -220,7 +220,7 @@ export function Methodology({ stats }: { stats: PublicStats }) {
       </p>
       <p>
         <b>Averages.</b> &ldquo;Average frontier model&rdquo; is the mean cost of the {rows.length - 1} models below: {fmtUsd(s.avgFrontierCostUsd)} per task. At
-        that rate, every 1,000 tasks run through Action Engine save about {fmtUsd(s.savedPer1000TasksUsd)}.
+        that rate, every 1,000 tasks run through Nexa save about {fmtUsd(s.savedPer1000TasksUsd)}.
       </p>
       <div className="c-table-wrap">
         <table className="c-table">

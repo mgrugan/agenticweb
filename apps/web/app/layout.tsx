@@ -7,7 +7,7 @@ const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", dis
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Internet Action Engine", template: "%s · Internet Action Engine" },
+  title: { default: "Nexa", template: "%s · Nexa" },
   description: "Discover, verify, compile and serve executable internet actions for AI agents.",
 };
 

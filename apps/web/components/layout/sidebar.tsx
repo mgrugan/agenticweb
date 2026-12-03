@@ -14,7 +14,7 @@ export function BrandMark({ collapsed }: { collapsed?: boolean }) {
         <Zap className="size-3.5" strokeWidth={2.5} />
       </span>
       {!collapsed ? (
-        <span className="truncate text-[13px] font-semibold tracking-tight text-foreground">Action Engine</span>
+        <span className="truncate text-[13px] font-semibold tracking-tight text-foreground">Nexa</span>
       ) : null}
     </Link>
   );

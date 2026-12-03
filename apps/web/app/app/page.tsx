@@ -66,7 +66,7 @@ export default function ConsumerHome() {
       {results ? (
         <section>
           <h2 className="c-h2">{results.length ? "Best matches" : "No matches yet"}</h2>
-          {results.length === 0 ? <p className="c-muted">Try different words, or browse below.</p> : <ActionList items={results} />}
+          {results.length === 0 ? <p className="c-muted">Try different words, or browse below.</p> : <ActionList items={results} names={stats?.siteNames} />}
         </section>
       ) : all === null && !error ? (
         <p className="c-muted">Loading…</p>
@@ -74,7 +74,7 @@ export default function ConsumerHome() {
         groups.map(([cat, items]) => (
           <section key={cat}>
             <h2 className="c-h2">{categoryName(cat)}</h2>
-            <ActionList items={items} />
+            <ActionList items={items} names={stats?.siteNames} />
           </section>
         ))
       )}
@@ -102,7 +102,7 @@ export default function ConsumerHome() {
   );
 }
 
-function ActionList({ items }: { items: ActionDTO[] }) {
+function ActionList({ items, names }: { items: ActionDTO[]; names?: Record<string, string> }) {
   return (
     <ul className="c-list">
       {items.map((a) => (
@@ -110,7 +110,7 @@ function ActionList({ items }: { items: ActionDTO[] }) {
           <Link href={`/app/do/${encodeURIComponent(a.key)}`} className="c-item">
             <span>
               <span className="c-item-title">{a.name}</span>
-              <span className="c-item-sub">{siteName(a.serviceSlug)}</span>
+              <span className="c-item-sub">{names?.[a.serviceSlug] ?? siteName(a.serviceSlug)}</span>
             </span>
             <ChevronRight size={18} aria-hidden />
           </Link>

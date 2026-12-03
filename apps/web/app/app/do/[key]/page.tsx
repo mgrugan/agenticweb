@@ -6,10 +6,14 @@ import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import { coerce, consumerApi, EXAMPLES, type Field, fieldsOf, helpfulDescription, isDateField, isDateTimeField, outcomeOf, siteName } from "@/components/consumer/lib";
 import { Readable } from "@/components/consumer/readable";
+import { useStats } from "@/components/consumer/stats";
+import { ThinkingOrb } from "@/components/nexa/thinking-orb";
 
 export default function DoAction({ params }: { params: Promise<{ key: string }> }) {
   const { key } = use(params);
   const [action, setAction] = useState<ActionDTO | null>(null);
+  const { stats } = useStats();
+  const site = (slug: string) => stats?.siteNames[slug] ?? siteName(slug);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [confirming, setConfirming] = useState(false);
@@ -53,7 +57,7 @@ export default function DoAction({ params }: { params: Promise<{ key: string }> 
     <Back>
       <h1 className="c-title">{action.name}</h1>
       <p className="c-muted">
-        on {siteName(action.serviceSlug)}
+        on {site(action.serviceSlug)}
         {action.description && action.description !== action.name ? ` · ${action.description}` : ""}
       </p>
 
@@ -74,7 +78,7 @@ export default function DoAction({ params }: { params: Promise<{ key: string }> 
         {confirming ? (
           <div className="c-confirm">
             <p>
-              <b>Please confirm.</b> This will {action.name.charAt(0).toLowerCase() + action.name.slice(1)} on {siteName(action.serviceSlug)}.
+              <b>Please confirm.</b> This will {action.name.charAt(0).toLowerCase() + action.name.slice(1)} on {site(action.serviceSlug)}.
             </p>
             <div className="c-row">
               <button type="button" className="c-btn" onClick={() => setConfirming(false)}>
@@ -91,6 +95,8 @@ export default function DoAction({ params }: { params: Promise<{ key: string }> 
           </button>
         )}
       </form>
+
+      {running ? <ThinkingOrb detail={`Running a tested action on ${site(action.serviceSlug)}`} /> : null}
 
       {error ? <p className="c-note bad">{error}</p> : null}
 

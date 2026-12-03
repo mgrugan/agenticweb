@@ -33,6 +33,8 @@ export interface ComparisonRow {
 export interface PublicStats {
   generatedAt: string;
   sites: SiteSummary[];
+  /** Display name for every service slug with published actions. */
+  siteNames: Record<string, string>;
   siteCount: number;
   actionCount: number;
   categories: string[];
@@ -147,6 +149,8 @@ export async function publicStats(): Promise<PublicStats> {
     bySite.set(id, site);
   }
   const sites = [...bySite.values()].sort((x, y) => x.name.localeCompare(y.name));
+  const siteNames: Record<string, string> = {};
+  for (const a of actions) siteNames[a.serviceSlug] ??= index.get(a.serviceSlug)?.name ?? titleCase(a.serviceSlug);
 
   const timed = executions.filter((e) => e.durationMs !== null && e.costUsd >= 0) as Array<ExecutionDTO & { durationMs: number }>;
   const measured = timed.length >= 3;
@@ -167,7 +171,7 @@ export async function publicStats(): Promise<PublicStats> {
       seconds: frontierSeconds,
       tokens: tokensIn + tokensOut,
     })).sort((a, b) => b.costUsd - a.costUsd),
-    { id: "engine", label: "Action Engine", provider: "Us", kind: "engine", costUsd: engineCost, seconds: engineSeconds, tokens: 0 },
+    { id: "engine", label: "Nexa", provider: "Us", kind: "engine", costUsd: engineCost, seconds: engineSeconds, tokens: 0 },
   ];
 
   const frontier = comparison.filter((c) => c.kind === "frontier");
@@ -178,6 +182,7 @@ export async function publicStats(): Promise<PublicStats> {
   const value: PublicStats = {
     generatedAt: new Date().toISOString(),
     sites,
+    siteNames,
     siteCount: sites.length,
     actionCount: sites.reduce((s, x) => s + x.actions.length, 0),
     categories: [...new Set(sites.map((s) => s.category))].sort(),

@@ -4,7 +4,7 @@ import { ConsumerShell } from "@/components/consumer/shell";
 import "./consumer.css";
 
 export const metadata: Metadata = {
-  title: { default: "Action Engine", template: "%s · Action Engine" },
+  title: { default: "Nexa", template: "%s · Nexa" },
   description: "Tell it what you want to get done online. It finds the right site and does it for you.",
 };
 
