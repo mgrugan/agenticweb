@@ -27,7 +27,7 @@ It is not a chatbot. Models are used only to *find and compile* workflows (and, 
 
 | Path | Purpose |
 | --- | --- |
-| `apps/web` | Minimal Next.js dashboard: an overview (counts, approvals, recent runs) and an action list where each action can be run. Everything else is available through the API (`/docs`). |
+| `apps/web` | Next.js App Router dashboard (Overview, Action Explorer, Discovery, Workflow Studio, Executions, Compute, Analytics, Integrations, API Playground, Permissions, Settings) |
 | `apps/api` | Fastify REST API, OpenAPI/Swagger, auth, rate limiting, repair scheduling |
 | `apps/worker` | BullMQ consumers for discovery and benchmark jobs, heartbeats, graceful drain; benchmark CLI |
 | `packages/shared-types` | Zod schemas, enums, DTOs, workflow DSL, queue contracts |
