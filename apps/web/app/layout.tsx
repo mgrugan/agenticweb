@@ -1,32 +1,27 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { AppShell } from "@/components/layout/app-shell";
-import { Providers } from "@/components/layout/providers";
-import "@/styles/globals.css";
-
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Internet Action Engine", template: "%s · Internet Action Engine" },
-  description: "Discover, verify, compile and serve executable internet actions for AI agents.",
-};
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-  ],
+  title: "Internet Action Engine",
+  description: "Turns websites and APIs into tested actions that AI agents can run.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} dark`} suppressHydrationWarning>
+    <html lang="en">
       <body>
-        <Providers>
-          <AppShell>{children}</AppShell>
-        </Providers>
+        <header>
+          <Link href="/" className="brand">
+            Internet Action Engine
+          </Link>
+          <nav>
+            <Link href="/">Overview</Link>
+            <Link href="/actions">Actions</Link>
+          </nav>
+        </header>
+        <main>{children}</main>
       </body>
     </html>
   );
