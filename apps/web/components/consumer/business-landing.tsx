@@ -48,9 +48,9 @@ export function BusinessLanding() {
             <b>A fraction of the compute</b>
             <span className="c-muted">
               {stats
-                ? `About ${Math.round(stats.savings.timesCheaper).toLocaleString()}× cheaper per task than an agent running ${stats.savings.vsModel}: ${fmtUsd(stats.executions.avgCostUsd)} instead of ${fmtUsd(stats.comparison.find((c) => c.id === "claude-opus-5-5")?.costUsd ?? 0)}.`
+                ? `About ${Math.round(stats.savings.timesCheaper).toLocaleString()}× cheaper per task than the average frontier AI model: ${fmtUsd(stats.executions.avgCostUsd)} instead of ${fmtUsd(stats.savings.avgFrontierCostUsd)}.`
                 : "Tested actions run directly, with no AI model in the loop."}{" "}
-              <Link href="/app#savings" className="c-link">
+              <Link href="/#savings" className="c-link">
                 See the comparison
               </Link>
             </span>

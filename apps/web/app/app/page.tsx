@@ -5,7 +5,7 @@ import { ChevronRight, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { categoryName, consumerApi, siteName, visibleActions } from "@/components/consumer/lib";
-import { SavingsSection, useStats } from "@/components/consumer/stats";
+import { useStats } from "@/components/consumer/stats";
 
 export default function ConsumerHome() {
   const [all, setAll] = useState<ActionDTO[] | null>(null);
@@ -80,8 +80,6 @@ export default function ConsumerHome() {
       )}
 
       {all && all.length === 0 ? <p className="c-note">Nothing is available yet. Check back soon.</p> : null}
-
-      <SavingsSection stats={stats} />
 
       <section id="how" className="c-how">
         <h2 className="c-h2">How it works</h2>

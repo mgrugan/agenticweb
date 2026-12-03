@@ -100,19 +100,32 @@ function BarChart({ title, rows, value, format }: { title: string; rows: Compari
               onFocus={() => setHover(r.id)}
               onBlur={() => setHover(null)}
               tabIndex={0}
-              aria-label={`${r.label}: ${format(v)}`}
+              aria-label={`${r.label} (${r.provider}): ${format(v)}`}
             >
-              <span className="c-bar-label">{r.label}</span>
+              <span className="c-bar-label">
+                <span className={r.kind === "engine" ? "c-bar-name engine" : "c-bar-name"}>{r.label}</span>
+                {r.kind === "frontier" ? <span className="c-bar-provider">{r.provider}</span> : null}
+              </span>
               <span className="c-bar-track">
                 <span className={`c-bar-fill ${r.kind}`} style={{ width: `max(3px, ${pct}%)` }} />
                 <span className="c-bar-value">{format(v)}</span>
               </span>
               {active ? (
                 <span className="c-tip" role="tooltip">
-                  <b>{r.label}</b>
+                  <b>
+                    {r.label}
+                    {r.kind === "frontier" ? ` · ${r.provider}` : ""}
+                  </b>
                   <span>
                     {format(v)} per task · {r.tokens ? `${Math.round(r.tokens / 1000)}k model tokens` : "no model tokens"}
                   </span>
+                  {r.price ? (
+                    <span>
+                      ${r.price.input} in / ${r.price.output} out per million tokens
+                    </span>
+                  ) : (
+                    <span>measured on real tasks</span>
+                  )}
                 </span>
               ) : null}
             </div>
@@ -130,61 +143,91 @@ function BarChart({ title, rows, value, format }: { title: string; rows: Compari
   );
 }
 
-export function SavingsSection({ stats }: { stats: PublicStats | null }) {
-  if (!stats) return null;
-  const s = stats.savings;
-  const f = stats.frontier;
-  const rows = stats.comparison;
+function Legend() {
   return (
-    <section id="savings" className="c-savings">
-      <h2 className="c-h2">Why it&rsquo;s cheaper than asking an AI to do it</h2>
-      <p className="c-muted">
-        A frontier AI model doing a website task itself has to read each page, think and click, step after step. We learn each site once, then run the tested
-        action directly, with no AI model involved.
+    <div className="c-legend" aria-hidden>
+      <span>
+        <i className="engine" /> Action Engine (measured)
+      </span>
+      <span>
+        <i className="frontier" /> Frontier AI model doing the task itself (estimated)
+      </span>
+    </div>
+  );
+}
+
+export function SavingsTiles({ stats }: { stats: PublicStats }) {
+  const s = stats.savings;
+  return (
+    <div className="c-tiles">
+      <div className="c-tile">
+        <span className="c-tile-num">{fmtX(s.timesCheaper)}×</span>
+        <span className="c-tile-label">cheaper per task than the average frontier model</span>
+      </div>
+      <div className="c-tile">
+        <span className="c-tile-num">{s.percentLess.toFixed(2)}%</span>
+        <span className="c-tile-label">less compute spent</span>
+      </div>
+      <div className="c-tile">
+        <span className="c-tile-num">{fmtX(s.timesFaster)}×</span>
+        <span className="c-tile-label">faster on average</span>
+      </div>
+    </div>
+  );
+}
+
+/** Tiles + both charts. Used on the landing page and the documentation page. */
+export function SavingsCharts({ stats }: { stats: PublicStats }) {
+  const rows = stats.comparison;
+  const s = stats.savings;
+  return (
+    <>
+      <SavingsTiles stats={stats} />
+      <p className="c-muted c-small" style={{ marginTop: 10 }}>
+        Even against the cheapest model here ({s.cheapest.label}), a task costs {fmtX(s.cheapest.timesCheaper)}× less. Against the most expensive (
+        {s.priciest.label}), {fmtX(s.priciest.timesCheaper)}× less.
       </p>
-
-      <div className="c-tiles">
-        <div className="c-tile">
-          <span className="c-tile-num">{fmtX(s.timesCheaper)}×</span>
-          <span className="c-tile-label">cheaper per task than an {s.vsModel} agent</span>
-        </div>
-        <div className="c-tile">
-          <span className="c-tile-num">{s.percentLess.toFixed(2)}%</span>
-          <span className="c-tile-label">less compute spent</span>
-        </div>
-        <div className="c-tile">
-          <span className="c-tile-num">{fmtX(s.timesFaster)}×</span>
-          <span className="c-tile-label">faster on average</span>
-        </div>
-      </div>
-
-      <div className="c-legend" aria-hidden>
-        <span>
-          <i className="engine" /> Action Engine (measured)
-        </span>
-        <span>
-          <i className="frontier" /> Frontier AI model doing the task itself (estimated)
-        </span>
-      </div>
+      <Legend />
       <div className="c-charts">
         <BarChart title="Cost per task" rows={rows} value={(r) => r.costUsd} format={fmtUsd} />
         <BarChart title="Time per task" rows={rows} value={(r) => r.seconds} format={fmtSec} />
       </div>
+    </>
+  );
+}
 
-      <details className="c-details">
-        <summary>How we estimate this</summary>
-        <p className="c-muted c-small">
-          Action Engine figures are{" "}
-          {stats.executions.source === "measured" ? `averaged from the last ${stats.executions.measured} verified tasks` : "our standard compute charge until enough tasks have run"}.{" "}
-          The frontier figures are an estimate: a browsing agent takes about {f.stepsPerTask} steps for a short task, reading about{" "}
-          {(f.inputTokensPerStep / 1000).toFixed(0)}k tokens (page, instructions and history) and writing about {f.outputTokensPerStep} tokens (reasoning and the next
-          click) per step, at roughly {f.secondsPerStep} seconds a step. Priced at published per-token list prices. At this rate, 1,000 tasks save about{" "}
-          {fmtUsd(s.savedPer1000TasksUsd)} compared with {s.vsModel}.
-        </p>
+/** The full method: assumptions, per-model prices with sources, and the numbers as a table. */
+export function Methodology({ stats }: { stats: PublicStats }) {
+  const f = stats.frontier;
+  const s = stats.savings;
+  const rows = stats.comparison;
+  return (
+    <>
+      <p>
+        <b>Action Engine.</b>{" "}
+        {stats.executions.source === "measured"
+          ? `Averaged from the last ${stats.executions.measured} verified tasks on the live system: ${fmtUsd(stats.executions.avgCostUsd)} and ${fmtSec(stats.executions.avgSeconds)} per task.`
+          : `Our standard compute charge (${fmtUsd(stats.executions.avgCostUsd)} per task) until enough real tasks have run to measure.`}{" "}
+        No AI model runs at task time, so no model tokens are used.
+      </p>
+      <p>
+        <b>Frontier models (estimate).</b> A frontier model doing a website task itself works in a loop: read the page, reason, click, read the result. For a
+        short task we assume about {f.stepsPerTask} steps. Each step reads about {(f.inputTokensPerStep / 1000).toFixed(0)}k tokens (instructions, the page and
+        what it has done so far) and writes about {f.outputTokensPerStep} tokens (reasoning and the next action), at roughly {f.secondsPerStep} seconds a step.
+        That is {((f.stepsPerTask * (f.inputTokensPerStep + f.outputTokensPerStep)) / 1000).toFixed(0)}k tokens and about {f.stepsPerTask * f.secondsPerStep}{" "}
+        seconds per task, priced at each provider&rsquo;s standard per-token list price ({stats.pricesAsOf}). Discounts (batch, caching) and long-context
+        surcharges are not included; they move the frontier figures by roughly half in either direction, which does not change the conclusion.
+      </p>
+      <p>
+        <b>Averages.</b> &ldquo;Average frontier model&rdquo; is the mean cost of the {rows.length - 1} models below: {fmtUsd(s.avgFrontierCostUsd)} per task. At
+        that rate, every 1,000 tasks run through Action Engine save about {fmtUsd(s.savedPer1000TasksUsd)}.
+      </p>
+      <div className="c-table-wrap">
         <table className="c-table">
           <thead>
             <tr>
-              <th scope="col">Approach</th>
+              <th scope="col">Model</th>
+              <th scope="col">Price per 1M tokens (in / out)</th>
               <th scope="col">Cost per task</th>
               <th scope="col">Time per task</th>
               <th scope="col">Model tokens</th>
@@ -193,7 +236,19 @@ export function SavingsSection({ stats }: { stats: PublicStats | null }) {
           <tbody>
             {rows.map((r) => (
               <tr key={r.id}>
-                <th scope="row">{r.label}</th>
+                <th scope="row">
+                  {r.label}
+                  {r.kind === "frontier" ? <span className="c-muted"> · {r.provider}</span> : null}
+                </th>
+                <td>
+                  {r.price ? (
+                    <a href={r.price.source} target="_blank" rel="noreferrer noopener" className="c-link">
+                      ${r.price.input} / ${r.price.output}
+                    </a>
+                  ) : (
+                    "none"
+                  )}
+                </td>
                 <td>{fmtUsd(r.costUsd)}</td>
                 <td>{fmtSec(r.seconds)}</td>
                 <td>{r.tokens ? r.tokens.toLocaleString() : "0"}</td>
@@ -201,7 +256,8 @@ export function SavingsSection({ stats }: { stats: PublicStats | null }) {
             ))}
           </tbody>
         </table>
-      </details>
-    </section>
+      </div>
+      <p className="c-muted c-small">Prices link to their source. Provider prices change often; we review this table regularly.</p>
+    </>
   );
 }

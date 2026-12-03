@@ -1,16 +1,17 @@
 "use client";
 
-import { BarChart3, Building2, Globe, Home, Info, Menu, X } from "lucide-react";
+import { BarChart3, BookOpen, Building2, Globe, Home, Menu, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 const LINKS = [
-  { href: "/app", label: "Home", icon: Home },
-  { href: "/app#how", label: "How it works", icon: Info },
-  { href: "/app#savings", label: "Compute saved", icon: BarChart3 },
+  { href: "/", label: "Home", icon: Home },
+  { href: "/app", label: "Use the app", icon: Search },
+  { href: "/#savings", label: "Compute saved", icon: BarChart3 },
   { href: "/app/business", label: "For businesses", icon: Building2 },
   { href: "/app/business/directory", label: "Website directory", icon: Globe },
+  { href: "/app/docs", label: "Documentation", icon: BookOpen },
 ];
 
 /** Consumer frame: a top bar with a pull-out menu. */
@@ -32,7 +33,7 @@ export function ConsumerShell({ children }: { children: ReactNode }) {
         <button className="c-icon-btn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
           <Menu size={20} />
         </button>
-        <Link href="/app" className="c-brand">
+        <Link href="/" className="c-brand">
           Action Engine
         </Link>
         <span style={{ width: 40 }} />

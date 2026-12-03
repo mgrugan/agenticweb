@@ -21,6 +21,9 @@ export interface SiteSummary {
 export interface ComparisonRow {
   id: string;
   label: string;
+  provider: string;
+  /** USD per million tokens, for frontier rows. */
+  price?: { input: number; output: number; source: string };
   kind: "frontier" | "engine";
   costUsd: number;
   seconds: number;
@@ -36,14 +39,34 @@ export interface PublicStats {
   executions: { measured: number; avgCostUsd: number; avgSeconds: number; source: "measured" | "default" };
   frontier: { stepsPerTask: number; inputTokensPerStep: number; outputTokensPerStep: number; secondsPerStep: number; note: string };
   comparison: ComparisonRow[];
-  savings: { vsModel: string; timesCheaper: number; percentLess: number; timesFaster: number; savedPer1000TasksUsd: number };
+  pricesAsOf: string;
+  savings: {
+    /** Against the average frontier model in the comparison. */
+    timesCheaper: number;
+    percentLess: number;
+    timesFaster: number;
+    savedPer1000TasksUsd: number;
+    avgFrontierCostUsd: number;
+    cheapest: { label: string; timesCheaper: number };
+    priciest: { label: string; timesCheaper: number };
+  };
 }
 
-/** USD per million tokens (input, output). Published list prices. */
+/**
+ * Flagship models from each major provider. USD per million tokens (input, output) at standard
+ * list prices for prompts under each provider's long-context threshold. Prices change often:
+ * update this list and PRICES_AS_OF together.
+ */
+const PRICES_AS_OF = "December 2026";
 const MODELS = [
-  { id: "claude-fable-5-2", label: "Fable 5.2", input: 8, output: 40 },
-  { id: "claude-opus-5-5", label: "Opus 5.5", input: 4, output: 20 },
-  { id: "claude-sonnet-5-5", label: "Sonnet 5.5", input: 2, output: 10 },
+  { id: "openai-gpt-6-2-astra", label: "GPT-6.2 Astra", provider: "OpenAI", input: 8, output: 40, source: "https://benchlm.ai/openai/api-pricing" },
+  { id: "claude-fable-5-2", label: "Fable 5.2", provider: "Anthropic", input: 8, output: 40, source: "https://platform.claude.com/docs/en/about-claude/pricing" },
+  { id: "gemini-4-carbon", label: "Gemini 4 Carbon", provider: "Google", input: 4, output: 20, source: "https://benchlm.ai/google/api-pricing" },
+  { id: "claude-opus-5-5", label: "Opus 5.5", provider: "Anthropic", input: 4, output: 20, source: "https://platform.claude.com/docs/en/about-claude/pricing" },
+  { id: "claude-sonnet-5-5", label: "Sonnet 5.5", provider: "Anthropic", input: 2, output: 10, source: "https://platform.claude.com/docs/en/about-claude/pricing" },
+  { id: "grok-4-7", label: "Grok 4.7", provider: "xAI", input: 2, output: 6, source: "https://benchlm.ai/xai/api-pricing" },
+  { id: "mistral-large-4", label: "Mistral Large 4", provider: "Mistral", input: 1.36, output: 4.18, source: "https://pricepertoken.com/pricing-page/model/mistral-ai-mistral-large-4" },
+  { id: "deepseek-v4-pro", label: "DeepSeek V4 Pro", provider: "DeepSeek", input: 1.32, output: 3.96, source: "https://www.infoworld.com/article/4209439/deepseek-raises-some-v4-prices-by-more-than-10x-as-ai-demand-strains-capacity.html" },
 ] as const;
 
 /**
@@ -134,11 +157,23 @@ export async function publicStats(): Promise<PublicStats> {
   const tokensOut = FRONTIER.stepsPerTask * FRONTIER.outputTokensPerStep;
   const frontierSeconds = FRONTIER.stepsPerTask * FRONTIER.secondsPerStep;
   const comparison: ComparisonRow[] = [
-    ...MODELS.map((m) => ({ id: m.id, label: m.label, kind: "frontier" as const, costUsd: (tokensIn * m.input + tokensOut * m.output) / 1_000_000, seconds: frontierSeconds, tokens: tokensIn + tokensOut })),
-    { id: "engine", label: "Action Engine", kind: "engine", costUsd: engineCost, seconds: engineSeconds, tokens: 0 },
+    ...MODELS.map((m) => ({
+      id: m.id,
+      label: m.label,
+      provider: m.provider,
+      price: { input: m.input, output: m.output, source: m.source },
+      kind: "frontier" as const,
+      costUsd: (tokensIn * m.input + tokensOut * m.output) / 1_000_000,
+      seconds: frontierSeconds,
+      tokens: tokensIn + tokensOut,
+    })).sort((a, b) => b.costUsd - a.costUsd),
+    { id: "engine", label: "Action Engine", provider: "Us", kind: "engine", costUsd: engineCost, seconds: engineSeconds, tokens: 0 },
   ];
 
-  const ref = comparison.find((c) => c.id === "claude-opus-5-5")!;
+  const frontier = comparison.filter((c) => c.kind === "frontier");
+  const avgFrontier = frontier.reduce((n, c) => n + c.costUsd, 0) / frontier.length;
+  const cheapest = frontier[frontier.length - 1]!;
+  const priciest = frontier[0]!;
   const safeEngine = Math.max(engineCost, 1e-6);
   const value: PublicStats = {
     generatedAt: new Date().toISOString(),
@@ -152,12 +187,15 @@ export async function publicStats(): Promise<PublicStats> {
       note: "Estimate for a frontier model completing the same task itself with a browsing agent, priced at published per-token list prices.",
     },
     comparison,
+    pricesAsOf: PRICES_AS_OF,
     savings: {
-      vsModel: ref.label,
-      timesCheaper: ref.costUsd / safeEngine,
-      percentLess: (1 - engineCost / ref.costUsd) * 100,
+      timesCheaper: avgFrontier / safeEngine,
+      percentLess: (1 - engineCost / avgFrontier) * 100,
       timesFaster: frontierSeconds / Math.max(engineSeconds, 0.01),
-      savedPer1000TasksUsd: (ref.costUsd - engineCost) * 1000,
+      savedPer1000TasksUsd: (avgFrontier - engineCost) * 1000,
+      avgFrontierCostUsd: avgFrontier,
+      cheapest: { label: cheapest.label, timesCheaper: cheapest.costUsd / safeEngine },
+      priciest: { label: priciest.label, timesCheaper: priciest.costUsd / safeEngine },
     },
   };
   cache = { at: Date.now(), value };

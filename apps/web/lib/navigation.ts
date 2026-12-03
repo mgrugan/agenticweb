@@ -28,7 +28,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Platform",
     items: [
-      { href: "/", label: "Overview", icon: LayoutDashboard },
+      { href: "/admin", label: "Overview", icon: LayoutDashboard },
       { href: "/actions", label: "Action Explorer", icon: Search },
       { href: "/discovery", label: "Discovery Engine", icon: Radar },
       { href: "/workflows", label: "Workflow Studio", icon: GitBranch },
@@ -54,6 +54,6 @@ export const NAV_GROUPS: NavGroup[] = [
 ];
 
 export function isActivePath(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
+  if (href === "/admin") return pathname === "/admin";
   return pathname === href || pathname.startsWith(`${href}/`);
 }

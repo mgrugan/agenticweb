@@ -27,7 +27,7 @@ It is not a chatbot. Models are used only to *find and compile* workflows (and, 
 
 | Path | Purpose |
 | --- | --- |
-| `apps/web` | Next.js app with three surfaces: the admin dashboard (`/`: Overview, Action Explorer, Discovery, Workflow Studio, Executions, Compute, Analytics, Integrations, API Playground, Permissions, Settings), the consumer app (`/app`: search, plain-language forms and results, confirmation before anything that changes something) a cost comparison against frontier-model agents (`/app#savings`), a business landing page with a live tally of usable websites (`/app/business`: self-serve API key, MCP and REST setup) and a searchable website directory (`/app/business/directory`) |
+| `apps/web` | Next.js app. The public landing page (`/`) shows a live tally of usable websites and the compute comparison against frontier models (OpenAI, Google, Anthropic, xAI, DeepSeek, Mistral); documentation is at `/app/docs`. Other surfaces: the admin dashboard (`/admin`: Overview, Action Explorer, Discovery, Workflow Studio, Executions, Compute, Analytics, Integrations, API Playground, Permissions, Settings), the consumer app (`/app`: search, plain-language forms and results, confirmation before anything that changes something) a business landing page with a live tally of usable websites (`/app/business`: self-serve API key, MCP and REST setup) and a searchable website directory (`/app/business/directory`) |
 | `apps/api` | Fastify REST API, OpenAPI/Swagger, auth, rate limiting, repair scheduling |
 | `apps/worker` | BullMQ consumers for discovery and benchmark jobs, heartbeats, graceful drain; benchmark CLI |
 | `packages/shared-types` | Zod schemas, enums, DTOs, workflow DSL, queue contracts |

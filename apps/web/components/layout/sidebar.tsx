@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export function BrandMark({ collapsed }: { collapsed?: boolean }) {
   return (
-    <Link href="/" className="flex min-w-0 items-center gap-2">
+    <Link href="/admin" className="flex min-w-0 items-center gap-2">
       <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
         <Zap className="size-3.5" strokeWidth={2.5} />
       </span>
