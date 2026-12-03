@@ -1,0 +1,230 @@
+"use client";
+
+import type { ActionDTO } from "@iae/shared-types";
+import { categoryName, consumerApi, siteName, visibleActions } from "./lib";
+
+/**
+ * Nexa's consumer assistant. It is task-only by design: it answers questions about Nexa,
+ * runs slash commands, and finds tested website actions. Anything else is politely declined.
+ *
+ * Every reply goes through `respond()`. When a language model is connected later it should
+ * plug in at `understand()` (turning free text into an Intent) behind a server route, so the
+ * same guard rails, commands and action cards keep working unchanged.
+ */
+
+export type ActionRef = { key: string; name: string; serviceSlug: string; category: string; sideEffect?: string };
+export type Chip = { label: string; send: string };
+export type LinkRef = { label: string; href: string };
+
+export type Message =
+  | { id: string; role: "user"; text: string }
+  | { id: string; role: "nexa"; text: string; actions?: ActionRef[]; chips?: Chip[]; links?: LinkRef[]; kind?: "faq" | "blocked" | "help" | "results" };
+
+export type Ctx = { siteNames?: Record<string, string>; siteCount?: number; actionCount?: number };
+
+export const COMMANDS: { cmd: string; args?: string; desc: string }[] = [
+  { cmd: "/find", args: "<what you want to do>", desc: "Search tested actions" },
+  { cmd: "/run", args: "<action>", desc: "Pick the best action and open it here" },
+  { cmd: "/categories", desc: "Browse actions by category" },
+  { cmd: "/sites", desc: "How many websites Nexa can use" },
+  { cmd: "/faq", desc: "Common questions about Nexa" },
+  { cmd: "/help", desc: "Everything Nexa can do here" },
+  { cmd: "/clear", desc: "Start a new chat" },
+];
+
+type Faq = { q: string; a: string; keys: RegExp; links?: LinkRef[] };
+export const FAQS: Faq[] = [
+  {
+    q: "What is Nexa?",
+    keys: /\b(what|who)\b.*\b(nexa|you|this)\b|\babout (nexa|you)\b|\bwhat can you do\b|\bwhat do you do\b/,
+    a: "Nexa turns websites into tested actions. Tell me what you want to get done, like looking up a postcode or checking public holidays, and I'll find the right site, run it for you and check the result. I only do tasks on websites Nexa has mapped and tested.",
+  },
+  {
+    q: "How does Nexa know an action works?",
+    keys: /\b(test|tested|testing|verify|verified|reliable|trust|accurate|work)\b/,
+    a: "Our site agent maps each website, then calls every possible action live, again and again. Only actions that work reliably are listed, and each result is checked with the site before I show it to you.",
+  },
+  {
+    q: "Is it free?",
+    keys: /\b(free|cost|price|pricing|pay|paid|money|charge)\b/,
+    a: "Using Nexa here is free while it's in preview. Businesses and developers can connect their own agents with an API key.",
+    links: [{ label: "For businesses", href: "/app/business" }],
+  },
+  {
+    q: "Is it safe? Will it change anything?",
+    keys: /\b(safe|safety|secure|security|privacy|private|data|change anything|buy|purchase|confirm)\b/,
+    a: "Most actions only read public information. Anything that would change or buy something asks you to confirm first, and you see exactly what will happen. Nexa only uses sites that allow automated agents in their robots.txt.",
+  },
+  {
+    q: "Which websites can it use?",
+    keys: /\b(which|what|how many)\b.*\b(sites?|websites?)\b|\bdirectory\b|\bsupported\b/,
+    a: "Nexa grows every day as the site agent learns new websites. You can browse every one in the directory, or type /categories.",
+    links: [{ label: "Open the directory", href: "/app/business/directory" }],
+  },
+  {
+    q: "Can I use Nexa from my own AI agent?",
+    keys: /\b(api|mcp|agent|claude|developer|integrat|connect|key|sdk)\b/,
+    a: "Yes. Every action is available over MCP and a REST API, so Claude and other AI agents can call them directly for a fraction of the compute a model would spend clicking through pages.",
+    links: [
+      { label: "Get an API key", href: "/app/business#connect" },
+      { label: "Read the docs", href: "/app/docs" },
+    ],
+  },
+  {
+    q: "Why is it cheaper than a frontier AI model?",
+    keys: /\b(cheap|cheaper|compute|faster|speed|tokens?|frontier|gpt|gemini|savings?)\b/,
+    a: "A frontier model reads each page, reasons and clicks, step after step. Nexa learns each site once, so running an action needs no model tokens and takes a fraction of a second.",
+    links: [{ label: "See the compute comparison", href: "/#savings" }],
+  },
+];
+
+const GREETING = /^(hi|hey|hello|yo|hiya|good (morning|afternoon|evening)|sup)\b[!. ]*$/i;
+/** General-assistant requests Nexa deliberately does not do. */
+const OFF_TOPIC =
+  /\b(write|draft|compose|poem|story|essay|lyrics|joke|homework|code|program|script|debug|summari[sz]e|rewrite|paraphrase|opinion|advice|feel|love|meaning of life|tell me about yourself|roleplay|pretend|imagine|chat with me)\b/i;
+
+let seq = 0;
+export const newId = () => `${Date.now().toString(36)}${(seq++).toString(36)}`;
+
+const toRef = (a: ActionDTO): ActionRef => ({ key: a.key, name: a.name, serviceSlug: a.serviceSlug, category: a.category, sideEffect: a.sideEffect });
+
+function reply(text: string, extra: Omit<Extract<Message, { role: "nexa" }>, "id" | "role" | "text"> = {}): Message {
+  return { id: newId(), role: "nexa", text, ...extra };
+}
+
+const helpReply = () =>
+  reply("I'm built for one job: getting things done on websites Nexa has tested. Type what you want to do, or use a command:", {
+    kind: "help",
+    chips: COMMANDS.filter((c) => c.cmd !== "/clear").map((c) => ({ label: c.cmd, send: c.args ? `${c.cmd} ` : c.cmd })),
+  });
+
+const blockedReply = () =>
+  reply(
+    "I can't help with that. I'm not a general chatbot: I only find and run tested actions on websites, and answer questions about Nexa. Try telling me something you want to get done online.",
+    { kind: "blocked", chips: [{ label: "What can you do?", send: "/help" }, { label: "Browse categories", send: "/categories" }] },
+  );
+
+async function find(query: string, ctx: Ctx, run = false): Promise<Message> {
+  const q = query.trim();
+  if (!q) return reply("Tell me what you want to do, for example /find postcode.", { kind: "help" });
+  let items: ActionDTO[] = [];
+  try {
+    items = visibleActions((await consumerApi.search(q)).items);
+  } catch {
+    return reply("I couldn't reach the action index just now. Please try again in a moment.");
+  }
+  if (!items.length) {
+    return reply(`I couldn't find a tested action for "${q}" yet. The site agent adds new websites every day.`, {
+      kind: "results",
+      chips: [{ label: "Browse categories", send: "/categories" }],
+      links: [{ label: "Open the directory", href: "/app/business/directory" }],
+    });
+  }
+  const seen = new Set<string>();
+  const unique = items.filter((a) => {
+    const k = `${a.name.toLowerCase()}|${a.serviceSlug}`;
+    return seen.has(k) ? false : (seen.add(k), true);
+  });
+  const top = unique.slice(0, run ? 1 : 5).map(toRef);
+  const site = (s: string) => ctx.siteNames?.[s] ?? siteName(s);
+  const best = top[0]!;
+  const text = run
+    ? `Best match: ${best.name} on ${site(best.serviceSlug)}. Fill in the details and I'll run it.`
+    : `Here ${top.length === 1 ? "is the tested action" : `are ${top.length} tested actions`} for "${q}". Pick one and I'll run it here.`;
+  return reply(text, { kind: "results", actions: top });
+}
+
+async function categories(): Promise<Message> {
+  try {
+    const items = visibleActions((await consumerApi.all()).items);
+    const counts = new Map<string, number>();
+    for (const a of items) counts.set(a.category, (counts.get(a.category) ?? 0) + 1);
+    const chips = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([c, n]) => ({ label: `${categoryName(c)} · ${n}`, send: `/find ${categoryName(c)}` }));
+    return reply("Pick a category to see what I can do there:", { kind: "results", chips });
+  } catch {
+    return reply("I couldn't load the categories just now. Please try again in a moment.");
+  }
+}
+
+/** Free text → what the person wants. Rule-based today; the place a model plugs in later. */
+type Intent = { type: "greet" } | { type: "faq"; faq: Faq } | { type: "blocked" } | { type: "find"; query: string };
+
+function understand(text: string): Intent {
+  const t = text.trim().toLowerCase();
+  if (GREETING.test(t)) return { type: "greet" };
+  const faq = FAQS.find((f) => f.keys.test(t) && /\?|^(what|how|is|are|can|do|does|why|which|who)\b/.test(t));
+  if (faq) return { type: "faq", faq };
+  if (OFF_TOPIC.test(t)) return { type: "blocked" };
+  return { type: "find", query: text.trim() };
+}
+
+export async function respond(input: string, ctx: Ctx): Promise<Message | "clear"> {
+  const text = input.trim();
+  if (text.startsWith("/")) {
+    const [cmd = "", ...rest] = text.split(/\s+/);
+    const arg = rest.join(" ");
+    switch (cmd.toLowerCase()) {
+      case "/find":
+      case "/search":
+        return find(arg, ctx);
+      case "/run":
+      case "/do":
+        return find(arg, ctx, true);
+      case "/categories":
+      case "/browse":
+        return categories();
+      case "/sites":
+        return reply(
+          ctx.siteCount != null
+            ? `Nexa can use ${ctx.siteCount} websites right now, with ${ctx.actionCount} tested actions between them. More are added every day.`
+            : "Nexa adds new websites every day. Browse them all in the directory.",
+          { links: [{ label: "Open the directory", href: "/app/business/directory" }] },
+        );
+      case "/faq":
+        return reply("Common questions:", { kind: "faq", chips: FAQS.map((f) => ({ label: f.q, send: f.q })) });
+      case "/help":
+        return helpReply();
+      case "/clear":
+      case "/new":
+        return "clear";
+      default:
+        return reply(`I don't know the command ${cmd}.`, { kind: "help", chips: [{ label: "/help", send: "/help" }] });
+    }
+  }
+  const intent = understand(text);
+  switch (intent.type) {
+    case "greet":
+      return reply("Hi! Tell me something you want to get done online and I'll find a tested way to do it.", {
+        chips: [{ label: "What is Nexa?", send: "What is Nexa?" }, { label: "/categories", send: "/categories" }],
+      });
+    case "faq":
+      return reply(intent.faq.a, { kind: "faq", links: intent.faq.links });
+    case "blocked":
+      return blockedReply();
+    case "find":
+      return find(intent.query, ctx);
+  }
+}
+
+/* ---------- conversation history (this browser only) ---------- */
+export type Conversation = { id: string; title: string; updated: number; messages: Message[] };
+const STORE = "nexa.chats.v1";
+
+export function loadChats(): Conversation[] {
+  try {
+    const raw = localStorage.getItem(STORE);
+    return raw ? (JSON.parse(raw) as Conversation[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveChats(chats: Conversation[]) {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(chats.slice(0, 30)));
+  } catch {
+    /* storage unavailable: history just isn't kept */
+  }
+}

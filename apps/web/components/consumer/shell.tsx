@@ -28,6 +28,15 @@ export function ConsumerShell({ children, wide = false }: { children: ReactNode;
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // The assistant at /app brings its own sidebar, so it gets only the sky.
+  if (pathname === "/app")
+    return (
+      <div className="c c-bare">
+        <div className="c-sky" aria-hidden />
+        {children}
+      </div>
+    );
+
   return (
     <div className="c">
       <div className="c-sky" aria-hidden />
