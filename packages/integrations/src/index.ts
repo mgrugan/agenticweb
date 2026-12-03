@@ -6,3 +6,4 @@ export * from "./browser/session.js";
 export * from "./browser/inspect.js";
 export * from "./extensions.js";
 export * from "./mcp/server.js";
+export * from "./rest/spec-source.js";

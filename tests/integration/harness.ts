@@ -37,6 +37,7 @@ export async function infraAvailable(): Promise<boolean> {
 
 export async function startHarness() {
   process.env.CREDENTIAL_ENCRYPTION_KEY ??= randomBytes(32).toString("hex");
+  process.env.SKIP_SKILLS = "true"; // tests use only the built-in test services
   const dbName = TEST_DB_URL.split("/").pop()!.split("?")[0]!;
   const admin = postgres(TEST_DB_URL.replace(/\/[^/]+$/, "/postgres"), { max: 1, onnotice: () => undefined });
   await admin.unsafe(`drop database if exists ${dbName} with (force)`);

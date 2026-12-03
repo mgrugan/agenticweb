@@ -81,7 +81,7 @@ export class DrizzleDiscoveryStore implements DiscoveryStore {
   }
 
   async spentTodayUsd(orgId: string): Promise<number> {
-    const [r] = (await this.db.execute(sql`select coalesce(sum(amount_usd), 0) as s from cost_records where org_id = ${orgId} and category = 'discovery' and created_at >= date_trunc('day', now())`)) as unknown as [{ s: number }];
+    const [r] = (await this.db.execute(sql`select coalesce(sum(amount_usd), 0) as s from cost_records where org_id = ${orgId} and category = 'discovery' and provenance = 'live' and created_at >= date_trunc('day', now())`)) as unknown as [{ s: number }];
     return Number(r.s);
   }
 

@@ -3,6 +3,7 @@ import { createDb, createRuntime, runMigrations, startJobWorkers } from "@iae/da
 import { buildTestServices } from "@iae/test-services";
 import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
+import { queueSkillDiscovery } from "./skills.js";
 
 const config = loadConfig();
 if (config.RUN_MIGRATIONS_ON_START) await runMigrations(config.DATABASE_URL);
@@ -17,7 +18,7 @@ if (config.EMBED_TEST_SERVICES) {
 }
 
 const { db, close } = createDb(config.DATABASE_URL);
-const { app } = await buildApp({ db, config });
+const { app, ctx } = await buildApp({ db, config });
 
 // Optional: in-process worker for single-instance deployments (same code as apps/worker).
 let workers: { close: () => Promise<void> } | null = null;
@@ -53,3 +54,8 @@ process.on("SIGINT", () => void shutdown("SIGINT"));
 process.on("SIGTERM", () => void shutdown("SIGTERM"));
 
 await app.listen({ host: config.API_HOST, port: config.API_PORT });
+
+// Verify and publish newly learned sites from the skill library (no-op when all are published).
+if (process.env.SKILLS_AUTODISCOVER !== "false") {
+  queueSkillDiscovery(ctx, (msg, extra) => app.log.info(extra ?? {}, msg)).catch((e: unknown) => app.log.warn({ err: e }, "skill discovery not queued"));
+}

@@ -52,3 +52,28 @@ export function rateLimited(bucket: string, limit: number, windowMs: number): bo
 export function clientIp(req: Request): string {
   return (req.headers.get("x-forwarded-for") ?? "").split(",")[0]!.trim() || "unknown";
 }
+
+/**
+ * Public passthrough to the API on this site's own domain (for companies: REST, MCP, docs).
+ * Forwards only the caller's own credentials. Never adds a key.
+ */
+export async function passthrough(req: Request, path: string): Promise<Response> {
+  const url = new URL(req.url);
+  const headers: Record<string, string> = {};
+  for (const h of ["authorization", "x-api-key", "content-type", "accept", "idempotency-key", "mcp-protocol-version"]) {
+    const v = req.headers.get(h);
+    if (v) headers[h] = v;
+  }
+  const body = req.method === "GET" || req.method === "HEAD" ? undefined : await req.text();
+  try {
+    const res = await fetch(`${API_URL}${path}${url.search}`, { method: req.method, headers, body, cache: "no-store", signal: AbortSignal.timeout(60_000) });
+    const out = new Headers();
+    for (const h of ["content-type", "cache-control", "x-request-id", "x-ratelimit-remaining", "retry-after", "mcp-session-id"]) {
+      const v = res.headers.get(h);
+      if (v) out.set(h, v);
+    }
+    return new Response(res.body, { status: res.status, headers: out });
+  } catch {
+    return jsonError(502, "The API is unavailable right now. Please try again shortly.");
+  }
+}

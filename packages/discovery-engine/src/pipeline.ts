@@ -11,6 +11,7 @@ import {
   type NetworkPolicy,
 } from "@iae/policy-engine";
 import {
+  isSkillSpec,
   inspectForms,
   RestConnector,
   StaticConnectorResolver,
@@ -125,7 +126,8 @@ export async function runDiscoveryJob(jobId: string, deps: DiscoveryDeps): Promi
     const targetType = cfg.target?.type ?? service.targetType;
     const targetUrl = cfg.target?.url ?? (targetType === "website" ? service.baseUrl : service.specUrl);
     if (!targetUrl) throw new Error("no discovery target URL configured");
-    for (const u of [targetUrl, service.baseUrl]) {
+    // `skill:<slug>` descriptions are read from the repository's skill library, not the network.
+    for (const u of [targetUrl, service.baseUrl].filter((u) => !isSkillSpec(u))) {
       const check = await checkUrl(u, policy);
       if (!check.allowed) throw new Error(`network policy rejected ${u}: ${check.reason}`);
     }

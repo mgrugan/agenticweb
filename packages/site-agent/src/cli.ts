@@ -1,0 +1,224 @@
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { learnSite, type Outcome } from "./agent.js";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { mapSite } from "./crawl.js";
+import { specFromOpenSearch } from "./opensearch.js";
+import { mapLimit } from "./http.js";
+import { apisGuruCandidates, slugFor } from "./scout.js";
+import { readIndex, writeIndex } from "./skill.js";
+
+/**
+ * Site agent CLI
+ *   pnpm agent scout [--limit N] [--concurrency C] [--match text]   find open-API sites, test them, write skills
+ *   pnpm agent map <url> [--pages N]                                 map one website (robots, pages, forms, API docs)
+ *   pnpm agent learn <spec-url> [--slug s] [--homepage url]          learn one site from its API description
+ *   pnpm agent crawl [--max-sites N] [--concurrency C]               crawl the web from seeds/sites.txt, following links to new sites
+ * Output: skills/ at the repository root (override with --out).
+ */
+const args = process.argv.slice(2);
+const cmd = args[0];
+const flag = (n: string, d?: string) => (args.indexOf(`--${n}`) >= 0 ? args[args.indexOf(`--${n}`) + 1] : d);
+
+function repoRoot(): string {
+  let d = process.cwd();
+  for (let i = 0; i < 6; i++) {
+    if (existsSync(join(d, "pnpm-workspace.yaml"))) return d;
+    d = dirname(d);
+  }
+  return process.cwd();
+}
+const outDir = resolve(flag("out") ?? join(repoRoot(), "skills"));
+
+function log(o: Outcome, i: number, n: number) {
+  const tag = o.status === "learned" ? `\x1b[32mlearned ${o.actions}\x1b[0m` : `\x1b[2mskipped\x1b[0m`;
+  console.log(`[${i + 1}/${n}] ${o.slug.padEnd(40)} ${tag}${o.status === "skipped" ? `  ${o.reason}` : ""}`);
+}
+
+async function main() {
+  if (cmd === "map") {
+    const url = args[1];
+    if (!url) throw new Error("usage: map <url>");
+    console.log(JSON.stringify(await mapSite(url, { maxPages: Number(flag("pages", "10")) }), null, 2));
+    return;
+  }
+
+  if (cmd === "learn") {
+    const specUrl = args[1];
+    if (!specUrl) throw new Error("usage: learn <spec-url>");
+    const slug = flag("slug") ?? slugFor(new URL(specUrl).hostname);
+    const o = await learnSite({ slug, specUrl, categories: (flag("categories") ?? "").split(",").filter(Boolean), homepage: flag("homepage") ?? new URL(specUrl).origin, source: "site" }, outDir);
+    log(o, 0, 1);
+    if (o.status === "learned") writeIndex(outDir, [...readIndex(outDir), o.entry]);
+    return;
+  }
+
+  if (cmd === "scout") {
+    const started = Date.now();
+    const match = flag("match")?.toLowerCase();
+    let candidates = await apisGuruCandidates();
+    if (match) candidates = candidates.filter((c) => c.slug.includes(match) || c.title.toLowerCase().includes(match));
+    const limit = Number(flag("limit", "100000"));
+    candidates = candidates.slice(0, limit);
+    console.log(`scouting ${candidates.length} candidate sites → ${outDir}`);
+    mkdirSync(outDir, { recursive: true });
+    const index = readIndex(outDir);
+    const outcomes = await mapLimit(candidates, Number(flag("concurrency", "24")), async (c, i) => {
+      const o = await learnSite({ slug: c.slug, specUrl: c.specUrl, categories: c.categories, homepage: c.homepage, source: "apis.guru" }, outDir).catch(
+        (e: Error): Outcome => ({ status: "skipped", slug: c.slug, reason: `agent error: ${e.message.slice(0, 100)}` }),
+      );
+      log(o, i, candidates.length);
+      if (o.status === "learned") {
+        index.push(o.entry);
+        writeIndex(outDir, index); // keep progress if interrupted
+      }
+      return o;
+    });
+    writeIndex(outDir, index);
+    const learned = outcomes.filter((o) => o.status === "learned");
+    const reasons: Record<string, number> = {};
+    for (const o of outcomes) if (o.status === "skipped") {
+      const r = o.reason.replace(/\(.*?\)|HTTP \d+|[`'"].*?[`'"]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+      reasons[r] = (reasons[r] ?? 0) + 1;
+    }
+    const report = {
+      finishedAt: new Date().toISOString(),
+      minutes: Math.round((Date.now() - started) / 6000) / 10,
+      candidates: candidates.length,
+      sitesLearned: learned.length,
+      actionsLearned: learned.reduce((s, o) => s + (o.status === "learned" ? o.actions : 0), 0),
+      skippedBecause: Object.fromEntries(Object.entries(reasons).sort((a, b) => b[1] - a[1]).slice(0, 25)),
+    };
+    writeFileSync(join(outDir, "_last-run.json"), `${JSON.stringify(report, null, 2)}\n`);
+    console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  if (cmd === "crawl") {
+    const started = Date.now();
+    const maxSites = Number(flag("max-sites", "400"));
+    const seedFile = flag("seeds") ?? join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "sites.txt");
+    const seeds = readFileSync(seedFile, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+    // Skip giant platforms: their robots.txt and terms don't allow automated agents, and they rarely publish keyless APIs.
+    const SKIP = /(facebook|twitter|x\.com|instagram|linkedin|youtube|google|tiktok|pinterest|amazon|apple\.com|microsoft|cloudflare|doubleclick|addthis|sharethis|gravatar|gstatic|w3\.org|schema\.org|creativecommons)/i;
+    const frontier: string[] = [];
+    const seen = new Set<string>();
+    const push = (u: string) => {
+      try {
+        const o = new URL(u).origin;
+        if (!seen.has(o) && !SKIP.test(o) && seen.size < maxSites) {
+          seen.add(o);
+          frontier.push(o);
+        }
+      } catch {
+        /* ignore */
+      }
+    };
+    seeds.forEach(push);
+    mkdirSync(outDir, { recursive: true });
+    const index = readIndex(outDir);
+    const known = new Set(index.map((e) => e.slug));
+    const stats = { sitesMapped: 0, specsFound: 0, openSearchFound: 0, sitesLearned: 0, actionsLearned: 0 };
+    let cursor = 0;
+    let active = 0;
+    const worker = async () => {
+      for (;;) {
+        if (cursor >= frontier.length) {
+          if (active === 0) return; // nothing queued and nobody can add more
+          await new Promise((r) => setTimeout(r, 300));
+          continue;
+        }
+        const origin = frontier[cursor++]!;
+        active++;
+        try {
+          await visit(origin);
+        } finally {
+          active--;
+        }
+      }
+    };
+    const visit = async (origin: string) => {
+      {
+        let map;
+        try {
+          map = await mapSite(origin, { maxPages: 4 });
+        } catch {
+          return;
+        }
+        stats.sitesMapped++;
+        map.external.forEach(push);
+        const jobs: Array<Parameters<typeof learnSite>[0]> = [];
+        for (const specUrl of map.apiSpecs.slice(0, 3)) {
+          stats.specsFound++;
+          jobs.push({ slug: slugFor(new URL(specUrl).hostname + (map.apiSpecs.length > 1 ? `-${new URL(specUrl).pathname}` : "")), specUrl, categories: [], homepage: origin, source: "site" });
+        }
+        for (const osd of map.openSearch.slice(0, 1)) {
+          const spec = await specFromOpenSearch(osd).catch(() => null);
+          if (!spec) continue;
+          stats.openSearchFound++;
+          jobs.push({ slug: slugFor(`${new URL(origin).hostname}-search`), specUrl: osd, prebuilt: spec, categories: ["search"], homepage: origin, source: "site" });
+        }
+        for (const job of jobs) {
+          if (known.has(job.slug)) continue;
+          known.add(job.slug);
+          const o = await learnSite(job, outDir).catch((e: Error): Outcome => ({ status: "skipped", slug: job.slug, reason: e.message }));
+          log(o, stats.sitesMapped - 1, frontier.length);
+          if (o.status === "learned") {
+            stats.sitesLearned++;
+            stats.actionsLearned += o.actions;
+            index.push(o.entry);
+            writeIndex(outDir, index);
+          }
+        }
+        if (stats.sitesMapped % 25 === 0) console.log(`  mapped ${stats.sitesMapped} sites, frontier ${frontier.length}, learned ${stats.sitesLearned}`);
+      }
+    };
+    await Promise.all(Array.from({ length: Number(flag("concurrency", "32")) }, worker));
+    writeIndex(outDir, index);
+    const report = { finishedAt: new Date().toISOString(), minutes: Math.round((Date.now() - started) / 6000) / 10, ...stats, frontier: frontier.length };
+    writeFileSync(join(outDir, "_last-crawl.json"), `${JSON.stringify(report, null, 2)}\n`);
+    console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  if (cmd === "reindex") {
+    const { readdirSync, rmSync } = await import("node:fs");
+    const { PLACEHOLDER_HOST, LOW_VALUE_PATH } = await import("./learn.js");
+    const entries = [];
+    let pruned = 0;
+    for (const d of readdirSync(outDir, { withFileTypes: true })) {
+      const p = join(outDir, d.name, "skill.json");
+      if (!d.isDirectory() || !existsSync(p)) continue;
+      const m = JSON.parse(readFileSync(p, "utf8")) as import("./skill.js").SkillManifest;
+      // Apply the current quality rules to skills learned by older agent versions.
+      const keep = m.actions.filter((a) => !LOW_VALUE_PATH.test(a.path));
+      const bad = !keep.length || PLACEHOLDER_HOST.test(new URL(m.apiBase).hostname) || /-ghes-/.test(m.slug);
+      if (bad) {
+        rmSync(join(outDir, d.name), { recursive: true, force: true });
+        pruned++;
+        continue;
+      }
+      if (keep.length !== m.actions.length) {
+        const specPath = join(outDir, d.name, "openapi.json");
+        const spec = JSON.parse(readFileSync(specPath, "utf8")) as { paths: Record<string, unknown> };
+        for (const path of Object.keys(spec.paths)) if (LOW_VALUE_PATH.test(path)) delete spec.paths[path];
+        writeFileSync(specPath, `${JSON.stringify(spec, null, 2)}\n`);
+        m.actions = keep;
+        writeFileSync(p, `${JSON.stringify(m, null, 2)}\n`);
+      }
+      entries.push({ slug: m.slug, name: m.name, category: m.category, homepage: m.homepage, apiBase: m.apiBase, actions: m.actions.length, generatedAt: m.generatedAt });
+    }
+    writeIndex(outDir, entries);
+    if (pruned) console.log(`removed ${pruned} skills that no longer meet the quality rules`);
+    console.log(`indexed ${entries.length} skills, ${entries.reduce((s, e) => s + e.actions, 0)} actions`);
+    return;
+  }
+
+  console.log("usage: scout | crawl | map <url> | learn <spec-url> | reindex");
+}
+
+main().catch((e: unknown) => {
+  console.error(e);
+  process.exit(1);
+});

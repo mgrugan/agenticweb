@@ -41,6 +41,8 @@ It is not a chatbot. Models are used only to *find and compile* workflows (and, 
 | `packages/model-provider` | Provider interface; Anthropic provider (structured outputs) and deterministic dev provider; pricing; usage metering |
 | `packages/integrations` | Connector interface, REST/OpenAPI connector + cache, sandboxed browser, MCP server, protocol extension interfaces |
 | `packages/sdk` | Typed TypeScript client (`IAEClient`) |
+| `packages/site-agent` | The $0 site agent: finds agent-friendly sites, maps them, tests their actions live and writes skill files (`pnpm agent …`) |
+| `skills/` | The skill library the agent wrote: one folder per site (`openapi.json`, `skill.json`, `SKILL.md`) plus `index.json` and the last run reports |
 | `fixtures/test-services` | Five deterministic test services (commerce, calendar, documents, travel, subscriptions) with fault injection and a v1→v2 API change |
 | `tests/unit`, `tests/integration` | Vitest suites |
 | `scripts/demo.ts` | The end-to-end MVP demo, driven through the SDK |
@@ -118,6 +120,40 @@ docker compose up --scale worker=4
 ```
 
 `migrate` runs migrations and the seed once; `api` and `worker` wait for it. The worker image is based on the Playwright image so the sandboxed browser works.
+
+## The site agent and skill library
+
+The site agent finds websites that allow automated agents, maps them, works out which actions are possible, tests each action live and saves what it learned as a skill file. It needs no AI model and no paid service: the whole loop is rule-based and costs $0.
+
+```
+pnpm agent scout                 # read the public APIs.guru directory, learn every site that allows it
+pnpm agent crawl --max-sites 600 # crawl the web from packages/site-agent/seeds/sites.txt, following links to new sites
+pnpm agent map https://example.org        # map one site: robots.txt, pages, forms, search, published API docs
+pnpm agent learn https://site/openapi.json
+pnpm agent reindex               # apply the current quality rules and rebuild skills/index.json
+```
+
+For each site it:
+
+1. **Finds** a machine-readable description: an OpenAPI or Swagger document, an AI plugin manifest, or an OpenSearch search box.
+2. **Maps** the site: robots.txt (RFC 9309), a small breadth-first crawl, forms, search and links to other sites.
+3. **Plans** the actions: it keeps read-only operations that need no account and no guessed record IDs. It drops housekeeping endpoints and template hosts.
+4. **Tests** each action live: three calls, each of which must return 200 with a stable JSON shape and no error.
+5. **Writes** `skills/<slug>/`. When the API starts it registers every skill (`specUrl: skill:<slug>`) and queues discovery. Every action is re-validated (5 live samples, Wilson lower bound ≥ 0.5) before it reaches the consumer app, the REST API or MCP.
+
+It is polite by design. It sends one request at a time per host, waits at least a second between requests (longer if `Crawl-delay` asks), obeys robots.txt and identifies itself as `ActionEngineBot/0.1`. It only ever calls GET. It does not evade bot protection: no stealth browsers, CAPTCHA solving or IP rotation. Big platforms that block agents (Amazon, Expedia, social networks) are skipped.
+
+Latest run (see `skills/_last-run.json` and `skills/_last-crawl.json`):
+
+| | Checked | Learned |
+| --- | --- | --- |
+| APIs.guru directory | 1,089 APIs | 58 sites, 153 actions |
+| Web crawl | 600 sites mapped, 24 API descriptions and 230 search boxes found | 8 sites, 29 actions |
+| After quality rules | | **54 sites, 154 actions** in `skills/index.json` |
+
+Most sites are skipped for honest reasons: 444 need an account or key, 148 are disallowed by robots.txt, 114 have no read operations, and 65 have no usable server address. Supporting sites that need a login (with the user's own credentials) is the next step.
+
+Set `SKILLS_AUTODISCOVER=false` to stop the API from queuing skill discovery at startup, and `SKIP_SKILLS=true` to stop the seed from registering skills.
 
 ## The MVP flow
 

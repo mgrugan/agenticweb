@@ -2,6 +2,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { apiKeyFromSecret, resolveTestServicesUrl } from "./deploy-env.js";
 import { createDb, type Database } from "./client.js";
 import { createApiKey } from "./queries/admin.js";
+import { syncSkills } from "./skills.js";
 import { actions, agents, organizations, permissions, services, users, workflowVersions, executions } from "./schema.js";
 import { CredentialVault } from "./vault.js";
 
@@ -79,6 +80,8 @@ export async function seed(db: Database, opts: { testServicesUrl?: string; sandb
       { orgId, agentId: null, actionPattern: "travel.flights.book", effect: "require_approval", environment: "any" },
     ]);
   }
+  // Real sites learned by the site agent (skills/ in the repository).
+  if (process.env.SKIP_SKILLS !== "true") await syncSkills(db, orgId);
   return { orgId, adminKey, agentKey, agentId: agent!.id, serviceIds };
 }
 

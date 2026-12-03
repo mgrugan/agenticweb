@@ -4,7 +4,7 @@ import type { ActionDTO } from "@iae/shared-types";
 import { ChevronRight, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { categoryName, consumerApi, siteName } from "@/components/consumer/lib";
+import { categoryName, consumerApi, siteName, visibleActions } from "@/components/consumer/lib";
 
 export default function ConsumerHome() {
   const [all, setAll] = useState<ActionDTO[] | null>(null);
@@ -13,7 +13,7 @@ export default function ConsumerHome() {
   const [results, setResults] = useState<ActionDTO[] | null>(null);
 
   useEffect(() => {
-    consumerApi.all().then((r) => setAll(r.items), (e: Error) => setError(e.message));
+    consumerApi.all().then((r) => setAll(visibleActions(r.items)), (e: Error) => setError(e.message));
   }, []);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export default function ConsumerHome() {
     if (!q) return setResults(null);
     const t = setTimeout(() => {
       consumerApi.search(q).then(
-        (r) => setResults(r.items),
+        (r) => setResults(visibleActions(r.items)),
         () => setResults([]),
       );
     }, 250);

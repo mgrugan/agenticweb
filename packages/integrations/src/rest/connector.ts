@@ -2,6 +2,7 @@ import { guardedFetch, PolicyViolationError, type NetworkPolicy } from "@iae/pol
 import { validateSchemaLite } from "@iae/shared-types";
 import { ConnectorError, type Connector, type ConnectorOperation, type ConnectorResponse, type InvokeContext } from "../connector.js";
 import { parseOpenApi } from "./openapi.js";
+import { isSkillSpec, loadSkillSpec } from "./spec-source.js";
 
 export interface RestConnectorOptions {
   id: string;
@@ -13,6 +14,9 @@ export interface RestConnectorOptions {
   /** Returns headers carrying credentials. Resolved server-side from the encrypted vault. */
   credentialHeaders?: () => Promise<Record<string, string>>;
 }
+
+/** Sent to every site we call, so operators can identify (and block) us. */
+export const USER_AGENT = "ActionEngineBot/0.1 (automated agent; respects robots.txt)";
 
 /** Functional REST/OpenAPI connector with SSRF-guarded transport. */
 export class RestConnector implements Connector {
@@ -26,6 +30,7 @@ export class RestConnector implements Connector {
   }
 
   static async fromSpecUrl(opts: Omit<RestConnectorOptions, "operations" | "spec"> & { specUrl: string; timeoutMs?: number }): Promise<RestConnector> {
+    if (isSkillSpec(opts.specUrl)) return new RestConnector({ ...opts, spec: loadSkillSpec(opts.specUrl) });
     const res = await guardedFetch(opts.specUrl, opts.policy, { timeoutMs: opts.timeoutMs ?? 10_000, headers: await (opts.credentialHeaders?.() ?? Promise.resolve({})) });
     if (res.status !== 200) throw new ConnectorError(`spec fetch failed with status ${res.status}`, "transport");
     return new RestConnector({ ...opts, spec: res.body });
@@ -40,7 +45,7 @@ export class RestConnector implements Connector {
     if (!op) throw new ConnectorError(`operation ${operationId} not found on ${this.id}`, "not_found");
     let path = op.path;
     const query = new URLSearchParams();
-    const headers: Record<string, string> = { accept: "application/json" };
+    const headers: Record<string, string> = { accept: "application/json", "user-agent": USER_AGENT };
     let body: unknown;
     for (const p of op.parameters) {
       const v = args[p.name];

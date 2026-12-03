@@ -1,0 +1,410 @@
+{
+  "slug": "crates-io",
+  "name": "crates.io",
+  "description": "__Experimental API documentation for the [crates.io](https://crates.io/) package registry.__ This document describes the API used by the crates.io website, cargo client, and other third-party tools to interact with the crates.io registry. Before using this API, please read the [crates.io data access policy](https://crates.io/data-access) and ensure that your use of the API complies with the policy. __The API is under active development and may change at any time__, though we will try to avoid breaking changes where possible. Some parts of the API follow the \"Registry Web API\" spec documented a",
+  "category": "web",
+  "homepage": "https://crates.io",
+  "apiBase": "https://crates.io",
+  "source": {
+    "kind": "site",
+    "url": "https://crates.io/api/openapi.json"
+  },
+  "robots": "1 rules apply",
+  "map": {
+    "origin": "https://crates.io",
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "title": "crates.io: Rust Package Registry",
+        "links": 1
+      }
+    ],
+    "forms": [],
+    "openSearch": [
+      "https://crates.io/opensearch.xml"
+    ],
+    "apiSpecs": [
+      "https://crates.io/api/openapi.json"
+    ],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "web.crates_categories.list",
+      "name": "List all categories",
+      "description": "List all categories.",
+      "method": "GET",
+      "path": "/api/v1/categories",
+      "operationId": "list_categories",
+      "inputs": [
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The sort order of the categories.\n\nValid values: `alpha`, and `crates`.\n\nDefaults to `alpha`."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page number to request.\n\nThis parameter is mutually exclusive with `seek` and not supported for\nall requests."
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to request per page."
+        },
+        {
+          "name": "seek",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The seek key to request.\n\nThis parameter is mutually exclusive with `page` and not supported for\nall requests.\n\nThe seek key can usually be found in the `meta.next_page` field of\npaginated responses."
+        }
+      ],
+      "testedWith": {
+        "per_page": 5
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 1042,
+          "bytes": 1460
+        },
+        {
+          "status": 200,
+          "latencyMs": 1072,
+          "bytes": 1460
+        },
+        {
+          "status": 200,
+          "latencyMs": 1114,
+          "bytes": 1460
+        }
+      ],
+      "responseShape": "{categories:[{…}],meta:{total:number}}"
+    },
+    {
+      "key": "web.crates_categories2.list",
+      "name": "List all available category slugs",
+      "description": "List all available category slugs.",
+      "method": "GET",
+      "path": "/api/v1/category_slugs",
+      "operationId": "list_category_slugs",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 1107,
+          "bytes": 16588
+        },
+        {
+          "status": 200,
+          "latencyMs": 1188,
+          "bytes": 16588
+        },
+        {
+          "status": 200,
+          "latencyMs": 1063,
+          "bytes": 16588
+        }
+      ],
+      "responseShape": "{category_slugs:[{…}]}"
+    },
+    {
+      "key": "web.crates_crates.search",
+      "name": "Returns a list of crates",
+      "description": "Called in a variety of scenarios in the front end, including: - Alphabetical listing of crates - List of crates under a specific owner - Listing a user's followed crates When sorting by relevance, only the first 1000 results can be accessed, even though `meta.total` may report a higher number of matching crates.",
+      "method": "GET",
+      "path": "/api/v1/crates",
+      "operationId": "list_crates",
+      "inputs": [
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The sort order of the crates.\n\nValid values: `alphabetical`, `relevance`, `downloads`,\n`recent-downloads`, `recent-updates`, `new`.\n\nDefaults to `relevance` if `q` is set, otherwise `alphabetical`."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A search query string."
+        },
+        {
+          "name": "include_yanked",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Set to `yes` to include yanked crates."
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If set, only return crates that belong to this category, or one\nof its subcategories."
+        },
+        {
+          "name": "all_keywords",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If set, only return crates matching all the given keywords.\n\nThis parameter expects a space-separated list of keywords."
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If set, only return crates matching the given keyword\n(ignored if `all_keywords` is set)."
+        },
+        {
+          "name": "letter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If set, only return crates with names that start with the given letter\n(ignored if `all_keywords` or `keyword` are set)."
+        },
+        {
+          "name": "user_id",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "If set, only crates owned by the given crates.io user ID are returned\n(ignored if `all_keywords`, `keyword`, or `letter` are set)."
+        },
+        {
+          "name": "team_id",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "If set, only crates owned by the given crates.io team ID are returned\n(ignored if `all_keywords`, `keyword`, `letter`, or `user_id` are set)."
+        },
+        {
+          "name": "following",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If set, only crates owned by users the current user follows are returned\n(ignored if `all_keywords`, `keyword`, `letter`, `user_id`,\nor `team_id` are set).\n\nThe exact value of this parameter is ignored, but it must not be empty."
+        },
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "If set, only crates with the specified names are returned (ignored\nif `all_keywords`, `keyword`, `letter`, `user_id`, `team_id`,\nor `following` are set)."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page number to request.\n\nThis parameter is mutually exclusive with `seek` and not supported for\nall requests."
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to request per page."
+        },
+        {
+          "name": "seek",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The seek key to request.\n\nThis parameter is mutually exclusive with `page` and not supported for\nall requests.\n\nThe seek key can usually be found in the `meta.next_page` field of\npaginated responses."
+        }
+      ],
+      "testedWith": {
+        "per_page": 5
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 1194,
+          "bytes": 4679
+        },
+        {
+          "status": 200,
+          "latencyMs": 1206,
+          "bytes": 4679
+        },
+        {
+          "status": 200,
+          "latencyMs": 308,
+          "bytes": 4679
+        }
+      ],
+      "responseShape": "{crates:[{…}],meta:{next_page:string,prev_page:object,total:number}}"
+    },
+    {
+      "key": "web.crates_keywords.list",
+      "name": "List all keywords",
+      "description": "List all keywords.",
+      "method": "GET",
+      "path": "/api/v1/keywords",
+      "operationId": "list_keywords",
+      "inputs": [
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The sort order of the keywords.\n\nValid values: `alpha`, and `crates`.\n\nDefaults to `alpha`."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page number to request.\n\nThis parameter is mutually exclusive with `seek` and not supported for\nall requests."
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to request per page."
+        },
+        {
+          "name": "seek",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The seek key to request.\n\nThis parameter is mutually exclusive with `page` and not supported for\nall requests.\n\nThe seek key can usually be found in the `meta.next_page` field of\npaginated responses."
+        }
+      ],
+      "testedWith": {
+        "per_page": 5
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 1110,
+          "bytes": 482
+        },
+        {
+          "status": 200,
+          "latencyMs": 64,
+          "bytes": 482
+        },
+        {
+          "status": 200,
+          "latencyMs": 1035,
+          "bytes": 482
+        }
+      ],
+      "responseShape": "{keywords:[{…}],meta:{total:number}}"
+    },
+    {
+      "key": "web.crates_other.get",
+      "name": "Get crates.io metadata",
+      "description": "Returns the current deployed commit SHA1 (or `unknown`), and whether the system is in read-only mode.",
+      "method": "GET",
+      "path": "/api/v1/site_metadata",
+      "operationId": "get_site_metadata",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 46,
+          "bytes": 167
+        },
+        {
+          "status": 200,
+          "latencyMs": 64,
+          "bytes": 167
+        },
+        {
+          "status": 200,
+          "latencyMs": 1085,
+          "bytes": 167
+        }
+      ],
+      "responseShape": "{cdn_base:string,commit:string,deployed_sha:string,read_only:boolean}"
+    },
+    {
+      "key": "web.crates_other2.get",
+      "name": "Get front page data",
+      "description": "This endpoint returns a summary of the most important data for the front page of crates.io.",
+      "method": "GET",
+      "path": "/api/v1/summary",
+      "operationId": "get_summary",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 173,
+          "bytes": 41409
+        },
+        {
+          "status": 200,
+          "latencyMs": 1145,
+          "bytes": 41409
+        },
+        {
+          "status": 200,
+          "latencyMs": 18,
+          "bytes": 41409
+        }
+      ],
+      "responseShape": "{just_updated:[{…}],most_downloaded:[{…}],most_recently_downloaded:[{…}],new_crates:[{…}],num_crates:number,num_downloads:number,popular_categories:[{…}],popular_keywords:[{…}]}"
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "find_category",
+      "path": "/api/v1/categories/{category}",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "list_crate_owner_invitations",
+      "path": "/api/v1/crate_owner_invitations",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "find_api_token",
+      "path": "/api/v1/me/tokens/{id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_trustpub_github_configs",
+      "path": "/api/v1/trusted_publishing/github_configs",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_trustpub_gitlab_configs",
+      "path": "/api/v1/trusted_publishing/gitlab_configs",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_user_stats",
+      "path": "/api/v1/users/{id}/stats",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "find_user",
+      "path": "/api/v1/users/{user}",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "find_new_crate",
+      "path": "/api/v1/crates/new",
+      "reason": "failed live test: HTTP 404"
+    }
+  ],
+  "generatedAt": "2026-12-03T21:56:58.021Z",
+  "agentVersion": "0.1.0"
+}

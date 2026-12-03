@@ -16,3 +16,4 @@ export * from "./deploy-env.js";
 export * from "./jobs/discovery.js";
 export * from "./jobs/benchmark.js";
 export * from "./jobs/workers.js";
+export * from "./skills.js";

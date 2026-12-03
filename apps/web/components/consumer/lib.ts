@@ -24,15 +24,45 @@ export const consumerApi = {
 
 const CATEGORY_NAMES: Record<string, string> = {
   commerce: "Shopping",
+  shopping: "Shopping",
   travel: "Travel",
   calendar: "Calendar",
   documents: "Documents",
   subscriptions: "Subscriptions",
+  data: "Facts & data",
+  places: "Places & maps",
+  media: "Media",
+  entertainment: "Fun & entertainment",
+  finance: "Money & markets",
+  text: "Words & language",
+  developer: "Developer tools",
+  search: "Search",
+  social: "Social",
+  messaging: "Messaging",
+  ai: "AI",
+  tools: "Handy tools",
+  productivity: "Productivity",
+  business: "Business",
+  devices: "Devices",
+  security: "Security",
+  telecom: "Phone & telecom",
+  web: "Around the web",
 };
 export const categoryName = (c: string) => CATEGORY_NAMES[c] ?? humanize(c);
 
-/** "demo-commerce" -> "Demo Commerce" */
-export const siteName = (slug: string) => slug.split(/[-_]/).map(cap).join(" ");
+/** "demo-commerce" -> "Demo Commerce", "api-weather-gov" -> "Weather" */
+export const siteName = (slug: string) =>
+  slug
+    .split(/[-_]/)
+    .filter((w, i, a) => !(a.length > 1 && /^(com|org|net|io|gov|edu|co|info|dev|app|me|uk|de|fr|api|www)$/.test(w)))
+    .map(cap)
+    .join(" ") || slug;
+
+/** Real sites first; the built-in demo sites only show when nothing real is available. */
+export function visibleActions<T extends { serviceSlug: string }>(items: T[]): T[] {
+  const real = items.filter((a) => !a.serviceSlug.startsWith("demo-"));
+  return real.length ? real : items;
+}
 
 const ACRONYMS = new Set(["id", "url", "api", "sku", "iata"]);
 function cap(w: string) {
