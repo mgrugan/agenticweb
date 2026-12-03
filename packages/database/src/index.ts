@@ -13,3 +13,6 @@ export * from "./stores/discovery-store.js";
 export * from "./seed.js";
 export * from "./runtime.js";
 export * from "./deploy-env.js";
+export * from "./jobs/discovery.js";
+export * from "./jobs/benchmark.js";
+export * from "./jobs/workers.js";

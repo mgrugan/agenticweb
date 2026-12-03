@@ -1,7 +1,7 @@
 /** CLI: pnpm --filter @iae/worker benchmark [--tasks 30] [--provider deterministic|anthropic] [--org acme-labs] */
 import { createDb } from "@iae/database";
 import { loadWorkerConfig } from "../config.js";
-import { runBenchmark } from "./run.js";
+import { runBenchmark } from "@iae/database";
 
 const args = process.argv.slice(2);
 const arg = (name: string, d: string) => {

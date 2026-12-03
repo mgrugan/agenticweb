@@ -1,5 +1,7 @@
 import { sql } from "drizzle-orm";
-import { createRuntime, saveBenchmark, type Database } from "@iae/database";
+import type { Database } from "../client.js";
+import { saveBenchmark } from "../queries/analytics.js";
+import { createRuntime } from "../runtime.js";
 import type { BenchmarkRunDTO, DataProvenance, ExecutionResultDTO, ExecutionStrategy } from "@iae/shared-types";
 
 /**

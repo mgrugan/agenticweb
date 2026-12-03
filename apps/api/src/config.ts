@@ -17,6 +17,18 @@ const EnvZ = z.object({
     .string()
     .default("false")
     .transform((v) => v === "true" || v === "1"),
+  /** Single-instance deployments: run the discovery/benchmark worker inside the API process. */
+  EMBED_WORKER: z
+    .string()
+    .default("false")
+    .transform((v) => v === "true" || v === "1"),
+  WORKER_CONCURRENCY: z.coerce.number().int().min(1).max(16).default(2),
+  /** Demo deployments: serve the deterministic test services privately on 127.0.0.1:EMBED_TEST_SERVICES_PORT. */
+  EMBED_TEST_SERVICES: z
+    .string()
+    .default("false")
+    .transform((v) => v === "true" || v === "1"),
+  EMBED_TEST_SERVICES_PORT: z.coerce.number().int().default(4100),
   RUN_MIGRATIONS_ON_START: z
     .string()
     .default("false")

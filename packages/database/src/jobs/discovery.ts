@@ -1,12 +1,20 @@
-import { providerFor, type Runtime } from "@iae/database";
+import { providerFor, type Runtime } from "../runtime.js";
 import { runDiscoveryJob, type DiscoveryOutcome } from "@iae/discovery-engine";
 import type { BrowserSessionFactory } from "@iae/integrations";
 import type { DiscoveryJobPayload } from "@iae/shared-types";
-import type { WorkerConfig } from "./config.js";
+
+/** The worker settings discovery processing needs. */
+export interface JobWorkerConfig {
+  workerId: string;
+  JOB_LEASE_MS: number;
+  privateHostAllowlist: string[];
+  GLOBAL_DAILY_BUDGET_USD: number;
+  COMPUTE_COST_PER_CALL_USD: number;
+}
 
 export interface DiscoveryProcessorDeps {
   runtime: Runtime;
-  config: WorkerConfig;
+  config: JobWorkerConfig;
   browserFactory?: BrowserSessionFactory;
   log?: (msg: string, extra?: Record<string, unknown>) => void;
 }

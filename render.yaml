@@ -1,10 +1,22 @@
-# Render Blueprint: the full Internet Action Engine demo stack.
+# Render Blueprint: the Internet Action Engine demo stack, sized to stay under $30/month.
 # New → Blueprint → select this repository (branch main, path render.yaml) → Apply.
 #
-# Services talk over Render's private network. The test services are private (not reachable
-# from the internet). Demo API keys are derived from a generated DEMO_KEY_SECRET, never the
-# development keys published in the repository. Website (browser) discovery is disabled here
-# because the native Node runtime has no Chromium; API discovery, execution and self-repair work.
+# Fixed monthly price (Render list prices; check your Billing page):
+#   iae-api        web, starter      $7   (API + embedded worker + embedded test services)
+#   iae-dashboard  web, starter      $7
+#   iae-postgres   basic-256mb       $6
+#   iae-redis      key value, free   $0
+#   total                           ~$20/month + bandwidth/build overage only if you exceed the plan allowance
+#
+# Nothing here autoscales: every service is a single fixed-size instance, so the bill cannot grow
+# with traffic. The worker and the deterministic test services run inside the API process; the test
+# services listen on 127.0.0.1 only and are never reachable from the internet. To scale up later, run
+# apps/worker as its own Render worker and set EMBED_WORKER=false (adds $7/month per worker).
+#
+# Model spend: the deterministic provider is used by default and costs $0. The Anthropic provider is
+# only usable if you set ANTHROPIC_API_KEY; if you do, also set a monthly spend limit in the Anthropic
+# Console. GLOBAL_DAILY_BUDGET_USD additionally caps recorded compute spend per day inside the app.
+# Website (browser) discovery is disabled because the native Node runtime has no Chromium.
 
 envVarGroups:
   - name: iae-shared
@@ -18,7 +30,7 @@ envVarGroups:
       - key: DEMO_KEY_SECRET
         generateValue: true
       - key: GLOBAL_DAILY_BUDGET_USD
-        value: "25"
+        value: "2"
       # Optional: set to use the live Anthropic provider; otherwise the labelled deterministic provider is used.
       - key: ANTHROPIC_API_KEY
         sync: false
@@ -40,19 +52,6 @@ services:
     region: oregon
     maxmemoryPolicy: noeviction # required by BullMQ
     ipAllowList: []
-
-  # Deterministic test services (e-commerce, calendar, documents, travel, subscriptions). Private.
-  - type: pserv
-    name: iae-test-services
-    runtime: node
-    plan: starter
-    region: oregon
-    buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile
-    startCommand: cd fixtures/test-services && ../../node_modules/.bin/tsx src/server.ts
-    envVars:
-      - fromGroup: iae-shared
-      - key: TEST_SERVICES_PORT
-        value: "10000"
 
   - type: web
     name: iae-api
@@ -76,43 +75,20 @@ services:
           type: keyvalue
           name: iae-redis
           property: connectionString
-      - key: TEST_SERVICES_HOSTPORT
-        fromService:
-          type: pserv
-          name: iae-test-services
-          property: hostport
+      - key: EMBED_WORKER
+        value: "true"
+      - key: WORKER_CONCURRENCY
+        value: "2"
+      - key: EMBED_TEST_SERVICES
+        value: "true"
+      - key: TEST_SERVICES_URL
+        value: http://127.0.0.1:4100
+      - key: PRIVATE_HOST_ALLOWLIST
+        value: 127.0.0.1:4100
       - key: EXECUTION_PROVIDER
         value: deterministic
       - key: ENABLE_DEMO_ENDPOINTS
         value: "true"
-
-  - type: worker
-    name: iae-worker
-    runtime: node
-    plan: starter
-    region: oregon
-    buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 --filter @iae/worker build
-    startCommand: node apps/worker/dist/main.js
-    envVars:
-      - fromGroup: iae-shared
-      - key: DATABASE_URL
-        fromDatabase:
-          name: iae-postgres
-          property: connectionString
-      - key: REDIS_URL
-        fromService:
-          type: keyvalue
-          name: iae-redis
-          property: connectionString
-      - key: TEST_SERVICES_HOSTPORT
-        fromService:
-          type: pserv
-          name: iae-test-services
-          property: hostport
-      - key: WORKER_CONCURRENCY
-        value: "2"
-      - key: ENABLE_BROWSER
-        value: "false"
 
   # Dashboard. Calls the API server-side over the private network; the browser never holds a key.
   - type: web

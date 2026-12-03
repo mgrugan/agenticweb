@@ -13,7 +13,7 @@ import { QUEUES, type DiscoveryJobPayload } from "@iae/shared-types";
 import { buildApp } from "../../apps/api/src/app.js";
 import { loadConfig } from "../../apps/api/src/config.js";
 import { loadWorkerConfig } from "../../apps/worker/src/config.js";
-import { processDiscoveryJob } from "../../apps/worker/src/discovery.js";
+import { processDiscoveryJob } from "@iae/database";
 
 export const TEST_DB_URL = process.env.TEST_DATABASE_URL ?? "postgres://iae:iae@localhost:5432/iae_test";
 export const TEST_REDIS_URL = process.env.TEST_REDIS_URL ?? "redis://localhost:6379/15";
