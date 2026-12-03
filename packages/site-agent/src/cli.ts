@@ -15,6 +15,9 @@ import { readIndex, writeIndex } from "./skill.js";
  *   pnpm agent map <url> [--pages N]                                 map one website (robots, pages, forms, API docs)
  *   pnpm agent learn <spec-url> [--slug s] [--homepage url]          learn one site from its API description
  *   pnpm agent crawl [--max-sites N] [--concurrency C]               crawl the web from seeds/sites.txt, following links to new sites
+ * Both remember progress in skills/_state.json: scout skips sites checked in the last --recheck-days (30),
+ * crawl resumes from the previous frontier and skips sites crawled in the last --revisit-days (30).
+ * --max-minutes N stops starting new sites after N minutes (for scheduled runs).
  * Output: skills/ at the repository root (override with --out).
  */
 const args = process.argv.slice(2);
@@ -30,6 +33,35 @@ function repoRoot(): string {
   return process.cwd();
 }
 const outDir = resolve(flag("out") ?? join(repoRoot(), "skills"));
+
+/**
+ * Progress kept between runs (skills/_state.json), so scheduled runs move forward instead of
+ * re-checking the same sites: which candidates were checked when, which sites were crawled,
+ * and the crawl frontier left over for next time.
+ */
+interface AgentState {
+  checked: Record<string, string>;
+  visited: Record<string, string>;
+  frontier: string[];
+}
+const statePath = () => join(outDir, "_state.json");
+function readState(): AgentState {
+  try {
+    const s = JSON.parse(readFileSync(statePath(), "utf8")) as Partial<AgentState>;
+    return { checked: s.checked ?? {}, visited: s.visited ?? {}, frontier: s.frontier ?? [] };
+  } catch {
+    return { checked: {}, visited: {}, frontier: [] };
+  }
+}
+function writeState(st: AgentState) {
+  const cutoff = Date.now() - 180 * 86_400_000; // forget very old entries so the file stays small
+  const prune = (m: Record<string, string>) => Object.fromEntries(Object.entries(m).filter(([, d]) => Date.parse(d) > cutoff).sort());
+  writeFileSync(statePath(), `${JSON.stringify({ checked: prune(st.checked), visited: prune(st.visited), frontier: st.frontier.slice(0, 5000) }, null, 1)}\n`);
+}
+const recentlyDone = (m: Record<string, string>, key: string, days: number) => !!m[key] && Date.now() - Date.parse(m[key]!) < days * 86_400_000;
+/** Stop starting new work after --max-minutes (default: no limit). */
+const deadline = Date.now() + Number(flag("max-minutes", "0")) * 60_000;
+const outOfTime = () => Number(flag("max-minutes", "0")) > 0 && Date.now() > deadline;
 
 function log(o: Outcome, i: number, n: number) {
   const tag = o.status === "learned" ? `\x1b[32mlearned ${o.actions}\x1b[0m` : `\x1b[2mskipped\x1b[0m`;
@@ -60,11 +92,18 @@ async function main() {
     let candidates = await apisGuruCandidates();
     if (match) candidates = candidates.filter((c) => c.slug.includes(match) || c.title.toLowerCase().includes(match));
     const limit = Number(flag("limit", "100000"));
+    const state = readState();
+    const recheckDays = Number(flag("recheck-days", "30"));
+    const total = candidates.length;
+    candidates = candidates.filter((c) => !recentlyDone(state.checked, c.slug, recheckDays));
+    const recent = total - candidates.length;
     candidates = candidates.slice(0, limit);
-    console.log(`scouting ${candidates.length} candidate sites → ${outDir}`);
+    console.log(`scouting ${candidates.length} candidate sites (${recent} skipped: checked in the last ${recheckDays} days) → ${outDir}`);
     mkdirSync(outDir, { recursive: true });
     const index = readIndex(outDir);
-    const outcomes = await mapLimit(candidates, Number(flag("concurrency", "24")), async (c, i) => {
+    const outcomes = await mapLimit(candidates, Number(flag("concurrency", "24")), async (c, i): Promise<Outcome> => {
+      if (outOfTime()) return { status: "skipped", slug: c.slug, reason: "time budget reached" };
+      state.checked[c.slug] = new Date().toISOString();
       const o = await learnSite({ slug: c.slug, specUrl: c.specUrl, categories: c.categories, homepage: c.homepage, source: "apis.guru" }, outDir).catch(
         (e: Error): Outcome => ({ status: "skipped", slug: c.slug, reason: `agent error: ${e.message.slice(0, 100)}` }),
       );
@@ -76,6 +115,8 @@ async function main() {
       return o;
     });
     writeIndex(outDir, index);
+    for (const o of outcomes) if (o.status === "skipped" && o.reason === "time budget reached") delete state.checked[o.slug];
+    writeState(state);
     const learned = outcomes.filter((o) => o.status === "learned");
     const reasons: Record<string, number> = {};
     for (const o of outcomes) if (o.status === "skipped") {
@@ -102,19 +143,24 @@ async function main() {
     const seeds = readFileSync(seedFile, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
     // Skip giant platforms: their robots.txt and terms don't allow automated agents, and they rarely publish keyless APIs.
     const SKIP = /(facebook|twitter|x\.com|instagram|linkedin|youtube|google|tiktok|pinterest|amazon|apple\.com|microsoft|cloudflare|doubleclick|addthis|sharethis|gravatar|gstatic|w3\.org|schema\.org|creativecommons)/i;
+    const state = readState();
+    const revisitDays = Number(flag("revisit-days", "30"));
     const frontier: string[] = [];
     const seen = new Set<string>();
+    const later = new Set<string>(); // found this run but over the limit: next run starts here
     const push = (u: string) => {
       try {
         const o = new URL(u).origin;
-        if (!seen.has(o) && !SKIP.test(o) && seen.size < maxSites) {
-          seen.add(o);
-          frontier.push(o);
-        }
+        if (seen.has(o) || SKIP.test(o) || recentlyDone(state.visited, o, revisitDays)) return;
+        seen.add(o);
+        if (frontier.length < maxSites) frontier.push(o);
+        else if (later.size < 5000) later.add(o);
       } catch {
         /* ignore */
       }
     };
+    // Continue where the last run stopped, then the seed list (seeds already crawled recently are skipped).
+    state.frontier.forEach(push);
     seeds.forEach(push);
     mkdirSync(outDir, { recursive: true });
     const index = readIndex(outDir);
@@ -129,7 +175,13 @@ async function main() {
           await new Promise((r) => setTimeout(r, 300));
           continue;
         }
+        if (outOfTime()) {
+          for (const o of frontier.slice(cursor)) later.add(o);
+          cursor = frontier.length;
+          continue;
+        }
         const origin = frontier[cursor++]!;
+        state.visited[origin] = new Date().toISOString();
         active++;
         try {
           await visit(origin);
@@ -176,7 +228,10 @@ async function main() {
     };
     await Promise.all(Array.from({ length: Number(flag("concurrency", "32")) }, worker));
     writeIndex(outDir, index);
-    const report = { finishedAt: new Date().toISOString(), minutes: Math.round((Date.now() - started) / 6000) / 10, ...stats, frontier: frontier.length };
+    for (const o of frontier.slice(cursor)) later.add(o);
+    state.frontier = [...later].filter((o) => !recentlyDone(state.visited, o, revisitDays));
+    writeState(state);
+    const report = { finishedAt: new Date().toISOString(), minutes: Math.round((Date.now() - started) / 6000) / 10, ...stats, frontier: frontier.length, queuedForNextRun: state.frontier.length };
     writeFileSync(join(outDir, "_last-crawl.json"), `${JSON.stringify(report, null, 2)}\n`);
     console.log(JSON.stringify(report, null, 2));
     return;

@@ -1,0 +1,58 @@
+# Daily run of the site agent: finds new agent-friendly websites, tests their actions live
+# and commits any new skills to main. Render then redeploys and publishes them.
+# Free: GitHub Actions minutes are unlimited for public repositories. No AI model or paid API is used.
+name: Site agent (daily)
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # every day at 09:17 UTC
+  workflow_dispatch: # also runnable by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-agent
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Check public API directory (sites not checked in the last 30 days)
+        run: pnpm agent scout --concurrency 24 --max-minutes 20
+
+      - name: Crawl the web (continues from yesterday's frontier)
+        run: pnpm agent crawl --max-sites 800 --concurrency 32 --max-minutes 20
+
+      - name: Apply quality rules and rebuild the index
+        run: pnpm agent reindex
+
+      - name: Commit new skills
+        run: |
+          git add skills
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          summary=$(node -e 'const i=require("./skills/index.json");console.log(`${i.skills.length} sites, ${i.skills.reduce((n,s)=>n+s.actions,0)} actions`)')
+          git -c user.name=mgrugan -c user.email=150832515+mgrugan@users.noreply.github.com \
+            commit -q -m "Site agent daily run: ${summary}"
+          for attempt in 1 2 3 4; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1

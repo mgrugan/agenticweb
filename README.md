@@ -153,6 +153,8 @@ Latest run (see `skills/_last-run.json` and `skills/_last-crawl.json`):
 
 Most sites are skipped for honest reasons: 444 need an account or key, 148 are disallowed by robots.txt, 114 have no read operations, and 65 have no usable server address. Supporting sites that need a login (with the user's own credentials) is the next step.
 
+**Daily run (free).** `.github/workflows/site-agent.yml` runs the agent every day at 09:17 UTC on GitHub Actions (free for public repositories), and can also be started from the Actions tab. Each run checks directory sites not checked in the last 30 days, continues the crawl from the previous day's frontier, and commits any new skills to `main`. Render then redeploys and publishes them. Progress is kept in `skills/_state.json`; commits that only change progress files don't trigger a redeploy.
+
 Set `SKILLS_AUTODISCOVER=false` to stop the API from queuing skill discovery at startup, and `SKIP_SKILLS=true` to stop the seed from registering skills.
 
 ## The MVP flow
