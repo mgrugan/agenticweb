@@ -33,12 +33,12 @@ export function BusinessView({ apiUrl }: { apiUrl: string }) {
 
   const claudeCode = `claude mcp add --transport http action-engine ${mcpUrl} \\\n  --header "Authorization: Bearer ${shownKey}"`;
   const mcpJson = JSON.stringify({ mcpServers: { "action-engine": { type: "http", url: mcpUrl, headers: { Authorization: `Bearer ${shownKey}` } } } }, null, 2);
-  const curlSearch = `curl ${apiUrl}/v1/actions/search \\\n  -H "Authorization: Bearer ${shownKey}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"query": "track order"}'`;
-  const curlRun = `curl ${apiUrl}/v1/executions \\\n  -H "Authorization: Bearer ${shownKey}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"action": "commerce.orders.get", "inputs": {"orderId": "ORD-123"}, "constraints": {"environment": "sandbox"}}'`;
+  const curlSearch = `curl ${apiUrl}/v1/actions/search \\\n  -H "Authorization: Bearer ${shownKey}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"query": "groundhog"}'`;
+  const curlRun = `curl ${apiUrl}/v1/executions \\\n  -H "Authorization: Bearer ${shownKey}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"action": "web.groundhog_day_groundhogs.list", "inputs": {}, "constraints": {"environment": "sandbox"}}'`;
 
   return (
     <>
-      <h1 className="c-title">Use it in your product</h1>
+      <h2 className="c-title">Use it in your product</h2>
       <p className="c-muted">
         Give your AI agent or app access to every tested action on this site. Connect over MCP for AI assistants, or call the REST API directly.
       </p>

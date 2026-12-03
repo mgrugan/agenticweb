@@ -5,12 +5,14 @@ import { ChevronRight, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { categoryName, consumerApi, siteName, visibleActions } from "@/components/consumer/lib";
+import { SavingsSection, useStats } from "@/components/consumer/stats";
 
 export default function ConsumerHome() {
   const [all, setAll] = useState<ActionDTO[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<ActionDTO[] | null>(null);
+  const { stats } = useStats();
 
   useEffect(() => {
     consumerApi.all().then((r) => setAll(visibleActions(r.items)), (e: Error) => setError(e.message));
@@ -45,10 +47,18 @@ export default function ConsumerHome() {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Try “track my order” or “find a flight”"
+            placeholder="Try “postcode”, “holidays” or “asteroids”"
             aria-label="What do you want to do?"
           />
         </label>
+        {stats ? (
+          <p className="c-tally-live" style={{ marginTop: 14 }}>
+            <span className="c-dot" aria-hidden /> {stats.siteCount} websites and {stats.actionCount} actions ready ·{" "}
+            <Link href="/app/business/directory" className="c-link">
+              See the directory
+            </Link>
+          </p>
+        ) : null}
       </section>
 
       {error ? <p className="c-note bad">{error}</p> : null}
@@ -70,6 +80,8 @@ export default function ConsumerHome() {
       )}
 
       {all && all.length === 0 ? <p className="c-note">Nothing is available yet. Check back soon.</p> : null}
+
+      <SavingsSection stats={stats} />
 
       <section id="how" className="c-how">
         <h2 className="c-h2">How it works</h2>

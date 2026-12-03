@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, Home, Info, Menu, X } from "lucide-react";
+import { BarChart3, Building2, Globe, Home, Info, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -8,7 +8,9 @@ import { useEffect, useState, type ReactNode } from "react";
 const LINKS = [
   { href: "/app", label: "Home", icon: Home },
   { href: "/app#how", label: "How it works", icon: Info },
-  { href: "/app/business", label: "For companies & developers", icon: Building2 },
+  { href: "/app#savings", label: "Compute saved", icon: BarChart3 },
+  { href: "/app/business", label: "For businesses", icon: Building2 },
+  { href: "/app/business/directory", label: "Website directory", icon: Globe },
 ];
 
 /** Consumer frame: a top bar with a pull-out menu. */
@@ -50,7 +52,7 @@ export function ConsumerShell({ children }: { children: ReactNode }) {
             {label}
           </Link>
         ))}
-        <p className="c-drawer-foot">Preview. Actions run against demo sites.</p>
+        <p className="c-drawer-foot">Preview. Read-only actions on public websites.</p>
       </nav>
 
       <main className="c-main">{children}</main>
