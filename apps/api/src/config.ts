@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { parsePrivateAllowlist } from "@iae/database";
+import { resolvePrivateHostAllowlist, resolveTestServicesUrl } from "@iae/database";
 
 const EnvZ = z.object({
   NODE_ENV: z.string().default("development"),
@@ -17,7 +17,6 @@ const EnvZ = z.object({
     .string()
     .default("false")
     .transform((v) => v === "true" || v === "1"),
-  TEST_SERVICES_URL: z.string().default("http://localhost:4100"),
   RUN_MIGRATIONS_ON_START: z
     .string()
     .default("false")
@@ -30,7 +29,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
   const e = EnvZ.parse(env);
   return {
     ...e,
+    TEST_SERVICES_URL: resolveTestServicesUrl(env),
     corsOrigins: e.CORS_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean),
-    privateHostAllowlist: parsePrivateAllowlist(e.PRIVATE_HOST_ALLOWLIST),
+    privateHostAllowlist: resolvePrivateHostAllowlist(env),
   };
 }

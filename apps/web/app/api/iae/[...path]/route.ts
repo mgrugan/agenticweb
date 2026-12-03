@@ -7,7 +7,14 @@ import { type NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const API_URL = (process.env.IAE_API_URL ?? "http://localhost:4000").replace(/\/$/, "");
+const API_URL = (process.env.IAE_API_URL ?? (process.env.IAE_API_HOSTPORT ? `http://${process.env.IAE_API_HOSTPORT}` : "http://localhost:4000")).replace(/\/$/, "");
+
+/** Dashboard key: explicit, or derived from the deployment's DEMO_KEY_SECRET (same rule as the seed). */
+function dashboardKey(): string | undefined {
+  if (process.env.IAE_DASHBOARD_API_KEY) return process.env.IAE_DASHBOARD_API_KEY;
+  const body = (process.env.DEMO_KEY_SECRET ?? "").replace(/[^A-Za-z0-9_-]/g, "");
+  return body.length >= 20 ? `iae_00000000_${body}` : undefined;
+}
 const TIMEOUT_MS = 60_000;
 
 type Ctx = { params: Promise<{ path: string[] }> };
@@ -25,7 +32,7 @@ async function proxy(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
   const target = `${API_URL}/${segments.join("/")}${req.nextUrl.search}`;
 
   const headers: Record<string, string> = { accept: "application/json" };
-  const apiKey = process.env.IAE_DASHBOARD_API_KEY;
+  const apiKey = dashboardKey();
   if (apiKey) headers.authorization = `Bearer ${apiKey}`;
   const contentType = req.headers.get("content-type");
   const idem = req.headers.get("idempotency-key");

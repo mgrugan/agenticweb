@@ -1,0 +1,131 @@
+# Render Blueprint: the full Internet Action Engine demo stack.
+# New → Blueprint → select this repository (branch main, path render.yaml) → Apply.
+#
+# Services talk over Render's private network. The test services are private (not reachable
+# from the internet). Demo API keys are derived from a generated DEMO_KEY_SECRET, never the
+# development keys published in the repository. Website (browser) discovery is disabled here
+# because the native Node runtime has no Chromium; API discovery, execution and self-repair work.
+
+envVarGroups:
+  - name: iae-shared
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # AES-256-GCM master key for stored credentials (random 256-bit, base64).
+      - key: CREDENTIAL_ENCRYPTION_KEY
+        generateValue: true
+      # Seeds the dashboard/admin and demo-agent API keys for this deployment.
+      - key: DEMO_KEY_SECRET
+        generateValue: true
+      - key: GLOBAL_DAILY_BUDGET_USD
+        value: "25"
+      # Optional: set to use the live Anthropic provider; otherwise the labelled deterministic provider is used.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-opus-5-5
+
+databases:
+  - name: iae-postgres
+    plan: basic-256mb
+    region: oregon
+    databaseName: iae
+    user: iae
+    ipAllowList: []
+
+services:
+  - type: keyvalue
+    name: iae-redis
+    plan: free
+    region: oregon
+    maxmemoryPolicy: noeviction # required by BullMQ
+    ipAllowList: []
+
+  # Deterministic test services (e-commerce, calendar, documents, travel, subscriptions). Private.
+  - type: pserv
+    name: iae-test-services
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile
+    startCommand: cd fixtures/test-services && ../../node_modules/.bin/tsx src/server.ts
+    envVars:
+      - fromGroup: iae-shared
+      - key: TEST_SERVICES_PORT
+        value: "10000"
+
+  - type: web
+    name: iae-api
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 --filter @iae/api build
+    preDeployCommand: cd packages/database && ../../node_modules/.bin/tsx src/migrate.ts && ../../node_modules/.bin/tsx src/seed.ts
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /health/ready
+    envVars:
+      - fromGroup: iae-shared
+      - key: API_PORT
+        value: "10000"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: iae-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: iae-redis
+          property: connectionString
+      - key: TEST_SERVICES_HOSTPORT
+        fromService:
+          type: pserv
+          name: iae-test-services
+          property: hostport
+      - key: EXECUTION_PROVIDER
+        value: deterministic
+      - key: ENABLE_DEMO_ENDPOINTS
+        value: "true"
+
+  - type: worker
+    name: iae-worker
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 --filter @iae/worker build
+    startCommand: node apps/worker/dist/main.js
+    envVars:
+      - fromGroup: iae-shared
+      - key: DATABASE_URL
+        fromDatabase:
+          name: iae-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: iae-redis
+          property: connectionString
+      - key: TEST_SERVICES_HOSTPORT
+        fromService:
+          type: pserv
+          name: iae-test-services
+          property: hostport
+      - key: WORKER_CONCURRENCY
+        value: "2"
+      - key: ENABLE_BROWSER
+        value: "false"
+
+  # Dashboard. Calls the API server-side over the private network; the browser never holds a key.
+  - type: web
+    name: iae-dashboard
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 --filter @iae/web build
+    startCommand: cd apps/web && ./node_modules/.bin/next start -p $PORT
+    envVars:
+      - fromGroup: iae-shared
+      - key: IAE_API_HOSTPORT
+        fromService:
+          type: web
+          name: iae-api
+          property: hostport

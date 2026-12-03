@@ -1,4 +1,5 @@
 import { and, eq, sql } from "drizzle-orm";
+import { apiKeyFromSecret, resolveTestServicesUrl } from "./deploy-env.js";
 import { createDb, type Database } from "./client.js";
 import { createApiKey } from "./queries/admin.js";
 import { actions, agents, organizations, permissions, services, users, workflowVersions, executions } from "./schema.js";
@@ -25,7 +26,7 @@ export interface SeedResult {
 
 /** Idempotent seed: org, users, agents, API keys, the five sandbox services, credentials and grants. No metrics. */
 export async function seed(db: Database, opts: { testServicesUrl?: string; sandboxKey?: string; adminKey?: string; agentKey?: string } = {}): Promise<SeedResult> {
-  const base = (opts.testServicesUrl ?? process.env.TEST_SERVICES_URL ?? "http://localhost:4100").replace(/\/$/, "");
+  const base = (opts.testServicesUrl ?? resolveTestServicesUrl()).replace(/\/$/, "");
   const host = new URL(base).hostname;
   const [org] = await db
     .insert(organizations)
@@ -36,8 +37,9 @@ export async function seed(db: Database, opts: { testServicesUrl?: string; sandb
   const [user] = await db.insert(users).values({ orgId, email: "admin@example.test", name: "Platform Admin", role: "owner" }).onConflictDoUpdate({ target: [users.orgId, users.email], set: { role: "owner" } }).returning();
   const [agent] = await db.insert(agents).values({ orgId, name: "demo-agent", description: "Example autonomous agent used by the demo and SDK examples" }).onConflictDoUpdate({ target: [agents.orgId, agents.name], set: { description: sql`excluded.description` } }).returning();
   await db.insert(agents).values({ orgId, name: "benchmark-runner", description: "Runs the performance benchmark suite" }).onConflictDoNothing();
-  const adminKey = opts.adminKey ?? process.env.SEED_ADMIN_API_KEY ?? DEV_ADMIN_KEY;
-  const agentKey = opts.agentKey ?? process.env.SEED_AGENT_API_KEY ?? DEV_AGENT_KEY;
+  const secret = process.env.DEMO_KEY_SECRET;
+  const adminKey = opts.adminKey ?? process.env.SEED_ADMIN_API_KEY ?? (secret ? apiKeyFromSecret("00000000", secret) : DEV_ADMIN_KEY);
+  const agentKey = opts.agentKey ?? process.env.SEED_AGENT_API_KEY ?? (secret ? apiKeyFromSecret("00000001", secret) : DEV_AGENT_KEY);
   await createApiKey(db, { orgId, userId: user!.id, name: "dashboard (admin)", scopes: ["admin"], rawKey: adminKey });
   await createApiKey(db, { orgId, agentId: agent!.id, name: "demo-agent", scopes: ["actions:read", "actions:execute", "discovery:read", "analytics:read"], rawKey: agentKey });
 
@@ -113,8 +115,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   seed(handle.db)
     .then(async (r) => {
       console.log(`seeded org ${r.orgId}`);
-      console.log(`  admin API key (dashboard): ${r.adminKey}`);
-      console.log(`  agent API key (demo-agent): ${r.agentKey}`);
+      if (process.env.DEMO_KEY_SECRET || process.env.SEED_ADMIN_API_KEY) {
+        console.log("  API keys derived from deployment secrets (not printed)");
+      } else {
+        console.log(`  admin API key (dashboard): ${r.adminKey}`);
+        console.log(`  agent API key (demo-agent): ${r.agentKey}`);
+      }
       if (process.argv.includes("--demo-history")) console.log(`  seeded_demo executions: ${await seedDemoHistory(handle.db, r.orgId)}`);
     })
     .catch((e) => {

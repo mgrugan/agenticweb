@@ -1,7 +1,7 @@
 import os from "node:os";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { parsePrivateAllowlist } from "@iae/database";
+import { resolvePrivateHostAllowlist } from "@iae/database";
 
 const EnvZ = z.object({
   DATABASE_URL: z.string().default("postgres://iae:iae@localhost:5432/iae"),
@@ -29,6 +29,6 @@ export function loadWorkerConfig(env: NodeJS.ProcessEnv = process.env) {
     workerId: e.WORKER_ID ?? `${os.hostname()}-${process.pid}-${randomUUID().slice(0, 6)}`,
     hostname: os.hostname(),
     queues: e.WORKER_QUEUES.split(",").map((s) => s.trim()).filter(Boolean),
-    privateHostAllowlist: parsePrivateAllowlist(e.PRIVATE_HOST_ALLOWLIST),
+    privateHostAllowlist: resolvePrivateHostAllowlist(env),
   };
 }

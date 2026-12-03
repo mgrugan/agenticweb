@@ -12,3 +12,4 @@ export * from "./stores/execution-store.js";
 export * from "./stores/discovery-store.js";
 export * from "./seed.js";
 export * from "./runtime.js";
+export * from "./deploy-env.js";
