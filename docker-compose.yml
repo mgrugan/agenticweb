@@ -1,0 +1,103 @@
+# Local / single-host deployment of the full stack.
+#   cp .env.example .env   (set CREDENTIAL_ENCRYPTION_KEY)
+#   docker compose up --build
+#   docker compose up --scale worker=4      # horizontal worker scaling
+# Dashboard: http://localhost:3000   API: http://localhost:4000 (docs at /docs)
+
+x-common-env: &common-env
+  DATABASE_URL: postgres://iae:iae@postgres:5432/iae
+  REDIS_URL: redis://redis:6379
+  CREDENTIAL_ENCRYPTION_KEY: ${CREDENTIAL_ENCRYPTION_KEY:?set CREDENTIAL_ENCRYPTION_KEY in .env}
+  PRIVATE_HOST_ALLOWLIST: test-services:4100
+  GLOBAL_DAILY_BUDGET_USD: ${GLOBAL_DAILY_BUDGET_USD:-25}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+  ANTHROPIC_EFFORT: ${ANTHROPIC_EFFORT:-medium}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: iae
+      POSTGRES_PASSWORD: iae
+      POSTGRES_DB: iae
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iae -d iae"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  # Deterministic test services (e-commerce, calendar, documents, travel, subscriptions).
+  test-services:
+    build: { context: ., target: tools }
+    environment:
+      TEST_SERVICES_PORT: 4100
+      TEST_SERVICES_PUBLIC_URL: http://test-services:4100
+      SANDBOX_API_KEY: ${SANDBOX_API_KEY:-sandbox-test-key}
+    ports: ["4100:4100"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      retries: 20
+
+  # One-shot: apply migrations and seed the demo organisation (idempotent).
+  migrate:
+    build: { context: ., target: tools }
+    environment:
+      <<: *common-env
+      TEST_SERVICES_URL: http://test-services:4100
+      SANDBOX_API_KEY: ${SANDBOX_API_KEY:-sandbox-test-key}
+    command: ["sh", "-c", "pnpm db:migrate && pnpm db:seed"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      test-services: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    build: { context: ., target: api }
+    environment:
+      <<: *common-env
+      API_PORT: 4000
+      CORS_ORIGINS: http://localhost:3000
+      EXECUTION_PROVIDER: ${EXECUTION_PROVIDER:-deterministic}
+      ENABLE_DEMO_ENDPOINTS: ${ENABLE_DEMO_ENDPOINTS:-true}
+      TEST_SERVICES_URL: http://test-services:4100
+    ports: ["4000:4000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  worker:
+    build: { context: ., target: worker }
+    environment:
+      <<: *common-env
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+      ENABLE_BROWSER: ${ENABLE_BROWSER:-true}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    deploy:
+      replicas: ${WORKER_REPLICAS:-2}
+
+  web:
+    build: { context: ., target: web }
+    environment:
+      IAE_API_URL: http://api:4000
+      IAE_DASHBOARD_API_KEY: ${IAE_DASHBOARD_API_KEY:-iae_00000000_devAdminKeyForLocalDevelopmentOnly}
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  redisdata:

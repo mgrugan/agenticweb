@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { buildReceipt, verifyOutcome, verifyReceiptHash } from "@iae/verification-engine";
+import type { SchemaLite } from "@iae/shared-types";
 import { classifyHttpFailure } from "@iae/execution-engine";
 
 describe("evidence-based verification", () => {
-  const schema = { type: "object", required: ["status"], properties: { status: { type: "string" } } } as const;
+  const schema: SchemaLite = { type: "object", required: ["status"], properties: { status: { type: "string" } } };
   it("verifies a read when the provider responded and the output matches the schema", () => {
     const r = verifyOutcome({ sideEffect: "read", evidence: [{ type: "provider_response", confirmed: true }], output: { status: "ok" }, outputSchema: schema });
     expect(r.status).toBe("VERIFIED_SUCCESS");

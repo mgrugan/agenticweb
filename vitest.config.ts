@@ -2,6 +2,8 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
+    // Integration tests share one database and one Redis; run test files sequentially.
+    fileParallelism: false,
     projects: [
       { test: { name: "unit", include: ["tests/unit/**/*.test.ts", "packages/**/src/**/*.test.ts"], environment: "node" } },
       {
@@ -11,8 +13,6 @@ export default defineConfig({
           environment: "node",
           testTimeout: 60_000,
           hookTimeout: 120_000,
-          // Integration tests share one database and one Redis; run files sequentially.
-          fileParallelism: false,
         },
       },
     ],
