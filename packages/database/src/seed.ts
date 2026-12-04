@@ -4,6 +4,7 @@ import { sha256 } from "@iae/policy-engine";
 import { createDb, type Database } from "./client.js";
 import { createApiKey } from "./queries/admin.js";
 import { syncSkills } from "./skills.js";
+import { publishPendingSkills } from "./jobs/publish-skills.js";
 import { actions, agents, apiKeys, organizations, permissions, services, users, workflowVersions, executions } from "./schema.js";
 import { CredentialVault } from "./vault.js";
 
@@ -132,6 +133,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         console.log(`  agent API key (demo-agent): ${r.agentKey}`);
       }
       if (process.argv.includes("--demo-history")) console.log(`  seeded_demo executions: ${await seedDemoHistory(handle.db, r.orgId)}`);
+      if (process.env.SKIP_SKILLS !== "true" && process.env.PUBLISH_SKILLS_ON_DEPLOY !== "false") {
+        const p = await publishPendingSkills(handle.db, r.orgId, { log: (m) => console.log(m) });
+        console.log(`skills published now: ${p.published}, failed: ${p.failed}, left for the worker: ${p.left}`);
+      }
     })
     .catch((e) => {
       console.error(e);

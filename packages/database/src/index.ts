@@ -17,3 +17,4 @@ export * from "./jobs/discovery.js";
 export * from "./jobs/benchmark.js";
 export * from "./jobs/workers.js";
 export * from "./skills.js";
+export * from "./jobs/publish-skills.js";
