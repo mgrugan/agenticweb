@@ -1,6 +1,8 @@
 # Daily run of the site agent: finds new agent-friendly websites, tests their actions live
 # and commits any new skills to main. Render then redeploys and publishes them.
-# Free: GitHub Actions minutes are unlimited for public repositories. No AI model or paid API is used.
+# Free: GitHub Actions minutes are unlimited for public repositories.
+# The research step uses Claude only if the ANTHROPIC_API_KEY repository secret is set, and stops for good
+# once skills/_research.json records 25 USD spent in total (across all runs).
 name: Site agent (daily)
 
 on:
@@ -18,7 +20,9 @@ concurrency:
 jobs:
   learn:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
+    env:
+      HAS_CLAUDE_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -40,6 +44,12 @@ jobs:
 
       - name: Re-test the hand-picked everyday sites
         run: pnpm agent curate
+
+      - name: Research free APIs with Claude (capped at 25 USD in total)
+        if: env.HAS_CLAUDE_KEY == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: pnpm agent research --budget 25 --concurrency 4 --max-minutes 50
 
       - name: Apply quality rules and rebuild the index
         run: pnpm agent reindex

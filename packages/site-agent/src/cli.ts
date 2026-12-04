@@ -8,11 +8,13 @@ import { specFromOpenSearch } from "./opensearch.js";
 import { mapLimit } from "./http.js";
 import { apisGuruCandidates, slugFor } from "./scout.js";
 import { CURATED, curatedSpec } from "./curated.js";
+import { research } from "./research.js";
 import { readIndex, writeIndex } from "./skill.js";
 
 /**
  * Site agent CLI
  *   pnpm agent scout [--limit N] [--concurrency C] [--match text]   find open-API sites, test them, write skills
+ *   pnpm agent research [--budget USD] [--limit N]                  Claude reads docs of free keyless APIs; live tests decide (spend capped across runs)
  *   pnpm agent map <url> [--pages N]                                 map one website (robots, pages, forms, API docs)
  *   pnpm agent learn <spec-url> [--slug s] [--homepage url]          learn one site from its API description
  *   pnpm agent crawl [--max-sites N] [--concurrency C]               crawl the web from seeds/sites.txt, following links to new sites
@@ -77,6 +79,24 @@ async function main() {
     return;
   }
 
+  if (cmd === "research") {
+    // Claude reads docs of free keyless APIs and writes descriptions; live tests decide what is kept.
+    if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) throw new Error("research needs ANTHROPIC_API_KEY");
+    const index = readIndex(outDir);
+    const knownHosts = new Set(index.flatMap((e) => [e.apiBase, e.homepage].filter((u): u is string => !!u).map((u) => new URL(u).hostname)));
+    const r = await research({
+      outDir,
+      budgetUsd: Number(flag("budget", "25")),
+      limit: Number(flag("limit", "2000")),
+      concurrency: Number(flag("concurrency", "4")),
+      knownHosts,
+      ...(Number(flag("max-minutes", "0")) > 0 ? { stopAt: deadline } : {}),
+      onOutcome: log,
+    });
+    for (const o of r.learned) if (o.status === "learned") index.push(o.entry);
+    writeIndex(outDir, index);
+    return;
+  }
   if (cmd === "curate") {
     // Re-learn and re-test the hand-picked useful sites (packages/site-agent/src/curated.ts).
     const index = readIndex(outDir);
