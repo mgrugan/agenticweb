@@ -83,13 +83,9 @@ export function ChatApp() {
   async function send(raw: string) {
     const text = raw.trim();
     if (!text || thinking) return;
-    // A bare command that needs words: put it in the box instead of sending it empty.
-    if (/^\/(find|run|search|do)$/i.test(text)) {
-      setDraft(`${text} `);
-      inputRef.current?.focus();
-      return;
-    }
-    setDraft("");
+    // A bare command that needs words gets a reply with examples, and stays in the box ready to finish.
+    const bare = /^\/(find|run|search|do)$/i.test(text);
+    setDraft(bare ? `${text} ` : "");
     setMenu(false);
     const id = activeId ?? newId();
     const seed: Conversation = { id, title: text.replace(/^\/\w+\s*/, "") || text, updated: Date.now(), messages: [] };
@@ -109,6 +105,7 @@ export function ChatApp() {
       return;
     }
     update(id, (c) => ({ ...c, updated: Date.now(), messages: [...c.messages, res] }), seed);
+    if (bare) inputRef.current?.focus();
   }
 
   const recent = useMemo(() => [...chats].sort((a, b) => b.updated - a.updated).slice(0, 12), [chats]);

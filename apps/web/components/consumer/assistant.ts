@@ -106,7 +106,13 @@ const blockedReply = () =>
 
 async function find(query: string, ctx: Ctx, run = false): Promise<Message> {
   const q = query.trim();
-  if (!q) return reply("Tell me what you want to do, for example /find postcode.", { kind: "help" });
+  if (!q) {
+    const cmd = run ? "/run" : "/find";
+    return reply(`Tell me what you want to do after ${cmd}. For example:`, {
+      kind: "help",
+      chips: ["postcode lookup", "public holidays", "weather forecast", "currency rates"].map((x) => ({ label: `${cmd} ${x}`, send: `${cmd} ${x}` })),
+    });
+  }
   let items: ActionDTO[] = [];
   try {
     items = visibleActions((await consumerApi.search(q)).items);
