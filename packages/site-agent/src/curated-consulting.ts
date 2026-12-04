@@ -1975,40 +1975,6 @@ export const CONSULTING: CuratedSite[] = [
     ],
   },
   {
-    slug: "endoflife-date",
-    name: "endoflife.date",
-    description: "Support and end-of-life dates for software, operating systems, databases and frameworks: which versions are still supported and until when.",
-    category: "developer",
-    homepage: "https://endoflife.date/docs/api",
-    baseUrl: "https://endoflife.date",
-    ops: [
-      {
-        path: "/api/{product}.json",
-        operationId: "getProductCycles",
-        summary: "List a product's release cycles with support and end-of-life dates",
-        tags: ["lifecycle"],
-        params: [p("product", "string", "python", { in: "path", description: "Product name from listProducts, e.g. python, nodejs, ubuntu, postgresql" })],
-      },
-      {
-        path: "/api/{product}/{cycle}.json",
-        operationId: "getReleaseCycle",
-        summary: "Get the support dates for one version of a product",
-        tags: ["lifecycle"],
-        params: [
-          p("product", "string", "python", { in: "path", description: "Product name" }),
-          p("cycle", "string", "3.9", { in: "path", description: "Release cycle, e.g. 3.9" }),
-        ],
-      },
-      {
-        path: "/api/all.json",
-        operationId: "listProducts",
-        summary: "List every product that is tracked",
-        tags: ["lifecycle", "reference"],
-        params: [],
-      },
-    ],
-  },
-  {
     slug: "openssf-scorecard",
     name: "OpenSSF Scorecard",
     description: "Automated security health score for an open-source project on GitHub: code review, maintenance, pinned dependencies, branch protection and more, each scored out of 10.",
@@ -2127,27 +2093,6 @@ export const CONSULTING: CuratedSite[] = [
         summary: "Get a .NET package's release history with dependencies and licence",
         tags: ["packages"],
         params: [p("packageId", "string", "serilog", { in: "path", description: "Package id in lower case" })],
-      },
-    ],
-  },
-  {
-    slug: "maven-central-search",
-    name: "Maven Central Search",
-    description: "Search the main Java package repository: find a library by group and name, see its latest version, release count and last update.",
-    category: "developer",
-    homepage: "https://central.sonatype.org/search/rest-api-guide/",
-    baseUrl: "https://search.maven.org",
-    ops: [
-      {
-        path: "/solrsearch/select",
-        operationId: "searchArtifacts",
-        summary: "Search Java libraries on Maven Central",
-        tags: ["packages", "search"],
-        params: [
-          p("q", "string", "g:org.springframework AND a:spring-core", { required: true, description: "Keyword, or g:<group> AND a:<artifact> for an exact library" }),
-          p("rows", "integer", 3, { description: "Results to return" }),
-          p("wt", "string", "json", { required: true, description: "Must be json" }),
-        ],
       },
     ],
   },

@@ -1,0 +1,219 @@
+{
+  "slug": "scb-statistics-sweden",
+  "name": "Statistics Sweden (SCB) Statistical Database",
+  "description": "Search Statistics Sweden's official tables (population, labour market, business, prices, national accounts) and pull the figures as JSON-stat.",
+  "category": "data",
+  "homepage": "https://www.scb.se/en/services/open-data-api/pxwebapi/",
+  "apiBase": "https://api.scb.se",
+  "source": {
+    "kind": "curated",
+    "url": "https://www.scb.se/en/services/open-data-api/pxwebapi/"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://www.scb.se",
+    "pages": [
+      {
+        "path": "/en/services/open-data-api/pxwebapi/",
+        "status": 200,
+        "title": "API for the Statistical database (PxWebApi)",
+        "links": 2
+      },
+      {
+        "path": "/en/services/open-data-api/pxwebapi/pxwebapi-2.0",
+        "status": 200,
+        "title": "PxWebApi v2",
+        "links": 9
+      },
+      {
+        "path": "/en/services/open-data-api/pxwebapi/api-for-the-statistical-database/",
+        "status": 200,
+        "title": "API for the Statistical Database",
+        "links": 10
+      }
+    ],
+    "forms": [
+      {
+        "page": "/en/services/open-data-api/pxwebapi/",
+        "method": "POST",
+        "action": "https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/cookies/AcceptAll",
+        "inputs": [],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/en/services/open-data-api/pxwebapi/pxwebapi-2.0",
+        "method": "POST",
+        "action": "https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/cookies/AcceptAll",
+        "inputs": [],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/en/services/open-data-api/pxwebapi/api-for-the-statistical-database/",
+        "method": "POST",
+        "action": "https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/cookies/AcceptAll",
+        "inputs": [],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "data.scb_statistics_swede_statistics.search",
+      "name": "Search Swedish official statistics tables by keyword",
+      "description": "Search Swedish official statistics tables by keyword",
+      "method": "GET",
+      "path": "/ov0104/v2beta/api/v2/tables",
+      "operationId": "searchTables",
+      "inputs": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Keyword to search table titles for"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Tables per page"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Language: en or sv"
+        }
+      ],
+      "testedWith": {
+        "query": "population",
+        "pageSize": 5
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 136,
+          "bytes": 5810
+        },
+        {
+          "status": 200,
+          "latencyMs": 131,
+          "bytes": 5810
+        },
+        {
+          "status": 200,
+          "latencyMs": 132,
+          "bytes": 5810
+        }
+      ],
+      "responseShape": "{language:string,links:[{…}],page:{links:[{…}],pageNumber:number,pageSize:number,totalElements:number,totalPages:number},tables:[{…}]}"
+    },
+    {
+      "key": "data.scb_statistics_swede_statistics.get",
+      "name": "Get a table's title, time coverage and last update",
+      "description": "Get a table's title, time coverage and last update",
+      "method": "GET",
+      "path": "/ov0104/v2beta/api/v2/tables/{tableId}",
+      "operationId": "getTableInfo",
+      "inputs": [
+        {
+          "name": "tableId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Table id from searchTables, e.g. TAB638 (population by region, age and sex)"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Language: en or sv"
+        }
+      ],
+      "testedWith": {
+        "tableId": "TAB638"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 135,
+          "bytes": 1027
+        },
+        {
+          "status": 200,
+          "latencyMs": 131,
+          "bytes": 1027
+        },
+        {
+          "status": 200,
+          "latencyMs": 132,
+          "bytes": 1027
+        }
+      ],
+      "responseShape": "{category:string,description:string,firstPeriod:string,id:string,label:string,language:string,lastPeriod:string,links:[{…}],paths:[[{…}]],sortCode:string,source:string,subjectCode:string}"
+    },
+    {
+      "key": "data.scb_statistics_swede_statistics2.get",
+      "name": "Get a table's default selection of figures as JSON-stat",
+      "description": "Get a table's default selection of figures as JSON-stat",
+      "method": "GET",
+      "path": "/ov0104/v2beta/api/v2/tables/{tableId}/data",
+      "operationId": "getTableData",
+      "inputs": [
+        {
+          "name": "tableId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Table id from searchTables"
+        },
+        {
+          "name": "outputFormat",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Must be json-stat2 to get JSON"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Language: en or sv"
+        }
+      ],
+      "testedWith": {
+        "tableId": "TAB638",
+        "outputFormat": "json-stat2"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 3935,
+          "bytes": 16287
+        },
+        {
+          "status": 200,
+          "latencyMs": 132,
+          "bytes": 16287
+        },
+        {
+          "status": 200,
+          "latencyMs": 130,
+          "bytes": 16287
+        }
+      ],
+      "responseShape": "{class:string,dimension:{ContentsCode:{…},Kon:{…},Region:{…},Tid:{…}},extension:{contact:[{…}],discontinued:object,noteMandatory:{…},px:{…}},id:[string],label:string,note:[string],role:{metric:[string],time:[string]},size:[number],source:string,updated:string,value:[number],version:string}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-04T22:22:14.205Z",
+  "agentVersion": "0.1.0"
+}
