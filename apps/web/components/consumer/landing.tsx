@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BadgeCheck, Bot, BookOpen, Clock, Coins, Compass, Handshake, Map as MapIcon, MousePointerClick, Network, PlugZap, Receipt, ShieldCheck, UserCheck, Zap } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo } from "react";
@@ -10,9 +10,35 @@ import { LiquidMetal } from "@/components/nexa/liquid-metal";
 import { categoryName } from "./lib";
 import { SavingsCharts, fmtUsd, useStats } from "./stats";
 
-const StarScene = dynamic(() => import("@/components/nexa/star-scene").then((m) => m.StarScene), { ssr: false });
+/** The pinned particle field; each section below picks the shape it morphs into with data-morph. */
+const MorphField = dynamic(() => import("@/components/nexa/morph-field").then((m) => m.MorphField), { ssr: false });
 
 const fmtX = (v: number) => (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(1));
+
+const STEPS = [
+  { title: "Find", text: "A daily crawl finds websites that allow automated agents." },
+  { title: "Map", text: "It reads robots.txt, pages, search and API descriptions to see what is allowed." },
+  { title: "Test", text: "Every action runs live, repeatedly. Only the reliable ones are listed." },
+  { title: "Serve", text: "Run tested actions over MCP and REST. Mostly read-only; changes ask first." },
+];
+
+const ROADMAP = [
+  { title: "Agent–agent", text: "Agents find each other, hand off tasks and show evidence, without sharing credentials or private history." },
+  { title: "Agent–transaction", text: "Approved plans become actions like bookings and orders, within spending limits. Payments use existing providers." },
+  { title: "Agent–human", text: "People see the plan, approve what matters, and can pause or revoke authority at any time." },
+];
+
+const WHY_NOW = [
+  { title: "A2A protocol", href: "https://a2a-protocol.org/v0.3.0/specification/", text: "Agents discover each other's capabilities, delegate tasks and exchange results." },
+  { title: "Agent Skills", href: "https://agentskills.io/home", text: "Instructions, scripts and resources bundle into procedures that can be reused." },
+  { title: "Playwright MCP", href: "https://github.com/microsoft/playwright-mcp", text: "Browser tools let agents operate sites that have no agent interface yet." },
+];
+
+const BUSINESS = [
+  { title: "Plug into any agent", text: "Connect Claude and other assistants over MCP, or call the REST API." },
+  { title: "Verified, not guessed", text: "Actions are listed only after passing live tests, and results are checked." },
+  { title: "Predictable cost", text: "No model tokens per task, so cost stays flat on any site." },
+];
 
 export function Landing() {
   const { stats, error } = useStats();
@@ -24,16 +50,17 @@ export function Landing() {
   }, [stats]);
 
   return (
-    <>
-      {/* HERO */}
-      <section className="n-hero">
+    <div className="m-page">
+      <MorphField />
+
+      {/* HERO · ring */}
+      <section className="m-sec m-hero" data-morph="ring" data-place="center">
         <p className="n-eyebrow">
           <span className="c-dot" aria-hidden /> {stats ? `Web4 · ${stats.siteCount} websites mapped and tested` : "Web4 · an internet that can act"}
         </p>
         <BlurText as="h1" className="n-display" text="The web, turned into actions" gradient="AI agents can run." delay={0.1} />
         <BlurIn as="p" className="n-lede" delay={0.55}>
-          An internet where people delegate outcomes, agents coordinate the work and businesses offer their services to that network. The foundation works
-          today: Nexa maps websites, tests every action live and lets agents run them for a fraction of a frontier model&rsquo;s compute.
+          Nexa maps websites, tests every action live and serves them to agents. The foundation works today.
         </BlurIn>
         <BlurIn className="n-cta" delay={0.75}>
           <LiquidMetal href="/app" size="lg">
@@ -46,179 +73,104 @@ export function Landing() {
         </BlurIn>
       </section>
 
-      {/* The 3D star is pinned behind the page; this stage leaves room for it under the hero. */}
-      <StarScene />
-      <div className="n-star-stage" aria-hidden />
-
-      {/* METRICS */}
-      <section className="n-metrics" aria-label="Nexa in numbers" aria-live="polite">
-        <Metric value={stats ? stats.siteCount.toLocaleString() : "–"} label="websites usable right now" />
-        <Metric value={stats ? stats.actionCount.toLocaleString() : "–"} label="tested actions on them" />
-        <Metric value={stats ? `${fmtX(stats.savings.timesCheaper)}×` : "–"} label="cheaper than the average frontier AI model" accent />
-        <Metric value={stats ? `${fmtX(stats.savings.timesFaster)}×` : "–"} label="faster per task" />
-      </section>
-      {error && !stats ? <p className="c-note bad">Live numbers are unavailable right now.</p> : null}
-
-      {/* PROBLEM */}
-      <section className="n-section">
-        <p className="n-kicker">The problem</p>
-        <BlurText as="h2" className="n-h2" inView stagger={0.04} text="The internet connects services. People still do the coordination." />
-        <p className="n-sub">
-          Finishing a real goal means opening several apps, moving information between accounts, comparing terms, getting approvals and checking that each step
-          worked. AI can now understand the request. It still can’t reliably find trustworthy services, use unfamiliar ones, act with permission or recover when
-          something goes wrong. The missing piece is the connection between human intent and coordinated action.
-        </p>
-        <div className="n-compare">
-          <div className="n-card n-card-muted">
-            <h3>
-              <MousePointerClick size={18} /> Agents on the web today
-            </h3>
-            <ul>
-              <li>An AI model reads each page, reasons and clicks, step after step.</li>
-              <li>Around 100,000 tokens and close to a minute for a short task.</li>
-              <li>Results vary run to run, and nothing is checked.</li>
-              <li>The same work is repeated for every user, every time.</li>
-            </ul>
-          </div>
-          <div className="n-card n-card-glow">
-            <h3>
-              <Zap size={18} /> With Nexa
-            </h3>
-            <ul>
-              <li>Each site is mapped and its actions learned once.</li>
-              <li>Every action is tested live before it’s listed.</li>
-              <li>Agents run it directly: no model tokens, a fraction of a second.</li>
-              <li>Each result is verified, with a receipt.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="n-section">
-        <p className="n-kicker">Live today</p>
-        <BlurText as="h2" className="n-h2" inView stagger={0.04} text="Step one: map and test the web, so agents don’t have to." />
-        <ol className="n-steps">
-          <Step icon={Compass} n="01" title="Find">
-            Our site agent crawls the web and public directories every day, looking for websites that allow automated agents.
-          </Step>
-          <Step icon={MapIcon} n="02" title="Map">
-            It reads robots.txt and maps each site’s pages, search and API descriptions to see which actions are allowed.
-          </Step>
-          <Step icon={BadgeCheck} n="03" title="Test">
-            Every action is called live, repeatedly. Only the ones that work reliably are listed.
-          </Step>
-          <Step icon={PlugZap} n="04" title="Serve">
-            Agents and people run tested actions over MCP and a REST API. Results are verified and come with a receipt. Today these are mostly read-only actions
-            on public sites, and anything that changes something asks for confirmation.
-          </Step>
-        </ol>
-      </section>
-
-      {/* COMPUTE */}
-      <section id="savings" className="n-section">
-        <p className="n-kicker">Compute saved</p>
-        <BlurText as="h2" className="n-h2" inView stagger={0.04} text="The same task, for a fraction of the compute." />
-        <p className="n-sub">
-          Nexa measured on live tasks, compared with leading models from OpenAI, Google, Anthropic, xAI, DeepSeek and Mistral doing the same task by
-          themselves.
-        </p>
-        <div className="n-panel">{stats ? <SavingsCharts stats={stats} /> : !error ? <p className="c-muted">Loading…</p> : null}</div>
-        {stats ? (
-          <p className="n-footnote">
-            Average frontier model: {fmtUsd(stats.savings.avgFrontierCostUsd)} per task. Nexa: {fmtUsd(stats.executions.avgCostUsd)}. That’s{" "}
-            {fmtUsd(stats.savings.savedPer1000TasksUsd)} saved per 1,000 tasks.{" "}
-            <Link href="/app/docs#compute" className="c-link">
-              <BookOpen size={15} /> How we measured this
-            </Link>
+      {/* PROBLEM · scattered clusters */}
+      <section className="m-sec m-left" data-morph="scatter" data-place="right" data-scale="0.85">
+        <div className="m-copy">
+          <Head kicker="The problem" h2="Isolated services. People in the middle." />
+          <p className="n-sub">
+            Finishing one goal means several apps, accounts and approvals. AI understands the request, but it still can&rsquo;t reliably find, use and check
+            unfamiliar services.
           </p>
-        ) : null}
-      </section>
-
-      {/* ROADMAP */}
-      <section className="n-section">
-        <p className="n-kicker">Where this goes · roadmap</p>
-        <BlurText as="h2" className="n-h2" inView stagger={0.04} text="From tested actions to delegated outcomes." />
-        <p className="n-sub">
-          We believe the next major interface of the internet is delegation. People state a goal and set the boundaries. Agents work together across services and
-          return results people can understand and verify. Three connected components make that possible. They are our roadmap, not products you can use today.
-        </p>
-        <div className="n-grid3">
-          <Feature icon={Network} title="Agent–agent">
-            Agents discover what other agents can do, hand off tasks, report progress and show evidence of results. They share reusable procedures and permitted
-            context, never a customer’s credentials or private history.
-          </Feature>
-          <Feature icon={Receipt} title="Agent–transaction">
-            An agreed plan becomes an authorized action: purchases, bookings, quote requests and orders, within spending limits and approvals. Proposed is kept
-            separate from approved, and attempted from confirmed. Payments run through existing providers.
-          </Feature>
-          <Feature icon={UserCheck} title="Agent–human">
-            People say what they want and how much to delegate, without learning MCP servers or integrations. They see the plan, approve the decisions that
-            matter, and can pause or revoke authority at any time.
-          </Feature>
-        </div>
-        <p className="n-footnote">
-          Illustration of the intended future: a hardware team asks, “Get these components here before our next build, within this budget, and ask me before
-          accepting substitutes.” Agents check suppliers and prepare a plan, the user approves, agents place the orders and return confirmations, and exceptions
-          come back with alternatives.
-        </p>
-      </section>
-
-      {/* WHY NOW */}
-      <section className="n-section">
-        <p className="n-kicker">Why now</p>
-        <BlurText as="h2" className="n-h2" inView stagger={0.04} text="The pieces exist. The opening is connecting them." />
-        <div className="n-grid3">
-          <Feature icon={Handshake} title="Agents can interoperate">
-            The{" "}
-            <a href="https://a2a-protocol.org/v0.3.0/specification/" className="c-link" target="_blank" rel="noreferrer">
-              A2A protocol
-            </a>{" "}
-            lets agents discover capabilities, delegate tasks and exchange results.
-          </Feature>
-          <Feature icon={BookOpen} title="Know-how is portable">
-            The{" "}
-            <a href="https://agentskills.io/home" className="c-link" target="_blank" rel="noreferrer">
-              Agent Skills
-            </a>{" "}
-            format bundles instructions, scripts and resources so procedures can be reused.
-          </Feature>
-          <Feature icon={Bot} title="Tools reach the existing web">
-            Browser automation such as{" "}
-            <a href="https://github.com/microsoft/playwright-mcp" className="c-link" target="_blank" rel="noreferrer">
-              Playwright MCP
-            </a>{" "}
-            lets agents operate sites that have no agent interface yet.
-          </Feature>
+          <p className="m-bridge">So we started with the web itself.</p>
         </div>
       </section>
 
-      {/* FOR BUSINESSES */}
-      <section className="n-section">
-        <p className="n-kicker">For businesses</p>
-        <BlurText as="h2" className="n-h2" inView stagger={0.04} text="Become a capability agents can work with." />
-        <p className="n-sub">
-          Websites and businesses become discoverable capabilities. Today that means your actions are mapped, tested and available to any agent. Next, we want to work
-          with businesses to publish agent-accessible capabilities directly.
-        </p>
-        <div className="n-grid3">
-          <Feature icon={Bot} title="Plug into any agent">
-            Connect Claude and other AI assistants over MCP, or call the REST API from your own product.
-          </Feature>
-          <Feature icon={ShieldCheck} title="Verified, not guessed">
-            Actions are listed only after passing live tests, and every result is checked before it’s returned.
-          </Feature>
-          <Feature icon={Coins} title="Predictable cost">
-            No model tokens per task, so cost stays flat however long the page or complex the site.
-          </Feature>
+      {/* LIVE TODAY · helix with floating stats */}
+      <section className="m-sec m-center m-tall" data-morph="helix" data-place="center">
+        <div className="m-copy m-copy-center">
+          <Head kicker="Live today" h2="Map and test the web once." />
+          <p className="n-sub">Nexa does the slow work in advance, so agents don&rsquo;t have to read and guess page by page.</p>
         </div>
+        <div className="m-helix" aria-live="polite">
+          <div className="m-helix-side">
+            <Metric value={stats ? stats.siteCount.toLocaleString() : "–"} label="websites usable right now" />
+            <Metric value={stats ? stats.actionCount.toLocaleString() : "–"} label="tested actions on them" />
+          </div>
+          <div className="m-helix-gap" aria-hidden />
+          <div className="m-helix-side">
+            <Metric value={stats ? `${fmtX(stats.savings.timesCheaper)}×` : "–"} label="cheaper than the average frontier AI model" accent />
+            <Metric value={stats ? `${fmtX(stats.savings.timesFaster)}×` : "–"} label="faster per task" />
+          </div>
+        </div>
+        {error && !stats ? <p className="c-note bad">Live numbers are unavailable right now.</p> : null}
+        <ol className="m-steps">
+          {STEPS.map((s, i) => (
+            <li key={s.title}>
+              <span className="m-step-n">0{i + 1}</span>
+              <b>{s.title}</b>
+              <span>{s.text}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="m-bridge m-bridge-center">Tested once, run cheaply.</p>
+      </section>
 
+      {/* COMPUTE · funnel */}
+      <section id="savings" className="m-sec m-left" data-morph="funnel" data-place="right" data-scale="0.9">
+        <div className="m-copy m-copy-wide">
+          <Head kicker="Compute saved" h2="The same task, a fraction of the compute." />
+          <p className="n-sub">
+            Measured on live tasks against leading frontier models doing the same work alone. Running a tested action spends no model tokens.
+          </p>
+          <div className="m-panel">{stats ? <SavingsCharts stats={stats} /> : !error ? <p className="c-muted">Loading…</p> : null}</div>
+          {stats ? (
+            <p className="n-footnote">
+              Average frontier model: {fmtUsd(stats.savings.avgFrontierCostUsd)} per task. Nexa: {fmtUsd(stats.executions.avgCostUsd)}. That&rsquo;s{" "}
+              {fmtUsd(stats.savings.savedPer1000TasksUsd)} saved per 1,000 tasks.{" "}
+              <Link href="/app/docs#compute" className="c-link">
+                <BookOpen size={15} /> How we measured this
+              </Link>
+            </p>
+          ) : null}
+          <p className="m-bridge">Next: what this makes possible.</p>
+        </div>
+      </section>
+
+      {/* ROADMAP · galaxy */}
+      <section className="m-sec m-center m-tall" data-morph="galaxy" data-place="center">
+        <div className="m-copy m-copy-center">
+          <Head kicker="Roadmap, not live" h2="From tested actions to delegated outcomes." />
+          <p className="n-sub">
+            People set a goal and limits. Agents coordinate across services and return results people can verify. These three parts are our roadmap, not
+            products available today.
+          </p>
+        </div>
+        <div className="m-spacer" aria-hidden />
+        <Items items={ROADMAP} />
+        <p className="m-bridge m-bridge-center">The pieces to build it already exist.</p>
+      </section>
+
+      {/* WHY NOW · horizon */}
+      <section className="m-sec m-left m-top" data-morph="wave" data-place="center">
+        <div className="m-copy">
+          <Head kicker="Why now" h2="The pieces exist. Few connect them." />
+        </div>
+        <Items items={WHY_NOW} />
+        <p className="m-bridge">That makes capabilities worth offering.</p>
+      </section>
+
+      {/* FOR BUSINESSES · black hole */}
+      <section className="m-sec m-center m-tall" data-morph="blackhole" data-place="center" data-scale="1.1">
+        <div className="m-copy m-copy-center">
+          <Head kicker="For businesses" h2="Become a capability agents can use." />
+          <p className="n-sub">
+            Today your actions are mapped, tested and open to any agent. Next, we want to publish agent-ready capabilities with businesses directly.
+          </p>
+        </div>
+        <div className="m-spacer" aria-hidden />
+        <Items items={BUSINESS} />
         {topCategories.length ? (
-          <div className="n-dir">
-            <div>
-              <h3>What’s in the directory</h3>
-              <p className="c-muted">Grows every day as the site agent learns new websites.</p>
-            </div>
+          <div className="m-dir">
             <div className="c-chips">
               {topCategories.map(([cat, n]) => (
                 <Link key={cat} href="/app/business/directory" className="c-chip">
@@ -231,58 +183,65 @@ export function Landing() {
             </Link>
           </div>
         ) : null}
+        <p className="m-bridge m-bridge-center">Back to where it started.</p>
       </section>
 
-      {/* CLOSING CTA */}
-      <section className="n-closing">
-        <Clock size={22} aria-hidden />
-        <BlurText as="h2" className="n-h2" inView stagger={0.04} text="Help build an internet that can act." />
-        <p className="n-sub">
-          Our mission: connect people, businesses and AI agents through a trusted network where agents collaborate, transact and turn human intent into action.
-          Start with the tested web today.
-        </p>
-        <div className="n-cta center">
-          <LiquidMetal href="/app/business#connect" size="lg">
-            Get an API key <ArrowRight size={18} />
-          </LiquidMetal>
-          <Link href="/app/docs" className="c-btn big ghost">
-            Read the docs
-          </Link>
+      {/* CLOSING · the ring again */}
+      <section className="m-sec m-center m-closing" data-morph="ring" data-place="center">
+        <div className="m-copy m-copy-center">
+          <Head kicker="Start now" h2="Build an internet that can act." />
+          <p className="n-sub">Start with the tested web today. Get a key and run your first action.</p>
+          <div className="n-cta center">
+            <LiquidMetal href="/app/business#connect" size="lg">
+              Get an API key <ArrowRight size={18} />
+            </LiquidMetal>
+            <Link href="/app/docs" className="c-btn big ghost lg-btn">
+              <GlassLayer tint={0.04} bevelDepth={22} />
+              <span className="lg-content">Read the docs</span>
+            </Link>
+          </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+function Head({ kicker, h2 }: { kicker: string; h2: string }) {
+  return (
+    <>
+      <p className="n-kicker">{kicker}</p>
+      <BlurText as="h2" className="n-h2" inView stagger={0.04} text={h2} />
     </>
+  );
+}
+
+function Items({ items }: { items: { title: string; text: string; href?: string }[] }) {
+  return (
+    <ul className="m-items">
+      {items.map((it) => (
+        <li key={it.title}>
+          <b>
+            {it.href ? (
+              <a href={it.href} target="_blank" rel="noreferrer" className="c-link">
+                {it.title}
+              </a>
+            ) : (
+              it.title
+            )}
+          </b>
+          <span>{it.text}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 function Metric({ value, label, accent }: { value: string; label: string; accent?: boolean }) {
   return (
-    <div className={`n-metric lg-box ${accent ? "accent" : ""}`}>
-      <GlassLayer radius={20} tint={accent ? 0.08 : 0.04} bevelDepth={28} scale={90} />
+    <div className={`n-metric m-metric lg-box ${accent ? "accent" : ""}`}>
+      <GlassLayer radius={18} tint={accent ? 0.06 : 0.03} bevelDepth={24} scale={80} />
       <span className="n-metric-value">{value}</span>
       <span className="n-metric-label">{label}</span>
-    </div>
-  );
-}
-
-function Step({ icon: Icon, n, title, children }: { icon: typeof MapIcon; n: string; title: string; children: React.ReactNode }) {
-  return (
-    <li className="n-step">
-      <span className="n-step-top">
-        <Icon size={20} aria-hidden />
-        <span className="n-step-n">{n}</span>
-      </span>
-      <b>{title}</b>
-      <span className="c-muted">{children}</span>
-    </li>
-  );
-}
-
-function Feature({ icon: Icon, title, children }: { icon: typeof MapIcon; title: string; children: React.ReactNode }) {
-  return (
-    <div className="n-card">
-      <Icon size={20} className="n-feature-icon" aria-hidden />
-      <b>{title}</b>
-      <p className="c-muted">{children}</p>
     </div>
   );
 }
