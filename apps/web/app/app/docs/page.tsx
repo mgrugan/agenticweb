@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { LiveTally, Methodology, SavingsCharts, useStats } from "@/components/consumer/stats";
+import { MathDocs } from "@/components/consumer/math-docs";
 
 export default function DocsPage() {
   const { stats, error } = useStats();
@@ -13,6 +14,7 @@ export default function DocsPage() {
         <a className="c-link" href="#what">What it is</a>
         <a className="c-link" href="#how">How sites are learned</a>
         <a className="c-link" href="#compute">Compute comparison</a>
+        <a className="c-link" href="#math">The math</a>
         <a className="c-link" href="#connect">Connecting</a>
         <a className="c-link" href="#limits">Limits and safety</a>
       </nav>
@@ -27,8 +29,8 @@ export default function DocsPage() {
       <h2 className="c-h2" id="how">How sites are learned</h2>
       <ol className="c-steps">
         <li>
-          <b>Find.</b> Our site agent reads public API directories and crawls the web, following links from site to site, looking for sites that publish a
-          machine-readable description (OpenAPI, AI plugin manifests or a search box).
+          <b>Find.</b> Our site agent reads public API directories, open-data portals and the official MCP server registry, and crawls the web, following
+          links from site to site, looking for sites that publish a machine-readable description (OpenAPI, MCP, AI plugin manifests or a search box).
         </li>
         <li>
           <b>Map.</b> For each site it reads robots.txt, crawls a few pages, and records the forms, search and API documentation it finds.
@@ -64,6 +66,9 @@ export default function DocsPage() {
       ) : (
         <p className="c-note">Loading…</p>
       )}
+
+      <h2 className="c-h2" id="math">The math</h2>
+      <MathDocs />
 
       <h2 className="c-h2" id="connect">Connecting</h2>
       <p>

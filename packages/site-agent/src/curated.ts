@@ -21,6 +21,23 @@ export interface CuratedSite {
 
 const BASE: CuratedSite[] = [
   {
+    slug: "tesseract-threat-check",
+    name: "Tesseract Threat Check",
+    description: "Check whether a website or link is on public malware or phishing blocklists (about 1.4 million known bad domains, updated daily) before opening it or entering details.",
+    category: "security",
+    homepage: "https://webtesseract.com/app/docs#threat-check",
+    baseUrl: "https://webtesseract.com",
+    ops: [
+      {
+        path: "/api/tools/threat-check",
+        operationId: "checkDomain",
+        summary: "Check a website or link for malware and phishing",
+        tags: ["threat"],
+        params: [p("domain", "string", "paypal.com", { required: true, description: "A domain or a full link, e.g. login.example.com or https://example.com/page" })],
+      },
+    ],
+  },
+  {
     slug: "open-meteo-places",
     name: "Open-Meteo Places",
     description: "Find any city, town or place in the world: its coordinates, country, timezone and population.",
