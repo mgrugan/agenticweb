@@ -24,7 +24,7 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LiquidMetal } from "@/components/nexa/liquid-metal";
-import { NexaMark } from "@/components/nexa/logo";
+import { TesseractMark } from "@/components/nexa/logo";
 import { ThinkingOrb } from "@/components/nexa/thinking-orb";
 import { type ActionRef, COMMANDS, type Conversation, type Message, loadChats, newId, respond, saveChats } from "./assistant";
 import { FieldInput } from "./field-input";
@@ -36,7 +36,7 @@ const STARTERS = [
   { icon: Search, title: "Find", sub: "Search tested actions", send: "/find " },
   { icon: Zap, title: "Run", sub: "Do something on a website", send: "/run " },
   { icon: LayoutGrid, title: "Browse", sub: "Explore by category", send: "/categories" },
-  { icon: HelpCircle, title: "Learn", sub: "What Nexa is and does", send: "What is Nexa?" },
+  { icon: HelpCircle, title: "Learn", sub: "What Tesseract is and does", send: "What is Tesseract?" },
 ];
 
 export function ChatApp() {
@@ -114,10 +114,10 @@ export function ChatApp() {
   return (
     <div className="chat">
       <div className={`c-scrim ${drawer ? "show" : ""}`} onClick={() => setDrawer(false)} aria-hidden />
-      <aside className={`chat-side ${drawer ? "show" : ""}`} aria-label="Nexa">
+      <aside className={`chat-side ${drawer ? "show" : ""}`} aria-label="Tesseract">
         <div className="chat-side-top">
-          <Link href="/" aria-label="Nexa home" className="chat-logo">
-            <NexaMark size={44} />
+          <Link href="/" aria-label="Tesseract home" className="chat-logo">
+            <TesseractMark size={44} />
           </Link>
           <button className="chat-icon-btn" onClick={newChat} aria-label="New chat" title="New chat">
             <Plus size={18} />
@@ -179,7 +179,7 @@ export function ChatApp() {
         <div className={`chat-body ${messages.length ? "" : "empty"}`}>
           {messages.length === 0 ? (
             <div className="chat-hello">
-              <NexaMark size={92} className="chat-hello-mark" />
+              <TesseractMark size={92} className="chat-hello-mark" />
               <h1>What do you want to get done?</h1>
               <p>Find, run and verify actions on real websites.</p>
             </div>
@@ -193,7 +193,7 @@ export function ChatApp() {
                 ) : (
                   <li key={m.id} className={`chat-msg nexa ${m.kind ?? ""}`}>
                     <span className="chat-avatar" aria-hidden>
-                      <NexaMark size={18} />
+                      <TesseractMark size={18} />
                     </span>
                     <div className="chat-msg-body">
                       <p>{m.text}</p>
@@ -228,7 +228,7 @@ export function ChatApp() {
               )}
               {thinking ? (
                 <li className="chat-msg nexa">
-                  <ThinkingOrb label="Nexa is looking…" />
+                  <ThinkingOrb label="Tesseract is looking…" />
                 </li>
               ) : null}
               <div ref={endRef} />
@@ -277,8 +277,8 @@ export function ChatApp() {
                 }
                 if (e.key === "Escape") setMenu(false);
               }}
-              placeholder="Tell Nexa what to do…"
-              aria-label="Message Nexa"
+              placeholder="Tell Tesseract what to do…"
+              aria-label="Message Tesseract"
             />
             <div className="chat-composer-row">
               <button type="button" className="chat-icon-btn" aria-label="Commands" aria-expanded={menu} onClick={() => setMenu(!menu)} title="Commands">

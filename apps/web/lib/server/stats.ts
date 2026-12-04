@@ -171,7 +171,7 @@ export async function publicStats(): Promise<PublicStats> {
       seconds: frontierSeconds,
       tokens: tokensIn + tokensOut,
     })).sort((a, b) => b.costUsd - a.costUsd),
-    { id: "engine", label: "Nexa", provider: "Us", kind: "engine", costUsd: engineCost, seconds: engineSeconds, tokens: 0 },
+    { id: "engine", label: "Tesseract", provider: "Us", kind: "engine", costUsd: engineCost, seconds: engineSeconds, tokens: 0 },
   ];
 
   const frontier = comparison.filter((c) => c.kind === "frontier");

@@ -4,7 +4,7 @@ import { BarChart3, BookOpen, Building2, Globe, Home, Menu, Search, X } from "lu
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { NexaWordmark } from "@/components/nexa/logo";
+import { TesseractWordmark } from "@/components/nexa/logo";
 import dynamic from "next/dynamic";
 import { LiquidMetal } from "@/components/nexa/liquid-metal";
 
@@ -13,14 +13,14 @@ const NetworkBackdrop = dynamic(() => import("@/components/nexa/morph-field").th
 
 const LINKS = [
   { href: "/", label: "Home", icon: Home, top: false },
-  { href: "/app", label: "Use Nexa", icon: Search, top: true },
+  { href: "/app", label: "Use Tesseract", icon: Search, top: true },
   { href: "/#savings", label: "Compute saved", icon: BarChart3, top: false },
   { href: "/app/business", label: "For businesses", icon: Building2, top: true },
   { href: "/app/business/directory", label: "Directory", icon: Globe, top: true },
   { href: "/app/docs", label: "Docs", icon: BookOpen, top: true },
 ];
 
-/** Nexa frame: night-sky background, a top bar (links on wide screens, pull-out menu everywhere) and a footer. */
+/** Tesseract frame: night-sky background, a top bar (links on wide screens, pull-out menu everywhere) and a footer. */
 export function ConsumerShell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -51,8 +51,8 @@ export function ConsumerShell({ children, wide = false }: { children: ReactNode;
           <button className="c-icon-btn c-menu-btn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
             <Menu size={20} />
           </button>
-          <Link href="/" className="c-brand" aria-label="Nexa home">
-            <NexaWordmark />
+          <Link href="/" className="c-brand" aria-label="Tesseract home">
+            <TesseractWordmark />
           </Link>
           <nav className="c-toplinks" aria-label="Main">
             {LINKS.filter((l) => l.top).map((l) => (
@@ -70,7 +70,7 @@ export function ConsumerShell({ children, wide = false }: { children: ReactNode;
       <div className={`c-scrim ${open ? "show" : ""}`} onClick={() => setOpen(false)} aria-hidden />
       <nav className={`c-drawer ${open ? "show" : ""}`} aria-label="Menu" aria-hidden={!open}>
         <div className="c-drawer-head">
-          <NexaWordmark />
+          <TesseractWordmark />
           <button className="c-icon-btn" aria-label="Close menu" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
             <X size={20} />
           </button>
@@ -88,15 +88,15 @@ export function ConsumerShell({ children, wide = false }: { children: ReactNode;
 
       <footer className="c-footer">
         <div className="c-footer-inner">
-          <NexaWordmark />
+          <TesseractWordmark />
           <nav aria-label="Footer">
-            <Link href="/app">Use Nexa</Link>
+            <Link href="/app">Use Tesseract</Link>
             <Link href="/app/business">For businesses</Link>
             <Link href="/app/business/directory">Directory</Link>
             <Link href="/app/docs">Docs</Link>
             <a href="/docs">API reference</a>
           </nav>
-          <p className="c-muted c-small">© {new Date().getFullYear()} Nexa. Every listed action is tested live before it&rsquo;s shown.</p>
+          <p className="c-muted c-small">© {new Date().getFullYear()} Tesseract. Every listed action is tested live before it&rsquo;s shown.</p>
         </div>
       </footer>
     </div>

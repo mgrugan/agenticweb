@@ -45,7 +45,7 @@ export function ApiLines() {
     useTransform(scrollYProgress, [0, 0.8], [0, 1.2]),
   ];
   return (
-    <section ref={ref} className="n-gemini" aria-label="Nexa API">
+    <section ref={ref} className="n-gemini" aria-label="Tesseract API">
       <div className="n-gemini-sticky">
         <div className="n-gemini-stage">
           <Lines lengths={lengths} />

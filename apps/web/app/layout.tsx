@@ -5,11 +5,11 @@ import "@/styles/globals.css";
 
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-geist-mono", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-manrope", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], weight: ["200", "300", "400", "500", "600"], variable: "--font-manrope", display: "swap" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500"], variable: "--font-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Nexa", template: "%s · Nexa" },
+  title: { default: "Tesseract", template: "%s · Tesseract" },
   description: "Discover, verify, compile and serve executable internet actions for AI agents.",
 };
 

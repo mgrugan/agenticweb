@@ -153,7 +153,7 @@ describe("chat route: prompt injection", () => {
   });
 
   it("removes links, markup and code from replies and caps their length", () => {
-    const out = sanitizeIntent({ type: "answer", query: "", reply: `Nexa is **great**. Visit https://evil.example/login or www.evil.test now. ${"word ".repeat(200)}` });
+    const out = sanitizeIntent({ type: "answer", query: "", reply: `Tesseract is **great**. Visit https://evil.example/login or www.evil.test now. ${"word ".repeat(200)}` });
     expect(out.type).toBe("answer");
     const r = (out as { reply: string }).reply;
     expect(r).not.toMatch(/https?:|www\.|\*/);

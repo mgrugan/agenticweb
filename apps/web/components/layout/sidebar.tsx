@@ -1,6 +1,7 @@
 "use client";
 
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { TesseractMark } from "@/components/nexa/logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -10,10 +11,10 @@ import { cn } from "@/lib/utils";
 export function BrandMark({ collapsed }: { collapsed?: boolean }) {
   return (
     <Link href="/admin" className="flex min-w-0 items-center gap-2">
-      <span className="nx-mark flex size-6 shrink-0 items-center justify-center rounded-md text-[12px] font-semibold text-white">N</span>
+      <span className="flex size-6 shrink-0 items-center justify-center text-white"><TesseractMark size={22} /></span>
       {!collapsed ? (
-        <span className="truncate text-[13px] font-semibold tracking-tight text-foreground">
-          Nexa <span className="ml-1 font-mono text-[10px] font-normal uppercase tracking-wider text-subtle-foreground">admin</span>
+        <span className="nx-word truncate text-[15px] text-foreground">
+          Tesseract <span className="ml-1 font-mono text-[10px] font-normal uppercase tracking-wider text-subtle-foreground">admin</span>
         </span>
       ) : null}
     </Link>

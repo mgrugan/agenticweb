@@ -129,7 +129,7 @@ export function AccountMenu() {
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>
           <span className="block text-[13px] text-foreground">Dashboard operator</span>
-          <span className="block font-normal">Nexa admin</span>
+          <span className="block font-normal">Tesseract admin</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
@@ -159,7 +159,7 @@ export function AccountMenu() {
   );
 }
 
-const ORGS: Org[] = [{ id: "nexa", name: "Nexa", plan: "preview" }];
+const ORGS: Org[] = [{ id: "nexa", name: "Tesseract", plan: "preview" }];
 
 export function Topbar({ onOpenMobileNav }: { onOpenMobileNav: () => void }) {
   return (

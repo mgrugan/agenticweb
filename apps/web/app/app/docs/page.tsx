@@ -8,7 +8,7 @@ export default function DocsPage() {
   return (
     <div className="c-doc">
       <h1 className="c-title">Documentation</h1>
-      <p className="c-muted">What Nexa does, how it learns websites, how much compute it saves, and how to connect to it.</p>
+      <p className="c-muted">What Tesseract does, how it learns websites, how much compute it saves, and how to connect to it.</p>
       <nav className="c-toc" aria-label="On this page">
         <a className="c-link" href="#what">What it is</a>
         <a className="c-link" href="#how">How sites are learned</a>
@@ -19,7 +19,7 @@ export default function DocsPage() {
 
       <h2 className="c-h2" id="what">What it is</h2>
       <p>
-        Nexa turns websites into actions that people and AI agents can use directly, such as looking up a postcode, listing public holidays or
+        Tesseract turns websites into actions that people and AI agents can use directly, such as looking up a postcode, listing public holidays or
         searching a catalogue. Each action is learned once and tested live before it is listed. After that, running it needs no AI model.
       </p>
       <LiveTally stats={stats} />
@@ -51,7 +51,7 @@ export default function DocsPage() {
 
       <h2 className="c-h2" id="compute">Compute comparison</h2>
       <p className="c-muted">
-        The same task, done by Nexa and by leading frontier AI models working through the website themselves. Hover or tap a bar for details.
+        The same task, done by Tesseract and by leading frontier AI models working through the website themselves. Hover or tap a bar for details.
       </p>
       {stats ? (
         <>

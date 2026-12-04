@@ -72,7 +72,7 @@ export function LiveTally({ stats }: { stats: PublicStats | null }) {
   );
 }
 
-/** Each provider's own brand colour; Nexa keeps the site's blue → violet. */
+/** Each provider's own brand colour; Tesseract keeps the site's blue → violet. */
 const BRAND: Record<string, string> = {
   OpenAI: "#10a37f",
   Anthropic: "#d97757",
@@ -175,7 +175,7 @@ function CompareChart({ stats }: { stats: PublicStats }) {
         <span className="cc-titles">
           <figcaption className="cc-title">{measure === "cost" ? "Cost per task" : "Time per task"}</figcaption>
           <span className="cc-sub">
-            Nexa {engine ? format(value(engine)) : "–"} · average frontier model {format(avg)}
+            Tesseract {engine ? format(value(engine)) : "–"} · average frontier model {format(avg)}
           </span>
         </span>
         <span className="cc-toggle" role="tablist" aria-label="Measure">
@@ -190,7 +190,7 @@ function CompareChart({ stats }: { stats: PublicStats }) {
       <div className="cc-body">
         <div className="cc-legend" aria-hidden>
           <span>
-            <i className="sw-nexa" /> Nexa, measured
+            <i className="sw-nexa" /> Tesseract, measured
           </span>
           <span>
             <i className="sw-model" /> Frontier model, estimated
@@ -226,7 +226,7 @@ function CompareChart({ stats }: { stats: PublicStats }) {
                 aria-label={`${r.label} (${r.provider}): ${format(v)}, ${ratio}% of the average`}
               >
                 <span className="cc-badge" aria-hidden>
-                  {r.kind === "engine" ? "N" : r.provider.slice(0, 1)}
+                  {r.kind === "engine" ? "T" : r.provider.slice(0, 1)}
                 </span>
                 <span className="cc-name">
                   {r.label}
@@ -265,7 +265,7 @@ function CompareChart({ stats }: { stats: PublicStats }) {
         </div>
 
         <p className="cc-note">
-          <span aria-hidden>✦</span> Nexa is <b>{fmtX(times)}× {measure === "cost" ? "cheaper" : "faster"}</b> than the average frontier model
+          <span aria-hidden>✦</span> Tesseract is <b>{fmtX(times)}× {measure === "cost" ? "cheaper" : "faster"}</b> than the average frontier model
           {priciest ? (
             <>
               . <b style={{ color: BRAND[priciest.provider] }}>{priciest.label}</b> {measure === "cost" ? "costs" : "takes"} the most at {format(value(priciest))}.
@@ -322,7 +322,7 @@ export function Methodology({ stats }: { stats: PublicStats }) {
   return (
     <>
       <p>
-        <b>Nexa.</b>{" "}
+        <b>Tesseract.</b>{" "}
         {stats.executions.source === "measured"
           ? `Averaged from the last ${stats.executions.measured} verified tasks on the live system: ${fmtUsd(stats.executions.avgCostUsd)} and ${fmtSec(stats.executions.avgSeconds)} per task.`
           : `Our standard compute charge (${fmtUsd(stats.executions.avgCostUsd)} per task) until enough real tasks have run to measure.`}{" "}
@@ -338,7 +338,7 @@ export function Methodology({ stats }: { stats: PublicStats }) {
       </p>
       <p>
         <b>Averages.</b> &ldquo;Average frontier model&rdquo; is the mean cost of the {rows.length - 1} models below: {fmtUsd(s.avgFrontierCostUsd)} per task. At
-        that rate, every 1,000 tasks run through Nexa save about {fmtUsd(s.savedPer1000TasksUsd)}.
+        that rate, every 1,000 tasks run through Tesseract save about {fmtUsd(s.savedPer1000TasksUsd)}.
       </p>
       <div className="c-table-wrap">
         <table className="c-table">

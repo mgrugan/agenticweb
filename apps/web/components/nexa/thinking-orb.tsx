@@ -4,8 +4,8 @@ import dynamic from "next/dynamic";
 
 const Globe = dynamic(() => import("@/components/ui/globe").then((m) => m.Globe), { ssr: false });
 
-/** Nexa's "working" indicator: a small spinning globe of points with a status line. */
-export function ThinkingOrb({ label = "Nexa is working…", detail }: { label?: string; detail?: string }) {
+/** Tesseract's "working" indicator: a small spinning globe of points with a status line. */
+export function ThinkingOrb({ label = "Tesseract is working…", detail }: { label?: string; detail?: string }) {
   return (
     <div className="n-think" role="status" aria-live="polite">
       <div className="n-think-orb" aria-hidden>

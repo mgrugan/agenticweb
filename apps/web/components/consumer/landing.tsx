@@ -53,15 +53,15 @@ export function Landing() {
     <div className="m-page">
       <MorphField />
 
-      {/* HERO · a globe of connected agents */}
-      <section className="m-sec m-hero" data-morph="globe" data-place="center" data-y="-0.38" data-scale="1.05">
+      {/* HERO · a tesseract of connected agents */}
+      <section className="m-sec m-hero" data-morph="tesseract" data-place="center" data-y="-0.16" data-scale="0.95">
         <BlurText as="h1" className="n-display" text="The web, turned into actions" gradient="AI agents can run." delay={0.1} />
         <BlurIn as="p" className="n-lede" delay={0.55}>
-          Nexa maps websites, tests every action live and serves them to agents. The foundation works today.
+          Tesseract maps websites, tests every action live and serves them to agents. The foundation works today.
         </BlurIn>
         <BlurIn className="n-cta" delay={0.75}>
           <LiquidMetal href="/app" size="lg">
-            Try Nexa <ArrowRight size={18} />
+            Try Tesseract <ArrowRight size={18} />
           </LiquidMetal>
           <LiquidMetal href="/app/business" size="lg">
             For businesses
@@ -85,7 +85,7 @@ export function Landing() {
       <section className="m-sec m-center m-tall" data-morph="helix" data-place="center">
         <div className="m-copy m-copy-center">
           <Head kicker="Live today" h2="Map and test the web once." />
-          <p className="n-sub">Nexa does the slow work in advance, so agents don&rsquo;t have to read and guess page by page.</p>
+          <p className="n-sub">Tesseract does the slow work in advance, so agents don&rsquo;t have to read and guess page by page.</p>
         </div>
         <div className="m-helix" aria-live="polite">
           <div className="m-helix-side">
@@ -129,7 +129,7 @@ export function Landing() {
           <div className="m-panel">{stats ? <SavingsCharts stats={stats} /> : !error ? <p className="c-muted">Loading…</p> : null}</div>
           {stats ? (
             <p className="n-footnote">
-              Average frontier model: {fmtUsd(stats.savings.avgFrontierCostUsd)} per task. Nexa: {fmtUsd(stats.executions.avgCostUsd)}. That&rsquo;s{" "}
+              Average frontier model: {fmtUsd(stats.savings.avgFrontierCostUsd)} per task. Tesseract: {fmtUsd(stats.executions.avgCostUsd)}. That&rsquo;s{" "}
               {fmtUsd(stats.savings.savedPer1000TasksUsd)} saved per 1,000 tasks.{" "}
               <Link href="/app/docs#compute" className="c-link">
                 <BookOpen size={15} /> How we measured this
@@ -190,8 +190,8 @@ export function Landing() {
         <p className="m-bridge m-bridge-center">Back to where it started.</p>
       </section>
 
-      {/* CLOSING · back to the globe */}
-      <section className="m-sec m-center m-closing" data-morph="globe" data-place="center">
+      {/* CLOSING · back to the tesseract */}
+      <section className="m-sec m-center m-closing" data-morph="tesseract" data-place="center">
         <div className="m-copy m-copy-center">
           <Head kicker="Start now" h2="Build an internet that can act." />
           <p className="n-sub">Start with the tested web today. Get a key and run your first action.</p>

@@ -4,7 +4,7 @@ import type { ActionDTO } from "@iae/shared-types";
 import { categoryName, consumerApi, siteName, visibleActions } from "./lib";
 
 /**
- * Nexa's consumer assistant. It is task-only by design: it answers questions about Nexa,
+ * Tesseract's consumer assistant. It is task-only by design: it answers questions about Tesseract,
  * runs slash commands, and finds tested website actions. Anything else is politely declined.
  *
  * Every reply goes through `respond()`. When a language model is connected later it should
@@ -26,43 +26,43 @@ export const COMMANDS: { cmd: string; args?: string; desc: string }[] = [
   { cmd: "/find", args: "<what you want to do>", desc: "Search tested actions" },
   { cmd: "/run", args: "<action>", desc: "Pick the best action and open it here" },
   { cmd: "/categories", desc: "Browse actions by category" },
-  { cmd: "/sites", desc: "How many websites Nexa can use" },
-  { cmd: "/faq", desc: "Common questions about Nexa" },
-  { cmd: "/help", desc: "Everything Nexa can do here" },
+  { cmd: "/sites", desc: "How many websites Tesseract can use" },
+  { cmd: "/faq", desc: "Common questions about Tesseract" },
+  { cmd: "/help", desc: "Everything Tesseract can do here" },
   { cmd: "/clear", desc: "Start a new chat" },
 ];
 
 type Faq = { q: string; a: string; keys: RegExp; links?: LinkRef[] };
 export const FAQS: Faq[] = [
   {
-    q: "What is Nexa?",
+    q: "What is Tesseract?",
     keys: /\b(what|who)\b.*\b(nexa|you|this)\b|\babout (nexa|you)\b|\bwhat can you do\b|\bwhat do you do\b/,
-    a: "Nexa turns websites into tested actions. Tell me what you want to get done, like looking up a postcode or checking public holidays, and I'll find the right site, run it for you and check the result. I only do tasks on websites Nexa has mapped and tested.",
+    a: "Tesseract turns websites into tested actions. Tell me what you want to get done, like looking up a postcode or checking public holidays, and I'll find the right site, run it for you and check the result. I only do tasks on websites Tesseract has mapped and tested.",
   },
   {
-    q: "How does Nexa know an action works?",
+    q: "How does Tesseract know an action works?",
     keys: /\b(test|tested|testing|verify|verified|reliable|trust|accurate|work)\b/,
     a: "Our site agent maps each website, then calls every possible action live, again and again. Only actions that work reliably are listed, and each result is checked with the site before I show it to you.",
   },
   {
     q: "Is it free?",
     keys: /\b(free|cost|price|pricing|pay|paid|money|charge)\b/,
-    a: "Using Nexa here is free while it's in preview. Businesses and developers can connect their own agents with an API key.",
+    a: "Using Tesseract here is free while it's in preview. Businesses and developers can connect their own agents with an API key.",
     links: [{ label: "For businesses", href: "/app/business" }],
   },
   {
     q: "Is it safe? Will it change anything?",
     keys: /\b(safe|safety|secure|security|privacy|private|data|change anything|buy|purchase|confirm)\b/,
-    a: "Most actions only read public information. Anything that would change or buy something asks you to confirm first, and you see exactly what will happen. Nexa only uses sites that allow automated agents in their robots.txt.",
+    a: "Most actions only read public information. Anything that would change or buy something asks you to confirm first, and you see exactly what will happen. Tesseract only uses sites that allow automated agents in their robots.txt.",
   },
   {
     q: "Which websites can it use?",
     keys: /\b(which|what|how many)\b.*\b(sites?|websites?)\b|\bdirectory\b|\bsupported\b/,
-    a: "Nexa grows every day as the site agent learns new websites. You can browse every one in the directory, or type /categories.",
+    a: "Tesseract grows every day as the site agent learns new websites. You can browse every one in the directory, or type /categories.",
     links: [{ label: "Open the directory", href: "/app/business/directory" }],
   },
   {
-    q: "Can I use Nexa from my own AI agent?",
+    q: "Can I use Tesseract from my own AI agent?",
     keys: /\b(api|mcp|agent|claude|developer|integrat|connect|key|sdk)\b/,
     a: "Yes. Every action is available over MCP and a REST API, so Claude and other AI agents can call them directly for a fraction of the compute a model would spend clicking through pages.",
     links: [
@@ -73,13 +73,13 @@ export const FAQS: Faq[] = [
   {
     q: "Why is it cheaper than a frontier AI model?",
     keys: /\b(cheap|cheaper|compute|faster|speed|tokens?|frontier|gpt|gemini|savings?)\b/,
-    a: "A frontier model reads each page, reasons and clicks, step after step. Nexa learns each site once, so running an action needs no model tokens and takes a fraction of a second.",
+    a: "A frontier model reads each page, reasons and clicks, step after step. Tesseract learns each site once, so running an action needs no model tokens and takes a fraction of a second.",
     links: [{ label: "See the compute comparison", href: "/#savings" }],
   },
 ];
 
 const GREETING = /^(hi|hey|hello|yo|hiya|good (morning|afternoon|evening)|sup)\b[!. ]*$/i;
-/** General-assistant requests Nexa deliberately does not do. */
+/** General-assistant requests Tesseract deliberately does not do. */
 const OFF_TOPIC =
   /\b(write|draft|compose|poem|story|essay|lyrics|joke|homework|code|program|script|debug|summari[sz]e|rewrite|paraphrase|opinion|advice|feel|love|meaning of life|tell me about yourself|roleplay|pretend|imagine|chat with me)\b/i;
 
@@ -93,14 +93,14 @@ function reply(text: string, extra: Omit<Extract<Message, { role: "nexa" }>, "id
 }
 
 const helpReply = () =>
-  reply("I'm built for one job: getting things done on websites Nexa has tested. Type what you want to do, or use a command:", {
+  reply("I'm built for one job: getting things done on websites Tesseract has tested. Type what you want to do, or use a command:", {
     kind: "help",
     chips: COMMANDS.filter((c) => c.cmd !== "/clear").map((c) => ({ label: c.cmd, send: c.args ? `${c.cmd} ` : c.cmd })),
   });
 
 const blockedReply = () =>
   reply(
-    "I can't help with that. I'm not a general chatbot: I only find and run tested actions on websites, and answer questions about Nexa. Try telling me something you want to get done online.",
+    "I can't help with that. I'm not a general chatbot: I only find and run tested actions on websites, and answer questions about Tesseract. Try telling me something you want to get done online.",
     { kind: "blocked", chips: [{ label: "What can you do?", send: "/help" }, { label: "Browse categories", send: "/categories" }] },
   );
 
@@ -210,8 +210,8 @@ export async function respond(input: string, ctx: Ctx): Promise<Message | "clear
       case "/sites":
         return reply(
           ctx.siteCount != null
-            ? `Nexa can use ${ctx.siteCount} websites right now, with ${ctx.actionCount} tested actions between them. More are added every day.`
-            : "Nexa adds new websites every day. Browse them all in the directory.",
+            ? `Tesseract can use ${ctx.siteCount} websites right now, with ${ctx.actionCount} tested actions between them. More are added every day.`
+            : "Tesseract adds new websites every day. Browse them all in the directory.",
           { links: [{ label: "Open the directory", href: "/app/business/directory" }] },
         );
       case "/faq":
@@ -229,7 +229,7 @@ export async function respond(input: string, ctx: Ctx): Promise<Message | "clear
   switch (intent.type) {
     case "greet":
       return reply("Hi! Tell me something you want to get done online and I'll find a tested way to do it.", {
-        chips: [{ label: "What is Nexa?", send: "What is Nexa?" }, { label: "/categories", send: "/categories" }],
+        chips: [{ label: "What is Tesseract?", send: "What is Tesseract?" }, { label: "/categories", send: "/categories" }],
       });
     case "faq":
       return reply(intent.faq.a, { kind: "faq", links: intent.faq.links });

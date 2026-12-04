@@ -13,9 +13,9 @@ import * as THREE from "three";
  * funnel (compute narrowing), galaxy (an orbiting ecosystem), wave (a horizon), blackhole (pull).
  */
 
-export type MorphShape = "globe" | "ring" | "scatter" | "helix" | "funnel" | "galaxy" | "wave" | "blackhole";
+export type MorphShape = "tesseract" | "ring" | "scatter" | "helix" | "funnel" | "galaxy" | "wave" | "blackhole";
 
-type Shape = { pts: Float32Array; spin: number; tilt: number; wave?: boolean };
+type Shape = { pts: Float32Array; spin: number; tilt: number; wave?: boolean; yaw?: number; p4?: Float32Array };
 
 const rand = mulberry(7);
 function mulberry(a: number) {
@@ -39,55 +39,40 @@ function build(name: MorphShape, n: number): Shape {
     p[i * 3 + 1] = y;
     p[i * 3 + 2] = z;
   };
-  // Globe of agents: nodes spread over a sphere, each linked to its nearest neighbours by arcs.
-  const G = 2.05;
-  const nodes: [number, number, number][] = [];
-  const edges: [number, number][] = [];
-  if (name === "globe") {
-    const M = 72;
-    for (let k = 0; k < M; k++) {
-      const y = 1 - (2 * (k + 0.5)) / M;
-      const r = Math.sqrt(1 - y * y);
-      const th = k * 2.39996 + (rand() - 0.5) * 0.5;
-      nodes.push([Math.cos(th) * r, y, Math.sin(th) * r]);
-    }
-    for (let a = 0; a < M; a++) {
-      const near = nodes
-        .map((q, b) => [b, (q[0] - nodes[a]![0]) ** 2 + (q[1] - nodes[a]![1]) ** 2 + (q[2] - nodes[a]![2]) ** 2] as const)
-        .filter(([b]) => b !== a)
-        .sort((x, y) => x[1] - y[1])
-        .slice(0, 3);
-      for (const [b] of near) if (a < b) edges.push([a, b]);
-    }
+  // Tesseract: the 16 corners of a 4D hypercube (every combination of ±1) and the 32 edges that join
+  // corners differing in one coordinate. Points are stored in 4D and rotated through the fourth
+  // dimension each frame, so the inner and outer cubes turn through each other.
+  const p4 = name === "tesseract" ? new Float32Array(n * 4) : undefined;
+  const corners: number[][] = [];
+  const tedges: [number, number][] = [];
+  if (p4) {
+    for (let c = 0; c < 16; c++) corners.push([c & 1 ? 1 : -1, c & 2 ? 1 : -1, c & 4 ? 1 : -1, c & 8 ? 1 : -1]);
+    for (let a = 0; a < 16; a++) for (let d = 0; d < 4; d++) if (!(a & (1 << d))) tedges.push([a, a | (1 << d)]);
   }
+  const set4 = (i: number, x: number, y: number, z: number, w: number) => {
+    p4![i * 4] = x;
+    p4![i * 4 + 1] = y;
+    p4![i * 4 + 2] = z;
+    p4![i * 4 + 3] = w;
+  };
   for (let i = 0; i < n; i++) {
     const r1 = rand();
     switch (name) {
-      case "globe": {
-        if (r1 < 0.4) {
-          // faint latitude / longitude grid
-          const th = rand() * Math.PI * 2;
-          if (i % 2) {
-            const lat = (Math.floor(rand() * 9) - 4) * (Math.PI / 10);
-            set(i, Math.cos(th) * Math.cos(lat) * G, Math.sin(lat) * G, Math.sin(th) * Math.cos(lat) * G);
-          } else {
-            const lon = Math.floor(rand() * 12) * (Math.PI / 12);
-            set(i, Math.cos(th) * Math.cos(lon) * G, Math.sin(th) * G, Math.cos(th) * Math.sin(lon) * G);
-          }
-        } else if (r1 < 0.55) {
-          // agents: bright knots at each node
-          const q = nodes[i % nodes.length]!;
-          const R = G * 1.02;
-          set(i, q[0] * R + gauss() * 0.028, q[1] * R + gauss() * 0.028, q[2] * R + gauss() * 0.028);
-        } else {
-          // connections: arcs lifted off the surface between neighbouring agents
-          const [a, b] = edges[i % edges.length]!;
-          const A = nodes[a]!, B = nodes[b]!;
+      case "tesseract": {
+        if (r1 < 0.16) {
+          // bright knots at the corners
+          const c = corners[i % 16]!;
+          set4(i, c[0]! + gauss() * 0.035, c[1]! + gauss() * 0.035, c[2]! + gauss() * 0.035, c[3]! + gauss() * 0.035);
+        } else if (r1 < 0.93) {
+          // the edges, drawn as fine lines of dots
+          const [ea, eb] = tedges[i % tedges.length]!;
+          const A = corners[ea]!, B = corners[eb]!;
           const u = rand();
-          const x = A[0] + (B[0] - A[0]) * u, y = A[1] + (B[1] - A[1]) * u, z = A[2] + (B[2] - A[2]) * u;
-          const len = Math.hypot(x, y, z) || 1;
-          const R = G * (1.02 + 0.1 * Math.sin(Math.PI * u));
-          set(i, (x / len) * R + gauss() * 0.008, (y / len) * R + gauss() * 0.008, (z / len) * R + gauss() * 0.008);
+          const g = 0.012;
+          set4(i, A[0]! + (B[0]! - A[0]!) * u + gauss() * g, A[1]! + (B[1]! - A[1]!) * u + gauss() * g, A[2]! + (B[2]! - A[2]!) * u + gauss() * g, A[3]! + (B[3]! - A[3]!) * u + gauss() * g);
+        } else {
+          // faint dust inside the hypercube
+          set4(i, rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1);
         }
         break;
       }
@@ -176,12 +161,12 @@ function build(name: MorphShape, n: number): Shape {
       }
     }
   }
-  const spins: Record<MorphShape, number> = { globe: 0.07, ring: 0.02, scatter: 0.03, helix: 0.18, funnel: 0.25, galaxy: 0.06, wave: 0, blackhole: 0.09 };
-  const tilts: Record<MorphShape, number> = { globe: 0.38, ring: 0, scatter: 0, helix: 0, funnel: 0, galaxy: 1.2, wave: 0, blackhole: 1.42 };
-  return { pts: p, spin: spins[name], tilt: tilts[name], wave: name === "wave" };
+  const spins: Record<MorphShape, number> = { tesseract: 0.05, ring: 0.02, scatter: 0.03, helix: 0.18, funnel: 0.25, galaxy: 0.06, wave: 0, blackhole: 0.09 };
+  const tilts: Record<MorphShape, number> = { tesseract: 0.42, ring: 0, scatter: 0, helix: 0, funnel: 0, galaxy: 1.2, wave: 0, blackhole: 1.42 };
+  return { pts: p, spin: spins[name], tilt: tilts[name], wave: name === "wave", yaw: name === "tesseract" ? 0.62 : 0, p4 };
 }
 
-const SHAPES: MorphShape[] = ["globe", "ring", "scatter", "helix", "funnel", "galaxy", "wave", "blackhole"];
+const SHAPES: MorphShape[] = ["tesseract", "ring", "scatter", "helix", "funnel", "galaxy", "wave", "blackhole"];
 const PLACE: Record<string, number> = { center: 0, left: -1, right: 1 };
 
 type Sec = { shape: MorphShape; place: number; scale: number; y: number };
@@ -305,8 +290,27 @@ function Field({ reduce, fixed, dim = 1 }: { reduce: boolean; fixed?: Sec; dim?:
     const sa = shapes[A.shape];
     const sb = shapes[B.shape];
     const out = geom.attributes.position!.array as Float32Array;
-    const aa = time * sa.spin;
-    const ab = time * sb.spin;
+    const aa = time * sa.spin + (sa.yaw ?? 0);
+    const ab = time * sb.spin + (sb.yaw ?? 0);
+    // 4D turn for the tesseract: rotate in the x–w and z–w planes, then project to 3D with perspective.
+    const q = 0.35 + time * 0.22;
+    const c1 = Math.cos(q), s1 = Math.sin(q), c2 = Math.cos(q * 0.6), s2 = Math.sin(q * 0.6);
+    const fold = (p4: Float32Array, i: number, dst: Float32Array) => {
+      const k = i * 4;
+      let x = p4[k]!, z = p4[k + 2]!, w = p4[k + 3]!;
+      const y = p4[k + 1]!;
+      const xr = x * c1 - w * s1;
+      w = x * s1 + w * c1;
+      x = xr;
+      const zr = z * c2 - w * s2;
+      w = z * s2 + w * c2;
+      z = zr;
+      const f = 0.74 * (3 / (3 - w));
+      dst[0] = x * f;
+      dst[1] = y * f;
+      dst[2] = z * f;
+    };
+    const tmp = new Float32Array(3);
     const ca = Math.cos(aa), sna = Math.sin(aa), cb = Math.cos(ab), snb = Math.sin(ab);
     const cta = Math.cos(sa.tilt), sta = Math.sin(sa.tilt), ctb = Math.cos(sb.tilt), stb = Math.sin(sb.tilt);
     const pa = sa.pts, pb = sb.pts;
@@ -314,6 +318,12 @@ function Field({ reduce, fixed, dim = 1 }: { reduce: boolean; fixed?: Sec; dim?:
     for (let i = 0; i < N; i++) {
       const j = i * 3;
       // shape A
+      if (sa.p4) {
+        fold(sa.p4, i, tmp);
+        pa[j] = tmp[0]!;
+        pa[j + 1] = tmp[1]!;
+        pa[j + 2] = tmp[2]!;
+      }
       let x = pa[j]!, y = pa[j + 1]!, z = pa[j + 2]!;
       let rx = x * ca - z * sna, rz = x * sna + z * ca;
       if (sa.wave) y = -1.9 + 0.32 * Math.sin(x * 0.75 + z * 1.2 + time * 0.25) + 0.16 * Math.sin(x * 1.9 - z * 0.8 - time * 0.18);
@@ -325,6 +335,12 @@ function Field({ reduce, fixed, dim = 1 }: { reduce: boolean; fixed?: Sec; dim?:
         continue;
       }
       // shape B
+      if (sb.p4) {
+        fold(sb.p4, i, tmp);
+        pb[j] = tmp[0]!;
+        pb[j + 1] = tmp[1]!;
+        pb[j + 2] = tmp[2]!;
+      }
       x = pb[j]!;
       y = pb[j + 1]!;
       z = pb[j + 2]!;
@@ -364,12 +380,12 @@ export function MorphField() {
   );
 }
 
-/** A still frame of the agent network globe, used behind the chat. Renders once, then idles. */
+/** A still frame of the tesseract, used behind the chat and admin sign-in. Renders once, then idles. */
 export function NetworkBackdrop() {
   return (
     <div className="m-field m-field-still" aria-hidden>
       <Canvas frameloop="demand" dpr={[1, 2]} gl={{ alpha: true, antialias: false }} camera={{ position: [0, 0, 9], fov: 35 }}>
-        <Field reduce fixed={{ shape: "globe", place: 0, scale: 1.25, y: 0 }} dim={0.55} />
+        <Field reduce fixed={{ shape: "tesseract", place: 0, scale: 1.2, y: 0 }} dim={0.55} />
         <Settle />
       </Canvas>
     </div>

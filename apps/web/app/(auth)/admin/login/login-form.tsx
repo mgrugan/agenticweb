@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 import { LiquidMetal } from "@/components/nexa/liquid-metal";
+import { TesseractMark } from "@/components/nexa/logo";
 
 const NetworkBackdrop = dynamic(() => import("@/components/nexa/morph-field").then((m) => m.NetworkBackdrop), { ssr: false });
 
@@ -56,9 +57,9 @@ function Form({ locked }: { locked: boolean }) {
       <form className="al-card" onSubmit={submit} noValidate>
         <div className="al-brand">
           <span className="al-mark" aria-hidden>
-            N
+            <TesseractMark size={18} />
           </span>
-          <span>Nexa</span>
+          <span>Tesseract</span>
           <span className="al-tag">Admin</span>
         </div>
         <h1 className="al-title">Sign in to the dashboard</h1>
@@ -89,7 +90,7 @@ function Form({ locked }: { locked: boolean }) {
           {busy ? "Signing in…" : "Sign in"} <ArrowRight size={18} />
         </LiquidMetal>
         <a className="al-back" href="/">
-          Back to nexa
+          Back to Tesseract
         </a>
       </form>
     </main>
