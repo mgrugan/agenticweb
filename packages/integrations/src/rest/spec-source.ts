@@ -36,3 +36,13 @@ export function loadSkillSpec(specUrl: string): unknown {
   if (!dir) throw new Error("skill library not found (set SKILLS_DIR)");
   return JSON.parse(readFileSync(join(dir, slug, "openapi.json"), "utf8"));
 }
+
+/** A skill that is a screened third-party MCP server keeps its tool list in `skills/<slug>/mcp.json`. */
+export function loadSkillMcp(specUrl: string): unknown | null {
+  const slug = specUrl.slice(SKILL_SCHEME.length);
+  if (!/^[a-z0-9][a-z0-9-]{0,62}$/.test(slug)) throw new Error(`invalid skill reference ${specUrl}`);
+  const dir = skillsDir();
+  if (!dir) throw new Error("skill library not found (set SKILLS_DIR)");
+  const p = join(dir, slug, "mcp.json");
+  return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null;
+}

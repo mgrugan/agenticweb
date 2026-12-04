@@ -2,7 +2,8 @@ import { guardedFetch, PolicyViolationError, type NetworkPolicy } from "@iae/pol
 import { validateSchemaLite } from "@iae/shared-types";
 import { ConnectorError, type Connector, type ConnectorOperation, type ConnectorResponse, type InvokeContext } from "../connector.js";
 import { parseOpenApi } from "./openapi.js";
-import { isSkillSpec, loadSkillSpec } from "./spec-source.js";
+import { isSkillSpec, loadSkillMcp, loadSkillSpec } from "./spec-source.js";
+import { McpClientConnector, type McpServerSpec } from "../mcp/client-connector.js";
 
 export interface RestConnectorOptions {
   id: string;
@@ -29,8 +30,13 @@ export class RestConnector implements Connector {
     this.ops = new Map(operations.map((o) => [o.operationId, o]));
   }
 
-  static async fromSpecUrl(opts: Omit<RestConnectorOptions, "operations" | "spec"> & { specUrl: string; timeoutMs?: number }): Promise<RestConnector> {
-    if (isSkillSpec(opts.specUrl)) return new RestConnector({ ...opts, spec: loadSkillSpec(opts.specUrl) });
+  /** Builds the connector for a service's description. A skill may be a screened MCP server instead of a REST API. */
+  static async fromSpecUrl(opts: Omit<RestConnectorOptions, "operations" | "spec"> & { specUrl: string; timeoutMs?: number }): Promise<Connector> {
+    if (isSkillSpec(opts.specUrl)) {
+      const mcp = loadSkillMcp(opts.specUrl);
+      if (mcp) return new McpClientConnector({ id: opts.id, server: mcp as McpServerSpec, policy: opts.policy });
+      return new RestConnector({ ...opts, spec: loadSkillSpec(opts.specUrl) });
+    }
     const res = await guardedFetch(opts.specUrl, opts.policy, { timeoutMs: opts.timeoutMs ?? 10_000, headers: await (opts.credentialHeaders?.() ?? Promise.resolve({})) });
     if (res.status !== 200) throw new ConnectorError(`spec fetch failed with status ${res.status}`, "transport");
     return new RestConnector({ ...opts, spec: res.body });

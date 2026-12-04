@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { learnSite, type Outcome } from "./agent.js";
 import { readFileSync } from "node:fs";
@@ -10,7 +10,7 @@ import { apisGuruCandidates, slugFor } from "./scout.js";
 import { CURATED, curatedSpec } from "./curated.js";
 import { research } from "./research.js";
 import { portalCandidates, portalSpec } from "./portals.js";
-import { screenRegistry, type ServerVerdict } from "./mcp-registry.js";
+import { mcpSkillFiles, mcpSlug, screenRegistry, type ServerVerdict } from "./mcp-registry.js";
 import { readIndex, writeIndex } from "./skill.js";
 
 /**
@@ -144,6 +144,21 @@ async function main() {
         1,
       )}\n`,
     );
+    // Publish to the skill library: one folder per accepted server; folders of dropped or dangerous servers are removed.
+    const dangerous = new Set(rejected.filter((v) => v.danger).map((v) => v.name));
+    const publish = kept.filter((k) => !dangerous.has(k.name) && k.tools.some((t) => t.verified));
+    const keepSlugs = new Set(publish.map((k) => mcpSlug(k.name)));
+    let index = readIndex(outDir).filter((e) => !e.slug.startsWith("mcp-") || keepSlugs.has(e.slug));
+    for (const d of readdirSync(outDir)) if (d.startsWith("mcp-") && !keepSlugs.has(d)) rmSync(join(outDir, d), { recursive: true, force: true });
+    for (const v of publish) {
+      const f = mcpSkillFiles(v);
+      mkdirSync(join(outDir, f.slug), { recursive: true });
+      writeFileSync(join(outDir, f.slug, "skill.json"), `${JSON.stringify(f.skill, null, 2)}\n`);
+      writeFileSync(join(outDir, f.slug, "mcp.json"), `${JSON.stringify(f.mcp, null, 2)}\n`);
+      writeFileSync(join(outDir, f.slug, "SKILL.md"), f.md);
+      index = [...index.filter((e) => e.slug !== f.slug), f.entry];
+    }
+    writeIndex(outDir, index);
     console.log(`${r.verdicts.length} screened, ${accepted.length} accepted, ${rejected.filter((v) => v.danger).length} flagged dangerous; ${kept.length} servers on file`);
     return;
   }

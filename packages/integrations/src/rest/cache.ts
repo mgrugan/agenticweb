@@ -1,4 +1,5 @@
 import type { NetworkPolicy } from "@iae/policy-engine";
+import type { Connector } from "../connector.js";
 import { RestConnector } from "./connector.js";
 
 export interface CachedServiceRef {
@@ -15,7 +16,7 @@ export interface CachedServiceRef {
  * (e.g. right after a repaired workflow is activated).
  */
 export class RestConnectorCache {
-  private readonly entries = new Map<string, { at: number; connector: RestConnector; ops: Set<string> }>();
+  private readonly entries = new Map<string, { at: number; connector: Connector; ops: Set<string> }>();
   constructor(
     private readonly opts: {
       privateHostAllowlist: string[];
@@ -28,7 +29,7 @@ export class RestConnectorCache {
     return { allowedDomains: s.allowedDomains, privateHostAllowlist: this.opts.privateHostAllowlist };
   }
 
-  async get(orgId: string, s: CachedServiceRef, requiredOps: string[] = []): Promise<RestConnector> {
+  async get(orgId: string, s: CachedServiceRef, requiredOps: string[] = []): Promise<Connector> {
     const key = `${orgId}:${s.id}`;
     const e = this.entries.get(key);
     const fresh = e && Date.now() - e.at < (this.opts.ttlMs ?? 30_000) && requiredOps.every((o) => e.ops.has(o));

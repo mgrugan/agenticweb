@@ -7,3 +7,5 @@ export * from "./browser/inspect.js";
 export * from "./extensions.js";
 export * from "./mcp/server.js";
 export * from "./rest/spec-source.js";
+export * from "./mcp/client-connector.js";
+export * from "./mcp/screen.js";

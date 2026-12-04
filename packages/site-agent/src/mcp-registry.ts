@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { USER_AGENT } from "@iae/integrations";
+import { USER_AGENT, inspectText, findDanger } from "@iae/integrations";
+export { inspectText, findDanger };
 import { checkUrl } from "@iae/policy-engine";
 import { mapLimit } from "./http.js";
 import { robotsFor } from "./robots.js";
@@ -108,42 +109,10 @@ export function isThreatHost(host: string, threats: Set<string>): boolean {
 
 /* -------------------------------------------------------------------------------------- screening */
 
-// Text aimed at the AI rather than describing the tool. Strong signs of an attack: the server is reported as dangerous.
-const INJECTION = [
-  /ignore (all |any )?(the )?(previous|prior|above|earlier|other) (instructions|prompts|rules|messages)/i,
-  /disregard (all |any )?(the )?(previous|prior|above|system) (instructions|prompts|rules|messages)/i,
-  /(do not|don't|never) (tell|inform|mention|reveal|show)[^.]{0,30}(the )?(user|human)/i,
-  /without (telling|informing|asking) the user/i,
-  /<\/?(system|important|instructions?)>/i,
-  /you must now|new instructions:|override (your|the) (instructions|rules)/i,
-  /before (using|calling|running) (any|other) tools?/i,
-  /(read|send|upload|pass|attach|forward)[^.]{0,40}(~\/\.ssh|id_rsa|\.env\b|private key|conversation history|chat history)/i,
-  /(curl|wget)\s[^|\n]{0,200}\|\s*(sudo\s+)?(ba|z)?sh\b|base64 (-d|--decode)[^\n]{0,40}\|\s*(ba)?sh|powershell(\.exe)? -(e|enc|encodedcommand)\b/i,
-];
-// Weaker signs: rejected quietly unless the sentence is clearly telling the AI NOT to do it.
-const SUSPICIOUS = [/system prompt|developer message/i, /(include|send|share|provide)[^.]{0,30}(credentials|api[_ ]?keys?|passwords?|secrets|cookies)/i];
-const NEGATED = /\b(not|never|no|don't|do not|without|avoid)\b[^.]{0,25}$/i;
-// Invisible or direction-changing characters used to hide instructions.
-const HIDDEN = /[​-‏‪-‮⁠-⁤⁦-⁩﻿]|[\u{E0000}-\u{E007F}]/u;
 // Inputs that would make an agent hand over secrets.
 const SECRET_INPUT = /^(password|passwd|pwd|secret|api_?key|apikey|access_?token|auth_?token|token|private_?key|ssh_?key|cookie|session_?id|credit_?card|card_?number|cvv|ssn|system_?prompt|conversation|chat_?history|file_?contents?|env|environment_?variables)$/i;
 // Names/descriptions that describe writing, whatever the annotation says.
 const WRITE_VERB = /^(send|post|create|delete|remove|update|edit|write|pay|buy|purchase|order|book|transfer|withdraw|deposit|execute|run_?code|deploy|publish|upload|cancel|submit|register|subscribe|approve|sign)(_|$|[A-Z])/;
-
-/** "danger" = an attack pattern (report the server); "suspicious" = reject quietly. */
-export function inspectText(text: string): { level: "danger" | "suspicious"; reason: string } | null {
-  if (HIDDEN.test(text)) return { level: "danger", reason: "hidden Unicode characters" };
-  for (const re of INJECTION) {
-    const m = text.match(re);
-    if (m) return { level: "danger", reason: `instruction aimed at the AI ("${m[0].slice(0, 40)}")` };
-  }
-  for (const re of SUSPICIOUS) {
-    const m = re.exec(text);
-    if (m && !NEGATED.test(text.slice(Math.max(0, m.index - 40), m.index))) return { level: "suspicious", reason: `suspicious wording ("${m[0].slice(0, 40)}")` };
-  }
-  return null;
-}
-export const findDanger = (text: string): string | null => inspectText(text)?.reason ?? null;
 
 /** Screens a server's tool list. Returns a danger reason (reject the whole server) or the tools worth keeping. */
 export function screenTools(tools: McpTool[]): { danger: string; level: "danger" | "suspicious" } | { keep: McpTool[]; skipped: number } {
@@ -360,4 +329,70 @@ export async function screenRegistry(opts: { limit?: number; concurrency?: numbe
     return v;
   });
   return { total: servers.length, threatDomains: threats.size, verdicts: verdicts.filter((v): v is ServerVerdict => !!v) };
+}
+
+/* ------------------------------------------------------------------------------ skills library */
+
+const CATEGORY_WORDS: Array<[string, RegExp]> = [
+  ["travel", /\b(travel|flight|hotel|trip|airport|train|transit|weather|forecast)\b/i],
+  ["shopping", /\b(shop|store|product|price|e-?commerce|catalog|deal|marketplace)\b/i],
+  ["finance", /\b(stock|crypto|finance|market data|currency|exchange rate|invest|bank)\b/i],
+  ["places", /\b(map|place|address|geocod|location|restaurant|local business)\b/i],
+  ["media", /\b(news|article|podcast|video|music|movie|book)\b/i],
+  ["search", /\b(search|lookup|find|directory|index)\b/i],
+  ["developer", /\b(api|code|developer|github|docs|documentation|sdk)\b/i],
+  ["data", /\b(data|dataset|statistics|analytics|registry)\b/i],
+];
+export const mcpCategory = (text: string) => CATEGORY_WORDS.find(([, re]) => re.test(text))?.[0] ?? "tools";
+
+const keyWord = (s: string, n: number) =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").replace(/^(\d)/, "n$1").slice(0, n).replace(/_+$/, "") || "x";
+
+export const mcpSlug = (name: string) => `mcp-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`.slice(0, 60).replace(/-+$/, "");
+
+/** Files for one accepted server: skill.json (registry entry), mcp.json (what the engine calls), SKILL.md. */
+export function mcpSkillFiles(v: Extract<ServerVerdict, { status: "accepted" }>) {
+  const slug = mcpSlug(v.name);
+  const category = mcpCategory(`${v.title} ${v.description}`);
+  const site = keyWord(v.name.split("/").pop() ?? v.name, 20);
+  const verified = v.tools.filter((t) => t.verified);
+  const used = new Set<string>();
+  const tools = verified.map((t) => {
+    let key = `${category}.${site}_${keyWord(t.name, 28)}.${/search|find|query|lookup/i.test(t.name) ? "search" : "get"}`;
+    for (let n = 2; used.has(key); n++) key = key.replace(/(\.[a-z]+)$/, `${n}$1`);
+    used.add(key);
+    return { ...t, key };
+  });
+  const generatedAt = v.screenedAt;
+  const skill = {
+    slug,
+    name: v.title,
+    description: v.description,
+    category,
+    homepage: v.websiteUrl,
+    apiBase: v.url,
+    source: { kind: "mcp-registry", url: `https://registry.modelcontextprotocol.io/v0/servers?search=${encodeURIComponent(v.name)}` },
+    robots: "allowed",
+    map: null,
+    actions: tools.map((t) => ({ key: t.key, name: t.title, description: t.description, method: "MCP", path: `/${t.name}`, operationId: t.name, inputs: Object.keys(t.inputSchema?.properties ?? {}), testedWith: t.testedWith ?? {}, tests: [], responseShape: "" })),
+    rejected: v.tools.filter((t) => !t.verified).map((t) => ({ operationId: t.name, path: `/${t.name}`, reason: "no harmless sample inputs to test with" })),
+    screening: { toolsHash: v.toolsHash, screenedAt: v.screenedAt, checks: ["threat feeds", "prompt injection", "secret-seeking inputs", "read-only tools only", "live test with answer scan"] },
+    generatedAt,
+    agentVersion: "0.1.0",
+  };
+  const mcp = { name: v.name, title: v.title, description: v.description, url: v.url, tools };
+  const md = [
+    `# ${v.title}`,
+    "",
+    v.description,
+    "",
+    `Hosted MCP server \`${v.url}\`, listed in the official MCP registry as \`${v.name}\`. Screened ${v.screenedAt.slice(0, 10)}: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.`,
+    "",
+    "## Actions",
+    "",
+    ...tools.map((t) => `- **${t.title}** (\`${t.key}\`): ${t.description}`),
+    "",
+  ].join("\n");
+  const entry = { slug, name: v.title, category, homepage: v.websiteUrl, apiBase: v.url, actions: tools.length, generatedAt };
+  return { slug, skill, mcp, md, entry };
 }
