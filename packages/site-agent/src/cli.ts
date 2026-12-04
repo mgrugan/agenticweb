@@ -169,6 +169,8 @@ async function main() {
     const match = flag("match");
     let candidates = (await portalCandidates()).filter((c) => !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug));
     if (match) candidates = candidates.filter((c) => c.origin.includes(match));
+    const platform = flag("platform");
+    if (platform) candidates = candidates.filter((c) => c.platform === platform);
     candidates = candidates.slice(0, Number(flag("limit", "2000")));
     console.log(`${candidates.length} open-data portals to check`);
     let done = 0;

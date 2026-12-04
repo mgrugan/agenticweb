@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { politeGet } from "./http.js";
 import { p } from "./curated-p.js";
 import { slugFor } from "./scout.js";
@@ -9,13 +12,13 @@ import type { ApiOp, ApiSpec } from "./spec.js";
  * them: the agent fills in each portal's address and its most popular datasets, then tests every action live
  * like any other site (robots.txt, three calls, stable JSON). Only public, keyless read endpoints are used.
  *
- * Platforms covered: OpenDataSoft (Explore API v2.1) and CKAN (Action API v3).
+ * Platforms covered: OpenDataSoft (Explore API v2.1), CKAN (Action API v3) and Socrata (Discovery API + SODA).
  * Portals are found in two public directories: the OpenDataSoft hub (data.opendatasoft.com, which lists the
  * portals whose datasets it federates) and dataportals.org (a community list of ~700 portals).
  */
 export interface PortalCandidate {
   slug: string;
-  platform: "opendatasoft" | "ckan";
+  platform: "opendatasoft" | "ckan" | "socrata";
   origin: string; // https://data.example.org
   apiBase: string; // e.g. https://data.example.org/api/3/action
   title: string | null;
@@ -91,6 +94,14 @@ export async function portalCandidates(): Promise<PortalCandidate[]> {
     }
   }
   for (const apiBase of KNOWN_CKAN) add({ platform: "ckan", origin: new URL(apiBase).origin, apiBase, title: null });
+
+  // 3. Socrata portals (seeds/socrata.txt, taken from the public Socrata Discovery API catalog).
+  const seeds = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "socrata.txt"), "utf8");
+  for (const line of seeds.split("\n")) {
+    const d = line.trim();
+    if (!d || d.startsWith("#")) continue;
+    add({ platform: "socrata", origin: `https://${d}`, apiBase: `https://${d}`, title: null });
+  }
   return [...out.values()];
 }
 
@@ -212,6 +223,60 @@ async function ckanSpec(c: PortalCandidate): Promise<Built | string> {
   return { name: portal, spec: { title: portal, description: `Open data published by ${portal}: search its datasets, see their details and download links${tables.length ? ", and read rows from its data tables" : ""}.`, baseUrl: c.apiBase, ops } };
 }
 
+async function socrataSpec(c: PortalCandidate): Promise<Built | string> {
+  const domain = host(c.apiBase);
+  const res = await politeGet(`${c.apiBase}/api/catalog/v1?domains=${encodeURIComponent(new URL(c.apiBase).hostname)}&only=dataset&limit=20&order=page_views_total`, {
+    timeoutMs: 20_000,
+    maxBytes: 6_000_000,
+  }).catch((e: Error) => ({ status: 0, body: null, text: e.message }));
+  type Item = { resource?: { id?: string; name?: string; description?: string; type?: string }; metadata?: { domain?: string } };
+  const list = (res.body as { results?: Item[] } | null)?.results;
+  if (res.status !== 200 || !list) return `not a Socrata portal (HTTP ${res.status})`;
+  const top = list.filter((d) => d.resource?.type === "dataset" && /^[a-z0-9]{4}-[a-z0-9]{4}$/.test(d.resource.id ?? "")).slice(0, 4);
+  if (!top.length) return "portal has no public datasets";
+  const portal = c.title ?? domain;
+  const firstTitle = plain(top[0]!.resource!.name);
+  const soql = [
+    p("$where", "string", undefined, { description: "Filter rows, e.g. year > 2020 or city = 'Austin'" }),
+    p("$q", "string", undefined, { description: "Words to search for in any column" }),
+    p("$order", "string", undefined, { description: "Sort, e.g. date DESC" }),
+    p("$limit", "integer", 10, { description: "How many rows (max 1000)" }),
+  ];
+  const ops: ApiOp[] = [
+    op({
+      path: "/api/catalog/v1",
+      operationId: "searchDatasets",
+      summary: `Search the datasets published on ${portal}`,
+      tags: ["datasets"],
+      params: [
+        p("q", "string", keyword(firstTitle), { description: "Words to search for" }),
+        p("domains", "string", new URL(c.apiBase).hostname, { required: true, description: "Keep this portal's own address" }),
+        p("only", "string", "dataset", { description: "Kind of asset" }),
+        p("limit", "integer", 10, { description: "How many datasets (max 100)" }),
+      ],
+    }),
+    op({
+      path: "/resource/{dataset_id}.json",
+      operationId: "datasetRows",
+      summary: `Get rows from any dataset on ${portal}`,
+      tags: ["rows"],
+      params: [p("dataset_id", "string", top[0]!.resource!.id, { in: "path", required: true, description: "Dataset id (like abcd-1234), from Search datasets" }), ...soql],
+    }),
+    ...top.map((d, i) => {
+      const title = plain(d.resource!.name);
+      return op({
+        path: `/resource/${d.resource!.id}.json`,
+        operationId: `top${i + 1}`,
+        summary: clip(title, 90),
+        description: clip(plain(d.resource!.description) || title, 380),
+        tags: [`top${i + 1}`],
+        params: soql,
+      });
+    }),
+  ];
+  return { name: portal, spec: { title: portal, description: `Open data published by ${portal}: search its datasets and read their rows.`, baseUrl: c.apiBase, ops } };
+}
+
 export async function portalSpec(c: PortalCandidate): Promise<Built | string> {
-  return c.platform === "opendatasoft" ? odsSpec(c) : ckanSpec(c);
+  return c.platform === "opendatasoft" ? odsSpec(c) : c.platform === "socrata" ? socrataSpec(c) : ckanSpec(c);
 }
