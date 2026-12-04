@@ -37,7 +37,8 @@ export const FAQS: Faq[] = [
   {
     q: "What is Tesseract?",
     keys: /\b(what|who)\b.*\b(nexa|you|this)\b|\babout (nexa|you)\b|\bwhat can you do\b|\bwhat do you do\b/,
-    a: "Tesseract turns websites into tested actions. Tell me what you want to get done, like looking up a postcode or checking public holidays, and I'll find the right site, run it for you and check the result. I only do tasks on websites Tesseract has mapped and tested.",
+    a: "Tesseract is building the layer that lets AI agents get real things done on the web for you. You set a goal and limits; agents work across websites and services, hand tasks to each other, and come back with results you can check, asking you before anything that spends money or changes something. Today we have the foundation: websites mapped and tested in advance, so an agent can act on them reliably instead of guessing page by page. This chat runs those tested actions so you can see that part working. Bookings, orders and agents coordinating with each other are on the roadmap, not live yet.",
+    links: [{ label: "The roadmap", href: "/#roadmap" }],
   },
   {
     q: "How does Tesseract know an action works?",

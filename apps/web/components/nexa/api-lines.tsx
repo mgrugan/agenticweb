@@ -50,7 +50,7 @@ export function ApiLines() {
         <div className="n-gemini-stage">
           <Lines lengths={lengths} />
           <Link href="/docs" className="n-gemini-pill">
-            nexa/api.com
+            webtesseract.com/v1
           </Link>
         </div>
       </div>

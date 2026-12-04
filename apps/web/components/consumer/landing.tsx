@@ -141,7 +141,7 @@ export function Landing() {
       </section>
 
       {/* ROADMAP · galaxy */}
-      <section className="m-sec m-center m-tall" data-morph="galaxy" data-place="center">
+      <section id="roadmap" className="m-sec m-center m-tall" data-morph="galaxy" data-place="center">
         <div className="m-copy m-copy-center">
           <Head kicker="Roadmap, not live" h2="From tested actions to delegated outcomes." />
           <p className="n-sub">

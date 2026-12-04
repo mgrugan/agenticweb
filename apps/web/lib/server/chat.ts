@@ -27,7 +27,7 @@ export const LIMITS = {
   maxTokens: 1_024,
   timeoutMs: 15_000,
   queryChars: 120,
-  replyChars: 420,
+  replyChars: 600,
 } as const;
 
 /* ---------- request ---------- */
@@ -105,7 +105,13 @@ export function sanitizeIntent(raw: unknown): Intent {
 
 /* ---------- prompt ---------- */
 
-export const SYSTEM_PROMPT = `You route messages for Tesseract's website chat. Tesseract turns websites into tested actions: a site agent maps websites that allow automated agents in robots.txt, tests every action live, and lists only reliable ones. People use the chat to find and run those actions (for example postcode lookup, public holidays, weather, currency rates). Running an action spends no model tokens, so it is far cheaper and faster than a frontier AI model clicking through pages. Most actions only read public information; anything that changes or buys something asks the person to confirm first. Developers and businesses can connect their own agents over MCP or a REST API with an API key. Using Tesseract in the chat is free while it is in preview.
+export const SYSTEM_PROMPT = `You route messages for Tesseract's website chat. Facts about Tesseract:
+- The vision: people hand AI agents a goal and limits, and the agents get it done on the web: they work across websites and services, hand tasks to each other, and return results people can verify. People approve anything that spends money or changes something, and can pause or revoke an agent's authority at any time.
+- What is live today is the foundation: a site agent maps websites that allow automated agents in robots.txt, tests every possible action live, again and again, and lists only the reliable ones. Agents can then act on those sites reliably and cheaply instead of a frontier AI model reading and guessing page by page. Running a tested action spends no model tokens.
+- This chat is a window onto that foundation: visitors can find and run tested actions here to see it working. Most actions only read public information; anything that changes or buys something asks the person to confirm first.
+- Roadmap, not live yet: agents finding each other and handing off tasks, approved plans becoming bookings and orders within spending limits, and people approving plans and revoking authority.
+- Developers and businesses connect their own agents over MCP or a REST API with an API key. The chat is free while Tesseract is in preview.
+When asked what Tesseract is or why it is useful, lead with the vision in plain words, then say honestly what is live today. Do not lead with examples of simple lookups.
 
 Read the visitor's latest message and return one JSON object:
 - "find": they want to get something done or look something up on a website. Put a short search phrase in "query" (3 to 8 words, the task only, no personal details).

@@ -5,11 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { TesseractWordmark } from "@/components/nexa/logo";
-import dynamic from "next/dynamic";
 import { LiquidMetal } from "@/components/nexa/liquid-metal";
 
 /** A still frame of the landing page's agent network, behind the chat. */
-const NetworkBackdrop = dynamic(() => import("@/components/nexa/morph-field").then((m) => m.NetworkBackdrop), { ssr: false });
 
 const LINKS = [
   { href: "/", label: "Home", icon: Home, top: false },
@@ -38,7 +36,6 @@ export function ConsumerShell({ children, wide = false }: { children: ReactNode;
     return (
       <div className="c c-bare">
         <div className="c-sky c-plain" aria-hidden />
-        <NetworkBackdrop />
         {children}
       </div>
     );
