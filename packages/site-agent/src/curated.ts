@@ -1,4 +1,6 @@
-import type { ApiOp, ApiParam, ApiSpec } from "./spec.js";
+import type { ApiOp, ApiSpec } from "./spec.js";
+import { p } from "./curated-p.js";
+import { MORE_PUBLIC, MORE_FOOD, MORE_TRAVEL } from "./curated-more.js";
 
 /**
  * Hand-picked, genuinely useful websites. Each one is free, needs no account or key, and its robots.txt
@@ -16,16 +18,8 @@ export interface CuratedSite {
   ops: Array<Omit<ApiOp, "method" | "blocker" | "description"> & { description?: string }>;
 }
 
-const p = (name: string, type: ApiParam["type"], example: unknown, opts: { in?: "path" | "query"; required?: boolean; description?: string } = {}): ApiParam => ({
-  name,
-  in: opts.in ?? "query",
-  required: opts.in === "path" ? true : (opts.required ?? false),
-  type,
-  example,
-  ...(opts.description ? { description: opts.description } : {}),
-});
 
-export const CURATED: CuratedSite[] = [
+const BASE: CuratedSite[] = [
   {
     slug: "open-meteo-places",
     name: "Open-Meteo Places",
@@ -195,6 +189,13 @@ export const CURATED: CuratedSite[] = [
     ],
   },
 ];
+
+/** Found by research agents, then robots-checked and live-tested by the site agent like every other site. */
+const DROP = new Set(["jolpica-f1", "world-universities", "open-notify-iss", "launch-library-rockets"]);
+export const CURATED: CuratedSite[] = (() => {
+  const seen = new Set<string>();
+  return [...BASE, ...MORE_TRAVEL, ...MORE_FOOD, ...MORE_PUBLIC].filter((s) => !DROP.has(s.slug) && !seen.has(s.slug) && (seen.add(s.slug), true));
+})();
 
 export function curatedSpec(site: CuratedSite): ApiSpec {
   return {
