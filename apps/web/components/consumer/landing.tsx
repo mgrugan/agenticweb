@@ -55,9 +55,9 @@ export function Landing() {
 
       {/* HERO · a tesseract of connected agents */}
       <section className="m-sec m-hero" data-morph="tesseract" data-place="center" data-y="-0.16" data-scale="0.95">
-        <BlurText as="h1" className="n-display" text="The web, turned into actions" gradient="AI agents can run." delay={0.1} />
+        <BlurText as="h1" className="n-display" text="A web that" gradient="can act." delay={0.1} />
         <BlurIn as="p" className="n-lede" delay={0.55}>
-          Tesseract maps websites, tests every action live and serves them to agents. The foundation works today.
+          Web4 is a web where AI agents act on your behalf. Tesseract is building its foundation: it maps websites, tests every action live and serves them to agents. That part works today.
         </BlurIn>
         <BlurIn className="n-cta" delay={0.75}>
           <LiquidMetal href="/app" size="lg">
@@ -89,19 +89,19 @@ export function Landing() {
         </div>
         <div className="m-helix" aria-live="polite">
           <div className="m-helix-side">
-            <Float side={-1} depth={1}>
+            <Float side={-1} depth={0.8}>
               <Metric value={stats ? stats.siteCount.toLocaleString() : "–"} label="websites usable · updated daily" />
             </Float>
-            <Float side={-1} depth={0.55}>
+            <Float side={-1} depth={0.8}>
               <Metric value={stats ? stats.actionCount.toLocaleString() : "–"} label="tested actions on them" />
             </Float>
           </div>
           <div className="m-helix-gap" aria-hidden />
           <div className="m-helix-side">
-            <Float side={1} depth={0.7}>
+            <Float side={1} depth={0.8}>
               <Metric value={stats ? `${fmtX(stats.savings.timesCheaper)}×` : "–"} label="cheaper than the average frontier AI model" accent />
             </Float>
-            <Float side={1} depth={1.15}>
+            <Float side={1} depth={0.8}>
               <Metric value={stats ? `${fmtX(stats.savings.timesFaster)}×` : "–"} label="faster per task" />
             </Float>
           </div>

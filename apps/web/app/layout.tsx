@@ -10,7 +10,7 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500"], variable: "
 
 export const metadata: Metadata = {
   title: { default: "Tesseract", template: "%s · Tesseract" },
-  description: "Discover, verify, compile and serve executable internet actions for AI agents.",
+  description: "A web that can act. Tesseract builds the foundation of Web4: websites mapped and tested so AI agents can act on them.",
 };
 
 export const viewport: Viewport = {
