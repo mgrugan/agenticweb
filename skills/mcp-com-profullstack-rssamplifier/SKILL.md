@@ -1,0 +1,14 @@
+# rssamplifier
+
+Small-web feed directory (rssamp.com)
+
+Hosted MCP server `https://rssamp.com/api/mcp`, listed in the official MCP registry as `com.profullstack/rssamplifier`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search the directory** (`search.rssamplifier_search.search`): Full-text search across every post and blog in the directory. Returns matching blogs and matching individual posts, each with the identifiers read_post needs. Use mode="any" to match any one of the terms rather than all of them — useful when a thing goes by several names. The directory is mostly blogs, so the best-ranked results for anything are usually blog posts: every reply counts the whole match set by category under `categories`, and `kind` asks for one of them — the podcast episodes on a subject rather than the writing.
+- **List feeds** (`search.rssamplifier_list_feeds.get`): Page through the whole directory, newest first. Narrow to one category with kind: blog, news, podcast, music, video, comic, live or reel. The category is decided from the feed document on every crawl, never from what the submitter claimed.
+- **List topics** (`search.rssamplifier_list_topics.get`): What the directory covers, by how many feeds cover it. Pass query to search the index instead of paging it. Only subjects at least two feeds share are indexed — a topic one blog uses is that blog's own vocabulary, and lives on its page instead. Raise min to find the well-covered subjects.
+- **Feeds covering a topic** (`search.rssamplifier_get_topic.get`): Every feed filed under one topic. The keyword is normalised, so "Home Lab", "home lab" and "home-lab" all reach the same topic and you can pass a phrase you read anywhere. Each feed says whether it landed here from the publisher's own tag or from a phrase counted across its writing. A comma-separated list ("business, saas, crypto", up to 10) returns the union: every feed filed under any of them, each once, with `topics` naming the known ones and `unknown` the rest.
+- **Recent posts on a topic** (`search.rssamplifier_topic_posts.get`): What the feeds covering a topic have actually published lately, newest first — the river rather than the roster. Note the difference from get_topic, which lists who covers the subject; this lists what they wrote. Drawn from the feeds most strongly filed under the topic, so a very broad keyword is a sample rather than a census. A comma-separated list ("business, saas, crypto", up to 10) is one river across all of them.
+- **A blog at random** (`search.rssamplifier_random_feed.get`): One feed from the directory, chosen at random, with its recent posts. The web without a ranking function: what is here rather than what is popular.

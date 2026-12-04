@@ -1,0 +1,543 @@
+{
+  "name": "com.payfresco/payment-planner",
+  "title": "PayFresco Payment Planner",
+  "description": "Check fit for PayFresco processing, application readiness, payout cash flow, and currency plans.",
+  "url": "https://chatgpt.payfresco.com/mcp",
+  "tools": [
+    {
+      "name": "assess_payment_setup",
+      "title": "Assess a payment setup",
+      "description": "Compare a registration country, target markets, business category, billing model, presentment currencies, settlement currencies, and payment methods with the PayFresco capability catalog. Returns documented, conditional, unsupported, and unknown requirements. Does not approve a merchant, quote a fee, submit an application, or contact anyone. Use ISO country and currency codes. Unknown means that requirement has no publication-approved coverage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registration_country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "target_markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/registration_country"
+            },
+            "maxItems": 12
+          },
+          "business_category": {
+            "type": "string",
+            "enum": [
+              "physical_goods",
+              "digital_goods",
+              "subscriptions",
+              "marketplace",
+              "travel",
+              "professional_services",
+              "supplements",
+              "adult",
+              "gambling",
+              "tobacco_nicotine",
+              "firearms",
+              "controlled_substances",
+              "credit_repair",
+              "money_transfer",
+              "cbd_hemp",
+              "peptides_research",
+              "crypto_assets"
+            ]
+          },
+          "billing_model": {
+            "type": "string",
+            "enum": [
+              "one_time",
+              "subscription",
+              "mixed",
+              "invoice"
+            ]
+          },
+          "presentment_currencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "maxItems": 8
+          },
+          "settlement_currencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/presentment_currencies/items"
+            },
+            "maxItems": 8
+          },
+          "payment_methods": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "cards",
+                "wallets",
+                "bank_transfer",
+                "open_banking",
+                "buy_now_pay_later",
+                "alternative_payment_methods",
+                "cash_on_delivery"
+              ]
+            },
+            "maxItems": 8
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.payment_planner_assess_payment_setup.get"
+    },
+    {
+      "name": "build_readiness_checklist",
+      "title": "Build a readiness checklist",
+      "description": "Build an operational preparation checklist for website policies, refunds, fulfillment, billing disclosures, currency handling, UK and EEA authentication questions, reconciliation, and provider questions. Does not collect documents and does not mean legal compliance, underwriting approval, or production readiness. Distinguish the UK, the EU, and the EEA.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registration_country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "target_markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/registration_country"
+            },
+            "maxItems": 12
+          },
+          "business_category": {
+            "type": "string",
+            "enum": [
+              "physical_goods",
+              "digital_goods",
+              "subscriptions",
+              "marketplace",
+              "travel",
+              "professional_services",
+              "supplements",
+              "adult",
+              "gambling",
+              "tobacco_nicotine",
+              "firearms",
+              "controlled_substances",
+              "credit_repair",
+              "money_transfer",
+              "cbd_hemp",
+              "peptides_research",
+              "crypto_assets"
+            ]
+          },
+          "billing_model": {
+            "type": "string",
+            "enum": [
+              "one_time",
+              "subscription",
+              "mixed",
+              "invoice"
+            ]
+          },
+          "presentment_currencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "maxItems": 8
+          },
+          "settlement_currencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/presentment_currencies/items"
+            },
+            "maxItems": 8
+          },
+          "payment_methods": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "cards",
+                "wallets",
+                "bank_transfer",
+                "open_banking",
+                "buy_now_pay_later",
+                "alternative_payment_methods",
+                "cash_on_delivery"
+              ]
+            },
+            "maxItems": 8
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.payment_planner_build_readiness_checklist.get"
+    },
+    {
+      "name": "plan_currency_settlement",
+      "title": "Plan currency settlement",
+      "description": "Build a route table from customer payment currencies to desired settlement currencies. Says whether conversion is required and whether a route is documented. Uses only caller-supplied amounts and exchange-rate assumptions. Does not invent rates or fees. States PayFresco's approved reserve (10%, 90-day rolling) and payout timing (T+2 on Monday, Wednesday, and Friday) as conditional on underwriting, not a promise. Does not move money.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_payment_currencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "maxItems": 8
+          },
+          "desired_settlement_currencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/customer_payment_currencies/items"
+            },
+            "maxItems": 8
+          },
+          "hypothetical_amounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "$ref": "#/properties/customer_payment_currencies/items"
+                },
+                "amount": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1000000000000
+                }
+              },
+              "required": [
+                "currency",
+                "amount"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8
+          },
+          "exchange_rate_assumptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "payment_currency": {
+                  "$ref": "#/properties/customer_payment_currencies/items"
+                },
+                "settlement_currency": {
+                  "$ref": "#/properties/customer_payment_currencies/items"
+                },
+                "settlement_units_per_payment_unit": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1000000
+                }
+              },
+              "required": [
+                "payment_currency",
+                "settlement_currency",
+                "settlement_units_per_payment_unit"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 16
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.payment_planner_plan_currency_settlement.get"
+    },
+    {
+      "name": "check_eligibility",
+      "title": "Check eligibility",
+      "description": "Quick qualitative screen of whether a business can apply to PayFresco, from registration country, customer markets, business category, monthly volume band, and processing history. Uses the capability catalog, including sanctioned-jurisdiction and app-prohibited category rules. Returns no_blocker_found, blocked, outside_app_scope, needs_information, or unconfirmed, plus what to prepare and the apply link. Does not approve a merchant, estimate an approval chance for this business, quote fees, submit an application, or contact anyone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registration_country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "target_markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/registration_country"
+            },
+            "maxItems": 12
+          },
+          "business_category": {
+            "type": "string",
+            "enum": [
+              "physical_goods",
+              "digital_goods",
+              "subscriptions",
+              "marketplace",
+              "travel",
+              "professional_services",
+              "supplements",
+              "adult",
+              "gambling",
+              "tobacco_nicotine",
+              "firearms",
+              "controlled_substances",
+              "credit_repair",
+              "money_transfer",
+              "cbd_hemp",
+              "peptides_research",
+              "crypto_assets"
+            ]
+          },
+          "monthly_volume_band": {
+            "type": "string",
+            "enum": [
+              "not_processing_yet",
+              "under_10k_usd",
+              "10k_to_100k_usd",
+              "100k_to_1m_usd",
+              "over_1m_usd"
+            ]
+          },
+          "processing_history": {
+            "type": "string",
+            "enum": [
+              "none",
+              "under_6_months",
+              "6_to_24_months",
+              "over_24_months"
+            ]
+          },
+          "previous_account_closed_by_provider": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.payment_planner_check_eligibility.get"
+    },
+    {
+      "name": "application_handoff",
+      "title": "Prepare an application handoff",
+      "description": "Turn business facts already discussed into answers the user can copy into PayFresco's application form, list what to enter only on PayFresco's own site, and give the apply link. Runs the same eligibility screen first. Does not fill in, submit, or send an application, does not contact anyone, and never collects ID numbers, bank details, or contact details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registration_country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "target_markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/registration_country"
+            },
+            "maxItems": 12
+          },
+          "top_sales_country": {
+            "$ref": "#/properties/registration_country"
+          },
+          "business_category": {
+            "type": "string",
+            "enum": [
+              "physical_goods",
+              "digital_goods",
+              "subscriptions",
+              "marketplace",
+              "travel",
+              "professional_services",
+              "supplements",
+              "adult",
+              "gambling",
+              "tobacco_nicotine",
+              "firearms",
+              "controlled_substances",
+              "credit_repair",
+              "money_transfer",
+              "cbd_hemp",
+              "peptides_research",
+              "crypto_assets"
+            ]
+          },
+          "billing_model": {
+            "type": "string",
+            "enum": [
+              "one_time",
+              "subscription",
+              "mixed",
+              "invoice"
+            ]
+          },
+          "monthly_volume_band": {
+            "type": "string",
+            "enum": [
+              "not_processing_yet",
+              "under_10k_usd",
+              "10k_to_100k_usd",
+              "100k_to_1m_usd",
+              "over_1m_usd"
+            ]
+          },
+          "processing_history": {
+            "type": "string",
+            "enum": [
+              "none",
+              "under_6_months",
+              "6_to_24_months",
+              "over_24_months"
+            ]
+          },
+          "presentment_currencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "maxItems": 8
+          },
+          "settlement_currencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/presentment_currencies/items"
+            },
+            "maxItems": 8
+          },
+          "payment_methods": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "cards",
+                "wallets",
+                "bank_transfer",
+                "open_banking",
+                "buy_now_pay_later",
+                "alternative_payment_methods",
+                "cash_on_delivery"
+              ]
+            },
+            "maxItems": 8
+          },
+          "has_refund_policy": {
+            "type": "boolean"
+          },
+          "product_description": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.payment_planner_application_handoff.get"
+    },
+    {
+      "name": "application_readiness",
+      "title": "Check application readiness",
+      "description": "Self-check of what a business has prepared before applying to PayFresco: registration documents, a live website with products and prices, a published refund policy, a product description, a volume estimate, processing statements, and, if relevant, an explanation of a previous account closure. Returns ready, missing, not answered, or not applicable for each item, a copyable checklist, and what to expect after applying (approval in about 3 days, the starting volume ramp, the reserve, payouts, and currencies). Readiness is not an approval chance. Does not approve a merchant, quote fees, submit an",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "business_category": {
+            "type": "string",
+            "enum": [
+              "physical_goods",
+              "digital_goods",
+              "subscriptions",
+              "marketplace",
+              "travel",
+              "professional_services",
+              "supplements",
+              "adult",
+              "gambling",
+              "tobacco_nicotine",
+              "firearms",
+              "controlled_substances",
+              "credit_repair",
+              "money_transfer",
+              "cbd_hemp",
+              "peptides_research",
+              "crypto_assets"
+            ]
+          },
+          "registration_documents_ready": {
+            "type": "boolean"
+          },
+          "website_live_with_products_and_prices": {
+            "type": "boolean"
+          },
+          "refund_policy_published": {
+            "type": "boolean"
+          },
+          "product_description_ready": {
+            "type": "boolean"
+          },
+          "volume_estimate_ready": {
+            "type": "boolean"
+          },
+          "processing_history": {
+            "type": "string",
+            "enum": [
+              "none",
+              "under_6_months",
+              "6_to_24_months",
+              "over_24_months"
+            ]
+          },
+          "processing_statements_ready": {
+            "type": "boolean"
+          },
+          "previous_account_closed_by_provider": {
+            "type": "boolean"
+          },
+          "closure_explanation_ready": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.payment_planner_application_readiness.get"
+    }
+  ]
+}

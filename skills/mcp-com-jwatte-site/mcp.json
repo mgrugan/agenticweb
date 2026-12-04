@@ -1,0 +1,256 @@
+{
+  "name": "com.jwatte/site",
+  "title": "jwatte.com website tools",
+  "description": "Website tool catalog, browser run links, article search, series and downloads from jwatte.com.",
+  "url": "https://jwatte.com/mcp",
+  "tools": [
+    {
+      "name": "list_audit_tools",
+      "title": "List website tools",
+      "description": "Returns a page from the jwatte.com website-tool catalog in directory order, filtered by category or matching keywords. Each entry has a slug, title, category, description, source link and takes_url flag indicating whether it supports a browser run link. Includes the total count and next offset; 1 to 20 entries per page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "audits",
+              "generators",
+              "utilities"
+            ],
+            "description": "Optional category: audits, generators or utilities; absent means all categories."
+          },
+          "search": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Keywords that must all appear in the title, slug, tags or description, e.g. \"schema\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Tools per page (1 to 20, default 10). More results are available using next_offset."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 0,
+            "description": "Number of entries before this page, matching the previous next_offset value."
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "category": "audits",
+            "limit": 10
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.site_list_audit_tools.get"
+    },
+    {
+      "name": "search_blog",
+      "title": "Search the blog",
+      "description": "Searches the jwatte.com article catalog by keyword and returns up to 25 matches ranked by relevance, each with a title, publication date, source link and summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Keywords, e.g. \"llms.txt\" or \"condo special assessment\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "How many articles at most (1 to 25, default 10)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "llms.txt",
+            "limit": 5
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.site_search_blog.search"
+    },
+    {
+      "name": "list_recent_articles",
+      "title": "Newest articles",
+      "description": "Lists jwatte.com articles by publication date, newest first, from the same catalog as the blog and its RSS feed. Optional since date (YYYY-MM-DD) and paging with offset and next_offset; 1 to 25 per page. Each article has a title, publication date, source link and summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "How many articles at most (1 to 25, default 10)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000,
+            "default": 0,
+            "description": "Number of newer articles to skip, matching the previous next_offset value."
+          },
+          "since": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Optional: only articles published on or after this date, YYYY-MM-DD."
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "limit": 10
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.site_list_recent_articles.get"
+    },
+    {
+      "name": "search",
+      "title": "Search jwatte.com",
+      "description": "Searches jwatte.com articles, downloadable kits and website tools together and returns up to 10 results. Each result has an id, a title and its canonical https link, plus its kind (article, download or tool), the publication date for articles, and a short summary. A question about the newest articles is answered by publication date, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "What to look for, in plain words, e.g. \"llms.txt checklist\" or \"newest articles\"."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "connector scenario tests kit"
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "shopping.site_search.search"
+    },
+    {
+      "name": "list_downloads",
+      "title": "List downloadable kits",
+      "description": "Lists the downloadable kits, checklists, worksheets and scripts published on jwatte.com, newest linking article first, optionally filtered by keywords. Each entry has the file name, title, link, file type, size in bytes and the articles that link it. Includes the total count and next offset; 1 to 25 entries per page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Optional keywords that must all appear in the title, file name, summary or linking article titles, e.g. \"mcp\". Empty means all downloads."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "Downloads per page (1 to 25, default 10)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 0,
+            "description": "Number of entries before this page, matching the previous next_offset value."
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "search": "mcp",
+            "limit": 5
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.site_list_downloads.get"
+    },
+    {
+      "name": "get_request_link",
+      "title": "Get a contact form link",
+      "description": "Creates a link to the jwatte.com contact form with the subject and message filled in, for a tool request, a correction, a question or something else, optionally naming the jwatte.com page or tool it is about. The link only opens the form: the person adds their own name and email, reviews the text and presses Send. This tool sends nothing and stores nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "tool_request",
+              "correction",
+              "question",
+              "other"
+            ],
+            "description": "tool_request (a tool the site should add), correction (something on the site is wrong), question, or other."
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Optional: the message text to fill in, at most 1,000 characters. No passwords or private details."
+          },
+          "page": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Optional: the https://jwatte.com/ page or the tool slug the request is about."
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "reason": "tool_request",
+            "message": "A checker for RSS feed validity would help."
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "reason": "tool_request"
+      },
+      "key": "shopping.site_get_request_link.get"
+    }
+  ]
+}

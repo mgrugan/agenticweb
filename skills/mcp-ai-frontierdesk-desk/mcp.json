@@ -1,0 +1,185 @@
+{
+  "name": "ai.frontierdesk/desk",
+  "title": "Frontier Desk",
+  "description": "Read Frontier Desk's AI-data buyer index, notes, markets and guides. Read-only, no key.",
+  "url": "https://www.frontierdesk.ai/mcp",
+  "tools": [
+    {
+      "name": "search_data_buyers",
+      "title": "Search the AI-data buyer index",
+      "description": "Frontier Desk's dated index of AI-data buyer programs, one row per program: what it buys, the per-company figures and size screens it publishes, its stated payment trigger, exclusivity, de-identification and export method, a verbatim quote from its own page, and the day that page was read. Filter by words found in the program's name, its operator, what it buys or its stated range (every word has to appear), or narrow to the programs that publish a per-company figure. The same rows render at https://www.frontierdesk.ai/data-buyers, with .csv and .json twins.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Words to find in a program's name, operator, what it buys or its stated range, for example \"tickets\" or \"Handshake\"."
+          },
+          "publishes_a_range": {
+            "type": "boolean",
+            "description": "true for only the programs that publish a per-company dollar figure; false for only those that do not."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25,
+            "description": "How many rows to return."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.desk_search_data_buyers.search"
+    },
+    {
+      "name": "instant_range",
+      "title": "Published range for a company",
+      "description": "The span of published per-company figures across the buyer programs a company of this size and age clears, with every source named and quoted. Give headcount and years if you know them; a company that has not stated one is not screened on it. A program is dropped only when the company certainly cannot meet its own stated floor. A /data band is screened the way /data screens it, at the top of the band, so a program is dropped only when the whole band is below its floor; the answer echoes the band, the figure it was screened as, and the programs that depend on where in the band the company sits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "headcount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "description": "Full-time employees. Omit if unknown."
+          },
+          "years": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200,
+            "description": "Years of records the company holds. Omit if unknown."
+          },
+          "headcount_band": {
+            "type": "string",
+            "enum": [
+              "1_29",
+              "30_99",
+              "100_249",
+              "250_plus"
+            ],
+            "description": "A /data headcount band instead of an exact figure: 1_29, 30_99, 100_249, 250_plus."
+          },
+          "years_band": {
+            "type": "string",
+            "enum": [
+              "under_3",
+              "3_5",
+              "6_10",
+              "11_plus"
+            ],
+            "description": "A /data years band instead of an exact figure: under_3, 3_5, 6_10, 11_plus."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.desk_instant_range.get"
+    },
+    {
+      "name": "list_notes",
+      "title": "List the desk's published notes",
+      "description": "Frontier Desk's published notes, newest first: each one's title, the day it was published, its own address on the site, and its first sentence. Pass a slug from here to get_note for the whole note. The same notes render at https://www.frontierdesk.ai/intel, with an RSS feed at https://www.frontierdesk.ai/intel/rss.xml.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25,
+            "description": "How many notes to return, newest first."
+          },
+          "since": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "Only notes published on or after this day, as YYYY-MM-DD. For example \"2026-10-01\"."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.desk_list_notes.get"
+    },
+    {
+      "name": "search_notes",
+      "title": "Search the desk's published notes",
+      "description": "The published notes that carry every word asked for, in their title or their text, newest first. Matching is literal and case-insensitive: nothing is stemmed, ranked or inferred, so an empty answer means the words are not in the corpus rather than that the desk has no view. Pass a slug from here to get_note for the whole note.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120,
+            "description": "Words every matching note has to carry, for example \"carve-out\" or \"data centre power\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25,
+            "description": "How many notes to return."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.desk_search_notes.search"
+    },
+    {
+      "name": "list_markets",
+      "title": "List the five markets",
+      "description": "The five markets Frontier Desk maps — services, compute, data, credit and capital — with the relationship graphs drawn in each, the columns each graph runs through, the sectors a caller can pick, and counts of what is drawn. Pass a sector slug from here to get_market_sector for that sector's graphs. The whole-field graphs render at https://www.frontierdesk.ai/markets.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.desk_list_markets.get"
+    },
+    {
+      "name": "lookup_firm",
+      "title": "Look up a firm in the markets directory",
+      "description": "A firm in Frontier Desk's markets directory, by name: what kind of firm it is in plain words, its own site, the relationships held for it (what it bought, backed, lent to or borrowed from, each naming the other party), and a line on its recent activity. Up to eight firms per call. This is the public projection: no internal ids, codes, tags, evidence text or third-party scores cross it, and no client, mandate or engagement is reachable here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Part of a firm's name, for example \"Monroe\" or \"CORE Industrial\"."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.desk_lookup_firm.search"
+    }
+  ]
+}

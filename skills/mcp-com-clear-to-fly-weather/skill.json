@@ -1,0 +1,176 @@
+{
+  "slug": "mcp-com-clear-to-fly-weather",
+  "name": "ClearToFly Weather",
+  "description": "High-res DWD ICON-D2 weather for Central Europe: forecasts, storms, VFR route and limit checks",
+  "category": "travel",
+  "homepage": "https://clear-to-fly.com/learn/mcp",
+  "apiBase": "https://clear-to-fly.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.clear-to-fly%2Fweather"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "travel.weather_search_locations.search",
+      "name": "Find airfields and cities",
+      "description": "Find forecast locations (airfields by ICAO code or name, cities by name) inside the ICON-D2 domain. Use when a place name is ambiguous or to find airfields near a town. Returns ids usable as `location` in every other tool. Every other tool also accepts names directly, so this is only needed to disambiguate.",
+      "method": "MCP",
+      "path": "/search_locations",
+      "operationId": "search_locations",
+      "inputs": [
+        "kind",
+        "limit",
+        "query"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.weather_get_current_conditions.get",
+      "name": "Current weather",
+      "description": "Weather right now at an airfield or city. Airfields with a DWD/AWOS station use the latest observation (≤ 60 min old) for wind, visibility, QNH, temperature and weather; otherwise the current forecast hour. Airfields also get the next 21 h as seven 3-hour GAFOR blocks (VFR categories C/O/D/M/X) with worst-case ceiling, visibility, wind and crosswind, plus sunrise/sunset.",
+      "method": "MCP",
+      "path": "/get_current_conditions",
+      "operationId": "get_current_conditions",
+      "inputs": [
+        "location"
+      ],
+      "testedWith": {
+        "location": "London"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.weather_get_hourly_forecast.get",
+      "name": "Hourly forecast",
+      "description": "Hour-by-hour forecast for up to 120 h (5 days) at an airfield or city: temperature, wind/gusts, precipitation per step, weather, cloud cover by layer. detail=\"aviation\" adds ceiling (ft AGL), visibility, freezing level (ft AMSL), CAPE, QNH and GAFOR in knots; \"general\" (default) is for everyday questions (km/h, humidity). Times are given in UTC and local time. Models: RUC (0–14 h), ICON-D2 (to 48 h), ICON-EU (to 120 h, 3-hourly after 78 h).",
+      "method": "MCP",
+      "path": "/get_hourly_forecast",
+      "operationId": "get_hourly_forecast",
+      "inputs": [
+        "detail",
+        "hours",
+        "location",
+        "start",
+        "step_hours"
+      ],
+      "testedWith": {
+        "location": "London"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.weather_get_daily_forecast.get",
+      "name": "Daily forecast (up to 15 days)",
+      "description": "Day-by-day summary: high/low, precipitation total, wet hours, max wind/gust, daytime cloud, most significant weather, sunrise/sunset, daytime GAFOR range, and a plain-language sentence for the region. Days within ~5 days come from the hourly ICON forecast; later days from the ECMWF 15-day outlook (lower confidence, marked in `source`). Best tool for \"what will the week be like\" or planning a trip.",
+      "method": "MCP",
+      "path": "/get_daily_forecast",
+      "operationId": "get_daily_forecast",
+      "inputs": [
+        "days",
+        "location"
+      ],
+      "testedWith": {
+        "location": "London"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.weather_get_regional_overview.get",
+      "name": "Regional weather story",
+      "description": "The big picture: the day's synoptic overview, the AI-written aviation synopsis for the region a location falls in (by time block, with GAFOR changes), a plain-language multi-day summary, and the deterministic synoptic analysis (pressure systems, fronts/troughs, flow, föhn, convection) behind them. Use to explain *why* the weather is doing what it does. Without location/zone returns the overview and all 14 zones.",
+      "method": "MCP",
+      "path": "/get_regional_overview",
+      "operationId": "get_regional_overview",
+      "inputs": [
+        "include_synoptic_analysis",
+        "location",
+        "zone"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.weather_get_thunderstorms.get",
+      "name": "Live thunderstorm cells",
+      "description": "Live radar-tracked thunderstorm cells (DWD KONRAD3D, updated every 5 min) near a location: distance, severity, hail / severe gust / heavy rain flags, echo top, movement and the closest predicted approach in the next 60 min. Covers Germany and near border regions only.",
+      "method": "MCP",
+      "path": "/get_thunderstorms",
+      "operationId": "get_thunderstorms",
+      "inputs": [
+        "location",
+        "radius_km"
+      ],
+      "testedWith": {
+        "location": "London"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "find_weather_windows",
+      "path": "/find_weather_windows",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_locations",
+      "path": "/compare_locations",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_airfield_briefing",
+      "path": "/get_airfield_briefing",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "check_personal_limits",
+      "path": "/check_personal_limits",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "assess_route",
+      "path": "/assess_route",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_route_assessment",
+      "path": "/get_route_assessment",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_forecast_accuracy",
+      "path": "/get_forecast_accuracy",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_data_status",
+      "path": "/get_data_status",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "35fc5f34fa12df97439bbac27a7b03fc",
+    "screenedAt": "2026-12-04T08:20:16.171Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:20:16.171Z",
+  "agentVersion": "0.1.0"
+}

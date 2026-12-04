@@ -1,0 +1,205 @@
+{
+  "name": "com.dadaforum/dada-knowledge",
+  "title": "디지털자산기부연구회(DADA) 지식",
+  "description": "한국 비영리 가상자산 기부 연구자료, 기부 안내, 행사, 소식을 출처와 함께 제공하는 읽기 전용 MCP",
+  "url": "https://www.dadaforum.com/mcp",
+  "tools": [
+    {
+      "name": "search_research",
+      "title": "search_research",
+      "description": "Searches visible DADA research on title, organization, URL, and excerpt; region domestic, overseas, or all (default all), year YYYY (omit for none). Use for a list and an id for get_research; do not use latest_news or member_activity. Returns created_at newest-first, limit default 5 max 20, from 50 newest matches, then drop hidden/year: id, title, organization, date (YYYY-MM-DD KST), summary (max 200), detail_url, url, lang; no hits: ok true, items []. Read-only, uncached, 30/min and 2000/day per IP; lang ko, en, or ja is echoed, text unchanged (else ko). 상세는 get_research에 id로 요청합니다.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Required search string. Format: free text, case-insensitive substring of title, organization, URL, and excerpt. Example: 기부금영수증. Whitespace-only is rejected. AND with region and year; limit caps how many matches are returned."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "domestic",
+              "overseas",
+              "all"
+            ],
+            "description": "Optional region filter. Format: domestic, overseas, or all. Example: domestic. Default all when omitted, which applies no region filter. domestic keeps a stored domestic region, or an unset region whose URL host is empty or ends in .kr or .한국; overseas is every other record, including a stored overseas region. AND with query and year."
+          },
+          "year": {
+            "type": "integer",
+            "description": "Optional calendar year. Format: integer YYYY. Example: 2026. Omit or use 0 for no year filter. Above 0, keeps items whose date (YYYY-MM-DD, Asia/Seoul) starts with that year. Applied only inside the 50 newest query-and-region matches, then limit caps the list. A year with no dated match returns an empty items array."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum items to return. Format: integer. Example: 10. Default 5 when omitted or below 1. Range 1–20; values above 20 become 20. Applied after query, region, and year, and only inside those 50 newest matches. Independent of lang."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "description": "Response language code. Format: ko, en, or ja. Example: en. Default ko when omitted or any other value. Does not translate titles or summaries; the code is copied onto each item. List markdown stays Korean. Independent of query, region, year, and limit."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.dada_knowledge_search_research.search"
+    },
+    {
+      "name": "donation_guide",
+      "title": "donation_guide",
+      "description": "Returns DADA's virtual-asset donation procedure guide, one topic: overview, nonprofit_requirements, exchange_account, receipts_tax, donor_howto, or faq. Use for how to give or receive; do not use it for investment, trading, or prices; use search_research or latest_news for documents and news. Returns ok true, topic, title, markdown, sources (label, url), disclaimer, lang; omitted or unknown topic becomes overview. Read-only, uncached, 30/min and 2000/day per IP; lang ko, en, or ja translates title, body, and disclaimer, else Korean (source labels stay Korean). 가상자산 기부 절차 안내이며 투자 조언이 아닙니다.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "overview",
+              "nonprofit_requirements",
+              "exchange_account",
+              "receipts_tax",
+              "donor_howto",
+              "faq"
+            ],
+            "description": "Which procedure page to return. Format: overview, nonprofit_requirements, exchange_account, receipts_tax, donor_howto, or faq. Example: donor_howto. Default overview when omitted or not in that list. Selects the body; lang selects its language. No limit parameter."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "description": "Response language code. Format: ko, en, or ja. Example: en. Default ko when omitted or any other value. Selects title, body, and disclaimer for this topic. If that language text is missing, Korean is used. Source labels stay Korean. Independent of topic."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.dada_knowledge_donation_guide.get"
+    },
+    {
+      "name": "list_events",
+      "title": "list_events",
+      "description": "Lists DADA forum events (trash excluded, hidden included) for when upcoming (default), past, or all, by Asia/Seoul end time, or start if end is empty. Use for events; do not use search_research or latest_news. Returns date_iso descending (latest first, so upcoming is not soonest-first), then limit default 5 max 20: id, title, date, date_label, place, host, url, detail_url, lang; none: ok true, items []. Read-only, uncached, 30/min and 2000/day per IP; invalid when becomes upcoming; lang is echoed, not translated (else ko). 행사 목록이며 when은 upcoming, past, all, 기본 upcoming, date_iso 내림차순입니다.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "when": {
+            "type": "string",
+            "enum": [
+              "upcoming",
+              "past",
+              "all"
+            ],
+            "description": "Which events to include. Format: upcoming, past, or all. Example: past. Default upcoming when omitted or any other value. upcoming keeps events that have not ended in Asia/Seoul; past keeps events that have; all skips that filter. Sort stays date_iso descending; limit then caps the list. Independent of lang."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum items to return. Format: integer. Example: 10. Default 5 when omitted or below 1. Range 1–20; values above 20 become 20. Applied after the when filter. Does not change date_iso descending order. Independent of lang."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "description": "Response language code. Format: ko, en, or ja. Example: en. Default ko when omitted or any other value. Does not translate event fields; the code is copied onto each item. List markdown stays Korean. Independent of when and limit."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.dada_knowledge_list_events.get"
+    },
+    {
+      "name": "latest_news",
+      "title": "latest_news",
+      "description": "Lists newest visible news clippings (press/legacy media), excluding research and market or price titles. Use for recent news; do not use search_research or member_activity. Returns created_at descending, limit default 5 max 20, from min(50, max(limit*3, 30)) newest rows: id, title, publisher, date (YYYY-MM-DD KST), url, detail_url, lang; category must be donation, policy, international, forum, or digital_asset (omit for all; other values give items []). Read-only, uncached, 30/min and 2000/day per IP; lang is echoed, text not translated (else ko). 시황을 뺀 최신 소식이며 연구 자료는 search_research를 사용합니다.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Optional exact category code. Format: donation, policy, international, forum, or digital_asset. Example: donation. Default empty when omitted, which applies no category filter. Any other string matches nothing and returns an empty items array. Combined with the market-title exclusion before limit. Independent of lang."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum items to return. Format: integer. Example: 10. Default 5 when omitted or below 1. Range 1–20; values above 20 become 20. Caps items after the category filter and market-title exclusion. The scan window is min(50, max(limit*3, 30)) newest news rows. Independent of lang."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "description": "Response language code. Format: ko, en, or ja. Example: en. Default ko when omitted or any other value. Does not translate titles; the code is copied onto each item. List markdown stays Korean. Independent of category and limit."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.dada_knowledge_latest_news.get"
+    },
+    {
+      "name": "member_activity",
+      "title": "member_activity",
+      "description": "Searches visible member-activity articles on title, summary, outlet, and member label (case-insensitive); skips hidden and deleted rows, and returns no phone, email, or contact fields. Use for public member press; do not use search_research or latest_news. Returns published_at descending, then created_at, limit default 5 max 20: id, member, title, publisher, date (YYYY-MM-DD), url, lang; empty query lists recent visible rows; no hits: ok true, items []. Read-only, uncached, 30/min and 2000/day per IP; lang is echoed, text not translated (else ko). 공개 회원 활동 기사만 반환하며 연락처와 개인정보는 주지 않습니다.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional search string. Format: free text, case-insensitive substring of title, summary, outlet, and member label. Example: 코인데스크. Default empty when omitted, which lists recent visible articles. There is no member-id or contact parameter. limit caps the visible hits. Independent of lang."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum items to return. Format: integer. Example: 10. Default 5 when omitted or below 1. Range 1–20; values above 20 become 20. Caps visible rows after the query filter. Empty query still respects this cap. Does not change published_at then created_at descending order. Independent of lang."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en",
+              "ja"
+            ],
+            "description": "Response language code. Format: ko, en, or ja. Example: en. Default ko when omitted or any other value. Does not translate article text; the code is copied onto each item. List markdown stays Korean. Independent of query and limit."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.dada_knowledge_member_activity.get"
+    }
+  ]
+}

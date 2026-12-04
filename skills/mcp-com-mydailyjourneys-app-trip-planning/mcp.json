@@ -1,0 +1,191 @@
+{
+  "name": "com.mydailyjourneys.app/trip-planning",
+  "title": "My Daily Journeys trip planning",
+  "description": "Private trips in Vietnam, Thailand and Cambodia by Maya Dalal: products, seasons, prices, places.",
+  "url": "https://app.mydailyjourneys.com/api/mcp",
+  "tools": [
+    {
+      "name": "get_business_profile",
+      "title": "About My Daily Journeys",
+      "description": "Who My Daily Journeys (MDJ) is, where it operates, what it sells, how buying works, how to contact Maya, and the human service envelope that sets it apart from booking alone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.trip_planning_get_business_profile.get"
+    },
+    {
+      "name": "list_products",
+      "title": "Fixed-price products",
+      "description": "The fixed-price MDJ products with their USD prices and store page links (trip kick-off deposit, planning, apps, experience maps). Ground services are not listed: they are priced by quote only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "deposit",
+              "planning",
+              "app",
+              "map",
+              "guide"
+            ],
+            "description": "Optional filter by product type."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.trip_planning_list_products.get"
+    },
+    {
+      "name": "estimate_trip",
+      "title": "Price range for a fully planned trip",
+      "description": "A price range for a fully planned and booked MDJ trip, from the ranges MDJ publishes (per person per day, by hotel level, for a couple, everything included except international flights). The final price always comes from a supplier quote for the specific trip. The same calculation for people: https://planning.mydailyjourneys.com/tools/trip-cost-calculator",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "days",
+          "travelers"
+        ],
+        "properties": {
+          "destination": {
+            "type": "string",
+            "description": "Country: Vietnam, Thailand or Cambodia."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90
+          },
+          "travelers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "hotel_level": {
+            "type": "string",
+            "enum": [
+              "4-star",
+              "5-star",
+              "5-star-premium"
+            ],
+            "description": "Optional. Without it, all 3 levels are returned."
+          },
+          "start_month": {
+            "type": "string",
+            "description": "Optional: the month the trip starts, a month name or a number from 1 to 12. With a destination, each range is adjusted to that month where at least 5 real MDJ trips at that hotel level back it; otherwise the published year-round range applies, with a peak-season note."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "days": 1,
+        "travelers": 1
+      },
+      "key": "travel.trip_planning_estimate_trip.get"
+    },
+    {
+      "name": "search_recommendations",
+      "title": "Maya's recommended places in a city",
+      "description": "Places from Maya's city maps (attractions, hidden gems, local experiences, cafes, restaurants, nightlife, shopping) with a Google Maps link. Returns at most 10 places per call, plus the link to the full map.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "city"
+        ],
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "For example \"Hanoi\", \"Hoi An\", \"Bangkok\", \"Siem Reap\", \"Luang Prabang\", \"Seoul\"."
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional, for example \"Cafes\", \"Restaurants\", \"Hidden gems\", \"Attractions\"."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional free text, for example \"coffee\", \"rooftop\", \"market\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "limit": 3
+      },
+      "key": "travel.trip_planning_search_recommendations.search"
+    },
+    {
+      "name": "get_price_index",
+      "title": "Price index (not yet published)",
+      "description": "The MDJ price index is not yet published. For a price range use estimate_trip, and for a real price start_trip_request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "enum": [
+              "overall",
+              "hotel_level",
+              "trip_length",
+              "travel_months",
+              "party_type",
+              "destination",
+              "level_x_length",
+              "level_x_party"
+            ],
+            "description": "Optional: return one whole table."
+          },
+          "hotel_level": {
+            "type": "string",
+            "enum": [
+              "4-star",
+              "mix",
+              "5-star",
+              "5-star-premium"
+            ],
+            "description": "Optional. mix = a mix of 4-star and 5-star hotels."
+          },
+          "trip_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90,
+            "description": "Optional: length of the trip in days."
+          },
+          "party": {
+            "type": "string",
+            "enum": [
+              "solo",
+              "couple",
+              "family",
+              "group"
+            ],
+            "description": "Optional: solo, couple, family (with children) or group (3 or more adults)."
+          },
+          "start_month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Optional: month the trip starts, 1 to 12."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.trip_planning_get_price_index.get"
+    }
+  ]
+}

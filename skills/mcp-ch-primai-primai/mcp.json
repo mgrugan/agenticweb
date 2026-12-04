@@ -1,0 +1,106 @@
+{
+  "name": "ch.primai/primai",
+  "title": "PrimAI: Swiss health insurance (Krankenkasse)",
+  "description": "Swiss basic health insurance: 2027 premiums of all insurers, deductibles, subsidies, cancelling.",
+  "url": "https://www.primai.ch/mcp",
+  "tools": [
+    {
+      "name": "resolve_region",
+      "title": "Resolve a postcode to canton and premium region",
+      "description": "Canton, premium region (Prämienregion 0–3 as defined by the Federal Department of Home Affairs, SR 832.106) and municipalities (Gemeinden with BFS number) of a Swiss postcode (PLZ). ambiguous: true means the postcode covers municipalities in different premium regions; the premium then depends on the municipality of residence, which the premium tools accept as municipality.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "postcode": {
+            "type": "string",
+            "description": "Swiss postcode of the place of residence (Postleitzahl, PLZ), 4 digits, e.g. \"8001\". P.O. box postcodes have no premium region.",
+            "pattern": "^[0-9]{4}$",
+            "examples": [
+              "8001"
+            ]
+          }
+        },
+        "required": [
+          "postcode"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "postcode": "8001"
+      },
+      "key": "tools.primai_resolve_region.get"
+    },
+    {
+      "name": "insurer_facts",
+      "title": "Facts about one insurer",
+      "description": "Facts about one Swiss health insurer (Krankenkasse): median change of its list premiums 2026→2027 (adults, same tariff) next to the BAG's national average, cantons and models offered, tariff names per model, cantons where it is the cheapest, cancellation address for the basic insurance (Kündigungsadresse), insurer-specific notice rules, supplementary insurance notice (Zusatzversicherung), phone, customer portal, current switching deadlines and, when known, which comparison portals or brands it owns or works with. An optional canton adds that canton's standard premium, cheapest offer and rank. ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "insurer": {
+            "type": "string",
+            "description": "Health insurer (Krankenkasse): name (\"Helsana\", \"Groupe Mutuel\", \"Sympany\"), primai.ch slug (\"helsana\") or BAG number (\"1562\").",
+            "examples": [
+              "Helsana"
+            ]
+          },
+          "canton": {
+            "type": "string",
+            "description": "Optional canton (code \"ZH\" or name \"Zürich\") for canton-specific numbers.",
+            "examples": [
+              "ZH"
+            ]
+          }
+        },
+        "required": [
+          "insurer"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "insurer": "Helsana"
+      },
+      "key": "tools.primai_insurer_facts.get"
+    },
+    {
+      "name": "cancellation_help",
+      "title": "Help with cancelling a health insurance",
+      "description": "What it takes to cancel a health insurance with one insurer. Basic insurance (type=basic, Grundversicherung, KVG): the deadline computed for today in Zurich (the letter must ARRIVE by 30 November for a switch on 1 January; a mid-year switch on 30 June only with the standard model and the ordinary franchise), the cancellation address, insurer-specific nuances, the steps in order, the legal conditions (the old insurance ends only when the new insurer confirms; no switch while premiums are under debt collection) and a letter template with placeholders. Supplementary insurance (type=supplementary,",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "insurer": {
+            "type": "string",
+            "description": "Health insurer (Krankenkasse): name (\"Helsana\", \"Groupe Mutuel\", \"Sympany\"), primai.ch slug (\"helsana\") or BAG number (\"1562\").",
+            "examples": [
+              "Helsana"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "basic = Grundversicherung (KVG, default); supplementary = Zusatzversicherung (VVG).",
+            "enum": [
+              "basic",
+              "supplementary"
+            ],
+            "default": "basic",
+            "examples": [
+              "basic"
+            ]
+          }
+        },
+        "required": [
+          "insurer"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "insurer": "Helsana"
+      },
+      "key": "tools.primai_cancellation_help.get"
+    }
+  ]
+}

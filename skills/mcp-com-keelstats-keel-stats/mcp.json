@@ -1,0 +1,232 @@
+{
+  "name": "com.keelstats/keel-stats",
+  "title": "Keel Stats",
+  "description": "NBA and NFL stats: profiles, head-to-head, schedules, ratings, EPA, injuries, projections.",
+  "url": "https://api.keelstats.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search Players & Teams",
+      "description": "Use this when you need a player_id or team_id, or the user names a player or team you have not resolved yet ('Jokic', 'Lamar Jackson', 'BOS'); it is accent- and typo-tolerant. Returns up to six matching players and four teams per league with their numeric ids (`players_more` and the like say there are more: narrow the query); each list's page is a template such as `player_url` with the id in place of {id}. Not for stats: call player_profile or team_profile with the id.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Player or team name or abbreviation (e.g. \"Jokic\", \"Lamar Jackson\", \"BOS\").",
+            "type": "string"
+          },
+          "league": {
+            "description": "Optional league filter (\"nba\" or \"nfl\"). Omit to search both leagues.",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.keel_stats_search.search"
+    },
+    {
+      "name": "tonight_slate",
+      "title": "Tonight Slate & Live Scores",
+      "description": "Use this when the user asks what is on tonight, today's scores, or a given day's games ('NBA games on 2026-11-05'). Returns that day's games with game_id, teams (id and abbreviation), times (US Eastern), live or final scores, pre-game win probabilities (NBA: our projection, blended with the market while the model learns) and the consensus line (signed in: the market's vig-free chance), last-game starters (NBA) and recent injury status changes; each game's page is `game_url` with its id in place of {id}. Not for a game weeks away or one team's schedule: use find_game.",
+      "inputSchema": {
+        "properties": {
+          "league": {
+            "description": "League (\"nba\" or \"nfl\").",
+            "default": "nba",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "type": "string"
+          },
+          "date": {
+            "description": "Optional date in YYYY-MM-DD format. Omit for the current/next slate with injury changes.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.keel_stats_tonight_slate.get"
+    },
+    {
+      "name": "rankings_and_ratings",
+      "title": "Rankings, Standings & Player Ratings",
+      "description": "Use this when the user asks for a league-wide list: standings, NBA Keel Impact player ratings, NFL EPA per play for offenses and defenses, or weekly power rankings ('top 10 NFL defenses by EPA'). Returns the ranked list with the url of its table (Pro adds the ratings' offense/defense, box prior, RAPM and on/off parts). Not for one team or player: use their profile.",
+      "inputSchema": {
+        "properties": {
+          "league": {
+            "description": "League (\"nba\" or \"nfl\").",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "type": "string"
+          },
+          "kind": {
+            "description": "What leaderboard to fetch: \"ratings\" (NBA Keel Impact), \"efficiency\" (NFL EPA/play), \"standings\", or \"power_rankings\".",
+            "default": "ratings",
+            "enum": [
+              "ratings",
+              "standings",
+              "power_rankings",
+              "efficiency"
+            ],
+            "type": "string"
+          },
+          "season": {
+            "description": "Optional season year. Defaults to the current season.",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "league"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "league": "nba"
+      },
+      "key": "tools.keel_stats_rankings_and_ratings.get"
+    },
+    {
+      "name": "injury_consequences",
+      "title": "Injury Report & Absence Consequences",
+      "description": "Use this when the user asks who is out, what an absence changes, or who benefits when a player sits ('Lakers injury report', 'what if Haliburton is out'). Returns the league injury report, or for a player_id the shift in his team's win probability and spread and the teammates whose minutes or target/carry share rises. Not for a player's own injury status alone (player_profile has it).",
+      "inputSchema": {
+        "properties": {
+          "league": {
+            "description": "League (\"nba\" or \"nfl\").",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "type": "string"
+          },
+          "player_id": {
+            "description": "Optional numeric player ID to inspect his absence consequences (who absorbs his minutes/targets and how the projection moves). Omit for the league injury report.",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "league"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "league": "nba"
+      },
+      "key": "tools.keel_stats_injury_consequences.get"
+    },
+    {
+      "name": "defense_vs_position",
+      "title": "Defense vs Position & Pace",
+      "description": "Use this when the user asks which teams allow the most or fewest to a position ('best matchups for centers', 'defenses vs TE'). Returns what each NBA or NFL team allows per game to a position group (NBA: G, F, C, with pace rank; NFL: QB, RB, WR, TE), each number as [value, league rank] (1 = allows the most). Without `position` the NBA answer lists each group's ten softest teams (`data_more` counts the rest) and the NFL's the softest half: pass `position` for every team, as for the fewest allowed. Window 'recent' (last 10 games) needs Pro. Not for one player's matchup (player_profile's next gam",
+      "inputSchema": {
+        "properties": {
+          "league": {
+            "description": "League (\"nba\" or \"nfl\").",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "type": "string"
+          },
+          "position": {
+            "description": "Optional position group filter (NBA: \"G\", \"F\", \"C\"; NFL: \"QB\", \"RB\", \"WR\", \"TE\").",
+            "type": "string"
+          },
+          "window": {
+            "description": "Sample window: \"season\" (free) or \"recent\" (last 10 games, requires Pro).",
+            "default": "season",
+            "enum": [
+              "season",
+              "recent"
+            ],
+            "type": "string"
+          },
+          "season": {
+            "description": "Optional season year. Defaults to the current season.",
+            "type": "integer"
+          },
+          "player_id": {
+            "description": "Optional numeric player ID: adds `player_matchup`, his next game's opponent and, per stat, his percentile in his position group beside what that defense allows the group (the first stat for every caller, every stat with Pro).",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "league"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "league": "nba"
+      },
+      "key": "tools.keel_stats_defense_vs_position.get"
+    },
+    {
+      "name": "props_research",
+      "title": "Player Props Research & Cheat Sheet",
+      "description": "Use this when the user asks about a player's prop lines, how often he clears a line, or today's prop board. Returns, for a player_id, one compact row per stat with a line for his next game: the consensus line and book count, his last five games against it (`l5`, values newest first) and his season average, and for an NFL player `target_share` (his share of his team's targets in its games since he joined, the season and its last 3, all and in the red zone, each `[share, targets, team targets, games]`; with Pro `teammates`, each teammate's slice `[name, targets, share]`); signed in, the last ten",
+      "inputSchema": {
+        "properties": {
+          "league": {
+            "description": "League (\"nba\" or \"nfl\").",
+            "enum": [
+              "nba",
+              "nfl"
+            ],
+            "type": "string"
+          },
+          "player_id": {
+            "description": "Optional numeric player ID to inspect his lines for the next game. Omit for the daily prop board.",
+            "type": "integer"
+          },
+          "game_id": {
+            "description": "Optional numeric game ID to filter the daily prop board to a single game.",
+            "type": "integer"
+          },
+          "stat": {
+            "description": "Optional stat code: narrows a player's rows and sections, or picks the board's stat (e.g. NBA: \"pts\", \"reb\", \"ast\", \"tpm\", \"pra\"; NFL: \"passing_yards\", \"rushing_yards\", \"receiving_yards\", \"receptions\").",
+            "type": "string"
+          },
+          "date": {
+            "description": "Optional date (YYYY-MM-DD) for the NBA daily prop board.",
+            "type": "string"
+          },
+          "consistent": {
+            "description": "Optional, the board only (Keel Stats Pro): true keeps the players whose last 5 and last 10 games both went one way against today's line (70%+ over, or 70%+ under), read over the whole board before it is cut to its rows.",
+            "type": "boolean"
+          },
+          "detail": {
+            "description": "With a player_id (Keel Stats Pro): \"compact\" (default), \"full\" (every section, the long answer), or a comma-separated list of sections: \"books\" (book-by-book odds and history), \"ladders\" (alternate lines graded), \"closes\" (closing lines per game), \"games\" (the game log with closes), \"history\" (record against the close by season), \"moves_with\" (his partners in his next game: when he goes over, how often each went over, and when he goes under).",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "league"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "league": "nba"
+      },
+      "key": "tools.keel_stats_props_research.search"
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "name": "com.aibuildermarketplace/software-pricing",
+  "title": "AIBuilder Marketplace: software pricing dossiers",
+  "description": "Dated prices, cost traps and test results for business software. Vendors can list or claim free.",
+  "url": "https://api.aibuildermarketplace.com/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Search software products",
+      "description": "Shortlist software or find alternatives by task. Use a product name to resolve its id. Start with a short task phrase and put free-plan, entry-price and cost-trap requirements in the filters. Results include ids and review links for follow-up.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string",
+            "description": "What the user wants to do or the product name, in plain words, e.g. 'invoicing for freelancers'. Leave empty to browse."
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category",
+            "description": "Category name exactly as in the category list, e.g. 'Marketing'. Leave empty for all categories."
+          },
+          "max_price_usd_month": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Price Usd Month",
+            "description": "Highest entry price to include, in US dollars per month. Leave empty for no limit."
+          },
+          "free_plan": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Free Plan",
+            "description": "true to return only products with a confirmed free plan, false to exclude them; leave empty for both."
+          },
+          "avoid_cost_traps": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "quote_only",
+                    "per_seat",
+                    "usage_metered",
+                    "renewal_jump",
+                    "addons_extra",
+                    "annual_lock"
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Avoid Cost Traps",
+            "description": "Cost-trap ids to leave out, as shown in the cost_traps field of search results."
+          },
+          "has_cost_rules": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Has Cost Rules",
+            "description": "true to return only products with machine-readable price rules (needed for cost estimates)."
+          },
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Rows per page, 1 to 25 (default 10)."
+          },
+          "cursor": {
+            "default": 0,
+            "title": "Cursor",
+            "type": "integer",
+            "description": "Offset for the next page: 0 for the first page, then the next_cursor value from the previous result."
+          }
+        },
+        "type": "object",
+        "title": "search_productsArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.software_pricing_search_products.search"
+    },
+    {
+      "name": "get_task_evidence",
+      "title": "Get hands-on task evidence",
+      "description": "Use for hands-on observations, including tests of cancelling, exporting or switching. Use product_id and detail=true for a known product's exit test. For a task across products, search for the key task words. Filter by result (passed_in_this_test, partial_in_this_test, failed_in_this_test, not_tested, not_available_on_tested_plan, observation). Each result applies to the product as it was on run_date, on the plan stated; a later version inherits nothing.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string",
+            "description": "Task words to search our hands-on test results, e.g. 'export contacts'. Leave empty to list all."
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Product Id",
+            "description": "The product's id, as returned in the id field of product search results (e.g. 'toggl'). Leave empty for all products."
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "passed_in_this_test",
+                  "partial_in_this_test",
+                  "failed_in_this_test",
+                  "not_tested",
+                  "not_available_on_tested_plan",
+                  "observation"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Result",
+            "description": "Only return results with this outcome."
+          },
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Rows per page, 1 to 50 (default 10, to keep the answer small)."
+          },
+          "cursor": {
+            "default": 0,
+            "title": "Cursor",
+            "type": "integer",
+            "description": "Offset for the next page: 0 for the first page, then the next_cursor value from the previous result."
+          },
+          "detail": {
+            "default": false,
+            "title": "Detail",
+            "type": "boolean",
+            "description": "true to include the full claim_checks and exit_test blocks of up to 3 sessions (large); default false."
+          }
+        },
+        "type": "object",
+        "title": "get_task_evidenceArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.software_pricing_get_task_evidence.get"
+    },
+    {
+      "name": "search_offers",
+      "title": "Search vendor offers",
+      "description": "Find offers by product id or name, including coupons, discounts, extra credits and longer trials. Search for coupon to find code-based offers. Rows give the offer id, benefit, source, verification and deadline when known. Use get_offer for the code and full terms. Set include_expired to look up past offers.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string",
+            "description": "Product name or words from the offer, e.g. 'annual discount'. Leave empty to list all."
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Product Id",
+            "description": "The product's id, as returned in the id field of product search results (e.g. 'toggl'). Leave empty for all products."
+          },
+          "offer_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "price_discount",
+                  "extra_credits",
+                  "longer_trial",
+                  "conditional_pilot"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Offer Type",
+            "description": "Only return offers of this type."
+          },
+          "confirmed_only": {
+            "default": false,
+            "title": "Confirmed Only",
+            "type": "boolean",
+            "description": "true to return only offers the vendor confirmed in writing."
+          },
+          "include_expired": {
+            "default": false,
+            "title": "Include Expired",
+            "type": "boolean",
+            "description": "true to also return offers whose deadline has passed."
+          },
+          "limit": {
+            "default": 25,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Maximum number of rows, 1 to 25 (default 25)."
+          }
+        },
+        "type": "object",
+        "title": "search_offersArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.software_pricing_search_offers.search"
+    },
+    {
+      "name": "how_to_list_or_claim",
+      "title": "List or claim a product",
+      "description": "For software vendors: how to list or claim a product on the AIBuilder Marketplace, the plans and what they cost, and, with product_id, whether that product's marketplace page is research-only or a vendor listing. Read-only: it does not submit anything. Paid plans never change our research, reviews, scores or ranking.",
+      "inputSchema": {
+        "properties": {
+          "product_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Product Id",
+            "description": "Optional: the product id (as returned by product search) to check its marketplace page. Leave empty for the general steps and plans."
+          }
+        },
+        "type": "object",
+        "title": "how_to_list_or_claimArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.software_pricing_how_to_list_or_claim.get"
+    },
+    {
+      "name": "list_categories",
+      "title": "List categories",
+      "description": "All categories with their product counts.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "title": "list_categoriesArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.software_pricing_list_categories.get"
+    }
+  ]
+}

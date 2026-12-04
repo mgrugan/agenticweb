@@ -1,0 +1,248 @@
+{
+  "name": "com.creatinginai/performance-atlas",
+  "title": "Performance Atlas",
+  "description": "Acting direction for AI video and voice: state-based behaviour kits and a free prompt linter.",
+  "url": "https://creatinginai.com/agents/mcp",
+  "tools": [
+    {
+      "name": "atlas_lint",
+      "title": "Lint acting direction",
+      "description": "Check an acting paragraph or voice direction before spending credits: emotion labels, mugging, looks into the lens, quoted speech on hosts that block it, a tell bigger than the state allows, and the target's character cap. ok is true when there are no errors; each finding carries its fix. Free.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The paragraph or voice direction to check."
+          },
+          "target": {
+            "type": "string",
+            "description": "Target model id, e.g. kling-omni-single, seedance-2, generic-video, qwen-tts, elevenlabs-v3. See atlas_targets."
+          },
+          "shot": {
+            "type": "string",
+            "enum": [
+              "ECU",
+              "CU",
+              "MCU",
+              "MS",
+              "WS"
+            ],
+            "description": "Shot size, tightest to widest. Default MCU."
+          },
+          "state": {
+            "type": "object",
+            "description": "Optional: the state the text performs, to check the tell size.",
+            "properties": {
+              "feels": {
+                "description": "What they feel inside, each with intensity 1-5: a string such as 'fear 4, guilt 3', or a list of {emotion, intensity}.",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "emotion"
+                      ],
+                      "properties": {
+                        "emotion": {
+                          "type": "string"
+                        },
+                        "intensity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 5
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "shows": {
+                "type": "string",
+                "description": "What they show instead: open | deamplify | neutralize | mask-with | amplify | qualify. For mask-with, write 'mask-with:<emotion>' or set with. Default open."
+              },
+              "with": {
+                "type": "string",
+                "description": "For mask-with: the emotion shown instead."
+              },
+              "control": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "Capacity to hold it right now. Default 3."
+              },
+              "tell": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "Size of the tell: 1 trace, 2 flicker, 3 slip, 4 crack, 5 break. Default: suggested from intensity and control."
+              },
+              "reveals": {
+                "type": "array",
+                "description": "Who is present, and what is shown or hidden from them.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "to": {
+                      "type": "string",
+                      "description": "the person present"
+                    },
+                    "will": {
+                      "description": "feelings they are willing to show that person",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
+                    },
+                    "wont": {
+                      "description": "feelings they won't reveal to that person",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
+                    },
+                    "because": {
+                      "type": "string",
+                      "description": "why they hide it, from this person, now"
+                    },
+                    "cracks_if": {
+                      "type": "string",
+                      "description": "what would crack the mask"
+                    }
+                  }
+                }
+              },
+              "journey": {
+                "type": "string",
+                "description": "arc stage and what they carry in"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "opening",
+                  "holding",
+                  "closing",
+                  "breaking"
+                ]
+              },
+              "event": {
+                "type": "string",
+                "description": "what just happened"
+              },
+              "alone": {
+                "type": "string",
+                "description": "the private beat after the listener leaves"
+              }
+            },
+            "required": [
+              "feels"
+            ]
+          },
+          "tell": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Optional, without a state: the largest tell allowed."
+          },
+          "cracks_if": {
+            "type": "string",
+            "description": "Optional, with tell: what cracks the mask."
+          },
+          "allow": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Anti-pattern ids to allow deliberately."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee"
+      },
+      "key": "media.performance_atlas_atlas_lint.get"
+    },
+    {
+      "name": "atlas_search",
+      "title": "Search the atlas",
+      "description": "Full-text search across behaviour cues, FACS action units, expressions, display strategies, emotions, situations, modifiers, model notes and targets. Search by emotion or situation; what comes back is behaviour. Free.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "e.g. 'caught lying'"
+          },
+          "table": {
+            "type": "string",
+            "description": "Limit to one table, e.g. cues, action_units, expressions, emotions, situations, modifiers, model_notes, targets."
+          },
+          "shot": {
+            "type": "string",
+            "enum": [
+              "ECU",
+              "CU",
+              "MCU",
+              "MS",
+              "WS"
+            ],
+            "description": "Shot size, tightest to widest. Default MCU."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Limit to one leak channel id, e.g. lc-hands."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Default 15."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee",
+        "limit": 3
+      },
+      "key": "media.performance_atlas_atlas_search.search"
+    },
+    {
+      "name": "atlas_targets",
+      "title": "Target models",
+      "description": "The target models the atlas knows, with each prompt field's character cap and what the model needs. Pass a target id to atlas_kit, atlas_draft and atlas_lint. Free.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.performance_atlas_atlas_targets.get"
+    }
+  ]
+}

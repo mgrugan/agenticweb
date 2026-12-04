@@ -1,0 +1,262 @@
+{
+  "name": "co.foodose/glp1-nutrition",
+  "title": "foodose GLP-1 nutrition",
+  "description": "GLP-1 calorie and protein targets with a dose aware appetite ceiling, plus food and recipe search.",
+  "url": "https://www.foodose.co/mcp",
+  "tools": [
+    {
+      "name": "calculate_glp1_target",
+      "title": "GLP-1 daily targets",
+      "description": "Daily calorie, protein, carbohydrate, fat and fibre targets for someone taking a GLP-1 receptor agonist, plus the appetite ceiling: a dose aware estimate of the most they are likely to manage in a day. Use it for anyone taking or considering one of these medications, where a standard calorie calculation would assume an appetite they do not have. Returns the full derivation with a PubMed citation per step. The engine is the one behind the Foodose iPhone app, which applies it every morning to plate a day of food around the user's dose week. Educational only. Not medical advice, not a diagnosis, ",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "weightKg": {
+            "type": "number",
+            "minimum": 35,
+            "maximum": 250,
+            "description": "Current weight in kilograms."
+          },
+          "heightCm": {
+            "type": "number",
+            "minimum": 130,
+            "maximum": 210,
+            "description": "Height in centimetres."
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 90
+          },
+          "sex": {
+            "default": "female",
+            "description": "Biological sex, which sets the BMR constant.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "medication": {
+            "default": "undecided",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ozempic",
+                  "wegovy",
+                  "mounjaro",
+                  "zepbound",
+                  "saxenda",
+                  "trulicity",
+                  "rybelsus",
+                  "undecided",
+                  "wegovy-pill",
+                  "foundayo",
+                  "retatrutide",
+                  "cagrisema",
+                  "cagrilintide",
+                  "no-glp1"
+                ]
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Brand name, any case. Generic names map to the weight-management brand: semaglutide to Wegovy, tirzepatide to Zepbound, liraglutide to Saxenda, dulaglutide to Trulicity, oral semaglutide to Rybelsus, orforglipron to Foundayo. Also accepted: retatrutide, cagrisema and cagrilintide (not approved, so no dose), and no-glp1 for someone not on one at all."
+          },
+          "doseMg": {
+            "description": "Current dose in mg. Must be a licensed dose for that medication, otherwise it is treated as 0. Use get_appetite_ceiling to list the licensed doses.",
+            "type": "number"
+          },
+          "activity": {
+            "default": "light",
+            "type": "string",
+            "enum": [
+              "sedentary",
+              "light",
+              "moderate",
+              "heavy"
+            ]
+          },
+          "goal": {
+            "default": "lose",
+            "type": "string",
+            "enum": [
+              "lose",
+              "recomp",
+              "maintain"
+            ]
+          },
+          "weeklyLossKg": {
+            "default": 0.5,
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 1
+          },
+          "goalWeightKg": {
+            "description": "Defaults to 85 percent of current weight.",
+            "type": "number",
+            "minimum": 35,
+            "maximum": 250
+          },
+          "startWeightKg": {
+            "description": "Weight when the medication was started, used for the adaptive thermogenesis step.",
+            "type": "number",
+            "minimum": 35,
+            "maximum": 250
+          }
+        },
+        "required": [
+          "weightKg",
+          "heightCm",
+          "age"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "weightKg": 35,
+        "heightCm": 130,
+        "age": 18
+      },
+      "key": "search.glp1_nutrition_calculate_glp1_target.get"
+    },
+    {
+      "name": "get_appetite_ceiling",
+      "title": "Appetite suppression by drug and dose",
+      "description": "The appetite suppression factor foodose models for a given medication and dose, with the evidence it is anchored to and the licensed doses for that drug. This is the site's original data: the estimate of how much less a person eats at a dose, rather than how much weight they lose. Call with no medication to get the whole table.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "medication": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ozempic",
+                  "wegovy",
+                  "mounjaro",
+                  "zepbound",
+                  "saxenda",
+                  "trulicity",
+                  "rybelsus",
+                  "undecided",
+                  "wegovy-pill",
+                  "foundayo",
+                  "retatrutide",
+                  "cagrisema",
+                  "cagrilintide",
+                  "no-glp1"
+                ]
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Brand name, any case. Generic names map to the weight-management brand: semaglutide to Wegovy, tirzepatide to Zepbound, liraglutide to Saxenda, dulaglutide to Trulicity, oral semaglutide to Rybelsus, orforglipron to Foundayo. Also accepted: retatrutide, cagrisema and cagrilintide (not approved, so no dose), and no-glp1 for someone not on one at all."
+          },
+          "doseMg": {
+            "type": "number"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.glp1_nutrition_get_appetite_ceiling.get"
+    },
+    {
+      "name": "search_foods",
+      "title": "Search the foodose food database",
+      "description": "Per 100 g nutrition for the foods foodose uses, each with a realistic serving size and a GLP-1 tolerance rating describing how well it tends to sit when appetite is low. Free to use with attribution.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "Matches the food name, category or tags.",
+            "type": "string"
+          },
+          "tolerance": {
+            "description": "How well the food tends to sit on a GLP-1.",
+            "type": "string",
+            "enum": [
+              "easy",
+              "moderate",
+              "careful"
+            ]
+          },
+          "minProteinPer100g": {
+            "type": "number"
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.glp1_nutrition_search_foods.search"
+    },
+    {
+      "name": "search_recipes",
+      "title": "Search the foodose GLP-1 recipe library",
+      "description": "Published GLP-1 recipes with per serving calories and protein, every ingredient traceable to a USDA FoodData Central record. Useful when someone asks what to actually eat, rather than what their targets are. The Foodose iPhone app plans whole days from a dish library of its own, around the user's dose week.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "Matches title, cuisine, main ingredient and ingredient names.",
+            "type": "string"
+          },
+          "meal": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "lunch",
+              "dinner"
+            ]
+          },
+          "diet": {
+            "type": "string",
+            "enum": [
+              "vegetarian",
+              "vegan"
+            ]
+          },
+          "minProteinPerServing": {
+            "type": "number"
+          },
+          "maxTotalMinutes": {
+            "type": "number"
+          },
+          "limit": {
+            "default": 8,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.glp1_nutrition_search_recipes.search"
+    }
+  ]
+}

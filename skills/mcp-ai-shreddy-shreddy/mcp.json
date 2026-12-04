@@ -1,0 +1,181 @@
+{
+  "name": "ai.shreddy/shreddy",
+  "title": "Shreddy",
+  "description": "Measured mountain bike jumps and speeds at bike parks: public clips, read-only.",
+  "url": "https://api.shreddy.ai/mcp",
+  "tools": [
+    {
+      "name": "list_venues",
+      "title": "List bike parks",
+      "description": "List the bike parks (venues) that have public Shreddy clips: name, city, state, how many clips and how many measured rides, the runs and features there, and a link. Filter by `query` (matches name, city or state) or sort nearest first with `near` (coordinates; for a place name like \"San Diego\", pass its approximate latitude and longitude). Distances come in km and miles. Use it for \"what parks do you have\" and to learn valid venue names.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Free text matched against venue name, city and state, e.g. \"bradley\" or \"CA\".",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "near": {
+            "description": "Sort by distance from this point (decimal degrees). For a city, pass its approximate coordinates.",
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "long": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "required": [
+              "lat",
+              "long"
+            ],
+            "additionalProperties": false
+          },
+          "limit": {
+            "description": "How many venues to return (1 to 25, default 25).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.shreddy_list_venues.get"
+    },
+    {
+      "name": "search_clips",
+      "title": "Search clips",
+      "description": "Search public clips. Newest first by default; sort \"biggest\" or \"smallest\" with a `metric` for the biggest jumps, most airtime or fastest runs (ranked results list each rider of a group clip on their own, and leave out rides with no value for that metric). Filter by `venue`, `feature` (a feature or a run at the venue, e.g. \"double black\" or \"jump 2\"), `rider`, and time (`when`, or `since`/`until`). A newest search includes clips with no measurements (normal: no calibration). Every clip has a link to give the viewer and its lap time (`lap_time_s`) when it has one; laps are not a ranking metric ",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "venue": {
+            "description": "A bike park name (\"bradley\", \"Snow Summit\") or its id.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            ]
+          },
+          "feature": {
+            "description": "A feature or a run at the venue, by name (\"jump 2\", \"double black\") or id. Works without a venue too.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            ]
+          },
+          "rider": {
+            "description": "A rider's name. Only riders who linked their account and allow it can be found.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "when": {
+            "description": "today = the last 24 hours, week = the last 7 days, month = the last 30 days, all (default). since/until override it.",
+            "type": "string",
+            "enum": [
+              "today",
+              "week",
+              "month",
+              "all"
+            ]
+          },
+          "since": {
+            "description": "Only clips videoed at or after this ISO date (2026-09-01) or datetime.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            ]
+          },
+          "until": {
+            "description": "Only clips videoed at or before this ISO date (the whole day counts) or datetime.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            ]
+          },
+          "sort": {
+            "description": "newest (default), or biggest / smallest by `metric`. Giving a metric without a sort means biggest.",
+            "type": "string",
+            "enum": [
+              "newest",
+              "biggest",
+              "smallest"
+            ]
+          },
+          "metric": {
+            "description": "What to rank by: jump_height (default when ranked), speed, or airtime. Lap times are returned on each clip but cannot be ranked.",
+            "type": "string",
+            "enum": [
+              "jump_height",
+              "speed",
+              "airtime"
+            ]
+          },
+          "limit": {
+            "description": "How many clips (1 to 25, default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "cursor": {
+            "description": "The next_cursor from the previous page of the same search.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.shreddy_search_clips.search"
+    }
+  ]
+}

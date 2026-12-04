@@ -1,0 +1,93 @@
+{
+  "name": "ai.rinda.tradegraph/tradegraph",
+  "title": "TradeGraph",
+  "description": "An export sales team for consumer brands, inside your AI: markets, buyers, emails and pricing.",
+  "url": "https://tradegraph.rinda.ai/mcp",
+  "tools": [
+    {
+      "name": "find_item",
+      "title": "Find a product's HS code",
+      "description": "Resolve a product description (any of 10 languages, e.g. 'vegan sunscreen', '컵라면', 'kimchi', 'キムチ', '3304') to one of the 35 HS4 items TradeGraph covers, or to the usual HS4 code of ~60 other common consumer products (kimchi 2005, shampoo 3305, candy 1704, ginseng roots 1211, ginseng extract 1302…) that gtm_plan and market_scan take with live UN Comtrade data. Ingredient words alone (ginseng, vitamin, collagen) do not decide the item: 'ginseng cream' is cosmetics 3304, 'ginseng shampoo' hair care 3305. For ginseng the answer adds hs_by_form (roots, extract, mixed preparations, drinks); for ele",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Product name, alias or HS digits.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.tradegraph_find_item.search"
+    },
+    {
+      "name": "buyer_targets",
+      "title": "Who replies: country × buyer type",
+      "description": "Reply rates of country × buyer type (importer, distributor, wholesaler, retailer, brand, manufacturer, clinic) from 2.2M real export emails, shrunk toward the average so small samples do not mislead, ranked by the low end of the 90% interval. 'proven' = beats the average even with bad luck; 'promising' = too few contacts to be sure but could reach 2× average.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "buyer_type": {
+            "description": "Optional buyer type filter.",
+            "enum": [
+              "importer",
+              "distributor",
+              "wholesaler",
+              "retailer",
+              "brand",
+              "manufacturer",
+              "clinic"
+            ],
+            "type": "string"
+          },
+          "country": {
+            "description": "Target country as ISO 3166-1 alpha-2 (e.g. 'US', 'JP') or an English/Korean name. Optional.",
+            "type": "string"
+          },
+          "limit": {
+            "default": 8,
+            "description": "Rows to return.",
+            "maximum": 40,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "tier": {
+            "description": "Which confidence tiers to return.",
+            "enum": [
+              "all",
+              "proven",
+              "promising"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.tradegraph_buyer_targets.get"
+    },
+    {
+      "name": "outreach_playbook",
+      "title": "How many emails, when, and what replies say",
+      "description": "Measured from 2.2M real export emails: replies per 10,000 emails at each follow-up step, the recommended number of emails, how many days to wait before the next one (follow_up_after_days), when replies arrive, what replies say (interest, questions, meeting requests…), and the funnel per 10,000 emails. Use to set a sequence's length and timing.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.tradegraph_outreach_playbook.get"
+    }
+  ]
+}

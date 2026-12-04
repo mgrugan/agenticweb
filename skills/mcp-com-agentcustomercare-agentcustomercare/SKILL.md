@@ -1,0 +1,14 @@
+# AgentCustomerCare
+
+Read-only: offer and prices (EUR excl. VAT), trust register, guides, demo shop and a vendor scorer.
+
+Hosted MCP server `https://agentcustomercare.com/api/v1/mcp.php`, listed in the official MCP registry as `com.agentcustomercare/agentcustomercare`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Get the AgentCustomerCare offer and prices** (`shopping.agentcustomercare_get_offer.get`): The offer ladder with the published amounts (EUR, excl. VAT): the Benchmark Sprint and its credit rule, the turnkey build (fixed price, quoted after the Sprint), managed per month with 1,000 resolved contacts included and a price per resolved contact above that (a plain handover is free), Benchmark Monitor after a turnkey handover, Enterprise on request, what counts as a conversation and as a resolved contact, billing, a worked example, and the contract-term note. Same figures as the pricing page and its schema.org Offer data.
+- **Get the trust register** (`shopping.agentcustomercare_get_trust_register.get`): Every promise about data, security and way of working, with its status (today, per_project, per_project_always, not_held) and where the buyer can check it. Certifications that are not held are listed as not held.
+- **Get the data flows manifest** (`shopping.agentcustomercare_get_data_flows.get`): Per component of the website and of a client project: role, region, status, masking and retention. No vendor names; per project they are in the annex of the data processing agreement. Identical to /data-flows.json.
+- **Search the AgentCustomerCare guides** (`shopping.agentcustomercare_search_guides.search`): Full-text search over the published, vendor-neutral guides and papers (testing a chatbot, test sets, what counts as resolved, error cost, earned autonomy, handover, SLA, RFP, security, works council, phone agents, outbound contact and more), in English and Dutch: titles, summaries, the body text and the FAQ. Returns per guide the title, summary and URL, plus the best matching passages with their section and a link to that section. Please cite the URL.
+- **Get the demo shop case** (`shopping.agentcustomercare_get_demo_case.get`): The webshop behind the live demo: its nine policy rules, eight orders, and one sample decision trail (route, policy rule, order lookup, masked fields) computed by the same engine the demo uses.
+- **How a person requests an intake** (`shopping.agentcustomercare_how_to_request_intake.get`): Where a person requests an intake, what they get back (a reference ACC-XXXX-XXXX and a reply from a person within one business day), and that an assistant cannot submit the request for them.

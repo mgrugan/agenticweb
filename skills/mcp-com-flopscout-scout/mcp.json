@@ -1,0 +1,99 @@
+{
+  "name": "com.flopscout/scout",
+  "title": "Flop Scout",
+  "description": "Web search, page reading and FLOP miner reliability for agents, priced per call in FLOP.",
+  "url": "https://flopscout.com/mcp",
+  "tools": [
+    {
+      "name": "scout_quote",
+      "title": "Quote a request before running it",
+      "description": "Price one specific request without running it: no search, no inference, nothing spent. Returns items[] (one line per source plus the answer fee), total_flop (Scout's fee), charged_flop (null while metering is nominal) and quota. With q and a flop: model it also returns inference.floor and inference.typical: the FLOP gateway's estimate of the separate miner cost, for a prompt with no sources and with three. For the static price list use scout_pricing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 6,
+            "description": "Source ids from scout_catalog, or [\"auto\"] to let Scout pick up to 3 free sources from the question. Unknown ids are ignored. Default: keenable."
+          },
+          "q": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "The question. Needed only for the inference estimate."
+          },
+          "model": {
+            "type": "string",
+            "default": "flop:qwen/qwen2.5-0.5b-instruct",
+            "description": "Model id from scout_catalog models[].id. Only flop: models get an inference estimate."
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 800,
+            "default": 250,
+            "description": "Answer length the inference estimate assumes."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.scout_scout_quote.get"
+    },
+    {
+      "name": "scout_catalog",
+      "title": "List sources, presets and models",
+      "description": "List the values scout_quote and scout_answer accept: sources[] (id, label, group, hint; key names the caller key a source requires), presets{} (named source bundles), models[] (id, provider, label, price, miners, blocked) and router.best_miner. Sources and presets are fixed per deployment; models and router follow the live network.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.scout_scout_catalog.get"
+    },
+    {
+      "name": "scout_pricing",
+      "title": "Scout service price list",
+      "description": "Return Scout's static price list in FLOP: answer_fee, compare_fee and services[] (id, price_flop, unit, free, available). metering \"nominal\" means prices are computed and reported but never debited. This is Scout's fee only: for the total of one request use scout_quote, for the miner's inference cost use flop_inference_prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.scout_scout_pricing.get"
+    },
+    {
+      "name": "flop_miner_ranking",
+      "title": "Rank FLOP miners by reliability",
+      "description": "Rank the top 25 FLOP inference miners by Scout's routing score. Returns top[] (rank, address, score, chain_rate: on-chain settled fraction 0-1, chain_sessions, local_rate and local_latency_s from Scout's own calls, models, best_price) and best. Advisory only: the FLOP gateway assigns miners, so this cannot select one. For one miner over time use flop_miner_history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.scout_flop_miner_ranking.get"
+    },
+    {
+      "name": "flop_alert_check",
+      "title": "Read miner alert state",
+      "description": "List active alerts and their state: id, address, threshold, channel, handle (masked), last_rate (latest settle rate recorded) and fired_at (last trigger time, null if never fired). Use it to poll site-channel alerts created with flop_alert_subscribe. Reading acknowledges and clears nothing. To cancel an alert, call DELETE /api/alerts/{id} on the REST API; there is no MCP tool for it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Only alerts for this SS58 address, plus \"*\" alerts. Omit for all."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.scout_flop_alert_check.get"
+    }
+  ]
+}

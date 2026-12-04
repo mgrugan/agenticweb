@@ -1,0 +1,225 @@
+{
+  "slug": "mcp-com-keelstats-keel-stats",
+  "name": "Keel Stats",
+  "description": "NBA and NFL stats: profiles, head-to-head, schedules, ratings, EPA, injuries, projections.",
+  "category": "tools",
+  "homepage": "https://keelstats.com/mcp",
+  "apiBase": "https://api.keelstats.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.keelstats%2Fkeel-stats"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.keel_stats_search.search",
+      "name": "Search Players & Teams",
+      "description": "Use this when you need a player_id or team_id, or the user names a player or team you have not resolved yet ('Jokic', 'Lamar Jackson', 'BOS'); it is accent- and typo-tolerant. Returns up to six matching players and four teams per league with their numeric ids (`players_more` and the like say there are more: narrow the query); each list's page is a template such as `player_url` with the id in place of {id}. Not for stats: call player_profile or team_profile with the id.",
+      "method": "MCP",
+      "path": "/search",
+      "operationId": "search",
+      "inputs": [
+        "query",
+        "league"
+      ],
+      "testedWith": {
+        "query": "coffee"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.keel_stats_tonight_slate.get",
+      "name": "Tonight Slate & Live Scores",
+      "description": "Use this when the user asks what is on tonight, today's scores, or a given day's games ('NBA games on 2026-11-05'). Returns that day's games with game_id, teams (id and abbreviation), times (US Eastern), live or final scores, pre-game win probabilities (NBA: our projection, blended with the market while the model learns) and the consensus line (signed in: the market's vig-free chance), last-game starters (NBA) and recent injury status changes; each game's page is `game_url` with its id in place of {id}. Not for a game weeks away or one team's schedule: use find_game.",
+      "method": "MCP",
+      "path": "/tonight_slate",
+      "operationId": "tonight_slate",
+      "inputs": [
+        "league",
+        "date"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.keel_stats_rankings_and_ratings.get",
+      "name": "Rankings, Standings & Player Ratings",
+      "description": "Use this when the user asks for a league-wide list: standings, NBA Keel Impact player ratings, NFL EPA per play for offenses and defenses, or weekly power rankings ('top 10 NFL defenses by EPA'). Returns the ranked list with the url of its table (Pro adds the ratings' offense/defense, box prior, RAPM and on/off parts). Not for one team or player: use their profile.",
+      "method": "MCP",
+      "path": "/rankings_and_ratings",
+      "operationId": "rankings_and_ratings",
+      "inputs": [
+        "league",
+        "kind",
+        "season"
+      ],
+      "testedWith": {
+        "league": "nba"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.keel_stats_injury_consequences.get",
+      "name": "Injury Report & Absence Consequences",
+      "description": "Use this when the user asks who is out, what an absence changes, or who benefits when a player sits ('Lakers injury report', 'what if Haliburton is out'). Returns the league injury report, or for a player_id the shift in his team's win probability and spread and the teammates whose minutes or target/carry share rises. Not for a player's own injury status alone (player_profile has it).",
+      "method": "MCP",
+      "path": "/injury_consequences",
+      "operationId": "injury_consequences",
+      "inputs": [
+        "league",
+        "player_id"
+      ],
+      "testedWith": {
+        "league": "nba"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.keel_stats_defense_vs_position.get",
+      "name": "Defense vs Position & Pace",
+      "description": "Use this when the user asks which teams allow the most or fewest to a position ('best matchups for centers', 'defenses vs TE'). Returns what each NBA or NFL team allows per game to a position group (NBA: G, F, C, with pace rank; NFL: QB, RB, WR, TE), each number as [value, league rank] (1 = allows the most). Without `position` the NBA answer lists each group's ten softest teams (`data_more` counts the rest) and the NFL's the softest half: pass `position` for every team, as for the fewest allowed. Window 'recent' (last 10 games) needs Pro. Not for one player's matchup (player_profile's next gam",
+      "method": "MCP",
+      "path": "/defense_vs_position",
+      "operationId": "defense_vs_position",
+      "inputs": [
+        "league",
+        "position",
+        "window",
+        "season",
+        "player_id"
+      ],
+      "testedWith": {
+        "league": "nba"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.keel_stats_props_research.search",
+      "name": "Player Props Research & Cheat Sheet",
+      "description": "Use this when the user asks about a player's prop lines, how often he clears a line, or today's prop board. Returns, for a player_id, one compact row per stat with a line for his next game: the consensus line and book count, his last five games against it (`l5`, values newest first) and his season average, and for an NFL player `target_share` (his share of his team's targets in its games since he joined, the season and its last 3, all and in the red zone, each `[share, targets, team targets, games]`; with Pro `teammates`, each teammate's slice `[name, targets, share]`); signed in, the last ten",
+      "method": "MCP",
+      "path": "/props_research",
+      "operationId": "props_research",
+      "inputs": [
+        "league",
+        "player_id",
+        "game_id",
+        "stat",
+        "date",
+        "consistent",
+        "detail"
+      ],
+      "testedWith": {
+        "league": "nba"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "find_game",
+      "path": "/find_game",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "head_to_head",
+      "path": "/head_to_head",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "player_profile",
+      "path": "/player_profile",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "team_profile",
+      "path": "/team_profile",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "game_projection",
+      "path": "/game_projection",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "player_splits_and_on_off",
+      "path": "/player_splits_and_on_off",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "line_history",
+      "path": "/line_history",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "prop_screener",
+      "path": "/prop_screener",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "correlations",
+      "path": "/correlations",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "stat_forecasts",
+      "path": "/stat_forecasts",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "shot_quality",
+      "path": "/shot_quality",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "pro_plan",
+      "path": "/pro_plan",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lineups",
+      "path": "/lineups",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "nfl_usage",
+      "path": "/nfl_usage",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "line_shop",
+      "path": "/line_shop",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "player_comparables",
+      "path": "/player_comparables",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "player_matchups",
+      "path": "/player_matchups",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "ef95536b945512b675b3233f7b8ba245",
+    "screenedAt": "2026-12-04T08:28:50.913Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:28:50.913Z",
+  "agentVersion": "0.1.0"
+}

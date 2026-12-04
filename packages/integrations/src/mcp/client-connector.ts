@@ -141,7 +141,7 @@ export class McpClientConnector implements Connector {
     if (!result) throw new ConnectorError(call.msg?.error?.message ? `MCP error: ${String(call.msg.error.message).slice(0, 200)}` : `MCP call returned no result (HTTP ${call.status})`, "transport");
 
     const texts = (result.content ?? []).filter((c) => c.type === "text").map((c) => c.text ?? "");
-    const scanned = inspectText([...texts, result.structuredContent ? JSON.stringify(result.structuredContent) : ""].join("\n"));
+    const scanned = inspectText([...texts, result.structuredContent ? JSON.stringify(result.structuredContent) : ""].join("\n"), "data");
     if (scanned) throw new ConnectorError(`refused the server's answer: ${scanned.reason}`, "policy");
 
     let body: unknown = result.structuredContent;

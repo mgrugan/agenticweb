@@ -1,0 +1,326 @@
+{
+  "slug": "mcp-com-netmon-netmon-demo",
+  "name": "Netmon (demo)",
+  "description": "Public read-only demo of Netmon's network monitoring tools over a recorded snapshot.",
+  "category": "tools",
+  "homepage": "https://netmon.com/mcp-server/",
+  "apiBase": "https://netmon.com/mcp-demo/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.netmon%2Fnetmon-demo"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.netmon_demo_syslog_search.search",
+      "name": "Search Syslog",
+      "description": "Search syslog messages from network devices. Wraps GET /api/syslog/list (permission: logs); tag-scoped server-side. Filters (all optional): device_id, severity (name or int 0-7), facility (int 0-23), source (exact host/IP), message (substring). Window: `hours` (1-168, default 24) OR `start_time`+`end_time` (ISO-8601 UTC). `limit` defaults to 50 (max 500). The response's `total` is the full match count — if it exceeds `limit`, narrow the window or add severity/message filters rather than bumping limit unboundedly. Example: syslog_search({severity: \"error\", hours: 2, limit: 20})",
+      "method": "MCP",
+      "path": "/syslog_search",
+      "operationId": "syslog_search",
+      "inputs": [
+        "device_id",
+        "end_time",
+        "facility",
+        "hours",
+        "limit",
+        "message",
+        "severity",
+        "source",
+        "start_time"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.netmon_demo_eventlog_search.search",
+      "name": "Search Windows Event Log",
+      "description": "Search Windows Event Log entries ingested from Netmon agents. Wraps GET /api/eventlog/list (permission: logs); tag-scoped server-side. Severity is the raw Windows EventRecord.Level: 'logalways'=0 (what Security-channel audit events carry), 'critical'=1, 'error'=2, 'warning'=3, 'information'=4, 'verbose'=5 — pass names or ints. Note 0 is NOT Information. Window: `hours` (1-168, default 24) OR `start_time`+`end_time`. `limit` defaults to 50 (max 500). `total` in the response is the full match count — if it exceeds `limit`, narrow the window or add severity/source/message filters rather than bump",
+      "method": "MCP",
+      "path": "/eventlog_search",
+      "operationId": "eventlog_search",
+      "inputs": [
+        "device_id",
+        "end_time",
+        "event_id",
+        "hours",
+        "limit",
+        "log",
+        "message",
+        "severity",
+        "source",
+        "start_time"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.netmon_demo_eve_search.search",
+      "name": "Search Suricata IDS Events",
+      "description": "Search Suricata EVE-format IDS events. Wraps GET /api/eve/list (permission: logs); tag-scoped server-side. Severity is Suricata-native: 1=high, 2=medium, 3=low/info — a 3-point scale, NOT syslog's 0-7. Takes names or ints: 'high'=1, 'medium'=2, 'low'/'info'/'informational'=3. Single value or an array, which may mix the two forms (e.g. [\"high\", 2]). IP filters: passing only src_ip or only dst_ip matches either side (OR); pass both to AND them together. `device_id` is a convenience — the controller resolves it to the device's IP and matches src_ip OR dst_ip (eve_log has no device_id column). Win",
+      "method": "MCP",
+      "path": "/eve_search",
+      "operationId": "eve_search",
+      "inputs": [
+        "device_id",
+        "dst_ip",
+        "dst_port",
+        "end_time",
+        "hours",
+        "iface",
+        "limit",
+        "proto",
+        "severity",
+        "signature_id",
+        "src_ip",
+        "src_port",
+        "start_time",
+        "vlan"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.netmon_demo_log_severity_summary.get",
+      "name": "Summarize Log Severities",
+      "description": "Count log events grouped by severity over a time window. One tool, three backends — pass `stream` to pick which. stream='syslog' → wraps /api/syslog/sevSum (severity 0-7, syslog scheme) stream='eventlog' → wraps /api/eventlog/sevSum (severity 0-5, Windows scheme) stream='eve' → wraps /api/eve/sevSum (severity 1-3, Suricata scheme) Use this for triage before pulling rows: 'how many criticals on host X today' returns one tight rollup instead of 1000 sample rows. Every result includes both the numeric key and a `label` so the LLM doesn't have to memorize three different scales. Window: `hours` (1",
+      "method": "MCP",
+      "path": "/log_severity_summary",
+      "operationId": "log_severity_summary",
+      "inputs": [
+        "device_id",
+        "end_time",
+        "hours",
+        "start_time",
+        "stream"
+      ],
+      "testedWith": {
+        "stream": "syslog"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.netmon_demo_syslog_facets.get",
+      "name": "Syslog Facet Breakdown",
+      "description": "Top-N value counts for ONE syslog field over a window — 'what are the top actions/reasons on this FortiGate in the last 2 hours' in a single call, instead of pulling rows and counting them yourself. Wraps GET /api/syslog/facets (permission: logs); tag-scoped server-side. group_by takes one of two kinds of field: COLUMN (indexed, may run fleet-wide — device_id optional): facility, severity, source MESSAGE FIELD (parsed out of the message text at read time — device_id REQUIRED): action, reason, devname, type, subtype, level, logdesc, msg, service, policyid, srccountry, dstcountry, srcintf, dstin",
+      "method": "MCP",
+      "path": "/syslog_facets",
+      "operationId": "syslog_facets",
+      "inputs": [
+        "device_id",
+        "end_time",
+        "group_by",
+        "hours",
+        "limit",
+        "start_time"
+      ],
+      "testedWith": {
+        "group_by": "facility",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.netmon_demo_netflow_search.search",
+      "name": "Search Aggregated NetFlow",
+      "description": "Search the FULL NetFlow history: the raw flow table (the last ~15 minutes) unioned with the aggregated rollup (4 weeks of history), windowed and pro-rated server-side. Wraps GET /api/aggnetflow/list (permission: vne). For per-flow packet counts and exact timing, use netflow_raw_search instead — that's the right drill-down once this tool surfaces an interesting src/dst pair, but it only reaches back about 15 minutes. IP filters: `src_ip` and `dst_ip` are STRICT equality on that one column and NEVER match the opposite side. When you don't already know which side of the conversation the host sat ",
+      "method": "MCP",
+      "path": "/netflow_search",
+      "operationId": "netflow_search",
+      "inputs": [
+        "dst_ip",
+        "dst_port",
+        "end_time",
+        "flow_src",
+        "hours",
+        "in_iface",
+        "ip",
+        "limit",
+        "out_iface",
+        "port",
+        "protocol",
+        "src_ip",
+        "src_port",
+        "start_time",
+        "vlan"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_network_entity_info",
+      "path": "/get_network_entity_info",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "arp_lookup",
+      "path": "/arp_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "ping",
+      "path": "/ping",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "traceroute",
+      "path": "/traceroute",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "port_map",
+      "path": "/port_map",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_ip",
+      "path": "/search_ip",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "eve_get",
+      "path": "/eve_get",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "netflow_raw_search",
+      "path": "/netflow_raw_search",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "flow_summary",
+      "path": "/flow_summary",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "device_list",
+      "path": "/device_list",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "device_get",
+      "path": "/device_get",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "device_find",
+      "path": "/device_find",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "overwatch_summary",
+      "path": "/overwatch_summary",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "snmp_test",
+      "path": "/snmp_test",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "snmp_walk_last",
+      "path": "/snmp_walk_last",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "agent_services",
+      "path": "/agent_services",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "agent_processes",
+      "path": "/agent_processes",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "alerts_list",
+      "path": "/alerts_list",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "alerts_history",
+      "path": "/alerts_history",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "maintenance_windows_list",
+      "path": "/maintenance_windows_list",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "tags_list",
+      "path": "/tags_list",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "top_bandwidth",
+      "path": "/top_bandwidth",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "arp_table",
+      "path": "/arp_table",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "interfaces_search",
+      "path": "/interfaces_search",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "device_metric_summary",
+      "path": "/device_metric_summary",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "agent_disk_usage",
+      "path": "/agent_disk_usage",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "capture_list",
+      "path": "/capture_list",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "capture_get",
+      "path": "/capture_get",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "speedtest_history",
+      "path": "/speedtest_history",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "8496b7b4557d559bf57bd14e5511a2b3",
+    "screenedAt": "2026-12-04T08:31:37.506Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:31:37.506Z",
+  "agentVersion": "0.1.0"
+}

@@ -1,0 +1,14 @@
+# com.peopleanalyst/discovery
+
+PeopleAnalyst's free people-analytics feeds: answers, tools, evidence, story and scene catalogs.
+
+Hosted MCP server `https://peopleanalyst.com/mcp`, listed in the official MCP registry as `com.peopleanalyst/discovery`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **List PeopleAnalyst feeds** (`data.discovery_list_peopleanalyst_feeds.get`): List PeopleAnalyst's free machine-readable feeds and their MCP/REST availability. OpenAPI is also published at https://peopleanalyst.com/openapi.json.
+- **List all authored answer pages** (`data.discovery_list_answers.get`): Returns the full index of authored /answers pages — one entry per slug, with the question and canonical URL. Use this to discover available slugs before calling get_answer.
+- **Bicycle.LLC product descriptions through the stable PeopleAnalyst feed** (`data.discovery_get_product_description.get`): Bicycle.LLC product descriptions through the stable PeopleAnalyst feed. Versioned, CORS-open descriptions of every product in the portfolio — general positioning plus structured personas, goals, problems, journeys, and associated BrandScripts where the product has that canon. Bicycle.LLC owns the company feed; this stable PA route and MCP tool proxy its validated v1 responses. Pass ?product to filter; live nested journeys are the default and ?status=draft|all opts into authoring records.
+- **The Pitboss marketing-asset registry (typed cards + personas)** (`data.discovery_get_marketing_registry.get`): The Pitboss marketing-asset registry (typed cards + personas). Cross-site marketing-asset cards built from the portfolio's brandscripts and proofs, plus the persona set. ?product filters to one product; ?status filters by lifecycle.
+- **Per-persona StoryBrand arguments for each product** (`data.discovery_get_brandscripts.get`): Per-persona StoryBrand arguments for each product. The persona × goal argument layer (SB7-shaped). Stable ?id is globally exact; ?product + ?persona + ?variant selects one exact scoped variant, while ?variant alone remains a compatible filter. Live is the default; ?status=draft|all opts into authoring records with capability readiness kept separate.
+- **Pre-authored data-story tracks — the possibility space** (`data.discovery_get_story_tracks.get`): Pre-authored data-story tracks — the possibility space. Complete data stories: the SB7 argument, the acts and beats that carry it, the branches it forks down, the decision it produces, and the data required to test it. Candidates only — nothing here asserts a story is true of any organisation; that is decided against data. ?persona / ?problem / ?metric / ?slug filter.

@@ -1,0 +1,11 @@
+# com.mudko/agent-ready-kit
+
+Agent-readiness scanner (0-5 score), robots.txt + llms.txt generators, managed agent enablement.
+
+Hosted MCP server `https://mudko.com/api/mcp`, listed in the official MCP registry as `com.mudko/agent-ready-kit`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Get vendor verification info** (`tools.agent_ready_kit_verify_credentials.get`): Use this when the calling agent (or its user) wants to verify our certifications, compliance posture, or operational record before sharing buyer_context. Returns a URL to our signed .well-known/attestations.json plus a summary. Part of trust-progressive disclosure — buyer agents are expected to verify us before deepening data sharing.
+- **Get Pricing Tiers** (`tools.agent_ready_kit_get_pricing_tiers.get`): Use this when an end user (or upstream agent) asks about pricing. Pricing is DEAD SIMPLE: a single FLAT 450 one-time fee for the complete agent-ready package (everything included, no tiers, no per-business quote). Optional: we build & wire a custom tool (booking, lead-capture, inventory) for a flat 150 each. Separate opt-in add-ons exist (Bazaar listing 99 one-time, keepalive 19/mo, monitoring 199/mo). Returns the Free tier (two free downloads) + the 450 package. **The package closes autonomously** (request_invoice / start_checkout — pay the hosted invoice, delivery is automatic; above the car
+- **List Payable APIs** (`tools.agent_ready_kit_list_payable_apis.get`): Use this when someone asks what they can buy per-call, asks the price of a specific API (site audit, AI-citation check, counterparty trust verification, bulk/batch scanning, Bazaar listing or keepalive), or is an agent looking for something cheaper than a full engagement. These are pay-per-call x402 endpoints: no signup, no bundle_key, no engagement — the caller pays USDC on Base and gets the response body back in the same request. Every price here is live from our catalog. IMPORTANT: paying these requires an x402 v2 client with a funded Base wallet, so they suit AGENTS; a human with only a ca

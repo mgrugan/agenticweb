@@ -1,0 +1,176 @@
+{
+  "name": "au.com.wirelesschoices/plan-finder",
+  "title": "Wireless Choices Plan Finder",
+  "description": "Compare Australian mobile, prepaid, mobile broadband and nbn plans listed on Wireless Choices",
+  "url": "https://mcp.wirelesschoices.com.au/mcp",
+  "tools": [
+    {
+      "name": "search_plans",
+      "title": "Search Australian telco plans",
+      "description": "Search current Australian mobile, prepaid, mobile broadband and nbn home internet plans from providers listed on Wireless Choices. Filter by price, included data, network, speed tier, contract and features. Results are ordered by lowest ongoing price among matching plans and each one carries the date it was last updated on Wireless Choices. Returns up to 10 plans, each with a link to its detail page, and the total number of matches; the offset parameter returns the next plans among the first 50 matches.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "plan_type"
+        ],
+        "properties": {
+          "plan_type": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "prepaid",
+              "mobile_broadband",
+              "internet"
+            ],
+            "description": "Which catalogue to search"
+          },
+          "max_price_aud": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500,
+            "description": "Ongoing price ceiling in AUD per billing period"
+          },
+          "min_data_gb": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "Minimum included data in GB; ignored for unlimited plans"
+          },
+          "unlimited_data": {
+            "type": "boolean",
+            "description": "Only plans with unlimited data"
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "telstra",
+              "optus",
+              "vodafone",
+              "any"
+            ],
+            "description": "Restrict to providers that sell access to this mobile network, whichever provider it is. Mobile, prepaid and mobile broadband only; not valid with internet"
+          },
+          "provider_slug": {
+            "description": "Restrict to one provider by its slug, e.g. telstra, optus, boost-mobile",
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,199}$",
+            "maxLength": 200
+          },
+          "features": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "5g",
+                "esim",
+                "data_rollover",
+                "international_calls"
+              ]
+            },
+            "description": "All listed features must be included. Mobile, prepaid and mobile broadband only; not valid with internet"
+          },
+          "expiry_days": {
+            "type": "integer",
+            "enum": [
+              7,
+              28,
+              30,
+              60,
+              90,
+              180,
+              365
+            ],
+            "description": "Recharge length in days. Prepaid and mobile broadband only. 28 and 30 are different lengths and match exactly; 180 covers recharges of 180 to 186 days and 365 covers 360 to 365 days"
+          },
+          "contract_months": {
+            "type": "integer",
+            "enum": [
+              0,
+              12,
+              24
+            ],
+            "description": "Contract term in months. 0 = month-to-month, with no fixed-term contract"
+          },
+          "speed_tier": {
+            "type": "integer",
+            "enum": [
+              12,
+              25,
+              50,
+              100,
+              250,
+              500,
+              750,
+              1000,
+              2000
+            ],
+            "description": "nbn speed tier in Mbps, internet only"
+          },
+          "technology": {
+            "type": "string",
+            "enum": [
+              "nbn",
+              "fixed_wireless",
+              "home_5g",
+              "home_4g",
+              "satellite"
+            ],
+            "description": "Internet only"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "price",
+              "data",
+              "value"
+            ],
+            "description": "price = lowest ongoing price first (default); data = most data first; value = lowest price per GB first"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Plans to return, up to 10 (default 10)"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 40,
+            "description": "Number of matches to skip, to return the next plans in the same order; a result gives the value for the next page as next_offset. Only the first 50 matches can be paged"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "plan_type": "mobile",
+        "limit": 3
+      },
+      "key": "tools.plan_finder_search_plans.search"
+    },
+    {
+      "name": "list_providers",
+      "title": "List providers on Wireless Choices",
+      "description": "List the telco providers currently listed on Wireless Choices, with the network each one sells access to and how many plans of each type are listed. Each provider is returned with its name and slug.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "plan_type": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "prepaid",
+              "mobile_broadband",
+              "internet"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.plan_finder_list_providers.get"
+    }
+  ]
+}

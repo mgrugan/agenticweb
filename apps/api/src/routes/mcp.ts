@@ -20,16 +20,9 @@ export async function mcpRoutes(app: FastifyInstance, ctx: AppContext) {
     const caller = { orgId: auth.orgId, agentId: auth.agentId, actor: auth.actor, scopes: auth.scopes };
     const server = await createActionMcpServer(
       {
-        // Every active action (paged; the search endpoint returns at most 200 per page).
-        listActions: async () => {
-          const all = [];
-          for (let offset = 0; offset < 5000; offset += 200) {
-            const page = (await searchActions(db, auth.orgId, { query: "", status: "active", limit: 200, offset })).items;
-            all.push(...page);
-            if (page.length < 200) break;
-          }
-          return all;
-        },
+        // One page of active actions: the first ones become direct tools, everything else is reached through
+        // find_actions / run_action (database search), so a request stays fast however large the library grows.
+        listActions: async () => (await searchActions(db, auth.orgId, { query: "", status: "active", limit: 200, offset: 0 })).items,
         searchActions: async (query, limit) => (await searchActions(db, auth.orgId, { query, status: "active", limit, offset: 0 })).items,
         execute: async (action, inputs, environment) => {
           requireScope(req, "actions:execute");

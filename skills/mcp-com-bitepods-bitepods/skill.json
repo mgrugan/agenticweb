@@ -1,0 +1,150 @@
+{
+  "slug": "mcp-com-bitepods-bitepods",
+  "name": "BitePods",
+  "description": "Free podcast clip maker: share the exact moment of an episode from YouTube, Spotify or Apple.",
+  "category": "media",
+  "homepage": "https://bitepods.com",
+  "apiBase": "https://bitepods.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.bitepods%2Fbitepods"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "media.bitepods_search_shows.search",
+      "name": "Find podcasts by name",
+      "description": "Searches the public podcast directory by show name. Use it when you have a name rather than a link. Each hit carries the show's RSS feed as `sourceUrl` — hand that to `list_episodes`. It searches shows, never episodes: there is no index of episode titles to search, so finding one episode means listing a show's episodes and matching the title yourself. Shows Apple rates explicit are left out. Returns `{ shows }` — id, name, author, artwork, feed, and the `sourceUrl` to list episodes from. Usually followed by: list_episodes with a show's sourceUrl.",
+      "method": "MCP",
+      "path": "/search_shows",
+      "operationId": "search_shows",
+      "inputs": [
+        "q",
+        "limit"
+      ],
+      "testedWith": {
+        "q": "hard fork",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "media.bitepods_top_shows.get",
+      "name": "The podcast charts",
+      "description": "The most-subscribed shows in a country, ranked. Useful as a starting point when nothing specific was named, and as a way to check that a show is the well-known one rather than a similarly named feed. Country defaults to the one the request came from. Returns `{ country, shows }`, each show carrying its 1-based `rank`. Usually followed by: list_episodes with a show's sourceUrl.",
+      "method": "MCP",
+      "path": "/top_shows",
+      "operationId": "top_shows",
+      "inputs": [
+        "country",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "media.bitepods_list_episodes.get",
+      "name": "List a show's episodes",
+      "description": "Episodes of a show, newest first, from its RSS feed or its Apple Podcasts page. Feeds are read up to 60 items — that is the cap, not a page you can walk past. Each episode carries a `clipUrl`: pass it back as `url` to `create_clip` or `get_transcript` and the right episode is clipped, whatever the show's pages look like. Errors with `not_a_show` if the URL is one episode rather than a show. An episode from a feed may also carry `chapters` — the publisher's own timestamp index, read out of the show notes, as `{ startSeconds, title }` in the order they happen. That is a human being naming the pa",
+      "method": "MCP",
+      "path": "/list_episodes",
+      "operationId": "list_episodes",
+      "inputs": [
+        "url",
+        "limit",
+        "offset"
+      ],
+      "testedWith": {
+        "url": "https://feeds.simplecast.com/l2i9YnTd",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "media.bitepods_resolve_url.get",
+      "name": "Work out what a URL points at",
+      "description": "Turns any pasted link into something clippable, and says which of three things it is: `episode` (one playable thing, ready for create_clip), `show` (a feed or channel — a preview of its episodes, with list_episodes for the rest), or `unresolved` (nothing playable was found, and why). Answering `unresolved` is a real answer, not a failure: clipping the wrong audio confidently is worse. Spotify links resolve to the same episode in the show's own feed, because nothing else can play Spotify. Returns `{ type: 'episode' | 'show' | 'unresolved', … }` — always 200; read `type`. Usually followed by: cr",
+      "method": "MCP",
+      "path": "/resolve_url",
+      "operationId": "resolve_url",
+      "inputs": [
+        "url"
+      ],
+      "testedWith": {
+        "url": "https://lexfridman.com/anthony-kaldellis/"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "media.bitepods_get_transcript.get",
+      "name": "Read the publisher's transcript, timed",
+      "description": "The episode's own transcript with absolute timestamps in seconds, so a line's `start` is a number you can pass straight to create_clip. This is how you find the moment worth clipping: read the transcript, choose the span, clip it. These are the publisher's transcripts (Podcasting 2.0 `<podcast:transcript>`), and only about one show in six ships one. There is no speech-to-text here — deliberately, and it is not coming — so an episode without one answers `available: false` with a reason rather than an approximation. Cue-timed, not word-timed: a long cue is split into readable lines and `estimate",
+      "method": "MCP",
+      "path": "/get_transcript",
+      "operationId": "get_transcript",
+      "inputs": [
+        "url",
+        "showUrl",
+        "start",
+        "end",
+        "limit"
+      ],
+      "testedWith": {
+        "url": "https://lexfridman.com/anthony-kaldellis/",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "media.bitepods_find_moment.search",
+      "name": "Find a moment by what was said",
+      "description": "Searches an episode's transcript for what someone described (\"the part where they talk about Roman taxes\") and answers with the best few moments, best first, each already a clip: a start and an end on the transcript's own lines, the words said, and a link that plays it. Use it when a person asks for a moment rather than a time: pass their words as `q`, check the `text` of the first moment says what they meant, and share its `links.page` — or pass its `start` and `end` to create_clip for a short link and a title of your own. Changing the clip (\"start ten seconds earlier\") is create_clip with ne",
+      "method": "MCP",
+      "path": "/find_moment",
+      "operationId": "find_moment",
+      "inputs": [
+        "url",
+        "q",
+        "showUrl",
+        "episode",
+        "length",
+        "limit"
+      ],
+      "testedWith": {
+        "url": "https://lexfridman.com/anthony-kaldellis/",
+        "q": "roman tax collectors",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_clip",
+      "path": "/get_clip",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "96cf7116d4535a25b5c420b37c73a285",
+    "screenedAt": "2026-12-04T08:18:33.060Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:18:33.060Z",
+  "agentVersion": "0.1.0"
+}

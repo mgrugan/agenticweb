@@ -1,0 +1,101 @@
+{
+  "name": "com.croviatrust/crovia",
+  "title": "Crovia — verifiable silence (TACET) and Crovia Seal",
+  "description": "Signed, Bitcoin-anchored observations of AI training-data disclosure; verifies silence proofs, seals",
+  "url": "https://croviatrust.com/mcp",
+  "tools": [
+    {
+      "name": "crovia_status",
+      "title": "Live TACET totals",
+      "description": "Live totals at this moment: epochs closed, epochs anchored in Bitcoin, models on the map, snapshot counts, signed silence proofs, and a pointer to the longest verifiable silence. No parameters. This is not a weekly Silence Report, not one model's record, and not a proof bundle. Reads published files only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.crovia_crovia_status.get"
+    },
+    {
+      "name": "search_models",
+      "title": "Page of model ids",
+      "description": "A page of observed model ids whose id contains query, compared case-insensitively, in catalog order, not a ranking. query omitted or empty matches the whole catalog and still returns at most limit rows. limit follows the historical rule: a missing, empty, zero or other falsy value is 25; any value int() accepts is then clamped into 1..100 (500 becomes 100, a negative becomes 1); a value int() cannot parse is an error and nothing is searched. returned and its compatibility alias count are the rows in this page. matched is how many ids match before the limit. catalog_total and its compatibility ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Substring of the model id. Omit it, or pass an empty string, to match the whole catalog. The page is still capped by limit."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 25,
+            "description": "Page size. Omitted, empty, 0 or any other falsy value means 25. A value int() accepts is clamped into 1..100: 500 is fetched as 100 and a negative as 1. There is no schema minimum or maximum, because those would reject the values the server clamps. A value int() cannot parse is an error and nothing is searched."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.crovia_search_models.search"
+    },
+    {
+      "name": "get_silence_proof",
+      "title": "One silence proof or its bundle",
+      "description": "The published silence proof for one model: silence_days, observed window, epochs, seal id, URL, and how to verify it. model omitted or empty returns the proof index, not a bundle. include_bundle defaults to false; true attaches the crovia.seal.v1 bundle for that one model and does nothing on the index. This is not the live totals and not the weekly report. Reads published files only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Hugging Face model id. Omit it, or pass an empty string, to receive the proof index instead of one proof."
+          },
+          "include_bundle": {
+            "type": "boolean",
+            "default": false,
+            "description": "Default false. True includes the seal bundle for the one model. Ignored when model is omitted or empty."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.crovia_get_silence_proof.get"
+    },
+    {
+      "name": "silence_report",
+      "title": "Weekly Silence Report",
+      "description": "One published weekly Silence Report, or the latest report index. week is an ISO week YYYY-Www, for example 2026-W38. Omit week, or pass an empty string, to receive the latest index rather than one week's facts. A week that is not YYYY-Www is an error. A week with no published file is an error and names the index. This is not the live status and not one model's proof. Reads published files only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "string",
+            "description": "ISO week YYYY-Www, for example 2026-W38. Omit it, or pass an empty string, for the latest report index."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.crovia_silence_report.get"
+    },
+    {
+      "name": "explain",
+      "title": "Definitions",
+      "description": "The definition of one Crovia term. Allowed terms: tacet, silence, lacuna, seal, epoch, pnx, predicate, canon. Omit term, or pass an empty or blank string, to receive every definition. Any other value is an error listing those allowed terms, and it does not return the definitions. Use crovia_vs_causari, not explain, to tell the two products apart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "description": "One of tacet, silence, lacuna, seal, epoch, pnx, predicate, canon. Omit it, or pass an empty string, for every definition. An unknown term is an error."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.crovia_explain.get"
+    }
+  ]
+}

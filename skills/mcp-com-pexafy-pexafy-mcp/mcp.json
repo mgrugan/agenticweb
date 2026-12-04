@@ -1,0 +1,68 @@
+{
+  "name": "com.pexafy/pexafy-mcp",
+  "title": "Pexafy Stock Photos",
+  "description": "Find free-to-use stock photos by words, by image or by similarity; every result names its licence.",
+  "url": "https://mcp.pexafy.com/mcp",
+  "tools": [
+    {
+      "name": "search_photos",
+      "title": "Search free stock photos",
+      "description": "Use this when the user asks for a real photograph, or states a need that a photograph fills, and the picture is not already in the conversation. Call it when they ask outright: “find me photos of…”, “show me images of…”, “I need a picture of…”, “do you have a photo of…”, “where can I find free photos of…”, in any language. Call it when they describe the need without asking to search: “I'm writing an article and need a header image”, “my landing page needs a hero image”, “I need something to illustrate this”. Call it when they ask for something meant to carry photographs: “write an article with",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "english_search_sentence": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "examples": [
+              "two people sharing a bench in comfortable silence"
+            ],
+            "description": "Required. Describe the desired photograph in one concise English sentence, focusing on its visible subject and scene.\n\nBe specific: “Two colleagues laughing in a bright open-plan office” is more effective than “People office”. Keywords work too — send the user's own words, in English, rather than inventing detail they did not ask for.\n\nMaximum 250 characters. Describe one coherent scene, focusing on what should appear in the photograph rather than its intended use.\n\nSpecify the requested photo shape or orientation in explicit_orientation_filter, not here.\n\nExample: “An old man sitting at a café table he has visited every morning for thirty years”."
+          },
+          "explicit_orientation_filter": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "landscape",
+                    "portrait",
+                    "square"
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Omit this parameter unless the user explicitly asks for a photo shape or orientation in their own words, or names a format whose shape is part of its definition — a vertical Short, a banner, a square post, a phone wallpaper.\n\nThis is a hard filter, not a preference: it removes photos with other shapes before ranking, so using a shape the user did not request can exclude the best matches.\n\nNever infer the shape from a word inside `english_search_sentence` — “landscape” in “a natural landscape” names the scene, not the format — nor from the subject, the composition, or a purpose that fixes no shape (“a photo for my blog post”, “something for my landing page”). If you are choosing a value rather than repeating one explicitly requested by the user, omit it.\n\nAllowed values: `landscape`, `portrait`, `square`. Multiple values are allowed: two shapes return more than one alone, though any filter still returns less than none. For example, “anything but portrait” means `['landscape', 'square']`."
+          }
+        },
+        "required": [
+          "english_search_sentence"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "english_search_sentence": "two people sharing a bench in comfortable silence"
+      },
+      "key": "finance.pexafy_mcp_search_photos.search"
+    },
+    {
+      "name": "get_grid_selected_photos",
+      "title": "Get the photos the person liked in the grid",
+      "description": "Returns the photographs the person liked (hearted) in the Pexafy results grid. Use it when the person refers to that selection rather than asking for new photos — for example “the images I selected”, “the ones I chose”, “my selection”, “the photos I hearted”, “the photos I liked”, “use the ones I picked”, “put my selection in the document”, “download the ones I chose”, or “write the article around my photos”. The selection is held by the grid and the server, not by the conversation: this tool is how it is read, and search results are not the selection. It takes no arguments and returns every l",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.pexafy_mcp_get_grid_selected_photos.get"
+    }
+  ]
+}

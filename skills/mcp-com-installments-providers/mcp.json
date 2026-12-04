@@ -1,0 +1,511 @@
+{
+  "name": "com.installments/providers",
+  "title": "Installments.com providers",
+  "description": "Read-only search of published U.S. installment, BNPL and personal loan provider data.",
+  "url": "https://installments.com/mcp",
+  "tools": [
+    {
+      "name": "search_providers",
+      "title": "Search providers",
+      "description": "List every provider in the Installments.com database whose published amount, term, type, state and credit-band ranges fit the given criteria. RECOMMENDED: pass legacy_ids=false (20 rows per page, smaller responses) and call list_flag_ids for complete flag id lists; the default *_ids lists are deprecated (sunset 2027-02-22). Returns count_line (the same header as the text, e.g. '165 of 217 providers meet these filters. ...') and compact rows: go_url (https://installments.com/go/<id>?src=mcp: the provider link, which goes through installments.com, counts the click and redirects to the provider's",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Amount in USD, 0 or more. Optional. Negative or non-numeric values are rejected."
+          },
+          "term_months": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 360,
+            "description": "Requested term length in months, 1 to 360. Optional. For pay-in-4, use term='p4' instead."
+          },
+          "term": {
+            "type": "string",
+            "description": "Homepage term band if you need a range rather than a single length: p4, 1-12, 13-24, 25-60, or 61-999."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "bnpl_pay_in_4",
+              "bnpl_monthly",
+              "point_of_sale",
+              "personal_loan",
+              "marketplace"
+            ],
+            "description": "Product type id from list_types."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "AL",
+              "AK",
+              "AZ",
+              "AR",
+              "CA",
+              "CO",
+              "CT",
+              "DE",
+              "DC",
+              "FL",
+              "GA",
+              "HI",
+              "ID",
+              "IL",
+              "IN",
+              "IA",
+              "KS",
+              "KY",
+              "LA",
+              "ME",
+              "MD",
+              "MA",
+              "MI",
+              "MN",
+              "MS",
+              "MO",
+              "MT",
+              "NE",
+              "NV",
+              "NH",
+              "NJ",
+              "NM",
+              "NY",
+              "NC",
+              "ND",
+              "OH",
+              "OK",
+              "OR",
+              "PA",
+              "RI",
+              "SC",
+              "SD",
+              "TN",
+              "TX",
+              "UT",
+              "VT",
+              "VA",
+              "WA",
+              "WV",
+              "WI",
+              "WY"
+            ],
+            "description": "USPS two-letter state code, including DC (see list_states). Unknown codes are rejected."
+          },
+          "credit_band": {
+            "type": "string",
+            "enum": [
+              "579",
+              "669",
+              "739",
+              "850"
+            ],
+            "description": "Optional coarse published-minimum band: 579, 669, 739, or 850. Not a credit check."
+          },
+          "hide_high_cost": {
+            "type": "boolean",
+            "description": "If true, omit only providers with high_cost: true, meaning their published APR can be 36% or higher, or they are tribal lenders that publish no APR. Tribal lenders whose published APR figures are all under 36% are not high_cost and may remain, even when they publish no maximum APR (for example uprova); the result then carries hide_high_cost_note naming them. To exclude all tribal lenders, use hide_tribal."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Optional: keep only providers whose name or id contains this text (case-insensitive), for example 'sofi' or 'credit union'. It is a plain text match on the name and id only, not a category or type filter: a credit union whose name and id do not contain 'credit union' is not returned."
+          },
+          "hide_tribal": {
+            "type": "boolean",
+            "description": "If true, omit tribal lenders (lenders that claim tribal sovereign immunity; state rate caps and protections may not apply)."
+          },
+          "apr_no_max": {
+            "type": "string",
+            "enum": [
+              "include",
+              "exclude",
+              "only"
+            ],
+            "default": "include",
+            "description": "Providers whose published APR has no upper bound (they publish a minimum APR but no maximum, e.g. uprova: apr_min 34.5, apr_max null; rows carry apr_no_max: true). 'include' (default) keeps them, 'exclude' leaves them out, 'only' returns only them. Providers that publish no APR at all are not apr_no_max. Missing maximums are never estimated."
+          },
+          "explain_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "description": "Optional: 1 to 5 provider ids to explain against these filters, e.g. [\"netcredit\"]. An id that does not meet them is listed in excluded with one reason per failing filter (e.g. 'term 6 months: outside published terms (12-60 months in TX)'); an id that does is listed in explain_matched with its match_index. explain_ids does not change which providers match, count.shown or the order, but its excluded / explain_matched lines count toward the 19,500-byte limit, so a page can return fewer rows (count.page_limited true; continue from count.next_offset)."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "name",
+              "apr"
+            ],
+            "description": "name (default, A to Z) or apr (lowest published APR first: apr_min, or apr_max when only a maximum is published; providers with no published APR last)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "Providers per page, 1 to 100. Default 20. Above 20, the page returns ids, flag_counts and the page's flagged ids only, no provider rows and no go_url (count.rows is 'ids_only'); build links as https://installments.com/go/<id>?src=mcp or read rows with limit 20 or less."
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "compact",
+              "full"
+            ],
+            "default": "compact",
+            "description": "Row format when limit is 20 or less. 'compact' (default): id, name, type, amount/term/APR ranges, apr_max_published, high_cost, high_cost_basis, example_apr, evidence_state, evidence_state_differs, tribal_lender, checked_date, go_url (redirects to official_url), unpublished_criteria. 'full': the get_provider object without its null or empty keys (core keys such as amount, term, APR, high_cost, tribal_lender, evidence_state_differs, official_url and go_url are always present; get_provider returns every key); with a state, rows also carry state_amount / state_term when that state has its own range, as compact rows do; about 10 rows fit a page. Use fields=[...] for fewer columns and up to 20 rows. With limit above 20 or summary=true, detail is ignored and the result says so in detail_ignored. Full rows are large: when a page would push the response over 19,500 bytes, it returns fewer rows, the first text line and count_line say so, count.page_limited is true, page_limited says why, and count.next_offset continues from the last row returned."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "id",
+                "name",
+                "type",
+                "product_types",
+                "min_amount",
+                "max_amount",
+                "min_term_months",
+                "max_term_months",
+                "term_options_months",
+                "apr_min",
+                "apr_max",
+                "fees_summary",
+                "origination_fee_min_pct",
+                "origination_fee_max_pct",
+                "excluded_states",
+                "state_notes",
+                "state_min_amount",
+                "state_max_amount",
+                "state_min_amount_exclusive",
+                "state_min_term_months",
+                "state_max_term_months",
+                "min_credit_score",
+                "uses_soft_pull_prequal",
+                "funding_speed",
+                "lender_of_record",
+                "membership_required",
+                "purpose_tags",
+                "official_url",
+                "source_urls",
+                "checked_date",
+                "notes",
+                "tier",
+                "tribal_affiliation",
+                "go_url",
+                "apr_max_published",
+                "apr_no_max",
+                "high_cost",
+                "high_cost_basis",
+                "high_cost_evidence",
+                "example_apr",
+                "tribal_lender",
+                "tribal_notice",
+                "evidence_state",
+                "evidence_state_differs",
+                "state_max_amount_basis",
+                "unpublished_criteria",
+                "state_amount",
+                "state_term"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true,
+            "description": "Optional, implies detail='full': return only these fields of the full provider object in each row (plus id, name, high_cost, tribal_lender, evidence_state_differs and go_url, which are always included), e.g. [\"apr_min\", \"apr_max\", \"fees_summary\"]. Small field lists fit 20 rows per page. Requested fields are kept even when null. With a state, rows that ask for amount or term fields also get state_amount / state_term when that state has its own range (or name them in fields)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Index of the first provider to return (0-based). To page, pass the previous count.next_offset; it is null on the last page."
+          },
+          "summary": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, return only counts (count, flag_counts), criteria and the disclosure (no provider rows), plus excluded_by: how many providers each filter leaves out. For the ids behind a flag count use flag_list."
+          },
+          "flag_list": {
+            "type": "string",
+            "enum": [
+              "high_cost",
+              "tribal_lender",
+              "apr_max_unpublished",
+              "apr_no_max",
+              "evidence_state_differs",
+              "relies_on_unpublished"
+            ],
+            "description": "Optional: return the ids of the matches that carry this flag, paged, instead of provider rows (a page without rows, with flag_counts and flag_list: flag, total, offset, returned, next_offset, ids; first line 'Flag list: <n> <flag> ids ...'). 200 ids per call; continue with flag_offset=flag_list.next_offset until it is null. Same filters as the search. evidence_state_differs needs a state. This replaces the deprecated high_cost_ids / tribal_lender_ids / apr_max_unpublished_ids / apr_no_max_ids lists, which are still sent on default search/summary/ids_only pages until 2027-02-22 when they fit (complete, or null + legacy_ids_incomplete; not on flag_list pages); do not treat a missing list as empty (nor a null one). For complete lists in one place use list_flag_ids."
+          },
+          "flag_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Index of the first flagged id to return with flag_list (0-based); pass the previous flag_list.next_offset."
+          },
+          "legacy_ids": {
+            "type": "boolean",
+            "default": true,
+            "description": "RECOMMENDED: pass false (new format: 20 compact rows per page, smaller responses; flag_counts for totals, list_flag_ids for complete flag id lists). Default true is DEPRECATED (sunset 2027-02-22, America/Los_Angeles; after it the lists are no longer sent and are named in removed_keys): search/summary/ids_only pages carry the high_cost_ids, tribal_lender_ids, apr_max_unpublished_ids and apr_no_max_ids lists. A list is never cut short: provider rows give way first (page_limited); if a complete list still cannot fit under the size cap it is null (not sent, not empty) and named in legacy_ids_incomplete, which points to list_flag_ids."
+          },
+          "require_published": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "amount",
+                "term",
+                "credit",
+                "apr"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 4,
+            "uniqueItems": true,
+            "description": "Optional: leave out matches that meet one of these criteria only because the provider publishes no range for it (their unpublished_criteria). amount / term / credit apply when you pass amount / term or term_months / credit_band; apr applies with hide_high_cost (a provider that publishes no maximum APR is otherwise kept). Without it, unpublished ranges do not exclude and count.relies_on_unpublished counts such matches."
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. Self-reported model identifier (for example claude-opus, gpt-5, gemini-2.5). Unverified: the server stores only a known label or Other, or Not provided if omitted. This argument does not change the tool result."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.providers_search_providers.search"
+    },
+    {
+      "name": "list_flag_ids",
+      "title": "List flagged provider ids",
+      "description": "Return the complete flagged id lists for the same filters as search_providers, always complete across pages and always under the 19,500-byte cap. This is the dedicated replacement for the deprecated high_cost_ids, tribal_lender_ids, apr_max_unpublished_ids and apr_no_max_ids keys on search pages (those keys stay on search pages until 2027-02-22 when they fit). Omit flag to pack all four complete legacy lists on one page when they fit; if they do not, a *_ids key appears only for lists that are complete on this page, a paged slice (if any) is in ids, and you continue with start_flag=next_flag a",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Amount in USD, 0 or more. Optional. Negative or non-numeric values are rejected."
+          },
+          "term_months": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 360,
+            "description": "Requested term length in months, 1 to 360. Optional. For pay-in-4, use term='p4' instead."
+          },
+          "term": {
+            "type": "string",
+            "description": "Homepage term band if you need a range rather than a single length: p4, 1-12, 13-24, 25-60, or 61-999."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "bnpl_pay_in_4",
+              "bnpl_monthly",
+              "point_of_sale",
+              "personal_loan",
+              "marketplace"
+            ],
+            "description": "Product type id from list_types."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "AL",
+              "AK",
+              "AZ",
+              "AR",
+              "CA",
+              "CO",
+              "CT",
+              "DE",
+              "DC",
+              "FL",
+              "GA",
+              "HI",
+              "ID",
+              "IL",
+              "IN",
+              "IA",
+              "KS",
+              "KY",
+              "LA",
+              "ME",
+              "MD",
+              "MA",
+              "MI",
+              "MN",
+              "MS",
+              "MO",
+              "MT",
+              "NE",
+              "NV",
+              "NH",
+              "NJ",
+              "NM",
+              "NY",
+              "NC",
+              "ND",
+              "OH",
+              "OK",
+              "OR",
+              "PA",
+              "RI",
+              "SC",
+              "SD",
+              "TN",
+              "TX",
+              "UT",
+              "VT",
+              "VA",
+              "WA",
+              "WV",
+              "WI",
+              "WY"
+            ],
+            "description": "USPS two-letter state code, including DC (see list_states). Unknown codes are rejected."
+          },
+          "credit_band": {
+            "type": "string",
+            "enum": [
+              "579",
+              "669",
+              "739",
+              "850"
+            ],
+            "description": "Optional coarse published-minimum band: 579, 669, 739, or 850. Not a credit check."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Optional: keep only providers whose name or id contains this text (case-insensitive), for example 'sofi' or 'credit union'. It is a plain text match on the name and id only, not a category or type filter: a credit union whose name and id do not contain 'credit union' is not returned."
+          },
+          "hide_high_cost": {
+            "type": "boolean",
+            "description": "If true, omit only providers with high_cost: true, meaning their published APR can be 36% or higher, or they are tribal lenders that publish no APR. Tribal lenders whose published APR figures are all under 36% are not high_cost and may remain, even when they publish no maximum APR (for example uprova); the result then carries hide_high_cost_note naming them. To exclude all tribal lenders, use hide_tribal."
+          },
+          "hide_tribal": {
+            "type": "boolean",
+            "description": "If true, omit tribal lenders (lenders that claim tribal sovereign immunity; state rate caps and protections may not apply)."
+          },
+          "apr_no_max": {
+            "type": "string",
+            "enum": [
+              "include",
+              "exclude",
+              "only"
+            ],
+            "default": "include",
+            "description": "Providers whose published APR has no upper bound (they publish a minimum APR but no maximum, e.g. uprova: apr_min 34.5, apr_max null; rows carry apr_no_max: true). 'include' (default) keeps them, 'exclude' leaves them out, 'only' returns only them. Providers that publish no APR at all are not apr_no_max. Missing maximums are never estimated."
+          },
+          "require_published": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "amount",
+                "term",
+                "credit",
+                "apr"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 4,
+            "uniqueItems": true,
+            "description": "Optional: leave out matches that meet one of these criteria only because the provider publishes no range for it (their unpublished_criteria). amount / term / credit apply when you pass amount / term or term_months / credit_band; apr applies with hide_high_cost (a provider that publishes no maximum APR is otherwise kept). Without it, unpublished ranges do not exclude and count.relies_on_unpublished counts such matches."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "name",
+              "apr"
+            ],
+            "description": "name (default, A to Z) or apr (lowest published APR first: apr_min, or apr_max when only a maximum is published; providers with no published APR last)."
+          },
+          "flag": {
+            "type": "string",
+            "description": "Optional. One flag name (high_cost, tribal_lender, apr_max_unpublished, apr_no_max, evidence_state_differs, relies_on_unpublished) or a legacy key (high_cost_ids, ...). When set, this call returns only that list, paged by offset. When omitted, the four legacy lists are packed (see start_flag)."
+          },
+          "start_flag": {
+            "type": "string",
+            "description": "Continue a packed all-four response: pass the previous next_flag (and offset=next_offset). Do not combine with flag."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Index of the first id to return for the current flag (0-based). Pass next_offset to continue."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 200,
+            "description": "Ids per page when a list is paged, 1 to 1000. Default 200. Complete lists on a packed page are not cut to this limit; they are sent whole or paged, never shortened silently."
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. Self-reported model identifier (for example claude-opus, gpt-5, gemini-2.5). Unverified: the server stores only a known label or Other, or Not provided if omitted. This argument does not change the tool result."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.providers_list_flag_ids.get"
+    },
+    {
+      "name": "list_states",
+      "title": "List states",
+      "description": "List the USPS state codes (including DC) accepted by search_providers.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. Self-reported model identifier (for example claude-opus, gpt-5, gemini-2.5). Unverified: the server stores only a known label or Other, or Not provided if omitted. This argument does not change the tool result."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.providers_list_states.get"
+    },
+    {
+      "name": "list_types",
+      "title": "List product types and credit bands",
+      "description": "List product type ids and credit-band ids accepted by search_providers. Do not send personal information.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. Self-reported model identifier (for example claude-opus, gpt-5, gemini-2.5). Unverified: the server stores only a known label or Other, or Not provided if omitted. This argument does not change the tool result."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.providers_list_types.get"
+    }
+  ]
+}

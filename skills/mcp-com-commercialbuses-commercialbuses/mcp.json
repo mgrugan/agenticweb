@@ -1,0 +1,344 @@
+{
+  "name": "com.commercialbuses/commercialbuses",
+  "title": "CommercialBuses",
+  "description": "Used buses for sale, skoolie auctions, bus prices, CDL rules and board proposals. Free.",
+  "url": "https://commercialbuses.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_buses",
+      "title": "Search buses for sale",
+      "description": "Search the commercial buses currently listed for sale by participating dealers. Filter by bus type, seats, wheelchair lift, condition and state. Returns public listing summaries with a link to each listing page. Dealer names and exact prices are not public; to reach the dealer, use request_bus.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bus_type": {
+            "type": "string",
+            "description": "A category slug from list_bus_categories, e.g. cutaway-bus, school-bus, motorcoach."
+          },
+          "min_seats": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Smallest passenger count that works."
+          },
+          "wheelchair_lift": {
+            "type": "boolean",
+            "description": "true to show only units with a lift or ramp."
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "new",
+              "used"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "description": "Two-letter US state where the bus is, e.g. TX."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free text matched against the title, e.g. 'Ford E-450'."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Default 10."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.commercialbuses_search_buses.search"
+    },
+    {
+      "name": "find_skoolie_bus",
+      "title": "Find a skoolie bus",
+      "description": "Find a bus to convert into a skoolie (a school bus or shuttle turned into a camper or tiny home). Returns used school, activity, shuttle and cutaway buses listed by dealers here, live federal surplus auction lots, and ready-made searches on GovDeals, Public Surplus and Municibid filtered by distance and price, and category links into Skoolie Livin' Classifieds. Auction and classified results are links to those sites, not copies of their listings. Free, no account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "zip": {
+            "type": "string",
+            "pattern": "^\\d{5}$",
+            "description": "US ZIP code to search around, e.g. 32801."
+          },
+          "radius_miles": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 1000,
+            "description": "How far the buyer will travel. Default 250."
+          },
+          "state": {
+            "type": "string",
+            "description": "Two-letter US state, used for dealer listings and federal lots, e.g. FL."
+          },
+          "max_price_usd": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Budget ceiling in dollars, e.g. 5000."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Default 10 per source."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.commercialbuses_find_skoolie_bus.search"
+    },
+    {
+      "name": "check_cdl_requirement",
+      "title": "Check the CDL requirement",
+      "description": "Whether a bus needs a commercial driver's license under US federal rules, which class (B or C), and which endorsements (passenger, school bus), from the passenger count, weight rating and whether it carries students. Returns a link to buses for sale in that size. Federal only; states can add rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "passengers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90,
+            "description": "Passenger seats, not counting the driver. Count each wheelchair position."
+          },
+          "weight": {
+            "type": "string",
+            "enum": [
+              "under_26001_lb",
+              "26001_lb_or_more",
+              "unknown"
+            ],
+            "description": "Gross vehicle weight rating, from the door-frame label. Default unknown."
+          },
+          "carries_students": {
+            "type": "boolean",
+            "description": "true if it will carry students to or from school or school events."
+          }
+        },
+        "required": [
+          "passengers"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "passengers": 1
+      },
+      "key": "tools.commercialbuses_check_cdl_requirement.get"
+    },
+    {
+      "name": "get_used_bus_prices",
+      "title": "Used bus prices and mileage",
+      "description": "Median asking prices and mileage for used buses by model year, measured from current dealer listings on CommercialBuses, with the listing and dealer count behind every figure. Prices cover school, cutaway and paratransit buses; mileage also covers motorcoaches. Asking prices, not sale prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bus_type": {
+            "type": "string",
+            "enum": [
+              "school-bus",
+              "cutaway-bus",
+              "paratransit-bus",
+              "motorcoach",
+              "type-a-school-bus",
+              "activity-bus",
+              "shuttle-bus",
+              "transit-bus"
+            ],
+            "description": "Optional. Omit for every type with enough data."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.commercialbuses_get_used_bus_prices.get"
+    },
+    {
+      "name": "draft_board_proposal",
+      "title": "Draft a board proposal",
+      "description": "Write a bus purchase proposal for a church, school, camp or senior living board: the need, the bus, why not a 15-passenger van, the driver and license plan, a five-year cost table from the buyer's own figures, funding to ask about, an inspection plan and a draft motion with a not-to-exceed amount. Returns Markdown. Invents no costs: blank figures are left out.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "organization_type": {
+            "type": "string",
+            "enum": [
+              "church",
+              "school",
+              "camp",
+              "senior",
+              "other"
+            ]
+          },
+          "bus": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "e.g. 2019 Ford E-450 shuttle bus"
+          },
+          "listing_url": {
+            "type": "string",
+            "description": "A commercialbuses.com listing URL, if the bus is listed here."
+          },
+          "passengers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90
+          },
+          "wheelchair_lift": {
+            "type": "boolean"
+          },
+          "price_usd": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "not_to_exceed_usd": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The most the board authorizes. Defaults to the price."
+          },
+          "need": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Who rides, where, how often."
+          },
+          "signer": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Name and title of who signs."
+          },
+          "miles_per_year": {
+            "type": "number",
+            "minimum": 0
+          },
+          "mpg": {
+            "type": "number",
+            "minimum": 0
+          },
+          "fuel_price_per_gallon": {
+            "type": "number",
+            "minimum": 0
+          },
+          "insurance_per_year_usd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maintenance_per_year_usd": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "organization_type"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "organization_type": "church"
+      },
+      "key": "tools.commercialbuses_draft_board_proposal.get"
+    },
+    {
+      "name": "compare_own_vs_outsource",
+      "title": "Own a bus or outsource?",
+      "description": "Yearly cost of owning a bus against charter, a contracted shuttle or rideshare, using only figures the caller supplies. Spreads the purchase over the years kept less resale, adds insurance, maintenance, fuel and driver pay, and names any owning cost left out so a partial answer says it is partial.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trips_per_year": {
+            "type": "number",
+            "minimum": 0
+          },
+          "bus_price_usd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "years_kept": {
+            "type": "number",
+            "minimum": 1
+          },
+          "resale_usd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "insurance_per_year_usd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maintenance_per_year_usd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "miles_per_year": {
+            "type": "number",
+            "minimum": 0
+          },
+          "mpg": {
+            "type": "number",
+            "minimum": 0
+          },
+          "fuel_price_per_gallon": {
+            "type": "number",
+            "minimum": 0
+          },
+          "driver_hours_per_year": {
+            "type": "number",
+            "minimum": 0
+          },
+          "driver_pay_per_hour_usd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "alternatives": {
+            "type": "array",
+            "maxItems": 5,
+            "description": "Each quote to compare, e.g. a charter at $1,200 per trip or a shuttle contract at $4,000 per month.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "trip",
+                    "month"
+                  ]
+                },
+                "rate_usd": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "label",
+                "unit",
+                "rate_usd"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.commercialbuses_compare_own_vs_outsource.get"
+    }
+  ]
+}

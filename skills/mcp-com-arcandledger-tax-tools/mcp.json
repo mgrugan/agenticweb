@@ -1,0 +1,237 @@
+{
+  "name": "com.arcandledger/tax-tools",
+  "title": "Arc & Ledger Tax Reference",
+  "description": "Read-only US tax reference for notices, deadlines, filing screens, and clearly labeled estimates.",
+  "url": "https://mcp.arcandledger.com/directory/mcp",
+  "tools": [
+    {
+      "name": "deadline_calendar",
+      "title": "US filing deadlines for founders",
+      "description": "Use to return common federal filing and payment dates for a selected filer or entity type. The user must verify the date for weekends, holidays, extensions, fiscal years, and special facts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "foreign_owned_llc",
+              "foreign_owned_c_corp",
+              "multi_member_llc",
+              "s_corp",
+              "nonresident_individual"
+            ],
+            "description": "Your US tax entity. foreign_owned_llc = a SINGLE-MEMBER US LLC owned by a non-US person (files pro-forma 1120 + 5472); a multi-member foreign-owned LLC is a partnership, use multi_member_llc. foreign_owned_c_corp = a US C-corp with foreign owners. nonresident_individual = a person filing Form 1040-NR."
+          },
+          "filing_year": {
+            "description": "The tax year whose deadlines you want (the year being reported). Defaults to the prior calendar year.",
+            "type": "integer",
+            "minimum": 2020,
+            "maximum": 2100
+          },
+          "has_us_source_wages": {
+            "description": "Nonresident individuals only: whether you had US wages subject to withholding. Determines the 1040-NR due date (April 15 if yes, June 15 if no).",
+            "type": "boolean"
+          },
+          "has_foreign_bank_over_10k": {
+            "description": "Whether the aggregate of your foreign financial accounts exceeded $10,000 at any point (triggers FBAR).",
+            "type": "boolean"
+          },
+          "formed_in_us": {
+            "description": "Whether the entity was formed in the US (relevant to the BOI report, from which most US-formed companies are now exempt).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "entity_type"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "entity_type": "foreign_owned_llc"
+      },
+      "key": "tools.tax_tools_deadline_calendar.get"
+    },
+    {
+      "name": "check_treaty_withholding",
+      "title": "Check US withholding and treaty rates (W-8BEN)",
+      "description": "Use to explain general US withholding rules, documentation, and supported US-Turkey treaty rates for a payment category. Treaty eligibility and source rules depend on the full facts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "income_type": {
+            "type": "string",
+            "enum": [
+              "dividends",
+              "interest",
+              "royalties",
+              "personal_services",
+              "scholarship_fellowship"
+            ],
+            "description": "The kind of US-source payment: \"dividends\" (from US stocks or a US corporation), \"interest\", \"royalties\" (software, content, IP licensing), \"personal_services\" (freelance/consulting work or wages), or \"scholarship_fellowship\"."
+          },
+          "payee_country": {
+            "type": "string",
+            "enum": [
+              "turkey",
+              "other_non_us",
+              "united_states"
+            ],
+            "description": "Country of TAX RESIDENCE of the person or company RECEIVING the payment. \"turkey\" returns the US-Turkey treaty rates this server carries; \"other_non_us\" returns the default statutory rates and how to check your own treaty; \"united_states\" covers US persons (who use Form W-9, not a treaty claim)."
+          },
+          "payee_type": {
+            "description": "Whether the payee is an individual or a company/entity. Defaults to individual. Determines the form (W-8BEN vs W-8BEN-E) and the treaty dividend rate.",
+            "type": "string",
+            "enum": [
+              "individual",
+              "company"
+            ]
+          }
+        },
+        "required": [
+          "income_type",
+          "payee_country"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "income_type": "dividends",
+        "payee_country": "turkey"
+      },
+      "key": "tools.tax_tools_check_treaty_withholding.get"
+    },
+    {
+      "name": "check_itin_eligibility",
+      "title": "Screen an ITIN reason and application path",
+      "description": "Use to screen general ITIN reason categories, whether a return is commonly attached, and supporting-document requirements. Never request or process an actual ITIN, passport, or identity document.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "has_ssn": {
+            "type": "boolean",
+            "description": "Whether you already have, or are eligible for, a US Social Security Number. If yes, you cannot get an ITIN."
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "file_us_tax_return",
+              "owner_of_us_llc",
+              "claim_treaty_benefit",
+              "spouse_or_dependent",
+              "third_party_withholding",
+              "open_us_bank_or_other"
+            ],
+            "description": "Why you think a US taxpayer ID may be needed. file_us_tax_return = you must file a US return; owner_of_us_llc = you own a US LLC or corporation, which does not by itself establish a personal ITIN need; claim_treaty_benefit = a treaty claim may require a TIN; spouse_or_dependent = a US return may need a spouse or dependent TIN; third_party_withholding = a payer has a reporting or withholding requirement; open_us_bank_or_other = another reason."
+          },
+          "is_foreign_national": {
+            "description": "Whether you are a non-US citizen without US immigration status that grants an SSN. Defaults to true.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "has_ssn",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "has_ssn": false,
+        "reason": "file_us_tax_return"
+      },
+      "key": "tools.tax_tools_check_itin_eligibility.get"
+    },
+    {
+      "name": "check_5472_obligation",
+      "title": "Check Form 5472 obligation",
+      "description": "Use to screen common Form 5472 triggers for a foreign-owned US disregarded entity or corporation. The result is a general filing screen and does not prepare or file the form.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "single_member_llc",
+              "multi_member_llc",
+              "us_corporation",
+              "not_sure"
+            ],
+            "description": "The US entity. single_member_llc = a US LLC with ONE owner (a disregarded entity); multi_member_llc = a US LLC with two or more owners (a partnership by default); us_corporation = a US C-corporation; not_sure = you do not know. Form 5472 is filed by foreign-owned disregarded entities and by corporations with 25%+ foreign owners, but NOT by a default partnership."
+          },
+          "foreign_owned": {
+            "type": "boolean",
+            "description": "Whether 25% or more of the entity is owned, directly or indirectly, by a non-US person or foreign company. Form 5472 is triggered by 25% foreign ownership."
+          },
+          "had_reportable_transaction": {
+            "description": "Whether there was a reportable transaction with the foreign owner during the year. Reportable transactions include forming or funding the company, capital contributions, distributions, loans in either direction, and sales or payments between you and the company. Defaults to not_sure.",
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "not_sure"
+            ]
+          },
+          "formed_in_us": {
+            "description": "Whether the entity was formed in the US (a Wyoming or Delaware LLC is US-formed). Relevant only to the separate BOI report, from which US-formed companies are now exempt.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "entity_type",
+          "foreign_owned"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "entity_type": "single_member_llc",
+        "foreign_owned": false
+      },
+      "key": "tools.tax_tools_check_5472_obligation.get"
+    },
+    {
+      "name": "estimate_accountable_plan",
+      "title": "Estimate accountable-plan reimbursements",
+      "description": "Use to estimate potentially reimbursable business expenses under an accountable-plan scenario, including the split 2026 business-mileage rates. The result does not establish a plan or determine substantiation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "home_office_expense_usd": {
+            "description": "Annual business-use portion of your home costs (rent/mortgage interest, utilities, insurance x business-use %). If you only know square footage, use the simplified method: $5/sq ft up to 300 sq ft = $1,500 max.",
+            "type": "number"
+          },
+          "business_miles": {
+            "description": "Business miles driven in your personal vehicle. For 2026, also identify whether the miles were before July 1, on or after July 1, or span both periods because the IRS changed the rate midyear.",
+            "type": "number"
+          },
+          "business_mileage_period": {
+            "description": "When the business miles occurred. Defaults to mixed_or_unknown, which returns a reimbursement range rather than inventing a single rate. For miles in both 2026 periods, call the tool once per period and add the results.",
+            "type": "string",
+            "enum": [
+              "before_july_1_2026",
+              "on_or_after_july_1_2026",
+              "mixed_or_unknown"
+            ]
+          },
+          "cell_internet_usd": {
+            "description": "Annual business-use portion of your cell phone and home internet.",
+            "type": "number"
+          },
+          "other_business_expense_usd": {
+            "description": "Other out-of-pocket business expenses you personally paid (supplies, travel, professional dues, etc.).",
+            "type": "number"
+          },
+          "marginal_tax_rate_pct": {
+            "description": "Your combined marginal tax rate as a percent (e.g. 24, or 33 to include state). Used to estimate the tax saving. Defaults to 22.",
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.tax_tools_estimate_accountable_plan.get"
+    }
+  ]
+}

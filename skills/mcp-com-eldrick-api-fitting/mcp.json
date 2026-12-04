@@ -1,0 +1,245 @@
+{
+  "name": "com.eldrick.api/fitting",
+  "title": "ELDRICK Golf Club Fitting",
+  "description": "Golf club fitting MCP server: fits drivers, woods, hybrids, irons and wedges; scores real clubs.",
+  "url": "https://api.eldrick.com/mcp",
+  "tools": [
+    {
+      "name": "search_clubs",
+      "title": "Search Golf Clubs",
+      "description": "Search ELDRICK's catalog of golf club heads (drivers, fairway woods, hybrids, irons, wedges) by club type, brand, head category, price, handedness or keywords. Returns club ids (usable with get_club, compare_clubs, score_clubs and build_store_link), prices, lofts, categories, images, release year and family, the model each replaced, a popularity band for each club (popularity: high, medium or low within its club type; it tracks what golfers buy, not performance), and facet counts. It lists clubs; it does not judge fit for a golfer (score_clubs and analyze_fitting do). Free; does not use a fitt",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clubType": {
+            "type": "string",
+            "enum": [
+              "driver",
+              "fairway",
+              "hybrid",
+              "iron",
+              "wedge"
+            ],
+            "description": "Only this club type: driver, fairway, hybrid, iron or wedge"
+          },
+          "brand": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Only this brand, e.g. \"Ping\", \"Callaway\", \"TaylorMade\" (case-insensitive)"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Head category, e.g. low_spin, draw, light, core, tour, game_improvement, super_game_improvement, players_iron, blade"
+          },
+          "minPrice": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Minimum head price in USD (irons are priced per club)"
+          },
+          "maxPrice": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Maximum head price in USD (irons are priced per club)"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Words that must all appear in the brand, model or category, e.g. \"g440 max\""
+          },
+          "hand": {
+            "type": "string",
+            "enum": [
+              "right",
+              "left"
+            ],
+            "description": "Only clubs made in this hand"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "popular",
+              "price_low",
+              "price_high",
+              "name"
+            ],
+            "description": "popular (default): what golfers buy most among clubs ELDRICK fits; not a performance ranking. Also price_low, price_high or name"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Results per page, 1-50 (default 20)"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Results to skip, for paging"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.fitting_search_clubs.search"
+    },
+    {
+      "name": "score_clubs",
+      "title": "Score Clubs for a Golfer",
+      "description": "Ranks catalog clubs for one golfer with ELDRICK fit scores (0-100) and, for each club, a verdict, a short opinion, the reasons, whether ELDRICK fits it to golfers like this one (evidence.fits with the golfer group, in words), and a suggested stock shaft. With a fittingId (any club type), that fitting's own matched picks rank first, in the fitting's order and with scores that follow it (97, 95, 93); other heads follow, scored from their catalog design and fitting evidence for similar golfers and always below the picks. The picks come from the fitting's product matcher, which checks the fitted s",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fittingId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "A completed fitting from this account (any club type; most accurate). Driver, iron, fairway and hybrid fittings are scored with the fitting's picks first; a wedge fitting returns its matched wedges (wedges have no 0-100 score)."
+          },
+          "golfer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "description": "A preset: typical, slicer-95, high-spin-98, needs-launch-76"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "speed": {
+                    "type": "number",
+                    "minimum": 30,
+                    "maximum": 160,
+                    "description": "Driver swing (club) speed in mph. Aliases accepted: swingSpeed, driverSpeed, clubSpeed"
+                  },
+                  "swingSpeed": {
+                    "type": "number",
+                    "minimum": 30,
+                    "maximum": 160,
+                    "description": "Same as speed (driver mph)"
+                  },
+                  "driverSpeed": {
+                    "type": "number",
+                    "minimum": 30,
+                    "maximum": 160,
+                    "description": "Same as speed (driver mph)"
+                  },
+                  "clubSpeed": {
+                    "type": "number",
+                    "minimum": 30,
+                    "maximum": 160,
+                    "description": "Same as speed (driver mph)"
+                  },
+                  "sevenIronSpeed": {
+                    "type": "number",
+                    "minimum": 30,
+                    "maximum": 160,
+                    "description": "7-iron speed in mph, if that is what the golfer knows (converted to driver speed x1.20)"
+                  },
+                  "ballSpeed": {
+                    "type": "number",
+                    "minimum": 50,
+                    "maximum": 250,
+                    "description": "Driver ball speed in mph, if the golfer only knows that (converted at smash 1.45)"
+                  },
+                  "miss": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "description": "Usual miss: slice, fade or right; hook, draw or left; straight; both. Default straight"
+                  },
+                  "missPattern": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "description": "Same as miss (the analyze_fitting values fade, hook, straight, both work)"
+                  },
+                  "needsLaunch": {
+                    "type": "boolean",
+                    "description": "True when the ball flies too low. Or send launchAngle"
+                  },
+                  "launchAngle": {
+                    "type": "number",
+                    "minimum": -10,
+                    "maximum": 30,
+                    "description": "Driver launch angle in degrees (under 11 counts as needing launch)"
+                  },
+                  "highSpin": {
+                    "type": "boolean",
+                    "description": "True when the ball balloons from too much spin. Or send spinRate"
+                  },
+                  "spinRate": {
+                    "type": "number",
+                    "minimum": 1000,
+                    "maximum": 12000,
+                    "description": "Driver spin in rpm (over 3,000 counts as high spin)"
+                  }
+                },
+                "additionalProperties": true,
+                "description": "The golfer, when there is no fitting. Only a speed is needed; everything else is optional. Handedness goes in the top-level hand field."
+              }
+            ],
+            "description": "Without a fitting: the golfer, e.g. {\"speed\": 95, \"miss\": \"slice\"}, or a preset name (typical, slicer-95, high-spin-98, needs-launch-76). Omit both fittingId and golfer to score for a typical golfer."
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "distance",
+              "slice",
+              "launch",
+              "spin",
+              "forgiveness"
+            ],
+            "description": "Optional goal: distance, slice, launch, spin or forgiveness"
+          },
+          "clubType": {
+            "type": "string",
+            "enum": [
+              "driver",
+              "fairway",
+              "hybrid",
+              "iron",
+              "wedge"
+            ],
+            "description": "Only score this club type (defaults to the fitting's club type when fittingId is a fairway, hybrid or wedge fitting)"
+          },
+          "hand": {
+            "type": "string",
+            "enum": [
+              "right",
+              "left"
+            ],
+            "description": "Golfer handedness (marks clubs not made in that hand)"
+          },
+          "headIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "maxItems": 50,
+            "description": "Only score these club ids"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Top clubs to return per club type (default 10)"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.fitting_score_clubs.get"
+    }
+  ]
+}

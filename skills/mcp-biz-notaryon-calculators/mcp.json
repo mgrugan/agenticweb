@@ -1,0 +1,271 @@
+{
+  "name": "biz.notaryon/calculators",
+  "title": "Israeli Real Estate and Legal Calculators",
+  "description": "Israeli purchase and appreciation tax, court deadlines, limitation, notary fees, inheritance.",
+  "url": "https://notaryon.biz/mcp",
+  "tools": [
+    {
+      "name": "notary_fee",
+      "title": "Israeli notary fee",
+      "description": "Israeli notary fees: the maximum fee a notary may charge under the Notaries Regulations (Service Fees), for signature certification, true copy, translation certification, will, affidavit, prenuptial agreement, life certificate, revocation of a power of attorney, noting of a bill, or any other act; with the after-hours surcharge, service outside the office and VAT. Uses the fee table of the official calculator of notaryon.biz (2026 amounts).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "service"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "sig",
+              "copy",
+              "trans",
+              "will",
+              "aff",
+              "mamon",
+              "alive",
+              "revoke",
+              "bill",
+              "other"
+            ],
+            "description": "sig = signature certification; copy = certified true copy; trans = certification of a translation; will = will made before a notary; aff = affidavit/declaration; mamon = certification of a prenuptial (property) agreement; alive = life certificate; revoke = revocation of a power of attorney; bill = noting/protest of a negotiable instrument; other = an act with no fee set in the regulations"
+          },
+          "signers": {
+            "type": "number",
+            "description": "sig: number of signatories (default 1)"
+          },
+          "on_behalf": {
+            "type": "number",
+            "description": "sig: how many of them sign on behalf of another (company or power of attorney)"
+          },
+          "copies": {
+            "type": "number",
+            "description": "sig: copies certified at the same time; revoke: certified copies bearing the revocation note"
+          },
+          "pages": {
+            "type": "number",
+            "description": "copy: number of pages (default 1)"
+          },
+          "extra_certificates": {
+            "type": "number",
+            "description": "copy/trans/will/aff/mamon: additional certificates of the same document at the same time"
+          },
+          "words": {
+            "type": "number",
+            "description": "trans: number of words in the translation; for sig/will/aff/mamon with notary_translates: words of the translation made by the notary"
+          },
+          "notary_translates": {
+            "type": "boolean",
+            "description": "sig/will/aff/mamon: the notary also translates the document (adds half the translation fee)"
+          },
+          "persons": {
+            "type": "number",
+            "description": "will: number of testators; aff: number of deponents (default 1)"
+          },
+          "amount": {
+            "type": "number",
+            "description": "bill: amount of the instrument, ILS"
+          },
+          "after_hours": {
+            "type": "boolean",
+            "description": "Service outside regular hours (50% surcharge; not for service outside the office)"
+          },
+          "outside_office": {
+            "type": "boolean",
+            "description": "Service outside the notary office"
+          },
+          "outside_minutes": {
+            "type": "number",
+            "description": "Minutes spent outside the office (default 60)"
+          },
+          "travel_costs": {
+            "type": "number",
+            "description": "Travel expenses, ILS (not set by the regulations)"
+          },
+          "other_language": {
+            "type": "boolean",
+            "description": "The document is drawn up in a language other than Hebrew, Arabic or English"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "he",
+              "en"
+            ],
+            "description": "Language of the result (default he)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "service": "sig"
+      },
+      "key": "tools.calculators_notary_fee.get"
+    },
+    {
+      "name": "intestate_inheritance",
+      "title": "Intestate inheritance shares",
+      "description": "Israeli intestate succession (no will): who inherits and each heir's share under the Succession Law 1965, ss. 10-14 and 55 (spouse or cohabitant, children and grandchildren, parents, full and half siblings, grandparents, uncles and cousins), per stirpes, following the Supreme Court rulings BAM 785-03-26 (11.10.2026, half-siblings) and HCJ 5132/22 (2024). Flags questions not settled by binding Supreme Court authority.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "spouse": {
+            "type": "string",
+            "enum": [
+              "none",
+              "married",
+              "cohabitant"
+            ],
+            "description": "Surviving spouse: none, married spouse, or cohabiting partner meeting s.55 (default none)"
+          },
+          "years_together": {
+            "type": "number",
+            "description": "Years of marriage or life together (relevant to the apartment rule in s.11(a)(2))"
+          },
+          "lived_in_estate_apartment": {
+            "type": "boolean",
+            "description": "The spouse lived with the deceased in an apartment that is part of the estate"
+          },
+          "children": {
+            "type": "array",
+            "description": "Children of the deceased",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "alive": {
+                  "type": "boolean",
+                  "description": "Alive at the death (default true)"
+                },
+                "children_alive": {
+                  "type": "number",
+                  "description": "If predeceased: number of his/her living children"
+                }
+              }
+            }
+          },
+          "father_alive": {
+            "type": "boolean"
+          },
+          "mother_alive": {
+            "type": "boolean"
+          },
+          "siblings": {
+            "type": "array",
+            "description": "Brothers and sisters of the deceased",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "relation": {
+                  "type": "string",
+                  "enum": [
+                    "both",
+                    "father",
+                    "mother"
+                  ],
+                  "description": "Shared parents: both, father only, mother only (default both)"
+                },
+                "alive": {
+                  "type": "boolean"
+                },
+                "children_alive": {
+                  "type": "number",
+                  "description": "If predeceased: number of his/her living children"
+                }
+              }
+            }
+          },
+          "paternal_grandparents_alive": {
+            "type": "number",
+            "description": "0-2"
+          },
+          "maternal_grandparents_alive": {
+            "type": "number",
+            "description": "0-2"
+          },
+          "uncles_aunts": {
+            "type": "array",
+            "description": "Siblings of the deceased's parents (relevant only with no children, parents or siblings)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "father",
+                    "mother"
+                  ],
+                  "description": "Sibling of the father or of the mother"
+                },
+                "alive": {
+                  "type": "boolean"
+                },
+                "children_alive": {
+                  "type": "number",
+                  "description": "If predeceased: number of his/her living children (cousins)"
+                }
+              }
+            }
+          },
+          "parent_share_rule": {
+            "type": "string",
+            "enum": [
+              "surviving-parent",
+              "substitutes"
+            ],
+            "description": "Disputed case of a spouse plus one living parent where the other parent predeceased leaving children: surviving-parent (accepted in case law, default) or substitutes (Shilo)"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "he",
+              "en"
+            ],
+            "description": "Language of the result (default he)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.calculators_intestate_inheritance.get"
+    },
+    {
+      "name": "apostille_country_check",
+      "title": "Hague Apostille country check",
+      "description": "Is a country (or territory) party to the Hague Apostille Convention in relation to Israel? Returns whether an Israeli document needs only an apostille or consular legalisation, based on the HCCH status table, including objections and territorial extensions.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "country"
+        ],
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Country name in English or Hebrew"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "he",
+              "en"
+            ],
+            "description": "Language of the result (default he)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "London"
+      },
+      "key": "tools.calculators_apostille_country_check.get"
+    }
+  ]
+}

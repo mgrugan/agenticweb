@@ -1,0 +1,456 @@
+{
+  "name": "com.capcenter/capcenter",
+  "title": "CapCenter",
+  "description": "CapCenter mortgage rates, quotes, ZERO Closing Costs savings, homes for sale and home values.",
+  "url": "https://www.capcenter.com/mcp",
+  "tools": [
+    {
+      "name": "get_mortgage_quote",
+      "title": "Get a CapCenter mortgage quote",
+      "description": "Real CapCenter conventional fixed-rate quotes (30, 20 and 15-year) for a purchase, refinance or cash-out refinance scenario in a county CapCenter serves: rate, APR, points, monthly principal and interest, ZERO Closing Costs, and a required_disclosure for any rate, APR or payment. Inputs are rounded before pricing. Answers in Spanish with language=es (cotización hipotecaria). Also returns an apply link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "Two-letter state code. Only states CapCenter is licensed in are quoted.",
+            "examples": [
+              "VA"
+            ]
+          },
+          "county": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9'-]{1,59}$",
+            "description": "Location slug as used on the CapCenter mortgage rates pages (/mortgage-rates/{state}/{slug}), e.g. henrico-county or richmond.",
+            "examples": [
+              "henrico-county"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "purchase",
+              "refinance",
+              "cash-out"
+            ],
+            "description": "purchase, refinance or cash-out (cash-out refinance).",
+            "examples": [
+              "purchase"
+            ]
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 75000,
+            "maximum": 5000000,
+            "description": "Home value (the purchase price on a purchase), whole dollars.",
+            "examples": [
+              450000
+            ]
+          },
+          "down": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000000,
+            "description": "Purchase only: down payment in whole dollars, 3–90% of value. If omitted, 20% down is assumed and the response sets down_payment_assumed.",
+            "examples": [
+              90000
+            ]
+          },
+          "balance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3000000,
+            "description": "Refinance and cash-out only (required): the mortgage balance being replaced, whole dollars."
+          },
+          "cashOut": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3000000,
+            "description": "Cash-out only (required): cash out, whole dollars."
+          },
+          "credit": {
+            "type": "string",
+            "enum": [
+              "780-plus",
+              "760-779",
+              "740-759",
+              "720-739",
+              "700-719",
+              "680-699",
+              "660-679",
+              "640-659",
+              "620-639"
+            ],
+            "description": "Credit score band (620 is the minimum).",
+            "examples": [
+              "740-759"
+            ]
+          },
+          "occupancy": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "second",
+              "investment"
+            ],
+            "description": "primary, second (second home) or investment.",
+            "examples": [
+              "primary"
+            ]
+          },
+          "propertyType": {
+            "type": "string",
+            "enum": [
+              "sfr",
+              "condo",
+              "townhouse"
+            ],
+            "description": "sfr (single-family home), condo or townhouse.",
+            "examples": [
+              "sfr"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ],
+            "description": "Response language: en (default) or es (Spanish). Legal disclosures stay in English verbatim, with a Spanish courtesy translation added.",
+            "examples": [
+              "es"
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "county",
+          "purpose",
+          "value",
+          "credit",
+          "occupancy",
+          "propertyType"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "state": "VA",
+        "county": "henrico-county",
+        "purpose": "purchase",
+        "value": 450000,
+        "credit": "740-759",
+        "occupancy": "primary",
+        "propertyType": "sfr"
+      },
+      "key": "tools.capcenter_get_mortgage_quote.get"
+    },
+    {
+      "name": "get_todays_rates",
+      "title": "Get today's CapCenter mortgage rates",
+      "description": "Today's published CapCenter mortgage rate tables for a county (the same tables its rates page shows): Conventional, Veteran (VA) and FHA 30- and 15-year fixed, each row with rate, APR, points and ZERO Closing Costs, plus the scenario they were priced for, the as-of time, the source page and the required disclosures. Answers in Spanish with language=es (tasas hipotecarias de hoy).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "Two-letter state code. Only states CapCenter is licensed in are answered.",
+            "examples": [
+              "VA"
+            ]
+          },
+          "county": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9'-]{1,59}$",
+            "description": "Location slug as used on the CapCenter mortgage rates pages, e.g. henrico-county.",
+            "examples": [
+              "henrico-county"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "purchase",
+              "refinance"
+            ],
+            "description": "purchase (default) or refinance: which rates page view.",
+            "examples": [
+              "purchase"
+            ]
+          },
+          "program": {
+            "type": "string",
+            "enum": [
+              "all",
+              "conventional",
+              "va",
+              "fha"
+            ],
+            "description": "all (default), conventional, va (Veteran) or fha.",
+            "examples": [
+              "all"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ],
+            "description": "Response language: en (default) or es (Spanish). Legal disclosures stay in English verbatim, with a Spanish courtesy translation added.",
+            "examples": [
+              "es"
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "county"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "state": "VA",
+        "county": "henrico-county"
+      },
+      "key": "tools.capcenter_get_todays_rates.get"
+    },
+    {
+      "name": "explain_loan_options",
+      "title": "Explain CapCenter loan options",
+      "description": "Answers questions about CapCenter's loan programs, ZERO Closing Costs (what it covers and what is still paid), eligibility basics (620 minimum credit score, DTI up to 50%), refinance and home equity options, the states CapCenter is licensed in and its NMLS ID. Every answer is CapCenter's published FAQ text, verbatim, with its source URL. With language=es, a Spanish courtesy translation is included beside the English (opciones de préstamo, requisitos).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "all",
+              "zero-closing-costs",
+              "programs",
+              "eligibility",
+              "refinance",
+              "home-equity",
+              "licensing"
+            ],
+            "description": "Which answers to return: all (default), zero-closing-costs, programs, eligibility (credit score, DTI), refinance, home-equity or licensing (states, NMLS).",
+            "examples": [
+              "eligibility"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ],
+            "description": "Response language: en (default) or es (Spanish). Legal disclosures stay in English verbatim, with a Spanish courtesy translation added.",
+            "examples": [
+              "es"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.capcenter_explain_loan_options.get"
+    },
+    {
+      "name": "get_next_step_link",
+      "title": "Get a CapCenter next-step link",
+      "description": "Returns a link to the next step on capcenter.com: apply for a mortgage (optionally prefilled with purpose, home value, balance and county), meet a CapCenter real estate agent, or request an insurance quote. Links only; personal details are entered by the person on capcenter.com. Spanish labels with language=es (solicitar, siguiente paso).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "apply",
+              "meet-agent",
+              "insurance-quote"
+            ],
+            "description": "apply (loan application), meet-agent (request a CapCenter REALTOR®) or insurance-quote.",
+            "examples": [
+              "apply"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "purchase",
+              "refinance",
+              "cash-out"
+            ],
+            "description": "apply only, optional prefill: purchase, refinance or cash-out."
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 75000,
+            "maximum": 5000000,
+            "description": "apply only, optional prefill: home value (purchase price on a purchase), whole dollars."
+          },
+          "balance": {
+            "type": "integer",
+            "minimum": 5000,
+            "maximum": 3000000,
+            "description": "apply only, optional prefill (refinance and cash-out): current mortgage balance, whole dollars."
+          },
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "apply only, optional prefill: two-letter state code."
+          },
+          "county": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9'-]{1,59}$",
+            "description": "apply only, optional prefill: rates-page location slug, e.g. henrico-county."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ],
+            "description": "Response language: en (default) or es (Spanish). Legal disclosures stay in English verbatim, with a Spanish courtesy translation added.",
+            "examples": [
+              "es"
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "action": "apply"
+      },
+      "key": "tools.capcenter_get_next_step_link.get"
+    },
+    {
+      "name": "get_affordability_estimate",
+      "title": "Estimate how much home you can afford",
+      "description": "Estimate the most home a person could finance with CapCenter from gross income, monthly debts, cash for the down payment, their estimated monthly taxes/insurance/HOA, credit band and county: a 50% maximum debt-to-income ratio, at 80% loan-to-value or less, then a REAL CapCenter quote (rate, APR, payment and required disclosure) for the estimated price. An estimate, not a pre-approval. Answers in Spanish with language=es (cuánto puedo pagar).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "income": {
+            "type": "integer",
+            "minimum": 10000,
+            "maximum": 10000000,
+            "description": "Gross annual household income, whole dollars.",
+            "examples": [
+              120000
+            ]
+          },
+          "monthly_debts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Monthly debt payments (car, student loans, minimum card payments), whole dollars. Not rent.",
+            "examples": [
+              600
+            ]
+          },
+          "down_payment": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000000,
+            "description": "Cash available for the down payment, whole dollars.",
+            "examples": [
+              60000
+            ]
+          },
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "Two-letter state code. Only states CapCenter is licensed in are answered.",
+            "examples": [
+              "VA"
+            ]
+          },
+          "county": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9'-]{1,59}$",
+            "description": "Location slug as used on the CapCenter mortgage rates pages, e.g. henrico-county.",
+            "examples": [
+              "henrico-county"
+            ]
+          },
+          "credit": {
+            "type": "string",
+            "enum": [
+              "780-plus",
+              "760-779",
+              "740-759",
+              "720-739",
+              "700-719",
+              "680-699",
+              "660-679",
+              "640-659",
+              "620-639"
+            ],
+            "description": "Credit score band (620 is the minimum).",
+            "examples": [
+              "740-759"
+            ]
+          },
+          "taxes_insurance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50000,
+            "description": "Required: estimated monthly property taxes, homeowners insurance and HOA dues for the kind of home being considered, whole dollars (the person’s figures or a listing’s). CapCenter has no county tax data to estimate them from.",
+            "examples": [
+              500
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ],
+            "description": "Response language: en (default) or es (Spanish). Legal disclosures stay in English verbatim, with a Spanish courtesy translation added.",
+            "examples": [
+              "es"
+            ]
+          }
+        },
+        "required": [
+          "income",
+          "monthly_debts",
+          "down_payment",
+          "state",
+          "county",
+          "credit",
+          "taxes_insurance"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "income": 120000,
+        "monthly_debts": 600,
+        "down_payment": 60000,
+        "state": "VA",
+        "county": "henrico-county",
+        "credit": "740-759",
+        "taxes_insurance": 500
+      },
+      "key": "tools.capcenter_get_affordability_estimate.get"
+    }
+  ]
+}

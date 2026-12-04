@@ -1,0 +1,307 @@
+{
+  "name": "com.distributedrisk/desk",
+  "title": "Distributed Risk desk",
+  "description": "Read the Distributed Risk desk notes and the official US record they cite.",
+  "url": "https://www.distributedrisk.com/mcp",
+  "tools": [
+    {
+      "name": "list_notes",
+      "title": "List desk notes",
+      "description": "Published desk notes, newest first: entry number, date (the day of the official action), published (the day the desk published the note), title, status, topic (cyber or sanctions), readers, source class, a one-line summary, and the note's URL. Pages with limit and offset; total is the count that matches, next_offset the offset of the next page. Filter by topic or reader as on the desk page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "How many notes to return."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 0,
+            "description": "How many matching notes to skip, for the next page."
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "cyber",
+              "sanctions"
+            ],
+            "description": "cyber (exploited vulnerabilities, advisories, incident filings, the AI stack) or sanctions (everything else)."
+          },
+          "reader": {
+            "type": "string",
+            "enum": [
+              "sanctions-trade-finance-committee",
+              "owner-operating-executive",
+              "platform-ai-stack-owner",
+              "deal-team",
+              "credit-committee",
+              "cyber-underwriter"
+            ],
+            "description": "Only notes written for this reader: sanctions-trade-finance-committee (Sanctions or trade-finance committee), owner-operating-executive (Owner or operating executive), platform-ai-stack-owner (Platform or AI-stack owner), deal-team (Deal team), credit-committee (Credit committee), cyber-underwriter (Cyber underwriter)."
+          },
+          "since": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Only notes dated on or after this day (YYYY-MM-DD)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.desk_list_notes.get"
+    },
+    {
+      "name": "search_notes",
+      "title": "Search desk notes",
+      "description": "Find published notes that mention every word of the query (a name, a list, a country, a program, a date) in the title, summary, sources or body.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Words to find, for example \"Venezuela general license\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.desk_search_notes.search"
+    },
+    {
+      "name": "search_screening_lists",
+      "title": "Search the US screening lists",
+      "description": "Search the Consolidated Screening List (OFAC SDN and other Treasury lists; BIS Entity, Denied Persons, Unverified and Military End User lists; State ITAR-debarred and nonproliferation lists) by name, alias or identifier (IMO, SWIFT/BIC, registration number). Close spellings match. Each result gives the list, programs, addresses, IDs, remarks and the official list link; the answer says when each list last changed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "A name (person, company, vessel, aircraft) or an identifier."
+          },
+          "lists": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SDN",
+                "SSI",
+                "FSE",
+                "NS-MBS",
+                "CMIC",
+                "PLC",
+                "CAP",
+                "EL",
+                "DPL",
+                "UVL",
+                "MEU",
+                "DTC",
+                "ISN"
+              ]
+            },
+            "description": "Only these lists, for example [\"SDN\", \"EL\"]."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Only entries with an address in this country (two-letter code)."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Individual",
+              "Entity",
+              "Vessel",
+              "Aircraft"
+            ]
+          },
+          "min_score": {
+            "type": "number",
+            "minimum": 0.88,
+            "maximum": 1,
+            "default": 0.9,
+            "description": "How close a name must be. 1 is exact; lower allows more spelling variation."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.desk_search_screening_lists.search"
+    },
+    {
+      "name": "list_ofac_actions",
+      "title": "OFAC recent actions",
+      "description": "OFAC's recent actions, newest first: designations and removals, general licenses, FAQs, regulations and settlements, each with its date, categories and the official page. Filter by date or words in the title.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Only actions on or after this day (YYYY-MM-DD). Reaches back about 30 actions."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Words in the title or category, for example \"Iran general license\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.desk_list_ofac_actions.get"
+    },
+    {
+      "name": "search_kev",
+      "title": "Search CISA's KEV catalog",
+      "description": "CISA's Known Exploited Vulnerabilities catalog, newest first: CVE, vendor, product, date added, federal due date, known ransomware use, the required action, FIRST's EPSS estimate, and whether it sits in the AI and agent software stack. Look up one CVE, search vendor or product words, list what was added since a date, or only the AI stack. For one CVE in full, use get_cve.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cve": {
+            "type": "string",
+            "pattern": "^[Cc][Vv][Ee]-\\d{4}-\\d{4,}$",
+            "description": "One CVE, for example CVE-2025-62593."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Vendor, product or vulnerability words, for example \"fortinet fortios\"."
+          },
+          "since": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Only entries added on or after this day (YYYY-MM-DD)."
+          },
+          "ransomware": {
+            "type": "boolean",
+            "description": "true: only entries CISA marks as used in ransomware campaigns."
+          },
+          "ai_stack": {
+            "type": "boolean",
+            "description": "true: only AI and agent software (agent frameworks, MCP, model serving, ML platforms, GPU infrastructure, AI assistants)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.desk_search_kev.search"
+    },
+    {
+      "name": "search_federal_register",
+      "title": "Search the Federal Register",
+      "description": "Search Federal Register rules, proposed rules, notices and presidential documents: title, type, agencies, publication and effective dates, citation, abstract and the official document link. Narrow by agency (for example foreign-assets-control-office, industry-and-security-bureau, state-department), type or date.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Words to find, for example \"entity list additions\"."
+          },
+          "agency": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Federal Register agency slug, for example foreign-assets-control-office, treasury-department, industry-and-security-bureau, state-department, homeland-security-department."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "RULE",
+              "PRORULE",
+              "NOTICE",
+              "PRESDOCU"
+            ],
+            "description": "RULE, PRORULE (proposed rule), NOTICE or PRESDOCU (presidential document)."
+          },
+          "since": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Only documents published on or after this day (YYYY-MM-DD)."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "relevance"
+            ],
+            "default": "newest"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5
+          }
+        },
+        "required": [
+          "term"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "term": "coffee",
+        "limit": 3
+      },
+      "key": "tools.desk_search_federal_register.search"
+    }
+  ]
+}

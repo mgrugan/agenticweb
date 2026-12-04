@@ -1,0 +1,124 @@
+{
+  "name": "com.horizonesim/plan-finder",
+  "title": "Horizon eSIM",
+  "description": "Find Horizon travel eSIM plans with EUR prices and plan links, coverage and phone checks.",
+  "url": "https://horizonesim.com/api/v1/mcp/public",
+  "tools": [
+    {
+      "name": "search_destinations",
+      "title": "Find Horizon destinations",
+      "description": "Finds Horizon's country, regional and global destinations by English name, slug or ISO country code, for a destination whose name is unclear or a trip through several countries. With coveringCountries (ISO-3 codes) it returns only the destinations that cover every country of the itinerary. Returns each destination's name, slug and type, without prices.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "coveringCountries": {
+            "default": [],
+            "description": "ISO-3 country codes, for example FRA and DEU.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            }
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "offset": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.plan_finder_search_destinations.search"
+    },
+    {
+      "name": "get_troubleshooting_steps",
+      "title": "eSIM troubleshooting steps",
+      "description": "Returns Horizon's approved steps for one eSIM problem, in the customer's language and in the order to try them: the eSIM does not install, no signal, signal but no internet, slow data, or the hotspot does not work. None of the steps deletes the eSIM.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "issue": {
+            "type": "string",
+            "enum": [
+              "install",
+              "signal",
+              "internet",
+              "slow",
+              "hotspot"
+            ],
+            "description": "install: the eSIM does not install. signal: no signal. internet: signal but no internet. slow: the connection is slow. hotspot: the hotspot does not work."
+          },
+          "platform": {
+            "default": "unknown",
+            "description": "The customer's phone: ios for an iPhone, android for an Android phone, unknown when the customer did not say.",
+            "type": "string",
+            "enum": [
+              "ios",
+              "android",
+              "unknown"
+            ]
+          },
+          "locale": {
+            "description": "The customer's language code, one of en, sq, de, tr, fr, ar, pl, es, ru, hr, it, zh, he, ja, af. Other codes get English.",
+            "type": "string",
+            "maxLength": 35
+          }
+        },
+        "required": [
+          "issue"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "issue": "install"
+      },
+      "key": "travel.plan_finder_get_troubleshooting_steps.get"
+    },
+    {
+      "name": "get_support_policy",
+      "title": "Current Horizon support policies",
+      "description": "Answers activation and first-use timing, refund eligibility, hotspot and speed policy, or human support availability from Horizon's shared policy constants. No order ID or verification is needed. This never performs a refund or a handoff.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "activation",
+              "refunds",
+              "hotspot_and_speed",
+              "support"
+            ]
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "activation"
+      },
+      "key": "travel.plan_finder_get_support_policy.get"
+    }
+  ]
+}

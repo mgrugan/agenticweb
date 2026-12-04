@@ -1,0 +1,191 @@
+{
+  "slug": "mcp-com-openpublica-civic-meetings",
+  "name": "OpenPublica",
+  "description": "Search US local-government meetings: AI summaries and transcripts.",
+  "category": "search",
+  "homepage": "https://www.openpublica.com/api-docs",
+  "apiBase": "https://api.openpublica.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.openpublica%2Fcivic-meetings"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "search.civic_meetings_search_meeting_content.search",
+      "name": "Search meeting content",
+      "description": "Search public meetings once across metadata and stored transcript text. Returns one card per meeting and native pagination metadata, without a total. Small current-text previews can be absent and do not establish timestamps. Text relevance can lag updates or match across untimed boundaries. Source transcripts searches stored text, including meetings without timed proof.",
+      "method": "MCP",
+      "path": "/search_meeting_content",
+      "operationId": "search_meeting_content",
+      "inputs": [
+        "query",
+        "government_id",
+        "government_ids",
+        "category_tag",
+        "topic",
+        "start_date",
+        "end_date",
+        "source",
+        "cursor",
+        "limit"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.civic_meetings_search_meetings_semantic.search",
+      "name": "Search meetings",
+      "description": "Find AI summaries by meaning; use search_meeting_content for stored words. Results carry relevance_score and a summary preview. Narrow with government, category_tag, topic or dates; get_meeting retrieves the full summary.",
+      "method": "MCP",
+      "path": "/search_meetings_semantic",
+      "operationId": "search_meetings_semantic",
+      "inputs": [
+        "query",
+        "government_id",
+        "government_ids",
+        "start_date",
+        "end_date",
+        "category_tag",
+        "topic",
+        "match_type",
+        "min_score",
+        "limit"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.civic_meetings_list_recent_meetings.get",
+      "name": "List recent meetings",
+      "description": "Browse meetings newest-first, optionally filtered by government, type, topic, or date. Use this for \"what are the most recent meetings\" or to page through a government's history. For topical questions, prefer `search_meetings_semantic`.",
+      "method": "MCP",
+      "path": "/list_recent_meetings",
+      "operationId": "list_recent_meetings",
+      "inputs": [
+        "government_id",
+        "category_tag",
+        "topic",
+        "start_date",
+        "end_date",
+        "limit",
+        "page"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.civic_meetings_find_local_governments.search",
+      "name": "Find governments near a location",
+      "description": "Discover which governments OpenPublica tracks near a coordinate. Returns nearby governments with their `account_id`, which you can pass to the other tools to scope results to a specific city or board. Note OpenPublica only covers a limited set of US localities; an empty result means none are tracked near that point yet.",
+      "method": "MCP",
+      "path": "/find_local_governments",
+      "operationId": "find_local_governments",
+      "inputs": [
+        "longitude",
+        "latitude",
+        "limit"
+      ],
+      "testedWith": {
+        "longitude": -180,
+        "latitude": -90,
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.civic_meetings_find_governments_by_name.search",
+      "name": "Find governments by name",
+      "description": "Resolve a place *name* to the governments OpenPublica tracks there. Use this when you know a city/state name but not its coordinates — it returns matching governments with their `account_id` (prefix matches first), which you then pass to the search/list tools. Prefer this over `find_local_governments` when starting from a name rather than a latitude/longitude.",
+      "method": "MCP",
+      "path": "/find_governments_by_name",
+      "operationId": "find_governments_by_name",
+      "inputs": [
+        "query",
+        "limit"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.civic_meetings_discover_meeting_vocabulary.get",
+      "name": "Discover category and topic filters",
+      "description": "Discover the valid category and topic filter values before filtering a search. Meeting `category_tag`s are opaque UUIDs and topics have no fixed list, so you cannot guess them. Call this first to get the real values, then pass a returned `category_tag` (from `categories[].tags`) or `topic` string into `search_meetings_semantic` / `list_recent_meetings`. Scope with a government and/or date range; calls without explicit dates default to a recent window (returned as `default_window_days`).",
+      "method": "MCP",
+      "path": "/discover_meeting_vocabulary",
+      "operationId": "discover_meeting_vocabulary",
+      "inputs": [
+        "government_id",
+        "government_ids",
+        "start_date",
+        "end_date",
+        "topic_limit"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_meeting",
+      "path": "/get_meeting",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_meeting_transcript",
+      "path": "/search_meeting_transcript",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_governments_by_zip",
+      "path": "/find_governments_by_zip",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_government_info",
+      "path": "/get_government_info",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_government_stats",
+      "path": "/get_government_stats",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_coverage_overview",
+      "path": "/get_coverage_overview",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "4c5715bd1f288b3e12aea513b144fe22",
+    "screenedAt": "2026-12-04T08:32:29.866Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:32:29.866Z",
+  "agentVersion": "0.1.0"
+}

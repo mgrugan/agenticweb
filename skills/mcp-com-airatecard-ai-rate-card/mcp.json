@@ -1,0 +1,313 @@
+{
+  "name": "com.airatecard/ai-rate-card",
+  "title": "AI Rate Card",
+  "description": "Daily-checked AI model API prices from 120+ providers: search, compare, cheapest, cost estimates.",
+  "url": "https://airatecard.com/mcp",
+  "tools": [
+    {
+      "name": "search_offers",
+      "title": "search_offers",
+      "description": "Search current AI model offers (one model at one provider = one offer) by words, model type and limits; priced offers first, doubtful prices after sane ones. Each row has offer_id, model_id, provider_id, prices in USD per 1M tokens (or per unit), card_url and a cite line. Next: get_card {\"card_id\": \"offer:<offer_id>\"} for one offer, get_model_prices for one model everywhere, estimate_cost / cheapest_for_workload for a cost.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "words of the model, seller or display name"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "embedding",
+              "rerank",
+              "moderation",
+              "decision",
+              "ocr",
+              "search",
+              "image_generation",
+              "image_editing",
+              "video_generation",
+              "text_to_speech",
+              "speech_to_text",
+              "speech_to_speech",
+              "audio_generation",
+              "3d_generation"
+            ],
+            "description": "model type: llm (text models), embedding, image_generation, text_to_speech ...; none = every type"
+          },
+          "multi": {
+            "type": "boolean",
+            "description": "also (or only, with no category) the multimodal offers that qualify (WP-0086)"
+          },
+          "max_input_price": {
+            "type": "number",
+            "description": "USD per 1M input tokens, at most"
+          },
+          "min_context": {
+            "type": "integer",
+            "description": "context window in tokens, at least"
+          },
+          "input_modality": {
+            "type": "string",
+            "description": "e.g. text, image, audio"
+          },
+          "free_only": {
+            "type": "boolean",
+            "description": "only offers that cost nothing (default false)"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "price_input",
+              "price_output",
+              "context",
+              "name",
+              "price_unit",
+              "variant",
+              "seller",
+              "subscription",
+              "max_output",
+              "accepts",
+              "checked",
+              "category",
+              "price_cache_read",
+              "price_cache_write",
+              "region",
+              "input_modalities",
+              "output_modalities",
+              "reasoning",
+              "quantization",
+              "params_total",
+              "params_active",
+              "features",
+              "api_endpoints",
+              "hf_model_id",
+              "expiration",
+              "status",
+              "price_status",
+              "max_input",
+              "capabilities",
+              "knowledge_cutoff",
+              "launched_at",
+              "data_policy",
+              "cost",
+              "votes"
+            ],
+            "description": "order, price_input (cheapest input first) by default"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "rows, 20 by default"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.ai_rate_card_search_offers.search"
+    },
+    {
+      "name": "cheapest_offers",
+      "title": "cheapest_offers",
+      "description": "The cheapest current offers (rows: one model at one provider) of one model type, by input price. For the cheapest MODELS of a job (one row per model) use cheapest_models_by_task; for a monthly workload use cheapest_for_workload.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "embedding",
+              "rerank",
+              "moderation",
+              "decision",
+              "ocr",
+              "search",
+              "image_generation",
+              "image_editing",
+              "video_generation",
+              "text_to_speech",
+              "speech_to_text",
+              "speech_to_speech",
+              "audio_generation",
+              "3d_generation"
+            ],
+            "description": "model type, llm (text models) by default"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "rows, 10 by default"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.ai_rate_card_cheapest_offers.get"
+    },
+    {
+      "name": "media_cost",
+      "title": "media_cost",
+      "description": "The cost of a job sold by its own unit at every model that sells it, the cheapest offer of each model, cheapest first, USD: kind image (quantity = images), video (seconds), tts (characters to speak), stt (minutes of audio to transcribe), sts (seconds of speech to speech), search (web search requests), 3d (3D models, per request). Models priced per token are not in it (use estimate_cost). Each row has card_url and cite.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "tts",
+              "stt",
+              "search",
+              "sts",
+              "3d"
+            ],
+            "description": "what is made: image (pictures), video (seconds of video), tts (speech from text, by characters), stt (text from speech, by minutes), sts (speech to speech, by seconds), search (requests), 3d (requests)"
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "images, seconds, characters, minutes or requests; default image 100, video 60, tts 100000, stt 60, sts 600, search 1000, 3d 20"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "rows, 30 by default"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "kind": "image",
+        "limit": 3
+      },
+      "key": "search.ai_rate_card_media_cost.get"
+    },
+    {
+      "name": "rag_cost",
+      "title": "rag_cost",
+      "description": "What a RAG / document-search set-up costs in embeddings and reranking: pages of documents and tokens per page embedded once, the percent changed and re-embedded each month, queries a day embedded, and passages reranked per query - at the cheapest listed seller of every embedding and rerank model, USD, 30 days. The answer LLM is not included (use agent_cost / estimate_cost). Rows have card_url and cite.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pages": {
+            "type": "number",
+            "minimum": 1,
+            "description": "pages of documents, default 10000"
+          },
+          "tokens_per_page": {
+            "type": "number",
+            "minimum": 1,
+            "description": "default 600"
+          },
+          "change_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "percent re-embedded a month, default 10"
+          },
+          "queries": {
+            "type": "number",
+            "minimum": 0,
+            "description": "queries a day, default 1000"
+          },
+          "query_tokens": {
+            "type": "number",
+            "minimum": 1,
+            "description": "tokens per query, default 30"
+          },
+          "rerank_docs": {
+            "type": "number",
+            "minimum": 0,
+            "description": "passages reranked per query, 0 = no rerank, default 20"
+          },
+          "doc_tokens": {
+            "type": "number",
+            "minimum": 1,
+            "description": "tokens per passage, default 400"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "rows per table, 25 by default"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.ai_rate_card_rag_cost.get"
+    },
+    {
+      "name": "agent_cost",
+      "title": "agent_cost",
+      "description": "What a coding / tool-using agent costs a month on each model: tasks a day, model calls per task, context tokens per call, answer and reasoning tokens per call, percent of the context read from the prompt cache - priced at the cheapest real-time seller of each model (default: 13 usual coding models), cheapest first, USD, 30 days, with each model's reasoning class. Rows have card_url and cite.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "tasks a day, default 10"
+          },
+          "steps": {
+            "type": "number",
+            "minimum": 1,
+            "description": "model calls per task, default 30"
+          },
+          "context": {
+            "type": "number",
+            "minimum": 0,
+            "description": "input tokens per call (the resent context), default 30000"
+          },
+          "output": {
+            "type": "number",
+            "minimum": 0,
+            "description": "answer tokens per call, default 800"
+          },
+          "reasoning": {
+            "type": "number",
+            "minimum": 0,
+            "description": "reasoning tokens per call (billed as output), default 1500"
+          },
+          "cache_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "percent of context from the prompt cache, default 70"
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "model ids to compare; default the usual coding models"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.ai_rate_card_agent_cost.get"
+    }
+  ]
+}

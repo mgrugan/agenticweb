@@ -1,0 +1,172 @@
+{
+  "name": "ai.govrelations/govrelations",
+  "title": "Gov Relations",
+  "description": "Federal and state lobbying data: who lobbies for whom, spending, bills, agencies. From LDA filings.",
+  "url": "https://govrelations.ai/mcp",
+  "tools": [
+    {
+      "name": "search_lobbying",
+      "title": "Search lobbyists, firms and clients",
+      "description": "Find registered federal lobbyists, lobbying firms, clients (organizations that hire lobbyists), issues, agencies and bills by name. Returns matches with their Gov Relations page. Use it first to turn a name into a slug for get_firm, get_client or get_lobbyist.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A name or part of one, e.g. \"Pfizer\", \"Akin Gump\", \"Jane Smith\", \"defense\"."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "any",
+              "lobbyist",
+              "firm",
+              "client",
+              "issue",
+              "agency",
+              "bill"
+            ],
+            "description": "Limit to one kind of result. Default any."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "data.govrelations_search_lobbying.search"
+    },
+    {
+      "name": "latest_filings",
+      "title": "Latest lobbying filings",
+      "description": "The newest federal lobbying disclosures as they post to lda.gov: new registrations (a firm hired by a new client), terminations, quarterly reports and amendments, with client, firm, amount, issues and lobbyists. Optionally filter by kind, issue code or a name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "all",
+              "new",
+              "ended",
+              "reports",
+              "amended"
+            ],
+            "description": "new = registrations, ended = terminations, reports = quarterly reports. Default all."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional company, firm or issue name to narrow to (past 12 months)."
+          },
+          "issue_code": {
+            "type": "string",
+            "description": "Optional three-letter LDA issue code, e.g. \"HCR\", \"DEF\", \"TAX\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many filings to return. Default 10."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.govrelations_latest_filings.get"
+    },
+    {
+      "name": "quarter_rankings",
+      "title": "Quarterly lobbying rankings",
+      "description": "For one quarter: total disclosed federal lobbying spending, the top lobbying firms by income, the top spenders, and the busiest issues, with the change from a year earlier. Defaults to the latest quarter whose reports are due.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 2020,
+            "maximum": 2100
+          },
+          "quarter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.govrelations_quarter_rankings.get"
+    },
+    {
+      "name": "lobbying_rankings",
+      "title": "Lobbying rankings (top firms, lobbyists, spenders)",
+      "description": "Ranked lists from the filings: the top lobbying firms by income, top spenders, top lobbyists by number of clients, former government officials who lobby, fastest-growing firms, most lobbied issues and agencies, by year, by issue (e.g. appropriations, health care, tax, defense), by industry, or by state (e.g. top lobbyists in Colorado). Every row has a source filing link. Use for any \"top\", \"biggest\", \"leading\" or \"best-known\" lobbying question.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "What to rank, in plain words, e.g. \"top lobbying firms 2026\", \"appropriations lobbyists\", \"health care lobbying spenders\", \"lobbyists in Colorado\", \"revolving door lobbyists\"."
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "coffee"
+      },
+      "key": "data.govrelations_lobbying_rankings.get"
+    },
+    {
+      "name": "industry_lobbying",
+      "title": "Lobbying by industry",
+      "description": "An industry's federal lobbying over the past 12 months: the organizations in it that spent the most, their combined spending, and the lobbying firms with the most clients in it. Call with no industry to list the industries available.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "industry": {
+            "type": "string",
+            "description": "Industry name, e.g. \"pharmaceuticals\", \"technology\", \"oil and gas\", \"banking\". Omit to list industries."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.govrelations_industry_lobbying.get"
+    },
+    {
+      "name": "state_lobbying",
+      "title": "State lobbying",
+      "description": "Lobbying at the state level, from state lobbyist registration records. With a state only: how many lobbyists and clients it has and the busiest clients and firms. With a state and a name: the matching clients, firms and lobbyists in that state and who lobbies for whom, with pay where the state discloses it. With a name only: the states where an organization has registered lobbyists. Coverage grows as more states are added; the result lists the states available.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Two-letter code or state name, e.g. \"TX\" or \"New York\"."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional organization, firm or lobbyist name, e.g. \"Amazon\"."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.govrelations_state_lobbying.get"
+    }
+  ]
+}

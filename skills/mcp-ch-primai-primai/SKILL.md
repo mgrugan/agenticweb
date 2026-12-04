@@ -1,0 +1,11 @@
+# PrimAI: Swiss health insurance (Krankenkasse)
+
+Swiss basic health insurance: 2027 premiums of all insurers, deductibles, subsidies, cancelling.
+
+Hosted MCP server `https://www.primai.ch/mcp`, listed in the official MCP registry as `ch.primai/primai`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Resolve a postcode to canton and premium region** (`tools.primai_resolve_region.get`): Canton, premium region (Prämienregion 0–3 as defined by the Federal Department of Home Affairs, SR 832.106) and municipalities (Gemeinden with BFS number) of a Swiss postcode (PLZ). ambiguous: true means the postcode covers municipalities in different premium regions; the premium then depends on the municipality of residence, which the premium tools accept as municipality.
+- **Facts about one insurer** (`tools.primai_insurer_facts.get`): Facts about one Swiss health insurer (Krankenkasse): median change of its list premiums 2026→2027 (adults, same tariff) next to the BAG's national average, cantons and models offered, tariff names per model, cantons where it is the cheapest, cancellation address for the basic insurance (Kündigungsadresse), insurer-specific notice rules, supplementary insurance notice (Zusatzversicherung), phone, customer portal, current switching deadlines and, when known, which comparison portals or brands it owns or works with. An optional canton adds that canton's standard premium, cheapest offer and rank. 
+- **Help with cancelling a health insurance** (`tools.primai_cancellation_help.get`): What it takes to cancel a health insurance with one insurer. Basic insurance (type=basic, Grundversicherung, KVG): the deadline computed for today in Zurich (the letter must ARRIVE by 30 November for a switch on 1 January; a mid-year switch on 30 June only with the standard model and the ordinary franchise), the cancellation address, insurer-specific nuances, the steps in order, the legal conditions (the old insurance ends only when the new insurer confirms; no switch while premiums are under debt collection) and a letter template with placeholders. Supplementary insurance (type=supplementary,

@@ -1,0 +1,12 @@
+# Jabbertoon cartoon studio
+
+Free 2D cartoon studio: moves, characters and looks; check a cartoon; share links. No key.
+
+Hosted MCP server `https://jabbertoon.com/mcp`, listed in the official MCP registry as `com.jabbertoon/cartoon-studio`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Read Jabbertoon's guide for writing a cartoon** (`tools.cartoon_studio_get_guide.get`): Call this first, except for make_cartoon. One topic of the guide as Markdown: start (what it makes, the order of calls, every topic), cartoon (the JSON program), text (a cartoon as screenplay text), song (the editor's film file), build (the 3D builder), export, minecraft, world (a 3D world built from inside), game, motion (movement as words). x and y are shares of the stage (0 to 1, ground 0.92); times are seconds. Example: {"topic": "cartoon"}.
+- **List the moves and words a character can do** (`tools.cartoon_studio_list_moves.get`): Lists what a character can do: the Do list's moves (wave hello, hop, bow...), each with the motion language's lines that play it (a does block plays one by id), and the motion language's own words (swim_to, hover, on_guard, sneak...) with their dials. category: humanoid, mammal, bird, fish or fantasy. q: words to match, or what a word means (dance finds Groove). Example: {"q": "wave", "category": "humanoid"}.
+- **List Jabbertoon's ready-made cartoon characters and voices** (`tools.cartoon_studio_list_characters.get`): Lists the cast in 3D by category (humanoid: the people and the animals on two legs; mammal, bird, fish, fantasy), each with its designed entry, voice and word library; the voices; cartoon_example, a talking cartoon to copy. A cast entry: {"name": "Biscuit", "designed": {"kind": "animal3d", "preset": "dog"}, "voice": "am_puck"}.
+- **List the 2D cartoon's starter characters, places, voices and cards** (`tools.cartoon_studio_list_2d_library.get`): The starter library of Jabbertoon's 2D cartoons (https://jabbertoon.com/cartoon/2d/): drawn characters (people in five skin tones, jobs, holiday figures, fantasy, animals), places, and talking cards (Christmas, birthday, thank you and more), each by its id and name, and the voices. A 2D cartoon is one or two of these characters talking in one place; make_2d_cartoon makes its link. Anyone else is described in words on the page itself by the person (signed in, 60 free credits a day).

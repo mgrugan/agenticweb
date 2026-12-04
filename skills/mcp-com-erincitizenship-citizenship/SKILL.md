@@ -1,0 +1,14 @@
+# Erin Citizenship
+
+Irish citizenship by descent: eligibility check, documents, cost and timeline, free case review.
+
+Hosted MCP server `https://erincitizenship.com/mcp`, listed in the official MCP registry as `com.erincitizenship/citizenship`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **About Erin Citizenship** (`tools.citizenship_get_overview.get`): Facts about Irish citizenship by descent as Erin Citizenship handles it: who qualifies, dual citizenship, timeline, cost, what we do, and the main pages.
+- **Frequently asked questions** (`tools.citizenship_get_faq.get`): Our public answers to common questions about Irish citizenship by descent (documents, travel, dual citizenship, timeline, cost, family situations). Pass the person's question to get the closest answers, or leave it empty for the full list.
+- **Check Irish citizenship eligibility** (`tools.citizenship_check_eligibility.get`): Quick read of whether a family line qualifies for Irish citizenship by descent, based on the closest ancestor born on the island of Ireland (Northern Ireland included). Gives the same preliminary read as the eligibility check on https://erincitizenship.com/check, plus the facts still missing, anything that closes the route, and the first documents to gather. Ask the person for each answer; use "not_sure" when they don't know. The result is preliminary: our team confirms every case.
+- **Document checklist** (`tools.citizenship_get_document_checklist.get`): The documents a Irish citizenship by descent case needs, as Erin Citizenship publishes them: civil records for the family line, proof of the ancestor's status, apostilles and translations, and who obtains what. Pass the ancestor's generation to see how many people in the line need records.
+- **Cost and timeline** (`tools.citizenship_estimate_cost_timeline.get`): Erin Citizenship's published cost and timeline for a Irish citizenship by descent case: our fees, government fees and pass-through costs, and how long each stage takes. The exact quote follows the free eligibility review.
+- **Where the ancestor's records are** (`tools.citizenship_find_records.search`): Where the records of a Irish ancestor are usually kept (archives, civil registries, naturalization records) and how they are obtained, as Erin Citizenship describes it.

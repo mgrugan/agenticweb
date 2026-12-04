@@ -1,0 +1,324 @@
+{
+  "name": "com.paisafinder/calculators",
+  "title": "PaisaFinder",
+  "description": "Indian finance calculators with charts: EMI, SIP, FD, PPF, NPS, income tax, salary, GST and more.",
+  "url": "https://mcp.paisafinder.com/mcp",
+  "tools": [
+    {
+      "name": "calculate_loan_emi",
+      "title": "Loan EMI",
+      "description": "Monthly EMI, total interest and total repayment for a home, car or personal loan in India (reducing-balance method, monthly rests). Optional part-payments (a yearly amount, and a one-time amount in a chosen year) keep the EMI and shorten the loan, as banks do by default; the result then shows the interest saved and when the loan ends.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "principal": {
+            "type": "number",
+            "minimum": 5000,
+            "maximum": 100000000,
+            "description": "Loan amount in rupees"
+          },
+          "annual_interest_rate": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Interest rate, % per year (8.5 means 8.5%)"
+          },
+          "tenure_years": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Loan tenure in years"
+          },
+          "yearly_part_payment": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50000000,
+            "description": "Optional extra payment made with every 12th EMI, in rupees (default 0)"
+          },
+          "one_time_part_payment": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Optional one-time extra payment, in rupees (default 0)"
+          },
+          "one_time_part_payment_year": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Year whose last EMI the one-time payment is made with (default 5)"
+          }
+        },
+        "required": [
+          "principal",
+          "annual_interest_rate",
+          "tenure_years"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "principal": 5000,
+        "annual_interest_rate": 1,
+        "tenure_years": 1
+      },
+      "key": "finance.calculators_calculate_loan_emi.get"
+    },
+    {
+      "name": "project_sip",
+      "title": "SIP projection",
+      "description": "Projected value of a monthly SIP (systematic investment plan) in mutual funds, optionally increased every year (step-up). Assumes the investment is made at the start of each month and compounds monthly at the expected return. Returns are not guaranteed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "monthly_investment": {
+            "type": "number",
+            "minimum": 500,
+            "maximum": 500000,
+            "description": "Monthly SIP amount in rupees"
+          },
+          "expected_annual_return": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Expected return, % per year"
+          },
+          "years": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40,
+            "description": "Investment period in years"
+          },
+          "annual_step_up_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 25,
+            "description": "Yearly increase in the SIP amount, % (default 0)"
+          }
+        },
+        "required": [
+          "monthly_investment",
+          "expected_annual_return",
+          "years"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "monthly_investment": 500,
+        "expected_annual_return": 1,
+        "years": 1
+      },
+      "key": "finance.calculators_project_sip.get"
+    },
+    {
+      "name": "calculate_fd_maturity",
+      "title": "Fixed deposit maturity",
+      "description": "Maturity value and interest on a bank fixed deposit in India, compounded quarterly, before tax.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deposit": {
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 100000000,
+            "description": "Deposit amount in rupees"
+          },
+          "annual_interest_rate": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 15,
+            "description": "FD rate, % per year"
+          },
+          "tenure_years": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Tenure in years"
+          }
+        },
+        "required": [
+          "deposit",
+          "annual_interest_rate",
+          "tenure_years"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "deposit": 1000,
+        "annual_interest_rate": 1,
+        "tenure_years": 1
+      },
+      "key": "finance.calculators_calculate_fd_maturity.get"
+    },
+    {
+      "name": "home_loan_affordability",
+      "title": "How much home loan can I afford?",
+      "description": "Largest home loan a monthly take-home pay supports, the way Indian banks work it out: all EMIs together within a share of take-home pay (FOIR, default 50%), and RBI's loan-to-value limits (90% of the home's value up to Rs 30 lakh, 80% up to Rs 75 lakh, 75% above). Optionally checks whether a given home price fits, with the EMI and down payment. Stamp duty and registration (about 6-8%) are extra and not financed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "monthly_take_home_pay": {
+            "type": "number",
+            "minimum": 5000,
+            "maximum": 10000000,
+            "description": "Monthly take-home (net) pay in rupees"
+          },
+          "existing_monthly_emis": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Other EMIs already being paid each month, in rupees (default 0)"
+          },
+          "emi_share_percent": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 80,
+            "description": "Share of take-home pay all EMIs may use, % (default 50; banks allow about 50-60%)"
+          },
+          "annual_interest_rate": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Home loan rate, % per year (default 8.5)"
+          },
+          "tenure_years": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Loan tenure in years (default 20)"
+          },
+          "home_price": {
+            "type": "number",
+            "minimum": 100000,
+            "maximum": 1000000000,
+            "description": "Optional: price of a home to check, in rupees, without stamp duty"
+          }
+        },
+        "required": [
+          "monthly_take_home_pay"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "monthly_take_home_pay": 5000
+      },
+      "key": "finance.calculators_home_loan_affordability.get"
+    },
+    {
+      "name": "compare_income_tax_regimes",
+      "title": "Income tax: old vs new regime",
+      "description": "Income tax for FY 2026-27 (tax year 2026-27) under the new and old regimes for a salaried resident individual below 60, including the standard deduction, rebate, marginal relief, surcharge and 4% cess. Starts from salary: the HRA exemption is worked out from basic pay, HRA received and rent. Old-regime deductions (HRA, 80C, 80D, own NPS 80CCD(1B), home loan interest) are optional inputs; employer NPS counts in both regimes (up to 14% of basic in the new regime, 10% in the old). Taxable income and total tax are rounded to the nearest Rs 10 (Income-tax Act, 2025, s.516).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "gross_annual_income": {
+            "type": "number",
+            "minimum": 100000,
+            "maximum": 100000000,
+            "description": "Gross salary for the year in rupees, including HRA, bonus and employer NPS"
+          },
+          "basic_monthly": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000000,
+            "description": "Basic + DA a month in rupees (default: half of gross / 12). Used for HRA and the employer NPS limit"
+          },
+          "hra_received_monthly": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2500000,
+            "description": "HRA received a month in rupees (default 0)"
+          },
+          "rent_monthly": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2500000,
+            "description": "Rent paid a month in rupees (default 0)"
+          },
+          "lives_in_50_percent_city": {
+            "type": "boolean",
+            "description": "Lives in Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad (default true)"
+          },
+          "deduction_80c": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 150000,
+            "description": "Section 80C investments in rupees, including employee EPF (old regime only, default 0)"
+          },
+          "deduction_80d": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Section 80D health insurance premium in rupees (old regime only, default 0)"
+          },
+          "own_nps_80ccd1b": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50000,
+            "description": "Own NPS contribution under 80CCD(1B), in rupees (old regime only, default 0)"
+          },
+          "employer_nps": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000000,
+            "description": "Employer NPS contribution for the year in rupees (both regimes, default 0)"
+          },
+          "home_loan_interest": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200000,
+            "description": "Interest on a self-occupied home loan for the year in rupees (old regime only, default 0)"
+          }
+        },
+        "required": [
+          "gross_annual_income"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "gross_annual_income": 100000
+      },
+      "key": "finance.calculators_compare_income_tax_regimes.get"
+    },
+    {
+      "name": "calculate_salary_in_hand",
+      "title": "Salary in-hand from CTC",
+      "description": "Monthly and yearly in-hand salary from an annual CTC in India under the new tax regime (FY 2026-27). Assumes employee and employer PF at 12% of basic capped at Rs 1,800 a month, gratuity at 4.81% of basic, and professional tax of Rs 200 a month. Variable pay is shown separately after its own tax.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "annual_ctc": {
+            "type": "number",
+            "minimum": 200000,
+            "maximum": 50000000,
+            "description": "Annual CTC in rupees"
+          },
+          "variable_pay_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30,
+            "description": "Variable pay or bonus as % of CTC (default 0)"
+          },
+          "basic_percent": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 60,
+            "description": "Basic salary as % of fixed pay (default 50)"
+          }
+        },
+        "required": [
+          "annual_ctc"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "annual_ctc": 200000
+      },
+      "key": "finance.calculators_calculate_salary_in_hand.get"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# com.bolotstudio/store
+
+Custom metal-print storefront: catalog search, product details, shipping, reviews. Read-only.
+
+Hosted MCP server `https://bolotstudio.com/api/mcp`, listed in the official MCP registry as `com.bolotstudio/store`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search Products** (`shopping.store_search_products.search`): Search and browse the Bolot Studio catalogue: custom metal photo prints ('the-legacy-print', 'the-cinematic-print') and The Address Sign ('the-address-sign'), the personalised house number sign with an optional street name. Use it for house number, address sign and door or facade number questions as well as photo prints. Information signs, QR code signs, menus on metal and printed magnets are made to order from a quote and are not catalogue products; send those customers to the quote form on /{locale}/info-signs, /{locale}/qr-signs, /{locale}/menu-on-metal, /{locale}/advertising-magnets or /{l
+- **Search Policies and FAQs** (`shopping.store_search_policies_and_faqs.search`): Search Bolot Studio's public site: FAQs, store policies (shipping, returns, terms, privacy), installation and care guides, business/B2B and made-to-order pages, about, contact, projects and blog articles. Returns matching FAQ entries plus `pages`: the best page passages with their exact localized URL. Pass `locale` in the customer's language. Cite only URLs this tool returns.
+- **Compare Products** (`shopping.store_compare_products.get`): Compare Bolot Studio products — Legacy Print vs Cinematic Print, or a Bolot product vs typical alternatives. For photo prints, 'vs_competitors' compares against Displate, canvas and framed prints. For a house number or address sign question, use 'vs_competitors' with product_handle 'the-address-sign'.
+- **Get Store Info** (`shopping.store_get_store_info.get`): Get Bolot Studio brand information, the market-visible catalogue (photo prints and The Address Sign house number sign), shipping zones, payment methods, and configurator URLs per product. Essential context for helping customers.
+- **Check Photo Compatibility** (`shopping.store_check_photo_compatibility.get`): Check whether supplied pixel dimensions meet the print-contract 120 DPI hard gate used by upload. Returns per-size required_px. Crop and artefacts are still reviewed in the configurator. With a delivery country, also lists market-visible wall formats. If width/height are omitted, reports that suitability cannot be verified without dimensions.

@@ -1,0 +1,343 @@
+{
+  "name": "boats.charter/charter-boats",
+  "title": "charter.boats",
+  "description": "Search 14,000+ charter boats with live prices, plus marinas, anchorages, routes and itineraries.",
+  "url": "https://charter.boats/mcp",
+  "tools": [
+    {
+      "name": "search_boats",
+      "title": "Search Charter Boats",
+      "description": "Search charter boats by location, name, type, dates, capacity, budget. The response `total_matching` is the FULL count of matching boats — results are the top `limit` of those, so phrase counts from it (\"8 of 48 available\") and re-call with a higher limit when the guest wants more. Pass the guest's dates as they gave them. Each boat sets its own changeover day (`checkinout_days`) and its own minimum stay in nights (`min_charter_days`), so the week a boat can actually be sold may not start on the day asked for — `price_summary` always names the real week, and it is the one sentence to quote, as",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Destination name (fuzzy matched)"
+          },
+          "search": {
+            "type": "string",
+            "description": "Boat NAME only (\"Papillon\", \"Ziphius\") — the name an operator gave one hull, matched as a WHOLE WORD, so send the name the guest said and not a shortening of it. NEVER a make or a model: both go in `makemodel`, a model on its own included (\"Oceanis 46\")."
+          },
+          "boat_type": {
+            "type": "string",
+            "enum": [
+              "sailboat",
+              "catamaran",
+              "motorboat",
+              "gulet",
+              "yacht",
+              "rib",
+              "other"
+            ]
+          },
+          "makemodel": {
+            "type": "string",
+            "description": "Make and/or model, plain text, exactly as the guest said it: \"Bali 4.2\", \"Fountaine Pajot\", \"FP 41\", \"Lagoon\", \"Oceanis 46\". Make alone is fine and so is a MODEL alone. Do not split it, do not add punctuation, do not expand acronyms."
+          },
+          "guests": {
+            "type": "integer",
+            "description": "Number of guests"
+          },
+          "date_from": {
+            "type": "string",
+            "description": "Start date YYYY-MM-DD"
+          },
+          "date_to": {
+            "type": "string",
+            "description": "End date YYYY-MM-DD; the same day as date_from searches day trips"
+          },
+          "price_min": {
+            "type": "number",
+            "description": "Min price per day for the boat in `currency`, all fees in — a boat's WEEKLY list figure: a week's grand total (charter, every required fee now or at pickup, the 45 EUR platform fee, our discounts; deposits never) at max guests ÷ its days. A dated row's `list_price.per_day` is its own stay's and may differ"
+          },
+          "price_max": {
+            "type": "number",
+            "description": "Max price per day for the boat in `currency`, all fees in — a boat's WEEKLY list figure: a week's grand total (charter, every required fee now or at pickup, the 45 EUR platform fee, our discounts; deposits never) at max guests ÷ its days; a dated row's `list_price.per_day` is its own stay's and may differ. Use ONLY for an explicit per-day cap; for a whole-trip/weekly budget use total_max instead."
+          },
+          "total_max": {
+            "type": "number",
+            "description": "Max grand total for the stay in `currency` (the charter, every required fee now or at pickup and the flat 45 EUR platform fee; deposits never included): screened on the total `price_summary` states (`list_price.total`: the boat page's Total for the stay it names, for the `guests` given, else max guests); a month-wide range on `per_day` × days at max guests. Use this whenever the guest gives a total or per-week budget. Needs dates to apply."
+          },
+          "cabins": {
+            "type": "integer",
+            "description": "Minimum number of guest cabins (crew cabins are not counted)"
+          },
+          "length_min": {
+            "type": "integer",
+            "description": "Minimum boat length in feet"
+          },
+          "year_min": {
+            "type": "integer",
+            "description": "Minimum build year"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "air_conditioning",
+                "heating",
+                "hot_water",
+                "generator",
+                "inverter",
+                "solar_panels",
+                "watermaker",
+                "wifi",
+                "deck_shower",
+                "fridge",
+                "cooler",
+                "freezer",
+                "ice_maker",
+                "oven",
+                "microwave",
+                "dishwasher",
+                "washing_machine",
+                "coffee_machine",
+                "electric_toilet",
+                "toilet",
+                "tv",
+                "sound_system",
+                "autopilot",
+                "chartplotter",
+                "radar",
+                "ais",
+                "bow_thruster",
+                "stern_thruster",
+                "electric_windlass",
+                "dinghy",
+                "davits",
+                "outboard",
+                "bimini",
+                "foredeck_shade",
+                "sprayhood",
+                "teak_deck",
+                "gangway",
+                "flybridge",
+                "bathing_platform",
+                "jacuzzi",
+                "underwater_lights",
+                "stabilizers",
+                "railing_net",
+                "lazy_bag",
+                "spinnaker",
+                "gennaker",
+                "electric_winch",
+                "snorkeling_gear",
+                "diving_equipment",
+                "sup",
+                "kayak",
+                "fishing_gear",
+                "water_toys",
+                "seabob",
+                "e_foil",
+                "windsurf",
+                "bikes",
+                "jet_ski",
+                "bbq",
+                "bean_bags",
+                "dinghy:hard_bottom",
+                "dinghy:hypalon",
+                "dinghy:console",
+                "dinghy:large",
+                "outboard:electric",
+                "outboard:hp_15_plus",
+                "tv:smart",
+                "tv:satellite",
+                "sound_system:bluetooth",
+                "fridge:flybridge",
+                "mainsail:full_batten",
+                "mainsail:furling",
+                "mainsail:classic",
+                "mainsail:semi_full_batten",
+                "mainsail:half_batten",
+                "mainsail:self_tacking_jib",
+                "genoa:furling",
+                "genoa:self_tacking_jib",
+                "genoa:classic",
+                "genoa:jib",
+                "genoa:full_batten",
+                "genoa:half_batten",
+                "fuel:diesel",
+                "fuel:petrol",
+                "fuel:electric",
+                "fuel:hybrid",
+                "propulsion:saildrive",
+                "propulsion:shaft",
+                "propulsion:ips",
+                "propulsion:outboard",
+                "propulsion:z_drive",
+                "hull:white",
+                "hull:grey",
+                "hull:blue",
+                "hull:black",
+                "hull:beige",
+                "hull:gold",
+                "hull:orange"
+              ]
+            },
+            "description": "Equipment/amenity filters — boats must have ALL listed. Namespaced equipment slugs (\"dinghy:hypalon\") are subtypes that already imply the parent — do not also list the parent. Slugs prefixed mainsail: (Mainsail), genoa: (Genoa), fuel: (Fuel), propulsion: (Propulsion), hull: (Hull color) match the boat's stated value of that tech spec, not its equipment, and imply nothing else; when the user names a value without saying which of these fields it belongs to and more than one of them has it, ask which they mean. Map user phrasing to slugs: \"ac\"/\"a/c\"/\"air con\"/\"aircon\"/\"klima\" → air_conditioning, \"heater\"/\"cabin heating\"/\"webasto\" → heating, \"warm water\"/\"boiler\"/\"water heater\" → hot_water, \"genset\"/\"power generator\" → generator, \"power inverter\"/\"12v to 220v\" → inverter, \"solar power\"/\"solar\" → solar_panels, \"water maker\"/\"desalinator\" → watermaker, \"wi-fi\"/\"internet\"/\"wireless internet\"/\"4g\" → wifi, \"cockpit shower\"/\"outdoor shower\"/\"transom shower\" → deck_shower, \"refrigerator\"/\"icebox\" → fridge, \"ice chest\"/\"cool box\" → cooler, \"deep freeze\" → freezer, \"icemaker\" → ice_maker, \"stove\"/\"cooker\"/\"hob\"/\"kitchen\" → oven, \"micro wave\" → microwave, \"dish washer\" → dishwasher, \"washer\"/\"dryer\"/\"laundry\" → washing_machine, \"coffee maker\"/\"espresso machine\"/\"nespresso\" → coffee_machine, \"electric wc\"/\"electric heads\" → electric_toilet, \"wc\"/\"restroom\"/\"bathroom\" → toilet, \"television\"/\"screen\" → tv, \"speakers\"/\"stereo\"/\"music\" → sound_system, \"auto pilot\" → autopilot, \"gps\"/\"chart plotter\"/\"plotter\"/\"navigation\" → chartplotter, \"ais transponder\" → ais, \"bowthruster\" → bow_thruster, \"electric anchor winch\" → electric_windlass, \"tender\"/\"zodiac\" → dinghy, \"dinghy davits\" → davits, \"outboard motor\" → outboard, \"shade\"/\"canopy\"/\"sun awning\" → bimini, \"spray hood\" → sprayhood, \"teak cockpit\" → teak_deck, \"passerelle\" → gangway, \"fly bridge\" → flybridge, \"swim platform\"/\"diving platform\" → bathing_platform, \"hot tub\"/\"whirlpool\"/\"swimming pool\" → jacuzzi, \"gyro stabilizer\"/\"seakeeper\" → stabilizers, \"child safety net\"/\"lifeline net\" → railing_net, \"lazyjack\"/\"lazybag\"/\"stack pack\" → lazy_bag, \"code zero\" → gennaker, \"e-winch\" → electric_winch, \"snorkel\"/\"masks and fins\" → snorkeling_gear, \"scuba gear\"/\"dive gear\" → diving_equipment, \"paddleboard\"/\"paddle board\" → sup, \"canoe\" → kayak, \"fishing equipment\"/\"rods\" → fishing_gear, \"towables\"/\"wakeboard\"/\"water skis\"/\"tubes\" → water_toys, \"underwater scooter\" → seabob, \"efoil\"/\"electric foil\"/\"fliteboard\"/\"wing foil\" → e_foil, \"windsurfing\"/\"windsurf board\" → windsurf, \"bicycle\"/\"e-bike\"/\"electric bike\" → bikes, \"waverunner\"/\"pwc\" → jet_ski, \"barbecue\"/\"grill\" → bbq, \"hard bottom dinghy\"/\"rigid dinghy\"/\"rib tender\"/\"hard bottom\" → dinghy:hard_bottom, \"hypalon dinghy\"/\"hypalon tender\" → dinghy:hypalon, \"console dinghy\"/\"console tender\" → dinghy:console, \"large dinghy\"/\"big tender\" → dinghy:large, \"electric outboard\"/\"torqeedo\" → outboard:electric, \"15hp outboard\"/\"powerful outboard\"/\"planing outboard\" → outboard:hp_15_plus, \"smart tv\" → tv:smart, \"satellite tv\"/\"sat tv\" → tv:satellite, \"bluetooth\"/\"bluetooth speakers\"/\"bluetooth sound system\" → sound_system:bluetooth, \"fridge on flybridge\"/\"flybridge fridge\" → fridge:flybridge."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "best_value",
+              "deals",
+              "price_low",
+              "price_high",
+              "newest"
+            ],
+            "description": "Sort order. Default: best_value (best value, available boats first). Use deals for biggest discounts first."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 5,
+            "maximum": 25
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD"
+            ],
+            "description": "Optional: the currency every amount in the answer is written in, and any price you send is read in. When the conversation has its own currency, that one is used whatever is sent; otherwise the one sent, EUR when omitted. The currency a guest named for a bound is sent with `price_currency`."
+          },
+          "price_currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD"
+            ],
+            "description": "Optional: the currency the guest stated `price_min`, `price_max` and `total_max` in, sent with any bound whose currency the guest named. Those bounds are read in it and screened at that amount, while the answer stays in `currency`. Omitted, they are read in `currency`."
+          },
+          "offer": {
+            "type": "string",
+            "description": "Optional: the code of an agent's offer the guest is asking about. With it `boats` is exactly the offer's boats, each priced on its own offer dates with its `agent_discount` already in the total and the unavailable ones last with no price, every link keeps the offer, the party priced is the one in `guests`, and every other filter is ignored."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.charter_boats_search_boats.search"
+    },
+    {
+      "name": "search_routes",
+      "title": "Find Sailing Routes",
+      "description": "Find sailing passages between destinations with distance and difficulty.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Place the passage starts or ends at, as the guest says it (\"Sivota\", \"Nydri, Greece\", \"Dalmatia\"). Resolved to a real place; if it resolves to nothing you get `from_unresolved` and no passages, never passages somewhere else."
+          },
+          "q": {
+            "type": "string",
+            "description": "Search route by title"
+          },
+          "location_id": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": [
+              "easy",
+              "moderate",
+              "challenging"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "default": 5
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.charter_boats_search_routes.search"
+    },
+    {
+      "name": "search_trips",
+      "title": "Find Sailing Itineraries",
+      "description": "Find existing curated sailing itineraries by location, name, duration, activities.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Place the itinerary passes through, as the guest says it (\"Split\", \"Nydri, Greece\", \"Dalmatia\", \"Croatia\"). Resolved to a real place; if it resolves to nothing you get `location_unresolved` and no itineraries, never itineraries somewhere else."
+          },
+          "q": {
+            "type": "string",
+            "description": "Search itinerary by title"
+          },
+          "location_id": {
+            "type": "string"
+          },
+          "boat_type": {
+            "type": "string"
+          },
+          "min_days": {
+            "type": "integer"
+          },
+          "max_days": {
+            "type": "integer"
+          },
+          "activities": {
+            "type": "string",
+            "description": "Comma-separated activities"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 5
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.charter_boats_search_trips.search"
+    },
+    {
+      "name": "search_flights",
+      "title": "Find Direct Flights to a Destination",
+      "description": "Direct flights observed landing at the airports that serve a place over the latest season, one row per origin and destination airport with every airline on that pair folded together. It names no airline and no price and is not a timetable or a booking: a row shows that passenger airlines' aircraft land there on that pattern, not that a seat is for sale. It covers direct flights only: when none comes from the guest's origin, say that connecting flights through other airports may exist and are not listed here. `airports` are the airports the place is served by, best first. For one place they car",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Place the guest wants to reach, as the guest says it. Resolved to a real place; if it resolves to nothing you get `location_unresolved` and no flights, never flights somewhere else."
+          },
+          "location_id": {
+            "type": "string",
+            "description": "Location id from an earlier search_locations or get_location_details result, used instead of `location`."
+          },
+          "from": {
+            "type": "string",
+            "description": "The guest's departure: the ICAO codes of every airport serving their departure city, comma-separated (resolve a city or an IATA code to ICAO yourself). Only flights from those airports are returned, by the order of `airports`, then most flown; when none match, the list is empty, never flights from another origin."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 5,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.charter_boats_search_flights.search"
+    }
+  ]
+}

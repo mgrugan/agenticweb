@@ -1,0 +1,205 @@
+{
+  "name": "com.customsgrade/customsgrade",
+  "title": "CustomsGrade",
+  "description": "Any store link: which products to sell from a US warehouse, the saving, and 2026 US duty.",
+  "url": "https://customsgrade.com/api/mcp",
+  "tools": [
+    {
+      "name": "explain_term",
+      "title": "Explain a customs term",
+      "description": "Plain-English definition of a customs document or term (certificate of origin, ISF, HS code, Incoterms...) with who supplies it and an official source. Terms: Commercial invoice, Packing list, Bill of lading, Certificate of origin, Rules of origin, HS code, Import declaration (Australia), ISF (10+2), Customs bond (US), De minimis, Incoterms, Customs broker, Biosecurity (Australia), UFLPA, DDP (delivered duty paid), 3PL (third-party logistics warehouse), Transaction value (customs value), Merchandise processing fee (MPF), Section 301 tariffs, Entry Type 13. Read-only.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120,
+            "description": "The term, e.g. \"certificate of origin\", \"ISF\", \"FOB\""
+          }
+        },
+        "required": [
+          "term"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "term": "coffee"
+      },
+      "key": "shopping.customsgrade_explain_term.get"
+    },
+    {
+      "name": "get_guide",
+      "title": "Get an importing guide",
+      "description": "Returns a dated, sourced guide by slug. With no slug it lists the guides. Slugs: ship-to-us-customers-parcel-or-us-warehouse, us-entry-type-13-postal-parcels, us-tariffs-for-australian-brands, documents-to-import-into-australia, claim-free-trade-agreement-duty-rate, why-shipments-get-held-at-customs, us-import-documents-checklist, importing-lithium-battery-products. Read-only.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "slug": {
+            "description": "Guide slug; omit to list guides",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.customsgrade_get_guide.get"
+    },
+    {
+      "name": "check_readiness",
+      "title": "Check customs readiness for a shipment",
+      "description": "Structured check for one shipment: grade A-F, score, the documents customs will ask for and who supplies each, the trade-agreement origin rule, hold risks and dollar estimates. Read-only. Planning estimate and general information, not customs, tax or legal advice; a licensed customs broker files entries and confirms classification and value.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "enum": [
+              "CN",
+              "VN",
+              "IN",
+              "MX",
+              "DE",
+              "GB",
+              "US",
+              "AU"
+            ],
+            "description": "Origin country code, e.g. VN, CN, IN, GB, US, MX, DE, AU"
+          },
+          "destination": {
+            "type": "string",
+            "enum": [
+              "AU",
+              "US",
+              "EU",
+              "GB",
+              "CA"
+            ],
+            "description": "Destination: AU, US, EU, GB or CA"
+          },
+          "product": {
+            "type": "string",
+            "enum": [
+              "furniture",
+              "apparel",
+              "alu",
+              "battery",
+              "fasteners",
+              "supplements",
+              "cosmetics",
+              "other"
+            ],
+            "description": "Product family id: furniture (Wooden furniture), apparel (Cotton apparel), alu (Aluminium extrusions), battery (Electronics with Li-ion batteries), fasteners (Steel fasteners), supplements (Food & supplements), cosmetics (Cosmetics & skincare), other (Something else (classify later))"
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Shipment invoice value in US dollars"
+          },
+          "mode": {
+            "description": "Transport mode; defaults to ocean_fcl",
+            "type": "string",
+            "enum": [
+              "ocean_fcl",
+              "ocean_lcl",
+              "air",
+              "courier"
+            ]
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "product",
+          "value"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "origin": "CN",
+        "destination": "AU",
+        "product": "furniture",
+        "value": 0
+      },
+      "key": "shopping.customsgrade_check_readiness.get"
+    },
+    {
+      "name": "get_lane_rules",
+      "title": "Get the dated rules for a trade lane",
+      "description": "Answer-first summary for importing a product family from one country to another, with documents, origin rule, watchouts, official sources and the canonical page URL. Read-only.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "enum": [
+              "CN",
+              "VN",
+              "IN",
+              "MX",
+              "DE",
+              "GB",
+              "US",
+              "AU"
+            ],
+            "description": "Origin country code, e.g. VN, CN, IN, GB, US, MX, DE, AU"
+          },
+          "destination": {
+            "type": "string",
+            "enum": [
+              "AU",
+              "US",
+              "EU",
+              "GB",
+              "CA"
+            ],
+            "description": "Destination: AU, US, EU, GB or CA"
+          },
+          "product": {
+            "type": "string",
+            "enum": [
+              "furniture",
+              "apparel",
+              "alu",
+              "battery",
+              "fasteners",
+              "supplements",
+              "cosmetics",
+              "other"
+            ],
+            "description": "Product family id: furniture (Wooden furniture), apparel (Cotton apparel), alu (Aluminium extrusions), battery (Electronics with Li-ion batteries), fasteners (Steel fasteners), supplements (Food & supplements), cosmetics (Cosmetics & skincare), other (Something else (classify later))"
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "product"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "origin": "CN",
+        "destination": "AU",
+        "product": "furniture"
+      },
+      "key": "shopping.customsgrade_get_lane_rules.get"
+    },
+    {
+      "name": "list_lanes",
+      "title": "List published lanes",
+      "description": "The reviewed launch lanes (origin, destination, product) with their page URLs. Read-only.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.customsgrade_list_lanes.get"
+    }
+  ]
+}

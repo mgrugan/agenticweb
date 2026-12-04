@@ -1,0 +1,151 @@
+{
+  "name": "com.clareohealth/clinical-trials",
+  "title": "Clareo Health clinical trials",
+  "description": "Read-only search of public ClinicalTrials.gov trials, with compare, sites and eligibility.",
+  "url": "https://www.clareohealth.com/mcp",
+  "tools": [
+    {
+      "name": "search_clinical_trials",
+      "title": "Search clinical trials",
+      "description": "Search public clinical trials from ClinicalTrials.gov by condition, treatment or sponsor, optionally narrowed by place (city, state, country, or a ZIP code with a radius), status, phase, sex or age. Use this first when a person wants to find trials; use get_clinical_trial when you already have an NCT ID. Each result has public registry fields and a clareohealth.com link. Results are paged: when hasMore is true, call again with page set to nextPage. Send conditions and places only, never a person's name, diagnosis history, medications or other health details. Not medical advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Condition, treatment or sponsor, for example \"breast cancer\" or \"type 1 diabetes\". A place in the text (\"asthma in Boston\") also works; city, state and country are clearer."
+          },
+          "recruitingOnly": {
+            "type": "boolean",
+            "description": "Only trials that are recruiting or enrolling by invitation. Ignored when status is set."
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "RECRUITING",
+                "NOT_YET_RECRUITING",
+                "ACTIVE_NOT_RECRUITING",
+                "ENROLLING_BY_INVITATION",
+                "COMPLETED",
+                "TERMINATED",
+                "SUSPENDED",
+                "WITHDRAWN"
+              ]
+            },
+            "minItems": 1,
+            "description": "Registry statuses to keep, for example [\"RECRUITING\",\"NOT_YET_RECRUITING\"]."
+          },
+          "phase": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "EARLY_PHASE1",
+                "PHASE1",
+                "PHASE2",
+                "PHASE3",
+                "PHASE4"
+              ]
+            },
+            "minItems": 1,
+            "description": "Phases to keep, for example [\"PHASE2\",\"PHASE3\"]."
+          },
+          "sex": {
+            "type": "string",
+            "enum": [
+              "all",
+              "male",
+              "female"
+            ],
+            "description": "Keep trials open to this sex. \"all\" applies no filter."
+          },
+          "minAge": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120,
+            "description": "Whole years. With maxAge, keeps trials whose eligible ages overlap minAge to maxAge. Use the same number for both to match one age."
+          },
+          "maxAge": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120,
+            "description": "Whole years. See minAge."
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "City, for example \"Boston\". Combine with state or country to narrow it."
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "State or region, for example \"Massachusetts\"."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Country, for example \"United States\"."
+          },
+          "zip": {
+            "type": "string",
+            "pattern": "^\\d{5}$",
+            "description": "A 5-digit US ZIP code, to find trials with a site within radiusMiles of it. Use it only when the person chooses to give a ZIP for this search. It is turned into coordinates on our server and not stored."
+          },
+          "radiusMiles": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Search radius in miles around zip, or around city with state. Defaults to 50 with a zip. Giving it with city and state searches around that US city instead of matching its name."
+          },
+          "sortBy": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "distance",
+              "lastUpdated",
+              "startDate"
+            ],
+            "default": "relevance",
+            "description": "relevance is the registry's order with condition matches first. distance (needs zip, or city with state and radiusMiles) puts the nearest site first among the best 50 matches."
+          },
+          "sortOrder": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "default": "desc",
+            "description": "Used with lastUpdated or startDate."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Results per page."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.clinical_trials_search_clinical_trials.search"
+    }
+  ]
+}

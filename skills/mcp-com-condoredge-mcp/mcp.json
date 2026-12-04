@@ -1,0 +1,245 @@
+{
+  "name": "com.condoredge/mcp",
+  "title": "CondorEdge Financial Intelligence",
+  "description": "Live macro, central bank OIS, options GEX/Vanna/Charm & Kalshi/Polymarket +EV arbitrage MCP server.",
+  "url": "https://condoredge.com/api/mcp",
+  "tools": [
+    {
+      "name": "prediction_markets_edges",
+      "title": "Prediction Markets +EV Edges & Arbitrage",
+      "description": "Returns live actionable fee-adjusted Kalshi and Polymarket +EV prediction market edges benchmarked against CME FedWatch OIS, Treasury TIPS, Cleveland Fed nowcasts, and Cboe/Deribit volatility surfaces. Routes by US_REGULATED (Kalshi + Polymarket US) or GLOBAL (Polymarket Intl + Limitless + Hyperliquid) fee curves, filters out NO_EDGE/FAIR contracts by default, and labels single_meeting_step vs. cumulative_level scope. Depth: signed-out demo returns 1 headline setup, Free MCP key returns Ticket #1 unredacted + teasers, Pro returns all live +EV edges.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "RATES",
+              "INFLATION",
+              "EQUITIES",
+              "FX",
+              "CRYPTO",
+              "COMMODITIES"
+            ],
+            "default": "ALL",
+            "description": "Filter by asset/macro category"
+          },
+          "min_edge_pct": {
+            "type": "number",
+            "default": 1.5,
+            "description": "Minimum fee-adjusted net edge percentage"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 15,
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of contracts to return"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "US_REGULATED",
+              "GLOBAL"
+            ],
+            "default": "ALL",
+            "description": "Filter by execution jurisdiction: ALL, US_REGULATED (Kalshi + Polymarket US), or GLOBAL (Polymarket Intl + Limitless + Hyperliquid)"
+          },
+          "include_fair": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include NO_EDGE / CURVE ALIGNED FAIR contracts (default false: only positive net-of-fee +EV setups)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.mcp_prediction_markets_edges.get"
+    },
+    {
+      "name": "central_bank_probabilities",
+      "title": "Central Bank OIS Rate Path & Stance Probabilities",
+      "description": "Returns live OIS/futures implied policy rate path, next meeting cut/hold/hike probabilities, implied terminal rate, and NLP committee stance score for FED, ECB, BOE, BOC, BOJ, RBA, RBI, BCB, BANXICO, BOK, or ALL. Accepts bank codes, country ISO codes, currencies, or names (e.g. 'FED', 'US', 'USD', 'BoC', 'copom'). Depth: signed-out demo (1 front meeting), Free MCP key (3 meetings), Pro (up to 14 meetings).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bank": {
+            "type": "string",
+            "default": "FED",
+            "description": "Central bank code, country, or currency (FED, ECB, BOE, BOC, BOJ, RBA, RBI, BCB, BANXICO, BOK, or ALL)"
+          },
+          "central_bank": {
+            "type": "string",
+            "description": "Optional alias for bank (e.g. 'Federal Reserve', 'ECB', 'BoC', 'COPOM')"
+          },
+          "country": {
+            "type": "string",
+            "description": "Optional country ISO code or name (e.g. 'US', 'EU', 'UK', 'JP', 'CA', 'AU', 'IN', 'BR', 'MX', 'KR')"
+          },
+          "currency": {
+            "type": "string",
+            "description": "Optional currency code (e.g. 'USD', 'EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'INR', 'BRL', 'MXN', 'KRW')"
+          },
+          "symbol": {
+            "type": "string",
+            "description": "Optional symbol/ticker alias for bank"
+          },
+          "meetings_limit": {
+            "type": "integer",
+            "default": 6,
+            "minimum": 1,
+            "maximum": 14,
+            "description": "Number of upcoming policy meetings to include"
+          }
+        },
+        "additionalProperties": true
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_central_bank_probabilities.get"
+    },
+    {
+      "name": "options_vol_surface",
+      "title": "Multi-Asset Options Volatility Surface & Gamma Walls",
+      "description": "Returns live options volatility surface telemetry (spot, forward, ATM/normal vol, 25-delta skew/risk reversal, 25-delta butterfly, 1-sigma straddle corridor, dealer gamma walls, 2nd-order Vanna/Charm dealer futures hedge flows, Expiration Pin Risk, and prediction market dislocations) for index (SPX, NDX, RUT, VIX), rates (2Y, 5Y, 10Y, 30Y), fx (EURUSD, USDJPY, GBPUSD, USDCAD, AUDUSD), crypto (BTC, ETH, SOL, XRP), or commodities (WTI, GOLD, BRENT, SILVER, NATGAS, COPPER), or single-stock earnings_vol (NVDA, AAPL, MSFT, GOOGL, AMZN, META, AVGO, TSLA, AMD, COIN, MSTR).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "index",
+              "rates",
+              "fx",
+              "crypto",
+              "commodities",
+              "earnings_vol"
+            ],
+            "default": "index",
+            "description": "Options surface asset class"
+          },
+          "symbol": {
+            "type": "string",
+            "default": "SPX",
+            "description": "Ticker, tenor, FX pair, crypto asset, commodity, or single stock (e.g. SPX, 10Y, EURUSD, BTC, WTI, NVDA)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_options_vol_surface.get"
+    },
+    {
+      "name": "econ_nowcast_cliffs",
+      "title": "Econ Nowcast Probability Density & Rounding Cliffs",
+      "description": "Returns live macroeconomic posterior nowcast probability density, agency rounding-interval probabilities, modal bucket odds, CLOB median, and Kalshi/Polymarket dislocations for CORE_PCE_MOM, CORE_PCE_YOY, CPI_MOM, CPI_YOY, CORE_CPI_MOM, GDP_SAAR, NFP_JOBS, or JOBLESS_CLAIMS.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series": {
+            "type": "string",
+            "default": "CORE_PCE_MOM",
+            "description": "Economic release series key"
+          },
+          "country": {
+            "type": "string",
+            "default": "US",
+            "description": "ISO2 country code (default US)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_econ_nowcast_cliffs.get"
+    },
+    {
+      "name": "prediction_markets_track_record",
+      "title": "Verified Track Record, CLV & Brier Calibration Audit",
+      "description": "Returns CondorEdge's forward-only SHA-256 pre-settlement signal snapshot ledger, uncontaminated Closing Line Value (CLV) drift, out-of-sample Brier Score vs. market baseline, Brier Skill Score (BSS), 10-bin calibration curve, and 1/4-Kelly paper ROI.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "CENTRAL_BANKS",
+              "INFLATION",
+              "TREASURIES",
+              "FX",
+              "COMMODITIES",
+              "EQUITIES",
+              "CRYPTO"
+            ],
+            "default": "ALL",
+            "description": "Filter by canonical asset/macro category"
+          },
+          "cohort": {
+            "type": "string",
+            "enum": [
+              "all_calibrated",
+              "actionable"
+            ],
+            "default": "all_calibrated",
+            "description": "All quant-calibrated rungs or actionable +EV signals only"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "RESOLVED",
+              "ACTIVE"
+            ],
+            "default": "ALL",
+            "description": "Filter by settlement status"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum number of audit rows to return"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.mcp_prediction_markets_track_rec.get"
+    },
+    {
+      "name": "prediction_markets_conditional_matrix",
+      "title": "prediction_markets_conditional_matrix",
+      "description": "Cross-asset Conditional Macro 'What-If' probability shifts and correlation-adjusted multi-leg combo baskets across Fed/Rates, Inflation, G10 FX, Commodities, Equities, and Crypto. Returns Law-of-Total-Probability conditioned 5-state central bank ladders, cross-asset triggers, and Fréchet-bounded multi-leg combo edge metrics (with zero raw model secrets).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "description": "Preset scenario slug (e.g. 'us-cpi-fomc', 'us-cpi-cross-asset', 'us-nfp-fomc', 'us-gdp-fomc', 'wti-cpi-fed', 'btc-crypto-equities')."
+          },
+          "scenario_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10,
+            "default": 0,
+            "description": "Fallback 0-based index into returned scenarios if scenario_id is omitted."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_prediction_markets_condition.get"
+    }
+  ]
+}

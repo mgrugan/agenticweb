@@ -1,0 +1,174 @@
+{
+  "name": "com.logimu/shopping-mcp",
+  "title": "Logimu",
+  "description": "Amazon (11 marketplaces) and Walmart US product data: search, prices, stock, history, sellers.",
+  "url": "https://api.logimu.com/mcp",
+  "tools": [
+    {
+      "name": "shopping",
+      "title": "Shopping",
+      "description": "Curated product discovery: a shopping keyword in, a ranked and grouped shortlist out, in under 100 ms. USE WHEN the user asks 'best X', 'find me a Y under $Z', 'what should I buy', or wants a shortlist to choose between. DON'T USE when the product is already identified by ASIN (use product), or when the user wants a filtered dataset rather than a recommendation (use search). RETURNS ranked products grouped either by category or by Budget/Mid-range/Premium price tier (chosen algorithmically, or forced with group), each carrying product_id (the ASIN on Amazon, the numeric item ID on Walmart), pr",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "What to search for, e.g. 'coffee maker'. Literal keywords, not semantic: every term must match, so extra or inferred words only narrow the result set. Query in the marketplace's own language - there is no translation. A bare ASIN returns exactly that product."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "us",
+              "uk",
+              "de",
+              "ca",
+              "au",
+              "fr",
+              "it",
+              "es",
+              "jp",
+              "mx",
+              "br",
+              "walmart"
+            ],
+            "default": "us",
+            "description": "Marketplace to search. Amazon: us, uk, de, ca, au, fr, it, es, jp, mx, br. walmart = Walmart US (United States only). Pick the marketplace matching the user's country or locale when known (a German user -> de, a Canadian user -> ca); default us. Prices are returned in that marketplace's local currency."
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "category",
+              "price",
+              "none"
+            ],
+            "default": "auto",
+            "description": "How to group the shortlist. auto = choose category or price tiers automatically; category = group by product category; price = group into Budget/Mid-range/Premium; none = one flat ranked list."
+          },
+          "min_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum price, in the marketplace's local currency. USE WHEN the user sets a floor ('at least £50', 'nothing cheap')."
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum price, in the marketplace's local currency. USE WHEN the user gives a budget or says cheap/affordable/under X — pass the number here rather than putting the word in q, where it is matched as a literal word in the product title and throws away real results."
+          },
+          "brand": {
+            "type": "string",
+            "description": "Restrict to one exact brand. USE WHEN the user names a brand they want ('Anker charger'); prefer this over putting the brand in q."
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "Only products currently in stock."
+          },
+          "format": {
+            "type": "string",
+            "description": "Books/media only: return only this format - kindle, paperback, hardcover, mass_market, audiobook, audio_cd, board_book, spiral, library_binding or other (comma-separate several). USE WHEN the user wants a specific edition ('LOTR in paperback', 'the audiobook')."
+          },
+          "collapse": {
+            "type": "boolean",
+            "default": true,
+            "description": "true (default): one row per book, its other formats listed in the row's `formats` (each with its own ASIN and price). false: every format as its own row."
+          },
+          "include_unavailable": {
+            "type": "boolean",
+            "default": false,
+            "description": "false (default): only products with a current offer, so the shortlist is buyable. true: also list items that currently have NO offer on the marketplace (Amazon 'Currently unavailable': price null, in_stock false). USE WHEN the user asks about a specific discontinued or sold-out product; otherwise leave it off."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "price",
+              "rating"
+            ],
+            "default": "relevance",
+            "description": "relevance (default) | price (cheapest first) | rating. USE price when the user asks for the cheapest, rating when they ask for the best-reviewed."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Max products to return (default 20)."
+          },
+          "detail": {
+            "type": "boolean",
+            "default": false,
+            "description": "Attach per-product intelligence to every product returned (30-day price and stock change events, full stock history and state, bought-past-month badge, current sellers). Keyed accounts only. 5 credits per query instead of 2."
+          },
+          "other_marketplaces": {
+            "type": "boolean",
+            "default": false,
+            "description": "Every product also lists the same product on the other marketplaces we hold, each with its price, currency, observation date and product_url (also_observed_on + matches, as the product tool returns them). Keyed accounts only. +0.5 credit per query when at least one product lists another marketplace. Not with match=true."
+          },
+          "match": {
+            "type": "boolean",
+            "default": false,
+            "description": "Product matching instead of a shortlist: the same product on each marketplace in marketplaces, every result with match {matched_by, confidence, match_type, pack_ratio}. The shortlist knobs (group, sort, limit, price / stock filters, detail) do not apply."
+          },
+          "upc": {
+            "type": "string",
+            "description": "match=true: the product's barcode (UPC, EAN or GTIN)."
+          },
+          "model": {
+            "type": "string",
+            "description": "match=true: the maker's model or part number."
+          },
+          "size": {
+            "type": "string",
+            "description": "match=true: the input's pack and size, e.g. '28 oz', '12 x 28 oz', '6 pack'; results then carry pack_ratio (6.0 = a 6-pack of it)."
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "match=true: the input's expected price, in the country's currency."
+          },
+          "marketplaces": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "us",
+                "uk",
+                "de",
+                "ca",
+                "au",
+                "fr",
+                "it",
+                "es",
+                "jp",
+                "mx",
+                "br",
+                "walmart",
+                "all"
+              ]
+            },
+            "description": "match=true: where to look. Default all with mode=cache; required with live / auto, where each one searched live adds its search cost."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "cache",
+              "live",
+              "auto"
+            ],
+            "default": "cache",
+            "description": "match=true: cache = stored data and earlier live matches; live = one live search per listed marketplace now (Amazon 1 credit, Walmart 2 each); auto = live only where stored data has no high or medium match. live and auto need an API key."
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.shopping_mcp_shopping.get"
+    }
+  ]
+}

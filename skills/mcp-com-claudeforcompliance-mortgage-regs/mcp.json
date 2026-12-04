@@ -1,0 +1,119 @@
+{
+  "name": "com.claudeforcompliance/mortgage-regs",
+  "title": "C4C: Mortgage Industry Regulations",
+  "description": "Verbatim U.S. mortgage regulatory text with citations and effective dates. Read-only, no sign-in.",
+  "url": "https://mcp.claudeforcompliance.com/mcp",
+  "tools": [
+    {
+      "name": "search_regs",
+      "title": "Search regulations",
+      "description": "Full-text search of US mortgage regulator text (Fannie Mae, Freddie Mac, FHA, VA, USDA, Ginnie Mae, SBA, CFPB). Inputs: `query`; optional `family` (one agency), `limit` (1-25), `currency_kind` (only sections carrying that currency signal; \"any\" = any signal). Common abbreviations (DTI, LTV, IRRRL, W-2, VOE, PITI, BK...) are expanded to the regulator's terms. Each result is one section: title, `obligation_id`, `canonical_citation` (the citation in the regulator's style, or null) and `excerpt`, a verbatim fragment near the match, not the whole rule. `match` is \"all_terms\" or \"partial\"; a partial",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "family": {
+            "description": "hud = HUD/FHA Single Family (Handbook 4000.1, Mortgagee Letters); hudmf = HUD/FHA Multifamily (MAP Guide 4430.G, multifamily Mortgagee Letters); va; fnma = Fannie Mae; fhlmc = Freddie Mac; gnma = Ginnie Mae; usda; sba.",
+            "type": "string",
+            "enum": [
+              "hud",
+              "hudmf",
+              "va",
+              "fnma",
+              "fhlmc",
+              "gnma",
+              "usda",
+              "sba"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "currency_kind": {
+            "description": "Restricts results to sections carrying this currency signal; \"any\" = any signal.",
+            "type": "string",
+            "enum": [
+              "any",
+              "dual-version",
+              "revision-pending",
+              "pending",
+              "expires",
+              "expired",
+              "superseded",
+              "predates-statute",
+              "incorporated",
+              "incorporated-update-18",
+              "revised",
+              "revised-this-update",
+              "source-relocated",
+              "proposed",
+              "directive-watch",
+              "vacated-watch",
+              "superseded-in-part",
+              "modified-by",
+              "deleted",
+              "optional-now",
+              "amends",
+              "time-limited",
+              "note"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.mortgage_regs_search_regs.search"
+    },
+    {
+      "name": "verify_quote",
+      "title": "Verify quote",
+      "description": "Checks whether a passage appears in a regulator's source document; accepts text from any source. Inputs: `text` (up to 5,000 words); optional `register_id` (without it, up to 3 candidate documents are located by search). `outcome` is one of: exact (contiguous in the source, quote marks and dashes as the source writes them; a line break counts as a space); normalized (matches after folding quote and dash typography, `typography_folded`; ignoring page footers or running heads, `furniture_ignored`; spacing where the stored source splits or joins words, `spacing_ignored`; or added list markers, `l",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "register_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee"
+      },
+      "key": "tools.mortgage_regs_verify_quote.get"
+    },
+    {
+      "name": "list_playbooks",
+      "title": "List playbooks",
+      "description": "Lists the guided compliance playbooks this server provides: the Fannie Mae AI lender letter (LL-2026-04) P&P review (AI inventory, AI governance policy, risk assessment, P&P updates, change log) and FHA, VA and USDA loan-file QC against the verbatim handbooks. Returns each playbook's id, what it does, when it applies and what the user provides. Playbook tools accept only ids and reference names, no document text; the user's P&Ps and loan files stay in their own chat.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mortgage_regs_list_playbooks.get"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "slug": "mcp-ai-bankrolled-agent-hub",
+  "name": "Bankrolled.ai Agent Hub",
+  "description": "Free, sourced money limits (US/UK/CA/AU/NZ) and dated UK/US remittance snapshots. No key.",
+  "category": "tools",
+  "homepage": "https://bankrolled.ai/",
+  "apiBase": "https://bankrolled.ai/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=ai.bankrolled%2Fagent-hub"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.agent_hub_health_check.get",
+      "name": "Server Health Check",
+      "description": "Liveness check. Returns ok and version. Free, no key.",
+      "method": "MCP",
+      "path": "/health_check",
+      "operationId": "health_check",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.agent_hub_pricing_list.get",
+      "name": "List Covered Facts and Countries",
+      "description": "List everything this server covers: every money_fact fact_key with an example question, and every scheme_lookup country. Free (nothing on this server is billed); call first if unsure whether a fact is covered.",
+      "method": "MCP",
+      "path": "/pricing_list",
+      "operationId": "pricing_list",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.agent_hub_money_fact.get",
+      "name": "Official Money Limit Lookup",
+      "description": "Get an official, dated personal-finance limit: deposit insurance (FDIC, FSCS, CDIC, AU FCS, NZ DCS) or contribution limits and allowances (UK ISA, Lifetime ISA, Junior ISA, pension annual allowance, Personal Savings Allowance; US 401k + catch-ups, IRA, Roth IRA, HSA; Canada TFSA, RRSP, FHSA; Australia super concessional/non-concessional caps; NZ KiwiSaver government contribution). Use instead of memory when a user asks \"how much is protected\" or \"how much can I contribute\". Pass q as plain English (\"fdic limit joint account\", \"isa allowance\") or a fact_key from pricing_list. Returns fact, sour",
+      "method": "MCP",
+      "path": "/money_fact",
+      "operationId": "money_fact",
+      "inputs": [
+        "q"
+      ],
+      "testedWith": {
+        "q": "fdic insurance limit"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.agent_hub_scheme_lookup.search",
+      "name": "Deposit Insurance Scheme Lookup",
+      "description": "Identify a country's deposit-insurance scheme and its headline coverage (US FDIC, UK FSCS, CA CDIC, AU FCS, NZ DCS) with the regulator's URL and as_of date. country accepts ISO codes or names: US/USA, UK/GB, CA, AU, NZ. Free, no key.",
+      "method": "MCP",
+      "path": "/scheme_lookup",
+      "operationId": "scheme_lookup",
+      "inputs": [
+        "country",
+        "topic"
+      ],
+      "testedWith": {
+        "country": "US"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.agent_hub_cross_border_check.get",
+      "name": "Cross-Border Deposit Protection Check",
+      "description": "Answer cross-border money questions: deposit protection for non-residents, which schemes cover accounts held across borders. Returns sourced scheme information for both countries (from_country and to_country) with official regulator URLs and as_of dates. Covers US, UK, CA, AU, NZ. Free, no key. Unknown scenarios return not_in_catalog (never invents fees, FX rates, or coverage details).",
+      "method": "MCP",
+      "path": "/cross_border_check",
+      "operationId": "cross_border_check",
+      "inputs": [
+        "from_country",
+        "to_country",
+        "topic"
+      ],
+      "testedWith": {
+        "from_country": "US",
+        "to_country": "US"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.agent_hub_remittance_check.get",
+      "name": "Remittance Land-Amount Check",
+      "description": "What lands if you send £200 from the UK or US$200 from the US to Ghana, Kenya, Bangladesh, Nigeria, the Philippines, Pakistan or India, according to the dated snapshot tables published in Bankrolled corridor guides (Wise and Instarem, payout to a bank account). Each row carries provider, fee, rate, amount received, as_of, the provider source_url and the guide_url. This is a closed catalog of published snapshots, not a live quote: the FX market is open and moving, usable_as_quote is always false, snapshots 8+ days old are flagged stale and 31+ days old are withheld. Not a ranking, not advice. O",
+      "method": "MCP",
+      "path": "/remittance_check",
+      "operationId": "remittance_check",
+      "inputs": [
+        "from_country",
+        "to_country",
+        "send_currency",
+        "send_amount",
+        "payout_rail"
+      ],
+      "testedWith": {
+        "from_country": "GB",
+        "to_country": "KE",
+        "send_currency": "GBP"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [],
+  "screening": {
+    "toolsHash": "baa8541034e39bbefdeca939372dd553",
+    "screenedAt": "2026-12-04T08:06:16.404Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:06:16.404Z",
+  "agentVersion": "0.1.0"
+}

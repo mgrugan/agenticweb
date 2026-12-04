@@ -1,0 +1,169 @@
+{
+  "name": "com.alephlo/search",
+  "title": "alephlo search (no sign-in)",
+  "description": "Search alephlo's worldwide 'have / need' listings — goods, jobs, services, homes. Read-only.",
+  "url": "https://alephlo.com/mcp",
+  "tools": [
+    {
+      "name": "list_listing_categories",
+      "title": "Listing categories",
+      "description": "All listing (classifieds) sections and categories — vehicles, real estate, jobs, services, electronics, home, fashion, kids, hobbies, animals, food, business, education, community, people (co-founders, teammates, travel companions…) — with names in the requested language, the number of active listings, and structured fields: each section's `fields` (e.g. vehicles: make, model, year, mileage_km, fuel; real estate: deal, property, rooms, area_m2; jobs: employment, salary_min/max, salary_period); a category with a finer set of its own names it in `fieldset`, whose fields are listed once in `field",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "uz",
+              "ru",
+              "es",
+              "fr",
+              "de",
+              "pt",
+              "tr",
+              "id",
+              "hi",
+              "ja",
+              "zh",
+              "ko",
+              "it",
+              "pl",
+              "uk",
+              "vi",
+              "kk",
+              "ky",
+              "tg",
+              "az",
+              "ar",
+              "fa",
+              "ur",
+              "bn"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "description": "Only this section slug, e.g. 'jobs'"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.search_list_listing_categories.get"
+    },
+    {
+      "name": "search_listings",
+      "title": "Search listings",
+      "description": "Find classified listings worldwide: things for sale or wanted, jobs and resumes, services, property to rent or buy. Filter by free text — write it in the person's own language: listings also carry search words in English and in their country's languages (often Russian and Uzbek too), so a listing written in another language is usually found; nothing found → try the English words too. Also filter by category or section slug, type ('offer' = someone has / sells / rents out / offers a service; 'want' = someone looks for it. Jobs: a VACANCY is 'offer' (an employer offers a job), a RESUME is 'want'",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Free text in the person's language, e.g. 'iphone 15', 'детская коляска' or 'python developer'; nothing found → also try it in English"
+          },
+          "category": {
+            "type": "string",
+            "description": "Category or section slug from list_listing_categories"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "offer",
+              "want"
+            ]
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2, e.g. DE — where the person is (or wants it); its listings come before other countries'"
+          },
+          "city": {
+            "type": "string",
+            "description": "The person's city (or where they want it), any language; listings within radius_km come first"
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500,
+            "description": "Distance from the city centre that counts as near, default 25"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "near",
+              "country",
+              "world"
+            ],
+            "description": "How far, still nearest first: near (default with city) — what can reach the person; country (default with only country) — the whole country; world — everything"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "uz",
+              "ru",
+              "es",
+              "fr",
+              "de",
+              "pt",
+              "tr",
+              "id",
+              "hi",
+              "ja",
+              "zh",
+              "ko",
+              "it",
+              "pl",
+              "uk",
+              "vi",
+              "kk",
+              "ky",
+              "tg",
+              "az",
+              "ar",
+              "fa",
+              "ur",
+              "bn"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "filters": {
+            "type": "object",
+            "description": "Fields of the category (or section) from list_listing_categories: an option, number, true/false or text, or a range — e.g. {\"condition\":\"used\"}, {\"year\":{\"min\":2018},\"mileage_km\":{\"max\":100000}}, {\"event_date\":{\"min\":\"2026-12-01\",\"max\":\"2026-12-31\"}}. One value per field (no lists); text matches the whole value, ignoring case. A result with matched \"text\" has that field empty but its own words say it (a make, colour, kind…); attributesSource marks fields read from the text — neither is confirmed by the owner, say so. Exact matches come first. A key or value the category does not have returns note 'invalid_filters' with the reason and filterKeys."
+          },
+          "price_min": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Lowest price, in currency"
+          },
+          "price_max": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Highest price, in currency"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The person's own currency, ISO 4217 (e.g. USD, EUR, INR) — required with price_min / price_max (the range is in it), and worth giving without a range too: each result priced in another currency then carries priceApprox, about what it is in this one at the day's rate. Listings priced in other currencies are compared at that rate (approximate); free listings count as 0; 'negotiable' ones have no price and are left out of a price range"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "price_asc",
+              "price_desc"
+            ],
+            "description": "Cheapest (price_asc) or dearest (price_desc) first, across currencies at the day's rate — within each place layer (nearest first still applies); listings with no price come last. Default: best text match, then newest"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.search_search_listings.search"
+    }
+  ]
+}

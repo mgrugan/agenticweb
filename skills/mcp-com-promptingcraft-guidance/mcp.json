@@ -1,0 +1,164 @@
+{
+  "name": "com.promptingcraft/guidance",
+  "title": "PromptingCraft Guidance",
+  "description": "Source-backed prompting and coding-agent guidance with provenance and freshness checks.",
+  "url": "https://mcp.promptingcraft.com/mcp",
+  "tools": [
+    {
+      "name": "search_guidance",
+      "title": "Search curated guidance",
+      "description": "List curated guidance records that match a target coding agent, model family, scope and topic. Returns official model guidance, platform documentation and Agent Skills standard records with labels, applicability and the date each source was verified. PromptingCraft.com methodology records are returned only when kind is promptingcraft_methodology and are never official provider guidance. Inputs are fixed categories only. Use get_guidance for the full record.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "target_agent": {
+            "default": "any",
+            "description": "Coding agent the prompt is for.",
+            "type": "string",
+            "enum": [
+              "codex",
+              "claude-code",
+              "cursor",
+              "chatgpt",
+              "any"
+            ]
+          },
+          "model_family": {
+            "default": "any",
+            "description": "Model family the target agent will run, if known. Use other for a family without curated guidance.",
+            "type": "string",
+            "enum": [
+              "openai",
+              "anthropic",
+              "deepseek",
+              "kimi",
+              "other",
+              "any"
+            ]
+          },
+          "scope": {
+            "default": "any",
+            "description": "general: broad provider technique; model_specific: applies only to a named model or interface.",
+            "type": "string",
+            "enum": [
+              "general",
+              "model_specific",
+              "any"
+            ]
+          },
+          "topic": {
+            "description": "Guidance topic.",
+            "type": "string",
+            "enum": [
+              "context-and-structure",
+              "instruction-hierarchy",
+              "untrusted-content",
+              "reasoning",
+              "structured-output",
+              "tool-use",
+              "evaluation",
+              "caching-and-cost",
+              "scope-control",
+              "long-context",
+              "skills-and-plugins",
+              "agent-workflows",
+              "planning-and-modes",
+              "model-selection",
+              "discovery"
+            ]
+          },
+          "kind": {
+            "description": "Record kind. Omit for official guidance, platform documentation and standards.",
+            "type": "string",
+            "enum": [
+              "model_guidance",
+              "platform_documentation",
+              "agent_skills_standard",
+              "promptingcraft_methodology"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of results (1-20).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.guidance_search_guidance.search"
+    },
+    {
+      "name": "check_source_freshness",
+      "title": "Check source freshness",
+      "description": "Fetch one allowlisted official documentation page from the curated registry and compare its normalized text with the verified snapshot. Status is unchanged, updated, unavailable (could not be checked now) or unknown (no snapshot). Results are shared by all callers and cached for up to 15 minutes (1 minute when unavailable); live.cached and checked_at show when the page was actually fetched. When the per-source fetch limit is reached, status is unavailable with reason rate_limited. Publication and update dates are never inferred and are always null. Only registry source ids are accepted; no oth",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "enum": [
+              "claude-code-practices",
+              "claude-code-library",
+              "claude-code-index",
+              "claude-platform-index",
+              "claude-prompting",
+              "codex-prompting",
+              "openai-skill-authoring",
+              "openai-plugin-package",
+              "openai-plugin-skills",
+              "openai-index",
+              "openai-api-index",
+              "codex-index",
+              "openai-plugin-index",
+              "openai-eval-skills",
+              "oai-clear-context",
+              "oai-reasoning",
+              "oai-evaluation",
+              "oai-structured",
+              "oai-tools",
+              "oai-untrusted-data",
+              "oai-cache",
+              "claude-sonnet-scope",
+              "claude-progressive",
+              "claude-tool-descriptions",
+              "claude-evaluations",
+              "claude-code-authoring",
+              "claude-workflow-complexity",
+              "agentskills-index",
+              "agentskills-specification",
+              "agentskills-optimizing-descriptions",
+              "agentskills-evaluating-skills",
+              "cursor-index",
+              "cursor-prompting",
+              "cursor-plan-mode",
+              "cursor-models",
+              "cursor-skills",
+              "cursor-plugins-reference",
+              "deepseek-thinking",
+              "kimi-thinking",
+              "gemini-prompting"
+            ],
+            "description": "Registry source id, as returned in search_guidance or get_guidance results."
+          }
+        },
+        "required": [
+          "source_id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "source_id": "claude-code-practices"
+      },
+      "key": "tools.guidance_check_source_freshness.get"
+    }
+  ]
+}

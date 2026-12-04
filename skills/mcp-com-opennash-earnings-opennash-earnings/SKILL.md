@@ -1,0 +1,13 @@
+# OpenNash Earnings
+
+Earnings results, outlook, KPIs and call transcripts for ~400 US, Asian and European companies.
+
+Hosted MCP server `https://earnings.opennash.com/mcp`, listed in the official MCP registry as `com.opennash.earnings/opennash-earnings`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search** (`tools.opennash_earnings_search.search`): One search across companies, summarised results and call transcripts, for open questions (ChatGPT deep research and connectors use this with fetch). Companies named in the question (by ticker or name) scope the search. Returns up to 20 ids with a title and snippet; pass an id to fetch for the full text. With other MCP clients, prefer search_earnings (themes in results) or search_transcripts (exact words on calls), which take a ticker and return the text directly.
+- **List companies** (`tools.opennash_earnings_list_companies.get`): Find covered companies and their tickers, latest quarter and next expected report date, sorted by name. Filter by query (name, ticker, sector, country or exchange words), sector or country. Pages of 50 by default (up to 200); total and next_offset tell you whether there are more. Unknown sectors or countries return an error that lists the valid ones.
+- **Search transcripts** (`tools.opennash_earnings_search_transcripts.search`): Exact words said on earnings calls (full-text, verbatim): each hit has the speaker, a snippet and a link to the moment, plus the ticker and quarter key for get_transcript. Use it for 'what did the CEO say about X'. Only calls with a published transcript are searched (about 300 quarters); for themes across all companies, use search_earnings. Filler words are ignored; when every word together finds little, hits with any of the words are added.
+- **Search earnings notes** (`tools.opennash_earnings_search_earnings.search`): Themes across companies' summarised results (all ~400 companies, not only those with transcripts): takeaways, outlook statements, management quotes and analyst questions with answers, newest-ranked by relevance. Use it for 'which companies talk about tariffs / AI capex / deposit costs'. Filter by ticker and kind. Filler words are ignored; when every word together finds little, hits with any of the words are added.
+- **List recent results** (`tools.opennash_earnings_list_recent.get`): Quarterly results reported in the last N days (default 14, up to 120), newest first, with the ticker and quarter key for get_quarter. limit 1-100, default 25.

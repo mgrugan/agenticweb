@@ -1,0 +1,159 @@
+{
+  "name": "com.fplcat/fpl-cat",
+  "title": "FPL Cat",
+  "description": "Fantasy Premier League tools: rate a team, captains, player points, fixtures, injuries. No login.",
+  "url": "https://fplcat.com/mcp",
+  "tools": [
+    {
+      "name": "captain_options",
+      "title": "FPL captain picks",
+      "description": "Use this when the user asks who to captain in Fantasy Premier League: 'who should I captain?', 'best captain for GW7?', 'Haaland or Saka for captain?', 'differential captain?'. No team ID needed: without one it gives the best captains in the whole game by the FPL Cat model's predicted points next gameweek, so call it straight away rather than asking. If the user has given their team ID earlier in this conversation, pass it as team to get the best captains from their own squad.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "team": {
+            "description": "The user's FPL team ID: the number after /entry/ in the address of their FPL Points page (fantasy.premierleague.com/entry/1234567/event/6). The whole link works too. Once the user has given it, reuse it for every later question in this conversation; don't ask again.",
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "players": {
+            "description": "Without a team ID: all 15 player names from the user's squad, e.g. read from a screenshot of their Pick Team or Points page, bench included. All 15 are needed: if the screenshot is cropped, ask the user for the rest before calling.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "captain": {
+            "description": "With players only: the user's captain, one of the 15.",
+            "type": "string"
+          },
+          "bank": {
+            "description": "With players only: money in the bank, £m. Default 0.",
+            "type": "number"
+          },
+          "limit": {
+            "description": "How many picks, default 5.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "maxOwnership": {
+            "description": "Only players owned by at most this % of managers (differentials).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.fpl_cat_captain_options.get"
+    },
+    {
+      "name": "find_players",
+      "title": "Find FPL players",
+      "description": "Use this when the user wants Fantasy Premier League players that fit a brief: 'best midfielders under £7m', 'cheap defenders for the next 3 gameweeks', 'differential forwards under 10% owned', 'best Arsenal players', 'replacement for Isak under £8m'. Ranks by the FPL Cat model's predicted points for next gameweek, or by price, form or ownership; horizon adds each player's fixtures for up to 6 gameweeks. Also finds a player by name. Ranking over several gameweeks is in FPL Cat Pro.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "string",
+            "enum": [
+              "GK",
+              "DEF",
+              "MID",
+              "FWD"
+            ]
+          },
+          "minPrice": {
+            "description": "£m",
+            "type": "number"
+          },
+          "maxPrice": {
+            "description": "£m",
+            "type": "number"
+          },
+          "club": {
+            "description": "Club name or short name, e.g. 'Arsenal' or 'ARS'.",
+            "type": "string"
+          },
+          "maxOwnership": {
+            "description": "Only players owned by at most this % of managers.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "horizon": {
+            "description": "Gameweeks of fixtures to show, 1-6. Default 1. The ranking is always next gameweek's.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "sort": {
+            "description": "Default points (the FPL Cat model's).",
+            "type": "string",
+            "enum": [
+              "points",
+              "price",
+              "form",
+              "ownership"
+            ]
+          },
+          "includeDoubtful": {
+            "description": "Include players under 50% to play. Default false.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "name": {
+            "description": "Look a player up by name instead (the other filters are ignored).",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.fpl_cat_find_players.search"
+    },
+    {
+      "name": "best_team",
+      "title": "Best FPL team (Wildcard or Free Hit)",
+      "description": "Use this when the user wants the best Fantasy Premier League squad from scratch: 'best team for £100m', 'wildcard team', 'free hit team for GW7', 'best team for £102.5m'. Gives the FPL Cat model's best 15-man squad with the XI, bench and captain for next gameweek. Default: the £100.0m Wildcard squad (next 6 gameweeks), free. mode 'freehit' (best for next gameweek only) and any other budget are FPL Cat Pro: they need the user to sign in to FPL Cat (the client will ask), and a signed-in user without Pro gets the £100m Wildcard squad instead. Not a squad built from the user's own team.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "mode": {
+            "description": "wildcard (default): best over the next 6 gameweeks. freehit: best for next gameweek only (Pro, needs sign-in).",
+            "type": "string",
+            "enum": [
+              "wildcard",
+              "freehit"
+            ]
+          },
+          "budget": {
+            "description": "£m, default 100. Another budget is Pro (needs sign-in). Free Hit: the user's team value plus bank.",
+            "type": "number",
+            "minimum": 80,
+            "maximum": 120
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fpl_cat_best_team.get"
+    }
+  ]
+}

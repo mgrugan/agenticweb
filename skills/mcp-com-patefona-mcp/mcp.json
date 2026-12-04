@@ -1,0 +1,159 @@
+{
+  "name": "com.patefona/mcp",
+  "title": "Patefona Literary Broadcasting",
+  "description": "24/7 public-domain literary radio, 1948 kinescope TV, Kids 0+ music box & smart-speaker setup.",
+  "url": "https://patefona.com/mcp",
+  "tools": [
+    {
+      "name": "now_playing",
+      "title": "Now Playing on Patefona",
+      "description": "Returns the live track on Radio I (EU or World pre-1926 recordings), Radio II / TV 1948 late-1940s KVN-49 kinescope, and the current deterministic literary broadcast slot (book, author, chapter, quote, remaining seconds).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "eu",
+              "world"
+            ],
+            "description": "Optional stream scope: 'eu' (default full PD+CC rotation) or 'world' (pre-1926 recordings and open-licensed works)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_now_playing.get"
+    },
+    {
+      "name": "list_streams",
+      "title": "List Direct Broadcast Streams",
+      "description": "Lists all direct Icecast MP3, HLS AAC/H.264, and .m3u playlist URLs for Patefona (Radio I Valve/Clean/World-PD, Radio II Cinema 1948 Audio, TV 1948 late-1940s KVN-49 Video) with codecs and LUFS loudness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_list_streams.get"
+    },
+    {
+      "name": "search_archive",
+      "title": "Search Literary Music Archive",
+      "description": "Searches Patefona's admitted recordings and 720 literary book scenes/quotes by author, book title, composer, performer, keyword, decade, or radio programme.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Author, book, song, composer, or theme (e.g. 'Bulgakov', 'jazz', 'Murakami', 'Chaliapin')."
+          },
+          "decade": {
+            "type": "integer",
+            "description": "Optional decade filter, e.g. 1920, 1930, 1960."
+          },
+          "program": {
+            "type": "string",
+            "description": "Optional programme slug (nep, road, fools, march, jazz, kommunal, watched, spooky, murakami, highway, mountain, sheep)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Max results per section (default 10)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "media.mcp_search_archive.search"
+    },
+    {
+      "name": "get_schedule",
+      "title": "Get Broadcast Schedule",
+      "description": "Returns upcoming deterministic literary broadcast slots and programme blocks over the next N hours.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hours": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 24,
+            "description": "Lookahead window in hours (default 3)."
+          },
+          "program": {
+            "type": "string",
+            "description": "Optional programme slug filter."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_get_schedule.get"
+    },
+    {
+      "name": "get_broadcast_receipt",
+      "title": "Get Signed Broadcast Receipt (Bernstein run-receipt/v1)",
+      "description": "Returns Patefona's latest (or date-specific) Ed25519-signed Bernstein `run-receipt/v1` broadcast attestation summary, schedule/as-run reconciliation stats, public JWKS URL, and one-click / MCP verification instructions for `https://mcp.bernstein.run`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Optional broadcast date YYYY-MM-DD (defaults to latest sealed receipt)."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "eu",
+              "world",
+              "kids"
+            ],
+            "description": "Broadcast stream scope: 'eu' (default), 'world' (pre-1926 recordings), or 'kids'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_get_broadcast_receipt.get"
+    },
+    {
+      "name": "verify_day_receipt",
+      "title": "Verify Daily Broadcast Receipt",
+      "description": "Verifies a Patefona daily `run-receipt/v1` Merkle journal, LineageSpine v2 chain, and pinned Ed25519 JWK signature on-box, and returns independent remote verification calls for `https://mcp.bernstein.run`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Optional broadcast date YYYY-MM-DD (defaults to latest sealed receipt)."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "eu",
+              "world",
+              "kids"
+            ],
+            "description": "Broadcast stream scope: 'eu' (default), 'world', or 'kids'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_verify_day_receipt.get"
+    }
+  ]
+}

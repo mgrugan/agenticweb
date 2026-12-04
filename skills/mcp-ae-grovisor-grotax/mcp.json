@@ -1,0 +1,364 @@
+{
+  "name": "ae.grovisor/grotax",
+  "title": "groTAX by Grovisor",
+  "description": "UAE Corporate Tax: CT computation, SBR, penalties, free zone test, TP and health-check.",
+  "url": "https://mcp.grovisor.ae/",
+  "tools": [
+    {
+      "name": "grotax_compute_ct",
+      "title": "groTAX: compute UAE Corporate Tax",
+      "description": "Estimate UAE Corporate Tax using the Grovisor computation (rows A–K): AED 375,000 0% band then 9%, 50% entertainment add-back, interest cap (higher of AED 12m or 30% of adjusted EBITDA), 75% loss relief, Small Business Relief, simplified QFZP and WHT/FTC credits. Only accountingProfit is required; pass revenue to test SBR. Returns a markdown table plus structured rows. Indicative, not tax advice.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "accountingProfit": {
+            "type": "number",
+            "description": "Net profit (or loss, negative) per the financial statements, AED"
+          },
+          "revenue": {
+            "description": "Revenue for the tax period, AED (drives Small Business Relief and audit checks)",
+            "type": "number"
+          },
+          "periodEnd": {
+            "description": "Tax period end date, YYYY-MM-DD (default 2025-12-31)",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "lossesBF": {
+            "description": "Tax losses brought forward, AED",
+            "type": "number"
+          },
+          "entertainment": {
+            "description": "Total client entertainment expense, AED (50% is added back)",
+            "type": "number"
+          },
+          "fines": {
+            "description": "Fines and penalties (non-compensatory), AED",
+            "type": "number"
+          },
+          "donations": {
+            "description": "Donations to non-qualifying bodies, AED",
+            "type": "number"
+          },
+          "exemptIncomeExpenses": {
+            "description": "Expenses relating to exempt income, AED",
+            "type": "number"
+          },
+          "connectedExcess": {
+            "description": "Payments to connected persons above market value, AED",
+            "type": "number"
+          },
+          "otherAddBacks": {
+            "description": "Other non-deductible expenses, AED",
+            "type": "number"
+          },
+          "exemptDividends": {
+            "description": "Exempt dividends from UAE/free zone companies, AED",
+            "type": "number"
+          },
+          "participationIncome": {
+            "description": "Participation exemption income, AED",
+            "type": "number"
+          },
+          "otherDeductions": {
+            "description": "Other allowable deductions, AED",
+            "type": "number"
+          },
+          "netInterest": {
+            "description": "Net interest expense, AED",
+            "type": "number"
+          },
+          "ebitda": {
+            "description": "Tax-EBITDA, AED, for the 30% interest cap. Leave out to have it calculated from taxable income + net interest + depreciation",
+            "type": "number"
+          },
+          "depreciation": {
+            "description": "Depreciation and amortisation, AED (used to calculate tax-EBITDA when ebitda is not given)",
+            "type": "number"
+          },
+          "interestBF": {
+            "description": "Net interest disallowed in earlier periods and carried forward, AED (deducted within this period's cap)",
+            "type": "number"
+          },
+          "dividendsExpensed": {
+            "description": "Dividends or profit distributions booked as expenses, AED (always added back)",
+            "type": "number"
+          },
+          "foreignTaxExpensed": {
+            "description": "Foreign and withholding taxes booked as expenses, AED (added back)",
+            "type": "number"
+          },
+          "ownerDrawings": {
+            "description": "Owner's drawings or salary booked as expenses, AED (added back only when naturalPerson is true)",
+            "type": "number"
+          },
+          "naturalPerson": {
+            "description": "The business is owned by an individual (sole establishment or civil company of a natural person)",
+            "type": "boolean"
+          },
+          "unrealisedGains": {
+            "description": "Net unrealised gain (+) or loss (-) in the accounts, AED (adjusted only when realisationElect is true)",
+            "type": "number"
+          },
+          "realisationElect": {
+            "description": "Elected to tax gains and losses on realisation rather than as booked",
+            "type": "boolean"
+          },
+          "associateShare": {
+            "description": "Equity-accounted share of profit (+) or loss (-) of associates and joint ventures, AED (taken out)",
+            "type": "number"
+          },
+          "connectedPayments": {
+            "description": "Total paid to connected persons in the period, AED (raises the transfer pricing disclosure warning above AED 500,000)",
+            "type": "number"
+          },
+          "wht": {
+            "description": "Withholding tax credit, AED",
+            "type": "number"
+          },
+          "ftc": {
+            "description": "Foreign tax credit, AED",
+            "type": "number"
+          },
+          "sbrElect": {
+            "description": "Elect Small Business Relief if eligible",
+            "type": "boolean"
+          },
+          "revenueExceededBefore": {
+            "description": "Revenue exceeded AED 3m in an earlier CT period (blocks SBR permanently)",
+            "type": "boolean"
+          },
+          "qfzp": {
+            "description": "Treat as a Qualifying Free Zone Person (simplified: 0% on qualifying income)",
+            "type": "boolean"
+          },
+          "qualifyingIncome": {
+            "description": "QFZP qualifying income taxed at 0%, AED",
+            "type": "number"
+          },
+          "mne": {
+            "description": "Member of a multinational group (blocks SBR)",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accountingProfit"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "accountingProfit": 3
+      },
+      "key": "tools.grotax_grotax_compute_ct.get"
+    },
+    {
+      "name": "grotax_list_health_questions",
+      "title": "groTAX: list health-check questions",
+      "description": "List the groTAX health-check questions with their answer keys and allowed values, including which questions only apply after others (dependsOn). Use before grotax_health_check.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.grotax_grotax_list_health_questions.get"
+    },
+    {
+      "name": "grotax_tp_thresholds",
+      "title": "groTAX: transfer pricing documentation check",
+      "description": "Check which UAE transfer pricing documents apply: TP Disclosure Form (related-party transactions > AED 40m with a category > AED 4m, or connected-person payments > AED 0.5m), Local File + Master File (revenue > AED 200m or MNE group).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "revenue": {
+            "description": "Standalone revenue, AED",
+            "type": "number"
+          },
+          "relatedPartyTotal": {
+            "description": "Aggregate related-party transactions in the period, AED",
+            "type": "number"
+          },
+          "relatedPartyLargestCategory": {
+            "description": "Largest single transaction category with related parties, AED (omit if unknown)",
+            "type": "number"
+          },
+          "connectedPersonPayments": {
+            "description": "Total payments/benefits to connected persons (owners, directors, relatives), AED",
+            "type": "number"
+          },
+          "mneGroup": {
+            "description": "Constituent entity of a multinational group",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.grotax_grotax_tp_thresholds.get"
+    },
+    {
+      "name": "grotax_compare_sbr",
+      "title": "groTAX: Small Business Relief, elected vs not",
+      "description": "Compute the same facts with and without Small Business Relief (revenue ≤ AED 3m, periods ending by 31 Dec 2029). Shows tax payable and what carries forward each way: in an SBR year a tax loss and disallowed interest are forfeited. Takes the same inputs as grotax_compute_ct (sbrElect is ignored).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "accountingProfit": {
+            "type": "number",
+            "description": "Net profit (or loss, negative) per the financial statements, AED"
+          },
+          "revenue": {
+            "description": "Revenue for the tax period, AED (drives Small Business Relief and audit checks)",
+            "type": "number"
+          },
+          "periodEnd": {
+            "description": "Tax period end date, YYYY-MM-DD (default 2025-12-31)",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "lossesBF": {
+            "description": "Tax losses brought forward, AED",
+            "type": "number"
+          },
+          "entertainment": {
+            "description": "Total client entertainment expense, AED (50% is added back)",
+            "type": "number"
+          },
+          "fines": {
+            "description": "Fines and penalties (non-compensatory), AED",
+            "type": "number"
+          },
+          "donations": {
+            "description": "Donations to non-qualifying bodies, AED",
+            "type": "number"
+          },
+          "exemptIncomeExpenses": {
+            "description": "Expenses relating to exempt income, AED",
+            "type": "number"
+          },
+          "connectedExcess": {
+            "description": "Payments to connected persons above market value, AED",
+            "type": "number"
+          },
+          "otherAddBacks": {
+            "description": "Other non-deductible expenses, AED",
+            "type": "number"
+          },
+          "exemptDividends": {
+            "description": "Exempt dividends from UAE/free zone companies, AED",
+            "type": "number"
+          },
+          "participationIncome": {
+            "description": "Participation exemption income, AED",
+            "type": "number"
+          },
+          "otherDeductions": {
+            "description": "Other allowable deductions, AED",
+            "type": "number"
+          },
+          "netInterest": {
+            "description": "Net interest expense, AED",
+            "type": "number"
+          },
+          "ebitda": {
+            "description": "Tax-EBITDA, AED, for the 30% interest cap. Leave out to have it calculated from taxable income + net interest + depreciation",
+            "type": "number"
+          },
+          "depreciation": {
+            "description": "Depreciation and amortisation, AED (used to calculate tax-EBITDA when ebitda is not given)",
+            "type": "number"
+          },
+          "interestBF": {
+            "description": "Net interest disallowed in earlier periods and carried forward, AED (deducted within this period's cap)",
+            "type": "number"
+          },
+          "dividendsExpensed": {
+            "description": "Dividends or profit distributions booked as expenses, AED (always added back)",
+            "type": "number"
+          },
+          "foreignTaxExpensed": {
+            "description": "Foreign and withholding taxes booked as expenses, AED (added back)",
+            "type": "number"
+          },
+          "ownerDrawings": {
+            "description": "Owner's drawings or salary booked as expenses, AED (added back only when naturalPerson is true)",
+            "type": "number"
+          },
+          "naturalPerson": {
+            "description": "The business is owned by an individual (sole establishment or civil company of a natural person)",
+            "type": "boolean"
+          },
+          "unrealisedGains": {
+            "description": "Net unrealised gain (+) or loss (-) in the accounts, AED (adjusted only when realisationElect is true)",
+            "type": "number"
+          },
+          "realisationElect": {
+            "description": "Elected to tax gains and losses on realisation rather than as booked",
+            "type": "boolean"
+          },
+          "associateShare": {
+            "description": "Equity-accounted share of profit (+) or loss (-) of associates and joint ventures, AED (taken out)",
+            "type": "number"
+          },
+          "connectedPayments": {
+            "description": "Total paid to connected persons in the period, AED (raises the transfer pricing disclosure warning above AED 500,000)",
+            "type": "number"
+          },
+          "wht": {
+            "description": "Withholding tax credit, AED",
+            "type": "number"
+          },
+          "ftc": {
+            "description": "Foreign tax credit, AED",
+            "type": "number"
+          },
+          "sbrElect": {
+            "description": "Elect Small Business Relief if eligible",
+            "type": "boolean"
+          },
+          "revenueExceededBefore": {
+            "description": "Revenue exceeded AED 3m in an earlier CT period (blocks SBR permanently)",
+            "type": "boolean"
+          },
+          "qfzp": {
+            "description": "Treat as a Qualifying Free Zone Person (simplified: 0% on qualifying income)",
+            "type": "boolean"
+          },
+          "qualifyingIncome": {
+            "description": "QFZP qualifying income taxed at 0%, AED",
+            "type": "number"
+          },
+          "mne": {
+            "description": "Member of a multinational group (blocks SBR)",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accountingProfit"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "accountingProfit": 3
+      },
+      "key": "tools.grotax_grotax_compare_sbr.get"
+    },
+    {
+      "name": "grotax_get_rules",
+      "title": "groTAX: thresholds and sources",
+      "description": "List every rate and threshold groTAX uses, with its legal source and whether it still needs verification (verify: true).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.grotax_grotax_get_rules.get"
+    }
+  ]
+}

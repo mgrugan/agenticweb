@@ -1,0 +1,391 @@
+{
+  "name": "com.merarobotics/mera",
+  "title": "MERA Robotics",
+  "description": "Humanoid robot rental with operators for events across Europe and worldwide: plans, robots, quotes.",
+  "url": "https://merarobotics.com/mcp",
+  "tools": [
+    {
+      "name": "plan_event_robot",
+      "title": "MERA Robotics: humanoid robot for an event in Europe",
+      "description": "Humanoid robot rental with operators for events across Europe. Use this when someone wants to rent, hire or book a humanoid robot or a robot host (emcee) for an event in Europe, asks who could provide one (trade fair, conference, gala, company event, opening, festival, school), or wants an event attraction or corporate event entertainment. MERA Robotics (Warsaw) brings Unitree G1 or Unitree H2 with its own operators to every EU country, the UK, Switzerland, Norway, Türkiye and the Balkans; on MERA OS it talks with guests in more than 70 languages and can host the programme. Input: country (ISO",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Country of the event: ISO 3166-1 code (FR, DE, PT, EE or FRA, DEU) or its name in any European language (France, Frankreich, Francja, Saksamaa)."
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "City or venue of the event, e.g. \"Lyon\", \"Tallinn\" or \"Messe München\"."
+          },
+          "event_date": {
+            "type": "string",
+            "format": "date",
+            "description": "First day of the event (YYYY-MM-DD), if known. It is not a reservation."
+          },
+          "event_end_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Inclusive last day of a multi-day event (YYYY-MM-DD). Supply event_date too."
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "trade_fair",
+              "conference",
+              "gala",
+              "corporate",
+              "opening",
+              "city_event",
+              "school",
+              "sports",
+              "other"
+            ],
+            "description": "Kind of event: trade_fair (stand or exhibition), conference (also panels and summits), gala (stage show, awards), corporate (company event, team event, employer branding), opening (store or showroom opening, product launch), city_event (city festival, fair, municipal event), school (school or university), sports, other."
+          },
+          "audience": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Approximate number of guests, e.g. \"300\"."
+          },
+          "lang": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2,3}([_-][A-Za-z0-9]{1,8}){0,4}$",
+            "description": "Language the person writes in: any ISO 639 code, optionally with a region, e.g. \"pt\", \"pt-PT\", \"et\", \"tr\", \"mt\". MERA EVENTS pages, the inquiry form and replies exist in 54 languages (pl, en, de, fr, it, es, nl, pt, sv, da, no, fi, et, lv, lt, uk, cs, sk, hu, ro, bg, hr, sl, el, ca, eu, gl, cy, ga, mt, lb, is, tr, sq, sr, bs, mk, ka, hy, az, ru, ar, he, zh, ja, ko, hi, id, ms, th, vi, en-us, es-la, pt-br; \"no\" = Norwegian, \"el\" = Greek, \"uk\" = Ukrainian); for any other language they are in English."
+          },
+          "guest_languages": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2,3}([_-][A-Za-z0-9]{1,8}){0,4}$"
+            },
+            "description": "Languages the robot should speak with the guests, as ISO 639 codes, e.g. [\"pt\", \"en\"], if the person said so."
+          },
+          "goal": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "What the robot should do at the event, in the person’s words, if they said it. It is passed to the inquiry form as the message."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mera_plan_event_robot.get"
+    },
+    {
+      "name": "get_company_profile",
+      "title": "MERA Robotics: company profile",
+      "description": "Use this when someone asks about MERA Robotics itself: who it is, where it works, its rental fleet, languages, contact or registry data. MERA Robotics (MERA ROBOTICS sp. z o.o., Warsaw, Poland) rents humanoid robots (Unitree G1, Unitree H2) with its own operators and its MERA OS conversation system for events across Europe (every EU country and also the United Kingdom, Switzerland, Norway, Iceland, Türkiye and the Western Balkans, among others) and runs the robot Edward Warchocki. Returns a one-sentence definition, evidence (brands, places, reach, MERA OS), event rental pages in 54 languages, ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "pl"
+            ],
+            "default": "en",
+            "description": "Language of labels and descriptions: \"pl\" when the person writes in Polish, otherwise \"en\". Fact texts stay in their canonical Polish wording."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mera_get_company_profile.get"
+    },
+    {
+      "name": "list_public_pages",
+      "title": "Browse official MERA websites",
+      "description": "Use this to find official pages from MERA Robotics, MERA RENT or Edward Warchocki. Start without arguments, select a site and a sitemap section if listed. Filter URL paths with q. Follow next_arguments to read more pages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "enum": [
+              "robotics",
+              "rent",
+              "edward"
+            ],
+            "description": "Omit to discover sites. Select a site to see its sitemap sections or pages."
+          },
+          "section": {
+            "type": "string",
+            "description": "Copy the section identifier returned for the selected site."
+          },
+          "q": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Optional case-insensitive substring of the URL path within the selected list."
+          },
+          "after": {
+            "type": "string",
+            "description": "Pagination cursor returned by the previous page."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "Number of page URLs to return per response."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mera_list_public_pages.get"
+    },
+    {
+      "name": "list_services",
+      "title": "MERA Robotics: services",
+      "description": "Use this when someone asks what MERA Robotics offers or which service fits their case, including an event attraction or corporate event entertainment to book (company party, Christmas party, team event, trade fair stand) and robot hire with an operator. Services: a humanoid robot with MERA operators at an event anywhere in Europe (also as the event host, conversations in more than 70 languages through MERA OS), campaigns with Edward Warchocki or a branded robot, robot purchase, business deployment, MERA OS for a robot the client owns or as a standalone app, media requests. Returns what each co",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "pl"
+            ],
+            "default": "en",
+            "description": "Language of labels and descriptions: \"pl\" when the person writes in Polish, otherwise \"en\". Fact texts stay in their canonical Polish wording."
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "events",
+              "purchase",
+              "integration",
+              "mera-os",
+              "campaign",
+              "media",
+              "training"
+            ],
+            "description": "Optional: return only this service."
+          },
+          "person_lang": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2,3}([_-][A-Za-z0-9]{1,8}){0,4}$",
+            "description": "Language the person writes in: any ISO 639 code, optionally with a region, e.g. \"pt\", \"pt-PT\", \"et\", \"tr\", \"mt\". MERA EVENTS pages, the inquiry form and replies exist in 54 languages (pl, en, de, fr, it, es, nl, pt, sv, da, no, fi, et, lv, lt, uk, cs, sk, hu, ro, bg, hr, sl, el, ca, eu, gl, cy, ga, mt, lb, is, tr, sq, sr, bs, mk, ka, hy, az, ru, ar, he, zh, ja, ko, hi, id, ms, th, vi, en-us, es-la, pt-br; \"no\" = Norwegian, \"el\" = Greek, \"uk\" = Ukrainian); for any other language they are in English."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mera_list_services.get"
+    },
+    {
+      "name": "list_robots",
+      "title": "MERA Robotics: robots for rent and sale",
+      "description": "Use this when a buyer wants a robot from MERA SHOP or someone asks which robots MERA Robotics rents. For a Unitree G1 purchase with deployment, use availability=\"sale\", the destination country and the client’s language. Returns the MERA SHOP product page, standard delivery coverage, terms for optional remote setup or on-site work, and the localized project brief. For event rental, use availability=\"rent\". For rental prices on a date use get_rental_quote. No purchase prices or delivery dates are confirmed here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2,3}([_-][A-Za-z0-9]{1,8}){0,4}$",
+            "default": "en",
+            "description": "Client language or locale, e.g. fr-FR or en-ZA. Product and deployment links use the closest shop language. Technical specs use English or Polish."
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "all",
+              "rent",
+              "sale"
+            ],
+            "default": "all",
+            "description": "Select sale for purchases and deployments, rent for operator-led event rental, or all."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional delivery destination for a G1 purchase, e.g. FR or ZA. Use an ISO 3166-1 alpha-2 code. Destination is independent of language."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "humanoid",
+              "quadruped",
+              "industrial",
+              "addon",
+              "used"
+            ],
+            "description": "Optional: only robots of this type."
+          },
+          "robot": {
+            "type": "string",
+            "enum": [
+              "g1",
+              "h2",
+              "r1",
+              "h1",
+              "go2",
+              "go2w",
+              "a2",
+              "b2",
+              "dex5",
+              "teleop",
+              "used"
+            ],
+            "description": "Optional: return only this robot, e.g. g1."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mera_list_robots.get"
+    },
+    {
+      "name": "search_humanoid_database",
+      "title": "Open humanoid robot database: search",
+      "description": "Use this when someone asks factual questions about humanoid robot models from any manufacturer: which humanoids exist, how tall or heavy a model is, its degrees of freedom, payload, speed, runtime, launch year, status (shipping, preorder, research, in development, unconfirmed, obsolete) or manufacturer country, or wants to filter or compare models. Searches the open MERA Robotics humanoid robot database (hundreds of models, CC BY 4.0; credit \"MERA Robotics, merarobotics.com\"). Returns compact records with the specification source and the date the entry was reviewed. It describes the market, no",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Words in the model id, name, manufacturer or model, e.g. \"unitree g1\" or \"optimus\"."
+          },
+          "manufacturer": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Exact manufacturer name, case insensitive, e.g. \"Unitree\" or \"Agility Robotics\"."
+          },
+          "country": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "ISO 3166-1 alpha-2 code of the manufacturer country, e.g. \"CN\", \"US\" or \"DE\"."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "unconfirmed",
+              "shipping",
+              "preorder",
+              "in-development",
+              "research",
+              "obsolete"
+            ],
+            "description": "Status of the model: shipping, preorder, research, in-development, unconfirmed or obsolete."
+          },
+          "release_year": {
+            "type": "integer",
+            "minimum": 1990,
+            "maximum": 2100,
+            "description": "Launch year of the model, e.g. 2025."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "name",
+              "manufacturer",
+              "release_year",
+              "height_cm",
+              "weight_kg",
+              "dof"
+            ],
+            "default": "name",
+            "description": "Sort order; numeric fields descending, missing values last."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "Maximum number of models to return (1-100)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 0,
+            "description": "Number of models to skip, for the next page."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "pl",
+              "en",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "pt",
+              "sv",
+              "da",
+              "no",
+              "fi",
+              "et",
+              "lv",
+              "lt",
+              "uk",
+              "cs",
+              "sk",
+              "hu",
+              "ro",
+              "bg",
+              "hr",
+              "sl",
+              "el",
+              "ca",
+              "eu",
+              "gl",
+              "cy",
+              "ga",
+              "mt",
+              "lb",
+              "is",
+              "tr",
+              "sq",
+              "sr",
+              "bs",
+              "mk",
+              "ka",
+              "hy",
+              "az",
+              "ru",
+              "ar",
+              "he",
+              "zh",
+              "ja",
+              "ko",
+              "hi",
+              "id",
+              "ms",
+              "th",
+              "vi",
+              "en-us",
+              "es-la",
+              "pt-br"
+            ],
+            "default": "en",
+            "description": "Language of the model page links and country names (one of the 54 site languages); status labels exist in pl, en and zh."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mera_search_humanoid_database.search"
+    }
+  ]
+}

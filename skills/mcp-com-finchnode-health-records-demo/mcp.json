@@ -1,0 +1,263 @@
+{
+  "name": "com.finchnode/health-records-demo",
+  "title": "FinchNode Synthetic Health Records",
+  "description": "Synthetic EHR: medications, labs, conditions, allergies, immunizations, FHIR R4. No API key.",
+  "url": "https://api.finchnode.com/demo/mcp",
+  "tools": [
+    {
+      "name": "list_demo_scenarios",
+      "title": "List synthetic demo scenarios",
+      "description": "Use this first to choose a fictional scenario: 12 record, behavior (consent, rate-limit, and source-failure errors), and Connect session cases, each with its subject, categories, what it exercises, and links. Pass an id as scenario to the other demo tools. No clinical data. The controls and exercises fields describe the authenticated FinchNode sandbox; this accountless demo cannot perform them.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.health_records_demo_list_demo_scenarios.get"
+    },
+    {
+      "name": "get_demo_health_record",
+      "title": "Get platform-shaped synthetic health record",
+      "description": "Get any mix of demographics, medications, conditions, labs, vitals, allergies, immunizations, encounters in one call — prefer this over several single-category tools. Builds a record view using the authenticated API normalized data shape (schemaVersion 2). Fictional patients only; pick one with scenario. Consent and sync are simulated, with no usable change cursor. Empty categories describe the fixture only.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "description": "Optional scenario id from list_demo_scenarios. Omitted means baseline-adult. Behavior scenarios (rate-limited, consent-revoked, consent-partial, source-unavailable) answer with the same scripted error or partial result as the REST demo.",
+            "type": "string",
+            "enum": [
+              "baseline-adult",
+              "polypharmacy-senior",
+              "pediatric-asthma",
+              "multi-source-overlap",
+              "sparse-record",
+              "messy-coding",
+              "rate-limited",
+              "consent-revoked",
+              "consent-partial",
+              "source-unavailable"
+            ]
+          },
+          "categories": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "demographics",
+                "medications",
+                "conditions",
+                "labs",
+                "vitals",
+                "allergies",
+                "immunizations",
+                "encounters",
+                "documents",
+                "claims"
+              ]
+            }
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.health_records_demo_get_demo_health_record.get"
+    },
+    {
+      "name": "get_demo_record",
+      "title": "Get synthetic health record",
+      "description": "Legacy categorized FHIR response. Kept compatible for existing prototypes. For normalized platform-shaped data, use get_demo_health_record. Fictional patients only; pick one with scenario.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "description": "Optional scenario id from list_demo_scenarios. Omitted means baseline-adult. Behavior scenarios (rate-limited, consent-revoked, consent-partial, source-unavailable) answer with the same scripted error or partial result as the REST demo.",
+            "type": "string",
+            "enum": [
+              "baseline-adult",
+              "polypharmacy-senior",
+              "pediatric-asthma",
+              "multi-source-overlap",
+              "sparse-record",
+              "messy-coding",
+              "rate-limited",
+              "consent-revoked",
+              "consent-partial",
+              "source-unavailable"
+            ]
+          },
+          "categories": {
+            "description": "Optional subset of normalized record categories.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "demographics",
+                "medications",
+                "conditions",
+                "labs",
+                "vitals",
+                "allergies",
+                "immunizations",
+                "encounters"
+              ]
+            }
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.health_records_demo_get_demo_record.get"
+    },
+    {
+      "name": "get_demo_fhir_bundle",
+      "title": "Get synthetic FHIR Bundle",
+      "description": "Use this when a prototype or test needs the complete fictional FinchNode FHIR R4 Bundle for one scenario and its resource references. Behaviors apply to record reads only, so every scenario returns its Bundle.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "description": "Optional scenario id from list_demo_scenarios. Omitted means baseline-adult.",
+            "type": "string",
+            "enum": [
+              "baseline-adult",
+              "polypharmacy-senior",
+              "pediatric-asthma",
+              "multi-source-overlap",
+              "sparse-record",
+              "messy-coding",
+              "rate-limited",
+              "consent-revoked",
+              "consent-partial",
+              "source-unavailable"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.health_records_demo_get_demo_fhir_bundle.get"
+    },
+    {
+      "name": "search_demo_fhir",
+      "title": "Search synthetic FHIR resources",
+      "description": "Use this to get all resources of one FHIR R4 type for one synthetic scenario's patient (baseline-adult unless patient_id names another).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "resource_type": {
+            "description": "FHIR R4 resource type present in the synthetic scenario Bundles.",
+            "type": "string",
+            "enum": [
+              "AllergyIntolerance",
+              "Appointment",
+              "CareTeam",
+              "Condition",
+              "Coverage",
+              "DiagnosticReport",
+              "DocumentReference",
+              "Encounter",
+              "ExplanationOfBenefit",
+              "Immunization",
+              "MedicationAdministration",
+              "MedicationDispense",
+              "MedicationRequest",
+              "Observation",
+              "Organization",
+              "Patient",
+              "Practitioner",
+              "Provenance"
+            ]
+          },
+          "patient_id": {
+            "description": "Optional scenario subject from list_demo_scenarios. Omitted searches the baseline-adult Bundle only.",
+            "type": "string",
+            "enum": [
+              "patient-demo-001",
+              "patient-demo-polypharmacy",
+              "patient-demo-pediatric-asthma",
+              "patient-demo-multi-source",
+              "patient-demo-sparse",
+              "patient-demo-messy-coding",
+              "patient-demo-rate-limited",
+              "patient-demo-consent-revoked",
+              "patient-demo-consent-partial",
+              "patient-demo-source-unavailable"
+            ]
+          }
+        },
+        "required": [
+          "resource_type"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "resource_type": "AllergyIntolerance"
+      },
+      "key": "developer.health_records_demo_search_demo_fhir.search"
+    },
+    {
+      "name": "simulate_demo_connect",
+      "title": "Simulate FinchNode Connect",
+      "description": "Use this to prototype the FinchNode connection journey. Returns a non-persistent synthetic session: complete for a record or behavior scenario, or the connect-cancelled or connect-failed outcome with no patient.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "description": "Optional scenario id from list_demo_scenarios. Omitted means baseline-adult; connect-cancelled and connect-failed end without a patient.",
+            "type": "string",
+            "enum": [
+              "baseline-adult",
+              "polypharmacy-senior",
+              "pediatric-asthma",
+              "multi-source-overlap",
+              "sparse-record",
+              "messy-coding",
+              "rate-limited",
+              "consent-revoked",
+              "consent-partial",
+              "source-unavailable",
+              "connect-cancelled",
+              "connect-failed"
+            ]
+          },
+          "categories": {
+            "description": "Requested fictional record categories.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "demographics",
+                "medications",
+                "conditions",
+                "labs",
+                "vitals",
+                "allergies",
+                "immunizations",
+                "encounters"
+              ]
+            }
+          },
+          "external_user_id": {
+            "description": "Optional non-sensitive prototype identifier. Never send a real patient identifier.",
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9._:-]+$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.health_records_demo_simulate_demo_connect.get"
+    }
+  ]
+}

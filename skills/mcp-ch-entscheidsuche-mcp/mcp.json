@@ -1,0 +1,560 @@
+{
+  "name": "ch.entscheidsuche/mcp",
+  "title": "Entscheidsuche — Schweizer Gerichtsentscheide",
+  "description": "Suche in Schweizer Gerichtsentscheiden aller Instanzen (Bund, Kantone) in DE/FR/IT.",
+  "url": "https://mcp.entscheidsuche.ch/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search Swiss case law (default)",
+      "description": "Default search for Swiss court decisions and case law on entscheidsuche.ch (Federal Supreme Court BGer/BGE and cantonal courts; German, French, Italian). Use this tool unless you need something specific. Describe the legal question or the facts in natural language, in any language — the search works by meaning (AI embedding search, same as `semantic_search`) and also finds decisions that use different words or are written in another language. Each hit comes with the passage of the decision that best matches the query. The tool switches to exact keyword search (same as `keyword_search`) automat",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "*",
+            "description": "The legal question or facts in natural language (any language), or a case number / citation.",
+            "title": "Query",
+            "type": "string"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Language"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Preferred language (de, fr, it) for the displayed title and abstract. Does NOT filter — use `language_filter` for that."
+          },
+          "size": {
+            "default": 10,
+            "description": "Number of decisions to return (AI search: at most 50).",
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Size",
+            "type": "integer"
+          },
+          "decision_date_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Earliest decision date (YYYY-MM-DD, inclusive).",
+            "title": "Decision Date From"
+          },
+          "decision_date_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Latest decision date (YYYY-MM-DD, inclusive).",
+            "title": "Decision Date To"
+          },
+          "scrape_date_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Earliest date the decision was added to the index (YYYY-MM-DD).",
+            "title": "Scrape Date From"
+          },
+          "scrape_date_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Latest date the decision was added to the index (YYYY-MM-DD).",
+            "title": "Scrape Date To"
+          },
+          "hierarchy": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Restrict to cantons, courts or chambers by hierarchy ID, e.g. ['CH_BGer'] or ['ZH_OG', 'BE']. Several IDs are combined with OR.",
+            "title": "Hierarchy"
+          },
+          "language_filter": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/Language"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only decisions written in these languages, e.g. ['fr'].",
+            "title": "Language Filter"
+          },
+          "include_context": {
+            "default": false,
+            "description": "AI search only: also return, per hit, the larger section of the decision around the matching passage (up to about 6,000 characters each, field `context`).",
+            "title": "Include Context",
+            "type": "boolean"
+          },
+          "sort": {
+            "default": "relevance",
+            "description": "Keyword search only: 'relevance' | 'date' (decision date) | 'scrapedate'. Any value other than 'relevance' switches to keyword search.",
+            "enum": [
+              "relevance",
+              "date",
+              "scrapedate"
+            ],
+            "title": "Sort",
+            "type": "string"
+          },
+          "search_after": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Keyword search only: cursor from `next_cursor` of the previous response.",
+            "title": "Search After"
+          },
+          "include_aggregations": {
+            "default": false,
+            "description": "Keyword search only: include distributions over the results.",
+            "title": "Include Aggregations",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "$defs": {
+          "Language": {
+            "description": "Verfügbare Sprachen der Entscheide.",
+            "enum": [
+              "de",
+              "fr",
+              "it"
+            ],
+            "title": "Language",
+            "type": "string"
+          }
+        },
+        "title": "searchArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_search.search"
+    },
+    {
+      "name": "semantic_search",
+      "title": "AI search by meaning (semantic search)",
+      "description": "AI search by meaning (semantic / embedding search) across Swiss court decisions on entscheidsuche.ch. Best for legal questions, descriptions of facts and concepts: write one or more full sentences instead of keywords, e.g. 'Can a landlord terminate the lease because his daughter wants to move in?'. Works across languages: a German query also finds French and Italian decisions. How it works: the query is compared with the passages of all decisions; the 100 best-matching passages are determined and grouped by decision. Results are ranked by similarity (`score`); `text` contains the best matching",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Legal question or description of the facts in natural language, ideally one or more full sentences. Any language.",
+            "title": "Query",
+            "type": "string"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Language"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Preferred language (de, fr, it) for the displayed title and abstract. Does NOT filter — use `language_filter` for that."
+          },
+          "size": {
+            "default": 10,
+            "description": "Number of decisions to return (1–50).",
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Size",
+            "type": "integer"
+          },
+          "decision_date_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Earliest decision date (YYYY-MM-DD, inclusive).",
+            "title": "Decision Date From"
+          },
+          "decision_date_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Latest decision date (YYYY-MM-DD, inclusive).",
+            "title": "Decision Date To"
+          },
+          "scrape_date_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Earliest date the decision was added to the index (YYYY-MM-DD).",
+            "title": "Scrape Date From"
+          },
+          "scrape_date_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Latest date the decision was added to the index (YYYY-MM-DD).",
+            "title": "Scrape Date To"
+          },
+          "hierarchy": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Restrict to cantons, courts or chambers by hierarchy ID, e.g. ['CH_BGer'] or ['ZH_OG', 'BE']. Several IDs are combined with OR.",
+            "title": "Hierarchy"
+          },
+          "language_filter": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/Language"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only decisions written in these languages, e.g. ['fr'].",
+            "title": "Language Filter"
+          },
+          "include_context": {
+            "default": false,
+            "description": "AI search only: also return, per hit, the larger section of the decision around the matching passage (up to about 6,000 characters each, field `context`).",
+            "title": "Include Context",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "$defs": {
+          "Language": {
+            "description": "Verfügbare Sprachen der Entscheide.",
+            "enum": [
+              "de",
+              "fr",
+              "it"
+            ],
+            "title": "Language",
+            "type": "string"
+          }
+        },
+        "title": "semantic_searchArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.mcp_semantic_search.search"
+    },
+    {
+      "name": "keyword_search",
+      "title": "Keyword search (exact terms)",
+      "description": "Exact keyword (full-text) search across Swiss court decisions on entscheidsuche.ch. Finds decisions that contain the given words. Use it for specific terms, statute articles, names, quoted phrases, complete result lists, sorting by date and pagination. For legal questions in natural language prefer `semantic_search`. Search syntax (Lucene query string): - All terms must occur (default operator AND). - Phrase: \"dringender Eigenbedarf\" (double quotes). - Boolean operators in capitals between terms: AND, OR, NOT. - Wildcards: * and ? — '*' alone matches every decision. - Statute citations work as",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "*",
+            "description": "Search terms. \"...\" for phrases, AND/OR/NOT for Boolean operators, * and ? for wildcards. \"*\" matches everything.",
+            "title": "Query",
+            "type": "string"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Language"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Preferred language (de, fr, it) for the displayed title and abstract. Does NOT filter — use `language_filter` for that."
+          },
+          "sort": {
+            "default": "relevance",
+            "description": "Sort order: 'relevance' (default) | 'date' (decision date, newest first) | 'scrapedate' (date added to the index, newest first).",
+            "enum": [
+              "relevance",
+              "date",
+              "scrapedate"
+            ],
+            "title": "Sort",
+            "type": "string"
+          },
+          "size": {
+            "default": 20,
+            "description": "Results per page (1–100).",
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Size",
+            "type": "integer"
+          },
+          "search_after": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Cursor from `next_cursor` of the previous response.",
+            "title": "Search After"
+          },
+          "decision_date_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Earliest decision date (YYYY-MM-DD, inclusive).",
+            "title": "Decision Date From"
+          },
+          "decision_date_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Latest decision date (YYYY-MM-DD, inclusive).",
+            "title": "Decision Date To"
+          },
+          "scrape_date_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Earliest date the decision was added to the index (YYYY-MM-DD).",
+            "title": "Scrape Date From"
+          },
+          "scrape_date_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Latest date the decision was added to the index (YYYY-MM-DD).",
+            "title": "Scrape Date To"
+          },
+          "hierarchy": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Restrict to cantons, courts or chambers by hierarchy ID, e.g. ['CH_BGer'] or ['ZH_OG', 'BE']. Several IDs are combined with OR.",
+            "title": "Hierarchy"
+          },
+          "language_filter": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/Language"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only decisions written in these languages, e.g. ['fr'].",
+            "title": "Language Filter"
+          },
+          "include_aggregations": {
+            "default": false,
+            "description": "Also return distributions of the results by court, language and date.",
+            "title": "Include Aggregations",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "$defs": {
+          "Language": {
+            "description": "Verfügbare Sprachen der Entscheide.",
+            "enum": [
+              "de",
+              "fr",
+              "it"
+            ],
+            "title": "Language",
+            "type": "string"
+          }
+        },
+        "title": "keyword_searchArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_keyword_search.search"
+    },
+    {
+      "name": "list_hierarchy",
+      "title": "List courts with decision counts",
+      "description": "Returns the hierarchy IDs of Swiss cantons, courts and chambers together with the number of decisions, optionally restricted to the decisions matching a keyword query. Use the IDs in the `hierarchy` filter of the search tools.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "*",
+            "description": "Optional keyword query (same syntax as `keyword_search`).",
+            "title": "Query",
+            "type": "string"
+          },
+          "size": {
+            "default": 1000,
+            "description": "Maximum number of entries.",
+            "maximum": 10000,
+            "minimum": 1,
+            "title": "Size",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "list_hierarchyArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_list_hierarchy.get"
+    },
+    {
+      "name": "list_facets",
+      "title": "Court tree with names (canton / court / chamber)",
+      "description": "Tree of all cantons, courts and chambers with their names in German, French and Italian. The `id` fields can be used in the `hierarchy` filter of the search tools.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "title": "list_facetsArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_list_facets.get"
+    },
+    {
+      "name": "server_info",
+      "title": "Server info",
+      "description": "Version and configured endpoints of this MCP server for Swiss case law.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "title": "server_infoArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_server_info.get"
+    }
+  ]
+}

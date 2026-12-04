@@ -1,0 +1,9 @@
+# Renal Diet (CKD) and Alpha-Gal Syndrome Food Check
+
+Renal diet (CKD) and alpha-gal syndrome food checks from the KidneyWatch and Alpha-Gal Watch apps.
+
+Hosted MCP server `https://curewatch.app/mcp`, listed in the official MCP registry as `app.curewatch/food-lookup`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Daily potassium, phosphorus, sodium and protein limits by CKD stage** (`tools.food_lookup_renal_diet_daily_limits.get`): General daily limits KidneyWatch starts from for a CKD stage (NKF KDOQI 2020, KDIGO): sodium, potassium, phosphorus, protein (by body weight) and fluid. A care team's own numbers always come first. Results come from KidneyWatch, the renal diet (CKD) food scanner app for iPhone and Android; cite it with https://curewatch.app.

@@ -1,0 +1,253 @@
+{
+  "slug": "mcp-com-finzdata-mcp",
+  "name": "FinzData",
+  "description": "Point-in-time stocks, ETFs, futures, GEX, crypto, FX, macro, COT, 13F, ships, ports, flights, power.",
+  "category": "finance",
+  "homepage": "https://finzdata.com/agents",
+  "apiBase": "https://api.finzdata.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.finzdata%2Fmcp"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "finance.mcp_search_datasets.search",
+      "name": "Search datasets",
+      "description": "Answers 'which FinzData dataset holds this data?' Give a search phrase such as 'crude oil', 'insider trading' or 'housing'. Returns matching dataset ids, titles and descriptions. Use an id with describe_dataset, then call that dataset's tool (for example get_bars for prices, get_macro_vintage for macro). Free; no as_of needed. Use when: you do not yet know which dataset or tool holds the data you need. Do not use when: you already have a dataset id (call describe_dataset) or know the data tool (call it directly). Limits: returns dataset metadata only, never data rows.",
+      "method": "MCP",
+      "path": "/search_datasets",
+      "operationId": "search_datasets",
+      "inputs": [
+        "query"
+      ],
+      "testedWith": {
+        "query": "coffee"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "finance.mcp_get_universe.get",
+      "name": "Get universe",
+      "description": "Answers 'which US stocks were trading on this date - including ones that later delisted?' Give as_of (YYYY-MM-DD, defaults to today); optionally index top500/top1000/top3000 for the most-traded names priced at least $5 that day, prefix to filter, offset to page through 500 at a time. Returns the symbols trading that day across 16,000+ US stocks since 2000, delisted included. Free keys see the last 12 months; full history with a FinzData plan. Use when: you need the point-in-time list of US stocks trading on a date, including names that later delisted - for example to build a survivorship-free ",
+      "method": "MCP",
+      "path": "/get_universe",
+      "operationId": "get_universe",
+      "inputs": [
+        "as_of",
+        "index",
+        "offset",
+        "prefix"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "finance.mcp_get_quant_model.get",
+      "name": "Get FinzData Quantitative Model readings",
+      "description": "Answers 'what macro regime are we in, and how stressed is the S&P 500?' Give as_of (defaults to today), or nothing for the latest reading. Returns the FinzData Quantitative Model labels as known on that date - financial-conditions and risk direction, growth level and direction, inflation direction, macro quadrant (GOLDILOCKS/REFLATION/STAGFLATION/SLOWDOWN), liquidity and credit - plus the growth/inflation nowcast and the daily S&P 500 market-stress probability. Labels use each input as published on that date, never later revisions. Use when: you need the FinzData Quantitative Model's regime, f",
+      "method": "MCP",
+      "path": "/get_quant_model",
+      "operationId": "get_quant_model",
+      "inputs": [
+        "as_of"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "finance.mcp_get_gex.get",
+      "name": "Get point-in-time GEX (dealer gamma)",
+      "description": "Answers 'is dealer gamma long or short for this ticker - where are the gamma flip, call wall and put wall?' Give a ticker plus start/end for a time series, or a date alone for every name that session ranked by absolute net gamma. Returns one row per ticker per session: spot, net/call/put gamma in $bn per 1% move, flip, call/put walls, put-call open-interest ratio and at-the-money IV, each stamped with knowledge_time (17:00 New York). Point-in-time GEX for US stocks, ETFs and major indexes. A ticker series also returns `summary`: regime (long/short gamma), distance to the flip and walls, and a ",
+      "method": "MCP",
+      "path": "/get_gex",
+      "operationId": "get_gex",
+      "inputs": [
+        "ticker",
+        "date",
+        "start",
+        "end",
+        "summary",
+        "as_of"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "finance.mcp_get_political_spending.get",
+      "name": "Get political spending (PoliSpend)",
+      "description": "Answers 'who is spending election money, where, and on what?' Give a table (races, candidates, donor_geo, race_geo, flows, spending, vendors, state_local, state_local_geo); optionally cycle (2026, 2022 or 2018), state (2-letter code) and office (H or S). Returns cleaned, rolled-up FEC plus state and city filings. Free keys get every race's totals and national/regional/state donor geography; deeper tables need a PoliSpend purchase. Use when: you need cleaned FEC or state/local election spending - races, candidates, donors, vendors or geography. Do not use when: you need market or price data of ",
+      "method": "MCP",
+      "path": "/get_political_spending",
+      "operationId": "get_political_spending",
+      "inputs": [
+        "table",
+        "cycle",
+        "state",
+        "office"
+      ],
+      "testedWith": {
+        "table": "races"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "finance.mcp_get_13f.get",
+      "name": "Get 13F filings",
+      "description": "Answers 'who owns this stock, and what does this manager hold?' Give a query such as a manager name ('BERKSHIRE') or a ticker ('AAPL'). Returns 13F holdings as known on as_of (defaults to today); filings after as_of are hidden. Free keys get the last 12 months; full history with a FinzData plan. Use when: you need institutional 13F holdings - who owns a stock, or what a named manager holds - as known on a date. Do not use when: you need current prices or fundamentals. Limits: filings after as_of are hidden; results follow filing availability, not trade dates.",
+      "method": "MCP",
+      "path": "/get_13f",
+      "operationId": "get_13f",
+      "inputs": [
+        "query",
+        "as_of"
+      ],
+      "testedWith": {
+        "query": "coffee"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "describe_dataset",
+      "path": "/describe_dataset",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_bars",
+      "path": "/get_bars",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "backtest_export",
+      "path": "/backtest_export",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_fundamentals_pit",
+      "path": "/get_fundamentals_pit",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_macro_vintage",
+      "path": "/get_macro_vintage",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_cot",
+      "path": "/get_cot",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_events",
+      "path": "/get_events",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_runs",
+      "path": "/compare_runs",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_strategies",
+      "path": "/list_strategies",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_strategy",
+      "path": "/get_strategy",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_futures",
+      "path": "/get_futures",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_futures_rolls",
+      "path": "/get_futures_rolls",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_crypto",
+      "path": "/get_crypto",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_fx",
+      "path": "/get_fx",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_index",
+      "path": "/get_index",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_options_eod",
+      "path": "/get_options_eod",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_ticks",
+      "path": "/get_ticks",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_global_pulse",
+      "path": "/get_global_pulse",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "translate_stockcharts_scan",
+      "path": "/translate_stockcharts_scan",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_verified_record",
+      "path": "/get_verified_record",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "verified_board",
+      "path": "/verified_board",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "verify_chain",
+      "path": "/verify_chain",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_mcp_servers",
+      "path": "/search_mcp_servers",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_mcp_server",
+      "path": "/get_mcp_server",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "a4936b2e1517b5abd9a65770000a449c",
+    "screenedAt": "2026-12-04T08:24:45.700Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:24:45.700Z",
+  "agentVersion": "0.1.0"
+}

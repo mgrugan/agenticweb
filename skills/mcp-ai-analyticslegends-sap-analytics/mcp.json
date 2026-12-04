@@ -1,0 +1,271 @@
+{
+  "name": "ai.analyticslegends/sap-analytics",
+  "title": "Analytics Legends — SAP AI & Analytics MCP Server",
+  "description": "SAP AI & analytics market data for agents: SAP firms, day rates, jobs, Joule & BDC news",
+  "url": "https://analyticslegends.ai/mcp",
+  "tools": [
+    {
+      "name": "find_answers",
+      "title": "Find the answer to an SAP AI & analytics problem",
+      "description": "Start here for an SAP AI & analytics PROBLEM, asked in EN, FR or DE (agents in production, Joule value, BW 7.5 cliff, BDC vs Datasphere vs Databricks…). Returns up to 3 tracked challenges: short answer, shipped, announced, next steps, citation_url. Empty = not a tracked challenge; try search_concepts. Public.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "As asked, in EN, FR or DE.",
+            "examples": [
+              "What happens to BW 7.5 after 2027?"
+            ]
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "cio_architect",
+              "consultant",
+              "firm",
+              "recruiter"
+            ],
+            "description": "Reorders matches, never adds one."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "EN",
+              "FR",
+              "DE"
+            ],
+            "description": "Default: language of the question."
+          }
+        },
+        "required": [
+          "question"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "question": "What happens to BW 7.5 after 2027?"
+      },
+      "key": "finance.sap_analytics_find_answers.search"
+    },
+    {
+      "name": "search_firms",
+      "title": "Search the SAP AI & analytics firm directory",
+      "description": "Search SAP AI & analytics service providers (consultancies, Big-4, agencies, SAP partners, platforms). Returns slug, name, HQ, website, claim, sap_signal_band; SAP end-customers are in find_sap_clients. Public.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "All words must match."
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO alpha-2.",
+            "examples": [
+              "DE"
+            ]
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "EMEA",
+              "AMER",
+              "LATAM",
+              "APAC",
+              "AFRICA",
+              "GLOBAL"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "description": "Organisation kind (list_firm_kinds)."
+          },
+          "module": {
+            "type": "string",
+            "description": "SAP module code (list_sap_modules).",
+            "examples": [
+              "DATASPHERE"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.sap_analytics_search_firms.search"
+    },
+    {
+      "name": "count_firms_by",
+      "title": "Count the firm directory by country, region, kind, module or SAP signal",
+      "description": "Count the firm directory by country, region, kind, module or sap_signal_band, with search_firms' filters, instead of paging search_firms to tally. Rows: value, n; the tail folds into '(other)'. Public.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "by": {
+            "type": "string",
+            "enum": [
+              "country",
+              "region",
+              "kind",
+              "module",
+              "sap_signal_band"
+            ],
+            "description": "Which facet to count on."
+          },
+          "query": {
+            "type": "string",
+            "description": "All words must match."
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO alpha-2."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "EMEA",
+              "AMER",
+              "LATAM",
+              "APAC",
+              "AFRICA",
+              "GLOBAL"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "description": "Organisation kind (list_firm_kinds)."
+          },
+          "module": {
+            "type": "string",
+            "description": "SAP module code (list_sap_modules)."
+          }
+        },
+        "required": [
+          "by"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "by": "country"
+      },
+      "key": "finance.sap_analytics_count_firms_by.get"
+    },
+    {
+      "name": "list_firm_kinds",
+      "title": "List firm kinds with live counts",
+      "description": "The organisation kinds of the firm directory with a live count each — the vocabulary of search_firms' `kind`. Public, complete without a key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.sap_analytics_list_firm_kinds.get"
+    },
+    {
+      "name": "list_freelance_platforms",
+      "title": "List the CV/profile platforms a consultant can sign up on",
+      "description": "Platforms where an SAP consultant can create a profile (freelance marketplaces, job boards, expert networks), with signup URL, confidence grade, assessment date. Public, complete without a key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "ISO alpha-2."
+          },
+          "platform_type": {
+            "type": "string",
+            "description": "Live list: _meta.available_platform_types."
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.sap_analytics_list_freelance_platforms.get"
+    },
+    {
+      "name": "find_opportunities",
+      "title": "Search the public SAP AI & analytics contract radar",
+      "description": "Search public SAP AI & analytics postings. Mostly PERMANENT roles: set employment_type for freelance questions. A posting in several cities is one row (`locations`). Public, except the link to the original listing (paid).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "All words must match.",
+            "examples": [
+              "SAC Planning"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "description": "City or place, substring match."
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO alpha-2.",
+            "examples": [
+              "DE"
+            ]
+          },
+          "employment_type": {
+            "type": "string",
+            "enum": [
+              "freelance",
+              "contract",
+              "permanent"
+            ],
+            "description": "Rows that declare none are set aside."
+          },
+          "remote_mode": {
+            "type": "string",
+            "description": "remote, hybrid or onsite; undeclared rows set aside."
+          },
+          "eligibility": {
+            "type": "string",
+            "enum": [
+              "open",
+              "restricted",
+              "unstated"
+            ],
+            "description": "Who may apply to a remote role."
+          },
+          "lang": {
+            "type": "string",
+            "default": "EN",
+            "description": "Title language; not a filter."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.sap_analytics_find_opportunities.search"
+    }
+  ]
+}

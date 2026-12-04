@@ -1,0 +1,300 @@
+{
+  "name": "com.firmtape/spx-options-gamma",
+  "title": "FirmTape - SPX, ES, NQ, RTY gamma levels, 100+ symbols",
+  "description": "SPX, ES, NQ and RTY futures gamma levels (GEX), 1,000+ SPX sessions, plus 100+ ETFs and stocks",
+  "url": "https://mcp.firmtape.com/mcp",
+  "tools": [
+    {
+      "name": "get_market_moving_minutes",
+      "title": "Minutes that moved the tape",
+      "description": "The minutes of one finished SPX session that the tape itself marked as market-moving, with what stood beside each: the scheduled event that owned the minute, the moment two or more public news desks carried an item (timed to the second, labelled by class, never the headline's text), or the honest reading that no headline existed and the dealer book moved on its own. Each minute carries the index move over the next 5 and 15 minutes and the flip at that minute. Use when: 'what moved SPX at 14:25 on 2026-09-10', 'were there news-driven minutes yesterday', 'which afternoon moves had no headline'. ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The session, YYYY-MM-DD (default: the last finished session)"
+          },
+          "tape_only": {
+            "type": "boolean",
+            "description": "Only minutes the tape confirmed (default true; false adds the flashes the tape ignored and the calendar events it did not react to)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.spx_options_gamma_get_market_moving_minutes.get"
+    },
+    {
+      "name": "get_events",
+      "title": "Market calendar",
+      "description": "The scheduled US market events for a window of days, from the same calendar the FirmTape terminal draws: FOMC decisions, press conferences and minutes, CPI, payrolls, PCE, PPI, GDP, retail sales, JOLTS, ISM, the Fed Chair's speeches, the Beige Book, 10/20/30-year Treasury auctions, mega-cap earnings, monthly and quarterly expiration and early closes. Each event carries its minute in ET, a link to its source, and, where the archive has measured it, what usually follows, what the dealer book did, and for the releases the forecast, the prior and the actual print. Use when: 'what is on the calenda",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "First day, YYYY-MM-DD (default today, ET)"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Last day, YYYY-MM-DD (default from + 6 days; at most 31 days)"
+          },
+          "impact": {
+            "type": "string",
+            "enum": [
+              "high",
+              "med",
+              "low"
+            ],
+            "description": "Lowest impact to include (default med: high and medium)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.spx_options_gamma_get_events.get"
+    },
+    {
+      "name": "list_sessions",
+      "title": "List sessions",
+      "description": "List the finished SPX trading sessions in the free FirmTape archive, newest first, with the total count and how far back coverage runs. Every listed day can be fetched with get_session / get_levels and replayed free at FirmTape. Use when: you need to know which days exist, or the size and span of the archive, before asking about one. Not for: any measurement about a day — call get_session with that date instead. Limits: finished sessions only (today's session appears after the close), max 50 days per call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many days to return (default 10, max 50)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.spx_options_gamma_list_sessions.get"
+    },
+    {
+      "name": "get_coverage",
+      "title": "Archive coverage",
+      "description": "What the free FirmTape SPX archive holds: the first and last finished session, how many sessions, and the NYSE trading days in that span that are MISSING from it (weekdays minus US market holidays; early closes count as trading days), optionally inside a from/to window. Use when: 'is 2024-03-15 in the archive', 'how complete is 2023', 'which days are missing' before a study that needs every session. Not for: the newest days themselves (list_sessions) or any measurement (get_session). Limits: the trading calendar covers 2022 to 2026; missing days are reported, never filled in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "examples": [
+              "2024-01-01"
+            ],
+            "description": "First day of the window, YYYY-MM-DD (default: the archive's first session)"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "examples": [
+              "2024-12-31"
+            ],
+            "description": "Last day of the window, YYYY-MM-DD (default: the archive's last session)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.spx_options_gamma_get_coverage.get"
+    },
+    {
+      "name": "screen_sessions",
+      "title": "Screen sessions",
+      "description": "Filter the finished SPX sessions in the FirmTape archive by their closing measurements and count them: regime at the close and at the open, zero-gamma flip crossings, direction and size of the move, net-gamma percentile, 0DTE ATM IV at the open, the calendar event, weekday and year. Returns how many sessions match, two shares over them (closed above the flip, mean absolute move) printed next to the same shares over the whole archive, and the matched days. A matched share close to the archive's share is a base rate, not a pattern. Use when: 'how often did FOMC days close in negative gamma', 'th",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "regime": {
+            "type": "string",
+            "enum": [
+              "pos",
+              "neg"
+            ],
+            "description": "Regime at the close: pos = closed above the zero-gamma flip, neg = below"
+          },
+          "open": {
+            "type": "string",
+            "enum": [
+              "pos",
+              "neg"
+            ],
+            "description": "Regime at the open: pos = opened above the flip, neg = below"
+          },
+          "cross": {
+            "type": "string",
+            "enum": [
+              "0",
+              "1",
+              "2"
+            ],
+            "description": "Flip crossings in the session: 0 = none, 1 = exactly one, 2 = two or more"
+          },
+          "dir": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ],
+            "description": "Direction of the open-to-close move"
+          },
+          "move": {
+            "type": "string",
+            "enum": [
+              "lt05",
+              "gt05",
+              "gt1",
+              "gt2"
+            ],
+            "description": "Size of the open-to-close move: under 0.5%, 0.5% or more, 1% or more, 2% or more"
+          },
+          "gpct": {
+            "type": "string",
+            "enum": [
+              "lt20",
+              "20-50",
+              "50-80",
+              "gt80"
+            ],
+            "description": "Net-gamma percentile at the close: under 20, 20 to 50, 50 to 80, 80 and above"
+          },
+          "iv": {
+            "type": "string",
+            "enum": [
+              "lt10",
+              "10-15",
+              "15-20",
+              "gt20"
+            ],
+            "description": "0DTE ATM implied vol at the open: under 10%, 10-15%, 15-20%, 20% and above"
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "fomc",
+              "cpi",
+              "nfp",
+              "pce",
+              "ppi",
+              "gdp",
+              "retail",
+              "jolts",
+              "ism",
+              "claims",
+              "auctions",
+              "fed",
+              "opex",
+              "vix",
+              "umich",
+              "confidence",
+              "eia",
+              "halts",
+              "housing",
+              "refunding",
+              "rebalances",
+              "none"
+            ],
+            "description": "Event the day carried: fomc (decision days), cpi, nfp (payrolls), pce, ppi, gdp, retail (retail sales), jolts, ism, claims, auctions (Treasury), fed (speeches, Beige Book), opex (expiration), vix (VIX settlement), umich, confidence, eia, halts (halt in a top name), housing (housing and durables), refunding, rebalances (index), none (no event of these kinds)"
+          },
+          "dow": {
+            "type": "string",
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "description": "Day of the week"
+          },
+          "year": {
+            "type": "string",
+            "pattern": "^\\d{4}$",
+            "description": "Calendar year, e.g. 2025; a year outside the archive is dropped"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "oldest",
+              "move",
+              "gpct"
+            ],
+            "description": "Order of the sessions list: newest (default), oldest, move (largest absolute move first), gpct (highest percentile first)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many matched sessions to list (default 20, max 50); the counts always cover every match"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.spx_options_gamma_screen_sessions.get"
+    },
+    {
+      "name": "get_session",
+      "title": "Session summary",
+      "description": "Everything FirmTape measured for ONE finished SPX session: OHLC and VWAP, the zero-gamma flip and how often price crossed it, call/put walls, net-gamma percentile, ATM IV at the open. Use when: you want a whole day in a single call. Not for: the level set alone (get_levels returns the same day, narrower), how the levels moved across days (get_level_history), or gamma by strike (get_gex_profile). ES: pass symbol ES (or MES) for the same day in E-mini prices, the SPX book moved by the day's ES basis. Limits: finished sessions only, one day per call. Measurements only — FirmTape deliberately publ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "examples": [
+              "2026-08-24"
+            ],
+            "description": "A finished trading day, YYYY-MM-DD. Weekends, holidays and days before coverage return an error — call list_sessions to see which days exist."
+          },
+          "symbol": {
+            "type": "string",
+            "examples": [
+              "SPX",
+              "ES",
+              "MES"
+            ],
+            "description": "SPX (default), or ES / MES for the E-mini: the SPX book moved by the day's ES basis (future minus index from put-call parity). A day without a measured basis answers with SPX index levels and says so."
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^M?(ES|NQ)[FGHJKMNQUVXZ]\\d{1,2}$",
+            "examples": [
+              "ESZ26",
+              "ESH27"
+            ],
+            "description": "Optional dated contract for a future symbol. Default is the front contract; in the two weeks before a roll the next one is measured too."
+          }
+        },
+        "required": [
+          "day"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "day": "2026-08-24"
+      },
+      "key": "tools.spx_options_gamma_get_session.get"
+    }
+  ]
+}

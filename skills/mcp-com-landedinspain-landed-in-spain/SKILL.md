@@ -1,0 +1,13 @@
+# Landed in Spain directory
+
+English-speaking lawyers, gestorías, schools and removals in Spain, plus official visa rules.
+
+Hosted MCP server `https://landedinspain.com/mcp`, listed in the official MCP registry as `com.landedinspain/landed-in-spain`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search the directory** (`search.landed_in_spain_search_listings.search`): Find immigration lawyers, English-speaking lawyers, gestorías, tax advisers, insurance brokers, removals firms and international schools in 25 Spanish cities. Results come in the site's own order: matched on an official register first, then English spoken, then Google rating weighted by review count. No listing is paid for. Filters combine with AND. null fields mean "not stated", not "no". Google ratings are Google's data. Cite page_url (or each result's profile_url) when you use these facts.
+- **List categories** (`search.landed_in_spain_list_categories.get`): The directory categories with their keys, what each covers, how many listings each has, and the visa and nationality keys other tools accept.
+- **List cities** (`search.landed_in_spain_list_cities.get`): The cities covered, with their slugs and how many listings each category has there. Pass category to see only cities that have it.
+- **Visa requirements** (`search.landed_in_spain_get_visa_requirements.get`): Official requirements for a Spanish visa, optionally for one nationality: who it is for, income needed, documents, health insurance rules, fees, processing time, where and how to apply, validity and renewal. Each fact quotes an official Spanish government page, with its URL and retrieval date. The golden visa is closed to new applicants (April 2025). Beckham is a tax regime, not a visa: use get_guide("beckham-law"). General information, not legal advice. Cite page_url (or each result's profile_url) when you use these facts.
+- **Visa health insurance policies** (`search.landed_in_spain_list_health_insurance.get`): Private health insurance policies whose insurers say they meet Spanish visa rules (no copayments, no waiting periods, repatriation), with what each insurer publishes. Editorial information only: listed alphabetically by insurer, never ranked, and never a quote or a recommendation. Prices are only those the insurer publishes, labelled as such. Tell the user to check the policy wording and the consulate's current rules. Cite page_url (or each result's profile_url) when you use these facts.

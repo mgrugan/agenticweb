@@ -1,0 +1,216 @@
+{
+  "name": "ai.excessionlabs/site",
+  "title": "Excession Labs: CVE intelligence and security research",
+  "description": "Search CVEs, source software/version evidence, KEV, EPSS and public security research.",
+  "url": "https://excessionlabs.ai/mcp",
+  "tools": [
+    {
+      "name": "search_site",
+      "title": "Search excessionlabs.ai",
+      "description": "Search the public pages and research notes on excessionlabs.ai. Returns titles, URLs and one-line summaries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Words to search for, for example 'security assessment' or 'authorization testing'"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 8,
+            "description": "Maximum number of results to return (1 to 20, default 8)"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.site_search_site.search"
+    },
+    {
+      "name": "how_to_contact",
+      "title": "How to contact Excession Labs",
+      "description": "Return the ways a person can contact Excession Labs: the request form, email, and the request_security_test tool for agents.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.site_how_to_contact.get"
+    },
+    {
+      "name": "cve_search",
+      "title": "Search CVEs and software versions",
+      "description": "Search the hosted Excession Labs CVE database. Choose recent modification, new publication, or known-exploitation priority. Software/version filters match source assertions; they do not evaluate whether an installation is affected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200,
+            "description": "Substring to find in the indexed CVE text, at least three characters"
+          },
+          "vendor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Exact source vendor name, case-insensitive"
+          },
+          "product": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Exact source product name, case-insensitive"
+          },
+          "package": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Exact source package name, case-insensitive"
+          },
+          "ecosystem": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Exact source ecosystem name, case-insensitive"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Literal source version value; version ranges are returned as evidence, not evaluated"
+          },
+          "kev": {
+            "type": "boolean",
+            "description": "True selects CISA KEV members; false selects records known not to be listed"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "priority",
+              "recent",
+              "published"
+            ],
+            "default": "priority",
+            "description": "priority orders known exploitation first; recent orders source modifications; published orders new publication dates"
+          },
+          "published_since": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Inclusive UTC publication date or ISO timestamp, for example 2026-11-01"
+          },
+          "include_unaffected": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include software assertions explicitly marked unaffected or fixed"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Maximum results in this page, from 1 to 50"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 0,
+            "description": "Result offset, up to 10000; use specific filters for broad queries"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.site_cve_search.search"
+    },
+    {
+      "name": "cve_status",
+      "title": "Check CVE collection health",
+      "description": "Read corpus counts, source coverage, collection errors, freshness and saved update checkpoints. A successful bounded query does not imply complete upstream coverage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.site_cve_status.get"
+    },
+    {
+      "name": "cve_sources",
+      "title": "List vulnerability data sources",
+      "description": "Read the hosted source catalog, attribution, update methods and coverage limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.site_cve_sources.get"
+    },
+    {
+      "name": "cve_changes",
+      "title": "Read new and changed CVE records",
+      "description": "Read hosted changes after a saved sequence cursor. Process the page before resuming with next_after. This is a read-only feed; it does not create a notification subscription.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Cursor returned by the preceding page; zero starts at the beginning"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Maximum results in this page, from 1 to 50"
+          },
+          "cve_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "CVE identifier, for example CVE-2024-3094"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Optional source identifier"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.site_cve_changes.get"
+    }
+  ]
+}

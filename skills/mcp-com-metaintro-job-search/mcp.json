@@ -1,0 +1,712 @@
+{
+  "name": "com.metaintro/job-search",
+  "title": "Metaintro Job Search",
+  "description": "Search live jobs, read postings, and look up how employers hire and pay. Free, no sign-in.",
+  "url": "https://www.metaintro.com/api/mcp/public",
+  "tools": [
+    {
+      "name": "search_jobs",
+      "title": "Search jobs",
+      "description": "Search jobs: find live job postings from employer career sites and job boards by role or keywords, place, remote work, employment type and pay. Returns up to 10 job cards a page; each card has fit (every applied filter as met, partial, unknown or not_met, and a verdict of match or near_match), posting (age, freshness, last seen live), an indexed pay amount when there is one (posted only when salary.salarySource is structured, provider, page_text or extracted; otherwise unconfirmed), and the employer's title and summary as source text. coverage says what was searched and whether more pages exis",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 300
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "cursor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "companySlug": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "jobTitle": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "jobCategory": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "locations": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "city": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "country": {
+                          "type": "string"
+                        },
+                        "continent": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "osmId": {
+                          "type": "string"
+                        },
+                        "unstructured": {
+                          "type": "string"
+                        },
+                        "proximity": {
+                          "type": "string",
+                          "enum": [
+                            "primary",
+                            "nearby"
+                          ]
+                        },
+                        "distanceMi": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "coordinates": {
+                          "type": "object",
+                          "properties": {
+                            "lon": {
+                              "type": "number"
+                            },
+                            "lat": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "lon",
+                            "lat"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "remoteOk": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "hybridOk": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "jobTypes": {
+                "anyOf": [
+                  {
+                    "maxItems": 9,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "FULL_TIME",
+                        "PART_TIME",
+                        "INTERNSHIP",
+                        "CONTRACT",
+                        "TEMPORARY",
+                        "FREELANCE",
+                        "APPRENTICESHIP",
+                        "PHD",
+                        "OTHER"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "salaryListedOnly": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "minSalary": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "currency": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 5
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "postedOn": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 10
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "searchPhrases": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 500
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "titleContains": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 500
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "titleExcludes": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "strictTitleMatch": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "titleIncludePhrases": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "titleExcludePhrases": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fundingStage": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "industry": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "locale": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "commuteRadiusMiles": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "purpose": {
+            "type": "string",
+            "const": "similar_jobs"
+          },
+          "fallbackToVisitorPlace": {
+            "type": "boolean",
+            "description": "When the query names no place and the search is not remote, search the signed-in person's saved country, or the country of an anonymous visitor's IP address."
+          },
+          "variants": {
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 300
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\s{0,2}$"
+                }
+              ]
+            },
+            "description": "Up to 4 more wordings of the same search, such as other job titles for the same work. They run at the same time as query, with the same filters, radius, limit and page, and each counts as one search toward the search limit. Results come back in variants, one entry per wording, leaving out jobs already listed above them; repeatedJobIds names those. Use this instead of separate searches for alternative titles."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.job_search_search_jobs.search"
+    },
+    {
+      "name": "get_market_insights",
+      "title": "Read the job market for a search",
+      "description": "Summarize the job market for a role and place: a short explanation that gives the number of matching postings when a count is available and, when enough postings carry them, the median listed pay, the largest work arrangement and the top requested skills. groundedMetricKeys lists which of these figures the explanation contains; any figure it does not list is unavailable for this search. interpretation shows how the query was read. Takes a query and the same filters as the job search. Use it for market size and pay, not for the jobs themselves; get_local_demand fits when the person has no role ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 300
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "companySlug": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "jobTitle": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "jobCategory": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "locations": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "city": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "country": {
+                          "type": "string"
+                        },
+                        "continent": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "osmId": {
+                          "type": "string"
+                        },
+                        "unstructured": {
+                          "type": "string"
+                        },
+                        "proximity": {
+                          "type": "string",
+                          "enum": [
+                            "primary",
+                            "nearby"
+                          ]
+                        },
+                        "distanceMi": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "coordinates": {
+                          "type": "object",
+                          "properties": {
+                            "lon": {
+                              "type": "number"
+                            },
+                            "lat": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "lon",
+                            "lat"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "remoteOk": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "hybridOk": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "jobTypes": {
+                "anyOf": [
+                  {
+                    "maxItems": 9,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "FULL_TIME",
+                        "PART_TIME",
+                        "INTERNSHIP",
+                        "CONTRACT",
+                        "TEMPORARY",
+                        "FREELANCE",
+                        "APPRENTICESHIP",
+                        "PHD",
+                        "OTHER"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "salaryListedOnly": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "minSalary": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "currency": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 5
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "postedOn": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 10
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "searchPhrases": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 500
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "titleContains": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 500
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "titleExcludes": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "strictTitleMatch": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "titleIncludePhrases": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "titleExcludePhrases": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fundingStage": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "industry": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "locale": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "commuteRadiusMiles": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "fallbackToVisitorPlace": {
+            "type": "boolean",
+            "description": "When the query names no place and the search is not remote, search the signed-in person's saved country, or the country of an anonymous visitor's IP address."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.job_search_get_market_insights.get"
+    },
+    {
+      "name": "get_local_demand",
+      "title": "Read local job demand",
+      "description": "Read which kinds of roles are hiring most in a place (city, region or country): open postings by role category, with total open postings, employers and sectors. When the place has too few role types it widens to the region, the country or worldwide; scope and locationLabel say which area the numbers cover. Counts are postings, not hires. Use it when the person does not yet know what to look for; use search_jobs once they have a role in mind and get_market_insights for one role's pay and size.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.job_search_get_local_demand.get"
+    }
+  ]
+}

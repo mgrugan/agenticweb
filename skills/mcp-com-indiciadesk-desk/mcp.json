@@ -1,0 +1,162 @@
+{
+  "name": "com.indiciadesk/desk",
+  "title": "INDICIA DESK",
+  "description": "BTC/ETH options research: tested hypotheses, max pain track record, gamma regime, trade journal.",
+  "url": "https://mcp.indiciadesk.com/mcp",
+  "tools": [
+    {
+      "name": "hypothesis_ledger",
+      "title": "Tested market hypotheses (confirmed and rejected)",
+      "description": "Search INDICIA DESK's public registry of BTC/ETH market beliefs tested on its own data, including the rejected ones. Use when someone asks whether a popular crypto trading belief holds, e.g. \"does max pain attract price?\", \"do whales lead the move?\", \"is selling volatility after a fear spike profitable?\". Returns verdict status and a plain-language teaser; exact thresholds are not public.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keywords, e.g. \"max pain\", \"whales\", \"skew\", \"funding\"."
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "rejected",
+              "conditional",
+              "in_progress",
+              "queued",
+              "superseded"
+            ],
+            "description": "Filter by verdict group."
+          },
+          "asset": {
+            "type": "string",
+            "enum": [
+              "BTC",
+              "ETH"
+            ],
+            "description": "Underlying asset."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.desk_hypothesis_ledger.get"
+    },
+    {
+      "name": "market_state",
+      "title": "BTC/ETH options market state with history context",
+      "description": "Current dealer gamma regime (positive = hedging dampens moves, negative = amplifies), zero-gamma flip, call/put walls, DVOL and its 1-year rank, implied-minus-realized volatility, IV term structure and the INDICIA Fear & Greed index, with how long the regime has lasted in our daily archive. Descriptive context, not a direction call. Data refreshes about every 2 hours; the result carries as_of.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string",
+            "enum": [
+              "BTC",
+              "ETH"
+            ],
+            "description": "Underlying asset."
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "asset": "BTC"
+      },
+      "key": "tools.desk_market_state.get"
+    },
+    {
+      "name": "expiry_record",
+      "title": "Max pain and corridor track record per expiry",
+      "description": "How often BTC/ETH Deribit options settled at max pain, inside the market-maker breakeven corridor, and whether OI walls held, over hundreds of expiries — plus the most recent settled expiries (Deribit and Bybit max pain side by side) and the current max pain of upcoming expiries. Use for \"will price pin to max pain on Friday?\" type questions: it answers with the historical hit rate, not a prediction.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string",
+            "enum": [
+              "BTC",
+              "ETH"
+            ],
+            "description": "Underlying asset."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "asset": "BTC",
+        "limit": 3
+      },
+      "key": "tools.desk_expiry_record.get"
+    },
+    {
+      "name": "decision_journal",
+      "title": "Proving Ground: closed trades, wins and losses",
+      "description": "INDICIA DESK's decision journal: options strategies tracked at real Deribit bid/ask prices (paper account), with every closed trade, wins and losses. Returns per-strategy trade counts, win rate and average result, and the latest closed trades. Use to show how rule-based options strategies actually performed. Live entry signals and exact structures are not available here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "strategy": {
+            "type": "string",
+            "description": "Part of a strategy name, e.g. \"Skew\", \"Fear Spike\". Omit to list all."
+          },
+          "asset": {
+            "type": "string",
+            "enum": [
+              "BTC",
+              "ETH"
+            ],
+            "description": "Underlying asset."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.desk_decision_journal.get"
+    },
+    {
+      "name": "about_indicia",
+      "title": "About INDICIA DESK and this server",
+      "description": "What INDICIA DESK is, what each tool returns, data freshness, what is deliberately not available here, plans, and the services (morning letter, idea check, channel audit, Whale Watch).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.desk_about_indicia.get"
+    }
+  ]
+}

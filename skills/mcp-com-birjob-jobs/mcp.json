@@ -1,0 +1,210 @@
+{
+  "name": "com.birjob/jobs",
+  "title": "BirJob",
+  "description": "Azerbaijan's job market in one search: jobs from about 90 sites, each listed once, on birjob.com",
+  "url": "https://www.birjob.com/mcp",
+  "tools": [
+    {
+      "name": "search_jobs",
+      "title": "Search jobs on BirJob",
+      "description": "Search the open job vacancies of Azerbaijan's job market on BirJob (birjob.com), which gathers about 90 Azerbaijani job sites and employers' career pages into one index, each job listed once; it also lists Uzbekistan, Kazakhstan, Turkey, Georgia and Kyrgyzstan. Use this when the user asks for jobs or vacancies (vakansiya, iş, вакансии) by role, skill, place, employer, pay or date. Returns 10 jobs a page by default (page_size up to 25): title, company, place, work format, employment type, seniority, salary as numbers and currency, dates, a short snippet and each job's birjob.com URL. query is m",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "What the user is looking for, in their words: a job title, skills or a sentence about their work (\"python\", \"mühasib\", \"accountant\", \"I build production LLM systems with Python and Azure\"). Matched by meaning in the title, company and description, across Azerbaijani, English and Russian (mühasib = accountant = бухгалтер; LLM finds AI and ML roles); jobs whose title fits best come first. Azerbaijani letters are optional. Put the place, country, category, company, work format, job type, seniority and pay in their own fields. Leave out to browse.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "city": {
+            "description": "A city or district of Azerbaijan, in Azerbaijani, English or Russian spelling: \"Bakı\" / \"Baku\" / \"Баку\", \"Gəncə\" / \"Ganja\" / \"Гянджа\", \"Sumqayıt\" / \"Sumgait\" / \"Сумгаит\", \"Şəki\" / \"Shaki\" / \"Шеки\". Leave out for the whole country.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "country": {
+            "description": "Which board to search: AZ (Azerbaijan, the default), UZ (Uzbekistan), KZ (Kazakhstan), TR (Turkey), GE (Georgia) or KG (Kyrgyzstan). city applies to AZ only.",
+            "type": "string",
+            "enum": [
+              "AZ",
+              "UZ",
+              "KZ",
+              "TR",
+              "GE",
+              "KG"
+            ]
+          },
+          "category": {
+            "description": "A field of work: it (IT / Texnologiya), proqram-tertibati (Proqram Tərtibatı), data-analitika (Data və Analitika), maliyye (Maliyyə / Mühasibat), satis (Satış / Marketing), huquq (Hüquq), muhendislik (Mühəndislik), bank (Bank / Sığorta), insan-resurslari (İnsan Resursları), tibb (Tibb / Səhiyyə), aqro-kend-teserrufat (Aqro / Kənd Təsərrüfatı), neft-qaz (Neft-Qaz), suni-intellekt (Süni İntellekt / AI).",
+            "type": "string",
+            "enum": [
+              "it",
+              "proqram-tertibati",
+              "data-analitika",
+              "maliyye",
+              "satis",
+              "huquq",
+              "muhendislik",
+              "bank",
+              "insan-resurslari",
+              "tibb",
+              "aqro-kend-teserrufat",
+              "neft-qaz",
+              "suni-intellekt"
+            ]
+          },
+          "remote": {
+            "description": "Work format. exclude (the default, as on birjob.com): every job except remote ones. only: remote jobs only. any: every job. onsite or hybrid: jobs that say so. Always within the chosen country.",
+            "type": "string",
+            "enum": [
+              "exclude",
+              "only",
+              "any",
+              "onsite",
+              "hybrid"
+            ]
+          },
+          "work_format": {
+            "description": "remote (uzaqdan, удалённо), hybrid (hibrid, гибрид) or onsite (ofisdə, в офисе): the same as remote=only, hybrid or onsite. Send this or remote, not both.",
+            "type": "string",
+            "enum": [
+              "remote",
+              "hybrid",
+              "onsite"
+            ]
+          },
+          "employment_type": {
+            "description": "Keep only jobs that state one of these types: full_time (tam ştat, полная занятость), part_time (yarım ştat, частичная занятость), contract (müqavilə, контракт), internship (təcrübə, стажировка), temporary (müvəqqəti, временная). A job that states no type is left out.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "full_time",
+                "part_time",
+                "contract",
+                "internship",
+                "temporary"
+              ]
+            }
+          },
+          "exclude_employment_type": {
+            "description": "Leave out jobs that state one of these types, e.g. [\"internship\"]. A job that states no type stays.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "full_time",
+                "part_time",
+                "contract",
+                "internship",
+                "temporary"
+              ]
+            }
+          },
+          "seniority": {
+            "description": "Keep only jobs whose stated career level is one of these: intern (təcrübəçi, стажёр), junior (kiçik mütəxəssis, младший), mid (orta, средний), senior (böyük mütəxəssis, старший), lead (rəhbər, ведущий), exec (top menecer, руководитель). Most postings state none, so this narrows a lot.",
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "intern",
+                "junior",
+                "mid",
+                "senior",
+                "lead",
+                "exec"
+              ]
+            }
+          },
+          "salary_min": {
+            "description": "Lowest monthly pay. Keeps only jobs that state a salary at least this high, in salary_currency (default AZN on the Azerbaijan board). Nothing is converted between currencies.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000
+          },
+          "salary_currency": {
+            "description": "ISO currency of salary_min. Alone, keeps only jobs that state pay in this currency. Required for salary_min outside Azerbaijan.",
+            "type": "string",
+            "enum": [
+              "AZN",
+              "USD",
+              "EUR",
+              "GBP",
+              "RUB",
+              "TRY",
+              "GEL",
+              "KZT",
+              "UZS",
+              "KGS"
+            ]
+          },
+          "company": {
+            "description": "One employer's jobs: its birjob.com company page URL or slug (from list_companies or a job's company_url), or its name.",
+            "type": "string",
+            "maxLength": 300
+          },
+          "posted_within_days": {
+            "description": "Only jobs posted in the last this many days, 1 to 30.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "sort": {
+            "description": "relevance (the default with a query): best match first. newest (the default without a query): newest first. salary: highest stated monthly pay first (in manat, or in salary_currency when given), jobs without a salary last.",
+            "type": "string",
+            "enum": [
+              "relevance",
+              "newest",
+              "salary"
+            ]
+          },
+          "page": {
+            "description": "Result page, 1 to 20 (default 1), 10 results a page. Past page 20, send the user to search_url.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "page_size": {
+            "description": "Results a page, 1 to 25 (default 10). Keep the same page_size while paging.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "search.jobs_search_jobs.search"
+    },
+    {
+      "name": "list_companies",
+      "title": "Find employers on BirJob",
+      "description": "Find employers on BirJob by name, with how many open jobs each has and the URL of its birjob.com company page. Use this when the user names or asks about an employer (şirkət, company, компания), or wants the biggest hirers: without a query it lists the employers with the most open jobs in Azerbaijan. Do not use for the jobs themselves: pass the company's url to search_jobs as company.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "Part of the company name: \"Kapital\", \"PASHA\", \"Azercell\", \"SOCAR\". Leave out for the employers with the most open jobs in Azerbaijan.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "page": {
+            "description": "Result page, 1 to 20 (default 1), 10 results a page. Past page 20, send the user to search_url.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.jobs_list_companies.get"
+    }
+  ]
+}

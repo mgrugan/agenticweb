@@ -1,0 +1,149 @@
+{
+  "name": "com.operatornest/tools",
+  "title": "OperatorNest tools",
+  "description": "Calculate API and subscription costs, meeting time zones, recurring schedules and cron matches.",
+  "url": "https://operatornest.com/mcp",
+  "tools": [
+    {
+      "name": "ai_subscription_stack_cost",
+      "title": "AI subscription stack cost",
+      "description": "Total selected AI chat and coding subscriptions in USD and identify overlapping capabilities. Use to review a subscription stack; use ai_api_cost for API token charges. Select unique planIds from the schema enum; [] returns zero totals and no plans. Returns monthly and annual totals, selected plans, capability groups and dated official sources. Annual totals use published annual billing or twelve monthly charges; taxes, regional differences and promotions are excluded. Bundled rates are dated estimates, without live billing lookup or subscription changes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "planIds": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 18,
+            "uniqueItems": true,
+            "description": "Unique subscription IDs from the enum. An empty list returns zero totals and no selected plans.",
+            "examples": [
+              [
+                "chatgpt-plus",
+                "claude-pro"
+              ],
+              []
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "chatgpt-go",
+                "chatgpt-plus",
+                "chatgpt-pro",
+                "claude-pro",
+                "claude-max-5x",
+                "claude-max-20x",
+                "google-ai-pro",
+                "google-ai-ultra-5x",
+                "google-ai-ultra-20x",
+                "supergrok",
+                "supergrok-plus",
+                "perplexity-pro",
+                "perplexity-max",
+                "microsoft-365-premium",
+                "mistral-pro",
+                "manus-pro",
+                "genspark-plus",
+                "cursor-pro"
+              ],
+              "description": "ID of a plan in the bundled subscription catalog."
+            }
+          }
+        },
+        "required": [
+          "planIds"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "planIds": [
+          "chatgpt-plus",
+          "claude-pro"
+        ]
+      },
+      "key": "developer.tools_ai_subscription_stack_cost.get"
+    },
+    {
+      "name": "cron_next_runs",
+      "title": "Cron next runs",
+      "description": "Preview up to 10 cron matches strictly after a supplied UTC instant, within a 366-day search. Use to check existing scheduler syntax; use recurring_schedule to draft task recurrence calendars or meeting_time_zones for participant overlap. Returns UTC starts, local labels, normalized inputs and a dated syntax source; fewer matches or [] means the search window ended. Supports numeric stars, lists, ranges, steps and weekday names in the selected dialect; rejects L, W, # and named months. cloudflare requires UTC; other zones follow runtime daylight saving transitions. No schedule is installed or ",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expression": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S",
+            "description": "Cron fields in the selected dialect: five for github/cloudflare, six or seven for quartz, six for aws (optional cron(...) wrapper). Supports *, lists, ranges, steps and weekday names; rejects L, W, # and named months. Quartz/aws require ? in exactly one day field.",
+            "examples": [
+              "0 9 * * 1-5"
+            ]
+          },
+          "dialect": {
+            "type": "string",
+            "enum": [
+              "github",
+              "cloudflare",
+              "quartz",
+              "aws"
+            ],
+            "description": "Scheduler syntax and weekday numbering. github uses 0 or 7 for Sunday and 1–6 for Monday–Saturday; the others use 1–7 for Sunday–Saturday.",
+            "examples": [
+              "github"
+            ]
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S",
+            "description": "IANA time zone for matching local cron fields. cloudflare requires UTC. Daylight saving transitions follow the runtime time-zone database.",
+            "examples": [
+              "UTC",
+              "America/New_York"
+            ]
+          },
+          "after": {
+            "type": "string",
+            "format": "date-time",
+            "minLength": 20,
+            "maxLength": 24,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$",
+            "description": "UTC ISO instant from 2000 through 2100; matches are strictly after this instant. Only Z offsets are accepted.",
+            "examples": [
+              "2026-10-02T00:00:00Z"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Maximum matches to return. The list may be shorter or empty if no further matches occur within the 366-day search.",
+            "examples": [
+              3
+            ]
+          }
+        },
+        "required": [
+          "expression",
+          "dialect",
+          "zone",
+          "after",
+          "count"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "expression": "0 9 * * 1-5",
+        "dialect": "github",
+        "zone": "UTC",
+        "after": "2026-10-02T00:00:00Z",
+        "count": 3
+      },
+      "key": "developer.tools_cron_next_runs.get"
+    }
+  ]
+}

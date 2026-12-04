@@ -1,0 +1,348 @@
+{
+  "name": "com.ncstatutes/ncgs",
+  "title": "NC General Statutes",
+  "description": "NC statutes, session laws, Constitution, court rules and agency rules: search, read, see changes.",
+  "url": "https://mcp.ncstatutes.com/mcp",
+  "tools": [
+    {
+      "name": "search_statutes",
+      "title": "Search North Carolina (NC) statutes by topic or keyword",
+      "description": "Search North Carolina (NC) statutes by topic, keyword or phrase. Use this when you know the SUBJECT but not the citation — \"what's the NC law about leaving a dog in a hot car\", \"failure to appear penalty\", \"when can I expunge a misdemeanor\". If you already have a citation, use get_statute instead. Returns ranked sections with highlighted fragments showing why each matched, not full text: pick the one you want and call get_statute for it. Supports quoted \"exact phrases\", -excluded terms and `or`. `match_mode` says how the query was read: \"all_terms\" (every word), \"all_terms_with_synonyms\" (ever",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Topic, keyword or phrase. Supports quoted \"exact phrases\", -excluded terms and `or`. Court shorthand (FTA, DWLR, PJC) is expanded for you.",
+            "examples": [
+              "dog fighting",
+              "failure to appear penalty",
+              "\"breaking or entering\""
+            ],
+            "type": "string"
+          },
+          "chapter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only sections in this General Statutes chapter.",
+            "examples": [
+              "14",
+              "15A"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of sections to return (1-25).",
+            "type": "integer"
+          },
+          "include_repealed": {
+            "default": false,
+            "description": "Also return repealed sections. Off by default, so results are law in force.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "dog fighting",
+        "limit": 3
+      },
+      "key": "search.ncgs_search_statutes.search"
+    },
+    {
+      "name": "get_statute",
+      "title": "Read a North Carolina (NC) General Statutes section",
+      "description": "Full text of one North Carolina (NC) General Statutes section, by citation. Use for \"what does G.S. 14-72.1 say\". Accepts any spelling — \"14-72.1\", \"G.S. 14-72.1\", \"§ 14-72.1\". Returns catchline, body, history note, and when it was first enacted and last amended. `as_of` gives the text observed on a past date; `pending` lists variants enacted but not yet effective. Carries `codified_through`, `session_laws_through` and a `legislation_note` naming any enacted act that touches this section outside the codified text. An uncodified override (\"Notwithstanding G.S. ...\") is never codified, so it is ",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "citation": {
+            "description": "One NC General Statutes SECTION, or one rule of the Rules of Evidence or Civil Procedure (\"8C-1, Rule 104\", \"N.C. R. Civ. P. 12\"). Any spelling works; subsections do not — ask for 20-141, not 20-141(j1), and 1A-1, Rule 12, not Rule 12(b)(6).",
+            "examples": [
+              "14-72.1",
+              "G.S. 14-72.1",
+              "§ 14-72.1",
+              "15A-145.5",
+              "8C-1, Rule 104"
+            ],
+            "type": "string"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A date (YYYY-MM-DD): the text this database recorded as in force at the end of that day, instead of today's. Records begin with the first ingest run.",
+            "examples": [
+              "2026-01-01"
+            ]
+          },
+          "pending": {
+            "default": false,
+            "description": "True lists every variant of the section, including text enacted with a future effective date, each marked in_force_today.",
+            "type": "boolean"
+          },
+          "max_chars": {
+            "default": 12000,
+            "description": "Cut the body at this many characters (default 12000). A cut is flagged `truncated`, with the length to retry with.",
+            "type": "integer"
+          },
+          "include_definitions": {
+            "default": false,
+            "description": "Also list the statutory definitions that govern this section and whose terms appear in its text (e.g. \"impairing substance\" in 20-138.1, defined in 20-4.01 for all of Chapter 20).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "citation"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "citation": "14-72.1"
+      },
+      "key": "search.ncgs_get_statute.get"
+    },
+    {
+      "name": "get_definition",
+      "title": "What a term means in North Carolina (NC) statutes, where it applies",
+      "description": "What a term means in the North Carolina (NC) General Statutes — the statutory definition, and where it applies. Use whenever a statute's outcome turns on a word that may be DEFINED rather than plain English (\"motor vehicle\", \"impairing substance\", \"person\", \"dwelling\"). With `section`, returns only the definitions whose scope covers that section, most specific first (section > listed sections > Subpart > Part > Subchapter > Article > Chapter > statewide rules of construction in G.S. 12-3), each with `why` it applies. Without `section`, returns every definition of the term grouped by scope — wh",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "term": {
+            "description": "The defined word or phrase, as it reads in the statute. Case and plural do not matter.",
+            "examples": [
+              "impairing substance",
+              "motor vehicle",
+              "person",
+              "board"
+            ],
+            "type": "string"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The section whose text uses the term. Returns ONLY the definitions that legally apply there, most specific first. Strongly recommended.",
+            "examples": [
+              "20-138.1",
+              "G.S. 14-72"
+            ]
+          },
+          "chapter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Limit to definitions made in or scoped to one chapter.",
+            "examples": [
+              "20"
+            ]
+          }
+        },
+        "required": [
+          "term"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "term": "impairing substance"
+      },
+      "key": "search.ncgs_get_definition.get"
+    },
+    {
+      "name": "pending_changes",
+      "title": "North Carolina (NC) statute changes enacted but not yet effective",
+      "description": "North Carolina (NC) statute text already enacted but not yet effective. Use for \"what changes to Chapter 14 are coming\". Returns each section's current text alongside the future variant, its effective date, and by default a diff of the two. Distinguishes an AMENDMENT (current text exists) from a NEW SECTION (nothing in force yet, so no diff). Only counts variants dated in the future. For text in force now use get_statute; for already-enacted history use amendment_history or recent_law_changes.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "chapter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only sections in this chapter.",
+            "examples": [
+              14,
+              "15A"
+            ]
+          },
+          "citation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this section.",
+            "examples": [
+              "20-141"
+            ]
+          },
+          "include_diff": {
+            "default": true,
+            "description": "Include a diff of the current text against the pending text for each amended section.",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of sections to return (1-500).",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.ncgs_pending_changes.get"
+    },
+    {
+      "name": "amendment_history",
+      "title": "When a North Carolina (NC) statute was enacted and amended",
+      "description": "When a North Carolina (NC) statute section was enacted and every time it was amended. Use for \"how often has G.S. 14-33 changed\" or \"when was this last amended\". Returns one entry per session law mined from the section's own history note, grouped by year, plus first-enacted year and total amendment count. Each amendment is listed once even when the section has several versions; an entry marked `not_yet_in_force` is an enacted law whose version of the text has not taken effect yet. These are STATUTORY dates from the legislature's record — not when this database saw the text change. For that use",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "citation": {
+            "description": "The section whose amendment record you want.",
+            "examples": [
+              "14-33",
+              "G.S. 20-141",
+              "1A-1, Rule 46"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "citation"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "citation": "14-33"
+      },
+      "key": "search.ncgs_amendment_history.get"
+    },
+    {
+      "name": "diff_statute",
+      "title": "Diff two versions of a North Carolina (NC) statute",
+      "description": "Word-level diff of a North Carolina (NC) statute section between two versions. `mode=\"pending\"` compares the text in force against an enacted-but-not-yet-effective variant — use this for \"what will change on 1 October\". `mode=\"observed\"` compares versions this database has actually recorded, optionally between two dates. CANNOT show text from before the ingest's first observation: observed history begins then, so most sections have only one version and return diff: null. For earlier change dates use amendment_history; for pending text use pending_changes.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "citation": {
+            "description": "The section to diff. Add mode=\"pending\" to compare today's text against an enacted-but-not-yet-effective version.",
+            "examples": [
+              "14-78",
+              "G.S. 14-33",
+              "1A-1, Rule 12"
+            ],
+            "type": "string"
+          },
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "With mode \"observed\": the earlier date (YYYY-MM-DD), compared with the version at to_date. Omit both dates to compare the latest two recorded versions.",
+            "examples": [
+              "2026-01-01"
+            ]
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "With mode \"observed\": the later date (YYYY-MM-DD).",
+            "examples": [
+              "2026-10-01"
+            ]
+          },
+          "mode": {
+            "default": "observed",
+            "description": "\"observed\" compares versions this database recorded; \"pending\" compares today's text with text enacted but not yet in effect.",
+            "examples": [
+              "observed",
+              "pending"
+            ],
+            "type": "string"
+          },
+          "format": {
+            "default": "unified",
+            "description": "\"unified\" (a line diff), \"html\" (word-level <del>/<ins> markup) or \"both\".",
+            "examples": [
+              "unified",
+              "html",
+              "both"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "citation"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "citation": "14-78"
+      },
+      "key": "search.ncgs_diff_statute.get"
+    }
+  ]
+}

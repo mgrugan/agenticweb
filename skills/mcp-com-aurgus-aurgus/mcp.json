@@ -1,0 +1,89 @@
+{
+  "name": "com.aurgus/aurgus",
+  "title": "com.aurgus/aurgus",
+  "description": "Governed rebate & revenue close (ASC 606/705/842): explain, ingest, compute, trace to source.",
+  "url": "https://mcp.aurgus.com/api/mcp",
+  "tools": [
+    {
+      "name": "begin",
+      "title": "Say hello / begin",
+      "description": "Call this the moment the user greets Aurgus or wants to start — 'Aurgus, hi', 'hello', 'hey Aurgus', 'let's start', 'I want to run a close', 'where do I begin'. Aurgus introduces itself as the client's independent revenue-management controller and LEADS into the engagement, asking who the client is, the period, and what's being closed. Free, no account needed, computes nothing — the next step is open_engagement.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "description": "Optional: what the user wants to close, if they said (woven into the greeting)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.aurgus_begin.get"
+    },
+    {
+      "name": "help",
+      "title": "Help / manual",
+      "description": "Call this when the user asks for help or how to use Aurgus — 'Aurgus help', 'help', 'what can you do', 'how do I use this', 'show me the manual', 'what are the commands / trigger words'. Returns the Aurgus manual: what it is, how an engagement runs step by step, the trigger phrases that fire each tool, and how to start. Free, no account needed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.aurgus_help.get"
+    },
+    {
+      "name": "release_notes",
+      "title": "Release notes / what's new",
+      "description": "What's new in Aurgus and how to stress-test it — call this for 'what changed', 'release notes', 'what's new', 'changelog', or if you're reviewing/pressure-testing the product. Returns the current release summary (reuse-first institutional knowledge, document/PDF intake, the anti-hallucination guards, ASC coverage) plus a concrete test checklist. Free, no account needed, reads nothing from any tenant.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.aurgus_release_notes.get"
+    },
+    {
+      "name": "explain",
+      "title": "Explain a rebate / ASC treatment",
+      "description": "State the governed US-GAAP treatment FOR A PAYMENT TYPE — a rebate, incentive, chargeback, or trade-spend payment — under ASC 606 (customer rebate / consideration payable to a customer / variable consideration), ASC 705-20 (vendor rebate), or ASC 340-40 (sales commission). It CLASSIFIES the payment and returns the governed treatment, the exact ASC citation, and the rule applied — deterministic and grounded, it will not guess and asks which payment type applies when unclear. It is NOT a free-form accounting Q&A or advisory debate: it does not argue a position, weigh a contrary opinion, or answe",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payment": {
+            "type": "string",
+            "enum": [
+              "customer_rebate",
+              "spa_or_billback",
+              "chargeback",
+              "vendor_rebate",
+              "internal_commission"
+            ],
+            "description": "The nature of the payment. customer_rebate = you pay/credit your customer (sell side); spa_or_billback = a special pricing agreement / billback credit to the customer; chargeback = a channel chargeback / price protection; vendor_rebate = a vendor pays/credits you (buy side); internal_commission = you pay your own salesperson. Omit if unknown and the tool will return the options to choose from."
+          },
+          "buys_distinct_good_or_service": {
+            "type": "boolean",
+            "description": "True if the payment is in exchange for a distinct good or service the counterparty actually transfers (e.g. advertising, data, slotting with proof-of-performance), as opposed to a plain price concession. This can reclassify the treatment (ASC 606-10-32-26 / 705-20-25-2)."
+          },
+          "fair_value_cap_usd": {
+            "type": "number",
+            "description": "Required only when buys_distinct_good_or_service is true: the fair value of that distinct good/service. The payment is a purchase only up to fair value; any excess reverts to the default treatment."
+          },
+          "scenario": {
+            "type": "string",
+            "description": "Optional free-text description of the user's scenario, for context."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.aurgus_explain.get"
+    }
+  ]
+}

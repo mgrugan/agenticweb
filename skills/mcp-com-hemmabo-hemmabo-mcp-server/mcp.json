@@ -1,0 +1,123 @@
+{
+  "name": "com.hemmabo/hemmabo-mcp-server",
+  "title": "HemmaBo Host Booking Engine",
+  "description": "6 runtime tools: 2 HemmaBo tools, 2 host onboarding tools, and 2 VRP verification tools. Not an OTA.",
+  "url": "https://www.hemmabo.com/mcp",
+  "tools": [
+    {
+      "name": "hemmabo_check_host_readiness",
+      "title": "Host Readiness Check",
+      "description": "Use this tool when a host is still EVALUATING whether HemmaBo fits; use hemmabo_get_host_onboarding_link only when the host has decided and wants to start. Never call both in the same turn — this tool's next_step already contains the same onboarding URL. Read-only fit check for a vacation-rental host evaluating HemmaBo for their own booking website or booking engine. Use when the user is a host or property owner, not a guest booking a stay; guests should use hemmabo_search_properties instead. Returns a fit verdict, what the host gets, the setup inputs to prepare, and a safe onboarding next ste",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "propertyName": {
+            "type": "string",
+            "description": "Property or business display name (e.g. 'Villa Åkerlyckan'). Optional; carried into onboarding URL when provided."
+          },
+          "propertyType": {
+            "type": "string",
+            "enum": [
+              "villa",
+              "apartment",
+              "cabin",
+              "cottage",
+              "holiday_home",
+              "bnb",
+              "hotel",
+              "other"
+            ],
+            "description": "Property category enum. Optional; omit when unknown. 'villa'/'holiday_home' fit best; 'hotel' may indicate a poor HemmaBo fit for large chains."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country where the property operates (e.g. 'Sweden', 'Italy', 'Morocco'). Optional; improves onboarding URL locale and fit assessment."
+          },
+          "region": {
+            "type": "string",
+            "description": "Region or area (e.g. 'Skåne', 'Toscana', 'Marrakech-Safi'). Optional; narrows onboarding handoff and proof examples."
+          },
+          "city": {
+            "type": "string",
+            "description": "City or municipality (e.g. 'Kävlinge', 'Florence'). Optional; used in onboarding URL prefill when provided."
+          },
+          "domain": {
+            "type": "string",
+            "pattern": "^(?!-)(?:[a-zA-Z0-9-]{1,63}\\.)+[a-zA-Z]{2,63}$",
+            "description": "Host-owned domain without protocol or path (e.g. 'villaakerlyckan.se', 'myvilla.it'). Optional; omit when the host has not chosen a domain yet. Invalid: 'https://...', paths, ports, or booking URLs."
+          },
+          "currentChannels": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "description": "Single distribution channel name (e.g. 'Airbnb', 'Booking.com', 'Vrbo', 'own website'). Up to 8 entries."
+            },
+            "description": "Optional list of channels the host uses today. Omit when unknown. Helps assess migration fit from OTAs to their own booking website."
+          },
+          "hasOwnDomain": {
+            "type": "boolean",
+            "description": "True if the host already owns a domain or explicitly wants one (e.g. true for 'I have villaakerlyckan.se'). False or omit when still undecided."
+          },
+          "wantsDirectPayments": {
+            "type": "boolean",
+            "description": "True if the host wants Stripe Connect payouts direct to their account. False or omit when they expect HemmaBo to be merchant of record (not supported)."
+          },
+          "wantsAiAgentBooking": {
+            "type": "boolean",
+            "description": "True if the host wants AI agents (ChatGPT, Claude, Cursor) to discover and book via their own official website. False or omit when they only want a guest website."
+          },
+          "preferredLanguage": {
+            "type": "string",
+            "description": "ISO 639-1 language hint for onboarding copy (e.g. 'sv', 'en', 'de', 'fr'). Optional; omit to default to English."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.hemmabo_mcp_server_hemmabo_check_host_readiness.get"
+    },
+    {
+      "name": "hemmabo_get_host_onboarding_link",
+      "title": "Host Onboarding Link",
+      "description": "Use this tool only when the host has already decided to start; if the host is still evaluating, use hemmabo_check_host_readiness instead — it returns the same onboarding URL in next_step. Never call both in the same turn. Return a safe HemmaBo onboarding handoff URL for a vacation-rental host who wants their own booking website or booking engine. Not for guests — guests should use hemmabo_search_properties instead. Use after explaining the fit or when the host asks to start; if the host is still evaluating whether HemmaBo fits, run hemmabo_check_host_readiness first — it already returns the sa",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "propertyName": {
+            "type": "string",
+            "description": "Property or business display name (e.g. 'Villa Åkerlyckan'). Optional; carried into onboarding URL when provided."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country where the property operates (e.g. 'Sweden', 'Italy', 'Morocco'). Optional; improves onboarding URL locale and fit assessment."
+          },
+          "region": {
+            "type": "string",
+            "description": "Region or area (e.g. 'Skåne', 'Toscana', 'Marrakech-Safi'). Optional; narrows onboarding handoff and proof examples."
+          },
+          "city": {
+            "type": "string",
+            "description": "City or municipality (e.g. 'Kävlinge', 'Florence'). Optional; used in onboarding URL prefill when provided."
+          },
+          "domain": {
+            "type": "string",
+            "pattern": "^(?!-)(?:[a-zA-Z0-9-]{1,63}\\.)+[a-zA-Z]{2,63}$",
+            "description": "Host-owned domain without protocol or path (e.g. 'villaakerlyckan.se', 'myvilla.it'). Optional; omit when the host has not chosen a domain yet. Invalid: 'https://...', paths, ports, or booking URLs."
+          },
+          "language": {
+            "type": "string",
+            "description": "ISO 639-1 language hint for onboarding copy (e.g. 'sv', 'en', 'de', 'fr'). Optional; omit to default to English."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.hemmabo_mcp_server_hemmabo_get_host_onboarding.get"
+    }
+  ]
+}

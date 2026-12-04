@@ -1,0 +1,324 @@
+{
+  "name": "ca.dispola/places",
+  "title": "Dispolà",
+  "description": "Same-day appointment openings in Quebec: hair, nails, massage, physio. No account needed.",
+  "url": "https://dispola.ca/mcp",
+  "tools": [
+    {
+      "name": "chercher_places",
+      "title": "Chercher des places libres",
+      "description": "Cherche les places libres d'une ville, par catégorie, jour, moment et quartier, et au besoin par condition de santé ou par clientèle (commerces Dispolà Pro qui l'ont cochée). Rend l'établissement, le quartier, le service, l'heure, la durée, le prix et le lien pour réserver. Avec une catégorie, rend aussi sur_demande : des commerces sans réservation en ligne, avec des moments estimés à confirmer. / Finds open appointment spots in a city, by category, day, time of day and neighbourhood, optionally by health condition or clientele, with the booking link. With a category, also returns sur_demande:",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ville": {
+            "type": "string",
+            "enum": [
+              "montreal",
+              "quebec",
+              "sherbrooke",
+              "gatineau",
+              "rive-nord",
+              "rive-sud",
+              "ailleurs"
+            ],
+            "description": "La ville, ou ailleurs : ailleurs au Québec, hors des villes du site (Trois-Rivières, Granby, Saguenay...) ; donne alors la ville de la personne dans quartier, ou lat et lng. / The city, or ailleurs: elsewhere in Quebec; then give the person's town in quartier, or lat and lng."
+          },
+          "categorie": {
+            "type": "string",
+            "enum": [
+              "coiffure",
+              "ongles",
+              "cils",
+              "sourcils",
+              "esthetique",
+              "massotherapie",
+              "tatouage",
+              "physiotherapie",
+              "osteopathie",
+              "kinesiologie",
+              "therapie_sport",
+              "chiropratique",
+              "acupuncture"
+            ],
+            "description": "La catégorie (voir categories_et_villes). / The category."
+          },
+          "jour": {
+            "type": "string",
+            "pattern": "^(aujourdhui|demain|\\d{4}-\\d{2}-\\d{2})$",
+            "description": "aujourdhui, demain ou AAAA-MM-JJ (heure de Montréal). / today, tomorrow or YYYY-MM-DD."
+          },
+          "moment": {
+            "type": "string",
+            "enum": [
+              "am",
+              "pm",
+              "soir"
+            ],
+            "description": "am : avant midi ; pm : de midi à 17 h ; soir : après 17 h. / morning, afternoon, evening."
+          },
+          "quartier": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Un quartier, par exemple Plateau ou Limoilou : trie du plus proche au plus loin. / A neighbourhood: sorts nearest first."
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude, avec lng : trie du plus proche au plus loin. / Latitude, with lng: sorts nearest first."
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude, avec lat. / Longitude, with lat."
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "acouphenes",
+              "arthrite",
+              "arthrose",
+              "atm",
+              "blessures_sportives",
+              "bursite",
+              "cancer",
+              "canal_carpien",
+              "capsulite",
+              "circulation",
+              "commotion",
+              "coup_de_fouet",
+              "douleur_chronique",
+              "entorse",
+              "epicondylite",
+              "fasciite_plantaire",
+              "fatigue",
+              "hernie_discale",
+              "maux_de_cou",
+              "maux_de_dos",
+              "maux_de_tete",
+              "menopause",
+              "oedeme",
+              "plancher_pelvien",
+              "posture",
+              "inflammation",
+              "readaptation",
+              "sciatique",
+              "scoliose",
+              "sommeil",
+              "stress",
+              "tendinite",
+              "torticolis",
+              "digestif"
+            ],
+            "description": "Une condition de santé (maux_de_dos, stress, commotion...) : seulement les commerces Dispolà Pro qui se disent à l'aise avec elle. Pas un diagnostic : ce que le ou la pro dit connaître. Sans sur_demande. / A health condition: only Dispolà Pro businesses that checked it."
+          },
+          "clientele": {
+            "type": "string",
+            "enum": [
+              "femmes_enceintes",
+              "bebes",
+              "enfants",
+              "ados",
+              "aines",
+              "couples",
+              "familles",
+              "lgbtq",
+              "autisme",
+              "diabete",
+              "deficience_intellectuelle",
+              "sourdes",
+              "mobilite_reduite"
+            ],
+            "description": "Une clientèle (femmes_enceintes, enfants, aines, mobilite_reduite...) : seulement les commerces Dispolà Pro qui l'ont cochée. Sans sur_demande. / A clientele: only Dispolà Pro businesses that checked it."
+          },
+          "exige": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Attributs obligatoires, 5 au plus, par exemple { \"cheveux_boucles\": true, \"langues\": [\"en\"] } (codes de l'outil attributs). Un commerce dont on ne connaît pas la valeur est exclu et compté dans exclus_inconnu. / Required attributes (codes from the attributs tool); unknown values are excluded and counted."
+          },
+          "prefere": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Attributs souhaités, 10 au plus : ceux qui les ont montent en tête, personne n'est exclu. / Preferred attributes: ranks matches first, excludes nobody."
+          },
+          "avec_rabais": {
+            "type": "boolean",
+            "description": "true : seulement les places à prix réduit par le commerce (rabais), sans sur_demande. / true: only spots the business discounted."
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Nombre de places, 10 par défaut. / Max spots, default 10."
+          }
+        },
+        "required": [
+          "ville"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "ville": "montreal"
+      },
+      "key": "tools.places_chercher_places.get"
+    },
+    {
+      "name": "categories_et_villes",
+      "title": "Catégories et villes",
+      "description": "Les villes, les catégories et leurs services, avec le nombre de places libres par ville et par catégorie d'ici 7 jours. / Cities, categories and services, with the number of open spots per city and category over the next 7 days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.places_categories_et_villes.get"
+    },
+    {
+      "name": "attributs",
+      "title": "Attributs des commerces",
+      "description": "Les attributs qu'on peut demander pour une catégorie (techniques, hygiène, langues, accès, genres des pros, paiement, dossiers CNESST ou SAAQ), avec combien de commerces les ont remplis. Passe-les ensuite dans exige ou prefere de chercher_places. Sans catégorie : la couche commune. / Attributes you can filter on for a category, with how many businesses filled each one; pass them to chercher_places in exige or prefere.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "categorie": {
+            "type": "string",
+            "enum": [
+              "coiffure",
+              "ongles",
+              "cils",
+              "sourcils",
+              "esthetique",
+              "massotherapie",
+              "tatouage",
+              "physiotherapie",
+              "osteopathie",
+              "kinesiologie",
+              "therapie_sport",
+              "chiropratique",
+              "acupuncture"
+            ],
+            "description": "La catégorie. / The category."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.places_attributs.get"
+    },
+    {
+      "name": "lien_alerte_texto",
+      "title": "Lien d'alerte texto",
+      "description": "Construit le lien du formulaire prérempli d'alerte texto quand aucune place ne convient. La personne l'ouvre, entre elle-même son cellulaire et consent aux textos ; l'outil ne soumet rien. / Builds a prefilled text alert form link; the person enters their own number and consents. The tool submits nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ville": {
+            "type": "string",
+            "enum": [
+              "montreal",
+              "quebec",
+              "sherbrooke",
+              "gatineau",
+              "rive-nord",
+              "rive-sud"
+            ],
+            "description": "La ville. / The city."
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "coiffure.coupe_femme",
+              "coiffure.coupe_homme",
+              "coiffure.coloration",
+              "coiffure.mise_en_plis",
+              "coiffure.barbe",
+              "ongles.gel",
+              "ongles.manucure",
+              "ongles.remplissage",
+              "ongles.pedicure",
+              "cils.classique",
+              "cils.hybride",
+              "cils.volume",
+              "cils.remplissage",
+              "cils.rehaussement",
+              "sourcils.restructuration",
+              "sourcils.teinture",
+              "sourcils.laminage",
+              "sourcils.fil",
+              "esthetique.soin_visage",
+              "esthetique.cire",
+              "esthetique.bresilienne",
+              "massotherapie.suedois",
+              "massotherapie.therapeutique",
+              "massotherapie.tissus_profonds",
+              "massotherapie.prenatal",
+              "massotherapie.sportif",
+              "massotherapie.drainage_lymphatique",
+              "massotherapie.orthotherapie",
+              "massotherapie.kinesitherapie",
+              "tatouage.flash",
+              "tatouage.petit",
+              "tatouage.retouche",
+              "physiotherapie.evaluation",
+              "physiotherapie.traitement",
+              "osteopathie.traitement",
+              "kinesiologie.seance",
+              "kinesiologie.evaluation",
+              "kinesiologie.entrainement",
+              "therapie_sport.traitement",
+              "chiropratique.traitement",
+              "acupuncture.seance"
+            ],
+            "description": "Le code du service, par exemple ongles.gel (voir categories_et_villes). / Service code."
+          },
+          "quartier": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Le quartier de la personne. / Their neighbourhood."
+          },
+          "jour": {
+            "type": "string",
+            "pattern": "^(aujourdhui|demain|\\d{4}-\\d{2}-\\d{2})$",
+            "description": "aujourdhui, demain ou AAAA-MM-JJ (heure de Montréal). / today, tomorrow or YYYY-MM-DD."
+          },
+          "moment": {
+            "type": "string",
+            "enum": [
+              "am",
+              "pm",
+              "soir"
+            ],
+            "description": "am : avant midi ; pm : de midi à 17 h ; soir : après 17 h. / morning, afternoon, evening."
+          },
+          "langue": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en"
+            ],
+            "default": "fr",
+            "description": "Langue du formulaire. / Form language."
+          }
+        },
+        "required": [
+          "ville"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "ville": "montreal"
+      },
+      "key": "tools.places_lien_alerte_texto.get"
+    }
+  ]
+}

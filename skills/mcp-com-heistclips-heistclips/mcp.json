@@ -1,0 +1,162 @@
+{
+  "name": "com.heistclips/heistclips",
+  "title": "heistclips – stream clipping",
+  "description": "Clipping campaigns ranked by what a clip earns at your size, and the stream moment cut for it",
+  "url": "https://heistclips.com/mcp",
+  "tools": [
+    {
+      "name": "rank_clipping_campaigns",
+      "title": "Which clipping campaign pays most ($ per 1K views, pay per clip)",
+      "description": "Clipping campaigns that pay for TikTok, YouTube Shorts and Instagram Reels clips of streams in any category (gaming and streamer campaigns by default; GTA 6, the first featured category, with filter gta; music, entertainment and Just Chatting streamers with their own filters; every campaign with filter all), ranked by what a typical approved clip has actually earned. Covers Content Rewards, Ssemble, Vyro and Clipstake; each row names its marketplace (join_on). Each has its rate in $ per 1K views (or per post), cap per clip, budget left and days of budget left (null = that marketplace does not ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "enum": [
+              "gta",
+              "gaming",
+              "music",
+              "entertainment",
+              "just_chatting",
+              "all"
+            ],
+            "description": "gta = GTA campaigns only; gaming = gaming and streamer campaigns (default); music = campaigns that pay for clips playing their song; entertainment = shows, podcasts, creators and events; just_chatting = streamers paying for clips of their own streams, not tied to a game; all = every campaign"
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "tiktok",
+              "youtube",
+              "instagram",
+              "x"
+            ],
+            "description": "Only campaigns that pay on this platform"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many to return (default 10)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.heistclips_rank_clipping_campaigns.get"
+    },
+    {
+      "name": "my_clip_queue",
+      "title": "My clip queue: ready clips from the streamers I watch, matched to the campaign that pays",
+      "description": "The user's heistclips autopilot queue: clips that are ready to cut from the Twitch and Kick streamers on their watchlist (live streams and new VODs are re-read every 10 minutes), each with a hook line, a caption, why chat exploded, and the best-paying clipping campaign it fits with that campaign's $ per clip and rules still to check. Answers 'what should I clip today', 'any new clips', 'what's in my queue'. Takes the account code (hc_…) from watch_streamer or cut_clip, or the private queue link the user copied from heistclips.com/queue. Each clip carries cut_with values for cut_clip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The account code (hc_…) from watch_streamer or cut_clip"
+          },
+          "queue_link": {
+            "type": "string",
+            "description": "Or: the private link from the user's queue page (heistclips.com/queue?k=…), exactly as they pasted it"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "How many clips (default 10)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.heistclips_my_clip_queue.get"
+    },
+    {
+      "name": "live_gta_streams",
+      "title": "Who is live streaming GTA right now on Twitch and Kick",
+      "description": "GTA 6 is heistclips' first featured category: the Twitch and Kick channels live streaming GTA (GTA VI and GTA V) right now, by viewers, with language, each with a link to find its clip moments. Answers 'who is streaming GTA 6 right now'. Any other game or category is live_streams.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40,
+            "description": "How many (default 15)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.heistclips_live_gta_streams.get"
+    },
+    {
+      "name": "clips_left_and_pricing",
+      "title": "Clips left on an account, and what more clips cost",
+      "description": "How many clips a heistclips account has left (free clips remaining and paid clips remaining) and what more clips cost: the free clips a new account starts with, and the clip packs with their prices. Answers 'how many clips do I have left', 'what does a clip cost', 'I ran out of credits', 'no credits'. Takes the account code from cut_clip when there is one. With no code, the free allowance a new account starts with and the pack prices, not someone's balance. Finding moments is free. One cut costs one clip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The account code (hc_…) from cut_clip. Leave out when the user has no code."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.heistclips_clips_left_and_pricing.get"
+    },
+    {
+      "name": "clip_earnings_estimate",
+      "title": "Views a clip needs before it gets paid, and what it earns",
+      "description": "How many views a clip needs before a campaign pays it, and what the clip earns at a given number of views, after the campaign's floor and the marketplace fee. The floor comes from the campaign's minimum payout and minimum views. The pay is views times the rate per 1,000, nothing under the floor, never over the cap, then the fee: Content Rewards keeps 10 percent of CPM payouts, and a campaign hosted on heistclips leaves that fee off the clipper. Answers 'how many views do I need to get paid', 'what will this clip earn', 'I get 500 views, does this pay', 'a new account cannot earn'. views_per_cl",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "views_per_clip": {
+            "type": "number",
+            "minimum": 1,
+            "description": "The user's views per clip. Overrides account_size."
+          },
+          "account_size": {
+            "type": "string",
+            "enum": [
+              "new",
+              "5k",
+              "50k"
+            ],
+            "description": "When they do not give a number: new = about 500 views a clip (default); 5k = about 5,000; 50k = about 50,000"
+          },
+          "campaign": {
+            "type": "string",
+            "description": "One campaign: id, slug, title or URL. Leave out for every live campaign at this size."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "How many campaigns in each list when no campaign is named (default 8)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.heistclips_clip_earnings_estimate.get"
+    }
+  ]
+}

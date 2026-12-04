@@ -1,0 +1,191 @@
+{
+  "name": "com.hispanoa/rentals",
+  "title": "Hispanoa",
+  "description": "Holiday rentals: search, prices for given dates and booking links.",
+  "url": "https://mcp.hispanoa.com/mcp",
+  "tools": [
+    {
+      "name": "find_destinations",
+      "title": "Find destinations",
+      "description": "Use this when the traveller names a place (town, resort, region, country) to get the destination_id that search_rentals, last_minute_deals and get_destination_guide need. It matches place names of this website's catalogue: a descriptive area such as \"Atlantic coast\" is not a place, so try the regions it covers (Vendée, Pays Basque, Bretagne…). Returns up to 20 destinations with type, path, number of rentals, from-price per week, guest rating and page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Place name, e.g. \"Val Thorens\" or \"Biarritz\".",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "language": {
+            "type": "string",
+            "default": "en",
+            "description": "Language of the answer and of the links.",
+            "enum": [
+              "fr",
+              "en",
+              "es",
+              "de"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.rentals_find_destinations.search"
+    },
+    {
+      "name": "get_availability",
+      "title": "Show when a rental is free",
+      "description": "Use this when the traveller asks which dates are free in one rental. Lists the bookable stays (arrival, departure, nights) between two dates at most 92 days apart, without prices: up to 60 stays, with stays_total giving the full count. Price them with get_quote or find_cheapest_stay.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rentalId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "from": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "default": null,
+            "description": "First arrival date to consider, YYYY-MM-DD; today when omitted.",
+            "format": "date"
+          },
+          "to": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "default": null,
+            "description": "Last arrival date to consider, YYYY-MM-DD; at most 92 days after from.",
+            "format": "date"
+          },
+          "nights": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "default": null,
+            "description": "Only stays of exactly this many nights.",
+            "minimum": 1,
+            "maximum": 28
+          }
+        },
+        "required": [
+          "rentalId"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "rentalId": 1
+      },
+      "key": "search.rentals_get_availability.get"
+    },
+    {
+      "name": "last_minute_deals",
+      "title": "Last-minute deals",
+      "description": "Use this when the traveller wants a discounted rental for next week: lists rentals on offer for a one-week stay starting next Saturday, anywhere, in one destination or by theme (sea, mountain, countryside, city), with the price of the week, the price before discount, a photo and a booking link. For other dates, use search_rentals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destinationId": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "default": null,
+            "description": "Id returned by find_destinations; anywhere when omitted.",
+            "minimum": 1
+          },
+          "theme": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "default": null,
+            "enum": [
+              "sea",
+              "mountain",
+              "countryside",
+              "city"
+            ]
+          },
+          "adults": {
+            "type": "integer",
+            "default": 2,
+            "minimum": 1,
+            "maximum": 20
+          },
+          "children": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 15
+          },
+          "maxResults": {
+            "type": "integer",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 10
+          },
+          "language": {
+            "type": "string",
+            "default": "en",
+            "enum": [
+              "fr",
+              "en",
+              "es",
+              "de"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "maxResults": 3
+      },
+      "key": "search.rentals_last_minute_deals.get"
+    },
+    {
+      "name": "get_destination_guide",
+      "title": "Destination guide",
+      "description": "Use this when the traveller asks about a destination itself (when to go, what to do, getting there) rather than about a rental. Returns the Poplidays guide when one is written in that language (overview and FAQ, as plain text) and the destination page link; guide is null when there is none.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destinationId": {
+            "type": "integer",
+            "description": "Id returned by find_destinations.",
+            "minimum": 1
+          },
+          "language": {
+            "type": "string",
+            "default": "en",
+            "enum": [
+              "fr",
+              "en",
+              "es",
+              "de"
+            ]
+          }
+        },
+        "required": [
+          "destinationId"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "destinationId": 1
+      },
+      "key": "search.rentals_get_destination_guide.get"
+    }
+  ]
+}

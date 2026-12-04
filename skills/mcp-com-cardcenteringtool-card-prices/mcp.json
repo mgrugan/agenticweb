@@ -1,0 +1,345 @@
+{
+  "name": "com.cardcenteringtool/card-prices",
+  "title": "Midpoint Card Prices",
+  "description": "Trading card prices and grading ROI for 1.5M+ Pokémon, Magic, Yu-Gi-Oh! and sports cards. Read-only.",
+  "url": "https://mcp.cardcenteringtool.com/mcp",
+  "tools": [
+    {
+      "name": "search_cards",
+      "title": "Search card prices",
+      "description": "Use this first when the user names a trading card and wants its value, price, or whether to grade it. Searches 1.5M+ Pokémon, Magic, Yu-Gi-Oh!, One Piece, Lorcana, sports (baseball, basketball, football, hockey, soccer, wrestling, UFC and more) and entertainment cards by name, set, number and year, returning ungraded and PSA 10 market prices in USD from real sold listings. Returns card ids for get_card_prices, grading_roi and get_price_history. Do not use for sealed product, for cards you already have an id for, or for price prediction.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Card name, optionally with set, number or year. Examples: \"Umbreon VMAX Evolving Skies\", \"1986 Fleer Jordan\", \"Charizard base set 4/102\"."
+          },
+          "game": {
+            "type": "string",
+            "enum": [
+              "pokemon",
+              "magicthegathering",
+              "yugioh",
+              "onepiece",
+              "lorcana",
+              "riftbound",
+              "gundam",
+              "dragonball",
+              "digimon",
+              "baseball",
+              "basketball",
+              "football",
+              "hockey",
+              "soccer",
+              "wrestling",
+              "ufc",
+              "racing",
+              "tennis",
+              "golf",
+              "boxing",
+              "marvel",
+              "starwars",
+              "gpk",
+              "entertainment",
+              "othertcg"
+            ],
+            "description": "Restrict to one game or sport. Omit when unsure."
+          },
+          "set_id": {
+            "type": "string",
+            "maxLength": 60,
+            "pattern": "^[a-zA-Z0-9_.-]*$",
+            "description": "Expansion id from list_sets, to search inside one set."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "How many matches to return, best match first (1 to 50, default 10)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.card_prices_search_cards.search"
+    },
+    {
+      "name": "best_cards_to_grade",
+      "title": "Best cards to grade",
+      "description": "Use this when the user asks which cards in a game, sport or set have the biggest payoff from grading. Ranks priced cards by expected net profit at a 50% gem rate (half PSA 10, half PSA 9, minus raw and the fee), requiring both PSA 9 and PSA 10 prices so thin-market outliers are excluded. Returns card ids for grading_roi. Do not use for a single named card.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string",
+            "enum": [
+              "pokemon",
+              "magicthegathering",
+              "yugioh",
+              "onepiece",
+              "lorcana",
+              "riftbound",
+              "gundam",
+              "dragonball",
+              "digimon",
+              "baseball",
+              "basketball",
+              "football",
+              "hockey",
+              "soccer",
+              "wrestling",
+              "ufc",
+              "racing",
+              "tennis",
+              "golf",
+              "boxing",
+              "marvel",
+              "starwars",
+              "gpk",
+              "entertainment",
+              "othertcg"
+            ],
+            "description": "Game or sport to rank."
+          },
+          "set_slug": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[a-z0-9-]*$",
+            "description": "Optional set slug (as used on /sets/<game>/<slug>) to rank inside one set."
+          },
+          "grading_fee_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "Grading fee to assume. Defaults to $25."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 12,
+            "description": "How many cards to return, best expected profit first (1 to 50, default 12)."
+          }
+        },
+        "required": [
+          "game"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "game": "pokemon",
+        "limit": 3
+      },
+      "key": "tools.card_prices_best_cards_to_grade.get"
+    },
+    {
+      "name": "trending_cards",
+      "title": "Trending cards (30-day price movers)",
+      "description": "Use this when the user asks which cards are rising, hot, spiking, crashing or trending, in one game or across all games. Returns the biggest 30-day gainers (or drops) with the percentage change, measured on the PSA 10 price where the card has one and on the raw price otherwise; moves over 300% are excluded as bad data. Do not use for a single named card or for long-term history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string",
+            "enum": [
+              "pokemon",
+              "magicthegathering",
+              "yugioh",
+              "onepiece",
+              "lorcana",
+              "riftbound",
+              "gundam",
+              "dragonball",
+              "digimon",
+              "baseball",
+              "basketball",
+              "football",
+              "hockey",
+              "soccer",
+              "wrestling",
+              "ufc",
+              "racing",
+              "tennis",
+              "golf",
+              "boxing",
+              "marvel",
+              "starwars",
+              "gpk",
+              "entertainment",
+              "othertcg"
+            ],
+            "description": "Restrict to one game or sport; omit for all."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ],
+            "default": "up",
+            "description": "\"up\" = biggest gainers, \"down\" = biggest drops."
+          },
+          "min_market_usd": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1000,
+            "default": 5,
+            "description": "Ignore cards whose raw price is below this."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15,
+            "description": "How many cards to return, biggest move first (1 to 50, default 15)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.card_prices_trending_cards.get"
+    },
+    {
+      "name": "liquid_movers",
+      "title": "Liquid movers (rising cards that actually sell)",
+      "description": "Use this when the user wants cards that are both rising in price and easy to sell: recent gainers filtered to cards with at least 25 recorded sales a year and a raw price of at least $5, across all games and sports. Better than trending_cards for flipping or selling decisions. Do not use for a single named card.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string",
+            "enum": [
+              "pokemon",
+              "magicthegathering",
+              "yugioh",
+              "onepiece",
+              "lorcana",
+              "riftbound",
+              "gundam",
+              "dragonball",
+              "digimon",
+              "baseball",
+              "basketball",
+              "football",
+              "hockey",
+              "soccer",
+              "wrestling",
+              "ufc",
+              "racing",
+              "tennis",
+              "golf",
+              "boxing",
+              "marvel",
+              "starwars",
+              "gpk",
+              "entertainment",
+              "othertcg"
+            ],
+            "description": "Restrict to one game or sport; omit for all."
+          },
+          "include_unknown_volume": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also include cards whose yearly sales count is not tracked (mostly Pokémon from the Scrydex source). Off by default so every result has a verifiable sales figure."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15,
+            "description": "How many cards to return, biggest 30-day gain first (1 to 50, default 15)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.card_prices_liquid_movers.get"
+    },
+    {
+      "name": "list_sets",
+      "title": "List sets / expansions",
+      "description": "Use this to find the set id for a game or sport (e.g. \"Evolving Skies\", \"2019 Panini Prizm\") before calling get_set_cards, or when the user asks which sets exist. Newest first. Do not use to price a single card.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string",
+            "enum": [
+              "pokemon",
+              "magicthegathering",
+              "yugioh",
+              "onepiece",
+              "lorcana",
+              "riftbound",
+              "gundam",
+              "dragonball",
+              "digimon",
+              "baseball",
+              "basketball",
+              "football",
+              "hockey",
+              "soccer",
+              "wrestling",
+              "ufc",
+              "racing",
+              "tennis",
+              "golf",
+              "boxing",
+              "marvel",
+              "starwars",
+              "gpk",
+              "entertainment",
+              "othertcg"
+            ],
+            "description": "Game or sport whose sets to list, e.g. \"pokemon\", \"magicthegathering\" or \"baseball\"."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Optional substring to filter set names, e.g. \"evolving\" or \"2019 prizm\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 30,
+            "description": "How many sets to return, newest first (1 to 100, default 30). Narrow with query when the set you want is older."
+          }
+        },
+        "required": [
+          "game"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "game": "pokemon",
+        "limit": 3
+      },
+      "key": "tools.card_prices_list_sets.get"
+    }
+  ]
+}

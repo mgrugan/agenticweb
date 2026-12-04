@@ -1,0 +1,162 @@
+{
+  "name": "com.netactuate/net-actuate",
+  "title": "NetActuate",
+  "description": "Current data on NetActuate's data centers, compliance, products, marketplace apps and docs.",
+  "url": "https://netactuate.com/mcp",
+  "tools": [
+    {
+      "name": "list_data_centers",
+      "title": "List NetActuate data centers",
+      "description": "Lists NetActuate's data centers (points of presence), filtered by any mix of region, country, certification, VPU capacity and free text; with no filter it returns every site with a page on netactuate.com, and dataCenterLocations, NetActuate's own total: the figure to quote for how many locations it has. Each result gives the slug, name, city, country, region, facilityCertifications (the facility's, not NetActuate's own: get_compliance_coverage has those) and netactuate.com URL. Use it for 'where does NetActuate have presence', 'anything in Asia', 'which European sites are SOC 2' or 'where can ",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "region": {
+            "description": "Region. Accepts NetActuate's own names ('Europe', 'North America', 'Asia & Oceania', 'South America', 'Middle East & Africa') and common ways of asking: 'Africa', 'APAC', 'EMEA', 'LATAM', 'Middle East', 'Southeast Asia' all resolve.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "country": {
+            "description": "Country name, e.g. 'Germany', 'USA', 'United States', 'UK'. Matched exactly, not by substring.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "certification": {
+            "description": "Only return sites holding this certification, e.g. 'SOC 2', 'HIPAA', 'ISO 27001'. Naming several ('HIPAA and SOC 2') returns sites holding all of them; use 'or' for any of them.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "query": {
+            "description": "Words that must all appear in the facility's published record (specs, carriers, FAQs), e.g. 'Equinix', 'liquid cooling', 'renewable'.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "vpu": {
+            "description": "true: only the locations where VPU capacity (NETINT video processing units, VPU-as-a-Service) is live today. Other locations are available for VPUs as a custom deployment.",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.net_actuate_list_data_centers.get"
+    },
+    {
+      "name": "get_data_center",
+      "title": "Get one data center in full",
+      "description": "Returns everything NetActuate publishes about one facility: building specs, the facility's compliance certifications, physical security, connectivity and carrier access, power and cooling, the Looking Glass node id, the site-specific FAQs, whether VPU capacity is live there, and its netactuate.com URL. Use it once the site is known; to find sites, use list_data_centers or find_nearest_data_centers. Some cities have two facilities (the second is labelled '(extension)'): a city name returns the primary one in full and names the other in otherSitesInCity. A partial name matching several sites ret",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "location": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Data center slug from list_data_centers (e.g. 'amsterdam-netherlands-datacenter') or city name, optionally with its country (e.g. 'Amsterdam', 'London, UK')."
+          }
+        },
+        "required": [
+          "location"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "location": "London"
+      },
+      "key": "shopping.net_actuate_get_data_center.get"
+    },
+    {
+      "name": "find_nearest_data_centers",
+      "title": "Find the nearest NetActuate PoPs",
+      "description": "Ranks NetActuate data centers by great-circle distance from a place named in the question: the market to be served, where the end users are, or a city being compared. Use for 'what is your closest location to Lagos', 'which sites would serve users in Japan' or latency planning. Pass the place the question is about, not where the person asking is, unless they ask for the site nearest them and say where that is. Each result is a site summary with distanceKm, nearest first. Distances are computed from city centroids, so treat them as approximate guidance, not a latency guarantee. Places are match",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "location": {
+            "description": "The place to measure from: the target market or the end users' city or country, e.g. 'Lagos', 'Berlin', 'Osaka, Japan'. Omit if passing coordinates.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "latitude": {
+            "description": "Latitude in decimal degrees, with longitude, when the place name is not recognised.",
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "description": "Longitude in decimal degrees, with latitude, when the place name is not recognised.",
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "limit": {
+            "default": 5,
+            "description": "How many sites to return, 1 to 20.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.net_actuate_find_nearest_data_centers.search"
+    },
+    {
+      "name": "get_compliance_coverage",
+      "title": "Compliance coverage across the footprint",
+      "description": "Answers 'which NetActuate locations are SOC 2 / HIPAA / ISO 27001 certified' across the whole footprint, and 'is NetActuate itself SOC 2 certified'. With no argument it returns netactuateCertifications, NetActuate's own as netactuate.com/compliance lists them, and every certification its facilities publish with how many sites hold each. With a certification it lists the sites whose facility holds it, each with publishedAs: the site's own wording of the certificate, as evidence, and says whether NetActuate itself holds it. A facility's certification is not NetActuate's own. Names are normalised",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "certification": {
+            "description": "Certification to filter by, e.g. 'HIPAA', 'SOC 2 Type II', 'ISO 27001'. Naming several ('HIPAA and SOC 2') lists sites holding all of them; use 'or' for any of them.",
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.net_actuate_get_compliance_coverage.get"
+    },
+    {
+      "name": "list_internet_exchanges",
+      "title": "List internet exchange presence",
+      "description": "Lists the internet exchanges (IXs) where NetActuate offers colocation, bare metal, virtual machines or remote peering, for example AMS-IX, DE-CIX and LINX. With no query it returns every exchange NetActuate publishes a page for; each result gives the slug, name, description, the opening paragraph of its page and its netactuate.com URL. Use it for peering and interconnection questions, such as 'does NetActuate peer at DE-CIX' or 'which exchanges offer remote peering'. Exchange pages name cities, not regions, so filter by city or exchange. A query also returns namedOnDataCenterPages: the data ce",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "Words that must all appear on the exchange's page: an exchange or city name, or a service, e.g. 'DE-CIX', 'Frankfurt', 'remote peering'.",
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.net_actuate_list_internet_exchanges.get"
+    },
+    {
+      "name": "list_services",
+      "title": "List NetActuate products and solutions",
+      "description": "Returns what NetActuate sells: its products as the site's own menu groups them (Cloud, Acceleration & AI, Edge Infrastructure, Networking; for example VPC, Managed K8s, GPU as a Service, Bare Metal, Object Storage, BGP Anycast, Media Substrate), each product with its slug, name, one-line description and netactuate.com URL; plus the product category pages and the solution pages (CDN, DNS, disaster recovery, cloud repatriation, overlay networks, security infrastructure, C-band transition). Takes no arguments. Use to answer 'what does NetActuate actually sell' or 'does NetActuate offer X'. Pages ",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.net_actuate_list_services.get"
+    }
+  ]
+}

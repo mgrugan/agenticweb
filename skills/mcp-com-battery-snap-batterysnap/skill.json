@@ -1,0 +1,191 @@
+{
+  "slug": "mcp-com-battery-snap-batterysnap",
+  "name": "BatterySnap",
+  "description": "Real-world Android battery stats from BatterySnap users: device, model and fleet rankings.",
+  "category": "tools",
+  "homepage": "https://www.battery-snap.com/en/mcp",
+  "apiBase": "https://mcp.battery-snap.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.battery-snap%2Fbatterysnap"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.batterysnap_brands.get",
+      "name": "List brands",
+      "description": "List the phone brands BatterySnap has battery statistics for, most devices first, with each brand's number of models and of devices (50 brands unless `limit` says otherwise; `offset` pages). Each entry also gives the largest single-model device count within the brand (`max_devices_per_model`); `model_count` counts the models with a known marketing name. Each entry also includes a `url` to the public BatterySnap web page for the brand (e.g. https://www.battery-snap.com/brands/samsung). Pass `min_device_count` / `max_device_count` and `min_model_count` / `max_model_count` to filter brands by rec",
+      "method": "MCP",
+      "path": "/brands",
+      "operationId": "brands",
+      "inputs": [
+        "min_device_count",
+        "max_device_count",
+        "min_model_count",
+        "max_model_count",
+        "sort",
+        "limit",
+        "offset",
+        "fields"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.batterysnap_models.get",
+      "name": "List models",
+      "description": "List the phone models BatterySnap has battery statistics for (of one `brand`, several `brands` or all), most devices first, with each model's number of devices, average battery temperature in Celsius, median awake ratio, median discharge and charge hours per 100% and Android SDK range (50 models unless `limit` says otherwise; `offset` pages). Each entry is grouped by the resolved street name (e.g. 'Galaxy S23'), which may cover several raw Android Build.MODEL identifiers (carrier variants, regional SKUs, …). For URL building, every entry also exposes: * `raw_model_code`: a representative raw B",
+      "method": "MCP",
+      "path": "/models",
+      "operationId": "models",
+      "inputs": [
+        "brand",
+        "brands",
+        "min_device_count",
+        "max_device_count",
+        "sort",
+        "limit",
+        "offset",
+        "fields"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.batterysnap_fleet_totals.get",
+      "name": "Fleet totals",
+      "description": "Live fleet-wide counters: total devices, models, snapshots, sessions, the running snapshot-ingest rate (snapshots/sec) and the timing of the last insert batch. Use this for one-shot 'how big is the dataset / how fast is it growing' questions. Unlike `fleet_summary`, no per-device aggregation is involved — these are raw running counts from the database.",
+      "method": "MCP",
+      "path": "/fleet_totals",
+      "operationId": "fleet_totals",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.batterysnap_fleet_summary.get",
+      "name": "Fleet battery summary",
+      "description": "Aggregate battery metrics across the entire fleet, or across one brand when `brand` is provided, optionally restricted to one `country` / `continent`. Returns mean / median / p25 / p75 / min / max for the same set of metrics as `model_summary`. Use this for fleet-wide baselines that a single device or model can be compared against. A region scope with fewer than 5 devices is refused; to compare several regions at once use `region_summary`.",
+      "method": "MCP",
+      "path": "/fleet_summary",
+      "operationId": "fleet_summary",
+      "inputs": [
+        "brand",
+        "country",
+        "continent"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.batterysnap_region_summary.get",
+      "name": "Battery stats by region",
+      "description": "Compare battery behaviour across regions in one call: one entry per continent or per country, each with the same mean / median / p25 / p75 / min / max blocks as `fleet_summary` (temperature, level, discharge and charge hours, awake ratio). Narrow with `brand` / `model` (e.g. how one model fares per continent) or with `continent` (e.g. group_by='country' within 'Africa'). The region is derived from the time zone the phone is set to (not GPS / IP), so travellers and manual settings blur it. Regions with fewer than 5 devices are left out and only counted (`suppressed_*`), as are devices whose tim",
+      "method": "MCP",
+      "path": "/region_summary",
+      "operationId": "region_summary",
+      "inputs": [
+        "group_by",
+        "brand",
+        "model",
+        "country",
+        "continent"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.batterysnap_top_devices_by_uptime.get",
+      "name": "Top devices by uptime",
+      "description": "Return the devices with the longest single uptime ever recorded between reboots (max_elapsed_time). Optionally filter by brand and/or model. Useful to find which physical phones in the fleet are champions of staying powered on for weeks/months at a time. Each entry includes a `device_uid` you can feed into `device_summary` for deeper analysis, and a `url` pointing at the device's interactive battery history page on https://www.battery-snap.com.",
+      "method": "MCP",
+      "path": "/top_devices_by_uptime",
+      "operationId": "top_devices_by_uptime",
+      "inputs": [
+        "brand",
+        "model",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "devices",
+      "path": "/devices",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "device_summary",
+      "path": "/device_summary",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "model_summary",
+      "path": "/model_summary",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "top_devices_by_live_uptime",
+      "path": "/top_devices_by_live_uptime",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "top_devices",
+      "path": "/top_devices",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "top_models",
+      "path": "/top_models",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "device_ranking",
+      "path": "/device_ranking",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search",
+      "path": "/search",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "remarkable_story",
+      "path": "/remarkable_story",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_models",
+      "path": "/compare_models",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "b995c6d664a807096eeaf6e11f4b1e31",
+    "screenedAt": "2026-12-04T08:18:18.665Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:18:18.665Z",
+  "agentVersion": "0.1.0"
+}

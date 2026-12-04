@@ -1,0 +1,326 @@
+{
+  "name": "com.adminlanding/french-rental-compliance",
+  "title": "com.adminlanding/french-rental-compliance",
+  "description": "FR/EN tools for French rental, frontalier & home-employment (CCN 3239) — sourced, dated answers.",
+  "url": "https://api.adminlanding.com/mcp",
+  "tools": [
+    {
+      "name": "check_zone_tendue",
+      "title": "Zone tendue status of a French commune",
+      "description": "Is a commune in zone tendue, and which list (reduced tenant notice, or tax only)? · Une commune est-elle en zone tendue, et sur quelle liste (préavis réduit, ou fiscal seulement) ? — Checks whether a French commune is in the 'zone tendue' perimeter and — crucially — WHICH one: the first list (décret n° 2013-392 annex, 1,434 communes, agglomérations >50k) where the tenant's reduced 1-month notice applies, or the wider TLV tax perimeter added in 2023 where ONLY fiscal measures apply (widely mislabelled 'zone tendue' — the reduced notice does NOT apply there). Deterministic dataset lookup on DILA",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "insee_code": {
+            "description": "INSEE commune code (5 chars, e.g. 75056 for Paris, 2A004 for Ajaccio). Preferred when known — skips name resolution.",
+            "type": "string",
+            "pattern": "^[0-9][0-9ABab][0-9]{3}$"
+          },
+          "commune": {
+            "description": "Commune name, e.g. 'Lyon'. Used when insee_code is not provided.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "code_postal": {
+            "description": "5-digit postal code — disambiguates homonym communes.",
+            "type": "string",
+            "pattern": "^[0-9]{5}$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.french_rental_compli_check_zone_tendue.get"
+    },
+    {
+      "name": "calculate_tenant_notice_period",
+      "title": "Tenant notice period (préavis) calculator — French residential lease",
+      "description": "Tenant's notice period to end a French lease (préavis). · Délai de préavis du locataire pour résilier un bail. — Computes the tenant's notice period for terminating a French residential lease (loi n° 89-462 art. 15): furnished = always 1 month; unfurnished = 3 months, reduced to 1 month in a zone tendue commune (first-list perimeter, resolved automatically from insee_code/commune) or on a statutory ground (art. 15 I, 1° à 5° incl. 3° bis). Returns the end date computed de quantième à quantième from the RECEPTION date, plus which justificatifs must accompany the letter. Deterministic legal form",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "lease_type": {
+            "type": "string",
+            "enum": [
+              "vide",
+              "meuble"
+            ],
+            "description": "'vide' = unfurnished, 'meuble' = furnished"
+          },
+          "insee_code": {
+            "description": "INSEE commune code (5 chars, e.g. 75056 for Paris, 2A004 for Ajaccio). Preferred when known — skips name resolution.",
+            "type": "string",
+            "pattern": "^[0-9][0-9ABab][0-9]{3}$"
+          },
+          "commune": {
+            "description": "Commune name, e.g. 'Lyon'. Used when insee_code is not provided.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "code_postal": {
+            "description": "5-digit postal code — disambiguates homonym communes.",
+            "type": "string",
+            "pattern": "^[0-9]{5}$"
+          },
+          "zone_tendue": {
+            "description": "Explicit zone-tendue (first list) flag if already known — otherwise resolved from insee_code/commune.",
+            "type": "boolean"
+          },
+          "ground_id": {
+            "description": "Statutory ground for the reduced 1-month notice on an unfurnished lease (art. 15 I).",
+            "type": "string",
+            "enum": [
+              "premier_emploi",
+              "mutation",
+              "perte_emploi",
+              "nouvel_emploi",
+              "sante",
+              "rsa_aah",
+              "logement_social",
+              "violences"
+            ]
+          },
+          "reception_date": {
+            "description": "ISO date the LANDLORD RECEIVES the notice (LRAR reception, remise en main propre, or acte de commissaire) — never the sending date.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "lease_type"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "lease_type": "vide"
+      },
+      "key": "tools.french_rental_compli_calculate_tenant_notice_peri.get"
+    },
+    {
+      "name": "check_dpe_rental_restrictions",
+      "title": "DPE rental restrictions — letting ban, rent freeze, DPE validity",
+      "description": "French rental limits by DPE class: letting ban, rent freeze, DPE validity. · Restrictions locatives selon la classe DPE : interdiction de louer, gel des loyers, validité du DPE. — Given a dwelling's DPE class (A–G), returns the French rental restrictions in force: letting ban status and date (loi n° 2021-1104 Climat et Résilience — G banned since 2025, F from 2028, E from 2034, France métropolitaine), the F/G rent freeze (no rent revision in a class F or G dwelling — loi n° 89-462 art. 17-1, III, for leases concluded, renewed or tacitly continued since 24 August 2022), and — when dpe_issue_dat",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "dpe_class": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "description": "Energy class from the dwelling's DPE."
+          },
+          "dpe_issue_date": {
+            "description": "ISO issue date of the DPE — enables the validity check.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "dpe_class"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "dpe_class": "A"
+      },
+      "key": "tools.french_rental_compli_check_dpe_rental_restriction.get"
+    },
+    {
+      "name": "calculate_net_swiss_salary",
+      "title": "Net Swiss salary calculator (frontalier)",
+      "description": "Net Swiss salary for a cross-border worker. · Salaire suisse net pour un frontalier. — Converts a gross annual Swiss salary (CHF) to net, deducting the employee shares of AVS/AI/APG, AC (chômage), LPP (2nd pillar) and NBU (non-occupational accident) for the given border canton. Deterministic Swiss payroll rules — no AI. Returns annual + monthly net and the deduction breakdown, with the data year of the rates used.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "gross_chf_annual": {
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 1000000,
+            "description": "Gross annual salary in CHF."
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 80,
+            "description": "Employee age (affects LPP rate)."
+          },
+          "canton": {
+            "type": "string",
+            "enum": [
+              "GE",
+              "VD",
+              "JU",
+              "NE",
+              "BS",
+              "VS"
+            ],
+            "description": "Swiss canton of work supported by the net-salary engine (GE, VD, JU, NE, BS, VS)."
+          }
+        },
+        "required": [
+          "gross_chf_annual",
+          "age",
+          "canton"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "gross_chf_annual": 1000,
+        "age": 16,
+        "canton": "GE"
+      },
+      "key": "tools.french_rental_compli_calculate_net_swiss_salary.get"
+    },
+    {
+      "name": "compare_lamal_cmu",
+      "title": "Frontalier health cover — LAMal vs CMU",
+      "description": "Frontalier health cover: LAMal (CH) vs CMU/PUMa (FR). · Couverture santé frontalier : LAMal (CH) ou CMU (FR). — Estimates the monthly cost of the two health-insurance options a France–Switzerland cross-border worker chooses between (droit d'option): Swiss LAMal (in CHF) vs the French contribution (in EUR, 8 % of the worker's OWN income of year N-2 above 25 % of the PASS — CSS art. L. 380-3-1 IV and D. 380-2). Give income_n2_eur (own net income as declared); without it the French figure is an UPPER estimate from the gross salary, flagged as such. Dependants are priced by age band (0-18 child, 1",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "income_n2_eur": {
+            "description": "The worker's OWN income of year N-2 in EUR, net, as declared (salaries + other own income; half of income held in common) — the base of the French contribution (CSS D. 380-2). Not the household revenu fiscal de référence.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000000
+          },
+          "salary_chf": {
+            "description": "Annual gross Swiss salary in CHF — used only when income_n2_eur is missing, and then the French figure is an upper estimate.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2000000
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 80,
+            "description": "Worker's age."
+          },
+          "canton": {
+            "type": "string",
+            "enum": [
+              "AG",
+              "AI",
+              "AR",
+              "BE",
+              "BL",
+              "BS",
+              "FR",
+              "GE",
+              "GL",
+              "GR",
+              "JU",
+              "LU",
+              "NE",
+              "NW",
+              "OW",
+              "SG",
+              "SH",
+              "SO",
+              "SZ",
+              "TG",
+              "TI",
+              "UR",
+              "VD",
+              "VS",
+              "ZG",
+              "ZH"
+            ],
+            "description": "Swiss canton of work — two-letter code, any of the 26 cantons."
+          },
+          "children_ages": {
+            "description": "Ages of dependants (optional) — priced by band (≤18 / 19-25 / 26+).",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          }
+        },
+        "required": [
+          "age",
+          "canton"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "age": 16,
+        "canton": "AG"
+      },
+      "key": "tools.french_rental_compli_compare_lamal_cmu.get"
+    },
+    {
+      "name": "calculate_teletravail_frontalier",
+      "title": "Frontalier telework — 40 % tax; 25 % / 50 % social security",
+      "description": "Frontalier telework thresholds (FR–CH): 40 % tax; social security Swiss below 25 %, French from 25 % unless the employer's A1 (framework agreement, below 50 %), reported separately. · Télétravail frontalier : seuil fiscal 40 % ; sécurité sociale suisse sous 25 %, française dès 25 % sauf A1 de l'employeur (accord-cadre, moins de 50 %). — Projects a typical working week over 46 worked weeks and returns the telework share, the position against BOTH limits (different instruments: the FR–CH tax avenant in force 24/07/2025, applying to pay from 01/01/2023, vs the EU/EFTA social-security framework ag",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "telework_days_per_week": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 7,
+            "description": "Days per week worked from home in France (fractions allowed, e.g. 1.5)."
+          },
+          "days_per_week": {
+            "description": "Contractual working days per week (1–7). Default 5.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "mission_days_per_year": {
+            "description": "Temporary mission days per year in France or a third country — only the first 10 count inside the telework allowance.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "swiss_employment_start": {
+            "description": "YYYY-MM-DD the Swiss employment began (or the Swiss pension was granted) — adds the 3-month LAMal/CMU droit d'option window. Only if this job opened the option: a first Swiss job since living in France, or a return after unemployment — a change of employer does not reopen it.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "france_move_date": {
+            "description": "YYYY-MM-DD the worker took up residence in France, if already working in Switzerland — the window then counts from the LATER of the two dates (official form p.3).",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "as_of_date": {
+            "description": "YYYY-MM-DD reference date for the option window (default: today) — makes the answer reproducible.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "work_canton": {
+            "description": "Swiss canton of work (code like GE, VD, or name). Picks the tax rule: the 8 cantons of the 1983 agreement (BE, SO, BS, BL, VD, VS, NE, JU) tax in France; the others tax at source. Omitted: both regimes are stated.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "telework_days_per_week"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "telework_days_per_week": 0
+      },
+      "key": "tools.french_rental_compli_calculate_teletravail_fronta.get"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "name": "com.mcpcensus/census",
+  "title": "The MCP Census",
+  "description": "Vet any MCP server before you depend on it. Stamp: PASS, REVIEW, or BLOCK.",
+  "url": "https://api.mcpcensus.com/mcp",
+  "tools": [
+    {
+      "name": "census_search",
+      "title": "Search MCP servers",
+      "description": "Search MCP servers by keyword or partial name (e.g. 'github', 'postgres'). Returns ranked matches with health/trust. Also returns: resolved_query (auto typo fix), disambiguate (when unsure), known_brand (we recognize a strong product but it has no official MCP — e.g. CodeRabbit), research (watchlist/confirmed_absent), query_intent (brand_lookup|category|package|install_gate|junk — does not change ranking), intent_cta (preflight when they asked an install-gate question). Prefer official_match=true rows. Never invent servers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword or partial server name (>= 2 chars). Typos and space variants are resolved when confident."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max results 1–50 (default 20)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.census_census_search.search"
+    },
+    {
+      "name": "census_stats",
+      "title": "Census ecosystem stats",
+      "description": "Ecosystem headline numbers from the live census (same payload as GET /v1/stats). Unmetered. Returns total servers, healthy/issues counts, popular (gh_stars>=1000), remote-capable count, github-linked count, and captured_at. No invented metrics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.census_census_stats.get"
+    },
+    {
+      "name": "census_recent",
+      "title": "Recently discovered MCP servers",
+      "description": "Newest MCP servers by real first_seen_at (same payload as GET /v1/recent). Unmetered. Only rows with a known first-seen date — never invents or guesses discovery times. Optional limit 1–50 (default 20).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "description": "Max results 1–50 (default 20)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.census_census_recent.get"
+    },
+    {
+      "name": "census_coverage",
+      "title": "Census coverage report",
+      "description": "Public transparency report (same payload as GET /v1/coverage). Unmetered. Live D1 census/identity/remote/protocol/adoption/pipeline counts plus method notes — never invents completeness percentages or a brand_audit punch list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.census_census_coverage.get"
+    },
+    {
+      "name": "census_policy_list",
+      "title": "List MCP Census policies",
+      "description": "List the exact immutable Preflight v1 built-in policy objects, canonical ruleset, and policy digests. Unmetered.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.census_census_policy_list.get"
+    }
+  ]
+}

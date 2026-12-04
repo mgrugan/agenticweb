@@ -1,0 +1,196 @@
+{
+  "name": "com.aroundlex/events",
+  "title": "Around Lex",
+  "description": "Free, no sign-in: checked Lexington, Kentucky events, places and holiday guides, with source links.",
+  "url": "https://aroundlex.com/mcp",
+  "tools": [
+    {
+      "name": "search_events",
+      "title": "Search Lexington events",
+      "description": "Use when someone asks what's on in or near Lexington, KY: tonight, today, this weekend, a date or range, a holiday, a kind of event, a nearby town or free admission. Use when=tonight for tonight (from 4 pm, or now if later, until 3 am; with no query words left to match, what starts in it comes first, by start time), when=today or when=this-weekend, or from and to for other dates. A query in plain words is read: time words set the dates, a town after in, near or before KY sets town (Lexington sets none; namedFor: only events named for it), free, kids and age words set those, cheap or under $N s",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Subject words or a question, such as live music or things to do in Georgetown. Pass dates and filters separately. Omit to list by date.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "from": {
+            "description": "First Lexington date, YYYY-MM-DD; defaults to today.",
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "description": "Last Lexington date, YYYY-MM-DD.",
+            "type": "string",
+            "format": "date"
+          },
+          "free": {
+            "description": "Only events whose listing says admission is free.",
+            "type": "boolean"
+          },
+          "area": {
+            "description": "A part of Lexington (aroundlex.com/near); downtown takes in Rupp Arena and the Opera House.",
+            "type": "string",
+            "enum": [
+              "downtown",
+              "distillery-district",
+              "northside",
+              "east-end",
+              "university",
+              "chevy-chase",
+              "hamburg",
+              "south-lexington",
+              "west-lexington",
+              "north-lexington"
+            ]
+          },
+          "kids": {
+            "description": "Only events Around Lex tags as good with kids.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Defaults to 10; 20 by date.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "when": {
+            "description": "tonight, today, or this-weekend (get_weekend's Friday to Sunday). Instead of from and to.",
+            "type": "string",
+            "enum": [
+              "today",
+              "tonight",
+              "this-weekend"
+            ]
+          },
+          "town": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "A town (case and \"KY\" do not matter): Lexington, Berea, Carlisle, Cincinnati, Danville, Frankfort, Georgetown, Harrodsburg, Lawrenceburg, Louisville, Midway, Millersburg, Mt. Sterling, Nicholasville, Paris, Perryville, Petersburg, Richmond, Stamping Ground, Versailles, Williamstown, Wilmore, Winchester."
+          },
+          "evening": {
+            "description": "Only starts from 5 pm.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.events_search_events.search"
+    },
+    {
+      "name": "search_places",
+      "title": "Search Lexington places",
+      "description": "Use for a kind of place or a named place in and around Lexington, KY (parks, venues, museums, libraries, restaurants, bars and shops). Returns 10 places by default (limit, up to 20) with addresses, official websites, check dates, posted opening hours and coming closures (hours, datedHours: from the place's own site, where posted; fetch adds the visit note) and stated facts (free entry, dogs, access, sensory) with their sources, best match first; total counts every match. Plain words are read as on search_events (town, area, namedFor, droppedWords, matched=loose). For what is open on a holiday ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "A few subject words or a question, like \"playground\" or \"brunch places in Georgetown\"."
+          },
+          "limit": {
+            "description": "Defaults to 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "town": {
+            "description": "A town, as search_events takes it.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "area": {
+            "description": "A part of Lexington, as search_events takes it.",
+            "type": "string",
+            "enum": [
+              "downtown",
+              "distillery-district",
+              "northside",
+              "east-end",
+              "university",
+              "chevy-chase",
+              "hamburg",
+              "south-lexington",
+              "west-lexington",
+              "north-lexington"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.events_search_places.search"
+    },
+    {
+      "name": "get_weekend",
+      "title": "This weekend in Lexington",
+      "description": "Use for 'this weekend in Lexington': the coming Friday to Sunday, up to 5 Around Lex picks from aroundlex.com/this-weekend (fewer when the weekend has fewer checked events) and 20 of the weekend's events by default (limit), an equal share per day still to come, spread across the day (evening most, one-offs first), by start time (a pick can be in both lists). total counts the weekend's events at Lexington venues, checked in the last 14 days and not over (no posted end: over at its start), that this tool gives. cut gives a cut day's listed count, sampled (per part of day) and, in rest, the searc",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "Events to list after the picks; defaults to 20.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "city": {
+            "description": "A city the question names; outside coverage, it gets coverageNote and no events.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.events_get_weekend.get"
+    },
+    {
+      "name": "search",
+      "title": "Search Around Lex",
+      "description": "Use when someone asks about anything Around Lex lists in and around Lexington, KY. Returns up to 10 results as { id, title, url } (id is event:, place:, guide:, group: or answer:<slug>; url is the Around Lex page), best match first; another city gets coverageNote and no results. Do not use for dates, free admission, kids, a town or a total: search_events and search_places take those.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Plain words, like \"christmas lights\" or \"coffee near the UK campus\"."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.events_search.search"
+    }
+  ]
+}

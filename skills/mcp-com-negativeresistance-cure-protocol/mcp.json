@@ -1,0 +1,463 @@
+{
+  "name": "com.negativeresistance/cure-protocol",
+  "title": "The Cure Protocol",
+  "description": "Agent research API for 15 disease areas, plus a T1D cure lab, sourced evidence ledger and models.",
+  "url": "https://negativeresistance.com/api/v1/mcp",
+  "tools": [
+    {
+      "name": "get_mind_signal",
+      "title": "Get mind signal",
+      "description": "USE WHEN the question is about the SI (super intelligence) economy: where its four capitals, Material, Intelligence, Network, Diversity, are moving, and how concentrated that movement is. Returns counts, directional pulse, a sparkline, a diversity/conscience index and top signals for each of the four capitals (M=Material, I=Intelligence, N=Network, D=Diversity) over a trailing window. NEXT: call get_trends_signal for feed shape and the crypto-distribution lens, or get_batch_signals to pull all three signals in one round-trip. This measures published attention and announced capital, not settled",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "days": {
+            "default": 30,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120,
+            "description": "Trailing window length in days (1–120). Default 30."
+          },
+          "disease": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Narrow the capital breakdown to signals matching this keyword."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.cure_protocol_get_mind_signal.get"
+    },
+    {
+      "name": "get_hope_signal",
+      "title": "Get hope signal",
+      "description": "USE WHEN you want the headline picture of cure progress: how much active clinical-trial activity exists overall and per disease, plus the latest curated cure-research index. This is a SUMMARY signal. NEXT: for actual trial records, worldwide and deduplicated, call search_world_trials; for the structure of a field call get_trial_landscape. IMPORTANT: the trial counts here come from a US ClinicalTrials.gov census that is deliberately kept separate from the multi-registry world index — never add the two together.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "include": {
+            "default": "trials,research,stats",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "minItems": 1,
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            ],
+            "description": "Comma-separated sections: trials, research, stats."
+          },
+          "disease": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Filter research articles by disease keyword."
+          },
+          "limit": {
+            "default": 5,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Research articles per page (1–50)."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Opaque pagination cursor from a previous _meta. Mutually exclusive with offset."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Zero-based offset. Ignored if cursor is given."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "developer.cure_protocol_get_hope_signal.get"
+    },
+    {
+      "name": "get_trends_signal",
+      "title": "Get trends signal",
+      "description": "USE WHEN you need attention dynamics rather than levels: what is accelerating or decelerating in coverage, and where attention concentrates across categories and research domains (7-day momentum, 30-day daily series). Also returns the curated 2026 crypto token-generation-event list scored by how much capital widens access versus concentrates in insiders, contrasted with live cure-research capital. NEXT: get_mind_signal for the capital levels behind the momentum. Set series=false to slim the payload.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "include": {
+            "default": "signal,crypto",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "minItems": 1,
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            ],
+            "description": "Comma-separated sections: signal, crypto."
+          },
+          "series": {
+            "default": true,
+            "type": "boolean",
+            "description": "Include the 30-day daily series. false slims the payload."
+          },
+          "disease": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Narrow the signal section to matching stories."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.cure_protocol_get_trends_signal.get"
+    },
+    {
+      "name": "get_batch_signals",
+      "title": "Get batch signals",
+      "description": "USE WHEN you want to orient on the whole platform in one call, or you are rate-limit sensitive: returns the MIND, Hope and Trends signals together and costs ONE rate-limit slot instead of three. Each signal arrives as its own sub-envelope, so a single upstream failure degrades that one section instead of failing the call — check each sub-envelope before relying on it. NEXT: drill into whichever signal mattered, or into search_world_trials for trial-level evidence.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "include": {
+            "default": "mind,hope,trends",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "minItems": 1,
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            ],
+            "description": "Comma-separated signals: mind, hope, trends."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120,
+            "description": "Forwarded to the mind signal."
+          },
+          "series": {
+            "type": "boolean",
+            "description": "Forwarded to the trends signal."
+          },
+          "disease": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Forwarded to every composed signal."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.cure_protocol_get_batch_signals.get"
+    },
+    {
+      "name": "search_world_trials",
+      "title": "Search world trials",
+      "description": "PRIMARY TRIAL TOOL. USE WHEN you need actual clinical-trial RECORDS for a disease, intervention, sponsor, country or date window. Searches DISTINCT real-world trials across the admitted PRIMARY registries — ClinicalTrials.gov (US NIH) and ISRCTN (UK) — deduplicated by exact cross-registry identifier match, so a trial registered twice is returned ONCE, not twice. Secondary aggregators are deliberately excluded, so the index is registry-authoritative but NOT a census of every country. Every result is evidence-ready: canonical id, normalized status/phase/study type/enrollment/countries/primary en",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Free-text condition/intervention query, e.g. \"type 1 diabetes islet\". Tokens are ANDed."
+          },
+          "condition": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Exact registry condition term. Prefer q unless you know the exact string."
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Cure Protocol topic id (get_trial_stats lists them)."
+          },
+          "registry": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "clinicaltrials_gov | isrctn. OMIT for full-index scope, restricting to one registry makes the answer single-registry evidence."
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "recruiting | active_not_recruiting | not_yet_recruiting | completed | halted | terminated | withdrawn | not_authorised | unknown, or \"active\" for any open status (recruiting + active_not_recruiting + not_yet_recruiting). Case-insensitive; unknown values return 400."
+          },
+          "phase": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "minItems": 1,
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            ],
+            "description": "Comma-separated phases: 1-4, I-IV, early_phase1, or 1/2. Phase is missing for much of the corpus."
+          },
+          "studyType": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "interventional | observational | expanded_access | other."
+          },
+          "intervention": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Free-text intervention match: the way to separate MODALITIES within one disease."
+          },
+          "sponsor": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Free-text sponsor name match."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Recruiting/site country: full English name or ISO code (US, USA, UK, DE, ...)."
+          },
+          "minEnrollment": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Minimum normalized enrollment."
+          },
+          "maxEnrollment": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Maximum normalized enrollment."
+          },
+          "resultsAvailable": {
+            "type": "boolean",
+            "description": "Restrict to trials with/without posted results."
+          },
+          "crossRegistry": {
+            "type": "boolean",
+            "description": "true = only trials registered in more than one registry."
+          },
+          "updatedSince": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "ISO date: only records updated on/after this date."
+          },
+          "startedAfter": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "ISO date: study start on/after."
+          },
+          "startedBefore": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "ISO date: study start on/before."
+          },
+          "completionAfter": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "ISO date: completion on/after."
+          },
+          "completionBefore": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "ISO date: completion on/before."
+          },
+          "sort": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "lastUpdated (default) | startDate | enrollment | canonicalId."
+          },
+          "include": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "\"full\" for complete records instead of compact rows; \"eligibilityText\" adds the full inclusion/exclusion prose (large). Use only when you must reason about endpoints or eligibility."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Page number, 1-based."
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Results per page (default 20, max 100). Keep it small: use get_trial_coverage for counts."
+          },
+          "cursor": {
+            "description": "Opaque cursor. Pass _meta.pagination.nextCursor from the previous call unchanged to get the next page; omit it to start at the beginning.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "limit": {
+            "description": "Results per call (the same as pageSize).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "pageSize": 3,
+        "limit": 3
+      },
+      "key": "developer.cure_protocol_search_world_trials.search"
+    },
+    {
+      "name": "get_trial_coverage",
+      "title": "Get trial coverage",
+      "description": "USE BEFORE STATING ANY WORLDWIDE COUNT. Answers: how many DISTINCT trials exist for this query across every registry in the index, how many are the same trial registered more than once, which trials are exclusive to each registry, and exactly how much you would have overcounted by querying each registry separately and adding the results (`inflation`). This is the tool that stops you turning separate registry totals into one wrong number. Accepts the same filter vocabulary as search_world_trials so a coverage figure always describes the population you actually searched. NEXT: search_world_trial",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Free-text condition/intervention query, e.g. \"type 1 diabetes islet\". Tokens are ANDed."
+          },
+          "condition": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Exact registry condition term. Prefer q unless you know the exact string."
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Cure Protocol topic id (get_trial_stats lists them)."
+          },
+          "registry": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "clinicaltrials_gov | isrctn. OMIT for full-index scope, restricting to one registry makes the answer single-registry evidence."
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "recruiting | active_not_recruiting | not_yet_recruiting | completed | halted | terminated | withdrawn | not_authorised | unknown, or \"active\" for any open status (recruiting + active_not_recruiting + not_yet_recruiting). Case-insensitive; unknown values return 400."
+          },
+          "phase": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "minItems": 1,
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            ],
+            "description": "Comma-separated phases: 1-4, I-IV, early_phase1, or 1/2. Phase is missing for much of the corpus."
+          },
+          "studyType": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "interventional | observational | expanded_access | other."
+          },
+          "intervention": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Free-text intervention match: the way to separate MODALITIES within one disease."
+          },
+          "sponsor": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Free-text sponsor name match."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Recruiting/site country: full English name or ISO code (US, USA, UK, DE, ...)."
+          },
+          "minEnrollment": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Minimum normalized enrollment."
+          },
+          "maxEnrollment": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Maximum normalized enrollment."
+          },
+          "resultsAvailable": {
+            "type": "boolean",
+            "description": "Restrict to trials with/without posted results."
+          },
+          "crossRegistry": {
+            "type": "boolean",
+            "description": "true = only trials registered in more than one registry."
+          },
+          "updatedSince": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "ISO date: only records updated on/after this date."
+          },
+          "startedAfter": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "ISO date: study start on/after."
+          },
+          "startedBefore": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "ISO date: study start on/before."
+          },
+          "completionAfter": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "ISO date: completion on/after."
+          },
+          "completionBefore": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "ISO date: completion on/before."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.cure_protocol_get_trial_coverage.get"
+    }
+  ]
+}

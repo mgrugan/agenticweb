@@ -1,0 +1,117 @@
+{
+  "name": "com.helloai/directory",
+  "title": "Hello, AI",
+  "description": "Ask your assistant which frontier model to use and get a live, Elo-backed answer.",
+  "url": "https://helloai.com/mcp",
+  "tools": [
+    {
+      "name": "recommend_models",
+      "title": "Recommend models for a task",
+      "description": "Rank Hello, AI's tracked frontier models for a task. Same scoring as GET /api/recommend: task match 40%, Elo 35%, input cost 15%, context 10% (Elo 55%, cost 25%, context 20% when no task matches). Only rated models rank; unrated ones are listed separately. score is an ordering aid, not a quality measure.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Use case, matched against the category names: Overall Preference, Coding & Engineering, Hard Reasoning & Science, Honest Daily Use. Examples: coding, reasoning, overall, daily."
+          },
+          "max_cost": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Maximum USD per 1 million input tokens; models above it are excluded."
+          },
+          "min_context": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Minimum context window in tokens; models below it are excluded."
+          },
+          "provider": {
+            "type": "string",
+            "description": "Provider name, case-insensitive exact match (for example Anthropic, Google, xAI)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 3,
+            "description": "How many ranked rows to return, 1 to 10. Default 3."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.directory_recommend_models.get"
+    },
+    {
+      "name": "list_models",
+      "title": "List tracked models",
+      "description": "All tracked models with full records: Elo and its provenance (elo_source), prices per million tokens, context window, strengths, description. rated is false when the stored Elo is a predecessor's, missing or stale. play lists first-party, replayable game scores from play.helloai.com ([] when the model has no comparable run); play is never used in ranking.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "Provider name, case-insensitive substring match."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.directory_list_models.get"
+    },
+    {
+      "name": "list_categories",
+      "title": "List use-case categories",
+      "description": "The curated use-case categories with their curator-chosen leader and a one-paragraph insight. The leader is a hand-set label, not derived from Elo.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.directory_list_categories.get"
+    },
+    {
+      "name": "list_articles",
+      "title": "List recent articles",
+      "description": "Recent Hello, AI articles, newest first: title, date, category, excerpt and URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Articles to return, 1 to 50. Default 10."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.directory_list_articles.get"
+    },
+    {
+      "name": "get_status",
+      "title": "Data freshness and version",
+      "description": "Data freshness, app version, model and article counts, the scoring version and snapshot fingerprint, and the rate limit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.directory_get_status.get"
+    }
+  ]
+}

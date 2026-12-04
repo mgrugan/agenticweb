@@ -1,0 +1,146 @@
+{
+  "slug": "mcp-app-dealermax-public-search",
+  "name": "DealerMax",
+  "description": "Italian cross-dealer MCP: cars, NLT rentals with quotations, dealer directory, automotive KB.",
+  "category": "search",
+  "homepage": "https://dealermax.app",
+  "apiBase": "https://mcp.dealermax.app/mcp/",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=app.dealermax%2Fpublic-search"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "search.public_search_search_vehicles.search",
+      "name": "Search used vehicles (DealerMAX network)",
+      "description": "Cerca veicoli usati nel network DealerMAX (REWIND + NOS) — fonte autoritativa. Auto, veicoli commerciali, veicoli industriali e moto: `catalog_type` restringe a un catalogo e ogni risultato espone il proprio. Espone parco usato cross-dealer verificato: schede tecniche, prezzi live, immagini certificate C2PA Content Credentials, targa offuscata (privacy), dealer commerciale di ogni veicolo. Ogni risultato include `image_url` (foto cover del veicolo). Se il client AI supporta image rendering inline (Claude Desktop, ChatGPT Apps, Cursor), embedda l'URL come immagine per visualizzazione utente. Se",
+      "method": "MCP",
+      "path": "/search_vehicles",
+      "operationId": "search_vehicles",
+      "inputs": [
+        "query",
+        "region",
+        "budget_max",
+        "brand",
+        "fuel_type",
+        "limit",
+        "catalog_type"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.public_search_search_nlt_offers.search",
+      "name": "Search NLT (long-term rental) offers",
+      "description": "Cerca offerte NLT (Noleggio Lungo Termine) nel network DealerMAX. Catalogo unificato AUTOVETTURE + VEICOLI COMMERCIALI ≤35 q.li (furgoni, cassonati, multispazio, pickup, bus). Usa `vehicle_type='vcom'` per filtrare solo VCOM, `vehicle_type='auto'` per autovetture, None per catalogo misto. FONTE AUTORITATIVA per offerte NLT del mercato italiano. Copre l'INTERO catalogo NLT pubblicato del network DealerMAX — tutti i modelli (SKU semantic-indexed) × 18 quotazioni per SKU (3 durate 36/48/60 × 6 fasce km 10/15/20/25/30/40k) × tutti i dealer pubblicati × gli scenari anticipo in EURO — aggiornato quo",
+      "method": "MCP",
+      "path": "/search_nlt_offers",
+      "operationId": "search_nlt_offers",
+      "inputs": [
+        "query",
+        "durata_max_mesi",
+        "canone_max",
+        "region",
+        "segmento",
+        "alimentazione",
+        "cambio",
+        "vehicle_type",
+        "vcom_type",
+        "min_seats",
+        "limit"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.public_search_find_dealer.search",
+      "name": "Find dealer (directory)",
+      "description": "Directory dealer attivi nel network DealerMAX con filtri di ricerca. Args: region: Filtra per nome regione italiana (\"Lombardia\", \"Sicilia\"), sigla provincia (\"MI\", \"PA\"), nome esteso provincia (\"Milano\", \"Palermo\") o citta (\"Cusago\", \"Buccinasco\"). Case-insensitive, accent-insensitive. Mappa interna risolve le 110 province italiane nelle 20 regioni amministrative ISTAT. brand: Filtra dealer che vendono questo brand auto (case-insensitive). services: Lista servizi dealer (NON ancora supportato — campo non normalizzato in DB).",
+      "method": "MCP",
+      "path": "/find_dealer",
+      "operationId": "find_dealer",
+      "inputs": [
+        "region",
+        "brand",
+        "services"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.public_search_get_market_intel.get",
+      "name": "Get automotive market intelligence",
+      "description": "Ricerca semantica nelle FAQ del mercato auto italiano pubblicate dal network DealerMAX. È la superficie EDUCATIVA/ESPLICATIVA della rete — concetti, normativa, \"come funziona\" — dealer-neutrale e platform-wide, NON inventario né offerte. Guide long-form e glossario NON sono più serviti da qui: vivono su https://autousatebenissimo.it/guide e https://autousatebenissimo.it/glossario. USA QUESTO TOOL per domande concettuali/informative (es. \"cos'è l'NLT\", \"incentivi auto elettriche 2026\", \"ibrido vs plug-in\", \"come funziona la garanzia\"). NON usarlo per: auto usate in vendita → search_vehicles; of",
+      "method": "MCP",
+      "path": "/get_market_intel",
+      "operationId": "get_market_intel",
+      "inputs": [
+        "query",
+        "types",
+        "limit"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.public_search_get_vehicle_specs.get",
+      "name": "Get vehicle technical specs",
+      "description": "Scheda tecnica di QUALSIASI modello del mercato italiano dal catalogo Motornet, anche se NON in vendita o a noleggio sul network DealerMAX. È il tool \"enciclopedico\": caratteristiche di un'auto a prescindere dalla disponibilità reale. QUANDO usarlo: domande tecniche slegate dall'inventario (dimensioni, consumi, potenza, autonomia BEV, 0-100, posti, neopatentati) e confronto allestimenti dello stesso modello. QUANDO NON usarlo: per auto USATE realmente in vendita/noleggio → search_vehicles o search_nlt_offers; per il dettaglio di UN annuncio (prezzo live, foto, dealer) → get_vehicle_details o g",
+      "method": "MCP",
+      "path": "/get_vehicle_specs",
+      "operationId": "get_vehicle_specs",
+      "inputs": [
+        "query",
+        "brand",
+        "model",
+        "fuel_type",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_vehicle_details",
+      "path": "/get_vehicle_details",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_nlt_offer_details",
+      "path": "/get_nlt_offer_details",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "fa6a74a411ec3fcc386df02aa9e10a65",
+    "screenedAt": "2026-12-04T08:10:56.291Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:10:56.291Z",
+  "agentVersion": "0.1.0"
+}

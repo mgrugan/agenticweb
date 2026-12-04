@@ -1,0 +1,282 @@
+{
+  "name": "com.adamfreemer/fedcontracts",
+  "title": "Fed Contracts",
+  "description": "Federal IT contract awards and open SAM.gov opportunities: recompetes, likely incumbents, profiles.",
+  "url": "https://fedcontracts.adamfreemer.com/mcp",
+  "tools": [
+    {
+      "name": "search_awards",
+      "title": "Search contract awards",
+      "description": "Search federal IT/software contract awards signed in the last N days (default 90), newest first. The window filters on signing date, so to find a long-running contract by name (signed years ago, still active) set days up to 3650. Use it to answer \"who won what\" questions, e.g. \"Which companies won DHS cloud contracts this quarter?\" or \"Find awards mentioning Login.gov at GSA\". Contract number lookup: put a PIID in keyword (e.g. \"36C10B23F0328\"; dashes optional) to fetch that award directly, whenever it was signed; the days window is ignored. The same order number can exist under different pare",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "A contract number (PIID) to look up, or a substring to match in the award description"
+          },
+          "agency": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Agency abbreviation, sub-agency acronym, or name fragment"
+          },
+          "naics_code": {
+            "type": "string",
+            "description": "NAICS code or prefix (2-6 digits), e.g. 541511 or 54151",
+            "pattern": "^[0-9]{2,6}$"
+          },
+          "state": {
+            "type": "string",
+            "description": "2-letter place-of-performance state code, e.g. VA",
+            "pattern": "^[A-Za-z]{2}$"
+          },
+          "min_amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum award amount in USD"
+          },
+          "set_aside": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]{1,20}$",
+            "description": "Set-aside code (SBA, 8A, 8AN, HZC, SDVOSBC, WOSB, NONE, ...) or small_business for any small-business set-aside"
+          },
+          "max_offers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "At most this many offers received (awards with no reported count are excluded)"
+          },
+          "vehicle": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]{2,50}$",
+            "description": "Parent IDV PIID or prefix, e.g. 47QTCA (the vehicle an order sits under)"
+          },
+          "work_type": {
+            "type": "string",
+            "enum": [
+              "services",
+              "products"
+            ],
+            "description": "services (PSC starts with a letter) or products (PSC starts with a digit)"
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3650,
+            "description": "Look back this many days by signed date (default 90)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max awards to return (default 25)"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Skip this many awards (paging; use next_offset from the previous response)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.fedcontracts_search_awards.search"
+    },
+    {
+      "name": "recent_awards",
+      "title": "Recent contract wins",
+      "description": "Who just won federal IT/software work and may be staffing up. Lists contracts signed in the last N days (default 30), newest first, plus a per-company summary (award count and total dollars across the whole window, largest first). Use for \"Who won VA contracts this month?\" or \"Which companies are winning at USCIS?\". agency accepts an abbreviation (DHS, VA, HHS), sub-agency acronym (USCIS, FEMA, CMS), or a 4+ character name fragment; matched_agencies shows how it was read. Interpreting results: a new award is a hiring signal mainly for services work (development, engineering, support). Software",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "agency": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Agency abbreviation, sub-agency acronym, or name fragment (optional)"
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Look back this many days by signed date (default 30)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max awards and companies to return (default 25)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.fedcontracts_recent_awards.get"
+    },
+    {
+      "name": "expiring_contracts",
+      "title": "Contracts ending soon",
+      "description": "Federal IT/software contracts with an end date in the next N days (default 180), soonest first, with the incumbent company. To look further out, set starting_in_days: the window then runs from that many days ahead for within_days days (for \"ending next year\", start at the days until Jan 1 and use within_days 365). When total_count exceeds what was returned, pass next_offset as offset for the next page. Upcoming recompetes are hiring signals: incumbents staff up to defend, competitors staff up to bid, and the winner often hires the incumbent's people. Each contract has an option_status: - final",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "agency": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Agency abbreviation, sub-agency acronym, or name fragment (optional)"
+          },
+          "within_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 730,
+            "description": "Window length in days (default 180)"
+          },
+          "starting_in_days": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 730,
+            "description": "Start the window this many days from today (default 0)"
+          },
+          "min_amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum award amount in USD"
+          },
+          "recompete_only": {
+            "type": "boolean",
+            "description": "Only contracts in their final period (default false)"
+          },
+          "set_aside": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]{1,20}$",
+            "description": "Set-aside code (SBA, 8A, 8AN, HZC, SDVOSBC, WOSB, NONE, ...) or small_business for any small-business set-aside"
+          },
+          "max_offers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "At most this many offers received (awards with no reported count are excluded)"
+          },
+          "vehicle": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]{2,50}$",
+            "description": "Parent IDV PIID or prefix, e.g. 47QTCA (the vehicle an order sits under)"
+          },
+          "work_type": {
+            "type": "string",
+            "enum": [
+              "services",
+              "products"
+            ],
+            "description": "services (PSC starts with a letter) or products (PSC starts with a digit)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max contracts to return (default 25)"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Skip this many contracts (paging; use next_offset from the previous response)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.fedcontracts_expiring_contracts.get"
+    },
+    {
+      "name": "open_opportunities",
+      "title": "Open opportunities with incumbent candidates",
+      "description": "Open federal IT/software contract opportunities from SAM.gov (sources sought, presolicitations, and solicitations), each with the awards that may be the incumbent work it follows on from. This is the forward-looking companion to expiring_contracts: that tool shows contracts ending; this one shows the notices that may replace them, and who may hold the work now. Listing: by default only notices that can still be answered (status \"open\": response deadline not yet passed, or \"no_deadline\", common for sources sought). SAM keeps notices \"active\" long after responses close; set include_closed=true t",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "agency": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Department (DHS, VA, HHS) or sub-agency (USCIS, FEMA), abbreviation or name fragment"
+          },
+          "keyword": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Words that must all appear in the notice title, text or solicitation number, e.g. \"SNOMED\", \"service desk\" or \"36C10B27Q0144\""
+          },
+          "naics_code": {
+            "type": "string",
+            "pattern": "^[0-9]{5,6}$",
+            "description": "NAICS code, e.g. 541512"
+          },
+          "set_aside": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]{1,20}$",
+            "description": "Set-aside code (SBA, 8A, HZC, SDVOSBC, WOSB, ...) or small_business for any small-business set-aside"
+          },
+          "notice_type": {
+            "type": "string",
+            "enum": [
+              "sources_sought",
+              "presolicitation",
+              "solicitation",
+              "combined",
+              "award",
+              "special",
+              "justification"
+            ],
+            "description": "Limit to one notice type (default: sources_sought, presolicitation, solicitation, combined)"
+          },
+          "due_within_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Only notices whose response deadline falls within this many days"
+          },
+          "include_closed": {
+            "type": "boolean",
+            "description": "Include notices whose response deadline has passed (default false)"
+          },
+          "include_inactive": {
+            "type": "boolean",
+            "description": "Include notices SAM has archived (default false)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max opportunities to return (default 25)"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Skip this many (paging; use next_offset from the previous response)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.fedcontracts_open_opportunities.get"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "name": "com.proppasscheck/prop-firm-tools",
+  "title": "PropPassCheck",
+  "description": "Prop firm challenge rules, pass odds from your own trades, fees and rule changes. No affiliates.",
+  "url": "https://proppasscheck.com/mcp",
+  "tools": [
+    {
+      "name": "list_challenges",
+      "title": "Find prop firm challenges",
+      "description": "Lists the prop firm accounts PropPassCheck tracks (evaluation challenges and instant funding), each with its id, targets, loss limits, price and the date the rules were last checked. Filter by firm, account type, market, drawdown type, price and the rules a trading style needs (no daily loss limit, no consistency rule, weekend holding, news trading).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "firm": {
+            "type": "string",
+            "description": "Part of a firm name, for example \"FTMO\". Leave out for all firms."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "instant",
+              "1-step",
+              "2-step",
+              "3-step"
+            ],
+            "description": "Account type."
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "forex",
+              "futures"
+            ],
+            "description": "Forex and CFD firms, or futures firms."
+          },
+          "drawdown": {
+            "type": "string",
+            "enum": [
+              "static",
+              "trailing"
+            ],
+            "description": "static: the maximum loss never moves. trailing: it follows the account up (including ones that lock at the start)."
+          },
+          "no_daily_limit": {
+            "type": "boolean",
+            "description": "Only accounts with no daily loss limit."
+          },
+          "no_consistency_rule": {
+            "type": "boolean",
+            "description": "Only accounts with no best-day consistency rule."
+          },
+          "weekend_holding": {
+            "type": "boolean",
+            "description": "Leave out accounts recorded as not allowing trades held over the weekend."
+          },
+          "news_trading": {
+            "type": "boolean",
+            "description": "Leave out accounts recorded as restricting trading around news."
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Only accounts with a recorded fee at or below this, in dollars."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.prop_firm_tools_list_challenges.get"
+    },
+    {
+      "name": "rule_changes",
+      "title": "Recent prop firm rule changes",
+      "description": "Changes PropPassCheck has recorded to prop firms' rules, newest first: targets, loss limits, drawdown type, consistency rules, payouts, splits and prices, with the old and new value and whether the change is better or worse for traders. Filter by firm.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "firm": {
+            "type": "string",
+            "description": "Part of a firm name. Leave out for all firms."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many to return, default 20."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.prop_firm_tools_rule_changes.get"
+    },
+    {
+      "name": "test_stats",
+      "title": "Test a strategy from its headline numbers",
+      "description": "For a trader with no trade list: estimates the chance of passing, the chance of a first payout and the likely fees per payout from a win rate, reward-to-risk, risk per trade and trades per day. It treats every win and every loss as the same size and every day as alike, so it is rougher than a test of real trades and usually a little optimistic.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "win_rate": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 99,
+            "description": "Percentage of trades that win, for example 45."
+          },
+          "reward_to_risk": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 20,
+            "description": "Average win divided by average loss, for example 2 for a 1:2 strategy."
+          },
+          "risk_per_trade": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 10,
+            "description": "Percentage of the account lost on a losing trade, for example 1."
+          },
+          "trades_per_day": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 30,
+            "description": "Average trades per trading day, for example 1.5."
+          },
+          "challenge_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 10,
+            "description": "Up to 10 PropPassCheck account ids."
+          },
+          "firm": {
+            "type": "string",
+            "description": "Or: part of a firm name, to test that firm's accounts. Leave both out to rank every account."
+          }
+        },
+        "required": [
+          "win_rate",
+          "reward_to_risk",
+          "risk_per_trade",
+          "trades_per_day"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "win_rate": 1,
+        "reward_to_risk": 0.1,
+        "risk_per_trade": 0.05,
+        "trades_per_day": 0.1
+      },
+      "key": "tools.prop_firm_tools_test_stats.get"
+    },
+    {
+      "name": "price_history",
+      "title": "Prop firm list prices and price changes",
+      "description": "List prices with the date tracking began, the lowest list price in the last 30 days and every price change the firm made. Name challenge ids or a firm, or leave both out for every account whose list price changed in the last 90 days. List prices only: PropPassCheck does not track discount codes or use affiliate links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "challenge_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 10,
+            "description": "Up to 10 PropPassCheck account ids."
+          },
+          "firm": {
+            "type": "string",
+            "description": "Or: part of a firm name, to test that firm's accounts. Leave both out to rank every account."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.prop_firm_tools_price_history.get"
+    }
+  ]
+}

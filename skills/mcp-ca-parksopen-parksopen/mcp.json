@@ -1,0 +1,133 @@
+{
+  "name": "ca.parksopen/parksopen",
+  "title": "Parks Open",
+  "description": "Live BC Parks campsite and day-pass status with freshness and official booking links.",
+  "url": "https://parksopen.ca/api/mcp",
+  "tools": [
+    {
+      "name": "parksopen_find_open_parks",
+      "title": "Find parks with openings (ranked)",
+      "description": "Use this when the user has not named a park and wants PARKS ranked by soonest opening or estimated drive time, such as 'where can I camp this weekend' or 'anything near Vancouver with space'. It uses the default tent-compatible inventory and can filter confirmed amenities. Do not use it when van, trailer, RV, or other equipment fit matters; use parksopen_search_campsites with equipment_class. For a named park use parksopen_search_campsites or parksopen_park_availability_calendar.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "system": {
+            "description": "reservation system id, e.g. bc_parks. Omit for the default system.",
+            "type": "string"
+          },
+          "province": {
+            "description": "province code or URL prefix (bc, on, …) — an alternative to system.",
+            "type": "string"
+          },
+          "weekend": {
+            "description": "this coming weekend (Fri→Sun, 2 nights)",
+            "type": "boolean"
+          },
+          "start_date": {
+            "description": "a specific arrival date; omit to find the soonest opening",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "nights": {
+            "description": "default 2 (weekend) or 1",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "horizon_days": {
+            "description": "how far ahead to look when no date is fixed; default 14",
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 35
+          },
+          "near_city": {
+            "description": "rank by drive time from this city (Vancouver, Victoria, Nanaimo, Whistler, Kelowna, Kamloops, Cranbrook, Prince George, Fort St. John)",
+            "type": "string"
+          },
+          "region": {
+            "description": "restrict to a region name as the site shows it, e.g. 'Vancouver Island'",
+            "type": "string"
+          },
+          "amenities": {
+            "description": "ANDed site attributes (confirmed-only; the count is a floor)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.parksopen_parksopen_find_open_parks.search"
+    },
+    {
+      "name": "parksopen_check_alerts",
+      "title": "Closures, fire bans, advisories, nearby wildfires",
+      "description": "Use this when checking current closures, fire bans, advisories, or nearby wildfires for one park or system-wide. Run it before recommending a park in summer; these are 'verify before you travel' notices, never a booking or safety claim.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "system": {
+            "description": "reservation system id, e.g. bc_parks. Omit for the default system.",
+            "type": "string"
+          },
+          "province": {
+            "description": "province code or URL prefix (bc, on, …) — an alternative to system.",
+            "type": "string"
+          },
+          "park": {
+            "description": "park name; omit for a system-wide summary",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.parksopen_parksopen_check_alerts.get"
+    },
+    {
+      "name": "parksopen_check_day_passes",
+      "title": "Check BC Parks day-pass availability",
+      "description": "Use this when the user asks whether a BC Parks day-use pass is required, available, sold out, not released yet, or closed for a date, park, access area, or AM/PM slot. It returns the access areas currently covered by live checks across a three-day booking window, with explicit No pass needed versus Sold out states, freshness, coverage limits, the Parks Open comparison page, and the official BC Parks booking handoff. If live inventory is stale, incomplete, or conflicts with published rules, it fails closed and will not claim Available or Sold out.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "date": {
+            "description": "visit date, YYYY-MM-DD. Omit for today in British Columbia.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "days": {
+            "description": "number of consecutive dates to compare, 1 to 3; default is the full 3-day booking window",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "parks": {
+            "description": "optional park names, e.g. ['Golden Ears', 'Garibaldi']; omit to return every tracked day-pass park",
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.parksopen_parksopen_check_day_passes.get"
+    }
+  ]
+}

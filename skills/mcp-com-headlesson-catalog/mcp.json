@@ -1,0 +1,128 @@
+{
+  "name": "com.headlesson/catalog",
+  "title": "headlesson",
+  "description": "Find and compare headless apps (CLI, MCP, API) for agents, with sources, lessons and changes.",
+  "url": "https://mcp.headlesson.com/mcp",
+  "tools": [
+    {
+      "name": "headlesson_get",
+      "title": "Get tried steps, test results and pitfalls",
+      "description": "Get one record by an ID from headlesson_search: an app, usecase, feature, concept or change. For an app, sections [\"lesson\",\"gotchas\"] return the install, check and first-task steps with the recorded test result (a dated observation by the headlesson operator) and known failure conditions; \"relations\" lists alternatives and what it wraps or depends on; \"axes\" returns every compared fact. Without sections you get the description, interfaces and six main axes. Each fact carries its source and check date; private sources appear as labels, not links. Official MCP Registry listing IDs are fetched l",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Record ID or the special axes/search-guide ID; missing records return nearby ID suggestions.",
+            "examples": [
+              "app:postiz",
+              "feature:since-2025",
+              "axes",
+              "search-guide"
+            ]
+          },
+          "sections": {
+            "description": "App sections to return in text and structuredContent; omitted means description, interfaces and six major axes.",
+            "examples": [
+              [
+                "lesson",
+                "gotchas"
+              ],
+              [
+                "axes",
+                "relations",
+                "changes"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "lesson",
+                "relations",
+                "gotchas",
+                "changes",
+                "axes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "id": "app:postiz"
+      },
+      "key": "search.catalog_headlesson_get.get"
+    },
+    {
+      "name": "headlesson_whats_new",
+      "title": "Changes in agent tools since a date",
+      "description": "List dated changes in agent tools and standards (new tools, renames, deprecations, breaking changes, new standards) since a date, optionally by kind or affected record. Useful for checking what changed after your training data. Public source URLs are kept; private sources appear as labels.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "since": {
+            "description": "Inclusive event-date lower bound in YYYY-MM-DD; omitted uses the previous 90 days, not source confirmation dates.",
+            "examples": [
+              "2026-01-01"
+            ],
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "kinds": {
+            "description": "Change kinds to include; the array is an OR-list.",
+            "examples": [
+              [
+                "breaking",
+                "deprecation"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "new",
+                "rename",
+                "deprecation",
+                "breaking",
+                "standard",
+                "acquisition"
+              ]
+            }
+          },
+          "about": {
+            "description": "Affected record ID to filter changes, such as an app or protocol.",
+            "examples": [
+              "proto:mcp"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "description": "Maximum changes, from 1 to 100; default is 20.",
+            "examples": [
+              20
+            ],
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.catalog_headlesson_whats_new.get"
+    }
+  ]
+}

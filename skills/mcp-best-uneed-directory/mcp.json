@@ -1,0 +1,190 @@
+{
+  "name": "best.uneed/directory",
+  "title": "Uneed",
+  "description": "Search uneed.best's curated product directory: launches, rankings, deals and alternatives",
+  "url": "https://mcp.uneed.best/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Search products",
+      "description": "Use this whenever the user asks for software or a tool to do something (\"a tool to send newsletters\", \"best screen recorder for Mac\", \"free alternative to Notion\"), or names a product they want to know more about. Searches uneed.best's directory of thousands of tools (SaaS, AI, dev, design, marketing...) with full-text and typo-tolerant matching over names, descriptions and tags. Results are ordered by relevance and popularity only — paid placement never affects the order here. `premium: true` on a result means that product pays for featured placement on the Uneed website; surface it as a disc",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Search terms, e.g. \"email marketing\" or a product name"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.directory_search_products.search"
+    },
+    {
+      "name": "get_trending",
+      "title": "Community rankings",
+      "description": "Use this when the user asks what is trending, popular or best among new software, AI tools or startups this week, month or year. Returns the community-voted rankings for a period: 'daily' | 'weekly' | 'monthly' | 'yearly'. Rankings cover products LAUNCHED in the period, ordered purely by summed community vote value — paid placement is not a factor; weeks are ISO weeks (Monday-Sunday) anchored to America/Los_Angeles, the launch timezone. Pass date (YYYY-MM-DD) to get the period containing that date (e.g. a past week's winners); omit it for the current period. Each entry's `rank` is its position",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly",
+              "yearly"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Any date inside the wanted period (YYYY-MM-DD). Omit for the current period."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          }
+        },
+        "required": [
+          "period"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "period": "daily",
+        "limit": 3
+      },
+      "key": "shopping.directory_get_trending.get"
+    },
+    {
+      "name": "get_recent_launches",
+      "title": "Recent launches",
+      "description": "Use this when the user asks what is new or what launched recently in software, AI tools or startups. Lists the most recent product launches on uneed.best, newest first, optionally filtered by category (slug or name, see list_categories) and/or tag slug. Ordered strictly by launch date — paid placement is not a factor. Combine with get_trending to know which of them the community voted up.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Category slug or exact name (see list_categories)"
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Tag slug"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.directory_get_recent_launches.get"
+    },
+    {
+      "name": "list_deals",
+      "title": "Active deals",
+      "description": "Use this when the user asks for a discount, coupon or promo code on any software or SaaS, or wants the cheapest way to get a paid tool. Lists the active offers published by makers on uneed.best, each attached to the product it applies to (name, slug, URL, category). Optionally filter by category. Use get_product on a deal's slug for the full product profile.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Category slug or exact name (see list_categories)"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.directory_list_deals.get"
+    },
+    {
+      "name": "list_products_for_sale",
+      "title": "Products for sale",
+      "description": "Use this when the user wants to buy a SaaS, micro SaaS or side project, or asks which businesses are for sale. Lists products their makers put up for acquisition on uneed.best, newest listing first, with asking price and trailing twelve-month revenue and profit when the maker disclosed them. Optionally filter by category, maximum price or minimum revenue, and include recently sold ones for comparables. Use get_product on a slug for the full profile; buyers contact the seller from the product page on uneed.best.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Category slug or exact name (see list_categories)"
+          },
+          "max_price": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Maximum asking price in US dollars"
+          },
+          "min_revenue": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum trailing-twelve-month revenue in US dollars (excludes listings with no disclosed revenue)"
+          },
+          "include_sold": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also return recently sold products (price and listing date only, no financials) as comparables"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.directory_list_products_for_sale.get"
+    },
+    {
+      "name": "list_categories",
+      "title": "List categories",
+      "description": "Use this when you need the valid category values before filtering, or when the user asks what Uneed covers. Lists uneed.best's product categories with their slug, description and number of listed products. Feed the slug or name to the get_recent_launches and list_deals filters.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.directory_list_categories.get"
+    }
+  ]
+}

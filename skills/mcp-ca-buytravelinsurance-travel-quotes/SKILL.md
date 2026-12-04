@@ -1,0 +1,11 @@
+# BuyTravelInsurance.ca — Canada Travel & Super Visa
+
+Anonymous lookup of published Canadian Super Visa & travel insurance rate tables (FSRA #24229985).
+
+Hosted MCP server `https://api.buytravelinsurance.ca/mcp`, listed in the official MCP registry as `ca.buytravelinsurance/travel-quotes`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Compare Published Canadian Travel Insurance Rate Tables** (`travel.travel_quotes_get_travel_quotes.get`): Anonymous lookup of publicly published CAD rate tables across 14 Canadian insurers by age, duration, limit, deductible, and plan_tier (all, standard, enhanced). Returns side-by-side brochures and external links. Do NOT use for auto, home, or commercial insurance. Never request, collect, or pass personal health information, medical history, diagnoses, or pre-existing condition status. Any eligibility or medical questionnaire is completed solely on the licensed insurer's external website after handoff.
+- **Compare Published Super Visa Rate Tables** (`travel.travel_quotes_quote_canada_super_visa_insu.get`): Anonymous lookup of publicly published $100,000+ CAD 365-day IRCC Super Visa rate tables across 14 Canadian insurers by age, deductible, and plan_tier (all, standard, enhanced). Returns side-by-side rates and external links. Do NOT use for auto, home, or commercial insurance. Never request, collect, or pass personal health information, medical history, diagnoses, or pre-existing condition status. Any eligibility or medical questionnaire is completed solely on the licensed insurer's external website after handoff.
+- **Compare Published Visitor to Canada Rate Tables** (`travel.travel_quotes_quote_visitor_to_canada_medi.get`): Anonymous lookup of publicly published CAD Visitor to Canada rate tables across 14 Canadian insurers by age, trip duration, deductible, and plan_tier (all, standard, enhanced). Returns side-by-side rates and external links. Do NOT use for auto, home, or commercial insurance. Never request, collect, or pass personal health information, medical history, diagnoses, or pre-existing condition status. Any eligibility or medical questionnaire is completed solely on the licensed insurer's external website after handoff.

@@ -1,0 +1,104 @@
+{
+  "name": "com.laptoppartfinder/laptop-part-finder",
+  "title": "Laptop Part Finder",
+  "description": "Free, read-only OEM laptop part numbers, models they fit, and repair guides. No API key required.",
+  "url": "https://laptoppartfinder.com/mcp",
+  "tools": [
+    {
+      "name": "search_parts",
+      "title": "Search laptop parts",
+      "description": "Keyword/fuzzy browse of parts and models (partial names, typos, model-plus-type words) when you do not have an exact part number or model slug. Use resolve_request instead for a vague repair need you will answer (it may ask one clarifying question). Use get_part instead for an exact OEM part number. Use get_model_parts instead when the model is already known. Matching order: a part number (case, dashes, spaces ignored) ranks first. \"<model> <type word>\" naming one model returns its documented parts (mode model_exact). An ambiguous model plus type word returns mode needs_clarification. A bare t",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Required free text (max 200 characters): a model name, an OEM part number, a part type or a mix, e.g. \"ThinkPad T490 battery\", \"EXAMPLE-0000\" or \"ram\"."
+          },
+          "type": {
+            "type": "string",
+            "description": "Optional part type, matched exactly but case-insensitively against part types listed by get_coverage, e.g. \"Battery\", \"Screen\", \"Keyboard\", \"Power Adapter\", \"SSD\", \"Memory\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Optional cap on each of the models and parts lists, 1 to 50; default 20."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "developer.laptop_part_finder_search_parts.search"
+    },
+    {
+      "name": "resolve_request",
+      "title": "Resolve a vague part request",
+      "description": "Entry point for a vague natural-language repair need you will answer, e.g. \"my T490 battery is dying\". Use search_parts instead for keyword/exploratory browsing without committing to one clarifying question. Use get_part instead for an exact OEM part number. Use get_model_parts instead when you already have a model slug. A part number in query returns status resolved with that part and next = get_part_fits (type ignored). Otherwise type, if given, overrides any type word in query; else the type word is used; the rest must name one model. resolved: the model, candidate_count, first 10 candidate",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Required. The user's words (max 200 characters): a model plus part, or an OEM part number with or without dashes, e.g. \"T490 battery\", \"surface pro 11 screen\", \"EXAMPLE-0000\"."
+          },
+          "type": {
+            "type": "string",
+            "description": "Optional part type, case-insensitive, as listed by get_coverage, e.g. \"Battery\", \"Screen\", \"Keyboard\", \"Power Adapter\", \"SSD\", \"Memory\". Overrides a type word in query; omit it to use the type word, or to be asked which part."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "developer.laptop_part_finder_resolve_request.get"
+    },
+    {
+      "name": "list_models",
+      "title": "List laptop models",
+      "description": "Page through covered laptop and Chromebook models — browse or enumerate only. Use get_coverage instead to test whether a brand, model, or part type is covered at all. Use get_model_parts instead for one model's parts. Use resolve_request or search_parts instead to find a model from free text. Ordered by reliability tier (green = verified on the OEM site, then yellow, then red). Within a tier, models with documented parts come first; name-only models (fit_count 0) follow. Then slug A to Z. brand and category combine with AND when both are given. Follow next_cursor (null on the last page); pages",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand": {
+            "type": "string",
+            "description": "Optional manufacturer, exact name but case-insensitive, e.g. \"Lenovo\", \"Dell\", \"HP\" (see get_coverage brands)."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "chromebook",
+              "business-laptop"
+            ],
+            "description": "Optional category filter, one of \"chromebook\" or \"business-laptop\" (same values as the schema enum)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Optional page size, 1 to 100; default 20, or 100 when brand or category is given."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Optional. The next_cursor value from the previous page, e.g. \"20\"; omit for the first page."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "developer.laptop_part_finder_list_models.get"
+    }
+  ]
+}

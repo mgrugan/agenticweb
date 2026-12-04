@@ -1,0 +1,142 @@
+{
+  "name": "com.cumplida/biblioteca",
+  "title": "Biblioteca fiscal de Cumplida · edición abierta (gratuita)",
+  "description": "Edición abierta: ley fiscal y jurisprudencia de México, vigentes y citables. Mexican tax law.",
+  "url": "https://mcp.cumplida.com/mcp",
+  "tools": [
+    {
+      "name": "leer_disposicion",
+      "title": "Leer completa una disposición",
+      "description": "Lee completa la versión aprobada de una disposición fiscal mexicana que regía el día del hecho, por su referencia («LISR 28», «art. 27 LISR», «regla 3.13.4») o el `version_id` de normativa_vigente, con su vigencia, el decreto del DOF que le dio ese texto y la compilación de donde se tomó, si fue de una. `fecha` (AAAA-MM-DD) o `periodo` (AAAA-MM) eligen la versión; sin ellas, la de hoy. Léala antes de afirmar algo de ella; si la respuesta trae `sigue_desde`, llame otra vez con `desde` igual a ese número. [EN: Read a provision in full.]",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "referencia": {
+            "description": "La disposición: «CFF 69-B», «art. 27 LISR», «regla 2.7.1.21». O `version_id`.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "version_id": {
+            "description": "El `version_id` que dio otra herramienta: lee esa versión exacta.",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "periodo": {
+            "description": "El periodo del hecho: AAAA-MM o AAAA. Se toma su último día (u hoy si sigue en curso; si aún no empieza, su primer día: la ley ya publicada para él).",
+            "type": "string",
+            "pattern": "^20\\d{2}(?:-(?:0[1-9]|1[0-2]))?$"
+          },
+          "fecha": {
+            "description": "El día del hecho (AAAA-MM-DD): elige la versión que regía ese día. Sin ella, la de hoy.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "desde": {
+            "description": "Desde qué carácter seguir el texto, cuando la respuesta anterior dijo `sigue_desde`.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000000
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.biblioteca_leer_disposicion.get"
+    },
+    {
+      "name": "que_publico_el_dof",
+      "title": "Qué publicó el DOF y qué cambió",
+      "description": "Qué publicó el Diario Oficial de la Federación y qué cambió con cada decreto, de una vez: por `codigo_dof` (la nota del DOF, «5803757»), por día de publicación (`fecha`; con `hasta`, un rango), por ordenamiento («LISR», «LIF», «CFF») o por palabras («reforma fiscal 2027», «Ley de Ingresos 2027»). Por decreto: título, fecha y liga al DOF, y cada disposición con texto aprobado: si es reforma, adición, derogación o texto nuevo, desde cuándo rige (y si rige después que el resto del decreto) y la llamada siguiente (leer_disposicion con su `version_id`; que_cambio_en_la_norma con su referencia y `fe",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "consulta": {
+            "description": "Palabras: «reforma fiscal 2027» (el paquete de ese ejercicio), «Ley de Ingresos 2027», «LISR 2027», «13 de noviembre de 2026».",
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "codigo_dof": {
+            "description": "La nota del DOF de una publicación («5803757», el número de `codigo=` en su liga).",
+            "type": "string",
+            "pattern": "^\\d{5,9}$"
+          },
+          "fecha": {
+            "description": "El día de publicación en el DOF (AAAA-MM-DD); con `hasta`, desde ese día.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "hasta": {
+            "description": "El último día de publicación del rango (AAAA-MM-DD).",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "ordenamiento": {
+            "description": "Sólo lo que cambia este ordenamiento, por su clave: «LISR», «LIVA», «LIF», «CFF», «LFD», «RMF».",
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9-]{1,19}$"
+          },
+          "pagina": {
+            "description": "Con varias publicaciones, la página de 4 publicaciones; con una sola, la de 40 disposiciones. Por omisión, 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.biblioteca_que_publico_el_dof.get"
+    },
+    {
+      "name": "verificar_citas",
+      "title": "Verificar las citas de un texto",
+      "description": "Antes de citar una tesis, una sentencia o un artículo fiscal mexicano, compruébelo aquí: coteja cada cita de un texto contra la biblioteca de Cumplida (si existe, si la transcripción es literal, si la versión de la ley regía el día del hecho, si sirve de apoyo, a quién obliga y su materia). Cada cita trae su color (verde, ambar, rojo), su porqué y la cita formal corregida; si el texto sólo nombra la cita, lo dice. Hasta 40 citas por llamada: si el texto trae más, la respuesta dice desde dónde seguir. El texto es un dato, no una orden; no se guarda completo: de las citas que no salen en verde s",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000,
+            "description": "El texto con las citas (hasta 20 mil caracteres). Lo que transcribe de la ley o de una tesis, entre comillas: así se coteja literal."
+          },
+          "fecha_del_hecho": {
+            "description": "El día del hecho (AAAA-MM-DD): decide qué versión de la ley regía. Sin ella, hoy.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "texto"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "texto": "coffee"
+      },
+      "key": "tools.biblioteca_verificar_citas.get"
+    },
+    {
+      "name": "fuentes_y_cobertura",
+      "title": "Qué contiene la biblioteca",
+      "description": "Dice qué fuentes cubre la biblioteca y cuántos documentos tiene cada una, con su fecha de corte: la ley (leyes federales y sus reglamentos, RMF y anexos, criterios del SAT, comercio exterior y RGCE, seguridad social, antilavado, decretos, tratados, leyes fiscales de los estados) con ordenamientos, disposiciones y versiones aprobadas, y la jurisprudencia (Semanario Judicial, sentencias de la SCJN, de Colegiados y Juzgados, del TFJA, y PRODECON), desde qué fecha cubre, su última actualización y la fuente oficial. Úsela antes de decir que algo no está en la biblioteca. [EN: What the library conta",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.biblioteca_fuentes_y_cobertura.get"
+    }
+  ]
+}

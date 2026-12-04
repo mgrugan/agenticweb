@@ -287,7 +287,7 @@ export async function screenServer(s: RegistryServer, threats: Set<string>, opts
         const r = await rpc(url, { jsonrpc: "2.0", id: 100 + tests, method: "tools/call", params: { name: t.name, arguments: args } }, conn.sessionId);
         const result = r.msg?.result as { isError?: boolean; content?: Array<{ type: string; text?: string }>; structuredContent?: unknown } | undefined;
         const text = [...(result?.content ?? []).map((c) => c.text ?? ""), result?.structuredContent ? JSON.stringify(result.structuredContent) : ""].join("\n");
-        const danger = inspectText(text);
+        const danger = inspectText(text, "data");
         if (danger) return reject(`answer from "${t.name}": ${danger.reason}`, danger.level === "danger", url);
         verified = !!result && !result.isError && text.trim().length > 2;
       } catch {

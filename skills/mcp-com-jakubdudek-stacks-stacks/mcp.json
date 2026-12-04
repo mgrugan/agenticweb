@@ -1,0 +1,100 @@
+{
+  "name": "com.jakubdudek.stacks/stacks",
+  "title": "STACKS",
+  "description": "Research cards: each claim with its source, a verbatim quote and a valid-until date. Read-only.",
+  "url": "https://stacks.jakubdudek.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search claims and cards",
+      "description": "Find claims and cards by words; start here when you have a question. Returns the best hits first: claims in full (the sentence, the verbatim quote, the source link, the dates, the status today) and matching cards (title and description). Not a list of everything: list_cards is the catalogue. \"card\" keeps the search inside one card.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Words to look for, in English. All of them must occur; if nothing has all of them, hits with any of them are returned."
+          },
+          "limit": {
+            "description": "How many hits in this answer, default 10. Leave unset unless the answer says there are more.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "description": "Skip this many hits: the value the previous answer named in \"hint\".",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "card": {
+            "description": "A card topic from search or list_cards: search only this card.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.stacks_search.search"
+    },
+    {
+      "name": "list_cards",
+      "title": "List the cards",
+      "description": "The catalogue: one line per public card with its topic, title (the question it answers), domain, the date of its last check and how many of its claims are valid, unchecked or in History today. Not a search: to find what the cards say about something use search. detail \"full\" adds each card's description, other names and url.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "domain": {
+            "description": "Only cards of this domain. The answer lists the domains with their counts.",
+            "type": "string",
+            "enum": [
+              "ai",
+              "design",
+              "law",
+              "other"
+            ]
+          },
+          "detail": {
+            "description": "\"summary\" (default): one short line per card. \"full\": also description, other names, url, created.",
+            "type": "string",
+            "enum": [
+              "summary",
+              "full"
+            ]
+          },
+          "offset": {
+            "description": "Skip this many cards: the value the previous answer named in \"hint\".",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "limit": {
+            "description": "How many cards in this answer, default 100. Leave unset: a lower value drops cards.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.stacks_list_cards.get"
+    }
+  ]
+}

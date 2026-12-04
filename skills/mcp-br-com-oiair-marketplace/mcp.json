@@ -1,0 +1,180 @@
+{
+  "name": "br.com.oiair/marketplace",
+  "title": "OiAir activities",
+  "description": "Find children's activities in Florianópolis, read published conditions and get request-form links.",
+  "url": "https://oiair.com.br/api/mcp",
+  "tools": [
+    {
+      "name": "search_activities",
+      "title": "search_activities",
+      "description": "Search OiAir public activities using its current search API, ranking and filters. Age is inclusive; weekdays use Sunday=0 through Saturday=6, and any selected day may match. Age, day and time must match the same published group. Keep unresolved constraints and unknown availability; results do not confirm a place.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "pt-BR",
+              "pt-PT",
+              "en",
+              "ru",
+              "es"
+            ]
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "neighborhood": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "age": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "days": {
+                "maxItems": 7,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 6
+                }
+              },
+              "period": {
+                "type": "string",
+                "enum": [
+                  "",
+                  "manha",
+                  "tarde",
+                  "noite"
+                ]
+              },
+              "after17": {
+                "type": "boolean"
+              },
+              "categories": {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "danca",
+                    "esportes",
+                    "artes",
+                    "musica",
+                    "ciencia",
+                    "linguas",
+                    "natureza",
+                    "projetos"
+                  ]
+                }
+              },
+              "bounds": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "price": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "operator": {
+                        "type": "string",
+                        "enum": [
+                          "lte",
+                          "gte",
+                          "eq"
+                        ]
+                      },
+                      "amount": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "currency": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{3}$"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      }
+                    },
+                    "required": [
+                      "operator",
+                      "amount",
+                      "currency",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.marketplace_search_activities.search"
+    }
+  ]
+}

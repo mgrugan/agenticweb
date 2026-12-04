@@ -1,0 +1,360 @@
+{
+  "name": "com.coworkingview/mcp",
+  "title": "CoworkingView",
+  "description": "Coworking, private offices and day passes with published prices in Europe and the Middle East",
+  "url": "https://mcp.coworkingview.com/mcp",
+  "tools": [
+    {
+      "name": "list_coworking_locations",
+      "title": "List coworking locations",
+      "description": "Lists every country, city and zone where CoworkingView has coworking spaces, with the exact slugs required by the other tools and how many spaces each place has. A \"zone\" is a district inside a city (for example \"mitte\" inside \"berlin\"). Call this before searching whenever the user names a place, because every filter takes a lowercase slug and a guessed slug returns an empty result rather than an error. Also answers \"which cities do you cover?\" directly.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "locale": {
+            "default": "en",
+            "description": "Language for names and descriptions. Set from the user's language: 'de' for German, 'es' for Spanish, otherwise 'en'.",
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "es"
+            ]
+          },
+          "country": {
+            "description": "Optional ISO country code or country slug to narrow the list, e.g. 'DE' or 'germany'. Omit to list everything.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_list_coworking_locations.get"
+    },
+    {
+      "name": "resolve_coworking_query",
+      "title": "Resolve a coworking place or brand name",
+      "description": "Turns free text the user typed — a city, a district, an operator or brand name, or a specific building — into the exact slug and dimension the search tool needs. Returns each match with its `kind`, which tells you WHICH filter to use: a \"city\" or \"zone\" match goes in the `city`/`zone` argument, an \"operator\" match goes in `operator`, and a \"property\" match should be looked up directly with get_coworking_space. Use this whenever the user names something you do not already have a slug for.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The text the user used, e.g. 'Prenzlauer Berg', 'beyond', 'Alte Münze'. Pass it as they wrote it."
+          },
+          "locale": {
+            "default": "en",
+            "description": "Language for names and descriptions. Set from the user's language: 'de' for German, 'es' for Spanish, otherwise 'en'.",
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "es"
+            ]
+          },
+          "limit": {
+            "default": 8,
+            "description": "Maximum matches to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.mcp_resolve_coworking_query.search"
+    },
+    {
+      "name": "get_coworking_filter_options",
+      "title": "Get coworking filter options",
+      "description": "Returns the exact values accepted by the filters of search_coworking_spaces — amenity slugs, workspace types, operators and the observed price and capacity ranges — each with the number of spaces it would match in the current context. Amenity slugs use underscores, for example \"ac_heating\" and \"free_coffee_tea\", and cannot be guessed reliably, so call this before filtering by amenity. Pass a city to get counts and ranges for that city rather than the whole catalogue.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "locale": {
+            "default": "en",
+            "description": "Language for names and descriptions. Set from the user's language: 'de' for German, 'es' for Spanish, otherwise 'en'.",
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "es"
+            ]
+          },
+          "city": {
+            "description": "City slug, to scope counts and price ranges to one city.",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Zone slug, to scope further to one district. Requires the city it belongs to.",
+            "type": "string"
+          },
+          "country": {
+            "description": "Country slug, to scope to one country.",
+            "type": "string"
+          },
+          "operator": {
+            "description": "Operator slug, to scope to one brand.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_get_coworking_filter_options.get"
+    },
+    {
+      "name": "search_coworking_spaces",
+      "title": "Search coworking spaces",
+      "description": "Use this whenever the user wants a coworking space, private office, serviced/managed office, team office, dedicated or hot desk, meeting room, day pass or virtual office in a city — in any language (\"Büro mieten in Berlin\", \"oficina privada en Madrid\", \"flex office London\"). Searches CoworkingView for coworking spaces and returns matching spaces with their \"from\" price, capacity, amenities and a canonical URL to show the user. Filters take lowercase slugs, never display names: resolve a place with list_coworking_locations or resolve_coworking_query first, and get amenity slugs from get_coworki",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "locale": {
+            "default": "en",
+            "description": "Language for names and descriptions. Set from the user's language: 'de' for German, 'es' for Spanish, otherwise 'en'.",
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "es"
+            ]
+          },
+          "city": {
+            "description": "City slug, e.g. 'berlin'. Lowercase, hyphenated, never a display name.",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Zone (district) slug, e.g. 'mitte'. Must be a zone of the given city.",
+            "type": "string"
+          },
+          "country": {
+            "description": "Country slug, e.g. 'germany'.",
+            "type": "string"
+          },
+          "operator": {
+            "description": "Operator or brand slug, from resolve_coworking_query.",
+            "type": "string"
+          },
+          "workspaceType": {
+            "description": "Type of workspace, e.g. 'private_office', 'flex_desk', 'meeting_room'. From get_coworking_filter_options.",
+            "type": "string"
+          },
+          "amenities": {
+            "description": "Amenity slugs that must all be present, e.g. ['ac_heating','parking']. Underscores, not hyphens. From get_coworking_filter_options.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minCapacity": {
+            "description": "Minimum number of people the space must fit.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "maxPrice": {
+            "description": "Upper bound on the \"from\" price. Give `currency` too when it is not euros.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "description": "Currency of maxPrice. Note the price filter works in approximate euros, so a non-euro bound is converted and approximate.",
+            "type": "string",
+            "enum": [
+              "EUR",
+              "GBP",
+              "USD",
+              "CHF",
+              "AED",
+              "RON",
+              "SEK",
+              "NOK",
+              "DKK",
+              "CZK",
+              "PLN",
+              "HUF"
+            ]
+          },
+          "address": {
+            "description": "A street address the user named, e.g. \"Domstraße 17\" or \"Calle Velázquez 34\". Returns only the listings AT that address and on the same street, the ones at the address first. To find spaces AROUND an address, pass its latitude/longitude + radiusKm instead.",
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "latitude": {
+            "description": "User's latitude, for proximity ordering.",
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "description": "User's longitude, for proximity ordering.",
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "radiusKm": {
+            "description": "Only spaces within this many kilometres of the given coordinates.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200
+          },
+          "bbox": {
+            "description": "Search within a map viewport instead of a radius — the WGS84 bounding box the user is currently looking at (\"search this area\"). Use this or latitude/longitude+radiusKm, not both.",
+            "type": "object",
+            "properties": {
+              "west": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "south": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "east": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "north": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              }
+            },
+            "required": [
+              "west",
+              "south",
+              "east",
+              "north"
+            ]
+          },
+          "sort": {
+            "default": "price_low_to_high",
+            "description": "Result order. 'price_low_to_high' (default) is cheapest first. 'distance' requires latitude and longitude and orders by proximity. Results are always deterministic: the same query returns the same order.",
+            "type": "string",
+            "enum": [
+              "price_low_to_high",
+              "newest",
+              "distance"
+            ]
+          },
+          "cursor": {
+            "description": "Pass back the `nextCursor` from a previous result to get the next page. Never construct one.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_search_coworking_spaces.search"
+    },
+    {
+      "name": "get_coworking_market_rates",
+      "title": "Get coworking market rates",
+      "description": "Returns aggregated coworking prices (median, min, max, quartiles) per workspace type for one city, one country, or the whole catalogue — the tool to use for \"how much does a desk/private office cost in Berlin?\" rather than eyeballing individual search results. Every figure carries the `sampleSize` (how many priced spaces it is computed from) and an `asOf` date. Price data is licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): prices and price statistics, plus space and operator names on per-building rows, including cities below the website display threshold. Descriptions, photos",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "locale": {
+            "default": "en",
+            "description": "Language for names and descriptions. Set from the user's language: 'de' for German, 'es' for Spanish, otherwise 'en'.",
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "es"
+            ]
+          },
+          "city": {
+            "description": "City slug, e.g. 'berlin'. Lowercase, hyphenated, never a display name. Omit with `country` to cover the whole catalogue.",
+            "type": "string"
+          },
+          "country": {
+            "description": "Country slug, e.g. 'germany', to see rates for every city in that country at once.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "Currency to present rates in. Defaults to each city's own currency; converting to another one makes every figure approximate.",
+            "type": "string",
+            "enum": [
+              "EUR",
+              "GBP",
+              "USD",
+              "CHF",
+              "AED",
+              "RON",
+              "SEK",
+              "NOK",
+              "DKK",
+              "CZK",
+              "PLN",
+              "HUF"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_get_coworking_market_rates.get"
+    },
+    {
+      "name": "get_coworking_public_holidays",
+      "title": "Get public holidays and bridge days",
+      "description": "Returns the official public holidays of one year for Germany, Spain or the United Kingdom — the whole country, or one region of it: a German Land (Bayern, Hessen, NRW…), a Spanish comunidad, Madrid or Barcelona (with their municipal days), or a UK nation (England, Scotland, Wales, Northern Ireland). Each date says where it applies, so a day off only in part of a region (Augsburg, an island) is never presented as a day off for everyone. Also returns the best bridge days (leave days to take for the longest run of consecutive days off) and the working days of the year. Use it before planning an o",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "DE",
+              "ES",
+              "GB"
+            ],
+            "description": "ISO country code: 'DE' Germany, 'ES' Spain, 'GB' the United Kingdom."
+          },
+          "region": {
+            "description": "Optional region: a code ('BY', 'HE', 'MD', 'CT', 'SCT'), a name ('Bayern', 'Nordrhein-Westfalen', 'NRW', 'Andalucía', 'Scotland') or a city with its own calendar ('Madrid', 'Barcelona'). Omit for the days the whole country shares.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "year": {
+            "description": "Calendar year. Only years with official data are served: 2026, 2027. Defaults to the latest.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "country"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "DE"
+      },
+      "key": "tools.mcp_get_coworking_public_holiday.get"
+    }
+  ]
+}

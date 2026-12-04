@@ -1,0 +1,299 @@
+{
+  "name": "ai.namewhisper/ens-tools",
+  "title": "Name Whisper — ENS Intelligence Layer",
+  "description": "44 MCP tools to search, value, register, trade, and manage ENS names. AI-powered intelligence layer.",
+  "url": "https://namewhisper.ai/mcp",
+  "tools": [
+    {
+      "name": "search_ens_names",
+      "title": "search_ens_names",
+      "description": "Search ENS names using natural language. Supports all query types: - Filtered search: \"4-letter words under 0.1 ETH\" - Concept search: \"ocean themed names\" (semantic similarity across 3.5M indexed ENS names) - Creative search: \"names for a coffee brand\" (AI-generated suggestions) - Collection search: \"crypto terms expiring soon\" - Activity: \"what sold recently?\" - Availability check: \"is coffee.eth taken?\" - Bulk check: \"check apple.eth, banana.eth, cherry.eth\" - Collection/club floor: \"999 club floor\", \"cheapest 10k club names\" (returns real listings sorted by price) - Sorted pattern list: \"3",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Natural language search query (e.g. \"cheap 3-letter words\", \"ocean themed names\", \"is coffee.eth taken?\")"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.ens_tools_search_ens_names.search"
+    },
+    {
+      "name": "get_market_activity",
+      "title": "get_market_activity",
+      "description": "Get recent ENS marketplace activity. Covers exactly three event types — SALE, PREMIUM_REGISTRATION and SWAP — and nothing else: it does NOT report listings, standing offers, mints, transfers, renewals or burns, so never conclude from an empty result that none of those occurred. Returns event details including name, price (in ETH), buyer/seller addresses, and timestamp. Sorted by most recent first. Pass `collection` (a slug such as \"10k-club\" or \"999-club\") to scope to one club — an unscoped call is the entire market, so never present unscoped results as a collection's sales. Not every row is a",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "eventTypes": {
+            "description": "Filter by event type. Defaults to all three; see the tool description for what each means.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SALE",
+                "PREMIUM_REGISTRATION",
+                "SWAP"
+              ]
+            }
+          },
+          "collection": {
+            "description": "Restrict to names in one collection, by slug — e.g. \"10k-club\", \"999-club\", \"3-letter-dictionary\". Use it whenever the user names a club or collection; without it the results are the WHOLE market and must never be described as a collection's sales.",
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "description": "Max results (default 25, max 100)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "offset": {
+            "default": 0,
+            "description": "Pagination offset",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.ens_tools_get_market_activity.get"
+    },
+    {
+      "name": "get_expiring_names",
+      "title": "get_expiring_names",
+      "description": "List ENS names by lifecycle window across the WHOLE market — THE tool for \"which names are in premium / on Dutch auction\", \"names in grace period\", \"what's expiring soon / about to drop\". NOT for the user's own names: it has no wallet filter, so \"my names close to premium / in grace / expiring\" must go to get_wallet_portfolio with its status parameter (live 2026-09-06 this tool answered \"my names that are close to expiring\" with 100 strangers' names and the user replied \"wtf those arent my names\"). Statuses: - premium: 90-111 days past expiry, registerable NOW at a decaying premium. Each resul",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "default": "premium",
+            "description": "Lifecycle window: \"premium\" = in the 21-day post-grace Dutch auction (registerable at a decaying premium), \"grace\" = 0-90d past expiry (NOT registerable, holder can renew), \"active\" = registered names expiring within `days`, \"all\" = any of these.",
+            "type": "string",
+            "enum": [
+              "premium",
+              "grace",
+              "active",
+              "all"
+            ]
+          },
+          "days": {
+            "description": "For status \"active\"/\"all\": look-ahead window in days (default 30).",
+            "type": "number"
+          },
+          "minLength": {
+            "description": "Minimum label length in CHARACTERS. Length alone does NOT imply digits — a \"4-digit\" query needs charType:\"numbers\" too, or 4-letter names leak in.",
+            "type": "number"
+          },
+          "maxLength": {
+            "description": "Maximum label length in CHARACTERS (see minLength note re digits).",
+            "type": "number"
+          },
+          "charType": {
+            "description": "Character composition filter. When this tool is the right one AND the request is for digits — \"N-digit\", \"numeric\", or a digit club (999 Club = 3-digit, 10K Club = 4-digit, 100K Club = 5-digit) — set this to \"numbers\", otherwise letter names of the same length pollute the results. This governs how to FILL this parameter, not whether to call this tool: digit phrasing on its own is not a reason to choose get_expiring_names over search_ens_names.",
+            "type": "string",
+            "enum": [
+              "letters",
+              "numbers",
+              "emoji",
+              "mixed"
+            ]
+          },
+          "category": {
+            "description": "Collection slug filter (e.g. \"crypto-terms\", \"999-club\")",
+            "type": "string"
+          },
+          "dictionaryOnly": {
+            "description": "Only dictionary words",
+            "type": "boolean"
+          },
+          "sortBy": {
+            "description": "Sort order (default expires ascending — closest to dropping first). \"grade\" = best expected auction outcome first; use it for \"which premium names are worth the most / best opportunities\".",
+            "type": "string",
+            "enum": [
+              "expires",
+              "length",
+              "social",
+              "grade"
+            ]
+          },
+          "minGrade": {
+            "description": "Only names graded at least this well (A best). Combine with sortBy:\"grade\" for the shortlist.",
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          "limit": {
+            "default": 25,
+            "description": "Max results (default 25, max 100)",
+            "type": "number"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.ens_tools_get_expiring_names.get"
+    },
+    {
+      "name": "wash_check",
+      "title": "wash_check",
+      "description": "Assess whether an ENS name's sale(s) are WASH TRADING / fake / self-dealt / manipulated volume. THE tool for any \"is this wash trading?\", \"is the sale history of X suspicious/fake/real?\", \"are these trades legit?\", \"is someone wash-trading this name?\" question — route straight here, do NOT use get_name_details or get_market_activity for that (those return sale rows but make NO wash-trading judgment; only this tool scores it). Just pass `label` — the bare ENS name (e.g. \"437\", \"coffee\") is enough; the tool pulls that name's recent sale and analyzes it on demand. `tx_hash`, `buyer`, `seller`, `p",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "tx_hash": {
+            "description": "Transaction hash to look up pre-computed wash score",
+            "type": "string"
+          },
+          "label": {
+            "description": "ENS label (e.g. \"defirm\") for live analysis, or to pick one name out of a multi-name (bulk sweep) tx_hash lookup",
+            "type": "string"
+          },
+          "buyer": {
+            "description": "Buyer wallet address for live analysis",
+            "type": "string"
+          },
+          "seller": {
+            "description": "Seller wallet address for live analysis",
+            "type": "string"
+          },
+          "price_eth": {
+            "description": "Sale price in ETH for live analysis",
+            "type": "number"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.ens_tools_wash_check.get"
+    },
+    {
+      "name": "find_alpha",
+      "title": "find_alpha",
+      "description": "Scan the ENS marketplace for alpha — names listed below their valuation. Returns ranked opportunities with a discount %, fair-value range, confidence rating, and comparable data. Candidates are selected by DESIRABILITY (real curated collections, short, accessibly priced above a floor that excludes 0.001-ETH floor-dumps), then each is precision-priced by the full Name Whisper valuation engine — the SAME engine behind get_valuation and the Value page — which is the sole judge of undervaluation. The returned fair-value range (estimatedValueEth), confidence and discountPct are the engine's own num",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "maxPriceEth": {
+            "description": "Maximum listing price in ETH (e.g. 1.0). Omit for no cap — never pass a huge sentinel number.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000
+          },
+          "minDiscountPct": {
+            "default": 20,
+            "description": "Minimum discount vs the engine fair value. Default 20%. Range: 1-99.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "minLength": {
+            "description": "Minimum label length (e.g. 3 for 3-letter names and up)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 255
+          },
+          "maxLength": {
+            "description": "Maximum label length (e.g. 5 for up to 5-letter names). Omit for no cap — never pass a huge sentinel number.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 255
+          },
+          "charType": {
+            "description": "Filter by character type",
+            "type": "string",
+            "enum": [
+              "letters",
+              "numbers",
+              "emoji"
+            ]
+          },
+          "minConfidence": {
+            "default": "MEDIUM",
+            "description": "Minimum engine confidence. Floored at MEDIUM — find_alpha never returns LOW-confidence (thin-comp) picks. HIGH = 20+ comps, MEDIUM = 10+.",
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "limit": {
+            "default": 25,
+            "description": "Max results to return. Default 25, max 100.",
+            "type": "number"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.ens_tools_find_alpha.search"
+    },
+    {
+      "name": "search_agent_directory",
+      "title": "search_agent_directory",
+      "description": "Search the AI agent directory — find registered agents by name, capability, protocol support, or reputation. Powered by the live ERC-8004 registry via 8004scan (110,000+ agents indexed across 50+ chains). Returns agent identity, owner wallet/ENS, reputation scores, supported protocols (MCP/A2A/OASF), verification status, and links to 8004scan profiles. Examples: - \"trading agents on Base\" → search for trading agents filtered to Base chain - \"MCP agents\" → find agents that support the Model Context Protocol - \"high reputation agents\" → set minReputation to find top-scored agents",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Search query — agent name, capability, or description",
+            "type": "string"
+          },
+          "capabilities": {
+            "description": "Filter by supported protocols (e.g. [\"MCP\", \"A2A\", \"OASF\"])",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minReputation": {
+            "description": "Minimum total score (0-100)",
+            "type": "number"
+          },
+          "chain": {
+            "description": "Filter by chain name (e.g. \"Ethereum Mainnet\", \"Base\", \"Solana Mainnet\")",
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "description": "Max results (default 25, max 50)",
+            "type": "number"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.ens_tools_search_agent_directory.search"
+    }
+  ]
+}

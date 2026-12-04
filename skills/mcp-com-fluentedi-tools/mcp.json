@@ -1,0 +1,182 @@
+{
+  "name": "com.fluentedi/tools",
+  "title": "com.fluentedi/tools",
+  "description": "49 free agent tools: WHOIS, PDF to text, email checks, FX rates, X12 EDI, JSON repair. No API key.",
+  "url": "https://fluentedi.com/mcp",
+  "tools": [
+    {
+      "name": "time_now",
+      "title": "Current date and time in any IANA timezone.",
+      "description": "Returns the authoritative current time in one or more timezones, with UTC offset, ISO week number, day of year, weekend flag, and daylight-saving state. Use this instead of guessing the date: a language model has no clock, and its training cutoff is not today.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timezone": {
+            "description": "IANA timezone identifier, e.g. \"UTC\", \"America/New_York\", \"Asia/Kolkata\", \"Europe/London\".",
+            "type": "string",
+            "default": "UTC",
+            "examples": [
+              "America/New_York"
+            ]
+          },
+          "also": {
+            "description": "Additional timezones to report alongside the primary one.",
+            "type": "array",
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "Asia/Tokyo",
+                "Europe/Berlin"
+              ]
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.tools_time_now.get"
+    },
+    {
+      "name": "time_convert",
+      "title": "Convert a timestamp between timezones.",
+      "description": "Converts one instant into any number of timezones, handling daylight saving transitions correctly. Naive inputs (no Z or offset) are read as wall-clock time in `from`; inputs carrying an offset are absolute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "description": "The instant to convert: ISO 8601, a naive wall-clock time, a unix timestamp, or \"now\".",
+            "type": "string",
+            "default": "now",
+            "examples": [
+              "2026-08-22T14:30:00"
+            ]
+          },
+          "from": {
+            "description": "Timezone the input is expressed in (used only when it carries no offset).",
+            "type": "string",
+            "default": "UTC",
+            "examples": [
+              "America/New_York"
+            ]
+          },
+          "to": {
+            "description": "Target timezones.",
+            "type": "array",
+            "default": [
+              "UTC"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "Asia/Tokyo",
+                "America/New_York"
+              ]
+            ]
+          }
+        },
+        "required": [
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "to": [
+          "UTC"
+        ]
+      },
+      "key": "developer.tools_time_convert.get"
+    },
+    {
+      "name": "time_diff",
+      "title": "Duration between two dates, in every unit.",
+      "description": "Computes the elapsed time between two instants: exact totals in each unit, a calendar breakdown (years/months/days rather than 'thirteen and a half months'), the count of weekdays in between, and a human phrase. Negative when `to` precedes `from`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "description": "Start instant: ISO 8601, unix timestamp, or \"now\".",
+            "type": "string",
+            "default": "now",
+            "examples": [
+              "1990-05-14"
+            ]
+          },
+          "to": {
+            "description": "End instant: ISO 8601, unix timestamp, or \"now\".",
+            "type": "string",
+            "default": "now"
+          },
+          "timezone": {
+            "description": "IANA timezone identifier, e.g. \"UTC\", \"America/New_York\", \"Asia/Kolkata\", \"Europe/London\".",
+            "type": "string",
+            "default": "UTC",
+            "examples": [
+              "America/New_York"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.tools_time_diff.get"
+    },
+    {
+      "name": "cron_next",
+      "title": "Validate a cron expression, explain it in English, and list its next run times.",
+      "description": "Parses a standard 5-field cron expression (or 6-field with leading seconds, or a macro like @daily), validates it, describes it in plain English, and computes the next run times in a given timezone with daylight-saving handled. Use it before writing a schedule to config — cron's day-of-month/day-of-week OR-semantics and step syntax are a common source of silently wrong schedules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "description": "Cron expression, e.g. \"*/15 * * * *\", \"0 9 * * 1-5\", \"@daily\".",
+            "type": "string",
+            "maxLength": 200,
+            "examples": [
+              "0 9 * * 1-5"
+            ]
+          },
+          "timezone": {
+            "description": "IANA timezone the schedule runs in.",
+            "type": "string",
+            "default": "UTC",
+            "examples": [
+              "America/New_York"
+            ]
+          },
+          "count": {
+            "description": "How many upcoming run times to return.",
+            "type": "integer",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 100
+          },
+          "from": {
+            "description": "Compute run times after this instant instead of now.",
+            "type": "string",
+            "default": "now"
+          }
+        },
+        "required": [
+          "expression"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "expression": "0 9 * * 1-5",
+        "count": 3
+      },
+      "key": "developer.tools_cron_next.get"
+    }
+  ]
+}

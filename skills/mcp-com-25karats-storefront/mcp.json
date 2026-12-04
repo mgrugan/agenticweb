@@ -1,0 +1,202 @@
+{
+  "name": "com.25karats/storefront",
+  "title": "25karats — Made-to-Order Wedding & Engagement Rings",
+  "description": "Search and price made-to-order rings, jewelry, and lab-grown diamonds from the 25karats catalog.",
+  "url": "https://www.25karats.com/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "search_products",
+      "description": "Search the 25karats made-to-order catalog (wedding bands, engagement rings, his & hers sets, fine jewelry) by keywords or a style code. Use this first when a shopper describes what they want (\"braided mens wedding band\", \"vintage engagement ring\"). Returns product cards with live starting prices in USD, image URLs, and product URLs. Follow up with get_product for options and price_product for an exact configured price. The query is keyword search only: put a budget in price_min/price_max, the kind of ring in category, and the metal in metal; prices or \"under $X\" written into query are ignored.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Style keywords or a style code (e.g. 'braided', 'HC100232'). Not parsed for budget, category, or metal: pass those as price_min/price_max, category, and metal"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "engagement_rings",
+              "wedding_bands",
+              "mens_rings",
+              "womens_diamond_rings",
+              "his_hers_sets",
+              "jewelry"
+            ],
+            "description": "Optional shopper-facing catalog category. engagement_rings / wedding_bands / his_hers_sets / jewelry select a product line; mens_rings and womens_diamond_rings select the site's men's (/wedding-rings/mens) and women's (/wedding-rings/womens) ring collections, which hold plain bands and diamond rings alike"
+          },
+          "product_line": {
+            "type": "string",
+            "enum": [
+              "engagement_or_diamond_ring",
+              "wedding_band",
+              "his_and_hers_set",
+              "jewelry"
+            ],
+            "description": "Optional product-line filter; category is preferred"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every supplied style tag must match, by slug, name, or id"
+          },
+          "metal": {
+            "type": "string",
+            "enum": [
+              "10K",
+              "14K",
+              "18K",
+              "PLAT",
+              "SILVER",
+              "STEEL",
+              "TITANIUM",
+              "COBALT",
+              "TUNGSTEN",
+              "CERAMIC"
+            ],
+            "description": "Optional metal filter; each returned starting price and URL use this metal's variant"
+          },
+          "price_min": {
+            "type": "number"
+          },
+          "price_max": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Requested results per page (default 10); values outside 1..24 are clamped and reported"
+          },
+          "page": {
+            "type": "integer",
+            "description": "Requested page; values below 1 are clamped and reported"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.storefront_search_products.search"
+    },
+    {
+      "name": "list_collections",
+      "title": "list_collections",
+      "description": "The navigable catalog taxonomy: every public collection with its permalink (for browse_collection), title, and product count, as a tree. Call once to orient; results change rarely.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.storefront_list_collections.get"
+    },
+    {
+      "name": "search_diamonds",
+      "title": "search_diamonds",
+      "description": "Search 25karats' in-stock IGI/GIA-certified lab-grown loose diamonds (center stones for engagement rings) by shape, carat, color, clarity, cut, and price. Values outside the grading scales (an unknown shape, color, clarity, grade, or lab, or a min above its max) return an error listing the accepted values; an empty result means no stones match. Prices are the live customer price in USD. Each stone includes certificate details, measurements, and image/video links when available. The site has no pairing step: the shopper adds the stone and a ring setting to the cart separately, and calls 800-201",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "shape": {
+            "type": [
+              "string",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "One shape or an array: Round, Princess, Emerald, Marquise, Asscher, Oval, Pear, Heart, Cushion, Radiant"
+          },
+          "color": {
+            "type": [
+              "string",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "One color or an array; D through K"
+          },
+          "clarity": {
+            "type": [
+              "string",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "One clarity or an array: FL, IF, VVS1, VVS2, VS1, VS2, SI1, SI2, I1, I2, I3"
+          },
+          "cut": {
+            "type": "string",
+            "description": "Cut grade as a label or certificate code: 'Ideal' (ID) or 'Excellent' (EX)"
+          },
+          "polish": {
+            "type": "string",
+            "description": "Polish grade as a label or certificate code: 'Excellent' (EX), 'Very Good' (VG), 'Good' (GD)"
+          },
+          "symmetry": {
+            "type": "string",
+            "description": "Symmetry grade as a label or certificate code: 'Excellent' (EX) or 'Very Good' (VG)"
+          },
+          "lab": {
+            "type": "string",
+            "description": "Grading lab: IGI, GIA, GCAL, HRD, or AGS"
+          },
+          "carat_min": {
+            "type": "number"
+          },
+          "carat_max": {
+            "type": "number"
+          },
+          "price_min": {
+            "type": "number"
+          },
+          "price_max": {
+            "type": "number"
+          },
+          "stock_no": {
+            "type": "string",
+            "description": "Exact stone lookup by stock number"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "price_asc",
+              "price_desc",
+              "carat_asc",
+              "carat_desc",
+              "recent"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Results per page (default 24); values outside 1..50 are clamped and reported"
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number; values below 1 are clamped and reported"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.storefront_search_diamonds.search"
+    }
+  ]
+}

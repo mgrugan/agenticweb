@@ -1,0 +1,126 @@
+{
+  "name": "com.catamaranbook/charter",
+  "title": "Catamaran Book",
+  "description": "Sailing and power catamaran charters: weekly prices, real availability, boat details, enquiries.",
+  "url": "https://catamaranbook.com/mcp",
+  "tools": [
+    {
+      "name": "search_destinations",
+      "title": "Search destinations",
+      "description": "Find charter destinations (countries, regions, islands, towns, marinas) we have boats in, with how many boats each has. Use the returned `slug` as `destination` in search_boats.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "A place name: country, region, island, town or marina."
+          },
+          "language": {
+            "description": "Answer language: one of en, fr, de, es, it, el, hr, ru, bg, he, zh, ro. Default en.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "media.charter_search_destinations.search"
+    },
+    {
+      "name": "search_boats",
+      "title": "Search boats",
+      "description": "Search charter boats by destination, dates, boat type, guests and cabins. Returns up to 10 boats per page (pages 1–5). With check_in/check_out, each price is the all-in charter total for those dates (our fee included); without dates it is a 'from' price per day. Prices are a guide: call get_quote for a specific boat and dates, and send the person the link to book.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destination": {
+            "description": "A destination slug from search_destinations, or a place name.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "check_in": {
+            "description": "Check-in day, YYYY-MM-DD. With check_out, prices are totals for those dates.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "check_out": {
+            "description": "Check-out day, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "boat_type": {
+            "description": "Boat type slug. Only the types this site lists match (see the server instructions or boatTypes in /api/ai); leave it out to search every type.",
+            "type": "string",
+            "maxLength": 40,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "guests": {
+            "description": "People on board (minimum capacity).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cabins": {
+            "description": "Minimum cabins.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "recommended",
+              "price_low",
+              "price_high",
+              "rating"
+            ]
+          },
+          "page": {
+            "description": "Page 1–5, 10 boats each.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "language": {
+            "description": "Answer language: one of en, fr, de, es, it, el, hr, ru, bg, he, zh, ro. Default en.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.charter_search_boats.search"
+    },
+    {
+      "name": "search",
+      "title": "Search (boats)",
+      "description": "Find charter boats matching a free-text query. Returns ids to pass to fetch. For dates, prices and filters use search_boats and get_quote.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "What to look for, e.g. \"catamaran in Croatia for 8 people\". A place name in it narrows the search."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "media.charter_search.search"
+    }
+  ]
+}

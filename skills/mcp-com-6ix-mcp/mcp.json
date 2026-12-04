@@ -1,0 +1,274 @@
+{
+  "name": "com.6ix/mcp",
+  "title": "6ix",
+  "description": "Earnings calls, news releases, decks, prices and shareholders for listed companies worldwide.",
+  "url": "https://mcp.6ix.com/mcp",
+  "tools": [
+    {
+      "name": "search_news_releases",
+      "title": "Search news releases",
+      "description": "Use this when someone wants news releases about a topic, person, deal, product or result across all companies, for example acquisitions, financings, guidance changes or a named executive. Give it the words to find (quotes for an exact phrase). Returns matching releases from the full text of every release on 6ix, with date, company, a short excerpt and 6ix.com link, 20 at a time; pass the answer's nextCursor as cursor for the next 20. A search lists at most 1,200 releases: when more match, the answer says so; add words, a company name or a year to reach the rest.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Words to find; the company name can be part of it"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "best",
+              "newest",
+              "relevance"
+            ],
+            "default": "best",
+            "description": "best: headline matches first, newest first within; newest: date only; relevance: text score only"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 1,
+            "description": "Pages of 20; the answer says how many there are (at most 60)"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 700,
+            "description": "To read on: nextCursor from this tool's last answer, exactly as given, with the same other arguments"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "media.mcp_search_news_releases.search"
+    },
+    {
+      "name": "get_latest_news_releases",
+      "title": "Latest news releases",
+      "description": "Use this when someone asks what listed companies have announced today or recently, across the market or on one exchange. Give it an exchange code (NYSE, NASDAQ, LSE, ASX, TSX…) or nothing. Returns the newest releases with date, company and 6ix.com link; pass the answer's nextCursor as cursor for the ones before them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 12,
+            "description": "Exchange code, e.g. NYSE, NASDAQ, LSE, ASX, TSE, TSX"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 15
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 700,
+            "description": "To read on: nextCursor from this tool's last answer, exactly as given, with the same other arguments"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_get_latest_news_releases.get"
+    },
+    {
+      "name": "get_drill_results",
+      "title": "Drill results",
+      "description": "Use this when someone asks for drill results (assays, drill holes, intercepts) from listed mining companies: the latest across the market, for one metal, or from one company. Give it a metal (gold, copper, Au, Cu…), a company's ticker or name, a place where the property is (\"gold companies in the Yukon\": metal gold, place Yukon), any of these, or nothing. Returns drill news releases newest first, each with its date, company, project as the company names it and 6ix.com link, and each hole's result copied as the release printed it (grade over length, from depth), the company's headline holes fir",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "description": "Ticker (AAPL, NYSE:BAC, SHOP.TO), company name, or the 6ix company link returned by find_company"
+          },
+          "metal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "description": "A metal's name or symbol: gold, silver, copper, Au, Ag, Cu, U3O8…"
+          },
+          "place": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Where the drilled property is: a province, state or country (Yukon, Nevada, British Columbia, Canada, Peru). Only releases about properties there"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 700,
+            "description": "To read on: nextCursor from this tool's last answer, exactly as given, with the same other arguments"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_get_drill_results.get"
+    },
+    {
+      "name": "compare_studies",
+      "title": "Compare mine studies",
+      "description": "Use this when someone wants to compare mining projects' studies (PEA, PFS, FS) or NI 43-101 technical reports across companies: e.g. gold developers' NPVs, IRRs, capex or AISC side by side, or their resource estimates (type report). Give it a commodity (gold, copper…), a study type, both, or nothing. Returns the newest study of each company's project, newest first, each with its company, date, type, stage, price deck and headline figures (or a report's resource rows) copied as the release printed them with their basis and discount rate, and the 6ix.com link to the release; plus how many studie",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "commodity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "The study's main commodity as its price deck names it: gold, copper, silver, uranium…"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "pea",
+              "pfs",
+              "fs",
+              "report"
+            ],
+            "description": "PEA, pre-feasibility (pfs), feasibility (fs) or a filed NI 43-101 technical report (report)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 15
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_compare_studies.get"
+    },
+    {
+      "name": "find_mineral_projects",
+      "title": "Find mineral properties",
+      "description": "Use this when someone wants mining companies, projects or properties by commodity and place, or by company: e.g. \"gold companies in the Yukon\", \"copper properties in British Columbia\", lithium in Nevada, gold in Australia, a company's properties, or properties whose name contains a word. Give it any of a name, a commodity, a place (a country, or a province, state or territory), or a company. Returns every company with at least one such property, each with its properties and where each is (as the company's own releases print it), newest news first (6ix never ranks them), counted; each property'",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Words in the property's name"
+          },
+          "commodity": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Gold, copper, lithium…"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "The country's English name: Canada, United States, Australia…"
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "A province, state or territory: Yukon, British Columbia, Quebec, Nevada, Western Australia…"
+          },
+          "company": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "description": "Ticker (AAPL, NYSE:BAC, SHOP.TO), company name, or the 6ix company link returned by find_company"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "How many properties structuredContent.properties lists; companies always lists every company"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_find_mineral_projects.search"
+    },
+    {
+      "name": "get_earnings_calendar",
+      "title": "Earnings call calendar",
+      "description": "Use this when someone asks which companies hold earnings calls on a day or in a date range, for example this week, across the market or on one exchange. Give it dates (YYYY-MM-DD, UTC; default the next seven days) and optionally an exchange. Returns calls in time order with company and 6ix.com link, and how many calls the range holds; pass the answer's nextCursor as cursor until hasMore is false to get every call in the range.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date",
+            "description": "First day, YYYY-MM-DD (default today)"
+          },
+          "to": {
+            "type": "string",
+            "format": "date",
+            "description": "Last day, YYYY-MM-DD, included (default: a week from the first day; at most 31 days)"
+          },
+          "exchange": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 12,
+            "description": "Only companies listed on this exchange, e.g. NYSE, NASDAQ, LSE, TSE"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 1,
+            "description": "Pages of `limit` calls in time order"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 700,
+            "description": "To read on: nextCursor from this tool's last answer, exactly as given, with the same other arguments"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_get_earnings_calendar.get"
+    }
+  ]
+}

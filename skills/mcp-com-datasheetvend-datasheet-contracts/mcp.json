@@ -1,0 +1,120 @@
+{
+  "name": "com.datasheetvend/datasheet-contracts",
+  "title": "DatasheetVend",
+  "description": "Turn datasheets into source-backed JSON contracts, pinout matrices, and KiCad CAD for AI agents.",
+  "url": "https://datasheetvend.com/api/mcp",
+  "tools": [
+    {
+      "name": "datasheetvend_read_document_map_instructions",
+      "title": "Document Map usage instructions",
+      "description": "Return the versioned usage instructions for Document Map consumers: the binding rule (SHA-256 + physical pages), field semantics, the dominant_form action table, and the measured routing discipline. Call once per session before working with maps from datasheetvend_extract_document_map; do not call repeatedly — the text is static per contract version.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.datasheet_contracts_datasheetvend_read_document.get"
+    },
+    {
+      "name": "datasheetvend_search_component_library",
+      "title": "Search the component library",
+      "description": "Search DatasheetVend's component library: parts from dozens of manufacturers whose manufacturer datasheet DatasheetVend stores. Search by part number, vendor, package, architecture or application words (for example 'STM32 QFN', 'ESP32', 'BLE wearable', 'Cortex-M4'), optionally filtered by vendor, package family, category, pin range or Verified Pack. Each result gives the part page, the stored datasheet PDF (often a family datasheet covering several ordering codes), the manufacturer's own URL when known, whether a curated Verified Pack exists, and the address of the part-pack manifest (a lookup",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Search words: part number, vendor, package, architecture or application, separated by spaces."
+          },
+          "vendor": {
+            "description": "Vendor slug such as 'stmicroelectronics' or 'espressif', or part of the vendor's name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "package_family": {
+            "description": "Package family as the library page groups them.",
+            "type": "string",
+            "enum": [
+              "QFP",
+              "QFN",
+              "SOP",
+              "BGA",
+              "DIP",
+              "SOT",
+              "Module",
+              "Other"
+            ]
+          },
+          "category": {
+            "description": "Part category as the library page files it.",
+            "type": "string",
+            "enum": [
+              "MCUs & Processors",
+              "Analog & Power",
+              "Wireless & RF",
+              "FPGA & Memory",
+              "Sensors",
+              "Discrete & Logic",
+              "Interface",
+              "Modules"
+            ]
+          },
+          "pin_range": {
+            "description": "low: up to 16 pins; mid: 17-64; high: 65-144; extreme: 145 or more.",
+            "type": "string",
+            "enum": [
+              "low",
+              "mid",
+              "high",
+              "extreme"
+            ]
+          },
+          "verified_pack_only": {
+            "description": "Only parts that have a curated Verified Pack.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Results per page, default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "offset": {
+            "description": "Skip this many results (from next_offset).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.datasheet_contracts_datasheetvend_search_compone.search"
+    },
+    {
+      "name": "datasheetvend_list_hardware_modules",
+      "title": "List the hardware intelligence modules",
+      "description": "List all available hardware extraction modules supported by DatasheetVend (KiCad footprints/symbols, Universal Pinout, Thermal Limits, Absolute Maximum Ratings, Timing Characteristics, Logic Levels, Register Maps, Decoupling Passive BOM, Part Number Decoders, etc.).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.datasheet_contracts_datasheetvend_list_hardware.get"
+    }
+  ]
+}

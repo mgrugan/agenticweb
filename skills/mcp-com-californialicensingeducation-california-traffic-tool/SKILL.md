@@ -1,0 +1,13 @@
+# California Licensing Education
+
+English California traffic-school and court guidance with sources and review dates.
+
+Hosted MCP server `https://traffic.californialicensingeducation.com/mcp`, listed in the official MCP registry as `com.californialicensingeducation/california-traffic-tools`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **School availability and license** (`tools.california_traffic_t_get_school_status.get`): California Licensing Education’s current enrollment and completion-reporting availability as its service reports it, its DMV license details and public contact information. Availability is not a payment processor’s status or a court’s receipt of a completion.
+- **School programs** (`tools.california_traffic_t_list_programs.get`): The school’s published program pages with live availability. Each program has a guidanceId that get_guidance accepts.
+- **Search public guidance** (`tools.california_traffic_t_search_guidance.search`): Search the school’s reviewed public guidance on California traffic school: licensing, school and court costs, court fees by county, eligibility and the 18-month rule, deadlines and extensions, points and insurance, completion reporting, commercial licenses, and county court steps. Returns navigational topic IDs, titles and exact article URLs; reviewed answers and complete source lists are supplied by get_guidance. Empty results include availableGuidanceIds listing every article. Contains no course lessons or exam content.
+- **Court websites and next steps** (`tools.california_traffic_t_find_court_information.search`): Official superior court website and California Courts directory record for one county (the county on the citation), or all 58 when county is omitted. website is the court’s destination and sourceUrl its directory evidence. For counties with a published school guide, nextSteps links that guide’s permission, deadline and court-receipt sections; generalGuidance links the school’s general court guide; pageUpdatedAt is that page’s update date. The handling court is the one named on the citation; a city or ZIP code does not determine it. It does not look up cases, rule on eligibility or submit anyth
+- **Court permission checklist** (`tools.california_traffic_t_get_eligibility_checklist.get`): Steps for confirming traffic-school permission with the court: the deadline, separate court fees, choosing a licensed school, and confirming the court received the completion. It lists what to check with the court; it is not an eligibility decision.

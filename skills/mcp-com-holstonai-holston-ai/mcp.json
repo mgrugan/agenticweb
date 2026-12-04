@@ -1,0 +1,194 @@
+{
+  "name": "com.holstonai/holston-ai",
+  "title": "Holston AI",
+  "description": "AI visibility audits, llms.txt and schema generators, instant quotes, missed-call and ROI tools.",
+  "url": "https://holstonai.com/mcp",
+  "tools": [
+    {
+      "name": "calculate_mvp_timeline_roi",
+      "title": "MVP Timeline ROI Calculator",
+      "description": "Compares a Holston AI fixed-price 2–4 week build against a traditional ~6-month build. Returns build costs, labor savings captured, cost of delay, developer-weeks freed, payback week, and a month-by-month cumulative net position over the analysis window.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "manual_process_hours_per_week": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Hours per week your team currently spends on the manual process the software will replace."
+          },
+          "dev_headcount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500,
+            "description": "Number of in-house developers who would be assigned to a traditional build."
+          },
+          "project_scope": {
+            "type": "string",
+            "enum": [
+              "website_launch",
+              "website_growth",
+              "website_commerce",
+              "small_app",
+              "lean",
+              "standard",
+              "complex"
+            ],
+            "description": "Target project scope. Websites: website_launch (up to 5 pages, 5 days) | website_growth (up to 10 pages, 10 days) | website_commerce (online store, 15–20 days). Small app: small_app (2 wks). Apps & AI agents: lean (2 wks) | standard (3 wks) | complex (4 wks)."
+          },
+          "manual_hourly_cost_usd": {
+            "default": 45,
+            "description": "Fully loaded hourly cost of the staff doing the manual work (default $45).",
+            "type": "number",
+            "minimum": 0
+          },
+          "dev_annual_cost_usd": {
+            "default": 150000,
+            "description": "Fully loaded annual cost per in-house developer (default $150,000).",
+            "type": "number",
+            "minimum": 0
+          },
+          "automation_rate": {
+            "default": 0.7,
+            "description": "Fraction of the manual hours eliminated once the software is live, 0–1 (default 0.7).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "holston_fixed_price_usd": {
+            "description": "A specific fixed-price quote from Holston AI. If omitted, the scope's standard starting price is used.",
+            "type": "number",
+            "minimum": 0
+          },
+          "traditional_timeline_weeks": {
+            "description": "Delivery timeline of the traditional path in weeks (default: 6–12 for websites, 26 ≈ 6 months for apps/agents).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 156
+          },
+          "traditional_vendor_cost_usd": {
+            "default": 0,
+            "description": "External agency/vendor spend on the traditional path, on top of in-house dev time (default 0).",
+            "type": "number",
+            "minimum": 0
+          },
+          "holston_internal_involvement": {
+            "default": 0.1,
+            "description": "Share of the in-house dev team's time needed during a Holston build, 0–1 (default 0.1).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "analysis_horizon_months": {
+            "default": 6,
+            "description": "Length of the comparison window in months (default 6).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 36
+          }
+        },
+        "required": [
+          "manual_process_hours_per_week",
+          "dev_headcount",
+          "project_scope"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "manual_process_hours_per_week": 0,
+        "dev_headcount": 0,
+        "project_scope": "website_launch"
+      },
+      "key": "tools.holston_ai_calculate_mvp_timeline_roi.get"
+    },
+    {
+      "name": "generate_boilerplate_schema",
+      "title": "Boilerplate Schema Generator",
+      "description": "Generates a production-ready Next.js App Router repository layout, Prisma schema, and PostgreSQL DDL for a business domain (b2b_saas, marketplace, healthcare_admin, logistics, restaurant_retail, professional_services, manufacturing). Multi-tenant by default with org membership and audit logging; optional agent-run tables.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "b2b_saas",
+              "marketplace",
+              "healthcare_admin",
+              "logistics",
+              "restaurant_retail",
+              "professional_services",
+              "manufacturing"
+            ],
+            "description": "Business domain: b2b_saas | marketplace | healthcare_admin | logistics | restaurant_retail | professional_services | manufacturing."
+          },
+          "output": {
+            "default": "all",
+            "description": "What to generate: repo_layout | prisma | sql | all (default all).",
+            "type": "string",
+            "enum": [
+              "repo_layout",
+              "prisma",
+              "sql",
+              "all"
+            ]
+          },
+          "project_name": {
+            "default": "app",
+            "description": "Repository / package name (kebab-case).",
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "include_ai_agents": {
+            "default": true,
+            "description": "Add AgentRun/ToolCall tables plus agent runtime and MCP directories (default true).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "domain": "b2b_saas"
+      },
+      "key": "tools.holston_ai_generate_boilerplate_schema.get"
+    },
+    {
+      "name": "get_agent_templates",
+      "title": "AI Agent Templates",
+      "description": "Lists Holston AI's ready-built AI receptionist templates by industry (HVAC, plumbing, roofing, dental, law and more): the services, the questions the agent asks, the default call flow, optional steps, and emergency handling. Give an industry id for one template, or omit it for the list. Use it before design_ai_agent.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "industry": {
+            "description": "Industry id. Omit to list all industries.",
+            "type": "string",
+            "enum": [
+              "hvac",
+              "plumbing",
+              "electrical",
+              "roofing",
+              "painting",
+              "landscaping",
+              "remodeling",
+              "cleaning",
+              "pest-control",
+              "auto-repair",
+              "dental",
+              "medical",
+              "law",
+              "salon"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.holston_ai_get_agent_templates.get"
+    }
+  ]
+}

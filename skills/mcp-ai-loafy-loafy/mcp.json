@@ -1,0 +1,219 @@
+{
+  "name": "ai.loafy/loafy",
+  "title": "Loafy: Sourdough Bread Baking",
+  "description": "Sourdough and pizza: dough calculators, the Bake Planner, The Sourdough Framework, your bake journal",
+  "url": "https://loafy.ai/mcp",
+  "tools": [
+    {
+      "name": "calculate_bread_dough",
+      "title": "Bread dough calculator",
+      "description": "Calculate a sourdough bread recipe in grams from loaf count, loaf size and hydration, with add-ins such as walnuts, raisins or seeds when the baker wants them. Returns flour, water, starter, salt and the add-ins, plus a link to the same recipe on loafy.ai where the baker can adjust it, bake it with \"Bake this\" and run the timers. Pizza dough is calculate_pizza_dough, and when to start a bake is plan_sourdough_bake. A value outside its range is corrected, and notes name it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "loaves": {
+            "type": "integer",
+            "description": "How many loaves to bake.",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 1
+          },
+          "loaf_size_g": {
+            "type": "integer",
+            "description": "Flour per loaf in grams, not the dough weight: 500 g of flour makes one standard loaf of about 860 g of dough. For a loaf of a given dough weight, the flour is about 58 % of it at 60 % hydration.",
+            "minimum": 50,
+            "maximum": 2000,
+            "default": 500
+          },
+          "hydration_percent": {
+            "type": "integer",
+            "description": "Water as a percentage of flour. The book recommends around 60 % for most flours; higher is more open but stickier.",
+            "minimum": 55,
+            "maximum": 100,
+            "default": 60
+          },
+          "whole_grain_percent": {
+            "type": "integer",
+            "description": "Share of the flour that is whole grain, the rest is bread flour.",
+            "minimum": 0,
+            "maximum": 100,
+            "default": 20
+          },
+          "add_ins": {
+            "type": "string",
+            "description": "Add-ins for the dough, comma-separated, each as its name and its share of the flour in percent, such as \"walnuts 15, raisins 10\"; grams with \"g\" (\"walnuts 80 g\") are for the whole batch, and a name without a number takes 10 %. Names from the list: walnuts, hazelnuts, sunflower_seeds, pumpkin_seeds, sesame, flaxseeds, hemp_seeds, poppy_seeds, raisins, cranberries, olives, cheese, sun_dried_tomatoes, chocolate; anything else in the baker's words."
+          },
+          "flours": {
+            "type": "string",
+            "description": "The flours, comma-separated, each as the baker named it with its share of all the flour in percent, such as \"Caputo Pizzeria 70, whole rye 30\": the brand and name on the bag, a token from find_flours, or the grain with the word on its bag. The first takes what the others leave. With flours, the whole grain follows from them and whole_grain_percent is not needed."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.loafy_calculate_bread_dough.get"
+    },
+    {
+      "name": "calculate_pizza_dough",
+      "title": "Pizza dough calculator",
+      "description": "Calculate pizza dough in grams from the number of pizzas, the ball weight and hydration, with either fresh yeast or sourdough starter. Returns flour, water, salt, leavening and toppings, plus a link to the same recipe on loafy.ai. method_url is the step-by-step method to hand the baker. A loaf of bread is calculate_bread_dough. A value outside its range is corrected, and notes name it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pizzas": {
+            "type": "integer",
+            "description": "How many pizzas.",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 4
+          },
+          "weight_per_pizza_g": {
+            "type": "integer",
+            "description": "Dough ball weight in grams. Left out, it follows the oven: 250 g home, 270 g pizza oven, 280 g wood-fired.",
+            "minimum": 50,
+            "maximum": 350
+          },
+          "hydration_percent": {
+            "type": "integer",
+            "description": "Water as a percentage of flour. 55-65 is easy to handle, above 70 is expert.",
+            "minimum": 55,
+            "maximum": 75,
+            "default": 60
+          },
+          "dough_type": {
+            "type": "string",
+            "description": "Leavened with fresh yeast or with sourdough starter.",
+            "enum": [
+              "yeast",
+              "sourdough"
+            ],
+            "default": "yeast"
+          },
+          "oven": {
+            "type": "string",
+            "description": "home is a domestic oven, pizza an Ooni or Roccbox, wood a wood-fired oven.",
+            "enum": [
+              "home",
+              "pizza",
+              "wood"
+            ],
+            "default": "home"
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.loafy_calculate_pizza_dough.get"
+    },
+    {
+      "name": "estimate_bulk_fermentation",
+      "title": "Bake Planner: bulk fermentation estimate",
+      "description": "Loafy's Bake Planner. Estimate how long the bulk fermentation of a sourdough bread dough (from mixing until shaping) takes at a given dough temperature and starter amount. Returns a range from several models with each model's figure and source: Bill Wraith's rise-time model (2007/08), the Loafy bakers (his model scaled by how long the bulk fermentations Loafy's bakers logged took) and, where the book names one, the figure from The Sourdough Framework. Every time is theoretical: the dough is done when it has grown, as the result's note says. For a whole bake planned backwards from when the brea",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dough_temperature_c": {
+            "type": "number",
+            "description": "The dough's temperature in °C, measured in the dough. Convert °F: 72 °F is 22 °C.",
+            "minimum": 10,
+            "maximum": 30
+          },
+          "starter_percent": {
+            "type": "number",
+            "description": "Starter as a percentage of the flour weight: 100 g of starter on 500 g of flour is 20.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "starter_hydration_percent": {
+            "type": "integer",
+            "description": "The starter's hydration in %: 100 for equal flour and water, 50 for a stiff one.",
+            "minimum": 50,
+            "maximum": 200,
+            "default": 100
+          },
+          "salt": {
+            "type": "string",
+            "description": "\"yes\" for a bread dough with about 2 % salt, \"no\" for a levain or the starter itself.",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "default": "yes"
+          }
+        },
+        "required": [
+          "dough_temperature_c",
+          "starter_percent"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "dough_temperature_c": 10,
+        "starter_percent": 1
+      },
+      "key": "tools.loafy_estimate_bulk_fermentation.get"
+    },
+    {
+      "name": "portion_dough",
+      "title": "Divide a dough into pieces",
+      "description": "How many sourdough loaves, pizzas, baguettes, brioche buns or rolls a dough makes, from its weight, as Loafy's dough divider works it out: the count at the usual weight with what is left over, and the even split that leaves nothing, each piece at most 20 % off the usual weight. A piece weight of the baker's own replaces the usual one. Dividing a bake in the baker's journal into one entry per loaf is split_bake.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dough_grams": {
+            "type": "integer",
+            "description": "The dough's weight in grams.",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "bowl_grams": {
+            "type": "integer",
+            "description": "The empty bowl's or container's weight, when the dough was weighed in it; it is taken off.",
+            "minimum": 0,
+            "maximum": 20000
+          },
+          "item": {
+            "type": "string",
+            "description": "Only this kind of piece: sourdough (a loaf of 860 g), pizza (250 g), baguette (340 g), brioche (an 80 g bun) or roll (100 g). Left out, all of them.",
+            "enum": [
+              "sourdough",
+              "pizza",
+              "baguette",
+              "brioche",
+              "roll"
+            ]
+          },
+          "piece_grams": {
+            "type": "integer",
+            "description": "The weight one piece of item should have, the baker's own, instead of the usual one.",
+            "minimum": 20,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "dough_grams"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "dough_grams": 1
+      },
+      "key": "tools.loafy_portion_dough.get"
+    },
+    {
+      "name": "list_sourdough_journeys",
+      "title": "List guided journeys",
+      "description": "List Loafy's guided sourdough journeys: making a starter, baking a loaf, scoring, and more. Each one is a timed, step-by-step walkthrough on loafy.ai. Returns each journey's slug, title, duration, difficulty, number of steps and link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.loafy_list_sourdough_journeys.get"
+    }
+  ]
+}

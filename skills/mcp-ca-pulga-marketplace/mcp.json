@@ -1,0 +1,236 @@
+{
+  "name": "ca.pulga/marketplace",
+  "title": "Pulga",
+  "description": "Read-only search of Québec's bilingual classifieds: ads, categories, filters, places.",
+  "url": "https://mcp.pulga.ca",
+  "tools": [
+    {
+      "name": "list_categories",
+      "title": "List categories, or the filters of one category",
+      "description": "Without an argument, returns the categories and subcategories with their ids. With a category id, returns the filters the search accepts for it (names, kinds and allowed values). Call it first, to turn what the user wants (a car, an apartment, a job) into a category id, then again with that id before filtering. Sans argument, retourne les catégories et sous-catégories avec leurs identifiants. Avec un identifiant de catégorie, retourne les filtres que la recherche accepte pour elle (noms, types et valeurs permises). À appeler en premier, pour traduire ce que veut l'utilisateur (une voiture, un ",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-fA-F-]{36}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A category or subcategory id from the tree. Leave out to get the tree; give one to get the filters the search accepts for it.",
+            "title": "Category"
+          },
+          "language": {
+            "default": "en",
+            "description": "Language of names and labels: 'en' (English) or 'fr' (français).",
+            "enum": [
+              "en",
+              "fr"
+            ],
+            "title": "Language",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "title": "ListCategoriesInput"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.marketplace_list_categories.get"
+    },
+    {
+      "name": "search_ads",
+      "title": "Search classified ads",
+      "description": "Searches the live ads of the Québec marketplace and returns one short page of cards (title, price, place, date, link), at most five per page and a few pages per search. Call it for any request to find, compare or browse ads; narrow it with a category id, a place name (add radius_km for 'near' or 'around', nearest first), a price range and filters rather than paging. For an area that is not a place name (a neighbourhood, a region such as 'West Island'), give the area's centre as latitude and longitude with radius_km. A place name that is not exact or is ambiguous returns choices to ask the user",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Words to look for, in French or English.",
+            "title": "Query"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-fA-F-]{36}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A category or subcategory id from list_categories.",
+            "title": "Category"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A place name in Québec, with or without accents (for example 'Montréal', 'saint-jerome'). A name that is not exact, or matches several places, returns choices to confirm instead of ads. A borough name only finds ads stored at borough level; most Montréal ads are stored under Montréal itself, so for an area inside the city use latitude, longitude and radius_km.",
+            "title": "Place"
+          },
+          "radius_km": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "With place, or with latitude and longitude: include ads within this many kilometres of it, nearest first. Use it for 'near' and 'around'.",
+            "title": "Radius Km"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "maximum": 63,
+                "minimum": 44,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "For an area that is not a place name (a neighbourhood, 'West Island', 'Sud-Ouest'): the centre of the area, with longitude and radius_km, instead of place. Ads sit at the centre of their town or borough, so use at least 5 km.",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "maximum": -56,
+                "minimum": -80,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "See latitude.",
+            "title": "Longitude"
+          },
+          "price_min": {
+            "anyOf": [
+              {
+                "maximum": 10000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Price Min"
+          },
+          "price_max": {
+            "anyOf": [
+              {
+                "maximum": 10000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Price Max"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "maxProperties": 10,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Attribute filters of the category, by the names list_categories gives it, for example make: honda, or year_min: 2015. A list for one filter matches ANY of its values.",
+            "title": "Filters"
+          },
+          "page": {
+            "default": 1,
+            "description": "Starts at 1; a small number of pages can be reached.",
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "language": {
+            "default": "en",
+            "description": "Language of names and labels: 'en' (English) or 'fr' (français).",
+            "enum": [
+              "en",
+              "fr"
+            ],
+            "title": "Language",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "title": "SearchAdsInput"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.marketplace_search_ads.search"
+    }
+  ]
+}

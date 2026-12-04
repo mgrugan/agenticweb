@@ -1,0 +1,459 @@
+{
+  "name": "com.findabis/findabis",
+  "title": "Findabis",
+  "description": "Public directory of UK medical cannabis clinics, pharmacies, products and strains.",
+  "url": "https://findabis.com/api/mcp",
+  "tools": [
+    {
+      "name": "find_clinics",
+      "title": "Find medical cannabis clinics",
+      "description": "Find UK clinics that prescribe cannabis-based medicines, nearest first with `near`, filtered by condition, consultation type, CQC rating, fee or patient type. Returns fees, year-one cost and CQC rating; not doctors or appointments. Example: {\"near\":\"Leeds\",\"consultationType\":\"ONLINE\"}",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Clinic name.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "near": {
+            "description": "UK postcode or town; nearest first.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 64
+          },
+          "radiusMiles": {
+            "description": "Miles from `near`.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 500
+          },
+          "condition": {
+            "description": "A condition the clinic's policy lists, e.g. \"chronic pain\", \"PTSD\".",
+            "type": "string",
+            "maxLength": 120
+          },
+          "consultationType": {
+            "description": "Consultation type.",
+            "type": "string",
+            "enum": [
+              "ONLINE",
+              "IN_PERSON",
+              "PHONE"
+            ]
+          },
+          "cqc": {
+            "description": "CQC rating.",
+            "type": "string",
+            "enum": [
+              "GOOD_OR_BETTER",
+              "OUTSTANDING",
+              "GOOD",
+              "REQUIRES_IMPROVEMENT",
+              "NOT_RATED"
+            ]
+          },
+          "maxFirstConsultationFee": {
+            "description": "Max first-consultation fee, GBP.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "acceptingPatients": {
+            "description": "Accepting patients only.",
+            "type": "boolean"
+          },
+          "patientType": {
+            "description": "Clinics taking this patient type; prices year one for it.",
+            "type": "string",
+            "enum": [
+              "NEW_PATIENT",
+              "TRANSFER",
+              "ACTIVE_PATIENT"
+            ]
+          },
+          "sort": {
+            "description": "cheapest/dearest = year-one clinic fees. Default distance with `near`, else az.",
+            "type": "string",
+            "enum": [
+              "distance",
+              "az",
+              "za",
+              "cheapest",
+              "dearest",
+              "rating"
+            ]
+          },
+          "limit": {
+            "description": "Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "offset": {
+            "description": "Rows to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "page": {
+            "description": "60-row window; the answer says when there is another.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.findabis_find_clinics.search"
+    },
+    {
+      "name": "find_pharmacies",
+      "title": "Find dispensing pharmacies",
+      "description": "Find UK pharmacies that dispense a clinic's prescription, nearest first with `near`, filtered by delivery, collection or rating. Never stock or medicine prices. Example: {\"near\":\"M1 1AE\",\"delivers\":true}",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Pharmacy name.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "near": {
+            "description": "UK postcode or town; nearest first.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 64
+          },
+          "radiusMiles": {
+            "description": "Miles from `near`.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 500
+          },
+          "delivers": {
+            "description": "Delivers only.",
+            "type": "boolean"
+          },
+          "collection": {
+            "description": "Collection only.",
+            "type": "boolean"
+          },
+          "minRating": {
+            "description": "Minimum review average.",
+            "type": "string",
+            "enum": [
+              "3_plus",
+              "4_plus"
+            ]
+          },
+          "sort": {
+            "description": "Default distance with `near`, else az.",
+            "type": "string",
+            "enum": [
+              "distance",
+              "az",
+              "za",
+              "city",
+              "rating"
+            ]
+          },
+          "limit": {
+            "description": "Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "offset": {
+            "description": "Rows to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "page": {
+            "description": "60-row window; the answer says when there is another.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.findabis_find_pharmacies.search"
+    },
+    {
+      "name": "find_products",
+      "title": "Find medical cannabis products",
+      "description": "Find cannabis-based medicines on the UK market by name, brand, strain or dose form, with THC/CBD and the latest public price. Never stock, pack sizes on offer or per-pharmacy prices. Example: {\"query\":\"Pink Kush\",\"category\":\"FLOWER\"}",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Product, brand or strain name.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "category": {
+            "description": "Dose form.",
+            "type": "string",
+            "enum": [
+              "FLOWER",
+              "OIL",
+              "CAPSULE",
+              "EDIBLE",
+              "TOPICAL",
+              "CARTRIDGE",
+              "HASH"
+            ]
+          },
+          "genetics": {
+            "description": "Strain type.",
+            "type": "string",
+            "enum": [
+              "Indica",
+              "Sativa",
+              "Hybrid"
+            ]
+          },
+          "sort": {
+            "description": "Default name_asc.",
+            "type": "string",
+            "enum": [
+              "name_asc",
+              "name_desc"
+            ]
+          },
+          "limit": {
+            "description": "Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "offset": {
+            "description": "Rows to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.findabis_find_products.search"
+    },
+    {
+      "name": "find_strains",
+      "title": "Find cannabis strains",
+      "description": "Find strain profiles by name or genetics, with THC/CBD ranges. No effects or medical uses are published. Example: {\"genetics\":\"Hybrid\"}",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Strain name or nickname.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "genetics": {
+            "description": "Strain type.",
+            "type": "string",
+            "enum": [
+              "Indica",
+              "Sativa",
+              "Hybrid"
+            ]
+          },
+          "minThc": {
+            "description": "THC %, at least.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "maxThc": {
+            "description": "THC %, at most.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "minCbd": {
+            "description": "CBD %, at least.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "maxCbd": {
+            "description": "CBD %, at most.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "terpenes": {
+            "description": "Has all of these terpenes, e.g. [\"Myrcene\"].",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            }
+          },
+          "flavours": {
+            "description": "Has all of these flavours.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 40
+            }
+          },
+          "hasProducts": {
+            "description": "Only strains a listed product is made from.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "offset": {
+            "description": "Rows to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.findabis_find_strains.search"
+    },
+    {
+      "name": "find_brands",
+      "title": "Find medical cannabis brands",
+      "description": "Find the brands that make cannabis-based medicines, by name or dose form, with their listed product counts. Example: {\"query\":\"Tilray\"}",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Brand name.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "category": {
+            "description": "Makes this dose form.",
+            "type": "string",
+            "enum": [
+              "FLOWER",
+              "OIL",
+              "CAPSULE",
+              "EDIBLE",
+              "TOPICAL",
+              "CARTRIDGE",
+              "HASH"
+            ]
+          },
+          "sort": {
+            "description": "Default name_asc.",
+            "type": "string",
+            "enum": [
+              "name_asc",
+              "name_desc",
+              "products_desc"
+            ]
+          },
+          "limit": {
+            "description": "Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "offset": {
+            "description": "Rows to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.findabis_find_brands.search"
+    },
+    {
+      "name": "find_suppliers",
+      "title": "Find medical cannabis suppliers",
+      "description": "Find the cultivators, importers, manufacturers, packagers and distributors behind UK products, by name, role or country, with product counts. Never stock or wholesale prices. Example: {\"type\":\"CULTIVATOR\"}",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Supplier name, or words from its profile.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "type": {
+            "description": "Its role in the supply chain.",
+            "type": "string",
+            "enum": [
+              "CULTIVATOR",
+              "IMPORTER",
+              "MANUFACTURER",
+              "PACKAGER",
+              "DISTRIBUTOR"
+            ]
+          },
+          "country": {
+            "description": "Where it is based, e.g. \"Canada\".",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "pattern": "^\\p{L}[\\p{L} .'’‘&()-]*$"
+          },
+          "sort": {
+            "description": "Default name_asc.",
+            "type": "string",
+            "enum": [
+              "name_asc",
+              "name_desc"
+            ]
+          },
+          "limit": {
+            "description": "Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "offset": {
+            "description": "Rows to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.findabis_find_suppliers.search"
+    }
+  ]
+}

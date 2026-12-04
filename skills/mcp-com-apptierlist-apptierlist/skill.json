@@ -1,0 +1,135 @@
+{
+  "slug": "mcp-com-apptierlist-apptierlist",
+  "name": "AppTierList",
+  "description": "Ranked iPhone app lists by use case (S to F) from public App Store data. Read-only, no key.",
+  "category": "shopping",
+  "homepage": "https://apptierlist.com/agents/",
+  "apiBase": "https://apptierlist.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.apptierlist%2Fapptierlist"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "shopping.apptierlist_list_categories.get",
+      "name": "List categories",
+      "description": "Every ranked category (product type) in one answer, one compact row each: lists is an array of [slug, title, section] (columns says so). Narrow it with query (every word must appear in the slug or title, e.g. 'ai companion') or section (a section name from the rows, e.g. 'Health & Fitness'). search_apps also finds categories by plain words. Use the slug with get_category for the ranking, ranked_count, ranking_status, parent, definition, #1 app and every detail. verbose=true returns full object rows instead (definition, excludes, parent, sections, counts, ranking_status, under_review_count, #1 ",
+      "method": "MCP",
+      "path": "/list_categories",
+      "operationId": "list_categories",
+      "inputs": [
+        "status",
+        "query",
+        "section",
+        "verbose"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.apptierlist_search_apps.search",
+      "name": "Search apps and categories",
+      "description": "Find categories by name or definition and apps by name, word by word: 'best free ai companion', 'apps like calm' (the categories Calm is ranked in), 'chat gpt'. Filler words (best, free, app, like) are ignored. Returns summaries with compact apps; get_category and get_app return the full records. When nothing matches every word, the categories matching some of them come back with a hint.",
+      "method": "MCP",
+      "path": "/search_apps",
+      "operationId": "search_apps",
+      "inputs": [
+        "query",
+        "limit",
+        "made_for_iphone_duo"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.apptierlist_recent_changes.get",
+      "name": "What changed",
+      "description": "Append-only history: memberships added/removed, tier changes, categories created/activated/archived, apps discovered/missing. Newest first (by time, then id); page with cursor. To poll for new events use after_id instead: events whose seq is greater than after_id, oldest first by seq, each with its seq, and next_after_id (the last seq) to send next time (start at 0); seq is the order events became public, so it never misses an event written late or shown after review, which since can (not with since, cursor or summary). since is exact for events: only changes after that instant. summary=true a",
+      "method": "MCP",
+      "path": "/recent_changes",
+      "operationId": "recent_changes",
+      "inputs": [
+        "since",
+        "list",
+        "kind",
+        "limit",
+        "cursor",
+        "after_id",
+        "summary"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.apptierlist_search.search",
+      "name": "Search (ids for fetch)",
+      "description": "Search categories and apps; returns results with an id to pass to fetch (list:<slug> for a category's ranking, app:<slug> for an app), a title and a URL. Same matching as search_apps; when no category matched every word, a hint says the categories match only some of them.",
+      "method": "MCP",
+      "path": "/search",
+      "operationId": "search",
+      "inputs": [
+        "query"
+      ],
+      "testedWith": {
+        "query": "coffee"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_category",
+      "path": "/get_category",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_app",
+      "path": "/get_app",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "explain_ranking",
+      "path": "/explain_ranking",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_alternatives",
+      "path": "/find_alternatives",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_apps",
+      "path": "/compare_apps",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "fetch",
+      "path": "/fetch",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "ff8301df16f12ef2408567fa8e0f433c",
+    "screenedAt": "2026-12-04T08:17:33.295Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:17:33.295Z",
+  "agentVersion": "0.1.0"
+}

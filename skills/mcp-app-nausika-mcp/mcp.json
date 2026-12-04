@@ -1,0 +1,361 @@
+{
+  "name": "app.nausika/mcp",
+  "title": "Nausika",
+  "description": "Mediterranean marine, nautical, sailing: forecasts, tides, sea routes, anchorages, POIs for AI.",
+  "url": "https://mcp.nausika.app",
+  "tools": [
+    {
+      "name": "nausika_marine_forecast",
+      "title": "Marine + Atmospheric Forecast",
+      "description": "Marine + atmospheric forecast at (latitude, longitude in decimal degrees). Returns waves, swell, currents, SST, wind, gusts, pressure, weather_code, visibility, precipitation, temperature, UV. Directions FROM. Presets: now, today, tactical (default 3d), planning (8d), extended (14d), none. Windows: start_hour/end_hour, start_date/end_date, forecast_hours, forecast_days. Extra via variables[]. Covers only a rolling window near today (~16 days ahead for atmospheric data, ~8 days for marine/wave data) — for dates further out, use nausika_seasonal_forecast (1-7 month outlook) instead. Pass include",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "description": "Latitude in decimal degrees (WGS84, -90 to 90)",
+            "examples": [
+              38.7,
+              43.55,
+              41.39
+            ],
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "description": "Longitude in decimal degrees (WGS84, -180 to 180)",
+            "examples": [
+              9.14,
+              10.32,
+              2.17
+            ],
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "preset": {
+            "description": "High-level mode. now=current snapshot, today=24h hourly+daily, tactical=3d hourly_3+daily (default), planning=8d daily, extended=14d daily, none=3d hourly_3+daily but with NO core variables (caller supplies full variables list).",
+            "default": "tactical",
+            "type": "string",
+            "enum": [
+              "now",
+              "today",
+              "tactical",
+              "planning",
+              "extended",
+              "none"
+            ]
+          },
+          "forecast_days": {
+            "description": "Override preset days (1-16). Forecast endpoint caps at 16, Marine at 8. Defaults to preset.",
+            "examples": [
+              3,
+              7
+            ],
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "forecast_hours": {
+            "description": "Override with an hourly window. Wins over forecast_days. Defaults to preset.",
+            "examples": [
+              12,
+              24
+            ],
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "start_date": {
+            "description": "Window start date YYYY-MM-DD. Used with end_date. Wins over forecast_hours/forecast_days. Defaults to preset. Must fall within the rolling forecast window (~16 days ahead for atmospheric data, ~8 days for marine/wave data) — for dates further out, use nausika_seasonal_forecast instead.",
+            "examples": [
+              "2026-06-15"
+            ],
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "end_date": {
+            "description": "Window end date YYYY-MM-DD. Used with start_date. Defaults to preset. Same ~16-day (forecast) / ~8-day (marine) window limit as start_date — use nausika_seasonal_forecast beyond that.",
+            "examples": [
+              "2026-06-22"
+            ],
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "start_hour": {
+            "description": "Window start ISO YYYY-MM-DDThh:mm. Used with end_hour. Most specific override (wins over date and hour-count windows). Defaults to preset.",
+            "examples": [
+              "2026-06-15T06:00",
+              "2026-06-15T12:00"
+            ],
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$"
+          },
+          "end_hour": {
+            "description": "Window end ISO YYYY-MM-DDThh:mm. Used with start_hour. Defaults to preset.",
+            "examples": [
+              "2026-06-15T18:00",
+              "2026-06-15T23:00"
+            ],
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$"
+          },
+          "temporal_resolution": {
+            "description": "Override hourly granularity. hourly_1=every hour, hourly_3=every 3h, hourly_6=every 6h. Defaults to the preset's resolution.",
+            "type": "string",
+            "enum": [
+              "hourly_1",
+              "hourly_3",
+              "hourly_6"
+            ]
+          },
+          "variables": {
+            "description": "Extra variables added to the preset core (additive). Each is routed to its endpoint automatically. Required (non-empty) when preset='none'. Examples: swell_wave_height/swell_wave_direction/swell_wave_period for swell breakdown, ocean_current_velocity/ocean_current_direction (FROM-corrected) for currents, cape for thunderstorm risk, uv_index_max for UV.",
+            "examples": [
+              [
+                "wave_height",
+                "wind_speed_10m"
+              ],
+              [
+                "swell_wave_height",
+                "uv_index_max"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "wave_height",
+                "wave_direction",
+                "wave_period",
+                "wind_wave_height",
+                "wind_wave_direction",
+                "wind_wave_period",
+                "wind_wave_peak_period",
+                "swell_wave_height",
+                "swell_wave_direction",
+                "swell_wave_period",
+                "swell_wave_peak_period",
+                "secondary_swell_wave_height",
+                "secondary_swell_wave_direction",
+                "secondary_swell_wave_period",
+                "tertiary_swell_wave_height",
+                "tertiary_swell_wave_direction",
+                "tertiary_swell_wave_period",
+                "ocean_current_velocity",
+                "ocean_current_direction",
+                "sea_surface_temperature",
+                "sea_level_height_msl",
+                "invert_barometer_height",
+                "wind_speed_10m",
+                "wind_direction_10m",
+                "wind_gusts_10m",
+                "pressure_msl",
+                "surface_pressure",
+                "weather_code",
+                "visibility",
+                "cloud_cover",
+                "cloud_cover_low",
+                "cloud_cover_mid",
+                "cloud_cover_high",
+                "precipitation",
+                "precipitation_probability",
+                "rain",
+                "showers",
+                "temperature_2m",
+                "apparent_temperature",
+                "relative_humidity_2m",
+                "dew_point_2m",
+                "cape",
+                "is_day",
+                "shortwave_radiation",
+                "sunrise",
+                "sunset",
+                "daylight_duration",
+                "sunshine_duration",
+                "uv_index_max",
+                "uv_index_clear_sky_max"
+              ]
+            }
+          },
+          "include_percentiles": {
+            "description": "When true, ALSO fetch the Open-Meteo ECMWF IFS-ENS ensemble (50 perturbed members) and expose `<var>_p10/_p50/_p90` percentile series alongside the deterministic forecast for atmospheric variables (precipitation, wind, gusts, pressure, temperature, etc.). Reveals forecast uncertainty — useful at planning/extended horizons or for convective setups where the deterministic run can disagree wildly with the ensemble median. Waves/swell/currents/SST stay deterministic (no public ensemble). Adds one extra HTTP call (~200ms latency) and grows the hourly payload ~4×. Default false.",
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "latitude": 38.7,
+        "longitude": 9.14
+      },
+      "key": "tools.mcp_nausika_marine_forecast.get"
+    },
+    {
+      "name": "nausika_tides",
+      "title": "Tides",
+      "description": "Tide predictions or station discovery at a coordinate (latitude, longitude). Default: predictions from the nearest NOAA station; outside US waters falls back to a global modeled-tide source (forecast horizon ~15 days — longer windows are truncated, not rejected). Set stations_only=true to discover stations (capped by limit). Tune the window with begin_date (YYYYMMDD) + range_hours, the reference with datum, and output units (metric/english). The modeled path reports range_m (peak-to-trough). Across most of the Mediterranean this is under 0.3 m, i.e. negligible for recreational navigation — the",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "description": "Latitude in decimal degrees (WGS84, -90 to 90)",
+            "examples": [
+              38.7,
+              43.55,
+              41.39
+            ],
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "description": "Longitude in decimal degrees (WGS84, -180 to 180)",
+            "examples": [
+              9.14,
+              10.32,
+              2.17
+            ],
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "stations_only": {
+            "description": "If true, return nearby stations without fetching predictions (station discovery mode). Defaults to false.",
+            "examples": [
+              true,
+              false
+            ],
+            "default": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Max stations to return in stations_only mode (default 5, max 10).",
+            "examples": [
+              5,
+              10
+            ],
+            "default": 5,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "begin_date": {
+            "description": "Start date in YYYYMMDD format (defaults to today UTC).",
+            "examples": [
+              "20260615",
+              "20260701"
+            ],
+            "type": "string",
+            "pattern": "^\\d{8}$"
+          },
+          "range_hours": {
+            "description": "Duration in hours (default 48, max 744 = ~31 days).",
+            "examples": [
+              24,
+              48
+            ],
+            "default": 48,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 744
+          },
+          "datum": {
+            "description": "Tidal datum reference (default MLLW)",
+            "default": "MLLW",
+            "type": "string",
+            "enum": [
+              "MLLW",
+              "MLW",
+              "MSL",
+              "MHW",
+              "MHHW",
+              "NAVD",
+              "STND"
+            ]
+          },
+          "units": {
+            "description": "Units: metric (meters) or english (feet)",
+            "default": "metric",
+            "type": "string",
+            "enum": [
+              "metric",
+              "english"
+            ]
+          },
+          "interval": {
+            "description": "Interval: 'hilo' for high/low only (default), 'h' for hourly predictions",
+            "default": "hilo",
+            "type": "string",
+            "enum": [
+              "h",
+              "hilo"
+            ]
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "latitude": 38.7,
+        "longitude": 9.14,
+        "limit": 3
+      },
+      "key": "tools.mcp_nausika_tides.get"
+    },
+    {
+      "name": "nausika_calculator",
+      "title": "Calculator",
+      "description": "Evaluate a math expression and return the numeric result. Useful for fuel, range/autonomy, unit conversions, and ad-hoc arithmetic. Supported (exhaustive): +, -, *, /, ^, %, parentheses, sqrt(), abs(), ceil(), floor(), round(), sin(), cos(), tan(), log(), exp(), min(), max(), PI, E. Anything else (atan2, pow, log10, hypot, if, factorial, comparisons) is rejected. Examples: \"(120 / 6) * 8.5\" (fuel for 120 nm at 8.5 L/h, 6 kn); \"45 * 1.852\" (nm to km).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "expression": {
+            "description": "Math expression to evaluate",
+            "examples": [
+              "(450 / 8.5) * 1.1",
+              "sqrt(3^2 + 4^2)",
+              "45 * 1.852"
+            ],
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "precision": {
+            "description": "Decimal places in the result (default 4)",
+            "examples": [
+              2,
+              4,
+              6
+            ],
+            "default": 4,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          }
+        },
+        "required": [
+          "expression"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "expression": "(450 / 8.5) * 1.1"
+      },
+      "key": "tools.mcp_nausika_calculator.get"
+    }
+  ]
+}

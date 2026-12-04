@@ -1,0 +1,127 @@
+{
+  "name": "co.pixelcove/topic-scorer",
+  "title": "co.pixelcove/topic-scorer",
+  "description": "Score pages against 11,485 public taxonomy categories by embedding similarity. Free.",
+  "url": "https://topic-scorer.pixelcove.co/mcp",
+  "tools": [
+    {
+      "name": "topic_scorer_taxonomies",
+      "title": "List Taxonomies",
+      "description": "Lists the six taxonomies with their label and category count. Free. Call it first to pick the taxonomy for topic_scorer_find.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.topic_scorer_topic_scorer_taxonomies.get"
+    },
+    {
+      "name": "topic_scorer_find",
+      "title": "Find Categories",
+      "description": "Finds categories whose path contains the query (case-insensitive substring), optionally within one taxonomy. Free. Returns up to `limit` hits with id and path; pass the id as `category` to the scoring tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Words to look for in category paths."
+          },
+          "taxonomy": {
+            "type": "string",
+            "enum": [
+              "google_ads_topics",
+              "google_merchant",
+              "iab_content",
+              "iab_audience",
+              "iab_ad_product",
+              "linkedin_industries"
+            ],
+            "description": "Taxonomy of the target category."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.topic_scorer_topic_scorer_find.search"
+    },
+    {
+      "name": "topic_scorer_score",
+      "title": "Score Text",
+      "description": "Scores text against every category in all six taxonomies (one embedding, cosine similarity) and returns the top `per` rows per taxonomy. With `taxonomy` and `category` it also returns the target's rank, score, gap to #1, and a phrase bank split into phrases the text already uses and phrases it does not. Read the rank and the gap, not the raw percent (scores compress into a 70 to 90 band). Free; read-only and safe to retry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32768,
+            "description": "The page or draft text to score, as plain text or HTML (tags are stripped). 1 to 32768 characters. URLs are not fetched; send the content."
+          },
+          "taxonomy": {
+            "type": "string",
+            "enum": [
+              "google_ads_topics",
+              "google_merchant",
+              "iab_content",
+              "iab_audience",
+              "iab_ad_product",
+              "linkedin_industries"
+            ],
+            "description": "Taxonomy of the target category."
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Target category id, full path, or a unique path substring within the taxonomy (use topic_scorer_find to look one up)."
+          },
+          "per": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "Rows per taxonomy."
+          },
+          "phrases": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "default": 30,
+            "description": "Phrase bank size for the target category (0 skips it)."
+          },
+          "full": {
+            "type": "boolean",
+            "default": false,
+            "description": "Score the whole text as the mean of 8,192-char chunks instead of only the first 8,192 chars."
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee"
+      },
+      "key": "tools.topic_scorer_topic_scorer_score.get"
+    }
+  ]
+}

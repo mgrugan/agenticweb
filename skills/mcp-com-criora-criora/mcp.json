@@ -1,0 +1,226 @@
+{
+  "name": "com.criora/criora",
+  "title": "Criora climate risk",
+  "description": "Climate and disaster risk for any place or trip: forecasts, warnings, floods, quakes, countries, map",
+  "url": "https://criora.com/mcp",
+  "tools": [
+    {
+      "name": "show_risk_map",
+      "title": "Interactive climate risk and weather map",
+      "description": "Shows an interactive map in clients that render apps (Claude, ChatGPT): this week's forecast risk, hazard events and official warnings for a place, several places side by side, one event (its area, a storm's cone and track) or the whole world; layer opens it on rain, temperature or wind instead. A client without apps gets a text summary and a link. Use it when the user wants to see a place, a storm or the world on a map.",
+      "inputSchema": {
+        "properties": {
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number",
+            "description": "Latitude, WGS84; or give place_name"
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number",
+            "description": "Longitude, WGS84; or give place_name"
+          },
+          "place_name": {
+            "type": "string",
+            "description": "A place name or street address; add the country after a comma when ambiguous (Portland, Maine)"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/$defs/PlaceGiven"
+            },
+            "maxItems": 10,
+            "minItems": 2,
+            "type": "array",
+            "description": "2 to 10 places to set side by side, each a place_name or latitude and longitude"
+          },
+          "event_id": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "An event's id from list_hazards or get_hazards_near, for the map of that event"
+          },
+          "language": {
+            "default": "en",
+            "description": "Language code for the name of the place found (resolved_from); the rest of the answer is English",
+            "enum": [
+              "en",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "pl",
+              "uk",
+              "ro",
+              "sr",
+              "ru"
+            ],
+            "type": "string"
+          },
+          "focus": {
+            "default": "both",
+            "description": "What a place's map shows: this week's forecast risk, the hazard events nearby, or both; an event's map leaves the events around it out for week",
+            "enum": [
+              "both",
+              "week",
+              "hazards"
+            ],
+            "type": "string"
+          },
+          "layer": {
+            "default": "risk",
+            "description": "The forecast field the map opens on, under the hazard events: the risk (default), or the precipitation, temperature or wind forecast when the question is about the weather itself. The reader can switch between them on the map",
+            "enum": [
+              "risk",
+              "precipitation",
+              "temperature",
+              "wind"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "$defs": {
+          "PlaceGiven": {
+            "additionalProperties": false,
+            "description": "One place, by its name or its coordinates.",
+            "properties": {
+              "place_name": {
+                "type": "string",
+                "description": "A place name or street address; add the country after a comma when ambiguous (Portland, Maine)"
+              },
+              "latitude": {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number",
+                "description": "Latitude, WGS84; or give place_name"
+              },
+              "longitude": {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number",
+                "description": "Longitude, WGS84; or give place_name"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.criora_show_risk_map.get"
+    },
+    {
+      "name": "get_map_events",
+      "title": "Hazard events in the map's view",
+      "description": "The hazard events the interactive map loads when the reader pans or zooms to a new view. The map calls it in clients that display it; to list the hazards near a place, use get_hazards_near.",
+      "inputSchema": {
+        "properties": {
+          "latitude": {
+            "description": "Latitude of the view's centre",
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Longitude of the view's centre",
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number"
+          },
+          "radius_km": {
+            "description": "How far the view reaches from its centre, in km",
+            "maximum": 500,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude",
+          "radius_km"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "latitude": -90,
+        "longitude": -180,
+        "radius_km": 1
+      },
+      "key": "travel.criora_get_map_events.get"
+    },
+    {
+      "name": "get_map_event",
+      "title": "One hazard event for the map",
+      "description": "One hazard event the interactive map opens when the reader taps a warning's area or a storm's cone: the event, or none when it is no longer listed. The map calls it in clients that display it; to list the hazards near a place, use get_hazards_near.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The event's id, as a warning's area on the map lists it",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "id": 1
+      },
+      "key": "travel.criora_get_map_event.get"
+    },
+    {
+      "name": "find_place",
+      "title": "Find a place",
+      "description": "Candidate places for a name, best match first, each with coordinates, full name and kind (city, island, volcano...). Call it only when a name is ambiguous (several Springfields) or one place is used in several calls: every place tool takes a name itself and uses its best match. GeoNames gazetteer in every language; no street addresses.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "A place name in any language or script, optionally followed by the region or country it lies in after a comma: Springfield, Missouri",
+            "type": "string"
+          },
+          "limit": {
+            "default": 5,
+            "description": "How many candidates to return",
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "language": {
+            "default": "en",
+            "description": "Language code for the name of the place found (resolved_from); the rest of the answer is English",
+            "enum": [
+              "en",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "pl",
+              "uk",
+              "ro",
+              "sr",
+              "ru"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "travel.criora_find_place.search"
+    }
+  ]
+}

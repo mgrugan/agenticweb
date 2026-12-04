@@ -1,0 +1,387 @@
+{
+  "name": "com.kzcalc/calculators",
+  "title": "KzCalc",
+  "description": "Kazakhstan 2026 salary, tax and benefit estimates with source links and limitations.",
+  "url": "https://mcp.kzcalc.com/mcp",
+  "tools": [
+    {
+      "name": "kz_indicators_2026",
+      "title": "Kazakhstan 2026 statutory indicators",
+      "description": "Kazakhstan indicators / показатели РК / Қазақстан көрсеткіштері. Returns the 2026 Kazakhstan statutory indicators used by KzCalc with their official sources: MRP (monthly calculation index), MZP (minimum wage), BDO (base official salary), subsistence minimum, and the payroll rates and caps (OPV, VOSMS, IPN, base tax deduction, OPVR, SO, OOSMS, social tax). Use it instead of model memory: these figures change every year.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "lang": {
+            "default": "ru",
+            "description": "Language of source titles, limitation notes and page links: \"ru\" (Russian) or \"kk\" (Kazakh). Default \"ru\".",
+            "type": "string",
+            "enum": [
+              "ru",
+              "kk"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.calculators_kz_indicators_2026.get"
+    },
+    {
+      "name": "kz_mrp_convert",
+      "title": "Convert MRP to tenge and back (2026)",
+      "description": "MRP to tenge / МРП в тенге / АЕК теңгеге. Converts between MRP (monthly calculation index, АЕК/МРП) and tenge using the 2026 MRP value. Use it for fines, fees, benefits and tax thresholds that the law states in MRP.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000,
+            "description": "Amount to convert, in the unit given by \"unit\"."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "mrp",
+              "kzt"
+            ],
+            "description": "\"mrp\": amount is a number of MRP, result is tenge. \"kzt\": amount is tenge, result is MRP."
+          },
+          "lang": {
+            "default": "ru",
+            "description": "Language of source titles, limitation notes and page links: \"ru\" (Russian) or \"kk\" (Kazakh). Default \"ru\".",
+            "type": "string",
+            "enum": [
+              "ru",
+              "kk"
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "unit"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "amount": 0,
+        "unit": "mrp"
+      },
+      "key": "tools.calculators_kz_mrp_convert.get"
+    },
+    {
+      "name": "kz_teacher_salary",
+      "title": "Kazakhstan teacher salary (2026)",
+      "description": "Teacher pay / зарплата учителя / мұғалім жалақысы. Calculates the monthly salary of a Kazakhstan state-school teacher in 2026 under Government Decree No. 1193 and the Law \"On the Status of the Pedagogue\": position salary by education and experience, qualification category, class supervision, notebook checking, rural and master-degree supplements, then gross, withholdings (OPV, VOSMS, IPN) and net. Experience, category, curator and notebook options are fixed ids; ask the user which applies and do not guess. experience_id: exp_0 = До 1 года; exp_1_2 = От 1 года до 2 лет; exp_2_3 = От 2 до 3 лет;",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "education_level": {
+            "type": "string",
+            "enum": [
+              "higher",
+              "secondary"
+            ],
+            "description": "\"higher\" (university degree) or \"secondary\" (secondary specialized education)."
+          },
+          "experience_id": {
+            "type": "string",
+            "enum": [
+              "exp_0",
+              "exp_1_2",
+              "exp_2_3",
+              "exp_3_5",
+              "exp_5_7",
+              "exp_7_10",
+              "exp_10_13",
+              "exp_13_16",
+              "exp_16_20",
+              "exp_20_plus"
+            ],
+            "description": "Work experience bracket id (see tool description)."
+          },
+          "category_id": {
+            "type": "string",
+            "enum": [
+              "none",
+              "moderator",
+              "expert",
+              "researcher",
+              "master"
+            ],
+            "description": "Qualification category id (see tool description)."
+          },
+          "weekly_hours": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 36,
+            "description": "Actual weekly teaching load in hours, 1 to 36."
+          },
+          "standard_hours": {
+            "default": 16,
+            "description": "Standard weekly load that equals one full rate: 16 (general secondary education, default) or 18 (colleges and vocational education; Law \"On the Status of the Pedagogue\" art. 8 p. 3).",
+            "type": "number",
+            "enum": [
+              16,
+              18
+            ]
+          },
+          "curator_id": {
+            "default": "none",
+            "description": "Class supervision supplement id (see tool description). Default \"none\".",
+            "type": "string",
+            "enum": [
+              "none",
+              "primary",
+              "secondary"
+            ]
+          },
+          "notebook_check_id": {
+            "default": "none",
+            "description": "Notebook and written work checking supplement id (see tool description). Default \"none\".",
+            "type": "string",
+            "enum": [
+              "none",
+              "primary",
+              "primary_national_lang",
+              "secondary_sciences",
+              "languages_secondary"
+            ]
+          },
+          "is_rural": {
+            "default": false,
+            "description": "Works in a rural area: the calculator applies a 25% supplement (the law sets a minimum of 25%) on pay for hours and the category supplement.",
+            "type": "boolean"
+          },
+          "has_master_degree": {
+            "default": false,
+            "description": "Has a master degree of a scientific-pedagogical direction: supplement of 10 MRP (Law \"On the Status of the Pedagogue\" art. 8 p. 5).",
+            "type": "boolean"
+          },
+          "is_cabinet_manager": {
+            "default": false,
+            "description": "Heads a study room, workshop or laboratory: supplement at the calculator's model rate (not confirmed against a primary source, see assumptions).",
+            "type": "boolean"
+          },
+          "is_small_class": {
+            "default": false,
+            "description": "Class has fewer than 15 pupils: supervision and notebook supplements are paid at 50%.",
+            "type": "boolean"
+          },
+          "apply_tax_deduction": {
+            "default": true,
+            "description": "Apply the base tax deduction of 30 MRP per month. Set false when it is already applied at another tax agent.",
+            "type": "boolean"
+          },
+          "lang": {
+            "default": "ru",
+            "description": "Language of source titles, limitation notes and page links: \"ru\" (Russian) or \"kk\" (Kazakh). Default \"ru\".",
+            "type": "string",
+            "enum": [
+              "ru",
+              "kk"
+            ]
+          }
+        },
+        "required": [
+          "education_level",
+          "experience_id",
+          "category_id",
+          "weekly_hours"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "education_level": "higher",
+        "experience_id": "exp_0",
+        "category_id": "none",
+        "weekly_hours": 1
+      },
+      "key": "tools.calculators_kz_teacher_salary.get"
+    },
+    {
+      "name": "kz_maternity_benefits",
+      "title": "Kazakhstan maternity and childcare benefits (2026)",
+      "description": "Maternity benefits / декретные пособия / декрет төлемдері. Estimates the Kazakhstan state benefits around a birth in 2026: the one-off birth payment, the maternity leave payment (126 days, or 140 days for a complicated or multiple birth), and the monthly childcare allowance until the child is 1.5 years old. For an employed mother it needs two incomes: the average monthly insured income for the last 12 months (leave) and for the last 24 months (childcare). For a mother who is not employed, only the fixed amounts by child rank apply and incomes are ignored.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "is_employed": {
+            "type": "boolean",
+            "description": "True if the mother has insured employment income; false for a mother who is not employed."
+          },
+          "child_rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Birth order of this child: 1, 2, 3, or 4 for the fourth and any later child."
+          },
+          "leave_type": {
+            "default": "standard",
+            "description": "\"standard\" (126 days, single birth) or \"complicated\" (140 days: complicated or multiple birth).",
+            "type": "string",
+            "enum": [
+              "standard",
+              "complicated"
+            ]
+          },
+          "average_monthly_income_12m_kzt": {
+            "description": "Average monthly insured income for the last 12 months (maternity leave base), in tenge (KZT) per month. Required when is_employed is true.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "average_monthly_income_24m_kzt": {
+            "description": "Average monthly insured income for the last 24 months (childcare allowance base), in tenge (KZT) per month. Required when is_employed is true.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "lang": {
+            "default": "ru",
+            "description": "Language of source titles, limitation notes and page links: \"ru\" (Russian) or \"kk\" (Kazakh). Default \"ru\".",
+            "type": "string",
+            "enum": [
+              "ru",
+              "kk"
+            ]
+          }
+        },
+        "required": [
+          "is_employed",
+          "child_rank"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "is_employed": false,
+        "child_rank": 1
+      },
+      "key": "tools.calculators_kz_maternity_benefits.get"
+    },
+    {
+      "name": "kz_enpf_threshold",
+      "title": "ENPF pension savings: amount available above the sufficiency threshold (2026)",
+      "description": "Pension savings threshold / порог ЕНПФ / БЖЗҚ жеткіліктілік шегі. Compares a person's mandatory pension savings (OPV) in ENPF with the 2026 minimum sufficiency threshold for their age (the table covers ages 20–62) and returns the amount above it that may be used for housing or treatment, or the shortfall. Ages below the table give no available amount; ages above it are treated as retirement age. The actual right to withdraw and the balance are confirmed by ENPF and the operators when applying.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "age": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 80,
+            "description": "Age in full years, 18 to 80."
+          },
+          "opv_savings_kzt": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500000000,
+            "description": "Mandatory pension contribution (OPV) savings in ENPF, in tenge (KZT). Rounded down to whole tenge."
+          },
+          "lang": {
+            "default": "ru",
+            "description": "Language of source titles, limitation notes and page links: \"ru\" (Russian) or \"kk\" (Kazakh). Default \"ru\".",
+            "type": "string",
+            "enum": [
+              "ru",
+              "kk"
+            ]
+          }
+        },
+        "required": [
+          "age",
+          "opv_savings_kzt"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "age": 18,
+        "opv_savings_kzt": 0
+      },
+      "key": "tools.calculators_kz_enpf_threshold.get"
+    },
+    {
+      "name": "kz_otbasy_mortgage",
+      "title": "Otbasy Bank \"Nauryz\" / \"Otau\" two-stage housing loan (2026)",
+      "description": "Otbasy mortgage estimate / ипотека Отбасы банк / Отбасы банк ипотекасы. Estimates the two-stage housing loan of Otbasy Bank under the \"Nauryz\" and \"Otau\" programs: the checks on deposit, down payment and loan limit, the monthly payment of stage 1 (preliminary loan, 8 years: interest plus savings), and the stage 2 payment range (housing loan, 11 years, 3.5%–5.0%). It is a formula estimate, not the bank's schedule: the stage 2 rate depends on the bank's accumulated score, the 20% state premium and the deposit term. Loan limits depend on the region: 36 million KZT for Astana and Almaty, 30 millio",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "program": {
+            "type": "string",
+            "enum": [
+              "nauryz",
+              "otau"
+            ],
+            "description": "\"nauryz\" or \"otau\"."
+          },
+          "property_value_kzt": {
+            "type": "integer",
+            "minimum": 1000000,
+            "maximum": 1000000000,
+            "description": "Price of the home, in whole tenge (KZT)."
+          },
+          "down_payment_kzt": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Own down payment and savings (housing savings deposit and ENPF funds included), in whole tenge. Must be below the property value."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "major",
+              "other"
+            ],
+            "description": "\"major\": Astana or Almaty (loan limit 36 million KZT). \"other\": any other region (30 million KZT)."
+          },
+          "property_type": {
+            "type": "string",
+            "enum": [
+              "primary_raw",
+              "primary_finished",
+              "secondary"
+            ],
+            "description": "\"primary_raw\": new build with rough finish or share construction (down payment 20%). \"primary_finished\": new build with finish (10% under \"Nauryz\"; 20% under \"Otau\"). \"secondary\": resale home, allowed only in certain locations."
+          },
+          "is_susn": {
+            "default": false,
+            "description": "Socially vulnerable category (СУСН): stage 1 rate 7% instead of 9%.",
+            "type": "boolean"
+          },
+          "lang": {
+            "default": "ru",
+            "description": "Language of source titles, limitation notes and page links: \"ru\" (Russian) or \"kk\" (Kazakh). Default \"ru\".",
+            "type": "string",
+            "enum": [
+              "ru",
+              "kk"
+            ]
+          }
+        },
+        "required": [
+          "program",
+          "property_value_kzt",
+          "down_payment_kzt",
+          "region",
+          "property_type"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "program": "nauryz",
+        "property_value_kzt": 1000000,
+        "down_payment_kzt": 0,
+        "region": "major",
+        "property_type": "primary_raw"
+      },
+      "key": "tools.calculators_kz_otbasy_mortgage.get"
+    }
+  ]
+}

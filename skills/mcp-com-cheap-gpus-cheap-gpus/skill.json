@@ -1,0 +1,139 @@
+{
+  "slug": "mcp-com-cheap-gpus-cheap-gpus",
+  "name": "Cheap GPUs",
+  "description": "Live GPU rental and LLM inference prices across dozens of providers, plus GPU price forecasts.",
+  "category": "shopping",
+  "homepage": "https://cheap-gpus.com/about",
+  "apiBase": "https://cheap-gpus.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.cheap-gpus%2Fcheap-gpus"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "shopping.cheap_gpus_list_gpu_families.get",
+      "name": "List GPU families",
+      "description": "List every GPU family tracked on cheap-gpus.com, with VRAM, live cheapest on-demand price (USD per GPU-hour), and how many providers currently offer it.",
+      "method": "MCP",
+      "path": "/list_gpu_families",
+      "operationId": "list_gpu_families",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.cheap_gpus_cheapest_gpu.get",
+      "name": "Cheapest GPU rentals",
+      "description": "Cheapest current rental offers for one GPU family (e.g. \"H100\", \"RTX 5090\", \"b200\"), in USD per GPU-hour, cheapest first, one row per provider. pricing_type is \"on_demand\" (default; can't be interrupted) or \"spot\" (cheaper, the provider can reclaim the machine). limit: 1-10.",
+      "method": "MCP",
+      "path": "/cheapest_gpu",
+      "operationId": "cheapest_gpu",
+      "inputs": [
+        "gpu",
+        "pricing_type",
+        "limit"
+      ],
+      "testedWith": {
+        "gpu": "H100",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.cheap_gpus_gpu_price_history.get",
+      "name": "GPU price history",
+      "description": "Daily price history for one GPU family: each day's median across providers of each provider's cheapest offer (USD per GPU-hour). days: 1-90.",
+      "method": "MCP",
+      "path": "/gpu_price_history",
+      "operationId": "gpu_price_history",
+      "inputs": [
+        "gpu",
+        "days",
+        "pricing_type"
+      ],
+      "testedWith": {
+        "gpu": "H100"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.cheap_gpus_find_model.search",
+      "name": "Find an LLM",
+      "description": "Search the LLM catalog by name (e.g. \"deepseek v3\", \"gpt-oss\", \"llama 70b\"). Returns model slugs to pass to cheapest_model_route / gpus_needed_for_model, most widely offered first. limit: 1-10.",
+      "method": "MCP",
+      "path": "/find_model",
+      "operationId": "find_model",
+      "inputs": [
+        "query",
+        "limit"
+      ],
+      "testedWith": {
+        "query": "deepseek v3",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.cheap_gpus_cheapest_model_route.get",
+      "name": "Cheapest LLM providers",
+      "description": "Cheapest inference providers for one LLM (e.g. \"deepseek-v3\", \"gpt-oss-120b\"; use find_model if unsure of the name). Prices are USD per 1M tokens; estimated_cost_usd is for the given input/output token counts. One row per provider, cheapest first. limit: 1-10.",
+      "method": "MCP",
+      "path": "/cheapest_model_route",
+      "operationId": "cheapest_model_route",
+      "inputs": [
+        "model",
+        "input_tokens",
+        "output_tokens",
+        "limit"
+      ],
+      "testedWith": {
+        "model": "gpt-oss-120b",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.cheap_gpus_gpu_price_forecast.get",
+      "name": "GPU price forecast",
+      "description": "Market-implied future rental price for one GPU family (USD per GPU-hour), from prediction markets (Kalshi, Polymarket) and ICE futures, plus today's compute-index benchmarks and cheap-gpus.com's own current median price. Covers H100, H200, B200, A100, RTX 5090 and RTX PRO 6000; B300 has only the compute index so far.",
+      "method": "MCP",
+      "path": "/gpu_price_forecast",
+      "operationId": "gpu_price_forecast",
+      "inputs": [
+        "gpu"
+      ],
+      "testedWith": {
+        "gpu": "H100"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "gpus_needed_for_model",
+      "path": "/gpus_needed_for_model",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "81dafd7a92893a9ac67898af0295a842",
+    "screenedAt": "2026-12-04T08:19:42.778Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:19:42.778Z",
+  "agentVersion": "0.1.0"
+}

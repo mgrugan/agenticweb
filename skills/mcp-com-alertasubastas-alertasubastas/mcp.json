@@ -1,0 +1,294 @@
+{
+  "name": "com.alertasubastas/alertasubastas",
+  "title": "AlertaSubastas",
+  "description": "Search Spain's public auctions (BOE, Social Security, tax agency, notaries) with full asset records.",
+  "url": "https://alertasubastas.com/mcp",
+  "tools": [
+    {
+      "name": "buscar_bienes",
+      "title": "Buscar subastas",
+      "description": "Busca bienes en subasta (BOE, notariales, Seguridad Social, AEAT, ayuntamientos…), 100 por página. Cada resultado trae gratis una ficha reducida con una línea resumen lista para mostrar: tipo, calle sin número, municipio, origen y procedimiento; superficie, valor, depósito y cantidad reclamada redondeados (~), década de construcción, si está ocupada, si es vivienda habitual, si tiene cargas y si es visitable, si hay pujas y el plazo aproximado del fin. Lo exacto (número y piso, referencias, autoridad, fechas e importes exactos, URL oficial y documentos) solo está en la ficha (ver_bien), que ga",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "filtros": {
+            "description": "Filtros estructurados. Todos opcionales.",
+            "properties": {
+              "bienes_lote": {
+                "description": "Bienes del lote: uno (lote de un solo bien) o varios.",
+                "enum": [
+                  "uno",
+                  "varios"
+                ],
+                "type": "string"
+              },
+              "clase_subasta": {
+                "description": "Origen de la subasta: 2 BOE judiciales, 3 notariales, 4 diputaciones, 5 ayuntamientos, 6 consejos comarcales, 7 Seguridad Social, 11 agencias tributarias autonómicas, 12 AEAT, 13 administraciones generales.",
+                "type": "integer"
+              },
+              "comarca": {
+                "description": "Slug de comarca (\"maresme-barcelona\"), de la lista comarcas de listar_municipios. Excluyente con municipio.",
+                "type": "string"
+              },
+              "deposito": {
+                "additionalProperties": false,
+                "description": "Depósito requerido en euros: {min, max}.",
+                "properties": {
+                  "max": {
+                    "type": "number"
+                  },
+                  "min": {
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
+              "estado": {
+                "description": "activas, celebrandose, finalizadas, proximas, suspendidas, canceladas, o un slug de estado concreto (activa_con_pujas…). Sin estado, en el MCP: activas y próximas apertura (si el plan las incluye), y en el API REST: todas menos próximas. Para subastas ya celebradas, pon finalizadas.",
+                "type": "string"
+              },
+              "fecha_actualizacion": {
+                "additionalProperties": false,
+                "description": "Último cambio de estado: {desde, hasta}, YYYY-MM-DD o ISO 8601.",
+                "properties": {
+                  "desde": {
+                    "type": "string"
+                  },
+                  "hasta": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "fecha_celebracion": {
+                "additionalProperties": false,
+                "description": "Fecha de conclusión de la subasta: {desde, hasta} en YYYY-MM-DD.",
+                "properties": {
+                  "desde": {
+                    "type": "string"
+                  },
+                  "hasta": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "fecha_insercion": {
+                "additionalProperties": false,
+                "description": "Fecha de publicación en AlertaSubastas: {desde, hasta}.",
+                "properties": {
+                  "desde": {
+                    "type": "string"
+                  },
+                  "hasta": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "marca": {
+                "description": "Marca del vehículo como slug (\"renault\", \"mercedes-benz\"); lista en opciones_filtros (marcas). Solo vehículos.",
+                "type": "string"
+              },
+              "municipio": {
+                "description": "Nombre exacto del municipio, tal como lo devuelve listar_municipios.",
+                "type": "string"
+              },
+              "procedimiento": {
+                "description": "Código de procedimiento (lista en opciones_filtros).",
+                "type": "integer"
+              },
+              "provincia": {
+                "description": "Slug (\"a-coruna\") o nombre exacto (\"A Coruña\"). Lista en listar_provincias.",
+                "type": "string"
+              },
+              "pujas": {
+                "description": "Estado de la puja del bien.",
+                "enum": [
+                  "importe",
+                  "importe_no_publicado",
+                  "secreta",
+                  "sin_pujas",
+                  "desconocida",
+                  "con_pujas"
+                ],
+                "type": "string"
+              },
+              "reclamada": {
+                "additionalProperties": false,
+                "description": "Cantidad reclamada en euros: {min, max}, ambos incluidos. Es la del lote o, si no la hay, la de toda la subasta. Con el filtro quedan fuera los bienes sin cantidad reclamada.",
+                "properties": {
+                  "max": {
+                    "type": "number"
+                  },
+                  "min": {
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
+              "superficie": {
+                "additionalProperties": false,
+                "description": "Superficie en m² según catastro: {min, max} enteros, min incluido y max excluido. Construida; en solares y fincas rústicas, la de la parcela. Solo inmuebles; quedan fuera los bienes sin dato.",
+                "properties": {
+                  "max": {
+                    "type": "number"
+                  },
+                  "min": {
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
+              "tipo_bien": {
+                "description": "Slug del tipo de bien (vivienda, garaje, local-comercial, vehiculo…) o un grupo: inmuebles, muebles, todos. Lista en opciones_filtros.",
+                "type": "string"
+              },
+              "valoracion": {
+                "additionalProperties": false,
+                "description": "Valor de subasta en euros: {min, max}; basta uno de los dos.",
+                "properties": {
+                  "max": {
+                    "type": "number"
+                  },
+                  "min": {
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
+              "vivienda_habitual": {
+                "description": "Si el inmueble es la vivienda habitual del deudor según el BOE.",
+                "enum": [
+                  "si",
+                  "no",
+                  "desconocido"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "orden": {
+            "description": "fecha_celebracion_asc|desc, fecha_insercion_asc|desc, fecha_actualizacion_asc|desc, valoracion_asc|desc, puja_asc|desc, deposito_asc|desc. Sin orden: relevancia.",
+            "type": "string"
+          },
+          "page": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q": {
+            "description": "Texto libre (título, descripción, calle, referencias, marca/modelo…).",
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.alertasubastas_buscar_bienes.get"
+    },
+    {
+      "name": "buscar_por_codigo",
+      "title": "Buscar por referencia",
+      "description": "Busca bienes por un identificador: referencia catastral, IDUFIR / CRU, referencia registral, id de subasta del BOE (SUB-…), id de la Seguridad Social o la AEAT, anuncio del BOE, bastidor o matrícula. Devuelve en qué campo coincide (con su valor solo si es exactamente el buscado o la ficha ya está consultada) y la ficha reducida de cada bien en ficha, como buscar_bienes; el detalle, con ver_bien. No consume cuota. Sin cuenta solo devuelve finalizadas y dice cuántas activas hay.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "q": {
+            "description": "El identificador; espacios, guiones y barras dan igual.",
+            "maxLength": 80,
+            "minLength": 5,
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee"
+      },
+      "key": "search.alertasubastas_buscar_por_codigo.get"
+    },
+    {
+      "name": "search",
+      "title": "Buscar (búsqueda profunda)",
+      "description": "Búsqueda de texto libre en subastas para la búsqueda profunda (deep research): devuelve hasta 10 resultados con id, título y URL. El título es la línea resumen de la ficha reducida (sin dirección exacta ni importes exactos). Para buscar con filtros (provincia, tipo, precio…) usa buscar_bienes. Consume 1 búsqueda de la cuota mensual (repetirla en 60 minutos es gratis). Sin cuenta, solo subastas finalizadas.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Texto libre: tipo de bien, municipio, calle, referencia…",
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.alertasubastas_search.search"
+    },
+    {
+      "name": "listar_provincias",
+      "title": "Provincias",
+      "description": "Provincias con su slug y nombre exacto, para los filtros. No consume cuota.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.alertasubastas_listar_provincias.get"
+    },
+    {
+      "name": "opciones_filtros",
+      "title": "Valores de los filtros",
+      "description": "Valores admitidos por los filtros (tipos de bien y sus grupos, clases de subasta, procedimientos, estados, pujas, vivienda habitual, bienes en el lote, marcas, órdenes) y los valores de la web para valor, depósito, superficie y cantidad reclamada: úsalos en los rangos, porque el servidor ajusta cualquier otro al valor de la lista más cercano hacia fuera. No consume cuota.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.alertasubastas_opciones_filtros.get"
+    },
+    {
+      "name": "explicar_concepto",
+      "title": "Explicar un concepto",
+      "description": "Los 3 artículos de la ayuda de AlertaSubastas que mejor explican una duda sobre subastas públicas o sobre el servicio (depósito, cargas, cesión de remate, posesión, tipos de subasta, pujas, alertas, planes…), con su texto y su URL para citarla. Acepta la pregunta en lenguaje natural. No consume cuota y funciona sin cuenta.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "q": {
+            "description": "El concepto o la pregunta.",
+            "maxLength": 200,
+            "minLength": 2,
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee"
+      },
+      "key": "search.alertasubastas_explicar_concepto.get"
+    }
+  ]
+}

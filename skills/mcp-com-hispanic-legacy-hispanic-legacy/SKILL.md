@@ -1,0 +1,12 @@
+# Hispanic Legacy
+
+Spain's contributions to world science, exploration and culture, rigorously sourced
+
+Hosted MCP server `https://hispanic-legacy.com/mcp?via=manifest`, listed in the official MCP registry as `com.hispanic-legacy/hispanic-legacy`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search Hispanic Legacy** (`tools.hispanic_legacy_search.search`): Full-text search over the knowledge graph. Matching ignores accents and apostrophes, so query in the user's own words; every hit carries the fields it matched and a score. BM25 relevance: each query term is weighted by how RARE it is in this corpus and by where it hits (name 3, tags 2, questions 2, body 1). A hit must also cover a minimum share of the question's information, measured in the same rarity weights — matching only common words does not qualify. Centrality (how many objects point at this one) breaks TIES ONLY and is never part of the score, so it cannot make an irrelevant object ran
+- **Sources behind Hispanic Legacy** (`tools.hispanic_legacy_get_sources.get`): The instance's source registry — each entry with its evidence tier, reliability and access date. PAGED: 25 entries by default, 200 at most, and a response budget of about 64 KB per call — a page over budget comes back shorter WITH a next_cursor, never truncated. Read next_cursor and call again to continue; its absence means you have the last page. Filter by object_id, tier, host or accessed_since to avoid paging through a registry you do not need. Use this when you need the registry entry behind a citation, or a sample of the whole registry to judge the corpus before trusting it; get_entity al
+- **Latest verified Hispanic Legacy objects** (`tools.hispanic_legacy_get_latest.get`): Most recently verified knowledge objects (freshness signal). Use this to judge how current the corpus is, or to see what changed since you last read it. It ranks by verification date and ignores your topic entirely — use search or get_topic when you want objects that are relevant rather than recent.
+- **Overview of Hispanic Legacy** (`tools.hispanic_legacy_get_overview.get`): Corpus overview: what this instance knows, counts by type, published tags, freshness. Use this first when you land here and do not yet know whether this corpus can answer your question.

@@ -1,0 +1,176 @@
+{
+  "name": "com.getvaletparking/valet-parking-directory",
+  "title": "com.getvaletparking/valet-parking-directory",
+  "description": "MCP server for valet parking: 789 US operators across 31,186 cities. 7 tools. No auth.",
+  "url": "https://api.getvaletparking.com/mcp",
+  "tools": [
+    {
+      "name": "valet_list_services",
+      "title": "List Valet Services",
+      "description": "List the 9 canonical valet service slugs with display name and category. Use this when an agent needs to validate or discover the supported service taxonomy before composing a follow-up search (e.g. valet_search_by_service_and_city). Returns the in-bundle catalog; no upstream call; no isError path.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.valet_parking_direct_valet_list_services.get"
+    },
+    {
+      "name": "valet_search_cities",
+      "title": "Search Cities",
+      "description": "Search the cities directory by name prefix with population-ranked results. Use this when an agent needs to resolve a partial city name into a canonical city slug plus state slug plus lat/lng before composing valet_find_operators_in_city or valet_find_operators_near. Empty array if no matches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Partial or full city name (>=2 chars). Matched against name and lowercase name fields with prefix semantics."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 8,
+            "description": "Max results to return; default 8, capped at 25"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.valet_parking_direct_valet_search_cities.search"
+    },
+    {
+      "name": "valet_find_nearest_operators",
+      "title": "Find Nearest Operators",
+      "description": "List nearest valet operators within a 100-mile cap of a coordinate, optionally narrowed by service. Use this when a user is in a city with no listed operators and you need the closest available fallback ranked nearest-first. Empty array if nothing within 100 miles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees (WGS84). Range: -90 to 90."
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees (WGS84). Range: -180 to 180."
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "wedding-valet",
+              "corporate-event-valet",
+              "private-event-valet",
+              "funeral-valet",
+              "hotel-resort-valet",
+              "restaurant-valet",
+              "hospital-medical-valet",
+              "major-venue-valet",
+              "general-valet"
+            ],
+            "description": "Optional service narrowing. One of the 9 canonical valet service slugs. Omit to list every nearby operator regardless of services offered."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Max results to return; default 10, capped at 50"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": -90,
+        "lng": -180,
+        "limit": 3
+      },
+      "key": "search.valet_parking_direct_valet_find_nearest_operators.search"
+    },
+    {
+      "name": "valet_find_operators_near",
+      "title": "Find Operators Near",
+      "description": "Find valet operators within a given radius of a coordinate, ranked by listing tier then distance. Use this when you have a coordinate and an event-context radius (5mi single venue, 25mi metro, 50mi regional). radius_miles is required; empty array if no matches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees (WGS84). Range: -90 to 90."
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees (WGS84). Range: -180 to 180."
+          },
+          "radius_miles": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 500,
+            "description": "Search radius in miles. REQUIRED, no default. Pick based on context: 5 mi for a single venue, 25 mi for a metro, 50 mi for a regional sweep."
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "wedding-valet",
+              "corporate-event-valet",
+              "private-event-valet",
+              "funeral-valet",
+              "hotel-resort-valet",
+              "restaurant-valet",
+              "hospital-medical-valet",
+              "major-venue-valet",
+              "general-valet"
+            ],
+            "description": "Optional service narrowing. One of the 9 canonical valet service slugs. Omit to list every operator within radius regardless of services offered."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Max results to return; default 10, capped at 50"
+          }
+        },
+        "required": [
+          "lat",
+          "lng",
+          "radius_miles"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": -90,
+        "lng": -180,
+        "radius_miles": 0.1,
+        "limit": 3
+      },
+      "key": "search.valet_parking_direct_valet_find_operators_near.search"
+    }
+  ]
+}

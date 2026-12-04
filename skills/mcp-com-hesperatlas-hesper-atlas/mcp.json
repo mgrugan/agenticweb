@@ -1,0 +1,169 @@
+{
+  "name": "com.hesperatlas/hesper-atlas",
+  "title": "Hesper Atlas Evidence",
+  "description": "Verify stock signals, replay evidence, provenance, freshness, and caveats.",
+  "url": "https://hesperatlas.com/mcp",
+  "tools": [
+    {
+      "name": "get_track_record",
+      "title": "Track record",
+      "description": "Use when a user asks whether Hesper Atlas's headline track record is supported, or wants winning, losing and still-open periods. Returns headline performance of today's trend engine replayed over up to five years of historical end-of-day data: number of closed signals, win rate, average winner vs average loser, average hold, plus a summary and bounded page of the open book (positions still running, marked at the last close). Winning and losing replay signals are both included. This is a retrospective replay, not an append-only live record. Signal data, not investment advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "open_limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50,
+            "description": "Open positions to return, default 10, max 50. Pass 0 for summary only."
+          },
+          "open_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Open positions to skip, for paging."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.hesper_atlas_get_track_record.get"
+    },
+    {
+      "name": "get_ledger_stats",
+      "title": "Ledger statistics",
+      "description": "Use when a user asks for drawdowns, weak periods, best-versus-worst results, or whether a headline hides an unfavorable distribution. Returns detailed cuts of the current-rule historical replay: per calendar year, per theme, return distribution buckets, holding periods, the ten best and ten worst closed trades, the open book, and closed+open combined on identical buckets. Use `section` to pull one cut instead of all of them. Signal data, not investment advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "enum": [
+              "all",
+              "by_year",
+              "by_theme",
+              "distribution",
+              "hold",
+              "extremes",
+              "open_book",
+              "all_signals"
+            ],
+            "description": "Which cut to return. Default 'all'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.hesper_atlas_get_ledger_stats.get"
+    },
+    {
+      "name": "list_closed_trades",
+      "title": "Closed signals",
+      "description": "The raw closed-signal historical replay, newest exit first, filterable by symbol and exit date. Winners and losers both; nothing is excluded from the replay. Signal data, not investment advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return, default 50, max 200."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Rows to skip, for paging."
+          },
+          "symbol": {
+            "type": "string",
+            "description": "Only this ticker."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only exits on or after this date (YYYY-MM-DD)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.hesper_atlas_list_closed_trades.get"
+    },
+    {
+      "name": "get_methodology",
+      "title": "Methodology",
+      "description": "Use before interpreting a performance or signal claim, especially when a user asks for assumptions, limitations or possible bias. Explains how the engine decides, what the published numbers do and do not claim, and the known biases in the record. Read this before quoting any statistic from the other tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.hesper_atlas_get_methodology.get"
+    },
+    {
+      "name": "list_forward_publications",
+      "title": "Forward publication commitments",
+      "description": "Use when a user asks what Hesper Atlas actually published, when it was committed, what changed, or whether forward history is mature enough to evaluate. Returns public append-only manifests for end-of-day signal publications: stable publication id, publication time, market-data as-of date, scan schema, record counts, previous-publication link and a SHA-256 commitment over the exact frozen agent-facing signal rows. A compact summary separates snapshot revisions from distinct market dates and explicitly refuses to calculate performance from commitments. The manifests prove what was committed wit",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Newest manifests to return, default 30."
+          },
+          "since_as_of": {
+            "type": "string",
+            "description": "Only snapshots on or after YYYY-MM-DD."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.hesper_atlas_list_forward_publications.get"
+    },
+    {
+      "name": "get_heldout_evidence",
+      "title": "Row-level validation evidence",
+      "description": "Use when a user wants to reconstruct or challenge the 152-name static-tail validation headline. Returns the committed row-level artifact, including its content-derived run id, SHA-256 digest, split and execution manifest, aggregate summary, and paged per-symbol engine versus buy-and-hold CAGR and max-drawdown rows. The chronological tail was originally withheld but was reused in later research, so the response labels it validation rather than a pristine unseen test. Backtested signal evidence, not live performance or advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Ticker symbol, e.g. NVDA. Case-insensitive."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Rows to skip, default 0."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Rows to return, default 25, max 100."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.hesper_atlas_get_heldout_evidence.get"
+    }
+  ]
+}

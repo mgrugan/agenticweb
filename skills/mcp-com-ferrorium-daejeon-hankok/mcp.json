@@ -1,0 +1,245 @@
+{
+  "name": "com.ferrorium.daejeon/hankok",
+  "title": "대전한콕 Daejeon Hankok",
+  "description": "Daejeon and all-Korea guide: restaurants, cafes, hair and nail salons with Naver booking links.",
+  "url": "https://daejeon.ferrorium.com/mcp",
+  "tools": [
+    {
+      "name": "list_areas",
+      "title": "list_areas",
+      "description": "대전한콕이 다루는 대전 동네·업종·상황(태그)과 동네별 가게 수. 다른 도구의 area·category·tag 값을 여기서 고른다. 대전 밖 지역 목록은 list_region_places.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.hankok_list_areas.get"
+    },
+    {
+      "name": "list_places",
+      "title": "list_places",
+      "description": "대전 한 동네의 한 업종 가게 목록(가까운 순, 사진 있는 곳 먼저). 줄마다 주소·예약·영업시간·가격대·주차·쿠폰. tag 를 주면 그 상황(늦게까지·주차·만원 이하 등)만.",
+      "inputSchema": {
+        "properties": {
+          "area": {
+            "description": "동네 slug (list_areas 참고). 예: dunsan(둔산동), yuseong(유성), eunhaeng(은행동)",
+            "enum": [
+              "dunsan",
+              "tanbang",
+              "doan",
+              "galma",
+              "wolpyeong",
+              "mannyeon",
+              "yongmun",
+              "gwanjeo",
+              "gasuwon",
+              "yuseong",
+              "gungdong",
+              "eoeun",
+              "noeun",
+              "jijok",
+              "banseok",
+              "gwanpyeong",
+              "jeonmin",
+              "eunhaeng",
+              "daeheung",
+              "munhwa",
+              "taepyeong",
+              "daejeonyeok",
+              "yongjeon",
+              "gayang",
+              "panam",
+              "songchon",
+              "ojeong",
+              "jungni",
+              "beopdong",
+              "sintanjin",
+              "bongmyeong",
+              "gao",
+              "oryu",
+              "doryong",
+              "sinseong",
+              "goejeong",
+              "seonhwa",
+              "jukdong",
+              "yucheon",
+              "sangdae",
+              "soje",
+              "seokgyo"
+            ],
+            "type": "string"
+          },
+          "category": {
+            "description": "hair(헤어) nail(네일) food(맛집) cafe(카페)",
+            "enum": [
+              "hair",
+              "nail",
+              "food",
+              "cafe"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 30,
+            "description": "돌려받을 가게 수(1~100, 기본 30)",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "tag": {
+            "description": "상황 거르기(선택). cheap(만원 이하, 맛집) late(밤 10시 넘어서까지, 맛집·카페) parking kids pet localpay booking coupon",
+            "enum": [
+              "cheap",
+              "late",
+              "parking",
+              "kids",
+              "pet",
+              "localpay",
+              "booking",
+              "coupon"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "area",
+          "category"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "area": "dunsan",
+        "category": "hair",
+        "limit": 3
+      },
+      "key": "tools.hankok_list_places.get"
+    },
+    {
+      "name": "search_places",
+      "title": "search_places",
+      "description": "가게 이름·메뉴·시술·세부 업종·주소로 찾는다. 대전이 먼저고 대전에 없으면 전국 매장에서 이름·동네로 찾는다. 예: '제이라벨헤어', '마라탕', '둔산동 미용실', '유성 맛집', '성수동 카페'.",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "description": "hair(헤어) nail(네일) food(맛집) cafe(카페)",
+            "enum": [
+              "hair",
+              "nail",
+              "food",
+              "cafe"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "description": "돌려받을 가게 수(1~50, 기본 20)",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "가게 이름이나 메뉴·시술·분위기 낱말. 예: '성심당', '둔산동 마라탕', '히피펌'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.hankok_search_places.search"
+    },
+    {
+      "name": "places_near",
+      "title": "places_near",
+      "description": "좌표 주변 가게(가까운 순, 최대 10km). 사용자의 현재 위치나 역·건물 좌표로 찾을 때.",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "description": "hair(헤어) nail(네일) food(맛집) cafe(카페)",
+            "enum": [
+              "hair",
+              "nail",
+              "food",
+              "cafe"
+            ],
+            "type": "string"
+          },
+          "km": {
+            "default": 1,
+            "description": "찾을 반경 km(0.2~10, 기본 1)",
+            "maximum": 10,
+            "minimum": 0.2,
+            "type": "number"
+          },
+          "lat": {
+            "description": "위도(WGS84). 예: 36.3504(둔산동)",
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number"
+          },
+          "limit": {
+            "default": 20,
+            "description": "돌려받을 가게 수(1~50, 기본 20)",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "lng": {
+            "description": "경도(WGS84). 예: 127.3845(둔산동)",
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lng",
+          "category"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": -90,
+        "lng": -180,
+        "category": "hair",
+        "limit": 3
+      },
+      "key": "tools.hankok_places_near.get"
+    },
+    {
+      "name": "events_and_deals",
+      "title": "events_and_deals",
+      "description": "대전 축제·공연·전시 일정(kind=events) 또는 착한가격업소 — 만원 점심·저렴한 미용실(kind=deals).",
+      "inputSchema": {
+        "properties": {
+          "kind": {
+            "description": "events(축제·공연·전시 일정) 또는 deals(착한가격업소)",
+            "enum": [
+              "events",
+              "deals"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "kind": "events"
+      },
+      "key": "tools.hankok_events_and_deals.get"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "slug": "mcp-com-dirtslingintech-racing-tools",
+  "name": "Dirt Track Setup Calculators (Dirt Slingin' Tech)",
+  "description": "Dirt track setup calculators: gears, RPM, cross weight, ballast, stagger, springs, toe, tire psi.",
+  "category": "tools",
+  "homepage": "https://dirtslingintech.com/developers",
+  "apiBase": "https://mcp.dirtslingintech.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.dirtslingintech%2Fracing-tools"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.racing_tools_list_rule_classes.get",
+      "name": "Which USRA race classes and seasons are covered",
+      "description": "List which sanctioning bodies, seasons and dirt-track classes (for example USRA Modified, Late Model, Stock Car, B-Mod, Hobby Stock) Dirt Slingin' Tech holds structured rule data for: one row per class per season with the rulebook revision and its season_status ('current' = newest season the sanction publishes, 'historical' = older, 'superseded' = DST holds only an older season than the newest published). Use it to answer 'which classes or seasons do you cover'. It returns names only, no rules or measurements. Do not use it for rules themselves or for setup advice. The first text line names th",
+      "method": "MCP",
+      "path": "/list_rule_classes",
+      "operationId": "list_rule_classes",
+      "inputs": [
+        "sanction"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.racing_tools_calculate_gear_ratio.get",
+      "name": "Final drive gear ratio (rear end, quick change)",
+      "description": "Final drive (rear end) gear ratio for a dirt or circle-track race car. Give the ring and pinion ratio (for example 4.86) and, for a quick change, the two spur gear tooth counts; optionally the transmission gear (1.0 = direct drive). Returns the quick-change spur ratio, rear end ratio, transmission ratio and final drive ratio separately. Use for 'what is my final drive', 'what rear end ratio does this quick change gear set give', 'quick change gear ratio'. Do not use it to pick a gear for a track or to check class legality. To turn a ratio into RPM or mph, use calculate_gear_speed_rpm.",
+      "method": "MCP",
+      "path": "/calculate_gear_ratio",
+      "operationId": "calculate_gear_ratio",
+      "inputs": [
+        "ring_and_pinion",
+        "transmission_ratio",
+        "quick_change_driving_teeth",
+        "quick_change_driven_teeth"
+      ],
+      "testedWith": {
+        "ring_and_pinion": 1.5
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.racing_tools_calculate_gear_speed_rpm.get",
+      "name": "RPM and mph for a gear ratio and tire rollout",
+      "description": "Solve one unknown for a race car from the other two plus tire size: engine RPM at a given mph, mph at a given RPM, or the overall gear ratio that gives an RPM at a speed. Tire size is rollout (circumference, inches) or tire diameter. Use for 'what RPM will I turn at 90 mph with a 4.86 and 85 inch rollout', 'top speed at 7000 RPM', 'what final drive for 7000 RPM at 90 mph'. gear_ratio is the overall ratio from engine to wheel (see calculate_gear_ratio). Assumes no tire growth or slip. Do not use without a tire size: ask the user for rollout or diameter.",
+      "method": "MCP",
+      "path": "/calculate_gear_speed_rpm",
+      "operationId": "calculate_gear_speed_rpm",
+      "inputs": [
+        "solve_for",
+        "rpm",
+        "speed_mph",
+        "gear_ratio",
+        "tire_circumference_in",
+        "tire_diameter_in"
+      ],
+      "testedWith": {
+        "solve_for": "rpm"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.racing_tools_calculate_cross_weight.get",
+      "name": "Cross weight (wedge) percent from corner weights",
+      "description": "Cross weight percent, also called wedge or diagonal percentage, from the four corner scale weights of a race car (LF, RF, LR, RR, same unit): (RF + LR) / total. Also returns total weight and front, rear, left and right weight percent. Use whenever the user gives corner weights or asks 'what is my cross weight' or 'what is my wedge'. Do not use to recommend a target cross weight, springs or adjustments; DST does not publish one. For left rear minus right rear, use calculate_rear_bite.",
+      "method": "MCP",
+      "path": "/calculate_cross_weight",
+      "operationId": "calculate_cross_weight",
+      "inputs": [
+        "lf",
+        "rf",
+        "lr",
+        "rr",
+        "unit"
+      ],
+      "testedWith": {
+        "lf": 0,
+        "rf": 0,
+        "lr": 0,
+        "rr": 0,
+        "unit": "lb"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.racing_tools_calculate_rear_bite.get",
+      "name": "Rear bite: left rear minus right rear weight",
+      "description": "Left-rear bite as Dirt Slingin' Tech defines it: left rear (LR) corner scale weight minus right rear (RR), in lb or kg, positive when the left rear is heavier. Use when a user asks for rear bite or 'left rear bite' from scale weights. Other shops define bite differently (for example by spring preload or rear percent); do not use this for those, or to suggest a bite target. For cross weight use calculate_cross_weight.",
+      "method": "MCP",
+      "path": "/calculate_rear_bite",
+      "operationId": "calculate_rear_bite",
+      "inputs": [
+        "lr",
+        "rr",
+        "unit"
+      ],
+      "testedWith": {
+        "lr": 0,
+        "rr": 0,
+        "unit": "lb"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "plan_weight_move",
+      "path": "/plan_weight_move",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "plan_cross_weight_change",
+      "path": "/plan_cross_weight_change",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "calculate_wheel_rate",
+      "path": "/calculate_wheel_rate",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "calculate_stagger",
+      "path": "/calculate_stagger",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "convert_toe_measurement",
+      "path": "/convert_toe_measurement",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "calculate_cold_tire_pressure",
+      "path": "/calculate_cold_tire_pressure",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_gear_options",
+      "path": "/compare_gear_options",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "5012f50e2dd105da092197287e890052",
+    "screenedAt": "2026-12-04T08:22:11.360Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:22:11.360Z",
+  "agentVersion": "0.1.0"
+}

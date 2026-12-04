@@ -1,0 +1,14 @@
+# com.pptdepot/pptdepot
+
+PPT Depot: professional PowerPoint templates and slides for business presentations, free to search
+
+Hosted MCP server `https://pptdepot.com/mcp`, listed in the official MCP registry as `com.pptdepot/pptdepot`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search PPT Templates** (`search.pptdepot_search_templates.search`): Search PPT Depot's catalog of consulting-grade PowerPoint template decks by keyword (name, headline, description, and the titles and tags of the slides inside each deck). Optional category filter. Returns relevance-ranked templates with page URL, cover image, slide count, and cart URL. Use this first to find a template_id for get_template. For individual slides or frameworks (for example "SWOT matrix" or "issue tree"), use search_slides.
+- **Search Individual Slides** (`search.pptdepot_search_slides.search`): Search the individual slides inside PPT Depot's templates by keyword (slide title, overview text, tags, and parent template name). Each result includes the slide's public page URL, its preview image URL, a short overview, tags, and the parent template. Optional filters: tag_id (from list_tags) and template_id. Use get_slide for the full description of a slide (overview, why it matters, how to use it).
+- **Browse Templates** (`search.pptdepot_list_templates.get`): Browse the template catalog without a keyword: by category (topics, industries, shapes, dashboards, maps, tombstones), newest first, or most popular. With no category, returns templates across all categories. Each category holds roughly 10 to 50 templates, so a category listing is usually complete.
+- **List Tags** (`search.pptdepot_list_tags.get`): Management topics and frameworks used to tag slides (for example Strategic Planning, Risk Management, Digital Transformation), ranked by how many slides carry them. Optional keyword filter on the tag name. Each tag has a public browse page. Use get_tag to see a tag's templates and slides, or pass tag_id to search_slides.
+- **List Free Templates** (`search.pptdepot_list_free_templates.get`): Free PowerPoint downloads offered by PPT Depot: free country and regional PPT maps, plus free sample template packs. Each has a public page where the file is emailed after entering an email address. Optional keyword filter and type filter (maps or templates). Good for users who want to try before buying.
+- **Get Pricing and Plans** (`search.pptdepot_get_pricing.get`): Current PPT Depot pricing: single-template purchase price, the three annual subscription plans (Basic, Unlimited, Executive) with what each includes, features common to all plans, the three color schemes, and links to the plans and cart pages. Use when a user asks about cost, licensing, subscriptions, or how to download a template.

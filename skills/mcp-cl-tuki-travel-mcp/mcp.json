@@ -1,0 +1,236 @@
+{
+  "name": "cl.tuki/travel-mcp",
+  "title": "Tuki — Travel Marketplace (Chile y Latinoamérica)",
+  "description": "Tours, alojamientos y traslados en Chile/LATAM con checkout único y precios de operadores locales.",
+  "url": "https://tuki.cl/mcp/",
+  "tools": [
+    {
+      "name": "search_experiences",
+      "title": "Buscar experiencias / tours",
+      "description": "Search Tuki experiences and tours (treks, day tours, multi-day, workshops, adventure activities) by text query, destination, or type. Returns up to 50 results with title, price (CLP), location, and canonical Tuki URL. Use for queries about \"tours in Cochamó\", \"trekking Patagonia\", \"Atacama experiences\", or any tour/activity recommendation. Routing rule: use THIS tool for a concrete single-vertical product search; use search_unified for open multi-vertical queries; use recommend for trip planning / open-ended intent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text search (e.g. \"trekking\", \"stargazing\", \"valle de la luna\"). Empty = list all."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Destination slug filter, e.g. \"cochamo\", \"san-pedro-de-atacama\"."
+          },
+          "type": {
+            "type": "string",
+            "description": "Experience type: tour, trek, workshop, multi_day, etc."
+          },
+          "price_min": {
+            "type": "number",
+            "description": "Minimum price in CLP (Chilean pesos). Foreign-currency listings are converted using live FX rates."
+          },
+          "price_max": {
+            "type": "number",
+            "description": "Maximum price in CLP (Chilean pesos). Foreign-currency listings are converted using live FX rates."
+          },
+          "in_gift_box": {
+            "type": "boolean",
+            "description": "If true, only experiences that are in an active Tuki gift box (opt-in operator, gift_enabled)."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Pagination offset. Use next_offset from a previous response."
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "default": "concise",
+            "description": "concise = high-signal fields + canonical URL (token-cheap, default). detailed = full record."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "max_results": 3
+      },
+      "key": "travel.travel_mcp_search_experiences.search"
+    },
+    {
+      "name": "search_accommodations",
+      "title": "Buscar alojamientos",
+      "description": "Search Tuki accommodations (boutique lodges, mountain refugios, hotels, cabins, hostels, unique stays) by text or destination. Includes remote locations where major OTAs have no inventory (Cochamó valley, Carretera Austral, Atacama, Patagonia outposts). Returns title, price (CLP), capacity, location, URL. For Hotel landings (pousadas Ilha Grande, Casa D'Agostino, etc. at /hotel/<slug>) prefer search_hotels.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text search."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Destination slug filter."
+          },
+          "property_type": {
+            "type": "string",
+            "description": "Type: hotel, lodge, refugio, cabin, hostel, etc."
+          },
+          "price_min": {
+            "type": "number",
+            "description": "Minimum nightly price in CLP. Converted from foreign currency via live FX rates."
+          },
+          "price_max": {
+            "type": "number",
+            "description": "Maximum nightly price in CLP. Converted from foreign currency via live FX rates."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Pagination offset. Use next_offset from a previous response."
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "default": "concise",
+            "description": "concise = high-signal fields + canonical URL (token-cheap, default). detailed = full record."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "max_results": 3
+      },
+      "key": "travel.travel_mcp_search_accommodations.search"
+    },
+    {
+      "name": "search_hotels",
+      "title": "Buscar hoteles / pousadas",
+      "description": "Search Tuki Hotel landings (pousadas, boutiques, hostels listed as /hotel/<slug>). Use for \"donde alojarse en Ilha Grande\", \"hotel boutique Santiago\" (Casa D'Agostino), Cusco hotels, etc. Distinct from search_accommodations (individual rooms/cabins). Returns name, location, price-from, canonical URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text (e.g. \"ilha grande\", \"casa dagostino\", \"pousada\")."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Pagination offset. Use next_offset from a previous response."
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "default": "concise",
+            "description": "concise = high-signal fields + canonical URL (token-cheap, default). detailed = full record."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "max_results": 3
+      },
+      "key": "travel.travel_mcp_search_hotels.search"
+    },
+    {
+      "name": "list_destinations",
+      "title": "Listar destinos",
+      "description": "List Tuki destinations across Chile and Latin America. Optionally filter by country or to only priority destinations (Cochamó, Carretera Austral, Cerro Castillo, San Pedro de Atacama, Torres del Paine, Pucón, Chiloé, etc.).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Country filter (Chile, Argentina, Bolivia, Brazil, Colombia, Peru)."
+          },
+          "priority_only": {
+            "type": "boolean",
+            "description": "Only Chilean priority destinations.",
+            "default": false
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "default": "concise"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.travel_mcp_list_destinations.get"
+    },
+    {
+      "name": "recommend",
+      "title": "Recomendación natural-language",
+      "description": "Natural-language recommendation. Pass the user query verbatim (e.g. \"donde hacer trekking en Chile\", \"alojamiento barato en San Pedro\", \"ganar plata viajando como creator\"). Returns destinations, experiences, accommodations, and (only on stay intent) `reservation_centers` = vacation-rental centrals (NOT ski gear rental). Supports optional price_min/price_max in CLP. Routing rule: use THIS tool for trip planning, itineraries and open-ended intent; use search_experiences/search_accommodations for a concrete product; use search_unified for one location across verticals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "User question in natural language."
+          },
+          "price_min": {
+            "type": "number",
+            "description": "Optional minimum experience price in CLP (FX-normalized)."
+          },
+          "price_max": {
+            "type": "number",
+            "description": "Optional maximum experience price in CLP (FX-normalized)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "travel.travel_mcp_recommend.get"
+    },
+    {
+      "name": "get_platform_info",
+      "title": "Información de la plataforma Tuki",
+      "description": "Returns Tuki positioning, verticals, contact, and key URLs. Use to answer \"what is Tuki\", \"how does Tuki work\", \"is Tuki trustworthy\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.travel_mcp_get_platform_info.get"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "name": "ai.firmy/mcp",
+  "title": "firmy.ai: Polish company and person registers (KRS, CEIDG) for AI agents",
+  "description": "Polish companies and people: KRS, CEIDG, financials, boards, VAT, sanctions. Free, no API key.",
+  "url": "https://firmy.ai/mcp",
+  "tools": [
+    {
+      "name": "search_companies",
+      "title": "Szukaj firm",
+      "description": "Wyszukuje polskie spółki z KRS po nazwie, NIP, KRS lub REGON, opcjonalnie z filtrem miasta. Zwraca identyfikator KRS, nazwę, NIP, REGON, miasto, formę prawną, status i link firmy.ai. Gdy masz już dokładny KRS, NIP albo REGON, wywołaj od razu get_company. Koszt w trybie Pro: 0 operacji. Przykład: {\"query\": \"CD Projekt\", \"city\": \"Warszawa\"}.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Nazwa firmy, NIP, numer KRS albo REGON (cyfry mogą być oddzielone spacjami albo myślnikami)."
+          },
+          "city": {
+            "description": "Miasto siedziby, np. \"Gdańsk\"; zawęża wyszukiwanie po nazwie.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "limit": {
+            "description": "Liczba wyników na stronie (domyślnie 20, maksymalnie 100).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "page": {
+            "description": "Numer strony wyników (indeksowany od 1).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "developer.mcp_search_companies.search"
+    },
+    {
+      "name": "search_persons",
+      "title": "Szukaj osób",
+      "description": "Wyszukuje osoby pełniące obecnie lub w przeszłości funkcje w spółkach z KRS po imieniu i nazwisku. Zwraca publiczny identyfikator \"p-…\" do użycia w get_person, liczbę powiązań z firmami i adres strony. Nie obsługuje wyszukiwania po PESEL ani po dacie urodzenia. Koszt w trybie Pro: 0 operacji. Przykład: {\"query\": \"Jan Kowalski\"}.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Imię i nazwisko osoby z KRS, np. \"Jan Kowalski\"."
+          },
+          "limit": {
+            "description": "Liczba wyników na stronie (domyślnie 20, maksymalnie 100).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "page": {
+            "description": "Numer strony wyników (indeksowany od 1).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "developer.mcp_search_persons.search"
+    },
+    {
+      "name": "rank_companies",
+      "title": "Ranking firm",
+      "description": "Zwraca ranking polskich spółek ze złożonymi sprawozdaniami finansowymi według wybranej miary: revenue, profit, growth, margin, altman lub valuation (opcjonalnie dla jednego miasta). Użyj dla pytań o największe, najbardziej zyskowne lub najszybciej rosnące firmy; dla porównania konkretnych spółek wywołaj get_company. Koszt w trybie Pro: 0 operacji. Przykład: {\"metric\": \"revenue\", \"city\": \"Gdańsk\", \"limit\": 10}.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "revenue",
+              "profit",
+              "growth",
+              "margin",
+              "altman",
+              "valuation"
+            ],
+            "description": "Miara rankingu: revenue (przychody), profit (zysk netto), growth (wzrost r/r), margin (marża netto), altman (Z-score), valuation (wycena AI)."
+          },
+          "city": {
+            "description": "Opcjonalne miasto z listy serwisu, np. \"Gdańsk\"; bez tego parametru zwraca ranking ogólnopolski.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "limit": {
+            "description": "Liczba firm w rankingu (domyślnie 20, maksymalnie 100).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "metric"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "metric": "revenue",
+        "limit": 3
+      },
+      "key": "developer.mcp_rank_companies.get"
+    },
+    {
+      "name": "get_account",
+      "title": "Tryb i konto",
+      "description": "Zwraca aktywny tryb połączenia (darmowy albo Pro), status logowania oraz krótką instrukcję użycia serwera. Tryb darmowy (bez konta) czyta pamięć serwisu (brak = \"missing\"/AUTH_REQUIRED); \"id\" to KRS, NIP, REGON, adres firmy.ai lub \"p-…\"; bez identyfikatora zacznij od search_companies. Użyj na początku rozmowy, gdy chcesz sprawdzić, czy brakujące sekcje da się dociągnąć na żądanie. Koszt: 0 operacji. Przykład: {}.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.mcp_get_account.get"
+    }
+  ]
+}

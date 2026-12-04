@@ -1,0 +1,360 @@
+{
+  "name": "com.heroxairdomes/mcp",
+  "title": "HeroX AirDomes Product",
+  "description": "Air dome facts, planning packages, consultation booking, and ROI, OPEX and financing calculators.",
+  "url": "https://www.heroxairdomes.com/api/mcp",
+  "tools": [
+    {
+      "name": "get_company_overview",
+      "title": "Company overview",
+      "description": "Summary of HeroX AirDomes: applications, typical project budgets, sizes, lead times, options, warranty and financing. Use before answering any pricing or capability question.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_get_company_overview.get"
+    },
+    {
+      "name": "list_planning_packages",
+      "title": "List planning packages",
+      "description": "List the fixed-price planning packages (concept sketch, renders, custom virtual tour, technician site visit) with IDs and USD prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_list_planning_packages.get"
+    },
+    {
+      "name": "start_planning_package_purchase",
+      "title": "Start a planning package purchase",
+      "description": "Get the checkout link for a planning package so the user can pay securely on heroxairdomes.com. Does not charge anything; the user completes payment themselves.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "package_id": {
+            "type": "string",
+            "enum": [
+              "sketch",
+              "renders",
+              "virtualtour",
+              "sitevisit"
+            ],
+            "description": "Package ID from list_planning_packages."
+          }
+        },
+        "required": [
+          "package_id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "package_id": "sketch"
+      },
+      "key": "shopping.mcp_start_planning_package_purch.get"
+    },
+    {
+      "name": "list_site_pages",
+      "title": "List site pages",
+      "description": "List the main pages of heroxairdomes.com with absolute URLs and what each page is for.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_list_site_pages.get"
+    },
+    {
+      "name": "estimate_dome_price",
+      "title": "Price a dome",
+      "description": "Price a HeroX project. Air-supported domes are priced line by line by the HeroX pricing engine (membrane, inflation/heating unit sized for the climate, doors, lighting, anchoring, transport, engineering, fast-track discount) and return a firm total plus optional extras; frame halls return a range from comparable projects. Also shows the owner's site-works budget. Before calling, ask the user for sport, number of courts (or size), location (country/state, to pick region and climate) and year-round vs seasonal use.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "structure_type": {
+            "type": "string",
+            "enum": [
+              "air_dome",
+              "frame_hall"
+            ],
+            "default": "air_dome",
+            "description": "air_dome = air-supported (inflated) dome; frame_hall = aluminium-frame fabric building (no inflation, openable sides possible)."
+          },
+          "sport": {
+            "type": "string",
+            "enum": [
+              "tennis",
+              "pickleball",
+              "padel",
+              "soccer",
+              "basketball",
+              "multi_sport",
+              "pool",
+              "other"
+            ],
+            "default": "tennis"
+          },
+          "courts": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40,
+            "description": "Number of courts (or fields / pools). Used to size the dome when dimensions are unknown."
+          },
+          "length_ft": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 1200,
+            "description": "Footprint length in feet, if known."
+          },
+          "width_ft": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 600,
+            "description": "Footprint width in feet, if known."
+          },
+          "length_m": {
+            "type": "number",
+            "minimum": 12,
+            "maximum": 370,
+            "description": "Footprint length in metres (alternative to feet)."
+          },
+          "width_m": {
+            "type": "number",
+            "minimum": 12,
+            "maximum": 185,
+            "description": "Footprint width in metres (alternative to feet)."
+          },
+          "spec": {
+            "type": "string",
+            "enum": [
+              "seasonal",
+              "standard",
+              "insulated",
+              "premium"
+            ],
+            "default": "insulated",
+            "description": "seasonal = single layer, winter-only; standard = double layer; insulated = year-round insulated (most common in cold climates); premium = highest insulation."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "north_america",
+              "europe",
+              "middle_east",
+              "australia_nz",
+              "other"
+            ],
+            "default": "north_america",
+            "description": "north_america is quoted in USD and feet; everywhere else in EUR and metres."
+          },
+          "climate": {
+            "type": "string",
+            "enum": [
+              "hot",
+              "mild",
+              "cold",
+              "veryCold",
+              "extremelyCold"
+            ],
+            "description": "Sizes the heating: hot (Dubai), mild (Brussels), cold (New York), veryCold (Columbus OH), extremelyCold (Montreal). Pick the closest to the site."
+          },
+          "include_mechanical": {
+            "type": "boolean",
+            "default": true,
+            "description": "Air domes only: include the inflation and heating unit (false if an existing unit is reused)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_estimate_dome_price.get"
+    },
+    {
+      "name": "build_business_plan",
+      "title": "Build a dome business plan",
+      "description": "Facility business plan: capex (HeroX price from the pricing engine for air domes, site works, fit-out, contingency), court revenue model, operating costs (energy for inflation/heating/lighting, staff, maintenance, insurance), optional HeroX financing, EBITDA, payback and a 10-year cash flow, with every assumption listed. Write it up for the user as a clear plan with a table, and invite them to replace defaults with local numbers (court rates, energy prices, staff). Planning model, not financial advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "structure_type": {
+            "type": "string",
+            "enum": [
+              "air_dome",
+              "frame_hall"
+            ],
+            "default": "air_dome",
+            "description": "air_dome = air-supported (inflated) dome; frame_hall = aluminium-frame fabric building (no inflation, openable sides possible)."
+          },
+          "sport": {
+            "type": "string",
+            "enum": [
+              "tennis",
+              "pickleball",
+              "padel",
+              "soccer",
+              "basketball",
+              "multi_sport",
+              "pool",
+              "other"
+            ],
+            "default": "tennis"
+          },
+          "courts": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40,
+            "description": "Number of courts (or fields / pools). Used to size the dome when dimensions are unknown."
+          },
+          "length_ft": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 1200,
+            "description": "Footprint length in feet, if known."
+          },
+          "width_ft": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 600,
+            "description": "Footprint width in feet, if known."
+          },
+          "length_m": {
+            "type": "number",
+            "minimum": 12,
+            "maximum": 370,
+            "description": "Footprint length in metres (alternative to feet)."
+          },
+          "width_m": {
+            "type": "number",
+            "minimum": 12,
+            "maximum": 185,
+            "description": "Footprint width in metres (alternative to feet)."
+          },
+          "spec": {
+            "type": "string",
+            "enum": [
+              "seasonal",
+              "standard",
+              "insulated",
+              "premium"
+            ],
+            "default": "insulated",
+            "description": "seasonal = single layer, winter-only; standard = double layer; insulated = year-round insulated (most common in cold climates); premium = highest insulation."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "north_america",
+              "europe",
+              "middle_east",
+              "australia_nz",
+              "other"
+            ],
+            "default": "north_america",
+            "description": "north_america is quoted in USD and feet; everywhere else in EUR and metres."
+          },
+          "climate": {
+            "type": "string",
+            "enum": [
+              "hot",
+              "mild",
+              "cold",
+              "veryCold",
+              "extremelyCold"
+            ],
+            "description": "Sizes the heating: hot (Dubai), mild (Brussels), cold (New York), veryCold (Columbus OH), extremelyCold (Montreal). Pick the closest to the site.",
+            "default": "cold"
+          },
+          "include_mechanical": {
+            "type": "boolean",
+            "default": true,
+            "description": "Air domes only: include the inflation and heating unit (false if an existing unit is reused)."
+          },
+          "operating_mode": {
+            "type": "string",
+            "enum": [
+              "permanent",
+              "seasonal"
+            ],
+            "default": "permanent",
+            "description": "seasonal = dome up ~6 winter months."
+          },
+          "open_hours_per_day": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 24,
+            "description": "Default 16."
+          },
+          "rate_per_court_hour_usd": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 2000,
+            "description": "Rental price per court-hour (field-hour for soccer). Defaults by sport and region."
+          },
+          "peak_occupancy_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Default 80."
+          },
+          "offpeak_occupancy_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Default 25."
+          },
+          "peak_hours_per_day": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24,
+            "description": "Default 5."
+          },
+          "other_revenue_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200,
+            "description": "Memberships, coaching, events as % of court revenue. Default 20."
+          },
+          "staff_cost_annual_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Override the staffing estimate."
+          },
+          "financed": {
+            "type": "boolean",
+            "default": false,
+            "description": "Use HeroX financing (10% down, 8% APR) on the HeroX scope."
+          },
+          "loan_term_months": {
+            "type": "integer",
+            "enum": [
+              24,
+              36,
+              48,
+              60,
+              72
+            ]
+          },
+          "annual_price_growth_pct": {
+            "type": "number",
+            "minimum": -5,
+            "maximum": 15,
+            "description": "Default 3."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_build_business_plan.get"
+    }
+  ]
+}

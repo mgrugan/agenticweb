@@ -1,0 +1,195 @@
+{
+  "name": "com.intrinsiqq/intrinsiqq",
+  "title": "Intrinsiqq",
+  "description": "Stock quality and dividend scores from company filings, with financials, valuation and screens.",
+  "url": "https://intrinsiqq.com/mcp",
+  "tools": [
+    {
+      "name": "search_stocks",
+      "title": "Search stocks",
+      "description": "Find the ticker of a company or a US-listed ETF by name or ticker prefix, e.g. \"coca cola\", \"MSF\" or \"vanguard dividend\". Returns up to 10 matches, best match first; type says \"stock\" or \"etf\". Coverage: the companies with full figures on intrinsiqq.com: US companies from their SEC filings, and companies listed outside the US from their annual reports (tickers with an exchange suffix, e.g. ASML.XAMS, SHEL.XLON).",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "description": "Company or fund name, part of it, or the start of a ticker."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "finance.intrinsiqq_search_stocks.search"
+    },
+    {
+      "name": "get_market_movers",
+      "title": "S&P 500 biggest movers",
+      "description": "The S&P 500 members that rose or fell the most on the latest US trading session (or so far today, during the session), for the whole index or one sector, and a ranked bar chart of them inside the chat with the Intrinsiqq chart view. Members come from the latest holdings file of an S&P 500 index fund; moves are the change against the previous close. Up to 10 per side (25 with Intrinsiqq Pro). Use it for questions like \"which S&P 500 stocks fell the most yesterday\" or \"top gainers in tech today\". The answer names the session it covers: when the user says \"yesterday\" and the latest session is ano",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "direction": {
+            "default": "both",
+            "description": "\"losers\", \"gainers\" or \"both\" (default).",
+            "type": "string",
+            "enum": [
+              "losers",
+              "gainers",
+              "both"
+            ]
+          },
+          "sector": {
+            "description": "Only this sector. Leave out for the whole S&P 500.",
+            "type": "string",
+            "enum": [
+              "Technology",
+              "Healthcare",
+              "Financials",
+              "Consumer Discretionary",
+              "Consumer Staples",
+              "Industrials",
+              "Energy",
+              "Materials",
+              "Communication",
+              "Utilities",
+              "Real Estate"
+            ]
+          },
+          "limit": {
+            "default": 5,
+            "description": "How many per side, biggest first. Default 5.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.intrinsiqq_get_market_movers.get"
+    },
+    {
+      "name": "get_chart_guide",
+      "title": "Intrinsiqq chart guide",
+      "description": "The Intrinsiqq chart style and recipes. Call it BEFORE you draw any chart, graphic or chart image yourself (an artifact, HTML/SVG or plotting code) from Intrinsiqq data, and follow it: light editorial layout, palette, fonts, honesty rules and the credit. form \"general\" gives the style; \"annotated_price_line\" (a stock over time with its high, low and dated facts marked), \"price_with_insiders\" (price with insider buys and sales over time) and \"waterfall\" (how a value moved from A to B in steps) add the data calls and drawing steps for that chart. Returns text only, no data.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "form": {
+            "default": "general",
+            "description": "\"general\" (default), \"annotated_price_line\", \"price_with_insiders\" or \"waterfall\".",
+            "type": "string",
+            "enum": [
+              "general",
+              "annotated_price_line",
+              "price_with_insiders",
+              "waterfall"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.intrinsiqq_get_chart_guide.get"
+    },
+    {
+      "name": "get_earnings_calendar",
+      "title": "Earnings calendar",
+      "description": "The earnings calendar of intrinsiqq.com/earnings for a day or up to 7 days (New York dates), past or coming: which US-listed companies report, before the open or after the close, the analyst consensus for EPS and revenue, and for those that have reported the result against that consensus (beat or miss). Use it for \"who reports this week\", \"when does Nike report\" (with tickers) or \"who beat estimates today\". Largest companies first within each day.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "from": {
+            "description": "First day, YYYY-MM-DD (New York date). Default today.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "to": {
+            "description": "Last day, YYYY-MM-DD; default the same day. At most 7 days after from.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "tickers": {
+            "description": "Only these companies (e.g. [\"NKE\", \"COST\"]).",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 15
+            }
+          },
+          "only_reported": {
+            "default": false,
+            "description": "Only companies that have already reported.",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 25,
+            "description": "Rows per page, largest companies first within each day. Default 25.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "description": "nextCursor from the previous page.",
+            "type": "string",
+            "maxLength": 8
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.intrinsiqq_get_earnings_calendar.get"
+    },
+    {
+      "name": "get_insider_buying",
+      "title": "Insider buying across the market",
+      "description": "Open-market purchases of their own company's stock by executives and directors, from SEC Form 4 filings, largest first: who bought, their role, the amount, shares, average price, the stake it adds, the trade date and the company's quality score; plus cluster buys (several insiders buying within 30 days). Grants, option exercises and gifts are left out. The last 7 days and the 10 largest buys on every plan; with Intrinsiqq Pro any period up to 90 days, funds and 10% holders, and up to 50 rows.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "days": {
+            "default": 7,
+            "description": "Filed in the last N days. Default 7.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90
+          },
+          "include_large_holders": {
+            "default": false,
+            "description": "Also funds and 10% holders (Pro). Default false: executives and directors only.",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 10,
+            "description": "How many buys, largest first. Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.intrinsiqq_get_insider_buying.get"
+    }
+  ]
+}

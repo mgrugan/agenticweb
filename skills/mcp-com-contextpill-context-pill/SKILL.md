@@ -1,0 +1,11 @@
+# Context Pill
+
+Daily feed of AI releases, tools and techniques, each labeled with how it was checked.
+
+Hosted MCP server `https://contextpill.com/mcp`, listed in the official MCP registry as `com.contextpill/context-pill`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Today's Context Pill drop** (`tools.context_pill_get_latest.get`): Returns today's checked items from the Context Pill feed (releases, tools, techniques), followed by attributed builder takes. The optional days parameter covers up to the last 14 days. Each checked claim has a verification status, a source trust score, evidence links, why it matters and an optional try-this step. The optional topic parameter filters by a word such as 'claude', 'codex' or 'open weights'. Fits questions about what's new in AI, recent models, tools, features, pricing or benchmarks. It covers what's new today or in recent days, not whether an older claim was checked or held up; se
+- **Search every published claim** (`tools.context_pill_search_claims.search`): Searches every claim Context Pill has published (the ledger), including attributed builder takes. The query takes 1 to 3 key words, such as a product or model name: every word must appear somewhere in a result, so long queries often miss ('claude spreadsheet' works, a full sentence usually returns 0). For factual claims, returns status at publication, how it was checked, current state (pending, resolved, corrected, superseded (source changed its numbers after we checked) or closed-inconclusive), the 14-day re-check outcome and any correction. Corrected means a re-check found the claim wrong; t
+- **Source trust scores** (`tools.context_pill_list_sources.get`): Lists the sources Context Pill reads, with tier, trust score (posterior mean), its conservative lower bound (LB10) and the number of resolved tips. Every source starts at a neutral Beta(2,2) prior (trust 0.50) and moves when its claims are re-checked. The optional name parameter filters by source name. Fits questions about how far to trust the source behind an AI claim, including vendor claims.

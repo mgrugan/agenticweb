@@ -1,0 +1,131 @@
+{
+  "name": "ai.wondel/deweloperuch",
+  "title": "Deweloperuch MCP",
+  "description": "Polish flat prices on deweloperuch.pl: RCN sale prices (valuation, stats, rankings), asking prices.",
+  "url": "https://mcp.wondel.ai/deweloperuch/mcp",
+  "tools": [
+    {
+      "name": "deweloperuch_search_locations",
+      "title": "Search locations",
+      "description": "Find cities, districts and streets in Poland by a fragment of the name. Use it first, to turn a place name into the city_slug the other deweloperuch_* tools take (and the lat/lng of a street or district for deweloperuch_estimate_property_value — an approximate point, not a particular building). Returns no prices. A locality with offer_count 0 has no developer offers. Costs two requests to deweloperuch.pl. deweloperuch.pl is a free community project queried politely (one request at a time, results cached): if a result is an error starting with STOP, stop using the deweloperuch_* tools, retry no",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Fragment of a city, district or street name, 2–100 characters, Polish characters allowed, e.g. Kraków, Mokotów."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.deweloperuch_deweloperuch_search_location.search"
+    },
+    {
+      "name": "deweloperuch_estimate_property_value",
+      "title": "Estimate a flat's value",
+      "description": "Estimate the value of a flat of a given area at a point (lat, lng) in Poland from nearby transaction prices of the Real Estate Price Register (RCN), via deweloperuch.pl. The result is approximate: a comparison with nearby sales, not a professional appraisal. Use it when the user asks what a flat may be worth or whether its price is market. Needs coordinates — it does not geocode an address: take them from the user, from deweloperuch_search_locations (a street or district: an approximate point) or from the user's own data. Every call is a request to the site: do not value many points in a serie",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": 49,
+            "maximum": 54.9,
+            "description": "Latitude of the point in Poland in degrees, e.g. 52.2297 (lat of a street or district from deweloperuch_search_locations, not just a city)."
+          },
+          "lng": {
+            "type": "number",
+            "minimum": 14.1,
+            "maximum": 24.2,
+            "description": "Longitude of the point in Poland in degrees, e.g. 21.0122."
+          },
+          "area_m2": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 500,
+            "description": "Area of the flat in m², 10–500, e.g. 48.5."
+          },
+          "address": {
+            "description": "Optional address text, 3–200 characters, e.g. Marszałkowska 100, Warszawa. Sent to the site but it does not set the location: lat and lng do.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "How many nearest comparable transactions to return, 0–50. Default 10 (about 210 characters each); 0 = only the estimate and stats.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "lat",
+          "lng",
+          "area_m2"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": 49,
+        "lng": 14.1,
+        "area_m2": 10,
+        "limit": 3
+      },
+      "key": "tools.deweloperuch_deweloperuch_estimate_proper.get"
+    },
+    {
+      "name": "deweloperuch_rank_locations",
+      "title": "Rank cities and powiats",
+      "description": "A ranking of localities (level=city) or powiats (level=powiat) in Poland by Real Estate Price Register (RCN) transactions: the number of transactions and the transaction price per m². Use it to compare many cities; for the trend of one city over time use deweloperuch_get_transaction_statistics. These are transaction prices, not asking prices. Limits: the site gives no period and does not say whether prices and areas are means or medians — present them as the values the site gives. Powiat transaction counts cover many years: they only order the list, are not the current volume and must not be c",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "level": {
+            "description": "city (default): localities — cities, small towns and villages; powiat: powiats (no ranking_url and no counterpart in deweloperuch_search_locations).",
+            "type": "string",
+            "enum": [
+              "city",
+              "powiat"
+            ]
+          },
+          "sort": {
+            "description": "transactions_desc (default): most transactions; price_per_m2_desc: highest price per m²; price_per_m2_asc: lowest price per m². Places without a price come last.",
+            "type": "string",
+            "enum": [
+              "transactions_desc",
+              "price_per_m2_desc",
+              "price_per_m2_asc"
+            ]
+          },
+          "limit": {
+            "description": "How many top entries of the ranking to return, 1–100. Default 20 (about 120 characters each). To see more places narrow min_transactions rather than raising the limit.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "min_transactions": {
+            "description": "Fewest transactions a place needs to be ranked. Omitted = the default threshold: 20 when sorting by price, 0 for transactions_desc. 0 = all places; e.g. 50 gives steadier prices.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.deweloperuch_deweloperuch_rank_locations.get"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "name": "com.alkaratr/store-mcp",
+  "title": "AL-KARA Cosmetics & GCC Store MCP Server",
+  "description": "Search 64+ ÜTS-verified Turkish & Arabic cosmetics, TRY prices, and GCC shipping on alkaratr.com.",
+  "url": "https://agent.alkaratr.com/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Search AL-KARA Cosmetics Catalog",
+      "description": "Search AL-KARA bilingual (Turkish & Arabic) cosmetics & personal care catalog with TRY prices, stock, GTIN barcodes, and GCC air-cargo eligibility.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword in Turkish, Arabic, English, SKU, or GTIN barcode"
+          },
+          "brand": {
+            "type": "string",
+            "description": "Brand filter (e.g. Bee Beauty, Dalin, SKIN1004, Morfose, Maybelline)"
+          },
+          "in_stock_only": {
+            "type": "boolean",
+            "default": true,
+            "description": "Only return products currently in stock (default: true)"
+          },
+          "gulf_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only products eligible for GCC air cargo (SA, AE, QA, KW, BH, OM)"
+          },
+          "max_price_try": {
+            "type": "number",
+            "description": "Maximum price in TRY"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 8,
+            "description": "Maximum number of matching products to return (1-25, default: 8)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.store_mcp_search_products.search"
+    },
+    {
+      "name": "get_store_info",
+      "title": "Get AL-KARA Store Info & Policies",
+      "description": "Get canonical AL-KARA store metadata, legal registration (BASMA GLOBAL LOJİSTİK LİMİTED ŞİRKETİ), Türkiye & GCC shipping policies, PayTR payment rules, and optional llms.txt markdown summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include_llms_markdown": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include full llms.txt markdown summary in response (default: false)"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "tr",
+              "ar"
+            ],
+            "default": "tr",
+            "description": "Response language: 'tr' for Turkish or 'ar' for Arabic (default: 'tr')"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.store_mcp_get_store_info.get"
+    },
+    {
+      "name": "check_gulf_shipping",
+      "title": "Check GCC Air-Cargo Shipping Eligibility",
+      "description": "Verify GCC air-shipping eligibility (SA, AE, QA, KW, BH, OM) via BASMA Global & SMSA Express (4-7 business days) and flag restricted items (colognes, perfumes, acetone, aerosols).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "SA",
+              "AE",
+              "QA",
+              "KW",
+              "BH",
+              "OM"
+            ],
+            "description": "Destination GCC ISO country code (SA, AE, QA, KW, BH, or OM)"
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional product name, category, or keyword to check air-cargo eligibility"
+          }
+        },
+        "required": [
+          "country"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "SA"
+      },
+      "key": "shopping.store_mcp_check_gulf_shipping.get"
+    }
+  ]
+}

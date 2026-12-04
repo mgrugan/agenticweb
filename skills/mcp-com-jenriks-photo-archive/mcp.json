@@ -1,0 +1,146 @@
+{
+  "name": "com.jenriks/photo-archive",
+  "title": "JENRIKS Photo Archive",
+  "description": "Read-only MCP server over the JENRIKS daily photoblog: one photo per day since 2006. No auth.",
+  "url": "https://jenriks.com/mcp",
+  "tools": [
+    {
+      "name": "search_photos",
+      "title": "Search photos",
+      "description": "Search the JENRIKS archive (one photo per day since 2006). Free-text query matches title, place, categories, tags and photographer; filters narrow by photographer, category, year and location. Returns permanent page URLs, credits, coordinates and image URLs, newest first. Page with offset, or with the opaque cursor from next_cursor (cursor wins when both are sent).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text, e.g. \"harbour\", \"Barcelona\", \"fog\""
+          },
+          "photographer": {
+            "type": "string",
+            "enum": [
+              "Erik",
+              "Jens"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "description": "One of: Abstract, Architecture, B&W, Humans, Landscapes, Macro, Nature, News, Street, Studio, Time exposure"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2005,
+            "description": "Four-digit publication year"
+          },
+          "location": {
+            "type": "string",
+            "description": "City or country name, e.g. \"Iceland\""
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque page token from next_cursor; overrides offset"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.photo_archive_search_photos.search"
+    },
+    {
+      "name": "get_latest_photo",
+      "title": "Today's photo",
+      "description": "Return today's JENRIKS photo (the newest post), or the newest post by one photographer when photographer is set. A new photo appears every day at 00:00 Europe/Berlin.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "photographer": {
+            "type": "string",
+            "enum": [
+              "Erik",
+              "Jens"
+            ],
+            "description": "Latest post by this photographer; omit for the newest post overall"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.photo_archive_get_latest_photo.get"
+    },
+    {
+      "name": "random_photo",
+      "title": "Random photo",
+      "description": "Return a random JENRIKS photo, optionally limited to a photographer, category or year.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "photographer": {
+            "type": "string",
+            "enum": [
+              "Erik",
+              "Jens"
+            ]
+          },
+          "category": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2005
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.photo_archive_random_photo.get"
+    },
+    {
+      "name": "get_site_overview",
+      "title": "Site overview",
+      "description": "Totals, photographers, categories with counts, posts per year, section URLs, URL pattern and license terms. Pass include to keep only some of those blocks next to the totals and dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "photographers",
+                "categories",
+                "years",
+                "sections",
+                "license"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Blocks to keep besides site, description, totals and dates; omit for everything"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.photo_archive_get_site_overview.get"
+    }
+  ]
+}

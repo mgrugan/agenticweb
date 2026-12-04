@@ -1,0 +1,118 @@
+{
+  "name": "au.publicdata/mcp",
+  "title": "publicdata.au",
+  "description": "Search, filter, count and sum Australian government open data, with every version kept.",
+  "url": "https://publicdata.au/mcp",
+  "tools": [
+    {
+      "name": "search_datasets",
+      "title": "Search datasets",
+      "description": "Find the slug of a served dataset. Start here for any question about Australian government data, since the other tools read only the datasets this finds. Every word in query must match the title, summary, publisher, keywords or a field name. A word matches its plural and other endings but never as a prefix, so bus does not find business. Up to 50 matches come back in one answer, with no paging. If nothing matches, try fewer or broader words, then search_catalogue. Each call costs one of the 60 queries each address may make in 10 seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words from a title, publisher or field name"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.mcp_search_datasets.search"
+    },
+    {
+      "name": "search_catalogue",
+      "title": "Search government portals",
+      "description": "Search every dataset listed on Australia's government portals, including the many publicdata.au does not serve yet. Its records describe data held elsewhere, which cannot be queried here. Use it when search_datasets finds nothing, to find where a dataset is published, or to pick one for upvote_dataset. query matches every word against the title, summary and publisher, as search_datasets does. A page holds 20 records, those that can take a vote first. Pass next_offset as offset for the next page, up to 5000. Each call costs three of the 60 queries each address may make in 10 seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words from a title, description or publisher"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "cth",
+              "nsw",
+              "vic",
+              "qld",
+              "wa",
+              "sa",
+              "tas",
+              "act",
+              "nt"
+            ],
+            "description": "One government. All when absent."
+          },
+          "votable_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "Leave out records that cannot take a vote"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000,
+            "default": 0,
+            "description": "Rows to skip. next_offset in each answer gives the next page."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.mcp_search_catalogue.search"
+    },
+    {
+      "name": "list_backlog",
+      "title": "List the build backlog",
+      "description": "List the datasets people have asked publicdata.au to build, most votes first. Use it to see what is wanted or under way, or to check that a vote counted. To add a vote use upvote_dataset. To read a dataset that is already served use search_datasets. Votes on catalogue records that no entry has claimed yet come back apart, under the vote key search_catalogue uses. The whole backlog comes back in one answer, with no paging, and the call costs nothing against the rate limit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.mcp_list_backlog.get"
+    },
+    {
+      "name": "search",
+      "title": "Find datasets to fetch",
+      "description": "Find served datasets by keyword and return each one's id, title and citation URL, in the shape ChatGPT deep research and company knowledge call search with. It runs the same search as search_datasets, so every word in query must match. Pass an id to fetch to read the dataset's licence, attribution and newest version. The same id is the slug that list_fields, query_rows and count_rows take. Up to 50 matches come back in one answer, with no paging. Each call costs one of the 60 queries each address may make in 10 seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words from a title, publisher or field name"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.mcp_search.search"
+    }
+  ]
+}

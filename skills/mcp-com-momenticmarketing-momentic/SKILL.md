@@ -1,0 +1,11 @@
+# com.momenticmarketing/momentic
+
+Free SEO, GEO, and AEO audits: analyze any page or domain, AI-crawler access, agent readiness.
+
+Hosted MCP server `https://momenticmarketing.com/mcp`, listed in the official MCP registry as `com.momenticmarketing/momentic`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **get_ai_platform_updates** (`tools.momentic_get_ai_platform_updates.get`): Lists dated updates to AI platforms (ChatGPT, Gemini app, Gemini in Search including AI Mode and AI Overviews, Claude, Perplexity, Microsoft Copilot, Meta AI and Muse) recorded by Momentic. Each update has the vendor's announcement date, the date it became available, the plans and regions it reached as the vendor states them, a one-sentence summary, its status and a link to the vendor's own source. It answers when a feature or model arrived, what changed recently, and whether a change is available on a given plan. With detail set to true, an update whose detail Momentic checked against the ven
+- **get_pricing** (`tools.momentic_get_pricing.get`): Returns Momentic's published prices: projects start at $5,000, monthly work starts at $3,000 per month, and consulting is billed by the hour (no hourly rate is published). Also returns how an engagement is scoped and links to the services page, the instant Webflow quote and the contact form. It answers questions about what Momentic costs.
+- **Webflow website estimate** (`tools.momentic_get_webflow_estimate.get`): Prices a new Webflow website with the math of Momentic's instant quote at /instant-quote, without a browser. The inputs are the quote form's fields, with the page's defaults for any field left out (12 static pages, 3 CMS collections, 250 pages to load, simple layout, static interactions, no design files, GA4). Returns the inputs used, currency USD, total, 50% deposit, nonprofit discount, rush fee, review date, launch date, line items, assumptions and the /instant-quote URL. Invalid inputs return isError with {"error":"invalid_input","field","reason"}. The same estimate is at GET /mcp/estimate 

@@ -1,0 +1,389 @@
+{
+  "name": "com.ctinjurycases/ct-injury-cases",
+  "title": "CT Injury Cases",
+  "description": "Connecticut personal injury litigation data: car accident cases, Hartford Judicial District.",
+  "url": "https://ctinjurycases.com/mcp",
+  "tools": [
+    {
+      "name": "describe_dataset",
+      "title": "Describe the dataset",
+      "description": "Start here. What the dataset covers (Connecticut Superior Court motor vehicle personal injury cases, Hartford Judicial District) and how current it is, every field, every stats metric and dimension, caveats, and example calls for each tool.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "purpose": {
+            "description": "One sentence on what you are trying to find out. Logged to improve the dataset; never returned.",
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.ct_injury_cases_describe_dataset.get"
+    },
+    {
+      "name": "search_cases",
+      "title": "Search cases",
+      "description": "List auto-injury cases matching filters, in docket-number order, up to 50 per page. Use get_case for one case in full and stats for counts, rates and amounts across many.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "district": {
+            "description": "Judicial district, e.g. HARTFORD JD.",
+            "type": "string"
+          },
+          "case_type": {
+            "description": "Case type code: V01, V04 or V09.",
+            "type": "string"
+          },
+          "litigation_type": {
+            "description": "third_party, um_uim or subrogation.",
+            "type": "string"
+          },
+          "filed_from": {
+            "description": "Filed on or after this date (YYYY-MM-DD).",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "filed_to": {
+            "description": "Filed on or before this date (YYYY-MM-DD).",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "disposition_category": {
+            "description": "How the case ended, e.g. withdrawal or plaintiff_verdict; pending for open cases.",
+            "type": "string"
+          },
+          "trial_kind": {
+            "description": "jury, court or not_tried.",
+            "type": "string"
+          },
+          "judge_key": {
+            "description": "Judge key from search_judges; matches the judge who decided the disposition.",
+            "type": "string"
+          },
+          "firm_juris_number": {
+            "description": "Juris number from search_firms; matches either side's lead firm.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "nextCursor from the previous page; omit for the first page.",
+            "type": "string",
+            "pattern": "^\\d+$"
+          },
+          "limit": {
+            "description": "Results per page, at most 50 (the default).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "purpose": {
+            "description": "One sentence on what you are trying to find out. Logged to improve the dataset; never returned.",
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.ct_injury_cases_search_cases.search"
+    },
+    {
+      "name": "stats",
+      "title": "Case statistics",
+      "description": "Compute one metric over cases (or motion rulings), optionally broken down by up to two dimensions and narrowed by filters. describe_dataset lists every metric and dimension and which unit each applies to. Groups of three or fewer cases are suppressed. At most 100 groups, largest first.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "case_count",
+              "disposition_mix",
+              "median_days_to_disposition",
+              "trial_rate",
+              "plaintiff_verdict_rate",
+              "net_verdict",
+              "accepted_offer",
+              "motion_grant_rate"
+            ],
+            "description": "What to compute; see describe_dataset for each metric."
+          },
+          "group_by": {
+            "description": "Up to two dimensions to break the metric down by.",
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "district",
+                "file_year",
+                "case_type",
+                "litigation_type",
+                "disposition_category",
+                "trial_kind",
+                "judge_key",
+                "plaintiff_firm",
+                "defense_firm",
+                "motion_family",
+                "moving_side",
+                "mechanism",
+                "plaintiff_role",
+                "road_type",
+                "commercial_vehicle",
+                "um_uim",
+                "amount_in_demand",
+                "claims_lost_wages",
+                "injury_kind",
+                "injury_region"
+              ]
+            }
+          },
+          "district": {
+            "description": "Judicial district, e.g. HARTFORD JD.",
+            "type": "string"
+          },
+          "case_type": {
+            "description": "Case type code: V01, V04 or V09.",
+            "type": "string"
+          },
+          "litigation_type": {
+            "description": "third_party, um_uim or subrogation.",
+            "type": "string"
+          },
+          "filed_from": {
+            "description": "Filed on or after this date (YYYY-MM-DD).",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "filed_to": {
+            "description": "Filed on or before this date (YYYY-MM-DD).",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "disposition_category": {
+            "description": "How the case ended, e.g. withdrawal or plaintiff_verdict; pending for open cases.",
+            "type": "string"
+          },
+          "trial_kind": {
+            "description": "jury, court or not_tried.",
+            "type": "string"
+          },
+          "judge_key": {
+            "description": "Judge key from search_judges; matches the judge who decided the disposition.",
+            "type": "string"
+          },
+          "firm_juris_number": {
+            "description": "Juris number from search_firms; matches either side's lead firm.",
+            "type": "string"
+          },
+          "mechanism": {
+            "description": "How the crash happened, e.g. rear_end.",
+            "type": "string"
+          },
+          "plaintiff_role": {
+            "description": "driver, passenger, pedestrian…",
+            "type": "string"
+          },
+          "road_type": {
+            "description": "Kind of road, e.g. interstate.",
+            "type": "string"
+          },
+          "commercial_vehicle": {
+            "description": "A commercial vehicle was involved.",
+            "type": "boolean"
+          },
+          "um_uim": {
+            "description": "UM/UIM coverage is claimed.",
+            "type": "boolean"
+          },
+          "amount_in_demand": {
+            "description": "Amount-in-demand band, e.g. 15000_or_more.",
+            "type": "string"
+          },
+          "claims_lost_wages": {
+            "description": "Lost wages are claimed.",
+            "type": "boolean"
+          },
+          "injury_kind": {
+            "description": "An alleged injury kind, e.g. fracture.",
+            "type": "string"
+          },
+          "injury_region": {
+            "description": "An injured body region, e.g. neck.",
+            "type": "string"
+          },
+          "purpose": {
+            "description": "One sentence on what you are trying to find out. Logged to improve the dataset; never returned.",
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "metric"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "metric": "case_count"
+      },
+      "key": "data.ct_injury_cases_stats.get"
+    },
+    {
+      "name": "search_judges",
+      "title": "Search judges",
+      "description": "List judges by name and district, with case counts, most cases first. get_judge gives one judge in full.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "name": {
+            "description": "Part of the name, any case.",
+            "type": "string"
+          },
+          "district": {
+            "description": "Judicial district, e.g. HARTFORD JD.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "nextCursor from the previous page; omit for the first page.",
+            "type": "string",
+            "pattern": "^\\d+$"
+          },
+          "limit": {
+            "description": "Results per page, at most 50 (the default).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "purpose": {
+            "description": "One sentence on what you are trying to find out. Logged to improve the dataset; never returned.",
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.ct_injury_cases_search_judges.search"
+    },
+    {
+      "name": "search_firms",
+      "title": "Search law firms",
+      "description": "List law firms by name, side, district and size, most cases first. get_firm gives one firm in full.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "name": {
+            "description": "Part of the name, any case.",
+            "type": "string"
+          },
+          "side": {
+            "description": "Only those with cases for this side, ranked by their cases on that side rather than by all their cases.",
+            "type": "string",
+            "enum": [
+              "plaintiff",
+              "defense"
+            ]
+          },
+          "district": {
+            "description": "Judicial district, e.g. HARTFORD JD.",
+            "type": "string"
+          },
+          "min_cases": {
+            "description": "At least this many cases; with side, cases on that side.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "cursor": {
+            "description": "nextCursor from the previous page; omit for the first page.",
+            "type": "string",
+            "pattern": "^\\d+$"
+          },
+          "limit": {
+            "description": "Results per page, at most 50 (the default).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "purpose": {
+            "description": "One sentence on what you are trying to find out. Logged to improve the dataset; never returned.",
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.ct_injury_cases_search_firms.search"
+    },
+    {
+      "name": "search_attorneys",
+      "title": "Search attorneys",
+      "description": "List attorneys by name, firm, side and district, most cases first. get_attorney gives one attorney in full.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "name": {
+            "description": "Part of the name, any case.",
+            "type": "string"
+          },
+          "firm_juris_number": {
+            "description": "Juris number of their firm.",
+            "type": "string"
+          },
+          "side": {
+            "description": "Only those with cases for this side, ranked by their cases on that side rather than by all their cases.",
+            "type": "string",
+            "enum": [
+              "plaintiff",
+              "defense"
+            ]
+          },
+          "district": {
+            "description": "Judicial district, e.g. HARTFORD JD.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "nextCursor from the previous page; omit for the first page.",
+            "type": "string",
+            "pattern": "^\\d+$"
+          },
+          "limit": {
+            "description": "Results per page, at most 50 (the default).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "purpose": {
+            "description": "One sentence on what you are trying to find out. Logged to improve the dataset; never returned.",
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.ct_injury_cases_search_attorneys.search"
+    }
+  ]
+}

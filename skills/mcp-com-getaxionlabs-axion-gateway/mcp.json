@@ -1,0 +1,156 @@
+{
+  "name": "com.getaxionlabs/axion-gateway",
+  "title": "com.getaxionlabs/axion-gateway",
+  "description": "Verified answers with named sources: UK parking appeals, NYC dismissal rates, UK MTD tax facts.",
+  "url": "https://mcp.getaxionlabs.com/mcp",
+  "tools": [
+    {
+      "name": "popla_outcomes",
+      "title": "UK parking appeals — POPLA outcomes by operator",
+      "description": "POPLA's own record of how private parking appeals were decided, per operator, across its 2023, 2024 and 2025 annual reports. Give an operator for its three-year series and its change in percentage points; omit it for the all-operator totals and a ranking. These are decided appeals only — appeals an operator withdraws end in the driver's favour without a ruling and are counted separately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operator": {
+            "type": "string",
+            "description": "Operator name, trading name or slug. Omit for the estate-wide summary and ranking."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many operators to return in the ranking when no operator is given. Default 20."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "best_for_driver",
+              "worst_for_driver",
+              "most_decided",
+              "biggest_change"
+            ],
+            "description": "Ranking order when no operator is given. Default best_for_driver."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.axion_gateway_popla_outcomes.get"
+    },
+    {
+      "name": "violation_dismissal_rates",
+      "title": "NYC violations — hearing dismissal rates by code",
+      "description": "How New York City parking and camera tickets are actually decided at hearing, violation type by violation type — the share dismissed outright and the share dismissed or reduced, computed from the City's own published hearing records (119.8M rows). Give a violation to get its rates (partial names match, e.g. 'SIDEWALK' or 'MUNI METER'); omit it for a ranking of all 80 violation types.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "violation": {
+            "type": "string",
+            "description": "Violation name as printed on the ticket, or a fragment of it. Omit for the full ranking."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "most_dismissed",
+              "least_dismissed",
+              "most_decided"
+            ],
+            "description": "Ranking order when no violation is given. Default most_dismissed."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many rows in the ranking. Default 20."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.axion_gateway_violation_dismissal_rates.get"
+    },
+    {
+      "name": "borough_odds",
+      "title": "NYC hearings — dismissal odds by borough",
+      "description": "NYC hearing outcomes by borough/county: the share of decided hearings dismissed outright and dismissed-or-reduced in each borough, from the City's own records. Same ticket, different borough — measurably different odds.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.axion_gateway_borough_odds.get"
+    },
+    {
+      "name": "search_mtd_answers",
+      "title": "UK Making Tax Digital — search sourced answers",
+      "description": "Search 35 plain-English answers about UK Making Tax Digital for Income Tax — thresholds and start dates (£50k Apr 2026 / £30k Apr 2027 / £20k Apr 2028), quarterly update deadlines, digital records, penalties, exemptions, sign-up, software. Every answer is sourced line-by-line to named GOV.UK/HMRC pages, re-checked 7 October 2026. Returns the matching questions with short answers; call get_mtd_answer for the full text and sources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The question or topic, e.g. 'when do landlords have to start', 'quarterly deadline', 'penalties for missing an update'."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Max results, default 5."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.axion_gateway_search_mtd_answers.search"
+    },
+    {
+      "name": "denial_clock",
+      "title": "US claim denial — both appeal clocks and who to call",
+      "description": "One call for a denied US health-insurance claim: both free appeal clocks with your actual dates where they can be computed, which external-review route applies (state, federal, or the federal one regardless of your state because the plan is self-funded), what the CMS file records for external reviews filed and overturned in that state and for that insurer — or 'not reported' where the file does not carry it — the insurer's own published appeal procedure where we have read it, and your state insurance department's consumer line with the date we read it from their own site. Use it at the second ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "insurer": {
+            "type": "string",
+            "description": "Insurer slug or name — the free index is https://denialfacts.com/api/insurers. An unresolved value comes back named in `unresolved`, never as a 404."
+          },
+          "state": {
+            "type": "string",
+            "description": "US state name, slug or two-letter code. Decides the external-review route and the consumer line."
+          },
+          "denial_date": {
+            "type": "string",
+            "description": "Date on the denial notice, YYYY-MM-DD. Gives an actual internal-appeal deadline. The external-review deadline runs from the FINAL internal denial and is never derived from this date."
+          },
+          "self_funded": {
+            "type": "boolean",
+            "description": "True if coverage is through a job and the employer pays the claims itself (a self-funded plan, 63% of covered workers). If true the state process does not apply whatever your state operates."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.axion_gateway_denial_clock.get"
+    }
+  ]
+}

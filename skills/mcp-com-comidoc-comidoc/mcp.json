@@ -1,0 +1,759 @@
+{
+  "name": "com.comidoc/comidoc",
+  "title": "Comidoc",
+  "description": "Verified Udemy coupons, courses, topics and trends. Premium opens coupons in your browser (OAuth).",
+  "url": "https://mcp.comidoc.com",
+  "tools": [
+    {
+      "name": "search_courses",
+      "title": "Search courses",
+      "description": "Search the Comidoc historical course catalog with topic, quality, freshness, coupon availability, repeat-course, and regular-issuer filters. Coupon capacity and remaining redemptions are always returned when known. Courses with an active coupon carry an access block: what opening the coupon requires, the price with and without it, and the savings. Each course has course_url, its Comidoc course page; coupon codes are not included.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Words in the title, description, or instructor name.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "topic": {
+            "description": "Comidoc topic slug, for example python.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "course_id": {
+            "description": "Udemy's numeric course ID.",
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "course_slug": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "category": {
+            "description": "One or more canonical filter option values. Matching ignores case; unknown values are rejected.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "minItems": 1,
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              }
+            ]
+          },
+          "language": {
+            "description": "One or more canonical filter option values. Matching ignores case; unknown values are rejected.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "minItems": 1,
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              }
+            ]
+          },
+          "level": {
+            "description": "One or more canonical filter option values: Beginner, Intermediate, Expert, or All Levels. Matching ignores case; unknown values are rejected.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              }
+            ]
+          },
+          "course_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "courses",
+                  "tests"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "courses",
+                    "tests"
+                  ]
+                }
+              }
+            ]
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "short",
+                  "medium",
+                  "long"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "short",
+                    "medium",
+                    "long"
+                  ]
+                }
+              }
+            ]
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "lt-4",
+                  "gte-4-lt-4_5",
+                  "gte-4_5"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "lt-4",
+                    "gte-4-lt-4_5",
+                    "gte-4_5"
+                  ]
+                }
+              }
+            ]
+          },
+          "minimum_rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "maximum_rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "published_after": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_course_updated_after": {
+            "description": "Filters the last update published by Udemy, not Comidoc's technical record update.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "coupon_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "expired",
+                  "invalid",
+                  "pending_verification",
+                  "all"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 5,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "expired",
+                    "invalid",
+                    "pending_verification",
+                    "all"
+                  ]
+                }
+              }
+            ]
+          },
+          "coupon_age": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "24h"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "24h"
+                  ]
+                }
+              }
+            ]
+          },
+          "coupon_created_after": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "has_active_coupon": {
+            "type": "boolean"
+          },
+          "expires_before": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_after": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "minimum_remaining_redemptions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "discount_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "free",
+                  "percentage"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "free",
+                    "percentage"
+                  ]
+                }
+              }
+            ]
+          },
+          "repeat_coupon_course": {
+            "default": "include",
+            "type": "string",
+            "enum": [
+              "include",
+              "exclude",
+              "only"
+            ]
+          },
+          "regular_coupon_issuer": {
+            "default": "include",
+            "type": "string",
+            "enum": [
+              "include",
+              "exclude",
+              "only"
+            ]
+          },
+          "sort": {
+            "default": "updated",
+            "type": "string",
+            "enum": [
+              "newest",
+              "updated",
+              "rating",
+              "popular",
+              "trending",
+              "duration",
+              "price"
+            ]
+          },
+          "horizon": {
+            "default": "7d",
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d",
+              "30d"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 10,
+            "description": "Results per page. This connection returns at most 10. Page sizes: anonymous 10, signed-in Comidoc account or free API key 25, API Pro key 100. A larger value is reduced to 10 and meta.limit_note says so; fetch the next page with pagination.next_cursor.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.comidoc_search_courses.search"
+    },
+    {
+      "name": "find_offers",
+      "title": "Find coupon offers",
+      "description": "Find current or historical coupon offers. Returns total, remaining, redeemed, expiry, and observation freshness. Active offers carry an access block: what opening the coupon requires, the price with and without it, and the savings. Each course has course_url, its Comidoc course page; coupon codes are not included.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "course_id": {
+            "description": "Udemy's numeric course ID.",
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "course_slug": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "category": {
+            "description": "One or more canonical filter option values. Matching ignores case; unknown values are rejected.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "minItems": 1,
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              }
+            ]
+          },
+          "language": {
+            "description": "One or more canonical filter option values. Matching ignores case; unknown values are rejected.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "minItems": 1,
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              }
+            ]
+          },
+          "level": {
+            "description": "One or more canonical filter option values: Beginner, Intermediate, Expert, or All Levels. Matching ignores case; unknown values are rejected.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              }
+            ]
+          },
+          "course_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "courses",
+                  "tests"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "courses",
+                    "tests"
+                  ]
+                }
+              }
+            ]
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "short",
+                  "medium",
+                  "long"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "short",
+                    "medium",
+                    "long"
+                  ]
+                }
+              }
+            ]
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "lt-4",
+                  "gte-4-lt-4_5",
+                  "gte-4_5"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "lt-4",
+                    "gte-4-lt-4_5",
+                    "gte-4_5"
+                  ]
+                }
+              }
+            ]
+          },
+          "minimum_rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "maximum_rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "published_after": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_course_updated_after": {
+            "description": "Filters the last update published by Udemy.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "expired",
+                  "invalid",
+                  "pending_verification",
+                  "all"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 5,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "expired",
+                    "invalid",
+                    "pending_verification",
+                    "all"
+                  ]
+                }
+              }
+            ]
+          },
+          "coupon_age": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "24h"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "24h"
+                  ]
+                }
+              }
+            ]
+          },
+          "coupon_created_after": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_before": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_after": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "minimum_remaining_redemptions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "discount_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "free",
+                  "percentage"
+                ]
+              },
+              {
+                "minItems": 1,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "free",
+                    "percentage"
+                  ]
+                }
+              }
+            ]
+          },
+          "repeat_coupon_course": {
+            "default": "include",
+            "type": "string",
+            "enum": [
+              "include",
+              "exclude",
+              "only"
+            ]
+          },
+          "regular_coupon_issuer": {
+            "default": "include",
+            "type": "string",
+            "enum": [
+              "include",
+              "exclude",
+              "only"
+            ]
+          },
+          "sort": {
+            "default": "latest",
+            "type": "string",
+            "enum": [
+              "latest",
+              "trend",
+              "rating",
+              "published",
+              "duration",
+              "remaining",
+              "price",
+              "expiring"
+            ]
+          },
+          "unique_course": {
+            "default": false,
+            "description": "Return at most one coupon offer per Udemy course, matching the website listing.",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 10,
+            "description": "Results per page. This connection returns at most 10. Page sizes: anonymous 10, signed-in Comidoc account or free API key 25, API Pro key 100. A larger value is reduced to 10 and meta.limit_note says so; fetch the next page with pagination.next_cursor.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.comidoc_find_offers.search"
+    },
+    {
+      "name": "get_filter_options",
+      "title": "Get filter options",
+      "description": "Return the current categories, languages, levels, and canonical filter values accepted by the course and offer search filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.comidoc_get_filter_options.get"
+    },
+    {
+      "name": "list_topics",
+      "title": "List topics",
+      "description": "Discover Comidoc topic slugs by catalog size, name, or temporal trend.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "minimum_courses": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 0
+          },
+          "sort": {
+            "default": "catalog",
+            "type": "string",
+            "enum": [
+              "catalog",
+              "trending",
+              "name"
+            ]
+          },
+          "horizon": {
+            "default": "7d",
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d",
+              "30d"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 10,
+            "description": "Results per page. This connection returns at most 10. Page sizes: anonymous 10, signed-in Comidoc account or free API key 25, API Pro key 100. A larger value is reduced to 10 and meta.limit_note says so; fetch the next page with pagination.next_cursor.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.comidoc_list_topics.get"
+    },
+    {
+      "name": "get_trending_courses",
+      "title": "Get trending courses",
+      "description": "Return temporal course trends for 24 hours, 7 days, or 30 days with score version, rank movement, signals, and coupon availability.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "horizon": {
+            "default": "7d",
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d",
+              "30d"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 10,
+            "description": "Results per page. This connection returns at most 10. Page sizes: anonymous 10, signed-in Comidoc account or free API key 25, API Pro key 100. A larger value is reduced to 10 and meta.limit_note says so; trend lists have no next page.",
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.comidoc_get_trending_courses.get"
+    }
+  ]
+}

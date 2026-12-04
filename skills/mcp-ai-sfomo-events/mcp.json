@@ -1,0 +1,411 @@
+{
+  "name": "ai.sfomo/events",
+  "title": "SFomo: Bay Area events",
+  "description": "Read-only search of upcoming SF Bay Area events: AI/tech, dance, music, arts, food, fitness.",
+  "url": "https://sfomo.ai/mcp",
+  "tools": [
+    {
+      "name": "find_performer",
+      "title": "Find a performer",
+      "description": "Find a performer, band, comedian or act in Bay Area by name (words in `query` must all match; case-insensitive) and get their upcoming events, top venues, genres or topics and the platforms that list them. Names come only from public event listings; there are no contact details. Use it for \"when is <band> playing\" or \"who plays at <venue>\". For events by topic or venue rather than by name, use search_events; use get_event with an id for one event's full listing. No sign-in; each client gets 30 calls a minute and 2,500 event rows an hour.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Part of a name, e.g. 'khruangbin'"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max matches (default 10, max 25)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "media.events_find_performer.search"
+    },
+    {
+      "name": "search_events",
+      "title": "Search events",
+      "description": "Search every upcoming Bay Area event by words, dates, price, topic or place: dance, AI, music, arts, food, sports, comedy, exercise, volunteering, dating, business and professional networking. Use it whenever the question has search words, a date range (\"this weekend\": from/to), free-only, a town or an area; for a day-by-day overview of the next few days with no search words use list_upcoming, for one act by name find_performer. Words in `query` match the title, venue, performers, organizer or tags at the start of a word, singular or plural, with common synonyms (standup = stand-up, kids = chi",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text, e.g. 'salsa', 'hackathon', 'street fair'. Separate alternatives with | or commas ('salsa | bachata', 'comedy, improv'); keep a phrase together with quotes. A neighborhood or town after 'in'/'near' ('art openings in SoMa') becomes the place filter."
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "all",
+              "any",
+              "semantic"
+            ],
+            "description": "all (default): every word in query must match; any: at least one word or |-separated phrase does (results with more matches are no different in order: earliest first); semantic: by meaning (\"something romantic\", \"chill music outdoors\"), from an embedding of query"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "dance",
+              "dating",
+              "entertainment",
+              "exercise",
+              "music",
+              "volunteer"
+            ],
+            "description": "Scored category (the site's AI, Dance, Fun, Gym, Music, Singles, Volunteer tabs)"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "arts",
+              "books",
+              "civic",
+              "classes",
+              "comedy",
+              "community",
+              "conferences",
+              "culture",
+              "faith",
+              "family",
+              "film",
+              "food_drink",
+              "games",
+              "markets",
+              "networking",
+              "nightlife",
+              "nonprofit",
+              "outdoors",
+              "science",
+              "sports",
+              "startup",
+              "talks",
+              "theater",
+              "wellness",
+              "wine",
+              "business",
+              "ai",
+              "tech",
+              "service_orgs"
+            ],
+            "description": "Topic (the site's Arts, Food, Learn, Sports tabs: e.g. comedy, film, food_drink, sports, talks, classes, markets, outdoors; business = chamber mixers, referral groups, small-business workshops, trade shows, career fairs; ai = AI events (the site's AI button); tech = developer, data, security, crypto, UX and tech-community events (the Tech button also includes ai and category ai))"
+          },
+          "specials": {
+            "type": "string",
+            "enum": [
+              "hide",
+              "include",
+              "only"
+            ],
+            "description": "Commercial offers: hide standalone promotions, include all, or specials only. Default include."
+          },
+          "special_type": {
+            "type": "string",
+            "enum": [
+              "happy_hour",
+              "food",
+              "drink",
+              "retail",
+              "activity"
+            ],
+            "description": "Offer subtype; happy_hour excludes professional mixers without an advertised offer."
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "general",
+              "kids",
+              "teens",
+              "seniors"
+            ],
+            "description": "Who the event is only for: kids, teens, seniors (older adults: senior-center programs, 55+ groups), or general (none of those). Default: no filter. Caregiver/aging talks for families and professionals are general."
+          },
+          "sector": {
+            "type": "string",
+            "enum": [
+              "senior_care",
+              "healthcare",
+              "life_sciences",
+              "real_estate",
+              "finance_insurance",
+              "legal",
+              "tech",
+              "defense_government",
+              "trades_construction",
+              "hospitality_food",
+              "retail_ecommerce",
+              "marketing_media",
+              "nonprofit",
+              "energy_climate",
+              "hr_workforce",
+              "creative_design"
+            ],
+            "description": "Industry a work event is for (only events with a work topic carry one; general networking has none): e.g. senior_care, healthcare, real_estate, finance_insurance, legal, tech"
+          },
+          "biz_format": {
+            "type": "string",
+            "enum": [
+              "referral_group",
+              "chamber",
+              "mixer",
+              "breakfast_lunch",
+              "workshop_training",
+              "conference_expo",
+              "career_fair",
+              "ce_credits",
+              "pitch_demo",
+              "committee_meeting"
+            ],
+            "description": "Kind of work event: referral_group (BNI etc.), chamber, mixer, breakfast_lunch, workshop_training, conference_expo, career_fair, ce_credits, pitch_demo, committee_meeting"
+          },
+          "season": {
+            "type": "string",
+            "description": "Seasonal series tag, e.g. 'techweek27' (only when the site lists one)"
+          },
+          "from": {
+            "type": "string",
+            "description": "First day to attend (default: today); includes events already running on that day"
+          },
+          "to": {
+            "type": "string",
+            "description": "Last day to attend, inclusive (default: none)"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "sf",
+              "peninsula",
+              "south_bay",
+              "east_bay",
+              "north_bay",
+              "santa_cruz",
+              "beyond",
+              "bay_area",
+              "any"
+            ],
+            "description": "Geography: one region (sf = SF, peninsula = Peninsula, south_bay = South Bay, east_bay = East Bay, north_bay = North Bay, santa_cruz = Santa Cruz, beyond = Farther), bay_area (sf, peninsula, south_bay, east_bay, north_bay), or any (default)"
+          },
+          "city": {
+            "type": "string",
+            "description": "City, e.g. 'San Francisco' or another town in the Bay Area (case-insensitive)"
+          },
+          "neighborhood": {
+            "type": "string",
+            "description": "Only events in this San Francisco neighborhood (or town): Bayview, Bernal Heights, Castro, Chinatown, Excelsior, FiDi / South Beach, Glen Park, Golden Gate Park, Haight, Hayes Valley, Ingleside / Oceanview, Inner Richmond, Inner Sunset, Japantown, Lakeshore, Lincoln Park, Lone Mountain / USF, Marina, McLaren Park, Mission, Mission Bay, Nob Hill, Noe Valley, North Beach, Outer Mission, Outer Richmond, Pacific Heights, Portola, Potrero Hill, Presidio, Presidio Heights, Russian Hill, Seacliff, SoMa, Sunset / Parkside, Tenderloin, Treasure Island, Twin Peaks, Visitacion Valley, West of Twin Peaks, Western Addition. Sub-neighborhood and common names work too. Add radius_km to also take events within that distance of its centre. Events whose venue isn't mapped can't be placed and are left out; the response's place.unplaced_events counts them."
+          },
+          "near": {
+            "type": "string",
+            "description": "Events within radius_km of a place: a neighborhood, a town, a venue name, or \"lat,lon\". Results get distance_km, nearest first within each day. Use this for \"near X\"; use neighborhood for \"in X\". Unmapped venues are left out (counted in place.unplaced_events)."
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "Distance for near (default 1.5, max 50), or how far neighborhood reaches past its boundary (default 0)"
+          },
+          "free": {
+            "type": "boolean",
+            "description": "Only free events (a listed free price, or an unpriced listing from a source whose events are free)"
+          },
+          "new_host": {
+            "type": "boolean",
+            "description": "Only events from a new host: an organizer, group or promoter whose first listing we saw in the last two weeks (a plain discovery marker, not a quality signal)"
+          },
+          "changed_since": {
+            "type": "string",
+            "description": "Only events added or changed (title, date or time, venue, link, price, sold out, status) at or after this moment: YYYY-MM-DD (local) or an ISO date-time. To follow up later, pass the previous result's changes.synced_at; changes.removed then lists events taken down since."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results (default 25, max 100)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.events_search_events.search"
+    },
+    {
+      "name": "list_upcoming",
+      "title": "List upcoming events",
+      "description": "Browse the next N days of events day by day, with no search words. `by_day` counts every match per date, and when more events match than `limit` the rows are spread evenly across the days (earliest first within each day), so each day is represented. Use it for overviews like \"what's happening this week\"; for search words, free-only, a town or exact from/to dates use search_events, and for one event's details get_event. Optional filters: one category or topic, an audience, and a place: `neighborhood` keeps events inside a named area (radius_km widens it past the boundary), `near` ranks events b",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "description": "Window in days (default 7, max 60)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max rows (default 50, max 100)"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "dance",
+              "dating",
+              "entertainment",
+              "exercise",
+              "music",
+              "volunteer"
+            ]
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "arts",
+              "books",
+              "civic",
+              "classes",
+              "comedy",
+              "community",
+              "conferences",
+              "culture",
+              "faith",
+              "family",
+              "film",
+              "food_drink",
+              "games",
+              "markets",
+              "networking",
+              "nightlife",
+              "nonprofit",
+              "outdoors",
+              "science",
+              "sports",
+              "startup",
+              "talks",
+              "theater",
+              "wellness",
+              "wine",
+              "business",
+              "ai",
+              "tech",
+              "service_orgs"
+            ]
+          },
+          "specials": {
+            "type": "string",
+            "enum": [
+              "hide",
+              "include",
+              "only"
+            ],
+            "description": "Commercial offers: hide standalone promotions, include all, or specials only. Default include."
+          },
+          "special_type": {
+            "type": "string",
+            "enum": [
+              "happy_hour",
+              "food",
+              "drink",
+              "retail",
+              "activity"
+            ],
+            "description": "Offer subtype; happy_hour excludes professional mixers without an advertised offer."
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "general",
+              "kids",
+              "teens",
+              "seniors"
+            ],
+            "description": "Who the event is only for: kids, teens, seniors (older adults: senior-center programs, 55+ groups), or general (none of those). Default: no filter. Caregiver/aging talks for families and professionals are general."
+          },
+          "sector": {
+            "type": "string",
+            "enum": [
+              "senior_care",
+              "healthcare",
+              "life_sciences",
+              "real_estate",
+              "finance_insurance",
+              "legal",
+              "tech",
+              "defense_government",
+              "trades_construction",
+              "hospitality_food",
+              "retail_ecommerce",
+              "marketing_media",
+              "nonprofit",
+              "energy_climate",
+              "hr_workforce",
+              "creative_design"
+            ],
+            "description": "Industry a work event is for (only events with a work topic carry one; general networking has none): e.g. senior_care, healthcare, real_estate, finance_insurance, legal, tech"
+          },
+          "biz_format": {
+            "type": "string",
+            "enum": [
+              "referral_group",
+              "chamber",
+              "mixer",
+              "breakfast_lunch",
+              "workshop_training",
+              "conference_expo",
+              "career_fair",
+              "ce_credits",
+              "pitch_demo",
+              "committee_meeting"
+            ],
+            "description": "Kind of work event: referral_group (BNI etc.), chamber, mixer, breakfast_lunch, workshop_training, conference_expo, career_fair, ce_credits, pitch_demo, committee_meeting"
+          },
+          "neighborhood": {
+            "type": "string",
+            "description": "Only events in this San Francisco neighborhood (or town): Bayview, Bernal Heights, Castro, Chinatown, Excelsior, FiDi / South Beach, Glen Park, Golden Gate Park, Haight, Hayes Valley, Ingleside / Oceanview, Inner Richmond, Inner Sunset, Japantown, Lakeshore, Lincoln Park, Lone Mountain / USF, Marina, McLaren Park, Mission, Mission Bay, Nob Hill, Noe Valley, North Beach, Outer Mission, Outer Richmond, Pacific Heights, Portola, Potrero Hill, Presidio, Presidio Heights, Russian Hill, Seacliff, SoMa, Sunset / Parkside, Tenderloin, Treasure Island, Twin Peaks, Visitacion Valley, West of Twin Peaks, Western Addition. Sub-neighborhood and common names work too. Add radius_km to also take events within that distance of its centre. Events whose venue isn't mapped can't be placed and are left out; the response's place.unplaced_events counts them."
+          },
+          "near": {
+            "type": "string",
+            "description": "Events within radius_km of a place: a neighborhood, a town, a venue name, or \"lat,lon\". Results get distance_km, nearest first within each day. Use this for \"near X\"; use neighborhood for \"in X\". Unmapped venues are left out (counted in place.unplaced_events)."
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "Distance for near (default 1.5, max 50), or how far neighborhood reaches past its boundary (default 0)"
+          },
+          "new_host": {
+            "type": "boolean",
+            "description": "Only events from a new host: an organizer, group or promoter whose first listing we saw in the last two weeks (a plain discovery marker, not a quality signal)"
+          },
+          "changed_since": {
+            "type": "string",
+            "description": "Only events added or changed (title, date or time, venue, link, price, sold out, status) at or after this moment: YYYY-MM-DD (local) or an ISO date-time. To follow up later, pass the previous result's changes.synced_at; changes.removed then lists events taken down since."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.events_list_upcoming.get"
+    },
+    {
+      "name": "get_city",
+      "title": "Get city coverage",
+      "description": "Optional coverage/filter-vocabulary lookup; search_events works directly. Get what Bay Area Events covers in Bay Area: how many upcoming events it lists and for which dates, when the data was last published, how many sources feed it, and upcoming events per category, topic, neighborhood and town. Use it when coverage or an unfamiliar filter value is the question; it returns counts only, no events (use search_events or list_upcoming for those). Takes no arguments. No sign-in; each client gets 30 calls a minute and 2,500 event rows an hour.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.events_get_city.get"
+    }
+  ]
+}

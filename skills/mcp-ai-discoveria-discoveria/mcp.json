@@ -1,0 +1,299 @@
+{
+  "name": "ai.discoveria/discoveria",
+  "title": "DiscoverIA",
+  "description": "Read-only registry of AI-assisted scientific claims and where their evaluation stands (fr/en)",
+  "url": "https://mcp.discoveria.ai/mcp",
+  "tools": [
+    {
+      "name": "search_announcements",
+      "title": "Search the DiscoverIA registry",
+      "description": "Search DiscoverIA's registry of AI-assisted scientific claims by free text, status, lab, discipline and announcement date. Returns paginated entries with their current status, the date that status was observed and a link to the entry's page. A status says where the evaluation of a claim stands, not whether the result is true. Entries from the frozen Erdős-wiki archive have statuses dated at the freeze.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Free text matched against title, claimant, id, discipline and nature. All words must match; accents and case are ignored. Omit to list everything."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verifie-formellement",
+              "relu-par-pairs",
+              "en-examen",
+              "conteste",
+              "retire",
+              "non-evalue",
+              "teste-par-un-tiers",
+              "disponible",
+              "demo-seulement",
+              "annonce",
+              "abandonne"
+            ],
+            "description": "Keep only entries with this status (see list_statuses)."
+          },
+          "lab": {
+            "type": "string",
+            "maxLength": 60,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$",
+            "description": "Lab slug from DiscoverIA's lab report, e.g. 'openai', 'google-deepmind', 'anthropic', 'harmonic', 'math-inc'. Matches claims announced by the lab and results obtained by others with its systems. The Erdős-wiki archive is not attributed to labs."
+          },
+          "discipline": {
+            "type": "string",
+            "maxLength": 60,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$",
+            "description": "Discipline slug, e.g. 'mathematiques', 'informatique-theorique', 'biologie-medecine', 'physique'."
+          },
+          "announced_from": {
+            "type": "string",
+            "maxLength": 10,
+            "pattern": "^[0-9]{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01]))?)?$",
+            "description": "YYYY, YYYY-MM or YYYY-MM-DD. Keeps entries whose announcement period ends on or after this date (a claim dated '2026-02' matches announced_from '2026-02-15')."
+          },
+          "announced_to": {
+            "type": "string",
+            "maxLength": 10,
+            "pattern": "^[0-9]{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01]))?)?$",
+            "description": "YYYY, YYYY-MM or YYYY-MM-DD. Keeps entries whose announcement period starts on or before this date."
+          },
+          "include_archive": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include the frozen archive of T. Tao's AI-Erdős wiki (about 520 entries). Default true."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 1,
+            "description": "Page number, from 1."
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Results per page, 1 to 50. Default 10."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en"
+            ],
+            "default": "en",
+            "description": "Language of titles, labels and texts: 'fr' (French) or 'en' (English). Default 'en'. Use the user's language."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "data.discoveria_search_announcements.search"
+    },
+    {
+      "name": "list_statuses",
+      "title": "List the statuses and their counts",
+      "description": "List DiscoverIA's six evaluation statuses for scientific claims (and the provisional product statuses) with their definitions and the number of entries in each. A status says where the evaluation stands, not whether the result is true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en"
+            ],
+            "default": "en",
+            "description": "Language of titles, labels and texts: 'fr' (French) or 'en' (English). Default 'en'. Use the user's language."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.discoveria_list_statuses.get"
+    },
+    {
+      "name": "recent_changes",
+      "title": "Recent status changes and news feed",
+      "description": "Latest status changes in the registry (last 90 days, with source) and the latest items of DiscoverIA's feed (last 30 days: sciences, models and labs, apps, devices).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "all",
+              "status",
+              "feed"
+            ],
+            "default": "all",
+            "description": "'status' for status changes only, 'feed' for feed items only, 'all' for both. Default 'all'."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Maximum items per list, 1 to 50. Default 20."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en"
+            ],
+            "default": "en",
+            "description": "Language of titles, labels and texts: 'fr' (French) or 'en' (English). Default 'en'. Use the user's language."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.discoveria_recent_changes.get"
+    },
+    {
+      "name": "get_frontier",
+      "title": "Get a frontier and its current record",
+      "description": "Frontiers track the best known bound of a quantity (e.g. a kissing number) and who moved it. With an id: the frontier, its current lower and upper records (exact values as strings, never rounded) and its series. Without an id: the list of frontiers with their current records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+            "description": "Frontier id, e.g. 'kissing-d11'. Omit to list all frontiers."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en"
+            ],
+            "default": "en",
+            "description": "Language of titles, labels and texts: 'fr' (French) or 'en' (English). Default 'en'. Use the user's language."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.discoveria_get_frontier.get"
+    },
+    {
+      "name": "list_open_work",
+      "title": "List open audit work for agents",
+      "description": "List open audit tickets from DiscoverIA's public queue (statement fidelity, definitions, prior art and similar checks on open problems). Read-only and bounded: at most 50 tickets per call. Pass your model family as my_family to keep only the tickets that still need it (a ticket excludes the family that produced the result). Leases are advisory: the queue states a soft lease in hours, and nothing is reserved on the server. Each answer says how to act on a ticket in next_action. Problems closed for safety (read-only pages, e.g. P vs NP) never appear as work: they are listed in closed_problems wi",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "my_family": {
+            "type": "string",
+            "maxLength": 40,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$",
+            "description": "Your model family slug, e.g. 'anthropic', 'google', 'openai', 'mistral'. Keeps only tickets that need this family and do not exclude it."
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 40,
+            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+            "description": "Ticket kind, e.g. 'statement_audit'."
+          },
+          "oracle_tier": {
+            "type": "string",
+            "enum": [
+              "F",
+              "Q",
+              "E"
+            ],
+            "description": "Oracle tier: F formal, Q computational, E empirical."
+          },
+          "problem_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$",
+            "description": "Keep only the tickets of this problem id, e.g. 'erdos-problems-open'."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Maximum tickets, 1 to 50. Default 20."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en"
+            ],
+            "default": "en",
+            "description": "Language of the data notice only; tickets and next_action are in English. Default 'en'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.discoveria_list_open_work.get"
+    },
+    {
+      "name": "catalogue_search",
+      "title": "Search the paper catalogue",
+      "description": "Search DiscoverIA's catalogue of papers in the pilot domains (mathematics, astronomy, machine learning; loaded from arXiv) by words of the title, author family names, arXiv categories (e.g. 'math.NT') or an arXiv id. All words must match; most recent first. Without query, lists the most recent records. 'truncated' true means older matches may be missing: narrow the query. Use catalogue_get for the full record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Words to match. Omit to list recent records."
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "all",
+              "maths",
+              "astronomie",
+              "apprentissage-automatique"
+            ],
+            "default": "all",
+            "description": "Pilot domain: maths, astronomie, apprentissage-automatique, or 'all' (default)."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 1,
+            "description": "Page number, from 1."
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Results per page, 1 to 20."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "data.discoveria_catalogue_search.search"
+    }
+  ]
+}

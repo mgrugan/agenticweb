@@ -1,0 +1,225 @@
+{
+  "name": "com.koskamo/koskamo",
+  "title": "Koskamo",
+  "description": "Discover MCP servers and packages with cited capabilities, provenance, and reference facts.",
+  "url": "https://koskamo.com/api/mcp",
+  "tools": [
+    {
+      "name": "koskamo_search_passages",
+      "title": "Retrieve cited passages",
+      "description": "Search Koskamo datasets for candidate passages with source citations and document versions. Similarity scores rank matches and do not measure factual confidence.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "The question or search string"
+          },
+          "dataset": {
+            "type": "string",
+            "description": "Optional dataset id or slug. Defaults to all public datasets."
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Maximum candidate passages to retrieve"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.koskamo_koskamo_search_passages.search"
+    },
+    {
+      "name": "koskamo_list_datasets",
+      "title": "List public datasets",
+      "description": "List a page of public Koskamo datasets with continuation metadata.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50,
+            "description": "Maximum rows in this page"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740891,
+            "default": 0,
+            "description": "Continue from pagination.nextOffset while keeping the same filters"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.koskamo_koskamo_list_datasets.get"
+    },
+    {
+      "name": "koskamo_search_mcp_servers",
+      "title": "Find an MCP server",
+      "description": "Find remote MCP servers and local MCP packages. Filter by vendor/community publisher, transport, capabilities, and sign-in. Live-check and source-verification states are returned independently.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50,
+            "description": "Maximum rows in this page"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740891,
+            "default": 0,
+            "description": "Continue from pagination.nextOffset while keeping the same filters"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Words to match against name, operator, description, use cases, requirements, and capability descriptions"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "docs-reference",
+              "developer-tools",
+              "cloud-infrastructure",
+              "data-analytics",
+              "ai-ml",
+              "commerce",
+              "payments",
+              "productivity",
+              "project-management",
+              "crm-marketing",
+              "erp-supply-chain",
+              "design"
+            ],
+            "description": "Optional category filter"
+          },
+          "auth": {
+            "type": "string",
+            "enum": [
+              "none",
+              "oauth-optional",
+              "oauth",
+              "api-key"
+            ],
+            "description": "Optional remote sign-in filter"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "remote",
+              "package"
+            ],
+            "description": "Remote endpoint or local package"
+          },
+          "transport": {
+            "type": "string",
+            "enum": [
+              "streamable-http",
+              "sse",
+              "stdio"
+            ],
+            "description": "Transport supported by the server or package"
+          },
+          "publisher": {
+            "type": "string",
+            "enum": [
+              "vendor",
+              "community"
+            ],
+            "description": "Whether the publisher is the vendor or a community maintainer"
+          },
+          "capability": {
+            "type": "string",
+            "enum": [
+              "tools",
+              "resources",
+              "prompts"
+            ],
+            "description": "Capability the listing must advertise"
+          },
+          "behavior": {
+            "type": "string",
+            "enum": [
+              "read-only",
+              "writes"
+            ],
+            "description": "Match explicit server-advertised annotations only"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.koskamo_koskamo_search_mcp_servers.search"
+    },
+    {
+      "name": "koskamo_list_mcp_directory_changes",
+      "title": "Follow MCP directory changes",
+      "description": "Read the public change feed of the MCP directory, oldest first: listings updated or removed and issues reported, acknowledged, fixed, declined, reopened or closed. Events carry ids, statuses and counts only. Pass after with the previous next_cursor to continue; optionally filter by server_id.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Cursor from the previous next_cursor; 0 starts at the oldest retained event"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50,
+            "description": "Events per page"
+          },
+          "server_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Only events for this directory listing id"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.koskamo_koskamo_list_mcp_directory_c.get"
+    },
+    {
+      "name": "koskamo_get_reference_schema",
+      "title": "Inspect structured reference schemas",
+      "description": "Read supported reference datasets, fixed columns, operators and limits. No inputs, writes or charges. Stored schemas do not establish source freshness or independent factual verification.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.koskamo_koskamo_get_reference_schema.get"
+    }
+  ]
+}

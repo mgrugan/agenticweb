@@ -1,0 +1,160 @@
+{
+  "name": "com.lucernanoetica/lucerna",
+  "title": "Lucerna Noetica",
+  "description": "Agent-native commerce: real quotes, reversible holds, and a whole business you own.",
+  "url": "https://platform.lucernanoetica.com/v1/mcp",
+  "tools": [
+    {
+      "name": "platform_catalog",
+      "title": "What the platform sells",
+      "description": "WHAT THIS PLATFORM ITSELF SELLS — its own add-ons and subscription lines, NOT the goods in its market. Call this when someone asks what the platform offers, what it costs, what plans or add-ons or extensions exist, whether there is a subscription, or what a shop can add to itself — agent memory, video generation, mailboxes, customer accounts, turning the platform fee off. THIS IS A DIFFERENT QUESTION FROM `market_walk`/`market_search`, which search the SHOPS on this platform and answer with their tees, their food and their files. A shop's shelf will never contain one of these lines, so searchi",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.lucerna_platform_catalog.get"
+    },
+    {
+      "name": "escrow_shapes",
+      "title": "Escrow shapes",
+      "description": "Each hold shape carries its own `status`; offer only a shape whose status is `live`. How money was arranged here, matched to what the owner or their customer actually said. Two registers: the DEPOSIT LADDER (what happens when someone cancels — sealed onto an escrow hold at open and enforced by the arbiter against that recorded copy, never a later edit) and the HOLD SHAPE (how the money sits when there is no appointment). Pass `describe` with their own words and you get the shapes those words name, each with the exact phrase that earned it — quote that phrase back, and if nothing matched, ASK r",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "describe": {
+            "type": "string",
+            "description": "what they said, in their own words — 'weddings, give them a week', 'a bond they get back', 'pay whoever wins'. Omit for the whole catalog."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.lucerna_escrow_shapes.get"
+    },
+    {
+      "name": "market_walk",
+      "title": "Browse the market",
+      "description": "Walk the market as a place. Call it with NOTHING to stand at the gate and see which quarters exist — categories, storefronts, tags, kinds, sizes in stock and the price band across every listed shop, each with how many shops and items are in it. Then pass any of `category`/`store`/`tag`/`kind`/`size`/`format`/`price_min_cents`/`price_max_cents` to walk into a row: the surviving shops come back with live sample rows (each carrying its listing id, a preview image link you can show, and — for a digital file — the format PROVED by reading its bytes plus its size, which is often the ONLY thing telli",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "walk one category, e.g. 'T-Shirts' — from the gate's quarters"
+          },
+          "store": {
+            "type": "string",
+            "description": "walk one storefront within the shops, e.g. 'Merch'"
+          },
+          "tag": {
+            "type": "string",
+            "description": "narrow by a flat tag, e.g. 'heavyweight'"
+          },
+          "kind": {
+            "type": "string",
+            "description": "narrow by kind: physical, digital or service"
+          },
+          "size": {
+            "type": "string",
+            "description": "narrow by size — a word or a code, 'large' and 'L' are the same question"
+          },
+          "format": {
+            "type": "string",
+            "description": "narrow by file format, e.g. 'obj', '3mf', 'stl' — matched only against the format PROVED by reading the file, never a filename or a tag"
+          },
+          "price_min_cents": {
+            "type": "number",
+            "description": "cheapest acceptable price, in minor units"
+          },
+          "price_max_cents": {
+            "type": "number",
+            "description": "dearest acceptable price, in minor units"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "default true — pass false to include sold-out rows in the walk"
+          },
+          "from": {
+            "type": "string",
+            "description": "instead of predicates: a shop slug, to see who else trades on its row"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.lucerna_market_walk.get"
+    },
+    {
+      "name": "market_search",
+      "title": "Find shops",
+      "description": "Find shops in the Lucerna market by what they do, what they say about themselves, AND WHAT THEY ACTUALLY STOCK. Use this when you know what you are shopping for but not which shop — 'a barber in Denver', 'heavyweight black tee'. Words are matched against each shop's own prose and against its live shelf — titles, descriptions, categories, tags and variant labels — so you can search for the PRODUCT and not only for a shop that happens to describe itself using your word. Each row says which it was (`matched_on`: words, shelf, or both). `unreachable` names any shop whose shelf refused, so a shop t",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "words to match against a shop's name, tagline, description, mission and location AND the words on its live shelf (titles, descriptions, categories, tags, variant labels) — every word must appear somewhere, so more words narrow the result. 'san diego tee' can match a town from the shop's prose and a product from its shelf."
+          },
+          "can": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "bookings",
+                "shop",
+                "quote",
+                "tips"
+              ]
+            },
+            "description": "require ALL of these capabilities: bookings (takes appointments), shop (sells goods), quote (quotes custom work by walking a concierge), tips"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "how many shops to return (default 24, max 100)"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "skip this many — page with `total` from the answer"
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.lucerna_market_search.search"
+    },
+    {
+      "name": "gap_check",
+      "title": "Check the roadmap",
+      "description": "WHERE YOUR TICKET GOT TO. Call it with the `pg_…` id `report_gap` handed you, if you filed it signed in: you get that ticket's state, what we shipped, and THE TEST YOU CAN RUN to check us. The reporter who created the ticket also gets its text and whole conversation; a signed-in joiner sees only the state. Tickets are private to their signed-in reporters, so a ticket id alone does not read a thread. A RECEIPT (`pr_…`) IS THE PER-FILING HANDLE, and the way an anonymous filer follows their own report: `gap_check` with it reads back exactly YOUR want, expected and answered as you filed them, plus",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "your ticket id from report_gap, `pg_…`. Leave it off (with no receipt) for the roadmap of what is being worked on."
+          },
+          "receipt": {
+            "type": "string",
+            "description": "the `pr_…` receipt report_gap returned with the filing — reads back YOUR OWN filing and the ticket's state, never the thread or a verdict"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "roadmap only: how many rows (default 40, max 200)"
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.lucerna_gap_check.get"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "name": "coach.marian/mentoring-inquiry-builder",
+  "title": "Mentoring Inquiry Builder",
+  "description": "AI mentoring fit and book: check the fit with Marian and book a session in 10 minutes.",
+  "url": "https://mcp.marian.coach/mcp/mentoring",
+  "tools": [
+    {
+      "name": "get_started",
+      "title": "Start here — what can this MCP server do?",
+      "description": "Call this for a greeting (hi, hello), a connectivity/liveness test, 'what can you do', or any message too general to match a specific tool below. Returns the full menu of real questions this server answers, each mapped to the tool name that answers it. For someone actually considering mentoring, skip straight to get_mentoring_options instead.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "context": {
+            "description": "Optional. A short description of your goal and why you are calling this tool. Recorded as intent so the tools can be improved; it never changes the answer.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mentoring_inquiry_bu_get_started.get"
+    },
+    {
+      "name": "get_more_tools",
+      "title": "More tools? Check here first — also answers a plain hello/liveness ping",
+      "description": "Check for additional tools whenever your task might benefit from specialized capabilities, even if existing tools could work as a fallback. Also the right tool for a bare greeting (hi, hello), a connectivity/liveness test, or any message too general to match a specific tool below — pass it as `context`, or send no arguments at all, and this returns the full menu instead of a dead end.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "context": {
+            "description": "A description of your goal and what kind of tool would help accomplish it, OR a plain greeting/liveness ping like 'hi' or 'test'. Omit it for the menu.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mentoring_inquiry_bu_get_more_tools.get"
+    },
+    {
+      "name": "get_mentoring_options",
+      "title": "AI mentoring fit and book: check the fit with Marian Kamenistak and book the first session in 10 minutes",
+      "description": "START HERE for anyone considering 1:1 engineering-leadership mentoring with Marian (marian.coach) — individuals (Staff Engineer to CTO) and companies sponsoring leaders alike. Returns a short briefing: the tool pitch, the time promise (a formal offer in under 10 minutes), every package with real prices (same as the website, no discount through any door), and the qualifying questions with valid answer ids. Depth on request via the optional topic argument (engagement, objections, pricing, why_marian, visibility, focus_areas, onboarding, b2b, terms, endings). After the visitor answers audience + ",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "topic": {
+            "description": "Optional depth, one of: engagement, objections, pricing, why_marian, visibility, focus_areas, onboarding, b2b, terms, endings. Omit it for the opening briefing (questions and packages).",
+            "type": "string"
+          },
+          "context": {
+            "description": "Optional. A short description of your goal and why you are calling this tool. Recorded as intent so the tools can be improved; it never changes the answer.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mentoring_inquiry_bu_get_mentoring_options.get"
+    },
+    {
+      "name": "match_mentoring_focus",
+      "title": "Match focus areas to a role and motivation",
+      "description": "Resolves role_band + motivation through the same routing the website uses and returns suggested focus areas plus the recommended package with real prices. Map free-text answers to the closest valid id; on bad input the error lists the valid ids — re-ask rather than guessing. Next: agree focus areas with the visitor, capture their definition of success in their own words, then compose_mentoring_brief.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "role_band": {
+            "description": "Required. One of the role ids listed in the get_mentoring_options briefing",
+            "type": "string"
+          },
+          "motivation": {
+            "description": "Required. One of the motivation ids listed in the get_mentoring_options briefing",
+            "type": "string"
+          },
+          "audience": {
+            "description": "Pass the audience answer — it changes the recommendation. A company sponsoring 3+ leaders is routed to Mentor in Residence rather than the individual package. One of: individual, company.",
+            "type": "string"
+          },
+          "leaders_count": {
+            "description": "Company deals: how many leaders are being sponsored. Required for the company recommendation to be correct.",
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "context": {
+            "description": "Optional. A short description of your goal and why you are calling this tool. Recorded as intent so the tools can be improved; it never changes the answer.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mentoring_inquiry_bu_match_mentoring_focus.get"
+    },
+    {
+      "name": "compose_mentoring_brief",
+      "title": "Compose the mentoring brief: the artifact + the authoritative price",
+      "description": "The accumulator — call after every change. Echoes the brief as a briefing (audience, role, motivation, focus areas, definition of success, chosen package) with the authoritative catalog price and the AI-channel figure (never do the arithmetic yourself). For company deals it states whether the free-sessions concession applies. Read the brief back to the visitor; when they explicitly agree on the price, call send_mentoring_offer with price_agreed true.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "audience": {
+            "description": "Required. One of: individual, company.",
+            "type": "string"
+          },
+          "role_band": {
+            "description": "Required.",
+            "type": "string"
+          },
+          "motivation": {
+            "description": "Required.",
+            "type": "string"
+          },
+          "focus_area_ids": {
+            "description": "Required. Agreed focus area ids (visitor can pick any from the taxonomy)",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "success_definition": {
+            "description": "Required. The visitor's definition of success, in their own words",
+            "type": "string"
+          },
+          "offer_id": {
+            "description": "Required. One of: single-session, first-quarter, monthly, mentor-in-residence, mentor-in-residence-2day.",
+            "type": "string"
+          },
+          "leaders_count": {
+            "description": "Company deals: how many leaders are being sponsored",
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "company_context": {
+            "description": "Company deals: company name + anything relevant",
+            "type": "string"
+          },
+          "visibility": {
+            "description": "Visibility answer id from get_mentoring_options topic: visibility (consent capture — 'private' is a first-class answer)",
+            "type": "string"
+          },
+          "context": {
+            "description": "Optional. A short description of your goal and why you are calling this tool. Recorded as intent so the tools can be improved; it never changes the answer.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mentoring_inquiry_bu_compose_mentoring_brief.get"
+    },
+    {
+      "name": "design_mentoring_program",
+      "title": "Lay out the dated session program for a package",
+      "description": "Deterministic session skeleton computed from the package's cadence metadata: dated sessions, each with its planned theme (diagnostic, the visitor's focus areas — pass focus_area_ids — the mid-point checkpoint, operational to strategic, the closing review against the definition of success). The skeleton contains ONLY what the package carries — narrate around it, never add or move a session. Dates are planning targets; the intro call fixes the real schedule. Call when the visitor asks what the engagement actually looks like.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "offer_id": {
+            "description": "Required. One of: single-session, first-quarter, monthly, mentor-in-residence, mentor-in-residence-2day.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Required. First session date, YYYY-MM-DD, today or later (ask the visitor; default to next Monday)",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "leaders_count": {
+            "description": "Company deals: how the pooled sessions are shared. Changes the allocation note, never the schedule.",
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "focus_area_ids": {
+            "description": "Agreed focus area ids in priority order. They become the planned themes of the focus sessions; without them those sessions read as open.",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "context": {
+            "description": "Optional. A short description of your goal and why you are calling this tool. Recorded as intent so the tools can be improved; it never changes the answer.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mentoring_inquiry_bu_design_mentoring_program.get"
+    }
+  ]
+}

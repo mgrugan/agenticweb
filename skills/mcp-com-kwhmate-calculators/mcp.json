@@ -1,0 +1,283 @@
+{
+  "name": "com.kwhmate/calculators",
+  "title": "Korea & Asia Everyday Calculators (kWhmate)",
+  "description": "Free calculators with sources: electricity bills (KR/TW/PH/JP), Korea taxi fares, tax refunds.",
+  "url": "https://kwhmate.com/api/mcp",
+  "tools": [
+    {
+      "name": "kr_electricity",
+      "title": "Korea household electricity bill (KEPCO residential low-voltage, progressive tiers)",
+      "description": "Korea household electricity bill (KEPCO residential low-voltage, progressive tiers). Same code as https://kwhmate.com/ko/electricity-bill/. Reference: 기준: 2026년 4분기 요금 · 출처: 한국전력공사 주택용 전력(저압) 요금표. Returns an estimate with the source and page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kwh": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Monthly usage in kWh",
+            "default": 300
+          },
+          "season": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "summer"
+            ],
+            "description": "summer = July–August tiers",
+            "default": "normal"
+          }
+        },
+        "required": [
+          "kwh"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "kwh": 300
+      },
+      "key": "tools.calculators_kr_electricity.get"
+    },
+    {
+      "name": "kr_led_savings",
+      "title": "Korea LED replacement savings (household tiers or shop unit price)",
+      "description": "Korea LED replacement savings (household tiers or shop unit price). Same code as https://kwhmate.com/ko/led-savings/. Reference: 기준: 2026년 한전 주택용 저압 요금표(기타 계절) · 가게·사무실은 고지서 단가 직접 입력. Returns an estimate with the source and page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 10
+          },
+          "hours_per_day": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24,
+            "default": 8
+          },
+          "old_watts": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "default": 64
+          },
+          "new_watts": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "default": 30
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "home",
+              "shop"
+            ],
+            "description": "home = KEPCO progressive tiers, shop = unit_price × kWh",
+            "default": "home"
+          },
+          "other_kwh": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "home: monthly use without these lights",
+            "default": 250
+          },
+          "unit_price": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "shop: KRW per kWh",
+            "default": 200
+          },
+          "led_cost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000000,
+            "default": 0
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {
+        "count": 3
+      },
+      "key": "tools.calculators_kr_led_savings.get"
+    },
+    {
+      "name": "tw_electricity",
+      "title": "Taiwan electricity bill (Taipower residential progressive rates)",
+      "description": "Taiwan electricity bill (Taipower residential progressive rates). Same code as https://kwhmate.com/tw/electricity-bill/. Reference: 依據：台灣電力公司 2025年10月1日起實施之住宅用累進電價（2026年電價審議會凍漲）. Returns an estimate with the source and page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kwh": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 300
+          },
+          "summer": {
+            "type": "boolean",
+            "description": "June–September rates",
+            "default": false
+          },
+          "bimonthly": {
+            "type": "boolean",
+            "description": "two-month bill (brackets doubled)",
+            "default": false
+          }
+        },
+        "required": [
+          "kwh"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "kwh": 300
+      },
+      "key": "tools.calculators_tw_electricity.get"
+    },
+    {
+      "name": "tw_led_savings",
+      "title": "Taiwan LED replacement savings (Taipower non-summer, monthly brackets)",
+      "description": "Taiwan LED replacement savings (Taipower non-summer, monthly brackets). Same code as https://kwhmate.com/tw/led-savings/. Reference: 依據：台電住宅用累進電價（非夏月、單月級距）. Returns an estimate with the source and page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Number of lights",
+            "default": 10
+          },
+          "hours_per_day": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24,
+            "default": 8
+          },
+          "old_watts": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "Watts of one old bulb/tube",
+            "default": 60
+          },
+          "new_watts": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "Watts of one LED",
+            "default": 9
+          },
+          "other_kwh": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Other monthly household use without these lights (kWh)",
+            "default": 300
+          },
+          "led_cost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "Total cost of the LEDs (optional, for payback)",
+            "default": 0
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {
+        "count": 3
+      },
+      "key": "tools.calculators_tw_led_savings.get"
+    },
+    {
+      "name": "ph_meralco",
+      "title": "Philippines Meralco bill (this month's residential rate)",
+      "description": "Philippines Meralco bill (this month's residential rate). Same code as https://kwhmate.com/ph/meralco-bill-calculator/. Reference: Source: Meralco rate announcement for October 2026 · lifeline discounts and local taxes not included. Returns an estimate with the source and page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kwh": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 200
+          }
+        },
+        "required": [
+          "kwh"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "kwh": 200
+      },
+      "key": "tools.calculators_ph_meralco.get"
+    },
+    {
+      "name": "ph_led_savings",
+      "title": "Philippines LED replacement savings (Meralco rates)",
+      "description": "Philippines LED replacement savings (Meralco rates). Same code as https://kwhmate.com/ph/led-savings/. Reference: Rates: Meralco residential rates, October 2026. Returns an estimate with the source and page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Number of lights",
+            "default": 10
+          },
+          "hours_per_day": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24,
+            "default": 8
+          },
+          "old_watts": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "Watts of one old bulb/tube",
+            "default": 60
+          },
+          "new_watts": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "Watts of one LED",
+            "default": 9
+          },
+          "other_kwh": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Other monthly household use without these lights (kWh)",
+            "default": 200
+          },
+          "led_cost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "Total cost of the LEDs (optional, for payback)",
+            "default": 0
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {
+        "count": 3
+      },
+      "key": "tools.calculators_ph_led_savings.get"
+    }
+  ]
+}

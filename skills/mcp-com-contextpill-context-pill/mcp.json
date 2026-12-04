@@ -1,0 +1,88 @@
+{
+  "name": "com.contextpill/context-pill",
+  "title": "Context Pill",
+  "description": "Daily feed of AI releases, tools and techniques, each labeled with how it was checked.",
+  "url": "https://contextpill.com/mcp",
+  "tools": [
+    {
+      "name": "get_latest",
+      "title": "Today's Context Pill drop",
+      "description": "Returns today's checked items from the Context Pill feed (releases, tools, techniques), followed by attributed builder takes. The optional days parameter covers up to the last 14 days. Each checked claim has a verification status, a source trust score, evidence links, why it matters and an optional try-this step. The optional topic parameter filters by a word such as 'claude', 'codex' or 'open weights'. Fits questions about what's new in AI, recent models, tools, features, pricing or benchmarks. It covers what's new today or in recent days, not whether an older claim was checked or held up; se",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Optional word to filter by, such as a vendor, product or model name. Leave empty for all checked claims and attributed takes in the days covered, up to the limit."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Number of items to return, 1 to 30. Default 15."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14,
+            "description": "Number of days to cover, 1 to 14, ending today (Los Angeles date). Default 1, today's drop only. Days with no drop are skipped."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.context_pill_get_latest.get"
+    },
+    {
+      "name": "search_claims",
+      "title": "Search every published claim",
+      "description": "Searches every claim Context Pill has published (the ledger), including attributed builder takes. The query takes 1 to 3 key words, such as a product or model name: every word must appear somewhere in a result, so long queries often miss ('claude spreadsheet' works, a full sentence usually returns 0). For factual claims, returns status at publication, how it was checked, current state (pending, resolved, corrected, superseded (source changed its numbers after we checked) or closed-inconclusive), the 14-day re-check outcome and any correction. Corrected means a re-check found the claim wrong; t",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "1 to 3 key words, such as a product or model name, for example 'claude spreadsheet'. Case-insensitive. Common words such as 'is', 'the' or 'on' are ignored. Every other word must appear, so don't pass a full sentence."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Number of claims to return, 1 to 30. Default 10."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.context_pill_search_claims.search"
+    },
+    {
+      "name": "list_sources",
+      "title": "Source trust scores",
+      "description": "Lists the sources Context Pill reads, with tier, trust score (posterior mean), its conservative lower bound (LB10) and the number of resolved tips. Every source starts at a neutral Beta(2,2) prior (trust 0.50) and moves when its claims are re-checked. The optional name parameter filters by source name. Fits questions about how far to trust the source behind an AI claim, including vendor claims.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Optional source name filter; may match more than one source. Leave empty to list all enabled sources."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.context_pill_list_sources.get"
+    }
+  ]
+}

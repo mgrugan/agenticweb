@@ -1,0 +1,195 @@
+{
+  "name": "com.lexifina/global-law",
+  "title": "Global law",
+  "description": "The law of nearly every country on earth, any date: read it, see what changed it, check citations.",
+  "url": "https://global-law.lexifina.com/mcp",
+  "tools": [
+    {
+      "name": "list_jurisdictions",
+      "title": "List jurisdictions",
+      "description": "List every jurisdiction and body of law in the tree, with how far each record reaches and an example path. Not needed before a search: search_law and find_provision take a country by name. Give jurisdiction for one country's bodies of law; give none for the list of countries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "description": "Optional jurisdiction: a country by its name in English or its own language (\"germany\", \"Deutschland\", \"UK\") or its ISO code (\"de\"), or a path prefix, for example \"germany\", \"united-states/federal\" or \"united-kingdom/uk/legislation/uksi\"."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.global_law_list_jurisdictions.get"
+    },
+    {
+      "name": "find_provision",
+      "title": "Find provision",
+      "description": "Find the file path of a provision by its number (\"1182\", \"Art. 16a\", \"reg 13\") or words from its heading (\"debtor\", \"Asylrecht\"). Also finds an act by its name (\"Data Protection Act 2018\": its folder), a provision by its act and number in one query (\"Equality Act 2010 section 4\", \"Code du travail L3141-3\", \"Codul civil art. 1357\"), and a court decision by its docket number, citation or name (\"1 BvR 1547/19\", \"410 U.S. 113\", \"Miranda v. Arizona\").",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A section, article or regulation number, heading words, the name of an act (with a provision's number after it, for that provision), or a decision's docket number, citation or name."
+          },
+          "jurisdiction": {
+            "type": "string",
+            "description": "Optional jurisdiction: a country by its name in English or its own language (\"germany\", \"Deutschland\", \"UK\") or its ISO code (\"de\"), or a path prefix, for example \"germany\", \"united-states/federal\" or \"united-kingdom/uk/legislation/uksi\"."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "At most this many (default 15, at most 100)."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Rows to skip: the next_offset the answer before gave in \"page\" (default 0)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "max_results": 3
+      },
+      "key": "tools.global_law_find_provision.search"
+    },
+    {
+      "name": "world_on_date",
+      "title": "World on date",
+      "description": "What every jurisdiction in the tree looked like on one date: the last change in force in each, and the next.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "An in-force date, YYYY-MM-DD, or \"today\". Defaults to today."
+          },
+          "jurisdiction": {
+            "type": "string",
+            "description": "Optional jurisdiction: a country by its name in English or its own language (\"germany\", \"Deutschland\", \"UK\") or its ISO code (\"de\"), or a path prefix, for example \"germany\", \"united-states/federal\" or \"united-kingdom/uk/legislation/uksi\"."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "all",
+              "laws",
+              "judgments",
+              "law"
+            ],
+            "description": "laws (\"law\" is read the same), judgments (case law) or all (the default)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.global_law_world_on_date.get"
+    },
+    {
+      "name": "upcoming_changes",
+      "title": "Upcoming changes",
+      "description": "What is about to change: the laws already published and recorded that take effect after today, within the next days (90 unless given), in one jurisdiction or all, the soonest first, each with the day it takes effect, how many days away that is and how many provisions it changes. Use it for \"what comes into force soon\", \"upcoming changes\", \"what do we need to prepare for\". For what a law will change, call law_details with its corpus_commit; for a provision's text from that day, read_law with that date.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "description": "Optional jurisdiction: a country by its name in English or its own language (\"germany\", \"Deutschland\", \"UK\") or its ISO code (\"de\"), or a path prefix, for example \"germany\", \"united-states/federal\" or \"united-kingdom/uk/legislation/uksi\"."
+          },
+          "days": {
+            "type": "integer",
+            "description": "How many days ahead to look, counted from tomorrow (default 90, at most 3660)."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "At most this many (default 100, at most 500)."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Rows to skip: the next_offset the answer before gave in \"page\" (default 0)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "max_results": 3
+      },
+      "key": "tools.global_law_upcoming_changes.get"
+    },
+    {
+      "name": "search_law",
+      "title": "Search law",
+      "description": "Search the text of all the law in force on a date, across every jurisdiction or one, in the law's own language. Plain words are a phrase; when no provision holds the phrase, the provisions that hold all the words are given. Names the acts that match best. The answer also describes the first provisions found (matches): for each, how to cite it, its official page, what last changed it and an excerpt. An excerpt is part of a provision, not the whole: read_law gives the whole.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words or a phrase; a regular expression if regex is true."
+          },
+          "date": {
+            "type": "string",
+            "description": "An in-force date, YYYY-MM-DD, or \"today\". Defaults to today."
+          },
+          "jurisdiction": {
+            "type": "string",
+            "description": "Optional jurisdiction: a country by its name in English or its own language (\"germany\", \"Deutschland\", \"UK\") or its ISO code (\"de\"), or a path prefix, for example \"germany\", \"united-states/federal\" or \"united-kingdom/uk/legislation/uksi\"."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "laws",
+              "judgments",
+              "all",
+              "law"
+            ],
+            "description": "laws (default; \"law\" is read the same): law only. judgments: court decisions (case law) only. all: both. A jurisdiction that names case law (a path ending in /caselaw) reads it too."
+          },
+          "regex": {
+            "type": "boolean",
+            "description": "Read query as a regular expression (POSIX extended, as git grep -E reads it) instead of plain text (default false)."
+          },
+          "case_sensitive": {
+            "type": "boolean",
+            "description": "Match upper and lower case as written (default false: either case matches)."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Matching lines to return (default 30, at most 200)."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Rows to skip: the next_offset the answer before gave in \"page\" (default 0)."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "path"
+            ],
+            "description": "relevance (default): within each body of law, the provisions in which the words occur most come first, each with its first three matching lines, where the server can rank them. path: every matching line, in the order of the files' names."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "max_results": 3
+      },
+      "key": "tools.global_law_search_law.search"
+    }
+  ]
+}

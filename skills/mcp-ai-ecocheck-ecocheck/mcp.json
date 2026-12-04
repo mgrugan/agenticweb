@@ -1,0 +1,163 @@
+{
+  "name": "ai.ecocheck/ecocheck",
+  "title": "EcoCheck",
+  "description": "Vietnam GHG inventory obligation checker, 2026 regulations, CBAM and ESG articles (read-only).",
+  "url": "https://ecocheck.ai/mcp",
+  "tools": [
+    {
+      "name": "check_ghg_inventory_obligation",
+      "title": "Check GHG inventory obligation (Vietnam)",
+      "description": "Check whether a Vietnamese facility must do a mandatory greenhouse-gas (GHG) inventory under Decree 06/2022 (amended by 119/2025) and the 2026 list (Decision 42/2026/QĐ-TTg). Thresholds: 3,000 tCO2e, 1,000 TOE or 65,000 t of waste per year.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sector": {
+            "type": "string",
+            "enum": [
+              "cong-nghiep",
+              "nhiet-dien",
+              "van-tai",
+              "toa-nha",
+              "chat-thai",
+              "khac"
+            ],
+            "description": "cong-nghiep (industry), nhiet-dien (power), van-tai (freight transport), toa-nha (commercial building), chat-thai (solid waste), khac (other)."
+          },
+          "annualEnergyToe": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Annual energy use in TOE (tonnes of oil equivalent)."
+          },
+          "annualElectricityKwh": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Annual electricity use in kWh (used if TOE is unknown; converted at 0.0001543 TOE/kWh per Appendix I of Circular 02/2014/TT-BCT, so 1,000 TOE ≈ 6.48 million kWh)."
+          },
+          "annualEmissionsTco2e": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Annual GHG emissions in tonnes CO2e."
+          },
+          "annualWasteTonnes": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Solid-waste treatment capacity, tonnes/year (waste facilities)."
+          }
+        },
+        "required": [
+          "sector"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "sector": "cong-nghiep"
+      },
+      "key": "tools.ecocheck_check_ghg_inventory_obligati.get"
+    },
+    {
+      "name": "get_ghg_regulations",
+      "title": "Vietnam GHG, carbon market and CBAM rules (2026)",
+      "description": "Key verified facts for Vietnam GHG compliance in 2026: Decision 42/2026 facility list (2,441 facilities), reporting deadline 31/3/2027, pilot ETS allowances (Decision 263) and surrender rules (borrowing ≤15%, offsets ≤30%), domestic carbon exchange (Decree 29/2026), EU CBAM 2027 dates. Each item links to an EcoCheck explainer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.ecocheck_get_ghg_regulations.get"
+    },
+    {
+      "name": "ghg_emission_factors",
+      "title": "Default emission factors (IPCC 2006, GWP, Viet Nam grid)",
+      "description": "Built-in default factors used by calculate_ghg_inventory: fuels (NCV, CO2/CH4/N2O, density), refrigerant GWPs (AR5 / AR6), GWP sets, official Viet Nam grid emission factors by year (2024 = 0.6187 tCO2/MWh, CV 1232/BNNMT-BĐKH 30/09/2026). Cite them in the report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fuels",
+              "refrigerants",
+              "grid",
+              "all"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.ecocheck_ghg_emission_factors.get"
+    },
+    {
+      "name": "iso14064_guide",
+      "title": "ISO 14064-1 guide",
+      "description": "Practical guidance for an ISO 14064-1 organization inventory (paraphrased, not the standard text): categories and boundaries with the Scope 1/2/3 cross-walk, significance of indirect emissions, quantification, base year and recalculation, uncertainty, report content and review checklist, ISO 14064-3 verification evidence, Vietnam Decree 06 / Decision 42/2026 obligations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "categories",
+              "significance",
+              "quantification",
+              "base_year",
+              "uncertainty",
+              "report_checklist",
+              "verification",
+              "vietnam"
+            ]
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "categories"
+      },
+      "key": "tools.ecocheck_iso14064_guide.get"
+    },
+    {
+      "name": "search_ecocheck",
+      "title": "Search EcoCheck content",
+      "description": "Search EcoCheck services, regulations and Vietnamese articles on GHG inventory, Scope 1/2/3, CBAM, carbon credits and ESG. Returns ranked matches with URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.ecocheck_search_ecocheck.search"
+    },
+    {
+      "name": "get_pricing",
+      "title": "EcoCheck plans and prices",
+      "description": "EcoCheck software plans (Basic free, Pro 4,950,000 VND/month, Pro+ 10,950,000 VND/month, Advanced custom) and where to find inventory-service cost ranges.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.ecocheck_get_pricing.get"
+    }
+  ]
+}

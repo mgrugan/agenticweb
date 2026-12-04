@@ -1,0 +1,265 @@
+{
+  "name": "com.mirabelloconsultancy/mcp",
+  "title": "Mirabello Immigration Intelligence",
+  "description": "Citizenship, residency & tax-residency data for 190+ countries, with origin-aware route planning",
+  "url": "https://mcp.mirabelloconsultancy.com/mcp",
+  "tools": [
+    {
+      "name": "list_programmes",
+      "title": "List Programmes",
+      "description": "List Mirabello-advised citizenship- (CBI) and residency-by-investment (RBI/golden visa) programmes, optionally filtered by type, budget (USD, compared at indicative FX), region, or max processing time. All 98 programmes is a large response — pass limit when you only need a sample. Budget filters exclude programmes with no fixed threshold, which are still listed unfiltered.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "CBI",
+              "RBI"
+            ],
+            "description": "Programme family: \"CBI\" grants citizenship, \"RBI\" grants residence (golden visa). Omit for both.",
+            "examples": [
+              "CBI"
+            ]
+          },
+          "budget_max": {
+            "type": "number",
+            "description": "Maximum headline minimum investment the applicant will consider, in USD. Programmes with no fixed threshold are excluded from budget filtering.",
+            "examples": [
+              250000
+            ]
+          },
+          "region": {
+            "type": "string",
+            "description": "Region filter, matched case-insensitively (e.g. \"Caribbean\", \"EU\", \"Middle East\", \"Pacific\", \"Africa\", \"Asia\").",
+            "examples": [
+              "Caribbean"
+            ]
+          },
+          "max_processing_months": {
+            "type": "number",
+            "description": "Maximum acceptable processing time in MONTHS, compared against the lower bound of each programme's published range.",
+            "examples": [
+              6
+            ]
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of items to return. Responses can be large; use this to keep the answer small.",
+            "examples": [
+              10
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.mcp_list_programmes.get"
+    },
+    {
+      "name": "get_programme",
+      "title": "Get Programme",
+      "description": "Full detail for one programme by id (e.g. \"dominica-cbi\",\"greece-gv\"): routes, fees, processing, mobility, tax, path to citizenship, its Mirabello Index composite score + rank (mirabello_index), and the Mirabello programme page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Programme id as returned by list_programmes (e.g. \"dominica-cbi\", \"greece-gv\") or an unambiguous name (\"Dominica\", \"Portugal golden visa\"); an ambiguous name returns the candidates.",
+            "examples": [
+              "dominica-cbi",
+              "greece-gv"
+            ]
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "family",
+                "dependant_additions",
+                "renunciation",
+                "processing_stages",
+                "required_documents",
+                "nationality_naturalisation",
+                "biometric_enrolment",
+                "regulatory_status",
+                "all"
+              ]
+            },
+            "description": "Optional extra detail beyond the overview (routes, fees, processing, travel, tax, path to citizenship): family, dependant_additions, renunciation, processing_stages, required_documents, nationality_naturalisation, biometric_enrolment, regulatory_status, or all. Clients on a current MCP version get the overview by default; more_detail lists what else exists.",
+            "examples": [
+              [
+                "family"
+              ]
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "id": "dominica-cbi"
+      },
+      "key": "data.mcp_get_programme.get"
+    },
+    {
+      "name": "compare_programmes",
+      "title": "Compare Programmes",
+      "description": "Compare programmes side by side. Pass a + b (two programme ids) for the canonical versioned comparison artefact from the Mirabello Investment Migration Index: rank, composite, the dimension scores, per-dimension deltas, per-metric leads (a|b|tie) and the human compare page URL where one exists. Or pass ids (2-4) for the classic multi-column comparison of cost, processing, mobility, family inclusion, tax, path to citizenship. Use this, not several single-programme lookups, whenever the user wants two or more programmes compared; ids or names (\"Portugal golden visa\") both work.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "programme id (use with b) for the canonical two-programme artefact"
+          },
+          "b": {
+            "type": "string",
+            "description": "programme id (use with a)"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 4,
+            "description": "2-4 programme ids for the classic comparison"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.mcp_compare_programmes.get"
+    },
+    {
+      "name": "get_processing_times",
+      "title": "Get Processing Times",
+      "description": "Processing-time estimate for one programme (by id) or all programmes: the typical government processing range, the basis of the estimate and its source. Use when the user asks how long an application takes. Figures are indicative and vary with the case and the workload of the authority.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Programme id as returned by list_programmes (e.g. \"dominica-cbi\", \"greece-gv\") or an unambiguous name (\"Dominica\", \"Portugal golden visa\"); an ambiguous name returns the candidates.",
+            "examples": [
+              "dominica-cbi",
+              "greece-gv"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.mcp_get_processing_times.get"
+    },
+    {
+      "name": "estimate_total_cost",
+      "title": "Estimate Total Cost",
+      "description": "Estimate the total cost of a programme for a given family: investment + government & due-diligence fees + family add-ons. Indicative; excludes professional/property/legal fees.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "programme_id": {
+            "type": "string",
+            "description": "Programme id as returned by list_programmes (e.g. \"st-kitts-cbi\") or an unambiguous name (\"St Kitts\"); an ambiguous name returns the candidates.",
+            "examples": [
+              "st-kitts-cbi"
+            ]
+          },
+          "adults": {
+            "type": "number",
+            "description": "main + spouse/adult applicants (default 1)"
+          },
+          "children_16plus": {
+            "type": "number",
+            "description": "Number of dependent children aged 16 or over — usually priced higher than under-16s.",
+            "examples": [
+              1
+            ]
+          },
+          "children_under16": {
+            "type": "number",
+            "description": "Number of dependent children aged under 16 — priced separately by most Caribbean programmes.",
+            "examples": [
+              1
+            ]
+          },
+          "children_ages": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Optional exact ages of the children; when given, replaces children_16plus/children_under16 and applies the published age bands (e.g. Antigua due diligence 0-11, 12-17, 18+)."
+          }
+        },
+        "required": [
+          "programme_id"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "programme_id": "st-kitts-cbi"
+      },
+      "key": "data.mcp_estimate_total_cost.get"
+    },
+    {
+      "name": "recommend_programmes",
+      "title": "Recommend Programmes",
+      "description": "Recommend a ranked shortlist of programmes for a client profile (budget, family size, mobility priority, timeline, tax goal) with reasoning, including the fastest or best second passport by investment for a budget. Respects closed/paused programmes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "CBI",
+              "RBI"
+            ],
+            "description": "Programme family: \"CBI\" grants citizenship, \"RBI\" grants residence (golden visa). Omit for both.",
+            "examples": [
+              "CBI"
+            ]
+          },
+          "budget_max": {
+            "type": "number",
+            "description": "Maximum headline minimum investment the applicant will consider, in USD. Programmes with no fixed threshold are excluded from budget filtering.",
+            "examples": [
+              250000
+            ]
+          },
+          "family_size": {
+            "type": "number",
+            "description": "TOTAL number of people to be included, the main applicant INCLUDED (so a couple with two children is 4).",
+            "examples": [
+              4
+            ]
+          },
+          "mobility_priority": {
+            "type": "boolean",
+            "description": "True when visa-free travel is the applicant's main objective."
+          },
+          "timeline_max_months": {
+            "type": "number",
+            "description": "Maximum acceptable time to the outcome, in MONTHS.",
+            "examples": [
+              12
+            ]
+          },
+          "tax_goal": {
+            "type": "boolean",
+            "description": "True when the applicant's main objective is a tax outcome rather than mobility."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.mcp_recommend_programmes.get"
+    }
+  ]
+}

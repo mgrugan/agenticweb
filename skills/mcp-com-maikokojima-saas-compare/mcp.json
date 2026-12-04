@@ -1,0 +1,106 @@
+{
+  "name": "com.maikokojima/saas-compare",
+  "title": "SaaS Compare",
+  "description": "Sourced B2B SaaS pricing, free tiers and status. Compare tools and estimate monthly cost.",
+  "url": "https://saas-compare.maikokojima.com/mcp",
+  "tools": [
+    {
+      "name": "list_categories",
+      "title": "List categories",
+      "description": "Returns the SaaS categories covered, product counts, number of recent YC companies, and the usage inputs each category accepts for estimates. Call first if unsure what is covered. Current categories: kintai = Time & attendance (Japan); agent-observability = AI agent observability & evaluation; ai-coding = AI coding tools; agent-runtime = Agent runtime & sandboxes; llm-gateway = LLM gateways & inference routing; qa-testing = QA, testing & CI; incident-response = Incident response & production debugging; voice-agents = Voice AI agents; web-data = Web search & scraping APIs for agents; vector-db ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ja"
+            ],
+            "description": "Language of messages and labels (default en)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.saas_compare_list_categories.get"
+    },
+    {
+      "name": "search_products",
+      "title": "Search SaaS products",
+      "description": "Filter by category, keyword (product name, use case or tag, e.g. Cursor, sandbox, on-call), region, recent-YC vs established, free tier, and public pricing. Pass usage to compute a monthly estimate for each product and sort cheapest first; max_monthly_budget drops products over budget. Products without a computable price are kept at the end. An unknown category returns the list of covered categories.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category id or name (kintai, agent-observability, ai-coding, agent-runtime, llm-gateway, qa-testing, incident-response, voice-agents, web-data, vector-db, ai-support, meeting-notes, agent-auth, ai-sdr, gtm-data, conversation-intel, website-inbound, keihi, kaikei, kyuyo, denshi-keiyaku). Omit for all categories"
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Keywords for product name, use case or tags (space-separated, all must match)"
+          },
+          "region": {
+            "type": "string",
+            "description": "JP (Japan) or GLOBAL"
+          },
+          "segment": {
+            "type": "string",
+            "enum": [
+              "yc_recent",
+              "incumbent"
+            ],
+            "description": "yc_recent = Y Combinator companies from the last year; incumbent = established tools"
+          },
+          "yc_batch": {
+            "type": "string",
+            "description": "YC batch, e.g. S26, W26, F26"
+          },
+          "need_free_tier": {
+            "type": "boolean",
+            "description": "Only products with a free plan, free tier or free credit"
+          },
+          "only_public_price": {
+            "type": "boolean",
+            "description": "Only products with public pricing"
+          },
+          "exclude_inactive": {
+            "type": "boolean",
+            "description": "Exclude products that are shutting down"
+          },
+          "usage": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Usage level (requires category). Inputs per category: kintai: employees / agent-observability: monthly_events, seats / ai-coding: seats / agent-runtime: vm_hours, browser_hours, agent_steps, seats / llm-gateway: inference_spend_usd, monthly_requests / qa-testing: seats / incident-response: seats, services / voice-agents: voice_minutes / web-data: monthly_requests / vector-db: storage_gb / ai-support: resolutions, seats / meeting-notes: seats / agent-auth: monthly_tool_calls, monthly_active_users / ai-sdr: seats, monthly_prospects / gtm-data: monthly_credits, seats / conversation-intel: seats / website-inbound: identified_visitors, seats / keihi: users / kaikei: users / kyuyo: employees / denshi-keiyaku: monthly_sends, users"
+          },
+          "max_monthly_budget": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Monthly budget cap in the category's currency (use with usage)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Max results (default 30)"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ja"
+            ],
+            "description": "Language of messages and labels (default en)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.saas_compare_search_products.search"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# MenFem
+
+AI infrastructure and markets, with our own money in: calls, company research, compute data.
+
+Hosted MCP server `https://menfem.com/mcp`, listed in the official MCP registry as `com.menfem/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search articles** (`data.mcp_findarticles.search`): Search MenFem's published articles by title and excerpt. Returns up to 20 matches with slug, title, excerpt, and publish date.
+- **Check a claim against the record** (`data.mcp_checkclaim.get`): Search The Primary Record — MenFem's ledger of market-moving claims graded against companies' own primary documents. Returns each claim's sourcing grade (anonymous/named/official-filing), what the company's attested filing says, and whether it was CONFIRMED, DENIED, PARTIAL, or is still OPEN. Use to answer 'was that report ever confirmed?' or 'what does the filing actually say?'.
+- **Recent market calls** (`data.mcp_getrecentmarketcalls.get`): List MenFem's most recently published market calls — on-the-record predictions with entry prices and time horizons. A row is a summary by default, without the thesis; pass detail: "full" for the thesis. It pages: total is every open call, and nextOffset, when it is not null, is the offset of the next page.
+- **Model list prices (dated)** (`data.mcp_gettokenprices.get`): Per-model LLM inference list prices — a DATED, HAND-READ price table, not a live index. The swept Token Price Index was retired on 2026-08-19; what this returns is the constant that replaced it, stamped with the date it was read (see the `observedAt` on the response and on every row). Treat a row as a historical observation, not a current quote, and re-check the provider before quoting a price. Returns one row per model (input/output $ per Mtok, cached-input price, context window), filterable by capability tier, access (open-weight vs closed-API), and provider. Fully open — no auth or scope re
+- **Open vs closed price spreads** (`data.mcp_getpricespreads.get`): Open-vs-closed price spreads — per capability tier, the cheapest open-weight vs closed-API model price and the resulting cost multiple, computed across three workload profiles (general/agentic/reasoning, weighted by input:output ratio). Derived from the same DATED, HAND-READ price table as getTokenPrices: the swept Token Price Index was retired on 2026-08-19, so the response `observedAt` is when the underlying prices were read, not now. Fully open — no auth or scope required.

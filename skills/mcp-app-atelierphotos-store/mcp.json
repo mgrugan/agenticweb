@@ -1,0 +1,110 @@
+{
+  "name": "app.atelierphotos/store",
+  "title": "Atelier",
+  "description": "Search and license original photographs for personal or commercial use, as screen and print files.",
+  "url": "https://store.atelierphotos.app/api/mcp",
+  "tools": [
+    {
+      "name": "search_images",
+      "title": "Search the image catalogue",
+      "description": "Find images for sale by description, mood, colour or subject — a plain description of the feeling or scene works as well as a keyword, so pass what the person actually said. Give target_width and target_height when the image is destined for a specific screen — results are then ranked by how close each frame is to that shape, and frames whose shape is badly wrong for it (a landscape frame for a phone) are left out. Images are sold as the photographer framed them, never cropped. Returns a preview of each image. Use get_image for one listing you already have the id of; use list_collections to bro",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Free text: subject, mood, colour, setting.",
+            "type": "string"
+          },
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "landscape",
+              "portrait",
+              "square"
+            ]
+          },
+          "target_width": {
+            "description": "Destination width in pixels, e.g. 1290 for an iPhone. Give both or neither.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "target_height": {
+            "description": "Destination height in pixels, e.g. 2796. Give both or neither.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "collection_id": {
+            "description": "Restrict to one collection from list_collections.",
+            "type": "string"
+          },
+          "licence": {
+            "description": "\"commercial\" for only the images that can be licensed for business use. Every image has the personal license.",
+            "type": "string",
+            "enum": [
+              "personal",
+              "commercial"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "cursor": {
+            "description": "next_cursor from the previous page, unchanged, with the same query and filters. Cannot be combined with target_width/target_height.",
+            "type": "string"
+          },
+          "include_previews": {
+            "description": "Set false for metadata only, which is much cheaper.",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.store_search_images.search"
+    },
+    {
+      "name": "list_collections",
+      "title": "List collections",
+      "description": "The collections available in the store, with how many images are in each. Use for browsing when there is no particular search in mind; prefer search_images when the person has described what they want.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.store_list_collections.get"
+    },
+    {
+      "name": "get_licence",
+      "title": "Read the license",
+      "description": "The full terms an image is sold under: what the buyer may and may not do with it. Read this before recommending a purchase, and whenever the person asks what they are allowed to do with an image. \"personal\" (the default) is what credits and a card one-off buy; \"commercial\" is the business licence, sold by card where price.commercial is offered.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "code": {
+            "description": "One of: personal, commercial. Omit for personal.",
+            "type": "string"
+          },
+          "version": {
+            "description": "Omit for the terms currently on offer. Pass a version to read what was sold earlier.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.store_get_licence.get"
+    }
+  ]
+}

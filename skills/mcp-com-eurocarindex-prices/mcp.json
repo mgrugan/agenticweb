@@ -1,0 +1,317 @@
+{
+  "name": "com.eurocarindex/prices",
+  "title": "EuroCarIndex",
+  "description": "Used-car asking prices, price history and import costs across eight European markets.",
+  "url": "https://eurocarindex.com/mcp",
+  "tools": [
+    {
+      "name": "get_generation_prices",
+      "title": "Prices by model generation (incl. classics)",
+      "description": "Dealer asking prices of specific model generations (e.g. BMW M3 E46, Porsche 911 997, VW Golf Mk7), with splits by registration year, mileage band and country. Filter by make, model or a free-text query.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "make": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "query": {
+            "description": "e.g. \"E46\", \"997 carrera\", \"golf gti mk5\"",
+            "type": "string",
+            "maxLength": 80
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "lang": {
+            "description": "Language of the returned page URLs (default en)",
+            "type": "string",
+            "enum": [
+              "en",
+              "pt",
+              "es",
+              "nl",
+              "fr",
+              "de",
+              "it"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.prices_get_generation_prices.get"
+    },
+    {
+      "name": "list_makes",
+      "title": "List car makes",
+      "description": "Every car make EuroCarIndex publishes used-car prices for, with the number of models and adverts and the markets covered. Optional filter by name.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "Filter by name (fuzzy)",
+            "type": "string",
+            "maxLength": 60
+          },
+          "lang": {
+            "description": "Language of the returned page URLs (default en)",
+            "type": "string",
+            "enum": [
+              "en",
+              "pt",
+              "es",
+              "nl",
+              "fr",
+              "de",
+              "it"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.prices_list_makes.get"
+    },
+    {
+      "name": "get_country_market",
+      "title": "Used-car market of a country",
+      "description": "One country's used-car market: median asking price and spread of all cars on sale, the price distribution, splits by fuel, body, gearbox and mileage, the most listed models, the weekly change of asking prices of cars still for sale, the price-cut share and the fuel mix.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "AT",
+              "BE",
+              "DE",
+              "ES",
+              "FR",
+              "IT",
+              "NL",
+              "PT"
+            ],
+            "description": "ISO code of one of the eight markets: AT, BE, DE, ES, FR, IT, NL, PT"
+          },
+          "lang": {
+            "description": "Language of the returned page URLs (default en)",
+            "type": "string",
+            "enum": [
+              "en",
+              "pt",
+              "es",
+              "nl",
+              "fr",
+              "de",
+              "it"
+            ]
+          }
+        },
+        "required": [
+          "country"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "AT"
+      },
+      "key": "shopping.prices_get_country_market.get"
+    },
+    {
+      "name": "find_cars_by_budget",
+      "title": "Find used cars by budget",
+      "description": "Models whose median asking price in a country is within a budget, optionally of one body type, cheapest first (firm samples only); with electric = true, each electric model's newest registration year whose median fits the budget (at least 10 cars), newest first.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "AT",
+              "BE",
+              "DE",
+              "ES",
+              "FR",
+              "IT",
+              "NL",
+              "PT"
+            ],
+            "description": "ISO code of one of the eight markets: AT, BE, DE, ES, FR, IT, NL, PT"
+          },
+          "max_price_eur": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 1000000
+          },
+          "min_price_eur": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "body": {
+            "type": "string",
+            "enum": [
+              "city",
+              "hatch",
+              "sedan",
+              "estate",
+              "suv",
+              "mpv",
+              "coupe",
+              "convertible"
+            ]
+          },
+          "electric": {
+            "description": "Electric cars only (newest registration year that fits the budget)",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 25,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "offset": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "lang": {
+            "description": "Language of the returned page URLs (default en)",
+            "type": "string",
+            "enum": [
+              "en",
+              "pt",
+              "es",
+              "nl",
+              "fr",
+              "de",
+              "it"
+            ]
+          }
+        },
+        "required": [
+          "country",
+          "max_price_eur"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "AT",
+        "max_price_eur": 1000,
+        "limit": 3
+      },
+      "key": "shopping.prices_find_cars_by_budget.search"
+    },
+    {
+      "name": "get_market_rankings",
+      "title": "Market rankings",
+      "description": "The site's ranking tables: depreciation_slowest / depreciation_fastest (yearly value change from age 3 to 4), price_cuts (highest share of cars with a price cut, per market).",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "ranking": {
+            "type": "string",
+            "enum": [
+              "depreciation_slowest",
+              "depreciation_fastest",
+              "price_cuts"
+            ]
+          },
+          "country": {
+            "description": "price_cuts: market (default EU)",
+            "type": "string",
+            "enum": [
+              "AT",
+              "BE",
+              "DE",
+              "ES",
+              "FR",
+              "IT",
+              "NL",
+              "PT",
+              "EU"
+            ]
+          },
+          "limit": {
+            "default": 25,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "lang": {
+            "description": "Language of the returned page URLs (default en)",
+            "type": "string",
+            "enum": [
+              "en",
+              "pt",
+              "es",
+              "nl",
+              "fr",
+              "de",
+              "it"
+            ]
+          }
+        },
+        "required": [
+          "ranking"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "ranking": "depreciation_slowest",
+        "limit": 3
+      },
+      "key": "shopping.prices_get_market_rankings.get"
+    },
+    {
+      "name": "get_market_insights",
+      "title": "Market insights across Europe",
+      "description": "The weekly market figures behind the news pages: price-cut share by country, the same-car asking-price index across models, how many models each country is cheapest for, value retention by fuel (last year's cars vs four years older), the fuel mix and the one- and two-week change of asking prices of cars still for sale.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "lang": {
+            "description": "Language of the returned page URLs (default en)",
+            "type": "string",
+            "enum": [
+              "en",
+              "pt",
+              "es",
+              "nl",
+              "fr",
+              "de",
+              "it"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.prices_get_market_insights.get"
+    }
+  ]
+}

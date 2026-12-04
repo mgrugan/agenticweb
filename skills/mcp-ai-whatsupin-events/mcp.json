@@ -1,0 +1,265 @@
+{
+  "name": "ai.whatsupin/events",
+  "title": "What's Up In: local events",
+  "description": "Read-only search of upcoming local events worldwide: music, comedy, AI/tech, arts, food, sports.",
+  "url": "https://whatsupin.ai/mcp",
+  "tools": [
+    {
+      "name": "search_events",
+      "title": "Search events in one city",
+      "description": "Search every upcoming event in one What's Up In city by words, dates, price, topic or place: music, dance, AI/tech, arts, comedy, food, sports, classes, volunteering, street fairs. Use it whenever the question has search words, a date range (\"this weekend\": from/to), free-only, a town or an area; for a day-by-day overview of the next few days with no search words use list_upcoming, and for an artist, festival or conference in several cities use search_across_cities. Words in `query` match the title, venue, performers, organizer or tags at the start of a word, singular or plural, with common sy",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "city"
+        ],
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "Which city (name or slug): Boston, Chicago, Los Angeles, Milwaukee, Orange County, Sacramento, San Diego, San Francisco, Seattle, Atlanta, Austin, Baltimore, Berlin, Buffalo, Cancún, Charlotte, Cincinnati, Cleveland, Colorado Springs & Pueblo, Columbus, Dallas-Fort Worth, DC, Denver, Detroit, Dubai, Grand Rapids, Harrisburg, Hartford, Honolulu, Houston, Indianapolis, Inland Empire, Jacksonville, Kansas City, Las Vegas, London, Melbourne, Mexico City, Miami, Minneapolis-St. Paul, Montreal, Nashville, New Orleans, New York, Oklahoma City, Omaha, Orlando, Paris, Philadelphia, Phoenix, Pittsburgh, Portland, Providence, Raleigh, Richmond, Rochester, Salt Lake City, San Antonio, Savannah, St. Louis, Stockton, Modesto & Merced, Sydney, Tampa, Tokyo, Toronto, Vancouver. list_cities has the full list."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free text, e.g. 'salsa', 'hackathon', 'street fair', an artist or venue. Alternatives: 'salsa | bachata'; a phrase: quotes. A neighborhood or town after 'in'/'near' becomes the place filter."
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "all",
+              "any",
+              "semantic"
+            ],
+            "description": "all (default): every word must match; any: at least one word or |-separated phrase does; semantic: match query meaning when the selected city has semantic search enabled. Requires query; an unsupported city returns a clear error without changing modes."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "dance",
+              "dating",
+              "entertainment",
+              "exercise",
+              "music",
+              "volunteer"
+            ],
+            "description": "Scored category"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "arts",
+              "books",
+              "civic",
+              "classes",
+              "comedy",
+              "community",
+              "conferences",
+              "culture",
+              "faith",
+              "family",
+              "film",
+              "food_drink",
+              "games",
+              "markets",
+              "networking",
+              "nightlife",
+              "nonprofit",
+              "outdoors",
+              "science",
+              "sports",
+              "startup",
+              "talks",
+              "theater",
+              "wellness",
+              "wine",
+              "business",
+              "ai",
+              "tech",
+              "service_orgs"
+            ],
+            "description": "Topic, e.g. comedy, film, food_drink, sports, talks, classes, markets, outdoors"
+          },
+          "from": {
+            "type": "string",
+            "description": "Earliest date, YYYY-MM-DD (default: today)"
+          },
+          "to": {
+            "type": "string",
+            "description": "Latest date, YYYY-MM-DD (default: none)"
+          },
+          "town": {
+            "type": "string",
+            "description": "Only events in this town or city within the metro, e.g. 'Oakland', 'Pasadena' (case-insensitive)"
+          },
+          "neighborhood": {
+            "type": "string",
+            "description": "Only events in this neighborhood or town of the city, e.g. 'Capitol Hill', 'Silver Lake', 'Cambridge'. Events whose venue isn't mapped can't be placed and are left out (place.unplaced_events counts them)."
+          },
+          "near": {
+            "type": "string",
+            "description": "Events within radius_km of a place in the city: a neighborhood, a town, a venue name, or \"lat,lon\". Results get distance_km, nearest first within each day."
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "Distance for near (default 1.5, max 50), or how far neighborhood reaches past its boundary (default 0)"
+          },
+          "free": {
+            "type": "boolean",
+            "description": "Only free events"
+          },
+          "changed_since": {
+            "type": "string",
+            "description": "Only events added or changed (title, date or time, venue, link, price, sold out, status) at or after this moment: YYYY-MM-DD (the city's local date) or an ISO date-time. To follow up later, pass the previous result's changes.synced_at; changes.removed then lists events taken down since."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Max results (default 25)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "limit": 3
+      },
+      "key": "media.events_search_events.search"
+    },
+    {
+      "name": "list_upcoming",
+      "title": "List upcoming events in one city",
+      "description": "Browse the next N days of events in one What's Up In city, day by day, with no search words. `by_day` counts every match per date, and when more events match than `limit` the rows are spread evenly across the days, so each day is represented. Use it for overviews like \"what's happening in <city> this week\"; for search words, free-only, a town or exact from/to dates use search_events, and for one event's details get_event. Optional filters: one category or topic, and a place: `neighborhood` keeps events inside a named area (radius_km widens it past the boundary), `near` ranks events by distance",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "city"
+        ],
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "Which city (name or slug): Boston, Chicago, Los Angeles, Milwaukee, Orange County, Sacramento, San Diego, San Francisco, Seattle, Atlanta, Austin, Baltimore, Berlin, Buffalo, Cancún, Charlotte, Cincinnati, Cleveland, Colorado Springs & Pueblo, Columbus, Dallas-Fort Worth, DC, Denver, Detroit, Dubai, Grand Rapids, Harrisburg, Hartford, Honolulu, Houston, Indianapolis, Inland Empire, Jacksonville, Kansas City, Las Vegas, London, Melbourne, Mexico City, Miami, Minneapolis-St. Paul, Montreal, Nashville, New Orleans, New York, Oklahoma City, Omaha, Orlando, Paris, Philadelphia, Phoenix, Pittsburgh, Portland, Providence, Raleigh, Richmond, Rochester, Salt Lake City, San Antonio, Savannah, St. Louis, Stockton, Modesto & Merced, Sydney, Tampa, Tokyo, Toronto, Vancouver. list_cities has the full list."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Window in days (default 7)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Max rows (default 50)"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "dance",
+              "dating",
+              "entertainment",
+              "exercise",
+              "music",
+              "volunteer"
+            ]
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "arts",
+              "books",
+              "civic",
+              "classes",
+              "comedy",
+              "community",
+              "conferences",
+              "culture",
+              "faith",
+              "family",
+              "film",
+              "food_drink",
+              "games",
+              "markets",
+              "networking",
+              "nightlife",
+              "nonprofit",
+              "outdoors",
+              "science",
+              "sports",
+              "startup",
+              "talks",
+              "theater",
+              "wellness",
+              "wine",
+              "business",
+              "ai",
+              "tech",
+              "service_orgs"
+            ]
+          },
+          "neighborhood": {
+            "type": "string",
+            "description": "Only events in this neighborhood or town of the city, e.g. 'Capitol Hill', 'Silver Lake', 'Cambridge'. Events whose venue isn't mapped can't be placed and are left out (place.unplaced_events counts them)."
+          },
+          "near": {
+            "type": "string",
+            "description": "Events within radius_km of a place in the city: a neighborhood, a town, a venue name, or \"lat,lon\". Results get distance_km, nearest first within each day."
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "Distance for near (default 1.5, max 50), or how far neighborhood reaches past its boundary (default 0)"
+          },
+          "changed_since": {
+            "type": "string",
+            "description": "Only events added or changed (title, date or time, venue, link, price, sold out, status) at or after this moment: YYYY-MM-DD (the city's local date) or an ISO date-time. To follow up later, pass the previous result's changes.synced_at; changes.removed then lists events taken down since."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "limit": 3
+      },
+      "key": "media.events_list_upcoming.get"
+    },
+    {
+      "name": "list_cities",
+      "title": "List cities",
+      "description": "List every city What's Up In covers, with its site, its own MCP endpoint, its status (live or beta) and how many travel-worthy events it indexes now. Call it to find valid `city` values for search_events, list_upcoming, get_event and get_city, or names for search_across_cities' `cities`; for one city's neighborhoods, topics and event counts use get_city. Takes no arguments; the list changes only when a city launches. No sign-in; each client gets 30 calls a minute and 2,500 event rows an hour.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.events_list_cities.get"
+    },
+    {
+      "name": "get_city",
+      "title": "Get one city's coverage",
+      "description": "Optional coverage/filter-vocabulary lookup; search_events works directly. Get what one What's Up In city covers: how many upcoming events it lists and for which dates, when its data was last published, how many sources feed it, and upcoming events per category, topic, neighborhood and town. Use it when coverage or an unfamiliar filter value is the question; it returns counts only, no events (use search_events or list_upcoming for those, list_cities for every city at once). No sign-in; each client gets 30 calls a minute and 2,500 event rows an hour.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "city"
+        ],
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "Which city (name or slug): Boston, Chicago, Los Angeles, Milwaukee, Orange County, Sacramento, San Diego, San Francisco, Seattle, Atlanta, Austin, Baltimore, Berlin, Buffalo, Cancún, Charlotte, Cincinnati, Cleveland, Colorado Springs & Pueblo, Columbus, Dallas-Fort Worth, DC, Denver, Detroit, Dubai, Grand Rapids, Harrisburg, Hartford, Honolulu, Houston, Indianapolis, Inland Empire, Jacksonville, Kansas City, Las Vegas, London, Melbourne, Mexico City, Miami, Minneapolis-St. Paul, Montreal, Nashville, New Orleans, New York, Oklahoma City, Omaha, Orlando, Paris, Philadelphia, Phoenix, Pittsburgh, Portland, Providence, Raleigh, Richmond, Rochester, Salt Lake City, San Antonio, Savannah, St. Louis, Stockton, Modesto & Merced, Sydney, Tampa, Tokyo, Toronto, Vancouver. list_cities has the full list."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London"
+      },
+      "key": "media.events_get_city.get"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "name": "ai.whatareyoubuilding/wayb",
+  "title": "WhatAreYouBuilding.AI",
+  "description": "Search indie products and their builders by category, country and funding stage. No key to read.",
+  "url": "https://whatareyoubuilding.ai/api/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Search products",
+      "description": "Search the directory of builder products. Filter by free text, region, category, funding stage, whether the builder is actively raising, and what they are open to. Returns the matching products with their builder attribution and engagement stats. Call this whenever someone wants to find products or the people behind them by any of those axes — \"who is building fintech in Nigeria\", \"indie AI tools whose founders are raising\", \"what has this person shipped\". It is the right tool for deal sourcing and scouting: raising_status and open_to together answer \"who wants to hear from an investor\", and r",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text matched against product name, one-liner, builder name, category, region and city. Every word must match."
+          },
+          "region": {
+            "type": "string",
+            "description": "Country name, e.g. \"Israel\", \"United States\", \"Nigeria\". Case-insensitive. Omit for all regions."
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category, e.g. \"AI\", \"Fintech\", \"Dev Tools\". Call list_filters for the full list. A listing may carry up to three, and this matches any of them."
+          },
+          "funding_stage": {
+            "type": "string",
+            "enum": [
+              "bootstrapped",
+              "pre-seed",
+              "seed",
+              "series-a",
+              "undisclosed"
+            ],
+            "description": "Funding stage of the product. \"undisclosed\" means the builder chose not to state a stage; it is not a stage between or below the others, and it does not imply bootstrapped."
+          },
+          "raising_status": {
+            "type": "string",
+            "enum": [
+              "raising",
+              "not_raising",
+              "undisclosed"
+            ],
+            "description": "Whether the builder is raising, as three distinct answers. \"raising\" = they said yes. \"not_raising\" = they said no. \"undisclosed\" = they declined to say, which is NOT the same as no and must never be reported as no. Independent of funding_stage. Prefer this over actively_raising."
+          },
+          "actively_raising": {
+            "type": "boolean",
+            "description": "Two-value shorthand for raising_status: true is \"raising\", false is \"not_raising\". Neither value returns builders who declined to disclose; ask for raising_status=\"undisclosed\" to see those. raising_status wins if both are sent."
+          },
+          "open_to": {
+            "type": "string",
+            "enum": [
+              "investment",
+              "advisors",
+              "beta-users",
+              "co-founders",
+              "partnerships",
+              "hiring"
+            ],
+            "description": "Return only products open to this kind of contact."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "recent",
+              "raising_first",
+              "most_clicked",
+              "most_seen",
+              "most_backed"
+            ],
+            "description": "Result ordering. Defaults to recent."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results, 1-100. Defaults to 25."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Results to skip, for paging."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.wayb_search_products.search"
+    },
+    {
+      "name": "search_communities",
+      "title": "Search communities",
+      "description": "Search builder communities — the Slack workspaces, WhatsApp groups and meetups that independent builders actually gather in — by free text, region, topic and platform. Each result carries a real join link. Call this when someone wants to reach a scene rather than a person: where founders in a given country talk to each other, which group covers a topic, where to go to meet builders in a region. Do not call it to find products or their builders — that is search_products. Communities and products are separate records; a community is a group of people, not something someone shipped. Member counts",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text matched against name and one-liner."
+          },
+          "region": {
+            "type": "string",
+            "description": "Country name, e.g. \"Israel\", \"United States\", \"Nigeria\". Case-insensitive. Omit for all regions."
+          },
+          "category": {
+            "type": "string",
+            "description": "Topic, e.g. \"AI\", \"Fintech\", or \"General\"."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "slack",
+              "whatsapp",
+              "meetup",
+              "facebook",
+              "luma",
+              "email",
+              "other"
+            ],
+            "description": "Where the community lives."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results, 1-100."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Results to skip, for paging."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.wayb_search_communities.search"
+    },
+    {
+      "name": "get_leaderboard",
+      "title": "Get the engagement leaderboard",
+      "description": "Rank products by engagement on the directory — upvotes, outbound clicks, impressions, shares or verified backlinks — optionally narrowed to one region or category to get a sub-league. Call this for any question about relative standing: what is getting attention, what is doing well in a country or category, what to look at first in an unfamiliar segment. Two orderings, and they answer different questions. sort=score (the default) ranks on the lifetime counter and answers \"what is biggest\" — it is stable, and a listing collecting clicks for six months outranks one that arrived on Tuesday. sort=m",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "upvotes",
+              "clicks",
+              "impressions",
+              "shares",
+              "backlinks"
+            ],
+            "description": "Ranking axis for sort=score. Defaults to clicks. upvotes is the only axis a person chooses rather than one measured from browsing — one vote per person per listing per week, so it ranks distinct backers. backlinks ranks on referred visits arriving through a crawler-verified link on the builder's own site. Ignored when sort is movers, which is always clicks gained in the week."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "score",
+              "movers"
+            ],
+            "description": "score ranks on the lifetime counter (default). movers ranks on clicks gained during the last completed week — use it for what is rising rather than what is biggest."
+          },
+          "region": {
+            "type": "string",
+            "description": "Country name, e.g. \"Israel\", \"United States\", \"Nigeria\". Case-insensitive. Omit for all regions."
+          },
+          "category": {
+            "type": "string",
+            "description": "Narrow to one category."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many ranks to return. Defaults to 10."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.wayb_get_leaderboard.get"
+    },
+    {
+      "name": "list_filters",
+      "title": "List available filters",
+      "description": "List every region, category, funding stage and platform that currently has listings, with counts. Call this before the first search of a conversation, and whenever a filter value is in doubt. The vocabularies are closed and curated — a region or category that is not on this list matches nothing, and an empty result from a guessed filter is indistinguishable from a genuinely empty directory. The counts are also the fastest way to see the shape of the directory: which markets are represented, where the listings actually are, and which filters are worth offering someone. Takes no arguments and is",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.wayb_list_filters.get"
+    },
+    {
+      "name": "search",
+      "title": "Search the directory",
+      "description": "Search across both products and communities at once, returning lightweight results — id, title, url — for retrieval with fetch. Call this when you do not know which collection the answer lives in, or when you are a deep-research client that expects the conventional search/fetch pair. It is deliberately thin: it is the discovery half, and fetch is the other half. Do not call it when you already know you want products or communities specifically — search_products and search_communities take real filters (region, category, funding stage, raising status, platform) and return structured fields inst",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to look for."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.wayb_search.search"
+    }
+  ]
+}

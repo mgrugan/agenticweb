@@ -1,0 +1,101 @@
+{
+  "name": "com.fairsqft/dubai-property",
+  "title": "FairSqft Dubai Property Facts",
+  "description": "Dubai home prices, rents, comparables and forecasts from Dubai Land Department open data.",
+  "url": "https://fairsqft.com/mcp",
+  "tools": [
+    {
+      "name": "list_areas",
+      "title": "List covered Dubai areas",
+      "description": "Dubai areas covered, with data freshness and coverage level.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional: part of the area name, e.g. \"marina\"."
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "full",
+              "partial",
+              "abstain"
+            ],
+            "description": "Optional filter."
+          },
+          "property_type": {
+            "type": "string",
+            "enum": [
+              "apartment",
+              "villa",
+              "townhouse"
+            ],
+            "description": "Optional filter."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Optional: at most this many areas (busiest first)."
+          },
+          "detail": {
+            "type": "boolean",
+            "description": "Optional: add rent, off-plan, segment and building counts per area."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.dubai_property_list_areas.get"
+    },
+    {
+      "name": "resolve_entity",
+      "title": "Find the DLD area, project or building",
+      "description": "Turns a name as people say it (\"Marina Gate 2\", \"JVC\", \"Elite Residence\") into the DLD area, project or building, with candidates and a confidence score. Abstains when no candidate is clearly ahead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "The name to look up, as the user said it."
+          },
+          "area": {
+            "type": "string",
+            "description": "Optional: only look inside this area. Area name or slug: any of the Dubai areas from list_areas, e.g. \"Dubai Marina\", \"jumeirah-village-circle\", \"JVC\" or \"Jumeirah Park\"."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "any",
+              "area",
+              "project",
+              "building"
+            ],
+            "default": "any",
+            "description": "Optional: area, project, building or any."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "Optional: at most this many candidates."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "data.dubai_property_resolve_entity.get"
+    }
+  ]
+}

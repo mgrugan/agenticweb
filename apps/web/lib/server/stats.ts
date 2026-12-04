@@ -112,7 +112,7 @@ async function json<T>(path: string): Promise<T> {
 
 async function allActiveActions(): Promise<ActionDTO[]> {
   const out: ActionDTO[] = [];
-  for (let offset = 0; offset < 5000; offset += 200) {
+  for (let offset = 0; offset < 30_000; offset += 200) {
     const page = await json<{ items: ActionDTO[]; total: number }>(`/v1/actions?status=active&limit=200&offset=${offset}`);
     out.push(...page.items);
     if (page.items.length < 200 || out.length >= page.total) break;
@@ -155,7 +155,8 @@ async function buildStats(): Promise<PublicStats> {
     // One entry per website: a site that publishes its API description twice (e.g. JSON and YAML) is merged.
     const id = name.toLowerCase();
     const site = bySite.get(id) ?? { slug: a.serviceSlug, name, category: a.category, homepage: meta?.homepage ?? null, actions: [] };
-    if (!site.actions.some((x) => x.name === a.name)) site.actions.push({ key: a.key, name: a.name, description: a.description });
+    // Descriptions are clipped: this snapshot is sent to every visitor, and the library has thousands of actions.
+    if (!site.actions.some((x) => x.name === a.name)) site.actions.push({ key: a.key, name: a.name, description: a.description.length > 140 ? `${a.description.slice(0, 139).trimEnd()}…` : a.description });
     bySite.set(id, site);
   }
   const sites = [...bySite.values()].sort((x, y) => x.name.localeCompare(y.name));

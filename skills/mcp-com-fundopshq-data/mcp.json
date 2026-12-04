@@ -1,0 +1,267 @@
+{
+  "name": "com.fundopshq/data",
+  "title": "FundOpsHQ Data",
+  "description": "Free private-markets data: fund closes, firm pages, LP allocations, deals, events. Cited. CC BY 4.0.",
+  "url": "https://fundopshq.com/mcp",
+  "tools": [
+    {
+      "name": "search_fund_closes",
+      "title": "Search private fund closes",
+      "description": "Search FundOpsHQ's table of private fund closes (first, interim and final) reported in the news. Filter by asset class, date range, minimum size in USD millions, firm or fund name words, and stage. Returns up to 50 rows, newest first (or largest first with sort=\"size\"), each with firm, fund, size, stage, date, the source report and the FundOpsHQ story URL.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "asset_class": {
+            "description": "Asset class: PE (private equity), VC (venture and growth), credit, real_estate, infrastructure, secondaries, gp_stakes.",
+            "type": "string",
+            "enum": [
+              "PE",
+              "VC",
+              "credit",
+              "real_estate",
+              "infrastructure",
+              "secondaries",
+              "gp_stakes"
+            ]
+          },
+          "date_from": {
+            "description": "Earliest report date, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "date_to": {
+            "description": "Latest report date, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "min_size_usd_m": {
+            "description": "Smallest fund size to include, in USD millions (1000 = $1B). Rows with no stated size are left out when this is set.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "firm": {
+            "description": "Words from the firm or fund name, e.g. \"Ares\" or \"KKR Asia\".",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "stage": {
+            "description": "final, first or interim close.",
+            "type": "string",
+            "enum": [
+              "final",
+              "first",
+              "interim"
+            ]
+          },
+          "sort": {
+            "description": "date (newest first, default) or size (largest first).",
+            "type": "string",
+            "enum": [
+              "date",
+              "size"
+            ]
+          },
+          "limit": {
+            "description": "How many rows to return, 1 to 50 (default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.data_search_fund_closes.search"
+    },
+    {
+      "name": "latest_fund_closes",
+      "title": "Latest private fund closes",
+      "description": "The newest private fund closes FundOpsHQ has reported, newest first, optionally for one asset class. Up to 50 rows with firm, fund, size, stage, date, source and FundOpsHQ URL.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "asset_class": {
+            "description": "Asset class: PE (private equity), VC (venture and growth), credit, real_estate, infrastructure, secondaries, gp_stakes.",
+            "type": "string",
+            "enum": [
+              "PE",
+              "VC",
+              "credit",
+              "real_estate",
+              "infrastructure",
+              "secondaries",
+              "gp_stakes"
+            ]
+          },
+          "limit": {
+            "description": "How many rows to return, 1 to 50 (default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.data_latest_fund_closes.get"
+    },
+    {
+      "name": "upcoming_events",
+      "title": "Upcoming private markets events",
+      "description": "Upcoming private markets conferences, forums and networking events in North America from the FundOpsHQ events calendar (in person and hybrid; every date checked at the organizer), soonest first. Filter by city, topic and date window. Returns up to 50 events with dates, place, organizer, cost where checked, the organizer's page and the FundOpsHQ event page.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "description": "City (or US state / Canadian province), e.g. \"New York\", \"Chicago\", \"Toronto\".",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "topic": {
+            "description": "Topic: compliance_regulatory, fund_finance, accounting_tax, technology_ai, fundraising_ir, legal, esg, talent.",
+            "type": "string",
+            "enum": [
+              "compliance_regulatory",
+              "fund_finance",
+              "accounting_tax",
+              "technology_ai",
+              "fundraising_ir",
+              "legal",
+              "esg",
+              "talent"
+            ]
+          },
+          "date_from": {
+            "description": "Events running on or after this date, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "date_to": {
+            "description": "Events starting on or before this date, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "limit": {
+            "description": "How many rows to return, 1 to 50 (default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.data_upcoming_events.get"
+    },
+    {
+      "name": "search_firms",
+      "title": "Search firms and LPs",
+      "description": "Find a manager in FundOpsHQ's fund table by name (matches anywhere in the name: \"ares\" finds Ares Management first), with how many close rows FundOpsHQ holds for it and its latest close, plus any US public pension plan in LP Allocations that matches. Up to 50 firms, each with its FundOpsHQ page.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Words from the firm's or plan's name, e.g. \"Blackstone\" or \"CalPERS\"."
+          },
+          "limit": {
+            "description": "How many rows to return, 1 to 50 (default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "data.data_search_firms.search"
+    },
+    {
+      "name": "this_week",
+      "title": "New in the data this week",
+      "description": "The rows FundOpsHQ's tables gained since Monday (New York time), all types mixed by date: fund closes, LP allocation changes, Heard on items, with counts per type and a FundOpsHQ link per row.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "How many rows to return, 1 to 50 (default 20).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.data_this_week.get"
+    },
+    {
+      "name": "data_changes",
+      "title": "The data change log",
+      "description": "FundOpsHQ's public change log for the last 30 days: rows added, updated (LP allocations), corrected, removed and verified against their source, each with the reason and the source, newest first; plus the \"time to row\" (median days from a report's publication to its row) and counts. Filter by kind, table and date.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "added, updated, corrected, removed or verified.",
+            "type": "string",
+            "enum": [
+              "added",
+              "updated",
+              "corrected",
+              "removed",
+              "verified"
+            ]
+          },
+          "table": {
+            "description": "A table: \"Fund closes\", \"LP allocations\", \"Deals\", \"People moves\", \"News\".",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40
+          },
+          "date_from": {
+            "description": "Changes on or after this date, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "limit": {
+            "description": "How many rows to return, 1 to 50 (default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.data_data_changes.get"
+    }
+  ]
+}

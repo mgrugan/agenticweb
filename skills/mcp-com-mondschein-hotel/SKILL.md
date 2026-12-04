@@ -1,0 +1,14 @@
+# Hotel Mondschein, Stuben am Arlberg
+
+Ski hotel, chalet and motel in Stuben am Arlberg: rooms, live prices, dining, events, ski area.
+
+Hosted MCP server `https://mondschein.com/mcp`, listed in the official MCP registry as `com.mondschein/hotel`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Hotel facts and contact** (`travel.hotel_hotel_info.get`): Facts about Hotel Mondschein in Stuben am Arlberg: address, coordinates and map link of each house as in its Google profile, phone, e-mail, check-in and check-out, restaurants with awards (Chef's Table: Gault&Millau 2027 and 2026 4 toques, Falstaff 4 forks), opening hours, season, company stays, the Longboard Classic with its legends, and Glen Plake's quote. Use for contact, address, directions and awards. Rooms: list_rooms; prices and dates: check_availability.
+- **The three houses** (`travel.hotel_list_houses.get`): Lists the three houses of Mondschein in Stuben: Ski Hotel Mondschein (4 stars, since 1739), Mondschein Chalet (private spa suites, open all year) and Arlberg Motel. Returns id, name, short description, number of room types and the page URL. Use list_rooms with the house id next.
+- **Room types** (`travel.hotel_list_rooms.get`): Lists the room types, optionally for one house: id, name, house, size in m², guests, main features, summer booking, booking (online or on_request), the lowest price per night of the coming months (from_price_per_night_eur, mostly low season; see price_terms) and the room page URL. Use get_room for details and check_availability for the real price of a stay.
+- **Offers and packages** (`travel.hotel_list_offers.get`): Lists the current offers and packages (for example ski packages or summer escapes): id, title, short text, what is included, season, house, minimum nights, first and last night when known, the booking link and the offer page URL. Prices depend on dates: use check_availability or send the guest to the offer page.
+- **Area guides** (`travel.hotel_list_areas.get`): Lists the area guides around Stuben am Arlberg (ski resorts such as Lech, Zürs and St. Anton, valleys, and arrival from cities such as Zürich or München): slug, name, title and page URL. Use get_area for travel times, routes and FAQ of one area, get_ski_area for the villages of Ski Arlberg.
+- **Ski Arlberg: villages and facts** (`travel.hotel_get_ski_area.get`): Which villages belong to the Ski Arlberg ski area: eight villages in three regions, Stuben first (where Mondschein is), plus pistes in km, lifts, altitude, the lifts from Stuben to both sides, the Sonnenkopf rule, the season dates, the source (skiarlberg.at) and the season the facts are for, and the Ski Arlberg page URL. Use for "which villages are in Ski Arlberg" or "where to stay in Ski Arlberg". One village in detail: get_area.

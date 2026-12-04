@@ -1,0 +1,104 @@
+{
+  "name": "com.kidpaths/family-outings",
+  "title": "KidPaths Family Outings",
+  "description": "Read-only family outing search and plans: Denver, San Diego, Chicago, Seattle, DC, NYC, Boston.",
+  "url": "https://kidpaths.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_family_activities",
+      "title": "Search family activities",
+      "description": "Search family records for Denver, San Diego, Chicago, Seattle, Washington DC, New York City or Boston. Cities other than Denver and San Diego cover venues with official-page verified fields only. Use query for a named venue (for example Midway) instead of loading every result. Ask for adult count and every child age before a budget or age-fit request. Budget is USD admission only, never total outing cost. Unknown hard constraints are excluded. Follow next_offset for pagination.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Search only; case-insensitive venue-name substring."
+          },
+          "city": {
+            "enum": [
+              "denver",
+              "san-diego",
+              "chicago",
+              "seattle",
+              "washington-dc",
+              "new-york-city",
+              "boston"
+            ]
+          },
+          "party": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "adults",
+              "child_ages",
+              "ticket_category"
+            ],
+            "properties": {
+              "adults": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "child_ages": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 17
+                }
+              },
+              "ticket_category": {
+                "const": "standard"
+              }
+            }
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "stroller": {
+                "const": true
+              },
+              "indoor": {
+                "const": true
+              },
+              "all_children_suitable": {
+                "const": true
+              },
+              "max_admission_usd": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000,
+                "multipleOf": 0.01
+              }
+            }
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "denver",
+        "limit": 3
+      },
+      "key": "search.family_outings_search_family_activities.search"
+    }
+  ]
+}

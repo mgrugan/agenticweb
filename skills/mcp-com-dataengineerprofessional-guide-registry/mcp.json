@@ -1,0 +1,265 @@
+{
+  "name": "com.dataengineerprofessional/guide-registry",
+  "title": "com.dataengineerprofessional/guide-registry",
+  "description": "Read-only Bicycle Guide registry: published guides, homes, taxonomy, capability spine. No auth.",
+  "url": "https://dataengineerprofessional.com/mcp",
+  "tools": [
+    {
+      "name": "list_guides",
+      "title": "List the guide registry",
+      "description": "List the bicycle.guide registry — every guide's home, status, access, standard, syndication and grounding, plus the distribution roll-up (including guides homed to a property with no rendering surface).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "home": {
+            "description": "Filter by owning property, e.g. jobframe, peopleanalyst, penwright.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Filter by status: on | draft.",
+            "type": "string"
+          },
+          "access": {
+            "description": "Filter by access: free | gated.",
+            "type": "string"
+          },
+          "standard": {
+            "description": "Filter by standard: bicycle | life-stage | problem-opportunity.",
+            "type": "string"
+          },
+          "guide_type": {
+            "description": "Filter by guide CLASS: career (level-based job guides, their own program) | capability | book_profile. Combine with series=ladder:<role> to get one role's whole ladder.",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Filter by life-domain — the layer ABOVE the subject shelf: work | life | play. Derived from the guide's category via content/registry/shelves.json. `rollup.by_domain` lists them.",
+            "type": "string"
+          },
+          "persona": {
+            "description": "Filter by the audience a guide serves, e.g. people-analytics-professional, aspiring-author, executive-performance-leader. A guide can serve several; this matches any of them.",
+            "type": "string"
+          },
+          "category": {
+            "description": "Filter by subject shelf — the reader-facing topic axis, e.g. field, skills, analytics, writing, comp. Matches the primary category OR a cross-shelf tag.",
+            "type": "string"
+          },
+          "series": {
+            "description": "Filter by guide series — the operational grouping of guides made to be used together, e.g. competencies, penwright-writing, startup-journey, ladder:hr-business-partner.",
+            "type": "string"
+          },
+          "has_artifact": {
+            "description": "Only guides that do (true) / do not (false) have a new-design artifact.",
+            "type": "boolean"
+          },
+          "home_unrouted": {
+            "description": "Only guides whose home has NO rendering surface at all (the distribution gap).",
+            "type": "boolean"
+          },
+          "fields": {
+            "description": "Row shape. \"compact\" returns only slug/title/home/status/access/price_cents/has_artifact/category/domain/personas/canonical_url — no rollup, no registry_meta. \"full\" returns the entire decorated registry row plus the rollup and registry_meta, as before. Default over this server: \"compact\".",
+            "type": "string",
+            "enum": [
+              "compact",
+              "full"
+            ]
+          },
+          "limit": {
+            "description": "Cap the rows returned. Default 100, max 500.",
+            "type": "number"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.guide_registry_list_guides.get"
+    },
+    {
+      "name": "list_taxonomy",
+      "title": "Get the guide program's vocabulary",
+      "description": "Get the bicycle.guide vocabulary — domains, shelves (with live guide counts), series, personas, guide_types, and the classification conventions (pillar/spoke, discriminant home, bicycle-guide-serves-all) as machine-readable data rather than prose.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.guide_registry_list_taxonomy.get"
+    },
+    {
+      "name": "list_capabilities",
+      "title": "Traverse the capability spine (books · guides · KSAO elements · jobs)",
+      "description": "Traverse the capability spine joining books, guides (capability packages), KSAO-grade elements and jobs. Use min_guides=2 for the cross-cutting capabilities that span many guides, role=<role> for what a job requires, capability_detail=<slug> for one package with its elements and books hydrated. ksao_type/canon_component_id are null by design where unresolved — treat null as 'not yet joined', never as 'no link'.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "min_guides": {
+            "description": "Only elements taught by >= N capabilities. 2 gives the cross-cutting spine.",
+            "type": "number"
+          },
+          "has_job": {
+            "description": "Only elements that some job requires (via a career guide).",
+            "type": "boolean"
+          },
+          "role": {
+            "description": "Elements required by this job role, e.g. compensation-analyst.",
+            "type": "string"
+          },
+          "capability": {
+            "description": "Elements taught by this capability (guide slug).",
+            "type": "string"
+          },
+          "conflicting": {
+            "description": "Only elements where 2+ non-career guides define the same label differently — these need a ruling.",
+            "type": "boolean"
+          },
+          "ksao_type": {
+            "description": "knowledge | skill | ability | other — from a panel validated at 95.1% on gold O*NET labels. 'other' is UNVALIDATED (no gold labels existed for it).",
+            "type": "string"
+          },
+          "construct_class": {
+            "description": "person-attribute (knowledge/skill/ability — what a JOB requires and a learner develops) | condition-or-outcome (what a capability PRODUCES, e.g. 'Retention & Workforce Stability'). Only ~30% of elements are person attributes — filter to these for 'what does this role need'.",
+            "type": "string"
+          },
+          "has_canon_identity": {
+            "description": "true = only elements resolved to a JobFrame canon component (an IDENTITY, panel-adjudicated). false = only unresolved.",
+            "type": "boolean"
+          },
+          "canon_promotion_candidate": {
+            "description": "true = only elements the JobFrame canon has NO component for. This is a real answer, not a failed lookup — these are the constructs to PROMOTE into the canon.",
+            "type": "boolean"
+          },
+          "q": {
+            "description": "Substring match on the element label.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Cap the rows returned (default 200). `total` always reports the true count.",
+            "type": "number"
+          },
+          "capability_detail": {
+            "description": "Return ONE capability with its elements and books hydrated, instead of querying elements.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.guide_registry_list_capabilities.get"
+    },
+    {
+      "name": "search_guides",
+      "title": "Search guides, or refuse with the nearest owned",
+      "description": "Search published guides by topic. Returns matches, or a structured refusal with the nearest owned guides and the missing topic. No model call. Filter by persona or category.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Topic or question in plain language. No model call — matched against registry taxonomy and the capability spine."
+          },
+          "persona": {
+            "description": "Audience filter. A miss that fails this rule is a structured refusal.",
+            "type": "string"
+          },
+          "category": {
+            "description": "Subject shelf filter. A miss that fails this rule is a structured refusal.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Cap hits returned. Default 10, max 20.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "data.guide_registry_search_guides.search"
+    },
+    {
+      "name": "list_disagreements",
+      "title": "List cross-book disagreements",
+      "description": "Where does the field disagree? Returns cross-book tension names and the books on each pole (title, author, library_id) plus the guide URL. Filter by slug, persona, or category. Names and provenance only — no passages.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "slug": {
+            "description": "One guide, e.g. start-a-company. When set, persona/category are ignored.",
+            "type": "string"
+          },
+          "persona": {
+            "description": "Audience filter, e.g. people-analytics-professional.",
+            "type": "string"
+          },
+          "category": {
+            "description": "Subject shelf, e.g. field, skills, analytics.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Cap rows returned. Default 100, max 500.",
+            "type": "number"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.guide_registry_list_disagreements.get"
+    },
+    {
+      "name": "list_conditions",
+      "title": "List organizational conditions",
+      "description": "List organizational conditions (identity, label, guide count, causal-role counts). Filter by draft domain, subdomain, or causal_role (driver|mediator|outcome). Names and counts only — no addresses, no passages.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Exact condition_identity_id. When set, other filters are ignored.",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Draft domain slug, e.g. organizational-structure-and-culture.",
+            "type": "string"
+          },
+          "subdomain": {
+            "description": "Draft sub-domain slug, e.g. organizational-learning-and-improvement.",
+            "type": "string"
+          },
+          "causal_role": {
+            "description": "driver | mediator | outcome. Unknown values match nothing.",
+            "type": "string"
+          },
+          "q": {
+            "description": "Substring match on the condition label.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Cap rows returned. Default 100, max 500.",
+            "type": "number"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.guide_registry_list_conditions.get"
+    }
+  ]
+}

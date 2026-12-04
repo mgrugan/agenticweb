@@ -1,0 +1,246 @@
+{
+  "name": "com.latsoudislaw/mcp",
+  "title": "L+A Lawyers (Greece)",
+  "description": "Greek business law firm L+A: guides, Greek law lookups, inheritance deadlines, business sale checks.",
+  "url": "https://www.latsoudislaw.com/mcp",
+  "tools": [
+    {
+      "name": "get_firm_info",
+      "title": "Firm information",
+      "description": "Who L+A is: registered name, Bar registration, LEI, offices, phone numbers, email, languages and how engagement works.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_get_firm_info.get"
+    },
+    {
+      "name": "list_services",
+      "title": "List services and guides",
+      "description": "The firm's pages for companies first: business law practice areas, the Subscription and Legal Scan service lines, articles, and the guide to company data, data protection and AI rules; then the pages for private clients: the Inheritance & succession planning service line (three service lines in all), the inheritance guide for heirs and the guide for owners of Greek property who live abroad. Each with a summary and URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "el"
+            ],
+            "default": "en",
+            "description": "en = English, el = Greek"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "service_line",
+              "practice_area",
+              "article",
+              "inheritance_guide",
+              "data_ai_guide",
+              "property_guide"
+            ],
+            "description": "Optional filter"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_list_services.get"
+    },
+    {
+      "name": "search_content",
+      "title": "Search the firm's content",
+      "description": "Keyword search over the firm's published pages: business law services and practice areas, the guide to company data, data protection and AI rules, then the Greek inheritance guide and the guide for property owners abroad. Returns the best matches with a short answer and URL. General information, not legal advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Words to search for, in English or Greek"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "el"
+            ],
+            "default": "en"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.mcp_search_content.search"
+    },
+    {
+      "name": "search_greek_law",
+      "title": "Search Greek company law",
+      "description": "Experimental. Search the text of Greek company law in the L+A Legal Database: Law 4548/2018 (sociétés anonymes, ΑΕ), Law 4919/2022 (One-Stop Shops and ΓΕΜΗ), Law 4601/2019 (mergers, divisions, conversions) and Law 4072/2012, arts 43–120 (private companies, ΙΚΕ), consolidated from the ΦΕΚ. Greek or English keywords, or \"άρθρο 18\" with a law. Returns matching articles with a snippet, whether each was amended, and a link. The law text is in Greek. General information, not legal advice; check the ΦΕΚ before relying on it. Use greek_law_article for the full text, current or as in force on a date.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Words to search for (Greek works best), or e.g. \"άρθρο 18\""
+          },
+          "law": {
+            "type": "string",
+            "enum": [
+              "AE4548",
+              "GEMI4919",
+              "MET4601",
+              "IKE4072"
+            ],
+            "description": "Optional: limit to one law"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 8
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.mcp_search_greek_law.search"
+    },
+    {
+      "name": "property_purchase_checks",
+      "title": "Checks before buying property in Greece (general information, not advice)",
+      "description": "Experimental. The checks to run, in order, before buying property in Greece, for an investor's case: the kind of asset (land, building, unit, hotel, commercial), who buys (a company or an individual, inside or outside the EU), whether it is near the sea, rural or wooded, or in an archaeological area, and whether it is let. Each check comes with the law behind it (article, ΦΕΚ, link) or the firm's guide page it is quoted from. It is a list of checks, not a review of a property: it never says a property is clear, gives no price or tax amount for the deal, and does not deal with residence permits",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset_type": {
+            "type": "string",
+            "enum": [
+              "land",
+              "building",
+              "unit",
+              "hotel_or_tourist",
+              "commercial"
+            ],
+            "description": "land = plot or land; building = a whole building; unit = an apartment or other unit in a building; hotel_or_tourist = hotel or tourist accommodation; commercial = office, shop, warehouse or other business premises"
+          },
+          "buyer": {
+            "type": "string",
+            "enum": [
+              "company_greece_or_eu",
+              "company_outside_eu",
+              "individual_eu",
+              "individual_outside_eu"
+            ],
+            "description": "Who will hold the property: a company seated in Greece or another EU country, a company seated outside the EU, an EU citizen, or someone who is not an EU citizen"
+          },
+          "near_sea": {
+            "type": "boolean",
+            "default": false,
+            "description": "true if the property is on or near the coast"
+          },
+          "rural_or_wooded": {
+            "type": "boolean",
+            "default": false,
+            "description": "true if the property is in a rural, hillside or wooded area, or outside a town plan"
+          },
+          "archaeological_area": {
+            "type": "boolean",
+            "default": false,
+            "description": "true if the property is in or near a known archaeological site or monument"
+          },
+          "has_tenants": {
+            "type": "boolean",
+            "default": false,
+            "description": "true if the property is let, or operated by someone other than the seller"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "el"
+            ],
+            "default": "en",
+            "description": "en = English, el = Greek"
+          }
+        },
+        "required": [
+          "asset_type",
+          "buyer"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "asset_type": "land",
+        "buyer": "company_greece_or_eu"
+      },
+      "key": "tools.mcp_property_purchase_checks.get"
+    },
+    {
+      "name": "compare_company_forms",
+      "title": "Compare ΙΚΕ, ΑΕ, branch and subsidiary in Greece (general information, not advice)",
+      "description": "Experimental. For a foreign investor entering Greece: the private company (ΙΚΕ), the société anonyme (ΑΕ), a branch of the foreign company and a Greek subsidiary, compared on liability, minimum capital, founders, management, the yearly meeting, how each is set up and how long the One-Stop Shop or ΓΕΜΗ takes, each point with its article, ΦΕΚ and link, plus practical points for founders abroad (tax number, beneficial owners, documents signed abroad, bank accounts) quoted from the firm's guide. It compares what the law says; it does not recommend a form and gives no costs, fees or tax. General in",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "forms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ike",
+                "ae",
+                "branch",
+                "subsidiary"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Optional: the forms to compare. Default: all four"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "el"
+            ],
+            "default": "en",
+            "description": "en = English, el = Greek"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_compare_company_forms.get"
+    }
+  ]
+}

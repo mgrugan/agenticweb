@@ -1,0 +1,255 @@
+{
+  "name": "ch.zzd/mcp",
+  "title": "zzd: Swiss everyday data",
+  "description": "Swiss grocery prices, wedding venues, rents by canton, EV cost per km and map posters, by zzd.",
+  "url": "https://mcp.zzd.ch/mcp",
+  "tools": [
+    {
+      "name": "search_grocery_prices",
+      "title": "Search Swiss grocery prices (Schnäppchen Jäger)",
+      "description": "Search the grocery catalogue of Schnäppchen Jäger (schnaeppchenjaeger.zzd.ch, a free Swiss price comparison by zzd) across Migros, Coop, Lidl, Aldi, Denner and Volg, plus Aligro's weekly promotions. Returns products with pack price, price per unit, offer flag, the date each price was read, and a link to each product's comparison page. Prices are the shops' online prices, not branch shelf prices. Counts as one search of the site's free daily allowance (5 a day per connection without an account; calls through Claude's connectors share 300 a day). Each product links its comparison page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "What to look for, e.g. 'Vollmilch', 'Butter 250g'. German product names match best."
+          },
+          "store": {
+            "type": "string",
+            "enum": [
+              "Migros",
+              "Coop",
+              "Lidl",
+              "Aldi",
+              "Denner",
+              "Volg",
+              "Aligro"
+            ],
+            "description": "Only this shop."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "unit-price",
+              "price"
+            ],
+            "description": "Default relevance; unit-price puts the cheapest per kg/litre first."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "de",
+              "fr",
+              "it",
+              "en"
+            ],
+            "description": "Language of names and links. Default de."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "How many products, 1-10. Default 8."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "places.mcp_search_grocery_prices.search"
+    },
+    {
+      "name": "find_wedding_venues",
+      "title": "Find civil wedding venues in Switzerland (Trauungslokale Schweiz)",
+      "description": "Find places for a civil wedding in Switzerland as cantons and municipalities publish them (registry offices and outside venues such as castles), from Trauungslokale Schweiz (traulokale.zzd.ch, a free finder by zzd). Filter by canton (code, slug or name), town, text, guests, or a published ceremony date or date range. Important: most offices publish no dates; and where datesShowAvailability is false a published date is NOT known to be free. The date is always booked with the registry office. Each venue links its page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "canton": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Canton code (AG), slug (aargau) or name (Argovie)."
+          },
+          "town": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Town or municipality, e.g. 'Aarau'."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Text in the venue name, town or address, e.g. 'Schloss'."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "office",
+              "external"
+            ],
+            "description": "office = registry office, external = outside venue."
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Only venues with a published ceremony date on this day."
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "First day of a date range for published ceremony dates, YYYY-MM-DD. Use with to."
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Last day of a date range for published ceremony dates, YYYY-MM-DD. Use with from."
+          },
+          "minGuests": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000,
+            "description": "Only venues that hold at least this many guests."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "de",
+              "fr",
+              "it",
+              "en"
+            ],
+            "description": "Language of names and links. Default de."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Default 10."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "places.mcp_find_wedding_venues.search"
+    },
+    {
+      "name": "ev_cost_per_km",
+      "title": "What electric cars cost per km in Switzerland (EV cost comparison)",
+      "description": "Electric cars offered in Switzerland ranked by total cost in CHF per km (depreciation, capital, tax, insurance, tyres and service, energy, wallbox, import fees, monthly fees), across buying new or used, importing from Germany, leasing and subscriptions, from the EV cost comparison (ev.zzd.ch, free, by zzd). Optional driving profile. The offers are a dated, hand-collected snapshot, not live prices; the model is calibrated for canton Aargau. The result links the comparison page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "annualKm": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 100000,
+            "description": "Default 15000."
+          },
+          "holdingYears": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Default 5."
+          },
+          "homeElectricityChfPerKwh": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2,
+            "description": "Home electricity price in CHF per kWh."
+          },
+          "homeChargingShare": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Share charged at home, 0-1."
+          },
+          "publicChargingChfPerKwh": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Public charging price in CHF per kWh."
+          },
+          "acquisitionType": {
+            "type": "string",
+            "enum": [
+              "purchase_new",
+              "purchase_used",
+              "import_de",
+              "lease",
+              "subscription"
+            ],
+            "description": "How the car is obtained. Without it, all ways are ranked."
+          },
+          "make": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Only this make, e.g. 'Renault'."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Default 5."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "places.mcp_ev_cost_per_km.get"
+    },
+    {
+      "name": "find_map_posters",
+      "title": "Map poster of a place (MappaMuse)",
+      "description": "Find the ready poster page for a town or place on MappaMuse (mappamuse.zzd.ch, personalised map posters printed to order, by zzd), with the sizes and prices that page lists, in CHF. Any other place can be designed on the custom-poster page. The result links the page; the page and checkout are binding.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "A town or place, e.g. 'Aarau', 'Lugano'."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "de",
+              "fr",
+              "it",
+              "en"
+            ],
+            "description": "Language of names and links. Default de."
+          }
+        },
+        "required": [
+          "place"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "place": "London"
+      },
+      "key": "places.mcp_find_map_posters.search"
+    }
+  ]
+}

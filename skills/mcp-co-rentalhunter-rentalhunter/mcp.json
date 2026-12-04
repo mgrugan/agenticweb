@@ -1,0 +1,760 @@
+{
+  "name": "co.rentalhunter/rentalhunter",
+  "title": "RentalHunter",
+  "description": "Filter-first rental search for India and Southeast Asian cities.",
+  "url": "https://rentalhunter.co/mcp",
+  "tools": [
+    {
+      "name": "ping",
+      "title": "Check RentalHunter is reachable",
+      "description": "Checks that the RentalHunter connector can reach its inventory. Returns ok, the public hunt URL, and the privacy, terms, and support links.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.rentalhunter_ping.get"
+    },
+    {
+      "name": "list_cities",
+      "title": "List cities and currencies",
+      "description": "Lists cities on RentalHunter, each city's budget currency, stay lengths, and the live USD rates.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.rentalhunter_list_cities.get"
+    },
+    {
+      "name": "search_rentals",
+      "title": "Search rentals",
+      "description": "Searches RentalHunter inventory by city, locality, stay length, budget, and must-haves the seeker named. Set furnished true only when the seeker explicitly asks for furnished. Omit it for any furnishing. Locality is exact: Baner does not include Hinjewadi. Returns matching homes with local-currency rent, stay fit, furnishing (furnished, semi-furnished, unfurnished, or not specified), deposit, lock-in, verification, freshness, and a listing link. An empty result means nothing matched. The summary mentions furnished only when that filter was applied. Does not return image bytes.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "enum": [
+              "pune",
+              "ho-chi-minh",
+              "bangkok",
+              "hanoi",
+              "da-nang",
+              "phuket",
+              "dubai",
+              "sharjah"
+            ],
+            "description": "City slug"
+          },
+          "stay_nights": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 7
+              },
+              {
+                "type": "number",
+                "const": 14
+              },
+              {
+                "type": "number",
+                "const": 30
+              },
+              {
+                "type": "number",
+                "const": 60
+              },
+              {
+                "type": "number",
+                "const": 90
+              },
+              {
+                "type": "number",
+                "const": 180
+              },
+              {
+                "type": "number",
+                "const": 330
+              },
+              {
+                "type": "number",
+                "const": 365
+              }
+            ],
+            "description": "Desired stay length in nights (7=1 week … 330=11 months, 365=12 months). 11 months is offered everywhere; it is the standard residential lease in India."
+          },
+          "price_max": {
+            "description": "Max monthly rent in `currency` units. Defaults to the city's local currency (Pune INR, Dubai/Sharjah AED, Bangkok/Phuket THB, Vietnam VND). Example: 30000 INR, 4000 AED.",
+            "type": "number",
+            "minimum": 100,
+            "maximum": 500000000
+          },
+          "currency": {
+            "description": "Budget currency for price_max. Defaults to the city's local currency. USD rates are the live cached interbank quote. Saved alerts store the USD equivalent.",
+            "type": "string",
+            "enum": [
+              "INR",
+              "USD",
+              "EUR",
+              "GBP",
+              "AED",
+              "THB",
+              "VND"
+            ]
+          },
+          "bedrooms_min": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "furnished": {
+            "description": "Set true only when the seeker explicitly asks for furnished. Omit for any furnishing.",
+            "type": "boolean"
+          },
+          "pet_friendly": {
+            "description": "True only when pets are required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "near_transit": {
+            "description": "True only when near transit is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "near_coworking": {
+            "description": "True only when near coworking is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "available_by": {
+            "description": "Move-in by date, YYYY-MM-DD",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "locality": {
+            "description": "Exact area inside the city, such as Baner or Kharadi. A Baner search does not return Hinjewadi.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "lock_in_max": {
+            "description": "Max lock-in months the seeker will accept",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "deposit_months_max": {
+            "description": "Max security deposit in months of rent",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "attached_bath": {
+            "description": "True only when an attached bath is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "has_ac": {
+            "description": "True only when AC is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "no_curfew": {
+            "description": "True when the seeker needs no gate curfew. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "has_lift": {
+            "description": "True only when a lift or elevator is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "area_min": {
+            "description": "Optional minimum apartment size. Pair with area_unit. Omit for any size.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000
+          },
+          "area_unit": {
+            "description": "Unit for area_min. Use sqft in Pune and sqm in other cities. Defaults from the city when area_min is set and this is omitted.",
+            "type": "string",
+            "enum": [
+              "sqft",
+              "sqm"
+            ]
+          },
+          "status": {
+            "description": "Household: Single, Couple, or Family (values single, partner, or family). single matches Everyone and Singles only. partner is Couple and matches Everyone and Couples. family matches Everyone and Families only.",
+            "type": "string",
+            "enum": [
+              "single",
+              "partner",
+              "family"
+            ]
+          },
+          "has_pets": {
+            "description": "True when the seeker has pets. Excludes homes that explicitly disallow pets. Unknown pet policy still appears as ask about pets.",
+            "type": "boolean"
+          },
+          "accommodation": {
+            "description": "Legacy stay type after city. Prefer property_type. pg starts the PG filter path (no bedroom/BHK filters). whole_home is a standard apartment hunt. Omit for any category.",
+            "type": "string",
+            "enum": [
+              "pg",
+              "whole_home"
+            ]
+          },
+          "property_type": {
+            "description": "Apartment vs PG / co-living after city. When pg, use sharing, gender, rent_min/rent_max per bed, meals_included, attached_bath, ac, suits, amenities — not bedrooms_min.",
+            "type": "string",
+            "enum": [
+              "apartment",
+              "pg"
+            ]
+          },
+          "sharing": {
+            "description": "PG sharing types (multi-select).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "private",
+                "twin",
+                "triple",
+                "4plus"
+              ]
+            }
+          },
+          "gender": {
+            "description": "PG gender filter.",
+            "type": "string",
+            "enum": [
+              "boys",
+              "girls",
+              "coed"
+            ]
+          },
+          "rent_min": {
+            "description": "PG min rent per bed per month (INR).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500000
+          },
+          "rent_max": {
+            "description": "PG max rent per bed per month (INR).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500000
+          },
+          "rent_bracket": {
+            "description": "PG rent brackets (multi-select, INR per bed).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "under_6k",
+                "6_9k",
+                "9_12k",
+                "12_16k",
+                "16_20k",
+                "20k_plus"
+              ]
+            }
+          },
+          "meals_included": {
+            "description": "PG meals included in rent.",
+            "type": "boolean"
+          },
+          "meals": {
+            "description": "PG meal slots required when meals are included.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "breakfast",
+                "lunch",
+                "dinner"
+              ]
+            }
+          },
+          "suits": {
+            "description": "PG suits: working professionals or students.",
+            "type": "string",
+            "enum": [
+              "professional",
+              "student"
+            ]
+          },
+          "amenities": {
+            "description": "PG property amenities (all required must be present on the listing).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "wifi",
+                "housekeeping",
+                "laundry",
+                "power_backup",
+                "parking",
+                "gym"
+              ]
+            }
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "pune"
+      },
+      "key": "search.rentalhunter_search_rentals.search"
+    },
+    {
+      "name": "search_pg",
+      "title": "Search PG / co-living",
+      "description": "Searches PG (paying guest), hostel and co-living beds by city and area. Use for queries mentioning PG, paying guest, hostel, co-living, sharing, a bed, or boys/girls accommodation. Rent is per bed per month. Locality is exact. Returns PGs with room types, per-bed rent, meals, gender, move-in costs and a listing link. An empty result means nothing matched.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "enum": [
+              "pune",
+              "ho-chi-minh",
+              "bangkok",
+              "hanoi",
+              "da-nang",
+              "phuket",
+              "dubai",
+              "sharjah"
+            ],
+            "description": "City slug"
+          },
+          "locality": {
+            "description": "Exact area inside the city, such as Baner or Kharadi. A Baner search does not return Hinjewadi.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "stay_nights": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 7
+              },
+              {
+                "type": "number",
+                "const": 14
+              },
+              {
+                "type": "number",
+                "const": 30
+              },
+              {
+                "type": "number",
+                "const": 60
+              },
+              {
+                "type": "number",
+                "const": 90
+              },
+              {
+                "type": "number",
+                "const": 180
+              },
+              {
+                "type": "number",
+                "const": 330
+              },
+              {
+                "type": "number",
+                "const": 365
+              }
+            ],
+            "description": "Desired stay length in nights (7=1 week … 330=11 months, 365=12 months). 11 months is offered everywhere; it is the standard residential lease in India."
+          },
+          "sharing": {
+            "description": "PG sharing types (multi-select).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "private",
+                "twin",
+                "triple",
+                "4plus"
+              ]
+            }
+          },
+          "gender": {
+            "description": "PG gender filter.",
+            "type": "string",
+            "enum": [
+              "boys",
+              "girls",
+              "coed"
+            ]
+          },
+          "rent_min": {
+            "description": "PG min rent per bed per month (INR).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500000
+          },
+          "rent_max": {
+            "description": "PG max rent per bed per month (INR).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500000
+          },
+          "rent_bracket": {
+            "description": "PG rent brackets (multi-select, INR per bed).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "under_6k",
+                "6_9k",
+                "9_12k",
+                "12_16k",
+                "16_20k",
+                "20k_plus"
+              ]
+            }
+          },
+          "currency": {
+            "description": "Budget currency for price_max. Defaults to the city's local currency. USD rates are the live cached interbank quote. Saved alerts store the USD equivalent.",
+            "type": "string",
+            "enum": [
+              "INR",
+              "USD",
+              "EUR",
+              "GBP",
+              "AED",
+              "THB",
+              "VND"
+            ]
+          },
+          "meals_included": {
+            "description": "PG meals included in rent.",
+            "type": "boolean"
+          },
+          "meals": {
+            "description": "PG meal slots required when meals are included.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "breakfast",
+                "lunch",
+                "dinner"
+              ]
+            }
+          },
+          "attached_bath": {
+            "description": "True only when an attached bath is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "has_ac": {
+            "description": "True only when AC is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "suits": {
+            "description": "PG suits: working professionals or students.",
+            "type": "string",
+            "enum": [
+              "professional",
+              "student"
+            ]
+          },
+          "amenities": {
+            "description": "PG property amenities (all required must be present on the listing).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "wifi",
+                "housekeeping",
+                "laundry",
+                "power_backup",
+                "parking",
+                "gym"
+              ]
+            }
+          },
+          "available_by": {
+            "description": "Move-in by date, YYYY-MM-DD",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "near_transit": {
+            "description": "True only when near transit is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "near_coworking": {
+            "description": "True only when near coworking is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "pune"
+      },
+      "key": "search.rentalhunter_search_pg.search"
+    },
+    {
+      "name": "guided_rental_questionnaire",
+      "title": "Check hunt details and search",
+      "description": "Reports which hunt fields are still missing. When city, stay length, and budget are present, searches inventory. Does not save an alert or collect an email.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "enum": [
+              "pune",
+              "ho-chi-minh",
+              "bangkok",
+              "hanoi",
+              "da-nang",
+              "phuket",
+              "dubai",
+              "sharjah"
+            ],
+            "description": "City slug"
+          },
+          "stay_nights": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 7
+              },
+              {
+                "type": "number",
+                "const": 14
+              },
+              {
+                "type": "number",
+                "const": 30
+              },
+              {
+                "type": "number",
+                "const": 60
+              },
+              {
+                "type": "number",
+                "const": 90
+              },
+              {
+                "type": "number",
+                "const": 180
+              },
+              {
+                "type": "number",
+                "const": 330
+              },
+              {
+                "type": "number",
+                "const": 365
+              }
+            ],
+            "description": "Desired stay length in nights (7=1 week … 330=11 months, 365=12 months). 11 months is offered everywhere; it is the standard residential lease in India."
+          },
+          "price_max": {
+            "description": "Max monthly rent in `currency` units. Defaults to the city's local currency (Pune INR, Dubai/Sharjah AED, Bangkok/Phuket THB, Vietnam VND). Example: 30000 INR, 4000 AED.",
+            "type": "number",
+            "minimum": 100,
+            "maximum": 500000000
+          },
+          "currency": {
+            "description": "Budget currency for price_max. Defaults to the city's local currency. USD rates are the live cached interbank quote. Saved alerts store the USD equivalent.",
+            "type": "string",
+            "enum": [
+              "INR",
+              "USD",
+              "EUR",
+              "GBP",
+              "AED",
+              "THB",
+              "VND"
+            ]
+          },
+          "bedrooms_min": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "furnished": {
+            "description": "Set true only when the seeker explicitly asks for furnished. Omit for any furnishing.",
+            "type": "boolean"
+          },
+          "pet_friendly": {
+            "description": "True only when pets are required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "near_transit": {
+            "description": "True only when near transit is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "near_coworking": {
+            "description": "True only when near coworking is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "available_by": {
+            "description": "Move-in by date, YYYY-MM-DD",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "locality": {
+            "description": "Exact area inside the city, such as Baner or Kharadi. A Baner search does not return Hinjewadi.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "lock_in_max": {
+            "description": "Max lock-in months the seeker will accept",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "deposit_months_max": {
+            "description": "Max security deposit in months of rent",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "attached_bath": {
+            "description": "True only when an attached bath is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "has_ac": {
+            "description": "True only when AC is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "no_curfew": {
+            "description": "True when the seeker needs no gate curfew. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "status": {
+            "description": "Household: Single, Couple, or Family (values single, partner, or family). single matches Everyone and Singles only. partner is Couple and matches Everyone and Couples. family matches Everyone and Families only.",
+            "type": "string",
+            "enum": [
+              "single",
+              "partner",
+              "family"
+            ]
+          },
+          "has_pets": {
+            "description": "True when the seeker has pets. Excludes homes that explicitly disallow pets. Unknown pet policy still appears as ask about pets.",
+            "type": "boolean"
+          },
+          "accommodation": {
+            "description": "Legacy stay type after city. Prefer property_type. pg starts the PG filter path (no bedroom/BHK filters). whole_home is a standard apartment hunt. Omit for any category.",
+            "type": "string",
+            "enum": [
+              "pg",
+              "whole_home"
+            ]
+          },
+          "property_type": {
+            "description": "Apartment vs PG / co-living after city. When pg, use sharing, gender, rent_min/rent_max per bed, meals_included, attached_bath, ac, suits, amenities — not bedrooms_min.",
+            "type": "string",
+            "enum": [
+              "apartment",
+              "pg"
+            ]
+          },
+          "sharing": {
+            "description": "PG sharing types (multi-select).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "private",
+                "twin",
+                "triple",
+                "4plus"
+              ]
+            }
+          },
+          "gender": {
+            "description": "PG gender filter.",
+            "type": "string",
+            "enum": [
+              "boys",
+              "girls",
+              "coed"
+            ]
+          },
+          "rent_min": {
+            "description": "PG min rent per bed per month (INR).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500000
+          },
+          "rent_max": {
+            "description": "PG max rent per bed per month (INR).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500000
+          },
+          "meals_included": {
+            "description": "PG meals included in rent.",
+            "type": "boolean"
+          },
+          "suits": {
+            "description": "PG suits: working professionals or students.",
+            "type": "string",
+            "enum": [
+              "professional",
+              "student"
+            ]
+          },
+          "amenities": {
+            "description": "PG property amenities (all required must be present on the listing).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "wifi",
+                "housekeeping",
+                "laundry",
+                "power_backup",
+                "parking",
+                "gym"
+              ]
+            }
+          },
+          "has_lift": {
+            "description": "True only when a lift or elevator is required. Omit or false means not required, not excluded.",
+            "type": "boolean"
+          },
+          "area_min": {
+            "description": "Optional minimum apartment size. Pair with area_unit. Omit for any size.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000
+          },
+          "area_unit": {
+            "description": "Unit for area_min. Use sqft in Pune and sqm in other cities. Defaults from the city when area_min is set and this is omitted.",
+            "type": "string",
+            "enum": [
+              "sqft",
+              "sqm"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.rentalhunter_guided_rental_questionnaire.get"
+    }
+  ]
+}

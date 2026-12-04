@@ -1,0 +1,178 @@
+{
+  "name": "com.moondasha/vedic-astrology",
+  "title": "Moon Dasha Vedic Astrology",
+  "description": "Vedic astrology: birth charts, 26 vargas, 7 dasha systems, Shadbala, annual charts, love score.",
+  "url": "https://api.moondasha.com/mcp",
+  "tools": [
+    {
+      "name": "find_place",
+      "title": "Find a place",
+      "description": "Look up a birthplace or event place in Moon Dasha's place data and get its place_id, coordinates and IANA time zone. Every Moon Dasha calculation that needs a place takes it as this place_id. Up to five matches, best first.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "The place name, optionally followed by its state or country: \"Jaipur\", \"Springfield Illinois\", \"Paris France\"."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.vedic_astrology_find_place.search"
+    },
+    {
+      "name": "planetary_positions",
+      "title": "Planetary positions",
+      "description": "Calculate where the planets stand in the sidereal zodiac at a moment with Moon Dasha: the nine grahas with sign, degree, nakshatra and pada, dignity, retrograde and combust, when each entered its sign and when it leaves; the retrograde run of Mercury to Saturn, current or next; the ascendant when a place is given; the Moon's tithi, phase and how much of it is lit. Default: now. For another moment give a date (and a time), on the clock of the place (a place_id from find_place) or of a time_zone alone; UTC when neither is given. Set outer_planets only when the reader asks about Uranus, Neptune o",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "date": {
+            "description": "The day, YYYY-MM-DD, on the clock of the place or time_zone (UTC without either). Leave out date and time for now.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "time": {
+            "description": "The time of day on that clock, 24-hour HH:MM. Default 12:00 when a date is given; with no date, today at that time.",
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "place_id": {
+            "description": "The place_id find_place returned, for the ascendant and the local clock. Optional: without a place the answer has no ascendant.",
+            "type": "string",
+            "maxLength": 80
+          },
+          "time_zone": {
+            "description": "IANA time zone, e.g. \"Asia/Kolkata\", for its clock alone, without a place or an ascendant. Leave it out when giving a place_id, whose own clock is used.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "ayanamsa": {
+            "description": "Default Lahiri. Krishnamurti is the KP ayanamsa.",
+            "type": "string",
+            "enum": [
+              "Lahiri",
+              "TrueLahiri",
+              "Krishnamurti",
+              "Raman",
+              "Fagan",
+              "Yukteshwar",
+              "Galactic",
+              "Dhruva",
+              "Pushya",
+              "Ushashashi",
+              "ChandraHari",
+              "TrueRevati",
+              "SuryaSiddhanta",
+              "Tropical"
+            ]
+          },
+          "node": {
+            "description": "Rahu and Ketu by the mean node (default) or the true node.",
+            "type": "string",
+            "enum": [
+              "mean",
+              "true"
+            ]
+          },
+          "outer_planets": {
+            "description": "Also list Uranus, Neptune and Pluto. Set it only when the reader asks about them.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.vedic_astrology_planetary_positions.get"
+    },
+    {
+      "name": "planet_events",
+      "title": "Planet events",
+      "description": "List the sky's planetary events over a window with Moon Dasha, with no birth details: every sidereal sign change (ingress) of the Sun, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu, and of the Moon when asked, to the minute; and each retrograde period of Mars, Mercury, Jupiter, Venus and Saturn with both stations, the degree of each, and the shadow before and after. Default window: the current calendar year; at most two years, from 1800 to 2199. Times on the clock of a time_zone (UTC without one). For where the planets stand at one moment use planetary_positions; for transits against a ",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "from": {
+            "description": "The window's first day, YYYY-MM-DD, on the time_zone's clock. Default 1 January of the current year (of to's year when only to is given).",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "to": {
+            "description": "The window's last day, included. Default 31 December of from's year. At most two years after from; dates from 1800 to 2199.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "time_zone": {
+            "description": "IANA time zone, e.g. \"Asia/Kolkata\", whose clock the window and the times use. Pass the reader's own zone; UTC when left out.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "ayanamsa": {
+            "description": "Default Lahiri. Krishnamurti is the KP ayanamsa.",
+            "type": "string",
+            "enum": [
+              "Lahiri",
+              "TrueLahiri",
+              "Krishnamurti",
+              "Raman",
+              "Fagan",
+              "Yukteshwar",
+              "Galactic",
+              "Dhruva",
+              "Pushya",
+              "Ushashashi",
+              "ChandraHari",
+              "TrueRevati",
+              "Tropical"
+            ]
+          },
+          "node": {
+            "description": "Rahu and Ketu by the mean node (default) or the true node.",
+            "type": "string",
+            "enum": [
+              "mean",
+              "true"
+            ]
+          },
+          "planets": {
+            "description": "Only these planets. Default all but the Moon; add Moon only when the reader asks about its sign changes. Retrograde periods are given for Mars, Mercury, Jupiter, Venus and Saturn.",
+            "minItems": 1,
+            "maxItems": 9,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Sun",
+                "Moon",
+                "Mars",
+                "Mercury",
+                "Jupiter",
+                "Venus",
+                "Saturn",
+                "Rahu",
+                "Ketu"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.vedic_astrology_planet_events.get"
+    }
+  ]
+}

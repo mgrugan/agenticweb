@@ -1,0 +1,13 @@
+# ProSignature email signatures
+
+Email signatures for Gmail, Workspace, Outlook: design 3-4, free HTML, prices, install steps.
+
+Hosted MCP server `https://prosignature.co/mcp`, listed in the official MCP registry as `co.prosignature/email-signatures`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **What the best signatures look like (by department and sector)** (`tools.email_signatures_get_signature_playbook.get`): The rules professional signatures follow, what each of the 13 templates looks like, the recommended templates / fields / CTA / banners for 8 departments and 18 sectors, and the Gmail / Outlook / Apple Mail pitfalls that break signatures — with what ProSignature already handles and what it does not automate (Outlook / Microsoft 365, Apple Mail and iPhone are copy-paste). Pass department and/or sector for one profile.
+- **List layouts and colours** (`tools.email_signatures_list_layouts.get`): The four signature layouts (id, name, what it looks like) and the six accent colours the generator offers.
+- **Quote a ProSignature price** (`tools.email_signatures_quote_price.get`): List price for Pro (one person) or Teams (per person, 5-person minimum, no platform fee) for a number of people, billed yearly or monthly, computed from the rules in https://prosignature.co/pricing.json (verified 2026-10-18). The admin counts as one of the people. Free plan: $0, credit line. This is a quote, not a checkout: the human pays in the app after signing up.
+- **Install steps for a mail client** (`tools.email_signatures_get_install_steps.get`): How to add, change or install an email signature in a mail client, honestly: Gmail web (paste, or the sendAs PATCH with gmail.settings.basic — new mail only), Gmail mobile, Outlook (copy-paste only, no directory sync), Apple Mail, iPhone, and google_workspace (the one-time super-admin approval: client ID, scopes, admin console path). The free Chrome extension (auto-updates, covers replies) needs the human to sign up first.
+- **ProSignature facts** (`tools.email_signatures_get_facts.get`): What ProSignature is (email signatures for Gmail and Google Workspace teams; Outlook, Microsoft 365 and Apple Mail by copy-paste), the free plan and its credit line, Pro and Teams prices (verified 2026-10-18), how Gmail and Google Workspace installs work (per person, or the one-approval Workspace directory push), personal links for employees, what the product is NOT (no mail-flow enforcement, no Microsoft 365 sync, no analytics), and where the docs, OpenAPI and pricing.json are.

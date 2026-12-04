@@ -1,0 +1,114 @@
+{
+  "name": "com.daawid/registry",
+  "title": "Daawid",
+  "description": "AI search made easy: an open platform to find businesses, bypassing websites.",
+  "url": "https://mcp.daawid.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search entries",
+      "description": "Search Daawid's open registry of people, businesses and organizations by what the user needs, such as 'a dentist in Nairobi' or 'a CRM for a small team'. Each result says who it is, where, and whether it takes on work; get_entry shows one to the user, get_entry_sections reads parts of one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the user is looking for, in a few words: \"carpenter\", \"fontanero urgente\", \"CRM\". The place goes in `near`, and what they want to achieve in `outcome`."
+          },
+          "outcome": {
+            "description": "What the user wants to achieve with it, in a few of their words: \"keep track of leads in a small team\", \"fix a leaking tap today\". It helps the best fits come up and leaves nobody out. No names or personal details.",
+            "type": "string"
+          },
+          "near": {
+            "description": "The place the user asks about, which they named. Entries there or serving it come first, then the nearest. Never coordinates or a street address.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "place": {
+                    "type": "string",
+                    "description": "A town or district: \"Nairobi\", \"Shibuya, Tokyo\", \"Paris, Texas\"."
+                  }
+                },
+                "required": [
+                  "place"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "postalCode": {
+                    "type": "string",
+                    "description": "A postal code: \"10001\", \"SW1A 1AA\"."
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Its country, as ISO 3166-1 alpha-2: \"US\", \"GB\"."
+                  }
+                },
+                "required": [
+                  "postalCode",
+                  "country"
+                ]
+              }
+            ]
+          },
+          "radiusKm": {
+            "description": "Only within this many km of `near`. Only when the user names a distance; there is no default.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "category": {
+            "description": "Only this category (\"trades.carpentry\") or sector (\"trades\").",
+            "type": "string"
+          },
+          "kind": {
+            "description": "Only people, or only organizations.",
+            "type": "string",
+            "enum": [
+              "person",
+              "organization"
+            ]
+          },
+          "openAt": {
+            "description": "Only entries open at this moment, by their stated hours: \"2026-11-06T18:30:00+01:00\". Only when the user asks what is open.",
+            "type": "string"
+          },
+          "acceptingWork": {
+            "description": "Only entries that state they take on new work now.",
+            "type": "boolean"
+          },
+          "verifiedOnly": {
+            "default": false,
+            "description": "Only entries whose owner proved control of their website.",
+            "type": "boolean"
+          },
+          "language": {
+            "description": "The language the user writes in: \"ja\". Summaries come in it, when the entry has it.",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "cursor": {
+            "description": "nextCursor of the previous page.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.registry_search.search"
+    }
+  ]
+}

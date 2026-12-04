@@ -1,0 +1,171 @@
+{
+  "name": "app.goaichat/tools",
+  "title": "GO AI Tools",
+  "description": "31 no-AI tools: image conversion and EXIF stripping, App Store assets, colour maths. No API key.",
+  "url": "https://goaichat.app/mcp-tools/mcp",
+  "tools": [
+    {
+      "name": "estimate_ai_tokens",
+      "title": "Estimate AI token count, context fit & cost",
+      "description": "Heuristic estimate (NOT a real per-model BPE tokenizer) of how many tokens a piece of text will become, ported from GO AI's browser-side token counter. Blends a chars/4 and words/0.75 baseline with surcharges for punctuation, digits and non-Latin script; typically within ±10-15% for ordinary English prose and ±15-25% when non-Latin script is detected -- code and heavily punctuated text tend to tokenize denser than this suggests. Also reports whether the text fits a set of context windows (default: 8K/128K/200K/1M/2M tokens, or pass your own) and, if you supply per-million-token prices, an esti",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 1000000,
+            "description": "The text to estimate, up to 1000000 characters (roughly 250K tokens). An empty string is valid and yields 0 tokens."
+          },
+          "inputPricePerMillionUsd": {
+            "description": "USD price per 1,000,000 input tokens, from the provider's current pricing page. Omit to skip input cost -- no default is assumed, since a stale hardcoded price would be worse than none.",
+            "type": "number",
+            "minimum": 0
+          },
+          "outputPricePerMillionUsd": {
+            "description": "USD price per 1,000,000 output tokens. Omit to skip output cost.",
+            "type": "number",
+            "minimum": 0
+          },
+          "expectedOutputTokens": {
+            "default": 500,
+            "description": "Assumed reply length in tokens, used only to estimate output cost. Defaults to 500.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "calls": {
+            "default": 1,
+            "description": "Number of times this input/output pair will be sent, to scale total cost. Defaults to 1; values below 1 are treated as 1.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000
+          },
+          "contextWindows": {
+            "description": "Custom context windows to check fit against, e.g. [{\"name\":\"my-model\",\"sizeTokens\":32000}]. Omit to use the site default set (8K, 128K, 200K, 1M, 2M).",
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 512
+                },
+                "sizeTokens": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "name",
+                "sizeTokens"
+              ]
+            }
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee"
+      },
+      "key": "shopping.tools_estimate_ai_tokens.get"
+    },
+    {
+      "name": "appstore_search",
+      "title": "Search an App Store storefront",
+      "description": "Searches one Apple App Store country storefront by term, via Apple's public iTunes Search API (the same request the GO AI \"App Store storefront checker\" tool makes from the browser), and returns matching apps with title, seller, price, rating and a direct App Store link. Returns up to 200 results, Apple's own per-request maximum -- a result of exactly 200 likely means more exist. Results are ordered by Apple's internal relevance, which does not match the ranked list shown in the App Store app, so this cannot be used to track keyword rank.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Search phrase, up to 200 characters. Sent verbatim to Apple's Search API as the query term."
+          },
+          "country": {
+            "description": "2-letter App Store storefront code, e.g. \"US\", \"GB\", \"JP\". Defaults to \"US\".",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "entity": {
+            "default": "software",
+            "description": "App type: \"software\" (iPhone), \"iPadSoftware\" (iPad), or \"macSoftware\" (Mac).",
+            "type": "string",
+            "enum": [
+              "software",
+              "iPadSoftware",
+              "macSoftware"
+            ]
+          }
+        },
+        "required": [
+          "term"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "term": "coffee"
+      },
+      "key": "shopping.tools_appstore_search.search"
+    },
+    {
+      "name": "recommend_ai_model",
+      "title": "Recommend which AI model to use for a task",
+      "description": "Static editorial recommendation -- NOT a live benchmark or leaderboard -- for which of six AI models (GPT-5, Gemini, Grok 4, Claude, DeepSeek, Kimi) to use for a given kind of task, ported from GO AI's own daily side-by-side-use judgement, current as of August 2026. Pick a task and get the recommended model plus the reasoning and a second-opinion backup. The optional `priority` can bias the pick toward cost (routes to DeepSeek) or freshness (routes to Grok) instead of the default quality pick -- but only for tasks where that tradeoff is actually offered; otherwise the quality default is return",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "enum": [
+              "write",
+              "copy",
+              "edit",
+              "longdoc",
+              "code",
+              "review",
+              "math",
+              "news",
+              "research",
+              "translate",
+              "brainstorm",
+              "voice",
+              "prose",
+              "longinput",
+              "image",
+              "video",
+              "bulk"
+            ],
+            "description": "The kind of task, one of: write (Long or structured writing), copy (Punchy copy, hooks, social), edit (Editing my own draft), longdoc (Summarising long documents), code (Writing code), review (Reviewing code someone else wrote), math (Maths and calculations), news (Current events, what's trending), research (Research and synthesis), translate (Translation), brainstorm (Brainstorming ideas), voice (Talking out loud), prose (Prose you'll publish as-is), longinput (Very long inputs on a budget), image (Generating images), video (Generating video), bulk (Running the same prompt hundreds of times)."
+          },
+          "priority": {
+            "default": "quality",
+            "description": "\"quality\" (default) returns the task's default best-result pick. \"cost\" swaps to DeepSeek when this task supports a cheaper substitute. \"fresh\" swaps to Grok when this task supports a fresher/more current substitute. Has no effect for tasks that don't offer that tradeoff.",
+            "type": "string",
+            "enum": [
+              "quality",
+              "cost",
+              "fresh"
+            ]
+          }
+        },
+        "required": [
+          "task"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "task": "write"
+      },
+      "key": "shopping.tools_recommend_ai_model.get"
+    }
+  ]
+}

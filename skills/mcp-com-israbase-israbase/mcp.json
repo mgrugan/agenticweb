@@ -1,0 +1,188 @@
+{
+  "name": "com.israbase/israbase",
+  "title": "IsraBase",
+  "description": "Search Israeli companies, nonprofits and partnerships from data.gov.il. Read-only, no key.",
+  "url": "https://israbase.com/mcp",
+  "tools": [
+    {
+      "name": "search_companies",
+      "title": "Search the registry",
+      "description": "Search Israeli companies, nonprofits or partnerships by name or number. חיפוש חברות, עמותות או שותפויות לפי שם או מספר. Optional city, status and segment apply to companies. segment matches the HTTP API type query: government, public, foreign or bonds. Default active_only returns visible (publicly listed) rows only. Set active_only to false to include unlisted rows. Direct get_* tools always look up by number, listed or not.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Name or registration number. שם או מספר."
+          },
+          "type": {
+            "description": "Which registry. Default company.",
+            "type": "string",
+            "enum": [
+              "company",
+              "nonprofit",
+              "partnership",
+              "all"
+            ]
+          },
+          "active_only": {
+            "description": "Default true. true keeps visible = 1 (the public listing filter).",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Max 25. Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "city": {
+            "description": "Company city. Hebrew name. Optional.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "status": {
+            "description": "Company status. Hebrew value, exact match. Optional.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "segment": {
+            "description": "Company segment. Same values as the HTTP type query. Optional.",
+            "type": "string",
+            "enum": [
+              "government",
+              "public",
+              "foreign",
+              "bonds"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.israbase_search_companies.search"
+    },
+    {
+      "name": "list_companies_by_city",
+      "title": "List companies in a city",
+      "description": "Visible companies in one city. חברות גלויות בעיר אחת. Same rows as GET /api/v1/companies/by-city.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "City name in Hebrew."
+          },
+          "limit": {
+            "description": "Max 100. Default 20.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "description": "Default 0. Max 200000.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200000
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "limit": 3
+      },
+      "key": "search.israbase_list_companies_by_city.get"
+    },
+    {
+      "name": "list_companies_by_type",
+      "title": "List companies by type",
+      "description": "Visible companies in one segment: government, public, foreign or bonds. חברות גלויות לפי סוג. Same rows as GET /api/v1/companies/by-type.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "government",
+              "public",
+              "foreign",
+              "bonds"
+            ],
+            "description": "Segment slug. Same values as the HTTP type query."
+          },
+          "limit": {
+            "description": "Max 100. Default 20.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "offset": {
+            "description": "Default 0. Max 200000.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200000
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "type": "government",
+        "limit": 3
+      },
+      "key": "search.israbase_list_companies_by_type.get"
+    },
+    {
+      "name": "list_marketplace_listings",
+      "title": "List businesses for sale",
+      "description": "Active IsraBase marketplace listings (עסקים למכירה). Blind-safe: a confidential listing has no company number. מודעות פעילות בלבד. במודעה דיסקרטית אין מספר חברה.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "category": {
+            "description": "Category slug. Optional.",
+            "type": "string",
+            "maxLength": 80
+          },
+          "city": {
+            "description": "City name in Hebrew. Optional.",
+            "type": "string",
+            "maxLength": 80
+          },
+          "limit": {
+            "description": "Max 20. Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.israbase_list_marketplace_listings.get"
+    }
+  ]
+}

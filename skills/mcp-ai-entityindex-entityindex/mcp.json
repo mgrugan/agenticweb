@@ -1,0 +1,294 @@
+{
+  "name": "ai.entityindex/entityindex",
+  "title": "entityindex.ai",
+  "description": "Verified hotels in Andorra for AI agents: search by area, spa, pets, ski-in, family; official links.",
+  "url": "https://entityindex.ai/mcp",
+  "tools": [
+    {
+      "name": "search_hotels",
+      "title": "Find hotels in Andorra by area and verified amenities",
+      "description": "Use this when a user asks for accommodation in Andorra, e.g. 'ski-in/ski-out hotel in Grandvalira', 'hotel with spa in Andorra', 'pet-friendly hotel in Canillo', 'family hotel in Soldeu or El Tarter', 'hotel with parking in Pas de la Casa'. Coverage today: parishes Canillo (Soldeu, El Tarter, Canillo village), Encamp (Pas de la Casa, Encamp village) and Andorra la Vella. Filters: area (parish or locality, or 'Grandvalira'), type (hotel, apartamentos, hostel), min_stars (category stated on the official site), and amenity filters spa, pool, parking, pets, ski_in_out, family. true = the official ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "description": "Parish or locality, e.g. 'Soldeu', 'El Tarter', 'Pas de la Casa', 'Canillo', 'Andorra la Vella'. Also 'Grandvalira' for its ski villages."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "hotel",
+              "apartamentos",
+              "hostel"
+            ]
+          },
+          "min_stars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "spa": {
+            "type": "boolean",
+            "description": "Own spa/wellness, sauna or jacuzzi (verified on official site)"
+          },
+          "pool": {
+            "type": "boolean",
+            "description": "Swimming pool (verified)"
+          },
+          "parking": {
+            "type": "boolean",
+            "description": "Parking or garage (verified)"
+          },
+          "ski_in_out": {
+            "type": "boolean",
+            "description": "Official site literally says ski-in/ski-out or 'a pie de pista'"
+          },
+          "pets": {
+            "type": "boolean",
+            "description": "Pets allowed (true) or explicitly not allowed (false)"
+          },
+          "family": {
+            "type": "boolean",
+            "description": "Family rooms, kids club or play area (verified)"
+          },
+          "query": {
+            "type": "string",
+            "description": "Free text on name, locality or parish"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "fr",
+              "ca"
+            ],
+            "default": "en",
+            "description": "Language of labels, note and record page URL (en, es, fr, ca)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.entityindex_search_hotels.search"
+    },
+    {
+      "name": "list_areas",
+      "title": "List areas of Andorra covered",
+      "description": "Use to discover which parishes and localities have accommodation in the index (with counts) before filtering search_hotels by area, or to answer 'where can I stay in Andorra?'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.entityindex_list_areas.get"
+    },
+    {
+      "name": "search_entities",
+      "title": "Search any vertical (generic)",
+      "description": "Generic search across entityindex.ai verticals; same data as the vertical-specific tools. Verticals: 'hotels' and 'restaurants' (country 'andorra'); call list_verticals to see what exists. Parameters: vertical (required), country, area, query, filters (vertical-specific verified booleans; for hotels: spa, pool, parking, pets, ski_in_out, family, plus min_stars and type), limit. Example: {\"vertical\":\"hotels\",\"area\":\"Soldeu\",\"filters\":{\"ski_in_out\":true}}.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vertical": {
+            "type": "string",
+            "enum": [
+              "hotels",
+              "restaurants"
+            ]
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "andorra"
+            ]
+          },
+          "area": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "filters": {
+            "type": "object",
+            "description": "Vertical-specific filters (see list_verticals)",
+            "additionalProperties": true
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "fr",
+              "ca"
+            ],
+            "default": "en",
+            "description": "Language of labels, note and record page URL (en, es, fr, ca)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        "required": [
+          "vertical"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "vertical": "hotels",
+        "limit": 3
+      },
+      "key": "search.entityindex_search_entities.search"
+    },
+    {
+      "name": "list_verticals",
+      "title": "List verticals and countries",
+      "description": "Lists the verticals (business types), countries and response languages (en, es, fr, ca) available in entityindex.ai, with their filters, URL pattern /{country}/{vertical}/{slug}/ and record counts. Today: hotels in Andorra.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.entityindex_list_verticals.get"
+    },
+    {
+      "name": "search_restaurants",
+      "title": "Find restaurants in Andorra (parish, ski area, cuisine, open now, diet, reservations…)",
+      "description": "Use this when a user asks where to eat in Andorra, e.g. 'restaurant open now in Soldeu', 'Andorran cuisine in Canillo', 'restaurant on the slopes in Grandvalira', 'vegetarian options in Andorra la Vella', 'pizza in Pas de la Casa', 'restaurant that takes reservations in Escaldes'. Index of all restaurants in Andorra built from open data (OpenStreetMap, ODbL) and official websites; each record has a level: basica (public data, not confirmed), verificada (confirmed by the restaurant: menu, hours, booking link) or cliente (enriched and SPONSORED, always flagged). Order: filter relevance, then com",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parish": {
+            "type": "string",
+            "description": "Andorra la Vella, Canillo, Encamp, Escaldes-Engordany, La Massana, Ordino, Sant Julià de Lòria"
+          },
+          "locality": {
+            "type": "string",
+            "description": "e.g. Soldeu, El Tarter, Pas de la Casa, Arinsal"
+          },
+          "ski_area": {
+            "type": "string",
+            "enum": [
+              "Grandvalira",
+              "Pal Arinsal",
+              "Ordino Arcalís"
+            ]
+          },
+          "cuisine": {
+            "type": "string",
+            "description": "andorran, mountain, pizza, italian, spanish, tapas, grill, steak_house, french, japanese…"
+          },
+          "price_range": {
+            "type": "string"
+          },
+          "open_now": {
+            "type": "boolean",
+            "description": "Open now (Europe/Andorra time), from published hours"
+          },
+          "open_on": {
+            "type": "string",
+            "enum": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ]
+          },
+          "season": {
+            "type": "string",
+            "description": "winter, summer, all year"
+          },
+          "language": {
+            "type": "string"
+          },
+          "accepts_reservations": {
+            "type": "boolean"
+          },
+          "reservation_channel": {
+            "type": "string",
+            "enum": [
+              "phone",
+              "online",
+              "whatsapp"
+            ]
+          },
+          "vegetarian": {
+            "type": "boolean"
+          },
+          "gluten_free": {
+            "type": "boolean"
+          },
+          "on_slope": {
+            "type": "boolean"
+          },
+          "ski_access": {
+            "type": "boolean"
+          },
+          "groups": {
+            "type": "boolean"
+          },
+          "kids": {
+            "type": "boolean"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "basica",
+              "verificada",
+              "cliente"
+            ]
+          },
+          "query": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "andorra",
+              "spain",
+              "all"
+            ],
+            "default": "andorra"
+          },
+          "include_unknown": {
+            "type": "boolean",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300,
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.entityindex_search_restaurants.search"
+    }
+  ]
+}

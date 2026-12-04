@@ -1,0 +1,129 @@
+{
+  "name": "com.hispanic-legacy/hispanic-legacy",
+  "title": "Hispanic Legacy",
+  "description": "Spain's contributions to world science, exploration and culture, rigorously sourced",
+  "url": "https://hispanic-legacy.com/mcp?via=manifest",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search Hispanic Legacy",
+      "description": "Full-text search over the knowledge graph. Matching ignores accents and apostrophes, so query in the user's own words; every hit carries the fields it matched and a score. BM25 relevance: each query term is weighted by how RARE it is in this corpus and by where it hits (name 3, tags 2, questions 2, body 1). A hit must also cover a minimum share of the question's information, measured in the same rarity weights — matching only common words does not qualify. Centrality (how many objects point at this one) breaks TIES ONLY and is never part of the score, so it cannot make an irrelevant object ran",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "What to look for, in the user's own words. Matched against titles, questions, claim text and tags; accents and apostrophes are ignored, so 'jose' finds 'José'."
+          },
+          "limit": {
+            "default": 10,
+            "description": "How many ranked hits to return, best first.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.hispanic_legacy_search.search"
+    },
+    {
+      "name": "get_sources",
+      "title": "Sources behind Hispanic Legacy",
+      "description": "The instance's source registry — each entry with its evidence tier, reliability and access date. PAGED: 25 entries by default, 200 at most, and a response budget of about 64 KB per call — a page over budget comes back shorter WITH a next_cursor, never truncated. Read next_cursor and call again to continue; its absence means you have the last page. Filter by object_id, tier, host or accessed_since to avoid paging through a registry you do not need. Use this when you need the registry entry behind a citation, or a sample of the whole registry to judge the corpus before trusting it; get_entity al",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "object_id": {
+            "description": "Restrict the answer to the sources cited by this knowledge object. Omit it to page the whole registry.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "tier": {
+            "description": "Only sources of this evidence tier, spelled exactly as get_sources reports it.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "host": {
+            "description": "Only sources whose URL is served by this host, compared without a leading www. A source with no URL never matches.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "accessed_since": {
+            "description": "Only sources accessed on or after this ISO date (YYYY-MM-DD).",
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 10
+          },
+          "limit": {
+            "description": "How many entries to return. Defaults to 25.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "cursor": {
+            "description": "Continue from a previous call: pass the next_cursor it returned. Opaque; do not construct one.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.hispanic_legacy_get_sources.get"
+    },
+    {
+      "name": "get_latest",
+      "title": "Latest verified Hispanic Legacy objects",
+      "description": "Most recently verified knowledge objects (freshness signal). Use this to judge how current the corpus is, or to see what changed since you last read it. It ranks by verification date and ignores your topic entirely — use search or get_topic when you want objects that are relevant rather than recent.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "How many recently verified objects to return, newest verification first.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.hispanic_legacy_get_latest.get"
+    },
+    {
+      "name": "get_overview",
+      "title": "Overview of Hispanic Legacy",
+      "description": "Corpus overview: what this instance knows, counts by type, published tags, freshness. Use this first when you land here and do not yet know whether this corpus can answer your question.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.hispanic_legacy_get_overview.get"
+    }
+  ]
+}

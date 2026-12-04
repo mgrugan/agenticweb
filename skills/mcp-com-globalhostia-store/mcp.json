@@ -1,0 +1,134 @@
+{
+  "name": "com.globalhostia/store",
+  "title": "GlobalHostia",
+  "description": "Domains, DNS, hosting, VPS, SSL and email: live prices, domain checks, orders and account tools.",
+  "url": "https://globalhostia.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Search hosting products",
+      "description": "Keyword search over every GlobalHostia hosting, server, SSL and email plan, with filters for category, location and maximum monthly price. Returns matching plans with key specs, location, cheapest live price, product page and cart link. Prefer recommend_plan when the user describes a need rather than keywords.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Free text, e.g. \"windows vps 8gb ram\", \"wordpress\", \"dedicated server usa\". Leave empty to browse a category."
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Category slug or name from list_categories."
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum monthly-equivalent price in the chosen currency."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{3}$",
+            "description": "ISO 4217 currency code, e.g. USD or AED. Defaults to USD. An unsupported code returns an error listing the valid ones."
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Datacenter location, e.g. USA, Germany, Singapore."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum results (default 10)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.store_search_products.search"
+    },
+    {
+      "name": "list_categories",
+      "title": "List product categories",
+      "description": "Every product category with a one-line summary, number of plans, starting price and page link, plus all datacenter locations and supported currencies. Good for browsing or when a search returns nothing.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{3}$",
+            "description": "ISO 4217 currency code, e.g. USD or AED. Defaults to USD. An unsupported code returns an error listing the valid ones."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.store_list_categories.get"
+    },
+    {
+      "name": "get_policies",
+      "title": "Get refund, tax and renewal policies",
+      "description": "GlobalHostia customer policies summarised from the published Terms & Conditions: money-back guarantee, domain and SSL refunds, cancellation, automatic renewal and price changes, billing, taxes and VAT, domain expiry and data retention, with the source link. Use before answering any refund, VAT or renewal question.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "all",
+              "refunds",
+              "renewal",
+              "taxes",
+              "cancellation",
+              "domains"
+            ],
+            "description": "Optional filter (default all)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.store_get_policies.get"
+    },
+    {
+      "name": "ask",
+      "title": "Ask the store",
+      "description": "NLWeb-style question answering over the GlobalHostia site: a natural-language question returns ranked results (plans, domain prices, policies, REVAULT and site features such as bulk domain search, the domain watchlist, Spark and the AI connectors), each with a schema.org object. Use when no more specific tool fits.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 300,
+            "description": "The question, e.g. \"cheapest VPS in Singapore\" or \"do you refund domains?\""
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{3}$",
+            "description": "ISO 4217 currency code, e.g. USD or AED. Defaults to USD. An unsupported code returns an error listing the valid ones."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.store_ask.get"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "name": "com.livepairai/livepair-hub",
+  "title": "Private AI Media Generation",
+  "description": "Paid AI image/video generation for agents — x402 USDC or API key, no account needed.",
+  "url": "https://livepairai.com/mcp",
+  "tools": [
+    {
+      "name": "search_prompts",
+      "title": "Search community prompts",
+      "description": "Keyword search over the community prompt library — tested AI image and video prompts with the results they produced. Use for style/subject/model lookups. For trending or most-used prompts call trending_prompts instead. Returns prompt text, model, result media, and a link to run it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to look for — style, subject, or model name (e.g. 'cinematic portrait', 'anime pose')"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "agent"
+            ],
+            "description": "Optional media type filter"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Max results (default 8)"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "media.livepair_hub_search_prompts.search"
+    },
+    {
+      "name": "trending_prompts",
+      "title": "Trending prompts",
+      "description": "Use when the user asks for trending, most-used, most popular, or top prompts — do NOT keyword-search for these. Returns community prompt cards ranked by the paid generations they actually drove.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Max results (default 10)"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.livepair_hub_trending_prompts.get"
+    },
+    {
+      "name": "search_references",
+      "title": "Search media references",
+      "description": "Semantic search over your media-reference library AND shared curated moodboards — describe the look you want ('warm golden diner', 'neon night street') and get candidate images/clips with preview urls to show the user. Pass 'pack' to search inside one moodboard picked from list_reference_packs. With your lp_ key on this request your own uploaded refs are included; without it only the curated packs are searched. This tool never attaches: discuss candidates with the user, then pin chosen ids via referenceIds on generate_image.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Describe the look/mood/style — matched semantically against reference media"
+          },
+          "k": {
+            "type": "number",
+            "description": "Max candidates (default 8, max 20)"
+          },
+          "pack": {
+            "type": "string",
+            "description": "Scope search to one moodboard slug from list_reference_packs (e.g. 'neon-night')"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "media.livepair_hub_search_references.search"
+    },
+    {
+      "name": "list_reference_packs",
+      "title": "List curated reference packs",
+      "description": "Curated moodboards usable as generation references — each pack is a cohesive look (lighting/grade/mood: golden-hour, neon-night, noir-bw…). Read-shared for everyone; pick one for the user's intent, search inside it via search_references(pack), then pin chosen refs via referenceIds.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.livepair_hub_list_reference_packs.get"
+    },
+    {
+      "name": "recommend_model",
+      "title": "Pick a model for a task",
+      "description": "Decide which model fits a need — returns the modelId to use with generate_image. Cheapest, fastest, or highest quality; for images, video, or utility tools (upscale, background removal); with or without a source image. Pass private:true to restrict to the private AI model line (i2v models).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "type": "string",
+            "enum": [
+              "cheapest",
+              "fastest",
+              "best_quality"
+            ],
+            "description": "What to optimize for"
+          },
+          "media": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "tool"
+            ],
+            "description": "Output type — 'tool' = image transforms (upscale, remove-bg)"
+          },
+          "hasSourceImage": {
+            "type": "boolean",
+            "description": "True when a source image drives the job (forces i2i/i2v/tool)"
+          },
+          "private": {
+            "type": "boolean",
+            "description": "True to consider only the private AI model line"
+          }
+        },
+        "required": [
+          "goal",
+          "media"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "goal": "cheapest",
+        "media": "image"
+      },
+      "key": "media.livepair_hub_recommend_model.get"
+    }
+  ]
+}

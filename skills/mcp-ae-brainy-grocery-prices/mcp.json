@@ -1,0 +1,248 @@
+{
+  "name": "ae.brainy/grocery-prices",
+  "title": "Brainy Prices — UAE Cost of Living",
+  "description": "Source-backed UAE costs: groceries, schools, housing, transport, utilities, telecom and relocation",
+  "url": "https://prices.brainy.ae/mcp/v2",
+  "tools": [
+    {
+      "name": "costs_by_area",
+      "title": "costs_by_area",
+      "description": "Use when asked about Dubai area costs; e.g. {\"area\":\"JVC\"}. Dubai areas ranked by monthly cost: rent, fees, bills (+school). Not full budgets.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bedrooms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "property_type": {
+            "enum": [
+              "apartment",
+              "villa"
+            ]
+          },
+          "include_school": {
+            "type": "boolean"
+          },
+          "zone_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,119}$"
+          },
+          "transport": {
+            "enum": [
+              "car_commute_no_tolls",
+              "car_commute_with_salik",
+              "public_transport_one_zone",
+              "public_transport_two_zones"
+            ]
+          },
+          "min_contracts": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 100000
+          },
+          "sort": {
+            "enum": [
+              "total_monthly_aed",
+              "-total_monthly_aed",
+              "rent_monthly_aed",
+              "total_with_school_monthly_aed",
+              "name"
+            ],
+            "default": "total_monthly_aed"
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "area": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "tools.grocery_prices_costs_by_area.get"
+    },
+    {
+      "name": "costs_by_emirate",
+      "title": "costs_by_emirate",
+      "description": "Use when asked about rent or bills by emirate. Compare emirates: rent, utilities, schools. Non-Dubai rent unknown.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "emirate_id": {
+            "enum": [
+              "dubai",
+              "abu_dhabi",
+              "sharjah",
+              "ajman",
+              "umm_al_quwain",
+              "ras_al_khaimah",
+              "fujairah"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "tools.grocery_prices_costs_by_emirate.get"
+    },
+    {
+      "name": "data_sources",
+      "title": "data_sources",
+      "description": "Use when asked about publishers, dates or paused data. Where each number comes from: publishers, licences, dates, paused sources.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "paused",
+              "unreadable",
+              "not_published"
+            ]
+          },
+          "license_status": {
+            "enum": [
+              "confirmed",
+              "restricted",
+              "unconfirmed",
+              "paused"
+            ]
+          },
+          "dataset_id": {
+            "$ref": "#/$defs/Code"
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "source_id": {
+            "$ref": "#/$defs/Code"
+          }
+        },
+        "$defs": {
+          "Code": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+            "maxLength": 80
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "tools.grocery_prices_data_sources.get"
+    },
+    {
+      "name": "dewa",
+      "title": "dewa",
+      "description": "Use when asked about Dubai electricity or water tariffs. DEWA electricity/water: tariff slabs, or bill estimate from kwh (+water, VAT, fee).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kwh": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "water_m3": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "water_gallons": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Imperial gallons."
+          },
+          "annual_rent_aed": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.grocery_prices_dewa.get"
+    },
+    {
+      "name": "fixed_monthly_costs",
+      "title": "fixed_monthly_costs",
+      "description": "Use when asked about monthly bills or fixed costs. Monthly fixed costs for a household profile, with assumptions. Not a full budget.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "profile": {
+            "enum": [
+              "single",
+              "couple",
+              "family4"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "tools.grocery_prices_fixed_monthly_costs.get"
+    }
+  ]
+}

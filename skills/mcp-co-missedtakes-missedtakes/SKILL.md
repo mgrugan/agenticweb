@@ -1,0 +1,13 @@
+# MissedTakes
+
+Graded track records of NFL and election pundits: records, leaderboards, takes, game and race calls.
+
+Hosted MCP server `https://missedtakes.co/api/mcp`, listed in the official MCP registry as `co.missedtakes/missedtakes`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Find a pundit, outlet, team or player** (`tools.missedtakes_find_entities.search`): Look up the slug MissedTakes uses for a pundit, a publication (outlet), an NFL team, an NFL player or a prediction type, by full or partial name. Call this first whenever the user names someone: the other tools take slugs, never names. Only pundits and outlets with a public page are returned.
+- **NFL pundit leaderboard** (`tools.missedtakes_leaderboard.get`): The ranked NFL pundit leaderboard, the same rows missedtakes.co/nfl/leaderboard prints: MissedTakes Score (skill against a naive baseline, which is the ranking), accuracy, graded takes and articles. Provisional records (under ten graded articles) are not ranked. Pass a prediction type slug (find_entities, kind prediction_type) to rank within one kind of claim, such as mock drafts.
+- **Find individual NFL takes** (`tools.missedtakes_list_takes.get`): Individual NFL predictions: who made them, when (claimedAt is the publication date), a short excerpt of the wording, the grade (accuracy 0-100, or pending) and the grading arithmetic. Filter by pundit, outlet, prediction type, team, player, season, verdict (hit is 80+, close is 40-79, miss is under 40) and claim dates. 25 rows a page; pass page for more.
+- **Election races pundits have called** (`tools.missedtakes_election_races.get`): The races, chamber control and the national House popular vote that pundits have called in an election cycle (unless you pass cycle, the one missedtakes.co's election pages open on: for two months after an Election Day, the election just held), most-called first: how many pundits called each, how the field splits (each pundit's latest pick counted once, and split into forecasters and commentators), calls in the last 7 days, and the VoteHub polling average where one exists. Filter by office (president, senate, house, governor, chamber, national) or two-letter state. Use it to find a race slug.
+- **A pundit's election record** (`tools.missedtakes_election_pundit.get`): One pundit's election record: their graded election record across cycles (accuracy, MissedTakes Score, sample size) and their calls in one cycle (the one the site's election pages open on unless you pass cycle), newest first. Look up by slug, or by part of their name.

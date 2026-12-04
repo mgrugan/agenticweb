@@ -22,8 +22,9 @@ async function handle(req: Request, ctx: Ctx, method: "GET" | "POST") {
   } else if (method === "GET" && /^\/v1\/actions\/[A-Za-z0-9._-]+$/.test(p)) {
     // one action
   } else if (method === "POST" && p === "/v1/actions/search") {
-    const b = (await req.json().catch(() => ({}))) as { query?: unknown };
-    body = { query: typeof b.query === "string" ? b.query.slice(0, 200) : "", status: "active", limit: 30 };
+    const b = (await req.json().catch(() => ({}))) as { query?: unknown; category?: unknown };
+    const category = typeof b.category === "string" && /^[a-z0-9_-]{1,40}$/.test(b.category) ? b.category : null;
+    body = { query: typeof b.query === "string" ? b.query.slice(0, 200) : "", status: "active", ...(category ? { category, limit: 120 } : { limit: 30 }) };
   } else if (method === "POST" && p === "/v1/executions") {
     if (rateLimited(`run:${clientIp(req)}`, 30, 60_000)) return jsonError(429, "Too many requests. Please wait a minute.");
     const b = (await req.json().catch(() => ({}))) as { action?: unknown; inputs?: unknown };

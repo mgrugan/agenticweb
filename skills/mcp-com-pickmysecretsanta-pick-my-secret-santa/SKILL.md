@@ -1,0 +1,11 @@
+# Pick My Secret Santa
+
+Runs a Secret Santa name draw in chat and gives each person a private reveal link.
+
+Hosted MCP server `https://mcp.pickmysecretsanta.com/mcp`, listed in the official MCP registry as `com.pickmysecretsanta/pick-my-secret-santa`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Pick a Secret Santa gift** (`tools.pick_my_secret_santa_pick_secret_santa_gift.get`): Filters Santa's vetted 212 hand-checked gift ideas - the Secret Santa subset of the shared 255-idea bank it shares with its sister site The Present Picker, sorted here for Secret Santa by the budget band your group agreed for its draw - with strict parameters, and returns up to three picks. Parameters: budget_band (required: under_25, 25_to_50, 50_to_100, over_100); recipient_type (anyone, kid - only ideas from the bank's Kid shelf, or adult - everything except the Kid shelf); one interest hint (books, cooking, cozy, fitness, games, gardening, music, outdoors, science, tech, travel, or surpris
+- **Explain Secret Santa rules** (`tools.pick_my_secret_santa_explain_secret_santa_rules.get`): The rules and fairness answers pickmysecretsanta.com itself publishes, worded the site's way. Topics: basics (the classic rules), fairness_and_secrecy (how the sealed draw works and its honest limits), organizer_view (the organizer's screen shows names and links, never matches by default), keep_apart_pairs, late_joiner (the two honest ways to add someone after the draw), budget (the four bands), white_elephant (how it differs).
+- **Plan a Secret Santa setup** (`tools.pick_my_secret_santa_plan_secret_santa_setup.get`): Configures a Secret Santa group of 3 to 30 right here in chat and hands the organizer one pre-filled link to pickmysecretsanta.com, where the draw is picked in their browser. To make the private links work, the names and matches are stored on the site's server in a form the site can read, and each person gets a private link showing only their own match. Give it the group's names and, optionally, a group name, a budget band, and keep_apart pairs (two-name lists, like [["Ana", "Ben"]], for people who must not draw each other): it validates the setup (3 to 30 people, no shared names - the site's 

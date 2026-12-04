@@ -1,0 +1,11 @@
+# Bike-Specs
+
+Specs, prices, comparisons and nearby shop stock for US e-bikes, bikes, scooters and helmets
+
+Hosted MCP server `https://bike-specs.com/mcp`, listed in the official MCP registry as `com.bike-specs/bike-specs`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search Bike-Specs** (`shopping.bike_specs_search.search`): For finding a named model or brand (a bike, e-bike, e-scooter, kids' bike, helmet or sports wheelchair) on Bike-Specs and getting its id. Finds models listed on Bike-Specs (e-bikes, mountain, road and kids' bikes, e-scooters, helmets, sports wheelchairs) by brand and model, as the site's own search box does: every word, with word starts and small typos. A type word (e-bike, scooter, kids bike, mountain or road bike, helmet, wheelchair) keeps the search to that kind, and a brand alone gives that brand's models first. When no model has every word asked, the results are close matches only and eac
+- **What can be asked** (`shopping.bike_specs_list_filters.get`): For learning what each Bike-Specs section's finder can be asked. Lists Bike-Specs' sections (e-bikes, mountain, road, kids, scooters, helmets, sports wheelchairs) and, for each, its finder's questions with their allowed values (the answers find_bikes accepts), the figures compare_bikes shows, and the other Bike-Specs tools that work for its models (`calls`, by the API's names: find, compare, similar, buy, near). The questions are those of Bike-Specs' own finders. It returns this vocabulary, not models.
+- **Find models for a need** (`shopping.bike_specs_find_bikes.search`): For a person who describes a need (what it's for, a budget, a rider's age or weight, where they ride) and wants models to consider, such as a first bike for a child or a commuter e-bike under a price. Returns models for a buyer's answers to a section's finder questions, with the site finder's own ranking from the brands' published figures (for e-bikes and e-scooters also outside signals, each named in a pick's reasons; a model its brand's page shows sold out is left out): Bike-Specs' shortlist, which is the best fit at three prices from three brands, then more models that fit, which are not on

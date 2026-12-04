@@ -1,0 +1,89 @@
+{
+  "name": "ar.eltablero/argentina-economic-data",
+  "title": "El Tablero: Argentina economic data",
+  "description": "Argentine economic statistics from official sources (BCRA, INDEC): FX, inflation, rates, reserves.",
+  "url": "https://eltablero.ar/api/mcp",
+  "tools": [
+    {
+      "name": "search_series",
+      "title": "Search Argentine economic series",
+      "description": "Find Argentine economic time series by keywords and get their keys. Call this first whenever you don't already know a series key, then pass the key to get_series (history) or get_projection (forecast). Covers BCRA (exchange rates, reserves, interest rates, monetary aggregates, UVA, CER), INDEC via datos.gob.ar (inflation, activity, wages, trade, employment, poverty) and derived series (real rate, FX gap). Matches every word, ignoring accents and case; series names are in Spanish, so Spanish keywords work best (\"inflacion\", \"dolar\", \"reservas\", \"badlar\", \"salarios\"). Returns up to 15 matches wi",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Keywords to match against series names and categories, e.g. \"inflacion mensual\" or \"tipo de cambio\"."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "data.argentina_economic_d_search_series.search"
+    },
+    {
+      "name": "get_snapshot",
+      "title": "Get today's headline indicators",
+      "description": "Return the current value of Argentina's headline indicators in one call: USD retail and wholesale (BCRA), blue, MEP and CCL dollars, the blue FX gap, country risk (EMBI), monthly and annual inflation, BADLAR and TAMAR rates and international reserves. Each comes with its date, source, page URL and the change versus 7 days, 30 days (previous month for monthly series) and one year earlier. Use it for \"how is the economy doing today\" or to compare now against a week, a month or a year ago; use get_series for history, get_projection for the future and get_weekly_summary for the narrative of a clos",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.argentina_economic_d_get_snapshot.get"
+    },
+    {
+      "name": "get_weekly_summary",
+      "title": "Get the weekly economic summary",
+      "description": "Return one plain-Spanish sentence per indicator (USD retail and wholesale, reserves, interest rates, inflation, UVA) describing how it moved during a closed week, with direction and links, plus the permalink of that week's summary page. Use it for a quick \"how did the Argentine economy do this week\" overview; use get_series for exact values. Defaults to the last closed week (Monday to Sunday). Read-only, no side effects, no authentication. Rate limited to 60 calls per minute per IP. Data updates at most once per business day.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "week_ending": {
+            "description": "Sunday that closes the week, as YYYY-MM-DD. Omit for the last closed week; any other date is anchored to the previous Sunday.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.argentina_economic_d_get_weekly_summary.get"
+    },
+    {
+      "name": "get_release_calendar",
+      "title": "Get the official release calendar",
+      "description": "List the scheduled INDEC releases (CPI inflation, EMAE activity, wages, trade, industry, construction, employment, poverty) between two dates, each with date, time in Argentina, report name, period covered and the series keys it updates. Use it to answer \"when is the next inflation figure out\" or to know whether a value is about to change. Defaults to the next 60 days from today. Only INDEC for now. Read-only, no side effects, no authentication. Rate limited to 60 calls per minute per IP. Data updates at most once per business day.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "from": {
+            "description": "First day to include, YYYY-MM-DD, Argentina time. Defaults to today.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "to": {
+            "description": "Last day to include, YYYY-MM-DD. Defaults to 60 days after from.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.argentina_economic_d_get_release_calendar.get"
+    }
+  ]
+}

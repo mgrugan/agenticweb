@@ -1,0 +1,14 @@
+# BMW of Columbia (Columbia, MO)
+
+Live car inventory, prices, offers and hours for BMW of Columbia in Columbia, MO.
+
+Hosted MCP server `https://ai.columbiabmw.com/api/mcp`, listed in the official MCP registry as `com.columbiabmw.ai/dealership-inventory`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **search_inventory** (`tools.dealership_inventory_search_inventory.search`): Find vehicles in BMW of Columbia's live inventory (Columbia, MO) by structured filters and/or free text. Use `sort` for any superlative: price_asc for "cheapest", year_desc for "newest", mileage_asc for "lowest miles". Never answer a superlative from an unsorted result. When nothing matches, the result has `did_you_mean` (real vehicles found by relaxing exactly one filter, named in `relaxed`): tell the shopper plainly we don't have what they asked for, then offer those. Quote each price together with its `priceNote`. Set `condition` whenever the shopper means new (or used): without it, new and
+- **list_inventory** (`tools.dealership_inventory_list_inventory.get`): Page through the inventory in a stable order. For enumerating or counting only, never for "cheapest" or "newest" (use search_inventory with sort).
+- **get_inventory_stats** (`tools.dealership_inventory_get_inventory_stats.get`): Counts across the lot: by condition, make, model and body style, plus the price range. Use for "what do you have" or "how many".
+- **get_dealer_info** (`tools.dealership_inventory_get_dealer_info.get`): Store facts: address, phone, brands, website, hours for each department (sales, service, parts, finance...), holiday closures, links to do things online (schedule service, apply for financing, value a trade), and the dealer group. Use for "where are you", "are you open", "when does service open".
+- **search_store_info** (`tools.dealership_inventory_search_store_info.search`): Search BMW of Columbia's own website pages: service and parts, financing and leasing, rentals, trade-ins and "we buy your car", rebates and programs, the collision center, staff, community involvement, and why to buy here. Use for any question about the store itself rather than a vehicle, including a staff member by name ("Jordan Vernon") or by job ("sales manager", "service advisor"): staff results give the name, title and direct line as the website lists them, not who is working today. Answer from the returned text and give the source link; if nothing relevant comes back, say so and suggest 
+- **get_offers** (`tools.dealership_inventory_get_offers.get`): Current manufacturer offers (lease, APR financing, cash back, and programs like military or college) on the vehicles BMW of Columbia has in stock, read from the store's own website, with end dates and full disclaimers. Filter by model, e.g. "Tacoma" or "GLE".

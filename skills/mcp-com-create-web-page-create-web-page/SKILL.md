@@ -1,0 +1,14 @@
+# Create Web Page
+
+Create, edit, preview, publish, and manage web pages from MCP-capable AI clients.
+
+Hosted MCP server `https://create-web-page.com/mcp`, listed in the official MCP registry as `com.create-web-page/create-web-page`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Current Account** (`tools.create_web_page_account_whoami.get`): Return the current Create Web Page account context. Use this to check whether the user is authenticated or using an anonymous expiring demo.
+- **Start Landing Page Intake** (`tools.create_web_page_page_intake_start.get`): Optional first step for a vague page request (e.g. 'make me a website for my barbershop'). Returns at most one round of questions to ask together: the name, the main visitor action AND where it goes (WhatsApp number with country code, booking/order link, phone or address), and must-have facts. Skip it when the request already has a name and the main action's destination — call page_create_from_brief directly. Call at most once per request; if the user gave a public link, read it yourself or use source_import instead. Does not create a page.
+- **Start Guided Page Onboarding** (`tools.create_web_page_page_onboarding_start.get`): Guided visual setup (category, layout, palette, primary action) that does NOT create a page. Use it ONLY when the user explicitly wants to choose the style/layout step by step; for normal requests call page_create_from_brief (asking at most one round of questions first). IMPORTANT: this flow is STATELESS — page_onboarding_update does not remember earlier calls, so each update must resend the FULL set of selections + knownFields gathered so far. As soon as you have a business name and a primary action, stop and call page_create_from_brief (you do not need to reach a 'ready' step).
+- **Update Guided Page Onboarding** (`tools.create_web_page_page_onboarding_update.get`): Validate onboarding selections and return the remaining checklist. STATELESS: it does not remember previous calls, so every call must include the FULL accumulated selection (mainCategory, subCategory, layout, palette, primaryAction) plus all knownFields (name, description, action destination, etc.) gathered so far — not just the latest answer, or earlier choices will look 'missing'. You do not need to loop to a 'ready' state: once you have a name and a primary action, call page_create_from_brief with those values.
+- **List Available Layouts** (`tools.create_web_page_layouts_list.get`): List supported page layouts. Currently ships link_in_bio only.
+- **List Style Presets** (`tools.create_web_page_presets_list.get`): List the 20 curated style presets (theme + starter blocks) for link-in-bio. Use to offer the user a choice or to confirm a preset:auto selection.

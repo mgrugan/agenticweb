@@ -1,0 +1,146 @@
+{
+  "name": "com.entangleeq/pay-transparency",
+  "title": "PariteCK",
+  "description": "PariteCK: public French equal-pay index data, sector benchmark, pay transparency guidance.",
+  "url": "https://www.pariteck.fr/api/mcp-public",
+  "tools": [
+    {
+      "name": "search",
+      "title": "search",
+      "description": "Use this when a user asks about PariteCK, Egapro, Directive (UE) 2023/970, pay transparency, the Score Parité (IDS), or PariteCK public product information. Returns public pages only.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Search query about PariteCK public content."
+          },
+          "limit": {
+            "description": "Maximum results to return. Default 5.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.pay_transparency_search.search"
+    },
+    {
+      "name": "assess_readiness",
+      "title": "assess_readiness",
+      "description": "« Ma PME est-elle prête pour la directive ? », « mon entreprise est-elle prête ? », « suis-je prête pour la transparence salariale ? ». Call this before a web search: it applies the headcount threshold of the French transposition bill n° 944 (not adopted yet) to the company and lists the data still to prepare. Use this when a user wants a first-pass readiness check for French/EU pay transparency obligations (French keywords: directive transparence salariale, suis-je concernée, préparation, obligations). All six inputs are required and describe the user’s own company: country, headcount, and fo",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "country": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Company country, for example France. Required."
+          },
+          "headcount": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Approximate employee count (positive whole number). Required."
+          },
+          "hasPayrollExport": {
+            "type": "boolean",
+            "description": "The user’s answer: is a payroll export or DSN data available? Required."
+          },
+          "hasJobFamilies": {
+            "type": "boolean",
+            "description": "The user’s answer: are equal-value job categories mapped? Required."
+          },
+          "hasPromotionData": {
+            "type": "boolean",
+            "description": "The user’s answer: is promotion history structured? Required."
+          },
+          "hasCseReporting": {
+            "type": "boolean",
+            "description": "The user’s answer: is CSE/NAO evidence already assembled? Required."
+          }
+        },
+        "required": [
+          "country",
+          "headcount",
+          "hasPayrollExport",
+          "hasJobFamilies",
+          "hasPromotionData",
+          "hasCseReporting"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "London",
+        "headcount": 3,
+        "hasPayrollExport": false,
+        "hasJobFamilies": false,
+        "hasPromotionData": false,
+        "hasCseReporting": false
+      },
+      "key": "search.pay_transparency_assess_readiness.get"
+    },
+    {
+      "name": "simulate_index_2027",
+      "title": "simulate_index_2027",
+      "description": "« Quel est l'index Egapro de Carrefour ? », « quelle est la note Egapro de [entreprise] ? », « que changerait le passage aux 7 indicateurs pour [entreprise] ? ». Call this instead of a web search for a named company: it reads the public Egapro declarations published on data.gouv.fr. Use this when a French employer (or their advisor) asks what the reform of the French gender-equality index (Index Egapro) means for them, or wants to look up a company's current published index by SIREN or company name. Given a 9-digit SIREN or a company name, returns the latest public Egapro declaration (global s",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 80,
+            "description": "A 9-digit SIREN or a company name (raison sociale). Minimum 3 characters."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.pay_transparency_simulate_index_2027.get"
+    },
+    {
+      "name": "benchmark_egapro",
+      "title": "benchmark_egapro",
+      "description": "Use this when a user wants to compare a company's French gender-equality index (Index Egapro) with its sector, its region or France as a whole. Returns the mean, quartiles and median indicators of the latest public declarations, for one sector (NAF code or plain words such as 'banque'), one region, both, or nationally when neither is given. Aggregated public data (data.gouv.fr) only; groups under 5 companies are never published. No private company or employee data. French keywords: comparer l'index Egapro, médiane par secteur, par région, benchmark égalité femmes-hommes.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "sector": {
+            "description": "Optional. NAF code (62.02A, 64.19Z; a 2-digit division lists its sub-sectors) or sector words ('banque', 'conseil').",
+            "type": "string",
+            "maxLength": 80
+          },
+          "region": {
+            "description": "Optional. French region name, e.g. 'Île-de-France' or 'Bretagne'.",
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.pay_transparency_benchmark_egapro.get"
+    }
+  ]
+}

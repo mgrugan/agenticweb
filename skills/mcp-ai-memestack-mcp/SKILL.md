@@ -1,0 +1,11 @@
+# MemeStack
+
+Visual search for memes, infographics and charts — by meaning, OCR text, or image similarity.
+
+Hosted MCP server `https://mcp.memestack.ai/mcp`, listed in the official MCP registry as `ai.memestack/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search Images** (`search.mcp_search_images.search`): Search memes, reaction images, charts, graphs, infographics and screenshots by meaning or keywords - the general image search. Use it when the user asks for "an image of...", "a picture showing...", "an infographic about..." or "a screenshot of...", or when an existing image would make an answer clearer. Semantic and keyword matching run together and merge. Returns each image with its caption, tags, image and page URLs and a ready citation (source, licence). Use the key words only: a long descriptive phrase matches fewer images strongly. MemeStack holds no technical or software diagrams (archi
+- **Search Charts** (`search.mcp_search_charts.search`): Search charts, graphs, maps and infographics with their source data: the dataset and its citation, the unit, the regions plotted and the period the chart actually shows. Use it when the user asks for "a chart that shows...", "a graph of ... over time", "data on ... by country" or a chart to back a claim. Two kinds of stored metadata: charts from Our World in Data and three statistical publishers (provenance 'authoritative') carry the publishing dataset and its citation, the period the chart displays (never the dataset's wider history), and whether the source has published newer data since the 
+- **Search OCR Text** (`search.mcp_search_text_in_image.search`): Find screenshots, memes and other images by the exact words printed in them (OCR text): a quote, a caption, a sign, a watermark. Use it when the user remembers the words on an image: "the meme that says...", "a screenshot with the text...", "the sign that reads...". Matches only the text in the image (the text_in_image field), not captions or tags, and returns strong matches only, each with a ready citation. Results exclude images classified controversial unless include_controversial is true.

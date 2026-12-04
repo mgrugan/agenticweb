@@ -1,0 +1,12 @@
+# Fidelon
+
+Public SEC and FINRA records on US financial advisors and firms: records, conflicts, city rankings.
+
+Hosted MCP server `https://shield.fidelon.com/mcp`, listed in the official MCP registry as `com.fidelon/shield`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Look Up an Advisor** (`tools.shield_lookup_advisor.search`): Looks up a US financial advisor by name or CRD number and returns their Fidelon TransparencyScore, current firm, registration type, a plain-English summary of their record and a fidelon.com profile link. Use it when the user names a specific advisor or wants to see an advisor's record. A name search returns up to five candidates and common names can match several people; the state, city and firm filters narrow it. The score measures transparency and regulatory record from public filings, not investment performance.
+- **Check Advisor Conflicts** (`tools.shield_check_advisor_conflicts.get`): Checks a financial advisor's conflicts of interest from their public filings: dual registration (fiduciary when advising, suitability when selling), outside business activities, their firm's record, their firm's fee schedule from its brochure and the conflicts the firm states in its own Form CRS and brochure, with a list of what was and was not read. Use it when the user asks whether an advisor has conflicts of interest or is weighing a specific advisor. Accepts a CRD number or a name.
+- **Check What Good Advice Should Cover** (`tools.shield_get_advice_checklist.get`): Returns a checklist of what good advice on a money topic usually covers (for example fees, alternatives, tax effects, risks, and topic-specific items such as rollover withholding or surrender charges), marking which items an answer covered and explaining why each missing item matters. Use it when the user shares advice they received, or you are giving advice on a rollover, annuity or insurance, tax, Social Security, debt, estate or investment decision, and want to see what a complete answer should address. Pass the topic and mark in `concepts_covered` only the items the answer actually discuss
+- **Search Fidelon Advisors** (`tools.shield_search.search`): Searches Fidelon's records of US financial advisors by name and returns matching advisors, each with an id, a title and a fidelon.com link. Use it to find an advisor when you only have a name. Each result's id retrieves the full record.

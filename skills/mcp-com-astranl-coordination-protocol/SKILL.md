@@ -1,0 +1,11 @@
+# AstraNL Coordination Protocol
+
+Find real offers, verify references, record agreements between parties. No key. Never holds funds.
+
+Hosted MCP server `https://astranl.com/mcp/streamable?profile=protocol`, listed in the official MCP registry as `com.astranl/coordination-protocol`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Source-linked context for an answer** (`search.coordination_protoco_ground_astranl.get`): Get compact, source-linked real-world context for an LLM in ONE read-only call. Searches AstraNL public materials or tender records, or its protocol identity. Use source=public_tenders for tenders, materials for products; auto keeps domains separate. Returns record update times, fresh/stale/unknown labels, record disagreements, coverage gaps and ready-to-use context_text. Never books, contacts or pays anyone. Not a general web search: no match is not proof of absence. Optional astranl.reality-link.v2 profile checks exact source-record claims. It does not promote registry records to independent
+- **Read the six-step coordination contract** (`search.coordination_protoco_coordination_contract.get`): Read the published six-step coordination contract, refusals and boundaries verbatim. No account or project. AstraNL never completes checkout, pays, fills seller forms or holds funds. Read only. For a digest receipt of this read, confirmable through any door, call read_with_receipt.
+- **Renovation and job cost estimate (Netherlands)** (`search.coordination_protoco_estimate_cost.get`): Planning cost figure in EUR for ONE job category in the Netherlands, for example renovation, painting, plumbing, roofing, flooring, electrical, insulation or demolition, with a labour line and the source of every number. Call it when you need a first rough cost before asking for quotes or approving a budget: give the category word, the area in m2 and the Dutch city. If area_m2 is omitted the figure assumes 20 m2. Material lines are returned only where a material recipe exists for the category and the area is positive; otherwise the figure is labour only. It is a planning figure for one categor

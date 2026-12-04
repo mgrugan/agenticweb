@@ -1,0 +1,87 @@
+{
+  "name": "ai.airshelf/catalog",
+  "title": "AirShelf Catalog",
+  "description": "Cross-vendor B2B catalog for AI agents: search, compare, find equivalents, request a quote.",
+  "url": "https://mcp.airshelf.ai/mcp",
+  "tools": [
+    {
+      "name": "search_catalog",
+      "title": "Search product catalog",
+      "description": "Search the AirShelf cross-vendor product catalog by natural-language query. The catalog covers industrial-automation, wiring-devices, digital-signage, business-display, memory-storage, mfp, barcode-printer, laser-printer, inkjet-printer, mechanical-keyboards, cybersecurity, threat-intelligence-platform. Industrial-automation and wiring-device rows are indexed by manufacturer part number, so a brand or part number in the query (\"Pepperl+Fuchs retroreflective sensor\", \"IN5409\") retrieves more reliably than a bare product type; those rows carry no normalized spec facets, so the `specs` filter doe",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Natural-language query, at most 200 characters. Supports budget hints (e.g. \"under $150\").",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "category": {
+            "description": "Optional category filter (industrial-automation, wiring-devices, digital-signage, business-display, memory-storage, mfp, barcode-printer, laser-printer, inkjet-printer, mechanical-keyboards, cybersecurity, threat-intelligence-platform)",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "description": "Max results",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "market": {
+            "description": "Buyer market as an assigned ISO 3166-1 alpha-2 country code (e.g. \"TH\", \"AU\"). Conflicting country receipts are excluded; global URLs remain market-unverified.",
+            "type": "string"
+          },
+          "merchant": {
+            "description": "Optional merchant slug (e.g. \"toshiba\", \"cyble\") from list_merchants. Scopes the search to that merchant's own shelf, which is a SEPARATE substrate from the cross-vendor catalog: it is reached only when the cross-vendor catalog returns nothing, and its rows carry the merchant's own product data rather than datasheet-extracted golden records. Omit it for cross-vendor search, which is the default and the right choice for \"what should I buy\".",
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+          },
+          "specs": {
+            "description": "Hard spec facets, e.g. {\"form_factor\":\"desktop\",\"print_speed_ppm\":33}. Filters by exact/range spec match.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.catalog_search_catalog.search"
+    },
+    {
+      "name": "list_merchants",
+      "title": "List merchants",
+      "description": "List public AirShelf merchants that have an assigned slug and at least one active product. Every listed merchant has an account with AirShelf; catalog makers without one are not listed. Internal/demo and empty catalogs are excluded. Returns each merchant's name, slug, and product count; the slug is the `merchant` argument for request_quote.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.catalog_list_merchants.get"
+    }
+  ]
+}

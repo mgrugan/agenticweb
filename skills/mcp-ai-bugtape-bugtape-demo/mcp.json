@@ -1,0 +1,298 @@
+{
+  "name": "ai.bugtape/bugtape-demo",
+  "title": "BugTape demo",
+  "description": "Read-only sample shop with captured bug evidence. No account or key needed.",
+  "url": "https://app.bugtape.ai/demo/mcp",
+  "tools": [
+    {
+      "name": "list_bugs",
+      "title": "List Bugs",
+      "description": "List bugs for the organization (flat, one row per deduplicated report). Supports filtering by status, severity, project, platform, deliveryFeed (all | urgent_critical | ui_ux), and text search. Each row includes affected_user_count, repeat_user_count, and user_spread (user_specific vs widespread). Diagnostic-class signals are excluded by default. Prefer list_bug_groups for grouped triage. A new project holds one labelled example bug (isExample: true, title starts \"Example: \"); it is practice data, not from the app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "new",
+              "known",
+              "working",
+              "resolved",
+              "silenced",
+              "awaiting_verification",
+              "verified_fixed"
+            ],
+            "description": "Filter by bug status"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "description": "Filter by severity"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Filter by project ID"
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "web",
+              "ios",
+              "android",
+              "react-native",
+              "flutter",
+              "server",
+              "other"
+            ],
+            "description": "Only bugs with an occurrence captured on this platform"
+          },
+          "deliveryFeed": {
+            "type": "string",
+            "enum": [
+              "all",
+              "urgent_critical",
+              "ui_ux"
+            ],
+            "description": "Delivery feed: all, urgent_critical (severity Score ≥ high and confidence ≥ 0.80), or ui_ux (is_ui_ux Noul ≥ 0.70). Defaults to the PAT or project setting."
+          },
+          "search": {
+            "type": "string",
+            "description": "Search text in title and description"
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20,
+            "description": "Number of results (default 20)"
+          },
+          "offset": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0,
+            "description": "Pagination offset"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.bugtape_demo_list_bugs.get"
+    },
+    {
+      "name": "list_projects",
+      "title": "List projects",
+      "description": "List all projects in the organization with their bug counts.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.bugtape_demo_list_projects.get"
+    },
+    {
+      "name": "get_live_occurrences",
+      "title": "Get Live Occurrences",
+      "description": "Get the most recent occurrences across the organization. Useful for live monitoring and tester workflows. Honors deliveryFeed (tool arg, else PAT / project).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50,
+            "description": "Max live occurrences to return"
+          },
+          "deliveryFeed": {
+            "type": "string",
+            "enum": [
+              "all",
+              "urgent_critical",
+              "ui_ux"
+            ],
+            "description": "Delivery feed: all, urgent_critical, or ui_ux. Defaults to the PAT or project setting."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.bugtape_demo_get_live_occurrences.get"
+    },
+    {
+      "name": "get_current_org",
+      "title": "Current workspace",
+      "description": "Return the credential workspace. Agent PATs resolve only their own workspace; human sessions use BUGTAPE_ORG_ID.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.bugtape_demo_get_current_org.get"
+    },
+    {
+      "name": "list_bug_groups",
+      "title": "List Bug Groups",
+      "description": "Grouped triage view: bugs collapsed across pages by error signature (one group per distinct error within a project, even when dedup created many bug rows). Each group includes projectId + groupKey (the stable group identity), a representative sampleBugId/sampleTitle, instanceCount, occurrenceCount, sessionCount, userCount, maxSeverity, topStatus, signalReason (why the classifier flagged it), browsers/oses, platforms (web/ios/android/react-native/flutter/server — one issue can span several), and anyRegression. Pass both projectId and groupKey as one groupRefs entry to bulk_update_bugs. Legacy g",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Filter by project ID"
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "web",
+              "ios",
+              "android",
+              "react-native",
+              "flutter",
+              "server",
+              "other"
+            ],
+            "description": "Only groups with an occurrence captured on this platform"
+          },
+          "assignee": {
+            "type": "string",
+            "description": "'unassigned', or a user id from list_team — narrows to bugs assigned to that person (or none)"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "new",
+              "known",
+              "working",
+              "resolved",
+              "silenced",
+              "awaiting_verification",
+              "verified_fixed"
+            ],
+            "description": "Filter by per-bug status (groups also expose aggregated topStatus)"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "description": "Filter by per-bug severity"
+          },
+          "search": {
+            "type": "string",
+            "description": "Search text in title and description"
+          },
+          "deliveryFeed": {
+            "type": "string",
+            "enum": [
+              "all",
+              "urgent_critical",
+              "ui_ux"
+            ],
+            "description": "Delivery feed: all, urgent_critical, or ui_ux. Defaults to the PAT or project setting."
+          },
+          "unresolved": {
+            "type": "boolean",
+            "default": false,
+            "description": "true = only groups whose aggregated topStatus is not resolved/silenced"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "last_seen",
+              "first_seen",
+              "count",
+              "severity",
+              "title",
+              "signal",
+              "assignee"
+            ],
+            "default": "last_seen",
+            "description": "Sort key: last_seen (default), first_seen, count (occurrences), severity, title, signal (regressions first), assignee (display name, unassigned last)"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "default": "desc",
+            "description": "Sort direction for the chosen key (default desc; ties break on last_seen desc)"
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20,
+            "description": "Number of groups (default 20)"
+          },
+          "offset": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0,
+            "description": "Pagination offset"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.bugtape_demo_list_bug_groups.get"
+    },
+    {
+      "name": "list_recommended_critical",
+      "title": "Find urgent issues",
+      "description": "Start here. Returns `sentToYou` first: bugs a person sent you with \"Send to agent\" (fix these first), then the prefiltered agent inbox: one row per signature group, new unique issues scored critical/high (or regressions). `id` is the best qualifying member. `member_id_sample` is at most 8 member ids; `instance_count` is the full count and `instances_path` lists the rest. Use this instead of list_bugs for what to work on. Diagnostic, silenced, and agent-acked rows are excluded.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "since": {
+            "type": "string",
+            "description": "ISO timestamp; only rows recommended after this"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.bugtape_demo_list_recommended_critical.get"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "name": "ch.drivelab/booking",
+  "title": "DriveLab Booking",
+  "description": "Find Swiss driving lessons, live availability, VKU, first aid and WAB courses; book on the website.",
+  "url": "https://drivelab.ch/wp-json/drivelab-mcp/v1/mcp",
+  "tools": [
+    {
+      "name": "search_driving_lessons",
+      "title": "Find driving lessons",
+      "description": "Find published driving-school profiles and bookable individual services for a Swiss town. Reuses DriveLab location coverage and ordering. Prices are per listed service; fees and final total are checked on the website. Use get_lesson_availability with returned instructor_id and service_id for free slots. Does not book.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Swiss town name or canonical town slug, for example Zürich, zuerich, Zug, Luzern."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "all",
+              "auto",
+              "motorcycle",
+              "trailer"
+            ]
+          },
+          "teaching_language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "fr",
+              "it"
+            ],
+            "description": "Only offers taught in this language. Omit to see all teaching languages."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en"
+            ],
+            "description": "Response and checkout language; does not filter the teaching language. Default de."
+          }
+        },
+        "required": [
+          "city"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London"
+      },
+      "key": "media.booking_search_driving_lessons.search"
+    },
+    {
+      "name": "search_courses",
+      "title": "Find group courses",
+      "description": "Find upcoming VKU, first aid/Nothelfer or WAB courses by town, with teaching language, prices, all sessions, availability and existing booking links. list_course_locations gives coverage. WAB can use existing partner booking calendars; unknown/stale availability is explicitly labelled. Does not reserve or pay.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Swiss town name or canonical town slug, for example Zürich, zuerich, Zug, Luzern."
+          },
+          "course_type": {
+            "type": "string",
+            "enum": [
+              "vku",
+              "first_aid",
+              "wab"
+            ]
+          },
+          "teaching_language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "fr",
+              "it"
+            ],
+            "description": "Only offers taught in this language. Omit to see all teaching languages."
+          },
+          "from_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Local calendar date YYYY-MM-DD in Europe/Zurich."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en"
+            ],
+            "description": "Response and checkout language; does not filter the teaching language. Default de."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "city",
+          "course_type"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "course_type": "vku",
+        "limit": 3
+      },
+      "key": "media.booking_search_courses.search"
+    },
+    {
+      "name": "list_course_locations",
+      "title": "List group-course coverage",
+      "description": "List towns with published upcoming DriveLab group-course listings and the WAB partner calendars supported by search_courses. Listing a town is not a promise of free seats.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en"
+            ],
+            "description": "Response and checkout language; does not filter the teaching language. Default de."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.booking_list_course_locations.get"
+    }
+  ]
+}

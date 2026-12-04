@@ -1,0 +1,170 @@
+{
+  "name": "com.ailately/research",
+  "title": "Ai Lately",
+  "description": "AI news through the people who build it: Ai Lately's reporting, people, companies and weekly moves.",
+  "url": "https://ailately.com/mcp",
+  "tools": [
+    {
+      "name": "search_coverage",
+      "title": "Search Ai Lately coverage",
+      "description": "Searches Ai Lately's published reporting and analysis and returns the best-matching pieces with short, source-linked passages. It should be used when the user wants Ai Lately's coverage of a topic, person, company or event, optionally within a date range. It covers Ai Lately's own articles and analysis only: not the web, not other outlets, and not news that is still unpublished. It holds no general AI reference material and gives no investment, legal or medical advice. A no_results status means Ai Lately has no matching coverage; it does not mean the event did not happen.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "What to look for, in plain words. Example: 'Nvidia Hugging Face acquisition'."
+          },
+          "entity_id": {
+            "description": "Limits results to pieces that name this person or organization. An entity id from a brief or a candidates list, like person/jensen-huang.",
+            "type": "string",
+            "pattern": "^(person|org)\\/[a-z0-9][a-z0-9-]{0,120}$"
+          },
+          "from": {
+            "description": "Earliest publication date, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "to": {
+            "description": "Latest publication date, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "editorial_types": {
+            "description": "Limits results to these editorial types. Opinion pieces argue a view and are not reporting.",
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "News",
+                "Analysis",
+                "Feature",
+                "Opinion",
+                "Roundup",
+                "Automated report"
+              ]
+            }
+          },
+          "limit": {
+            "default": 5,
+            "description": "How many pieces to return (1 to 8).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Opaque cursor taken from a previous result's next_cursor. It is valid only unchanged and with the same filters."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "media.research_search_coverage.search"
+    },
+    {
+      "name": "list_developments",
+      "title": "List documented moves, events and releases",
+      "description": "Lists the hires, departures, promotions, founding activity, board seats, deals, filings, lawsuits and product releases that Ai Lately has documented, each with its date and source. It should be used when the user asks what Ai Lately has recorded for a person, an organization or a date range. It covers the open part of Ai Lately's Signal (the last 14 days) and dated public company notes. Older Signal rows are outside this service, and the result says so when a range reaches back past the window. Each date is the Signal's recorded date, which can differ from when the source was published. Releas",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "person": {
+            "description": "A person's name.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "organization": {
+            "description": "An organization's name.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "entity_id": {
+            "description": "An entity id from a previous result, as an alternative to a name.",
+            "type": "string",
+            "pattern": "^(person|org)\\/[a-z0-9][a-z0-9-]{0,120}$"
+          },
+          "kinds": {
+            "description": "move: hires, departures, promotions, foundings, board seats. event: deals, filings, lawsuits, policy, incidents, research, capital. release: software and model drops. company_note: dated facts on a company page.",
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "move",
+                "event",
+                "release",
+                "company_note"
+              ]
+            }
+          },
+          "subtypes": {
+            "description": "Narrows within a kind. Moves: hire, departure, promotion, founding, board, acquihire. Events: deal, filing, lawsuit, policy, incident, research, capital, other. Releases: rumored, dated, small_ring, wide, pulled.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 30
+            }
+          },
+          "certainty": {
+            "description": "Confirmed means a company statement, filing or the person's own public words. Reported means reputable press citing sources. Inferred is a labeled pattern read.",
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "reported",
+              "inferred"
+            ]
+          },
+          "query": {
+            "description": "Words that must appear in the headline or description.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "from": {
+            "description": "Earliest date, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "to": {
+            "description": "Latest date, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Rows to return (1 to 20).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Opaque cursor taken from a previous result's next_cursor. It is valid only unchanged and with the same filters."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.research_list_developments.get"
+    }
+  ]
+}

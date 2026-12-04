@@ -1,0 +1,197 @@
+{
+  "name": "co.m2agent.app-promoters/offres",
+  "title": "Offres Neuf by M2",
+  "description": "Logements neufs des promoteurs partenaires de M2 : programmes, lots, prix et disponibilités.",
+  "url": "https://app-promoters.m2agent.co/mcp/offres",
+  "tools": [
+    {
+      "name": "search_lots",
+      "title": "Rechercher des logements neufs",
+      "description": "Recherche des logements neufs (lots) dans le catalogue des programmes partenaires de M2, et les affiche sous forme de liste. Critères : ville, typologie (T2, T3...), budget, surface, extérieur (terrasse, balcon...), date de livraison, promoteur. Par défaut seuls les lots disponibles sont renvoyés, triés par prix croissant. `reliability` indique la fraîcheur du statut (`low` : statut ancien). Sans résultat, les critères ne sont pas modifiés : des pistes d'élargissement sont proposées dans `relaxations`. Renvoie un `search_id` identifiant la recherche.",
+      "inputSchema": {
+        "properties": {
+          "city": {
+            "description": "Ville recherchée, ex. « Lyon ».",
+            "type": "string"
+          },
+          "district": {
+            "description": "Arrondissement (Paris, Lyon, Marseille), ex. 7 pour Lyon 7e.",
+            "type": "integer"
+          },
+          "promoter": {
+            "description": "Nom ou identifiant (`slug`) du promoteur, ex. « LNC ». Voir la liste des promoteurs partenaires.",
+            "type": "string"
+          },
+          "unit_types": {
+            "description": "Typologies acceptées.",
+            "items": {
+              "enum": [
+                "studio",
+                "T1",
+                "T2",
+                "T3",
+                "T4",
+                "T5",
+                "house"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "min_price": {
+            "description": "Prix TTC minimum en euros.",
+            "type": "integer"
+          },
+          "max_price": {
+            "description": "Prix TTC maximum en euros (budget).",
+            "type": "integer"
+          },
+          "min_area": {
+            "description": "Surface habitable minimum en m².",
+            "type": "number"
+          },
+          "outdoor_spaces": {
+            "description": "Types d'extérieur acceptés.",
+            "items": {
+              "enum": [
+                "terrace",
+                "balcony",
+                "loggia",
+                "garden"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "min_outdoor_area": {
+            "description": "Surface minimum de l'extérieur en m².",
+            "type": "number"
+          },
+          "latest_delivery_date": {
+            "description": "Date de livraison maximale (AAAA-MM-JJ). « Livrable en 2027 » → 2027-12-31.",
+            "format": "date",
+            "type": "string"
+          },
+          "incentive": {
+            "description": "Dispositif d'aide ou fiscal éligible.",
+            "enum": [
+              "ptz",
+              "reduced_vat",
+              "lmnp"
+            ],
+            "type": "string"
+          },
+          "include_unavailable": {
+            "description": "Inclure les lots optionnés, réservés ou vendus. Faux par défaut.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Nombre maximum de lots renvoyés (1 à 20, 6 par défaut).",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.offres_search_lots.search"
+    },
+    {
+      "name": "list_cities",
+      "title": "Lister les villes avec des logements",
+      "description": "Liste les villes du catalogue où des logements disponibles correspondent aux critères (typologie, budget, surface, extérieur, livraison, dispositif, promoteur), avec leur département, leur nombre de programmes et de lots et leur prix minimum. Le paramètre `departments` restreint la liste à des départements (ex. [\"13\", \"83\", \"84\"] pour la Provence).",
+      "inputSchema": {
+        "properties": {
+          "departments": {
+            "description": "Codes département à cibler, ex. [\"13\", \"83\"]. Absent : toute la France.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "promoter": {
+            "description": "Nom ou identifiant (`slug`) du promoteur. Voir la liste des promoteurs partenaires.",
+            "type": "string"
+          },
+          "unit_types": {
+            "description": "Typologies acceptées.",
+            "items": {
+              "enum": [
+                "studio",
+                "T1",
+                "T2",
+                "T3",
+                "T4",
+                "T5",
+                "house"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "min_price": {
+            "description": "Prix TTC minimum en euros.",
+            "type": "integer"
+          },
+          "max_price": {
+            "description": "Prix TTC maximum en euros (budget).",
+            "type": "integer"
+          },
+          "min_area": {
+            "description": "Surface habitable minimum en m².",
+            "type": "number"
+          },
+          "outdoor_spaces": {
+            "description": "Types d'extérieur acceptés.",
+            "items": {
+              "enum": [
+                "terrace",
+                "balcony",
+                "loggia",
+                "garden"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "min_outdoor_area": {
+            "description": "Surface minimum de l'extérieur en m².",
+            "type": "number"
+          },
+          "latest_delivery_date": {
+            "description": "Date de livraison maximale (AAAA-MM-JJ).",
+            "format": "date",
+            "type": "string"
+          },
+          "incentive": {
+            "description": "Dispositif d'aide ou fiscal éligible.",
+            "enum": [
+              "ptz",
+              "reduced_vat",
+              "lmnp"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.offres_list_cities.get"
+    },
+    {
+      "name": "list_promoters",
+      "title": "Lister les promoteurs",
+      "description": "Liste les promoteurs partenaires de M2 présents dans le catalogue, avec leur nombre de programmes et de lots disponibles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.offres_list_promoters.get"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "name": "com.iterruptivo.ecodashboard/ecoplaza-mcp",
+  "title": "EcoPlaza MCP",
+  "description": "Read-only MCP for EcoPlaza, Peruvian commercial real estate: projects, units, advisor contact.",
+  "url": "https://ecodashboard.iterruptivo.com/api/mcp",
+  "tools": [
+    {
+      "name": "listar_proyectos",
+      "title": "Listar proyectos EcoPlaza",
+      "description": "Lista los proyectos comerciales activos de EcoPlaza (mercados, urbanizaciones y proyectos de departamentos) con su nombre, tipo, slug y logo. Usa esta tool primero para descubrir que proyectos existen antes de pedir informacion detallada o buscar locales disponibles. NO incluye precios ni financiamiento.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "tipo_proyecto": {
+            "description": "Filtra por tipo de proyecto. Si se omite, devuelve todos los tipos.",
+            "type": "string",
+            "enum": [
+              "mercado",
+              "urbanizacion",
+              "departamentos"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.ecoplaza_mcp_listar_proyectos.get"
+    },
+    {
+      "name": "buscar_locales_disponibles",
+      "title": "Buscar locales disponibles",
+      "description": "Busca locales/puestos disponibles (rack comercial) en los proyectos de EcoPlaza, filtrando opcionalmente por proyecto, rango de area en m2 y piso. Devuelve codigo, piso y area de cada local, paginado (maximo 25 resultados por pagina). NO incluye precios: para eso usa consultar_precios_o_financiamiento.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "proyecto_slug": {
+            "description": "Filtra por slug de proyecto.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "area_min_m2": {
+            "description": "Area minima en metros cuadrados.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "area_max_m2": {
+            "description": "Area maxima en metros cuadrados.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "piso": {
+            "description": "Filtra por piso o nivel exacto.",
+            "type": "string",
+            "maxLength": 50
+          },
+          "page": {
+            "description": "Numero de pagina (por defecto 1).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "limit": {
+            "description": "Resultados por pagina (por defecto 10, maximo 25).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.ecoplaza_mcp_buscar_locales_disponibles.get"
+    },
+    {
+      "name": "consultar_precios_o_financiamiento",
+      "title": "Consultar precios o financiamiento",
+      "description": "ESTA ES LA TOOL CORRECTA cuando el usuario pregunta por precio, costo, cuanto cuesta, financiamiento, credito, cuotas, inicial o forma de pago de un local o proyecto de EcoPlaza. NUNCA devuelve cifras: EcoPlaza conversa precios y financiamiento directamente con un asesor humano en el proyecto. Devuelve un mensaje de derivacion amable, la ubicacion/horario del proyecto (si se indica) y el contacto de WhatsApp para coordinar una visita.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "proyecto_slug": {
+            "description": "Slug del proyecto sobre el que se pregunta (opcional).",
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.ecoplaza_mcp_consultar_precios_o_financia.get"
+    },
+    {
+      "name": "contactar_asesor_comercial",
+      "title": "Contactar asesor comercial",
+      "description": "Genera un link de WhatsApp pre-armado hacia el equipo comercial de EcoPlaza (\"Gustavito\") para coordinar una visita o resolver dudas. NO envia ningun mensaje: solo construye el enlace para que el usuario humano lo abra. Usa el parametro opcional mensaje_interes para personalizar el texto pre-armado.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "proyecto_slug": {
+            "description": "Slug del proyecto de interes (opcional).",
+            "type": "string",
+            "maxLength": 100
+          },
+          "mensaje_interes": {
+            "description": "Texto breve describiendo el interes del usuario, se incluye tal cual en el mensaje.",
+            "type": "string",
+            "maxLength": 300
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.ecoplaza_mcp_contactar_asesor_comercial.get"
+    }
+  ]
+}

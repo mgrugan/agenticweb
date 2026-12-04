@@ -1,0 +1,191 @@
+{
+  "name": "app.blumee/flowers",
+  "title": "Blumee — flower delivery comparison (Germany)",
+  "description": "Compare flower delivery in Germany: find bouquets by text or photo, order at partner florists.",
+  "url": "https://api.blumee.app/mcp",
+  "tools": [
+    {
+      "name": "search_flower_offers",
+      "title": "Search flower offers",
+      "description": "Find real flower bouquets and potted plants for sale, from a description. Use this whenever the user asks for flowers in words: a flower type, colour, occasion, recipient, budget or delivery deadline (e.g. 'red roses under 40 EUR for tomorrow', 'something cheerful for a colleague'). Pass the request as `query` in any language; add structured fields when you know them. Also use it when the user shows a photo but match_bouquet_photo cannot receive the file: describe the flowers, colours and style you see and search with those. Returns ranked offers with price, shop, delivery time and links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "What the user is looking for, in their own words, any language (e.g. 'pink peonies for my mum's birthday'). Required."
+          },
+          "flowers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 8,
+            "description": "Flower or plant types, any language (e.g. [\"roses\", \"eucalyptus\"])."
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "maxItems": 6,
+            "description": "Colours, any language."
+          },
+          "occasion": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Occasion, e.g. birthday, thank you, wedding, anniversary."
+          },
+          "recipient": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Who the flowers are for, e.g. mother, colleague, partner."
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Style, e.g. rustic, minimalist, romantic, wild meadow."
+          },
+          "min_price_eur": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Lower price limit in EUR. Hard filter."
+          },
+          "max_price_eur": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10000,
+            "description": "Upper price limit in EUR, inclusive. Hard filter."
+          },
+          "max_delivery_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Latest acceptable delivery, in days from today, for an address in Germany (1 = tomorrow). If the user names a date, convert it to days. Hard filter on the shop-stated delivery time."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "How many offers to return (default 8, max 20)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.flowers_search_flower_offers.search"
+    },
+    {
+      "name": "browse_catalog",
+      "title": "Browse catalog",
+      "description": "List offers by exact attributes: flower, colour, occasion, shop, price range, delivery time, with sorting and paging. Use this to answer \"what does shop X have\", \"cheapest tulips\", or to page through everything matching a filter. The first call (no cursor) also returns available_values — the valid flower, colour, occasion and shop values. For free-form wishes use search_flower_offers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flowers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 10,
+            "description": "German flower names exactly as listed in available_values.flowers (e.g. \"Rose\", \"Tulpe\")."
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "maxItems": 10,
+            "description": "Colour values exactly as listed in available_values.colors."
+          },
+          "occasions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 10,
+            "description": "Occasion keywords, e.g. \"birthday\", \"valentines\", \"Geburtstag\". Matched as substrings."
+          },
+          "shops": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 10,
+            "description": "Shop names exactly as listed in available_values.shops."
+          },
+          "min_price_eur": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Lower price limit in EUR. Hard filter."
+          },
+          "max_price_eur": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10000,
+            "description": "Upper price limit in EUR, inclusive. Hard filter."
+          },
+          "max_delivery_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Latest acceptable delivery, in days from today, for an address in Germany (1 = tomorrow). If the user names a date, convert it to days. Hard filter on the shop-stated delivery time."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "default",
+              "price_asc",
+              "price_desc",
+              "newest"
+            ],
+            "description": "Result order. Default mixes shops."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "How many offers to return (default 8, max 20)."
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "next_cursor from a previous browse_catalog call, for the next page."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.flowers_browse_catalog.get"
+    }
+  ]
+}

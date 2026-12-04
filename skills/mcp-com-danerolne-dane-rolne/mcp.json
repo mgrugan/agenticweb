@@ -1,0 +1,327 @@
+{
+  "name": "com.danerolne/dane-rolne",
+  "title": "Dane Rolne: pasze, sery, sklepy i gospodarstwa w Polsce",
+  "description": "Pasze dla drobiu, przepisy i kultury do sera, sklepy i gospodarstwa w Polsce, ze źródłem i datą.",
+  "url": "https://danerolne.com/mcp?z=rejestr-mcp",
+  "tools": [
+    {
+      "name": "moduly_wiedzy_rolniczej",
+      "title": "Moduły wiedzy dla rolnika",
+      "description": "Moduły wiedzy podłączone do huba za zgodą właścicieli: Targ Rolny (ogłoszenia rolnicze, strony gospodarstw); Moja Pasza (pasze dla drobiu, mieszanki paszowe, normy żywienia drobiu, dodatki paszowe); Moja Gmina (ponad 800 gmin z całej Polski dla mieszkańców i przyjezdnych, aktualności gminy, BIP i przetargi, dojazd, noclegi i jedzenie, dom kultury i urząd, w Gietrzwałdzie dla pielgrzymów: msze w Sanktuarium); Moja Serowarnia (kultury bakteryjne, przepisy na sery). Zwraca tematy, narzędzia, zasady każdego modułu (znaczenie pól odpowiedzi i zastrzeżenia), warunki korzystania i co serwer modułu zb",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.dane_rolne_moduly_wiedzy_rolniczej.get"
+    },
+    {
+      "name": "targ_szukaj_ogloszen",
+      "title": "Targ Rolny: Szukaj ogłoszeń rolniczych",
+      "description": "Farm classifieds, ads to buy and sell farm goods (ogłoszenia rolnicze, sprzedam, kupię, po ile): hay, straw, oats, grain, potatoes, eggs, piglets, laying hens (siano, słoma, owies, zboże, ziemniaki, jajka, jaja, prosięta, kury nioski). Returns offers grouped by product: lowest price per kg or piece with date (cena za kilogram albo sztukę), number of ads, distance from a town, links; wanted ads in separate groups. Field gospodarstwa: matching items from farm pages with price and date. Field co takes Polish words, e.g. \"siano\", \"owies\", \"jajka\"; field gdzie takes a Polish town, only when the use",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "co": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Towar, np. \"owies\", \"siano\", \"jaja\"; bez tego wszystkie"
+          },
+          "gdzie": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Gmina, miasto albo wieś, od której liczyć odległość, np. \"Kielce\", \"Złotów\", \"Gubin\". Tylko miejsce podane przez użytkownika; bez niego pole zostaje puste."
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 40,
+            "minimum": 1,
+            "description": "Ile grup, domyślnie 10"
+          },
+          "promien_km": {
+            "type": "number",
+            "maximum": 1000,
+            "minimum": 1,
+            "description": "Promień w km od miejsca z pola gdzie; bez tego cała Polska"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.dane_rolne_targ_szukaj_ogloszen.get"
+    },
+    {
+      "name": "pasze_o_bazie",
+      "title": "Moja Pasza: O bazie pasz",
+      "description": "About the Moja Pasza feed database (baza pasz): how many feed ingredients, supplements, ready feeds and shops it has, categories and species, price dates, license and how to cite. [Moduł wiedzy Moja Pasza, https://mojapasza.com; hub przekazuje pytanie do jego serwera]",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.dane_rolne_pasze_o_bazie.get"
+    },
+    {
+      "name": "pasze_skladniki_paszy",
+      "title": "Moja Pasza: Surowce paszowe",
+      "description": "Feed ingredient composition and nutrient content (skład surowców paszowych, wartość pokarmowa, ile białka), e.g. soybean meal: energy, protein (białko), calcium, phosphorus, fibre, fat, amino acids, GMO and organic flags for 121 standard ingredients (zboża, śruta sojowa, śruta rzepakowa, groch, bobik, łubin, kreda) and branded feed products with price. Field zapytanie takes Polish names, e.g. \"jęczmień\", \"śruta sojowa\". Without a query returns categories; pelny=true gives the full profile. [Moduł wiedzy Moja Pasza, https://mojapasza.com; hub przekazuje pytanie do jego serwera]",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "od": {
+            "type": "integer",
+            "maximum": 500,
+            "minimum": 0,
+            "description": "Od którego wyniku zacząć (0 = pierwszy). Gdy wynik ma pole dalej, kolejna strona zaczyna się od od = dalej.od"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 40,
+            "minimum": 1,
+            "description": "Ile surowców zwrócić, domyślnie 15"
+          },
+          "pelny": {
+            "type": "boolean",
+            "description": "true = pełny skład każdego surowca (minerały, aminokwasy, witaminy)"
+          },
+          "kategoria": {
+            "enum": [
+              "Ziarna, nasiona i strączkowe",
+              "Produkty uboczne, śruty i oleje",
+              "Pasze pochodzenia zwierzęcego",
+              "Susze z roślin zielonych",
+              "Susze z warzyw i owoców",
+              "Zielonki (pasze świeże)",
+              "Kiszonki",
+              "Okopowe i bulwiaste",
+              "Dodatki mineralne",
+              "Aminokwasy i dodatki paszowe",
+              "Premiksy",
+              "Koncentraty",
+              "Gotowe mieszanki (pełnoporcjowe)",
+              "Z kuchni (skład przybliżony)"
+            ],
+            "type": "string",
+            "description": "Tylko surowce z tej kategorii"
+          },
+          "zapytanie": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Nazwa albo jej początek, np. \"pszenica\", \"śruta\", \"fosforan\""
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.dane_rolne_pasze_skladniki_paszy.get"
+    },
+    {
+      "name": "pasze_normy_drobiu",
+      "title": "Moja Pasza: Normy żywieniowe drobiu",
+      "description": "Poultry nutrient requirements (normy żywieniowe drobiu, zapotrzebowanie, ile białka potrzebują): energy, protein (białko), calcium (wapń), phosphorus, fibre and sodium for laying hens (kury nioski), broilers (brojlery), ducks (kaczki), geese (gęsi) and turkeys (indyki) by age. Also the maximum safe share of each ingredient for that age and how much feed a hen eats per day (ile paszy zjada kura dziennie, g na dzień). Without parameters lists species and periods. [Moduł wiedzy Moja Pasza, https://mojapasza.com; hub przekazuje pytanie do jego serwera]",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "drob": {
+            "enum": [
+              "kury-nioski-lekkie",
+              "kury-nioski-ciezkie",
+              "brojlery",
+              "kaczki",
+              "gesi",
+              "indyki"
+            ],
+            "type": "string",
+            "description": "Gatunek, np. kury-nioski-lekkie, brojlery"
+          },
+          "plec": {
+            "enum": [
+              "indory",
+              "indyczki"
+            ],
+            "type": "string",
+            "description": "Indyki na mięso: indory (domyślnie) albo indyczki"
+          },
+          "okres": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Okres albo jego fragment, np. \"powyżej 45\", \"starter\", \"1-6 tygodni\""
+          },
+          "kierunek": {
+            "enum": [
+              "mieso",
+              "rozrod"
+            ],
+            "type": "string",
+            "description": "Młode gęsi: mieso (domyślnie) albo rozrod"
+          },
+          "system_chowu": {
+            "enum": [
+              "sciolka",
+              "klatki"
+            ],
+            "type": "string",
+            "description": "Kury nioski w nieśności: sciolka (też wybieg; domyślnie) albo klatki. Książka podaje dla nich inne białko, wapń i sód"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.dane_rolne_pasze_normy_drobiu.get"
+    },
+    {
+      "name": "pasze_szukaj_dodatkow",
+      "title": "Moja Pasza: Szukaj dodatków paszowych",
+      "description": "Poultry feed supplement products sold in Poland, where to buy (dodatki paszowe, czym uzupełnić brak, gdzie kupić): premix (premiks), concentrates (koncentrat), feed chalk (kreda pastewna), grit, oyster shell (muszle), phosphate (fosforan), salt, yeast, amino acids and complete ready feeds (gotowa pasza dla niosek). Search by what the feed lacks (brakuje: calcium wapn, phosphorus fosfor, protein bialko, methionine metionina), species or name. Returns producer, label dosage, nutrient content, cheapest shop offer with price per kg, price date, link and shop location, and cost per hen for 30 days ",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "od": {
+            "type": "integer",
+            "maximum": 500,
+            "minimum": 0,
+            "description": "Od którego wyniku zacząć (0 = pierwszy). Gdy wynik ma pole dalej, kolejna strona zaczyna się od od = dalej.od"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 20,
+            "minimum": 1,
+            "description": "Ile wyników zwrócić, domyślnie 10"
+          },
+          "sklep": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 3,
+            "description": "Tylko oferty i propozycje z jednego sklepu: sklep_id z huba Dane Rolne, czyli domena sklepu, np. specdrob.pl. Nieznany sklep daje odmowę z listą dostępnych w polu dostepne_sklepy. Gdy sklep nie ma czegoś, co uzupełnia brak, wynik podaje produkt innego sklepu albo surowiec wzorcowy z polem spoza_sklepu: true. Bez parametru oferty wszystkich sklepów"
+          },
+          "sortuj": {
+            "enum": [
+              "zawartosc",
+              "koszt_na_kure",
+              "cena_skladnika",
+              "cena_za_kg",
+              "nazwa"
+            ],
+            "type": "string",
+            "description": "zawartosc (domyślnie przy brakuje), koszt_na_kure (w dawce z etykiety, 30 dni), cena_skladnika (zł za 100 g szukanego składnika, z brakuje), cena_za_kg albo nazwa"
+          },
+          "bez_gmo": {
+            "type": "boolean",
+            "description": "true = tylko produkty oznaczone jako bez GMO"
+          },
+          "brakuje": {
+            "enum": [
+              "bialko",
+              "energia",
+              "wapn",
+              "fosfor",
+              "sod",
+              "lizyna",
+              "metionina",
+              "treonina",
+              "tryptofan",
+              "mangan",
+              "cynk",
+              "zelazo",
+              "selen",
+              "jod",
+              "miedz",
+              "witamina_a",
+              "witamina_d3",
+              "witamina_e"
+            ],
+            "type": "string",
+            "description": "Czego brakuje w paszy, np. fosfor, wapn, sod, bialko, metionina"
+          },
+          "dawka_g": {
+            "type": "number",
+            "maximum": 400,
+            "minimum": 5,
+            "description": "Pasza na ptaka dziennie w g, do kosztu na kurę; bez niej dla niosek typowa z poradnika rasy"
+          },
+          "gatunek": {
+            "enum": [
+              "nioski",
+              "odchow",
+              "brojlery",
+              "kaczki",
+              "gesi",
+              "indyki",
+              "przepiorki",
+              "trzoda",
+              "bydlo",
+              "konie",
+              "kroliki"
+            ],
+            "type": "string",
+            "description": "Dla kogo według etykiety; produkty bez zawężenia na etykiecie też pasują. Pasze dla innych zwierząt (trzoda, bydło, konie, króliki) pokazujemy tylko, gdy gatunek, słowa albo nazwa o nie proszą. Gdy słowa zapytania nazywają inne ptaki albo sama nazwa wskazuje produkt dla jednego innego gatunku, wygrywają słowa, a odpowiedź mówi o tym w polu uwaga_o_gatunku"
+          },
+          "kategoria": {
+            "enum": [
+              "Koncentraty",
+              "Premiksy",
+              "Dodatki mineralne",
+              "Produkty uboczne, śruty i oleje",
+              "Aminokwasy i dodatki paszowe",
+              "Mieszanki do osobnego karmidła",
+              "Ziarna, nasiona i strączkowe",
+              "Gotowe mieszanki (pełnoporcjowe)",
+              "Pasze uzupełniające"
+            ],
+            "type": "string",
+            "description": "Tylko produkty z tej kategorii"
+          },
+          "zapytanie": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Nazwa produktu, producenta albo jej fragment, np. \"kreda\", \"Rolpol\", \"premiks\". Zwykłe słowa też działają: \"pasza dla niosek\", \"gotowa pasza\""
+          },
+          "miejscowosc": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Miejscowość albo gmina użytkownika, np. Złotów, Puławy, „Dębno, zachodniopomorskie”. Tylko miejsce podane przez użytkownika; bez niego pole zostaje puste. Nie zawęża wyników: oferty są z całej Polski. Oferty sklepów z punktem odbioru dostają odleglosc_km (linia prosta między środkami gmin, nie droga) i najblizszy_punkt. Kolejności wyników nie zmienia."
+          },
+          "wojewodztwo": {
+            "enum": [
+              "dolnoslaskie",
+              "kujawsko-pomorskie",
+              "lubelskie",
+              "lubuskie",
+              "lodzkie",
+              "malopolskie",
+              "mazowieckie",
+              "opolskie",
+              "podkarpackie",
+              "podlaskie",
+              "pomorskie",
+              "slaskie",
+              "swietokrzyskie",
+              "warminsko-mazurskie",
+              "wielkopolskie",
+              "zachodniopomorskie"
+            ],
+            "type": "string",
+            "description": "Województwo użytkownika, gdy pyta, gdzie kupić blisko. Tylko miejsce podane przez użytkownika; bez niego pole zostaje puste. Nie zawęża wyników: oferty są z całej Polski. Zaznacza oferty z niego (w_twoim_wojewodztwie) i adresy odbioru osobistego; kolejności nie zmienia"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.dane_rolne_pasze_szukaj_dodatkow.get"
+    }
+  ]
+}

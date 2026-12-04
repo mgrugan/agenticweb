@@ -1,0 +1,243 @@
+{
+  "name": "com.hadacart/catalog-snapshots",
+  "title": "Hadacart KR/US product search and purchase links",
+  "description": "Search KR/US products, dated options and unit prices; original merchant affiliate purchase links.",
+  "url": "https://hadacart.com/api/catalog/mcp",
+  "tools": [
+    {
+      "name": "find_buying_guides",
+      "title": "find_buying_guides",
+      "description": "Find KR/US buying guides by keywords and destination. Returns dated comparisons, exact product references and cited FAQ answers; an unsupported question is not a product fact. Use find_purchase_candidates for the buyer's chosen constraints.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Literal validated reviewed-question text, guide keywords and dated primary/option labels or SKUs of explicitly referenced products, honoring the guide option filter. Question text can ask about unsupported claims; answers are not positive feature evidence. Finds documentation only, not exact candidate membership, current stock or compatibility; not general translation."
+          },
+          "destinationCountry": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Filter guide example country only, never product shipping eligibility or the actual buyer address."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{3}$",
+            "description": "Exact native currency of guide examples; no exchange-rate conversion."
+          },
+          "sellerId": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Exact guide-declared merchant or catalog merchant of an explicitly referenced guide product ID; never inferred from search text, ID prefixes or unrestricted candidate membership."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "sheet",
+              "mL",
+              "g",
+              "egg",
+              "pair",
+              "piece"
+            ],
+            "description": "Guide-declared comparison unit, not guessed contents or product equivalence."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum buying-question guides to return (1–50, default 20)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Zero-based guide directory pagination offset."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.catalog_snapshots_find_buying_guides.search"
+    },
+    {
+      "name": "search_products",
+      "title": "search_products",
+      "description": "Search merchant catalogs by keywords or exact identifiers. Set affiliateLinkedOnly=true for recorded issued links. Use find_purchase_candidates with buyer destination and currency for a purchase route.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productCondition": {
+            "type": "string",
+            "enum": [
+              "new",
+              "used",
+              "refurbished"
+            ],
+            "description": "Exact recorded merchant-declared product condition. Unknown or mixed/unclassified condition is excluded when supplied. Not independent inspection, grade equivalence, current availability or a selected-option guarantee."
+          },
+          "purchaseMode": {
+            "type": "string",
+            "enum": [
+              "one-time-purchase-advertisement"
+            ],
+            "description": "Exact recorded advertised purchase mode. Unknown modes are excluded when supplied. Normal-purchase advertised price is not a rental/monthly quote or buyer-specific selected-option/final total."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Product title, brand, merchant/category keywords, or exact recorded ISBN13/SKU/catalog ID."
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "all",
+              "domestic",
+              "international"
+            ],
+            "description": "Merchant origin grouping relative to Korea (all, domestic, international); not buyer shipping country."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Native 3-letter currency code (e.g. KRW, USD) or all; explicit currency required for price filters and sorting."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "전체",
+              "리빙·키친",
+              "디지털",
+              "문구·데스크",
+              "패션",
+              "신발",
+              "뷰티·생활",
+              "식품·커피"
+            ],
+            "description": "Korean catalog category filter."
+          },
+          "sellerId": {
+            "type": "string",
+            "description": "Connected Hadacart merchant ID filter."
+          },
+          "maxPrice": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum native-currency advertised product price, excluding shipping and tax."
+          },
+          "minPrice": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum native-currency advertised product price."
+          },
+          "availableOnly": {
+            "type": "boolean",
+            "description": "If true, include only records marked available at source capture; excludes unknown."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based pagination offset."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum products to return (1–100, default 50)."
+          },
+          "affiliateLinkedOnly": {
+            "type": "boolean",
+            "description": "Only products with an official issued affiliate link; final approval can be pending."
+          },
+          "maxSnapshotAgeHours": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Maximum elapsed hours since source capture; not a live check."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "sheet",
+              "mL",
+              "g",
+              "egg",
+              "pair",
+              "piece"
+            ],
+            "description": "Quantity unit (sheet, mL, g, egg, pair, piece); requires referenceQuantity."
+          },
+          "referenceQuantity": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Positive reference quantity for unit pricing (e.g. 100 or 1)."
+          },
+          "maxUnitPrice": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum native-currency price per referenceQuantity; requires currency, unit and referenceQuantity."
+          },
+          "minPackageQuantity": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum recorded total package quantity in the selected unit."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "default",
+              "priceAsc",
+              "priceDesc",
+              "unitPriceAsc"
+            ],
+            "description": "Sort order (default, priceAsc, priceDesc, unitPriceAsc); price/unit sort requires explicit currency."
+          },
+          "maxOptionPrice": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Nonnegative ceiling on a dated exact Keychron option unit price. Requires optionQuery, sellerId keychron and USD; excludes unknown prices, shipping and tax. Zero candidate results include bounded optionBudgetEvidence for the same named option, preserving destination and buyer ceiling. Not current inventory, final total or buyer spending authorization."
+          },
+          "productId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9_.-]+$",
+            "description": "Exact case-sensitive Hadacart catalog product ID. Applied together with every other filter; an unknown ID or mismatch returns zero candidates without falling back to title search. Not a provider variant ID."
+          },
+          "optionQueryMode": {
+            "type": "string",
+            "enum": [
+              "terms",
+              "exact"
+            ],
+            "description": "Requires optionQuery. Default terms is literal-token discovery. exact matches the entire case-sensitive recorded option name, including spaces and punctuation; no trimming, normalization or variant substitution. terms allows up to100characters; exact allows up to200characters."
+          },
+          "optionQuery": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Literal tokens must match the same captured option name. Requires sellerId and explicit currency. No product-price/unit ranking filters; revalidate exact option for budgets. Does not infer current stock."
+          },
+          "destinationCountry": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Shipping destination; market denotes merchant grouping, not buyer country"
+          },
+          "destinationRegion": {
+            "type": "string",
+            "description": "Buyer state or region code (requires destinationCountry) for shipping policy assessment."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.catalog_snapshots_search_products.search"
+    }
+  ]
+}

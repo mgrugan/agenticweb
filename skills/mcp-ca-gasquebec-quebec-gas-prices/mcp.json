@@ -1,0 +1,169 @@
+{
+  "name": "ca.gasquebec/quebec-gas-prices",
+  "title": "Gas Quebec: Quebec fuel prices",
+  "description": "Live Quebec gas and diesel prices: cheapest stations nearby, city fair price, 30-day history.",
+  "url": "https://mcp.gasquebec.ca/mcp",
+  "tools": [
+    {
+      "name": "list_cities",
+      "title": "List tracked Quebec cities",
+      "description": "List every Quebec municipality where Gas Quebec tracks gas stations, as name + slug pairs (the city_slug the price tools take). Names only, no prices. Use it when the user asks which places are covered, or when search_locations cannot match a place. Coverage is the province of Quebec only; prices come from Régie Essence Québec (Régie de l'énergie du Québec).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.quebec_gas_prices_list_cities.get"
+    },
+    {
+      "name": "search_locations",
+      "title": "Look up a Quebec city slug",
+      "description": "Fuzzy-match a Quebec city or region name and return its slug, the city_slug that get_city_prices and get_fill_up_verdict take. It matches city and region names only: it does not find gas stations, brands, street addresses, postal codes or landmarks, and returns no coordinates and no prices. Places outside Quebec have no data, so do not search for them. Region results (e.g. Laurentides) are not accepted by the price tools; pick a city. Skip this call when the slug is obvious: lowercase, accents dropped, spaces as hyphens, Saint/Sainte spelled out (Trois-Rivières = trois-rivieres, Québec City = ",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "City or region name, e.g. \"Sherbrooke\", \"St-Jérôme\" or \"Gaspésie\". Not a station, brand, address or postal code."
+          },
+          "lang": {
+            "default": "fr",
+            "description": "Language for result labels",
+            "type": "string",
+            "enum": [
+              "fr",
+              "en"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "shopping.quebec_gas_prices_search_locations.search"
+    },
+    {
+      "name": "find_cheapest_stations",
+      "title": "Find stations near a point",
+      "description": "List gas stations around a latitude/longitude in Quebec with current prices in ¢/L, ranked by value (the default: price plus a 1¢/L-per-km distance penalty, the best answer to \"where should I fill up\"), by price, or by distance. Each station comes with name, brand, address, city, distance and all three fuel prices, so this is also the way to look up a specific station or brand: search around its location with sort=distance and pick it out by name or brand. There is no geocoding tool: turn a postal code, address, landmark or neighbourhood into approximate coordinates yourself. If the user gives",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": 44,
+            "maximum": 63,
+            "description": "Latitude in decimal degrees (Quebec: 44 to 63). Estimate it yourself from a postal code, address or landmark."
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -80,
+            "maximum": -57,
+            "description": "Longitude in decimal degrees (Quebec: -80 to -57). Estimate it yourself from a postal code, address or landmark."
+          },
+          "radius_km": {
+            "default": 10,
+            "description": "Search radius in km, default 10, max 30 (larger values are rejected)",
+            "type": "number",
+            "maximum": 30
+          },
+          "fuel_type": {
+            "default": "ordinaire",
+            "description": "Which price ranks the stations: ordinaire = regular, super = premium, diesel = diesel. All three prices are returned either way.",
+            "type": "string",
+            "enum": [
+              "ordinaire",
+              "super",
+              "diesel"
+            ]
+          },
+          "limit": {
+            "default": 5,
+            "description": "Number of stations to return, default 5, max 10",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 10
+          },
+          "sort": {
+            "default": "value",
+            "description": "value = price + 1¢/L per km of distance (default); price = cheapest first; distance = closest first",
+            "type": "string",
+            "enum": [
+              "value",
+              "price",
+              "distance"
+            ]
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": 44,
+        "lng": -80,
+        "limit": 3
+      },
+      "key": "shopping.quebec_gas_prices_find_cheapest_stations.search"
+    },
+    {
+      "name": "get_city_prices",
+      "title": "Get a city's current fuel prices",
+      "description": "Current gas prices for one Quebec city: station count, minimum and average ¢/L for regular, premium and diesel, and the five cheapest stations for regular (name, address, price). Use it for \"how much is gas in X\", \"cheapest gas in X\" and comparing stations or brands within a city. Takes a city slug, not a region and not a place outside Quebec; an unknown slug returns an error, after which resolve it with search_locations.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city_slug": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "City slug: lowercase, no accents, hyphens (e.g. \"montreal\", \"quebec\", \"trois-rivieres\", \"saint-jean-sur-richelieu\"). Use search_locations or list_cities when unsure."
+          }
+        },
+        "required": [
+          "city_slug"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city_slug": "London"
+      },
+      "key": "shopping.quebec_gas_prices_get_city_prices.get"
+    },
+    {
+      "name": "get_fill_up_verdict",
+      "title": "Should I fill up now or wait?",
+      "description": "Whether gas is fairly priced in a Quebec city right now, and whether to fill up now or wait. Returns the city's average regular price against a fair price derived from the Régie de l'énergie's daily cost estimates, with a verdict (good, fair or high) and fill-now/wait advice, plus a low/fair/high verdict for premium and diesel from where today's price sits in its own 30-day range. Use it for \"is now a good time to fill up\", \"should I wait\" or \"is $X a good price\". Current state only: it returns no past prices, and no tool does. Fields are null during data gaps or for an unknown slug.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city_slug": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "City slug: lowercase, no accents, hyphens (e.g. \"sherbrooke\", \"levis\"). Use search_locations or list_cities when unsure."
+          }
+        },
+        "required": [
+          "city_slug"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city_slug": "London"
+      },
+      "key": "shopping.quebec_gas_prices_get_fill_up_verdict.get"
+    }
+  ]
+}

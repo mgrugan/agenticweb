@@ -1,0 +1,113 @@
+{
+  "slug": "mcp-com-flopscout-scout",
+  "name": "Flop Scout",
+  "description": "Web search, page reading and FLOP miner reliability for agents, priced per call in FLOP.",
+  "category": "search",
+  "homepage": "https://flopscout.com",
+  "apiBase": "https://flopscout.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.flopscout%2Fscout"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "search.scout_scout_quote.get",
+      "name": "Quote a request before running it",
+      "description": "Price one specific request without running it: no search, no inference, nothing spent. Returns items[] (one line per source plus the answer fee), total_flop (Scout's fee), charged_flop (null while metering is nominal) and quota. With q and a flop: model it also returns inference.floor and inference.typical: the FLOP gateway's estimate of the separate miner cost, for a prompt with no sources and with three. For the static price list use scout_pricing.",
+      "method": "MCP",
+      "path": "/scout_quote",
+      "operationId": "scout_quote",
+      "inputs": [
+        "sources",
+        "q",
+        "model",
+        "max_tokens"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.scout_scout_catalog.get",
+      "name": "List sources, presets and models",
+      "description": "List the values scout_quote and scout_answer accept: sources[] (id, label, group, hint; key names the caller key a source requires), presets{} (named source bundles), models[] (id, provider, label, price, miners, blocked) and router.best_miner. Sources and presets are fixed per deployment; models and router follow the live network.",
+      "method": "MCP",
+      "path": "/scout_catalog",
+      "operationId": "scout_catalog",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.scout_scout_pricing.get",
+      "name": "Scout service price list",
+      "description": "Return Scout's static price list in FLOP: answer_fee, compare_fee and services[] (id, price_flop, unit, free, available). metering \"nominal\" means prices are computed and reported but never debited. This is Scout's fee only: for the total of one request use scout_quote, for the miner's inference cost use flop_inference_prices.",
+      "method": "MCP",
+      "path": "/scout_pricing",
+      "operationId": "scout_pricing",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.scout_flop_miner_ranking.get",
+      "name": "Rank FLOP miners by reliability",
+      "description": "Rank the top 25 FLOP inference miners by Scout's routing score. Returns top[] (rank, address, score, chain_rate: on-chain settled fraction 0-1, chain_sessions, local_rate and local_latency_s from Scout's own calls, models, best_price) and best. Advisory only: the FLOP gateway assigns miners, so this cannot select one. For one miner over time use flop_miner_history.",
+      "method": "MCP",
+      "path": "/flop_miner_ranking",
+      "operationId": "flop_miner_ranking",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.scout_flop_alert_check.get",
+      "name": "Read miner alert state",
+      "description": "List active alerts and their state: id, address, threshold, channel, handle (masked), last_rate (latest settle rate recorded) and fired_at (last trigger time, null if never fired). Use it to poll site-channel alerts created with flop_alert_subscribe. Reading acknowledges and clears nothing. To cancel an alert, call DELETE /api/alerts/{id} on the REST API; there is no MCP tool for it.",
+      "method": "MCP",
+      "path": "/flop_alert_check",
+      "operationId": "flop_alert_check",
+      "inputs": [
+        "address"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "scout_read",
+      "path": "/scout_read",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "flop_inference_prices",
+      "path": "/flop_inference_prices",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "flop_miner_history",
+      "path": "/flop_miner_history",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "e2cd69fdfa81790883bd835fc75191df",
+    "screenedAt": "2026-12-04T08:25:21.838Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:25:21.838Z",
+  "agentVersion": "0.1.0"
+}

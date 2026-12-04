@@ -1,0 +1,227 @@
+{
+  "name": "com.aiappsthatwork/tools",
+  "title": "AI Apps That Work free tools",
+  "description": "Real cost per AI result, LLM prices, switch costs, shutdown dates, A/B test sizes and judge checks.",
+  "url": "https://aiappsthatwork.com/mcp",
+  "tools": [
+    {
+      "name": "model_prices",
+      "title": "AI model prices",
+      "description": "Looks up list prices for LLMs (USD per million input, output and cached input tokens, and context size), image models (USD per image by quality and size) and video models (USD per second by resolution), with each price's source page, the date prices were checked and any announced API shutdown.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "A model id such as 'gpt-4o' (only exact id matches, if any), or words that must all appear in the id, name or provider, such as 'claude sonnet'. Omitted: every model.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "kind": {
+            "default": "all",
+            "description": "llm for text models priced per token, image per image, video per second",
+            "type": "string",
+            "enum": [
+              "llm",
+              "image",
+              "video",
+              "all"
+            ]
+          },
+          "limit": {
+            "default": 25,
+            "description": "Most models to return",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.tools_model_prices.get"
+    },
+    {
+      "name": "model_shutdowns",
+      "title": "AI model shutdown dates",
+      "description": "Lists announced API shutdown dates for AI models from OpenAI, Anthropic, Google and other providers, with days left, the suggested replacement, the source page, and links to a cost comparison and a side-by-side test of the replacement where this site has them.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "A model id such as 'gpt-4o' (only exact id matches, if any), or words that must all appear in the model ids or provider, such as 'anthropic'. Omitted: every model.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "includePast": {
+            "default": false,
+            "description": "Include shutdowns whose date has passed",
+            "type": "boolean"
+          },
+          "today": {
+            "description": "Date to count days from, YYYY-MM-DD. Omitted: today in UTC.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.tools_model_shutdowns.get"
+    },
+    {
+      "name": "build_judge_prompt",
+      "title": "Judge prompt builder",
+      "description": "Builds a pass/fail LLM-as-a-judge prompt for one kind of AI step (make, answer, transform, extract, judge, find, predict, plan, act or learn). Returns the prompt with {{input}} and {{result}} placeholders, numbered pass conditions (the block's starter conditions unless you send your own), up to 3 pass and 3 fail examples interleaved, and a JSON or XML answer format.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "block": {
+            "type": "string",
+            "enum": [
+              "make",
+              "answer",
+              "transform",
+              "extract",
+              "judge",
+              "find",
+              "predict",
+              "plan",
+              "act",
+              "learn"
+            ],
+            "description": "What the AI step does. make: creates new content from a request (an image, a post, slides, advice); answer: replies to a question that has a right answer (a support reply, a policy question, a how-to); transform: reshapes material faithfully (a rewrite, a translation, text to speech); extract: pulls out what's in the input (fields from a PDF, speech to text, text from a photo); judge: gives a label, score or choice that can be checked now (moderation, routing, a guardrail); find: picks the few relevant items out of many (search, recommendations); predict: makes an estimate that can only be checked later (will this lead buy, is this fraud, when will it arrive); plan: turns a goal into steps (a research plan, a multi-step task); act: takes one action with side effects (send an email, take a payment, call an API); learn: updates a model or prompt from examples (a voice clone, prompt tuning)."
+          },
+          "featureDescription": {
+            "default": "",
+            "description": "Who uses the feature, what they ask for and what a good result gives them",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "criteria": {
+            "description": "Pass conditions, one per item. Omitted: the starter conditions for the block.",
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "workedExamples": {
+            "default": [],
+            "description": "Real results that worked first time; labelled pass in the prompt",
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "input": {
+                  "default": "",
+                  "description": "What the step received",
+                  "type": "string",
+                  "maxLength": 4000
+                },
+                "result": {
+                  "type": "string",
+                  "maxLength": 4000,
+                  "description": "What the step produced, in full"
+                }
+              },
+              "required": [
+                "result"
+              ]
+            }
+          },
+          "failedExamples": {
+            "default": [],
+            "description": "Real results that didn't work; labelled fail in the prompt",
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "input": {
+                  "default": "",
+                  "description": "What the step received",
+                  "type": "string",
+                  "maxLength": 4000
+                },
+                "result": {
+                  "type": "string",
+                  "maxLength": 4000,
+                  "description": "What the step produced, in full"
+                }
+              },
+              "required": [
+                "result"
+              ]
+            }
+          },
+          "outputFormat": {
+            "default": "json",
+            "description": "How the judge answers",
+            "type": "string",
+            "enum": [
+              "json",
+              "xml-tags"
+            ]
+          },
+          "includeReasoning": {
+            "default": true,
+            "description": "Whether the judge writes a short reason before its verdict",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "block"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "block": "make"
+      },
+      "key": "tools.tools_build_judge_prompt.get"
+    },
+    {
+      "name": "launch_checklist",
+      "title": "AI launch checklist",
+      "description": "The 20 AI-specific launch checks for an AI app (spending caps, rate limits, server-side keys, credit charging, version tags, records of which results worked first time, real cost per result, switching models safely). Returns the checks not yet done, each with why it matters and a request for a coding agent, plus one combined request.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "done": {
+            "default": [],
+            "description": "Ids of checks already done. Ids: spend-cap, rate-limits, server-keys, capped-retries, provider-budget, every-call-charged, deduct-server-side, refund-failures, one-charge-per-request, output-metadata, versioned-regenerations, outcome-events, events-by-version, step-costs, wasted-spend, who-it-fails-for, prompts-in-git, switch-flags, replay-set, shutdown-plan.",
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "group": {
+            "description": "Only checks in one group: cost (cost and abuse), charging (charging for ai use), traceability (a record of every ai result), signals (what worked, for whom, at what cost), change (switching safely)",
+            "type": "string",
+            "enum": [
+              "cost",
+              "charging",
+              "traceability",
+              "signals",
+              "change"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.tools_launch_checklist.get"
+    }
+  ]
+}

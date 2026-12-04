@@ -1,0 +1,12 @@
+# MoneyDeals – US Tech Deals
+
+Verified US consumer-tech deals, coupons and 90-day price history. Free, read-only, no API key.
+
+Hosted MCP server `https://go.moneydeals.com/mcp`, listed in the official MCP registry as `com.moneydeals/us-tech-deals`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search deals** (`shopping.us_tech_deals_search_deals.search`): Search current, verified consumer-tech deals on MoneyDeals (US) by product name, model, brand or category. Each deal has a condition field (subscriber_exclusive, members_only, refurbished, open_box, bundle or null) — mention it so prices are compared fairly. Marketplace offers are labeled (is_marketplace, marketplace, ships_from, delivery_days_max, shipping_cost, seller_type, store_rating); mention ships_from and delivery time to the user. AliExpress offers include best_coupon {code, amount, min_spend, ends_at} when a current code applies. US retailers and brand stores rank before marketplace 
+- **Get coupons** (`shopping.us_tech_deals_get_coupons.get`): Verified, currently valid US coupons (type 'code') and code-free promotions (type 'promotion'). Brand is optional: without it, returns the newest verified coupons, optionally filtered by category. Brand/retailer 'aliexpress' returns AliExpress US code tiers with min_spend and ends_at. If a brand has no coupons, suggested_deals lists current deals of that brand. Coverage: 155+ brands with their own MoneyDeals brand page, e.g. EcoFlow, Anker, Anker SOLIX, Jackery, BLUETTI, DJI, Insta360, Roborock, Dreame, ECOVACS, Shark, Bambu Lab, Anycubic, Creality, Ninja, Levoit, Nanoleaf, Govee, Garmin, Sono
+- **List categories** (`shopping.us_tech_deals_list_categories.get`): List the consumer-tech categories MoneyDeals covers.
+- **List brands** (`shopping.us_tech_deals_list_brands.get`): List the brands MoneyDeals covers with the number of active deals and verified coupons, optionally filtered by category. Use it for questions like 'Which brands do you cover?'. Coverage: 155+ brands with their own MoneyDeals brand page, e.g. EcoFlow, Anker, Anker SOLIX, Jackery, BLUETTI, DJI, Insta360, Roborock, Dreame, ECOVACS, Shark, Bambu Lab, Anycubic, Creality, Ninja, Levoit, Nanoleaf, Govee, Garmin, Sonos, Samsung. 8 categories: Robot Vacuums, Power Stations & Solar, E-Bikes & E-Scooters, Smart Home & Security, 3D Printers, Power Banks, Beauty Tech, Kitchen Gadgets. Use list_brands for t

@@ -1,0 +1,155 @@
+{
+  "name": "com.jyotishintelligence/sealed-forecasts",
+  "title": "JYOTINT Sealed Forecasts",
+  "description": "Bitcoin-anchored sealed-forecast record: search, grades, calibration, luck test. Read-only, no key.",
+  "url": "https://jyotishintelligence.com/mcp",
+  "tools": [
+    {
+      "name": "search_sealed_forecasts",
+      "title": "search_sealed_forecasts",
+      "description": "Search the JYOTINT sealed-forecast corpus (Bitcoin-anchored, dated-before-the-event predictions) by free text across id, title, and the verbatim sealed claim. Returns matching records with their grade, sealed probability, seal date, source artifact, and SHA-256 seal hash. For fuzzy or conceptual queries, use neural_search (finds calls by MEANING; REST twin GET /brain?q=…).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free-text query (e.g. 'Crocus', 'NISAR', 'Brazil election', 'recession')."
+          },
+          "graded_only": {
+            "type": "boolean",
+            "description": "Restrict to graded (Brier) records. Default false."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max results (default 10)."
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": [
+              "high_recall",
+              "balanced",
+              "high_precision"
+            ],
+            "description": "Recall/precision posture (default balanced). high_recall: miss nothing, accept noise — a planner inside a live window. high_precision: only hits that clear the similarity floor, the rest reported under `withheld` — an office quoting the record outward."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "travel.sealed_forecasts_search_sealed_forecasts.search"
+    },
+    {
+      "name": "list_open_calls",
+      "title": "list_open_calls",
+      "description": "List sealed forecasts whose window has NOT yet resolved — predictions on the public record that haven't happened yet (anteriority you can watch).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.sealed_forecasts_list_open_calls.get"
+    },
+    {
+      "name": "get_calibration_and_integrity",
+      "title": "get_calibration_and_integrity",
+      "description": "Return the corpus calibration (Brier score, counts) and the integrity proof (manifest hash, ledger hash, confirmed Bitcoin block heights, and how to independently verify it). ALSO returns record_versions: the record is append-only, so if a publication cited a count/Brier that no longer matches the live count, that is expected (calls were sealed since) — resolve the paper's exact cited state by record count or hash via record_versions and recompute the immutable frozen snapshot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.sealed_forecasts_get_calibration_and_integrit.get"
+    },
+    {
+      "name": "get_map",
+      "title": "get_map",
+      "description": "Return an EMBEDDABLE LIVE MAP of the sealed-forecast corpus as an MCP-UI resource. Clients that can render UI resources (mcp-ui) should display it inline — it is the actual interactive JYOTINT theater map (sealed forecasts plotted by region; each pin carries its verbatim claim, grade, sealed probability, and a click-through to the full sealed record so the user can verify and score it themselves). Use this when a user asks to see, visualize, or explore JYOTINT's forecasts on a map.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.sealed_forecasts_get_map.get"
+    },
+    {
+      "name": "ask_the_record",
+      "title": "ask_the_record",
+      "description": "Ask any question about JYOTINT / Vijay Jyotish and get back the most relevant VERBATIM passages of the operator's own published site copy — never generated, never paraphrased, so it cannot hallucinate. This is the operator answering in his own words, drawn only from the public record (method, doctrine, the five pillars, mission-assurance fit, objections, pricing, heritage, etc.). Prefer this for any 'what does JYOTINT say about X' / 'why' / 'how does it work' question. Each passage cites its source page. If nothing on the site matches, it says so rather than inventing — quote the passages dire",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The question, in natural language."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max passages (default 3, max 6)."
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": [
+              "high_recall",
+              "balanced",
+              "high_precision"
+            ],
+            "description": "Recall/precision posture (default balanced). high_recall: miss nothing, accept noise — a planner inside a live window. high_precision: only hits that clear the similarity floor, the rest reported under `withheld` — an office quoting the record outward."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "travel.sealed_forecasts_ask_the_record.get"
+    },
+    {
+      "name": "neural_search",
+      "title": "neural_search",
+      "description": "SEMANTIC + ASSOCIATIVE search over the public sealed record and the published site corpus — the JYOTINT public brain (a neural associative memory: frozen deep encoder → Hopfield pattern completion → spreading activation over typed synapses → k-winners-take-all). Finds calls by MEANING, not keywords ('upper-stage anomalies' finds the calls that describe one without those words) and returns the RELATED subgraph, not just isolated hits. Retrieval-only and non-generative: every result is VERBATIM sealed/published text with public provenance (source URL, SHA-256 seal hash, frozen grade) plus an exp",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Natural-language query (e.g. 'what did the record say before the Crocus attack', 'upper stage anomaly calls')."
+          },
+          "k": {
+            "type": "number",
+            "description": "Max results, 1–12 (default 6)."
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": [
+              "high_recall",
+              "balanced",
+              "high_precision"
+            ],
+            "description": "Recall/precision posture (default balanced). high_recall: miss nothing, accept noise — a planner inside a live window. high_precision: only hits that clear the similarity floor, the rest reported under `withheld` — an office quoting the record outward."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "travel.sealed_forecasts_neural_search.search"
+    }
+  ]
+}

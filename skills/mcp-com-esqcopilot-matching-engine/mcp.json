@@ -1,0 +1,1076 @@
+{
+  "name": "com.esqcopilot/matching-engine",
+  "title": "ESQ Matching Engine",
+  "description": "Find and compare licensed US lawyers from official licensing records, with sources. No legal advice.",
+  "url": "https://match.esqcopilot.com/mcp/c/eyJrIjoiY29ubmVjdG9yIiwiaSI6ImNvbl9tY3BfcmVnaXN0cnlfZXNxIiwicCI6Im1jcC1yZWdpc3RyeSJ9.3b61cb285412dd02ba328c4c5ccd0b00",
+  "tools": [
+    {
+      "name": "get_search_filters",
+      "title": "What to ask before searching for a lawyer",
+      "description": "Use first when someone wants a lawyer but the state or type of legal issue is unclear (\"I need a lawyer\", \"help me with my landlord\"). Returns the few filters still needed (state, type of issue, location, timing, budget) and what was understood, for the person to confirm. Does not answer the legal question and stores nothing. This is a listing service, not a lawyer referral service. No lawyer pays for placement or ranking of any kind.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "description": {
+            "description": "Short description of the legal need. Used only to pick a practice area and to notice a cost concern (then free and low-cost options are shown); not stored.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "practice_area": {
+            "description": "Practice area, e.g. 'Landlord-Tenant Law', 'Family Law', 'Criminal Law'",
+            "type": "string",
+            "maxLength": 80
+          },
+          "subpractice_area": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "matter_type": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "civil",
+              "criminal",
+              "administrative",
+              "transactional",
+              "family",
+              "other"
+            ]
+          },
+          "procedural_stage": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "pre_filing",
+              "filed",
+              "hearing_scheduled",
+              "trial",
+              "post_judgment",
+              "appeal",
+              "transaction",
+              "unknown"
+            ]
+          },
+          "client_side": {
+            "description": "Which side the user is on. ESQ Matching Engine has no record of which side lawyers usually represent, so results carry a warning to ask.",
+            "type": "string",
+            "enum": [
+              "tenant",
+              "landlord",
+              "employee",
+              "employer",
+              "plaintiff",
+              "defendant",
+              "buyer",
+              "seller",
+              "other",
+              "unknown"
+            ]
+          },
+          "service_needed": {
+            "type": "string",
+            "enum": [
+              "advice_consultation",
+              "negotiation",
+              "document_preparation",
+              "litigation",
+              "ongoing_representation",
+              "unknown"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+            "description": "US state, two-letter code or name, e.g. CA or California"
+          },
+          "county": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "zip": {
+            "description": "5-digit ZIP code, only if the user agreed to share it",
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          },
+          "court": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "remote_ok": {
+            "description": "User is willing to work with a lawyer remotely (phone or video) anywhere in the state",
+            "type": "boolean"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "emergency",
+              "critical_deadline",
+              "soon",
+              "routine",
+              "long_term"
+            ]
+          },
+          "deadline_date": {
+            "description": "A deadline the USER reported (hearing, filing, response). ESQ Matching Engine does not verify or calculate deadlines.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "deadline_type": {
+            "type": "string",
+            "enum": [
+              "hearing",
+              "filing",
+              "response",
+              "other"
+            ]
+          },
+          "consultation_by": {
+            "description": "Latest date the user wants a first consultation",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "representation_start_by": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Date as YYYY-MM-DD"
+          },
+          "budget_max": {
+            "description": "Total budget the user mentioned, in US dollars",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "budget_min": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "billing_preference": {
+            "type": "string",
+            "enum": [
+              "hourly",
+              "flat_fee",
+              "contingency",
+              "retainer",
+              "any"
+            ]
+          },
+          "max_consultation_fee": {
+            "description": "0 means the user wants a free first consultation",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "payment_plan_needed": {
+            "type": "boolean"
+          },
+          "reduced_fee_eligible": {
+            "description": "User may qualify for pro bono, legal aid or reduced fees",
+            "type": "boolean"
+          },
+          "languages": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "language_required": {
+            "description": "True if the language is essential, not just preferred",
+            "type": "boolean"
+          },
+          "min_years_licensed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "accessibility_needs": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "communication": {
+            "type": "string",
+            "enum": [
+              "phone",
+              "email",
+              "video",
+              "in_person",
+              "any"
+            ]
+          },
+          "exclude_attorney_ids": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "priorities": {
+            "description": "Older way to pick an order; used only when sort is not given (price: published_fees_first, speed: availability_reported_first, experience: years_licensed, proximity: nearest_office).",
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "price",
+                "speed",
+                "experience",
+                "proximity"
+              ]
+            }
+          },
+          "include_unconfirmed_practice_area": {
+            "description": "Also include licensed lawyers whose practice areas are not on record (labeled clearly)",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.matching_engine_get_search_filters.search"
+    },
+    {
+      "name": "search_attorneys",
+      "title": "Search the lawyer listing",
+      "description": "Use when someone wants to find a lawyer for a U.S. legal issue, e.g. \"tenant lawyers in Santa Ana\" or \"employment lawyers in Los Angeles\". Needs the state and type of legal issue (or a short description the person confirms). Pass sort when the person picks an order (nearest_office by default, last_name, years_licensed, free_consultation_first, published_fees_first, availability_reported_first) and page for more. Returns a plain summary, the filters applied, shared_notes that apply to every listing (read once), up to three ask_the_user questions, and each listing's own facts: which filters it m",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "description": {
+            "description": "Short description of the legal need. Used only to pick a practice area and to notice a cost concern (then free and low-cost options are shown); not stored.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "practice_area": {
+            "description": "Practice area, e.g. 'Landlord-Tenant Law', 'Family Law', 'Criminal Law'",
+            "type": "string",
+            "maxLength": 80
+          },
+          "subpractice_area": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "matter_type": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "civil",
+              "criminal",
+              "administrative",
+              "transactional",
+              "family",
+              "other"
+            ]
+          },
+          "procedural_stage": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "pre_filing",
+              "filed",
+              "hearing_scheduled",
+              "trial",
+              "post_judgment",
+              "appeal",
+              "transaction",
+              "unknown"
+            ]
+          },
+          "client_side": {
+            "description": "Which side the user is on. ESQ Matching Engine has no record of which side lawyers usually represent, so results carry a warning to ask.",
+            "type": "string",
+            "enum": [
+              "tenant",
+              "landlord",
+              "employee",
+              "employer",
+              "plaintiff",
+              "defendant",
+              "buyer",
+              "seller",
+              "other",
+              "unknown"
+            ]
+          },
+          "service_needed": {
+            "type": "string",
+            "enum": [
+              "advice_consultation",
+              "negotiation",
+              "document_preparation",
+              "litigation",
+              "ongoing_representation",
+              "unknown"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+            "description": "US state, two-letter code or name, e.g. CA or California"
+          },
+          "county": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "zip": {
+            "description": "5-digit ZIP code, only if the user agreed to share it",
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          },
+          "court": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "remote_ok": {
+            "description": "User is willing to work with a lawyer remotely (phone or video) anywhere in the state",
+            "type": "boolean"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "emergency",
+              "critical_deadline",
+              "soon",
+              "routine",
+              "long_term"
+            ]
+          },
+          "deadline_date": {
+            "description": "A deadline the USER reported (hearing, filing, response). ESQ Matching Engine does not verify or calculate deadlines.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "deadline_type": {
+            "type": "string",
+            "enum": [
+              "hearing",
+              "filing",
+              "response",
+              "other"
+            ]
+          },
+          "consultation_by": {
+            "description": "Latest date the user wants a first consultation",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "representation_start_by": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Date as YYYY-MM-DD"
+          },
+          "budget_max": {
+            "description": "Total budget the user mentioned, in US dollars",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "budget_min": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "billing_preference": {
+            "type": "string",
+            "enum": [
+              "hourly",
+              "flat_fee",
+              "contingency",
+              "retainer",
+              "any"
+            ]
+          },
+          "max_consultation_fee": {
+            "description": "0 means the user wants a free first consultation",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "payment_plan_needed": {
+            "type": "boolean"
+          },
+          "reduced_fee_eligible": {
+            "description": "User may qualify for pro bono, legal aid or reduced fees",
+            "type": "boolean"
+          },
+          "languages": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "language_required": {
+            "description": "True if the language is essential, not just preferred",
+            "type": "boolean"
+          },
+          "min_years_licensed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "accessibility_needs": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "communication": {
+            "type": "string",
+            "enum": [
+              "phone",
+              "email",
+              "video",
+              "in_person",
+              "any"
+            ]
+          },
+          "exclude_attorney_ids": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "priorities": {
+            "description": "Older way to pick an order; used only when sort is not given (price: published_fees_first, speed: availability_reported_first, experience: years_licensed, proximity: nearest_office).",
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "price",
+                "speed",
+                "experience",
+                "proximity"
+              ]
+            }
+          },
+          "include_unconfirmed_practice_area": {
+            "description": "Also include licensed lawyers whose practice areas are not on record (labeled clearly)",
+            "type": "boolean"
+          },
+          "attribution_token": {
+            "description": "Signed campaign/partner token issued by ESQ Matching Engine, if the user arrived through a partner link",
+            "type": "string",
+            "maxLength": 600
+          },
+          "preference_set_id": {
+            "description": "Saved filters from update_listing_criteria",
+            "type": "string",
+            "maxLength": 40
+          },
+          "limit": {
+            "description": "Listings per page, 1 to 10; default 5",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "page": {
+            "description": "Page of the full list, from 1; default 1. Every listing that meets the filters can be reached page by page.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "sort": {
+            "description": "The order the person picked: nearest_office (default: same city, then same ZIP area, then the rest), last_name, years_licensed (most first, where the admission date is on record), free_consultation_first, published_fees_first or availability_reported_first. Equal listings keep a fixed shuffle. The order never says one lawyer is better.",
+            "type": "string",
+            "enum": [
+              "nearest_office",
+              "last_name",
+              "years_licensed",
+              "free_consultation_first",
+              "published_fees_first",
+              "availability_reported_first"
+            ]
+          },
+          "verbosity": {
+            "description": "compact (default): shared notes once at the top and each lawyer's own facts; full adds every source detail per lawyer",
+            "type": "string",
+            "enum": [
+              "compact",
+              "full"
+            ]
+          },
+          "introduction_ready_only": {
+            "description": "Deprecated since 2026-11-04 and ignored. Every listed lawyer is shown and can be contacted the same way.",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.matching_engine_search_attorneys.search"
+    },
+    {
+      "name": "estimate_legal_cost",
+      "title": "What will representation cost?",
+      "description": "Use when the person asks what a lawyer or a type of legal issue will cost. Returns only published fees, confirmed quotes or sourced market figures, each labeled; says plainly when there is not enough data instead of guessing. Not a quote. This is a listing service, not a lawyer referral service. No lawyer pays for placement or ranking of any kind.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "practice_area": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "description": {
+            "description": "Short description of the legal need. Used only to pick a practice area and to notice a cost concern (then free and low-cost options are shown); not stored.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+            "description": "US state, two-letter code or name, e.g. CA or California"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "consultation_only",
+              "limited_scope",
+              "full_representation",
+              "unknown"
+            ]
+          },
+          "billing_preference": {
+            "type": "string",
+            "enum": [
+              "hourly",
+              "flat_fee",
+              "contingency",
+              "retainer",
+              "any"
+            ]
+          },
+          "budget_max": {
+            "description": "Total budget the user mentioned, in US dollars",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "attorney_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.matching_engine_estimate_legal_cost.get"
+    },
+    {
+      "name": "prepare_case_brief",
+      "title": "Prepare my CaseBrief for a lawyer conversation (nothing is saved)",
+      "description": "Use when the person wants to get ready to talk to a lawyer about their own matter, e.g. \"help me organize my eviction case before I call a lawyer\" or \"what should I bring to a consultation about unpaid overtime\". Organizes ONLY what the person says into an editable brief: a short summary of the matter, matter type, confirmed state and city, dated chronology, people involved by role, evidence checklist, consultation questions, deadlines exactly as the person reported them, and a short redacted outreach summary. Each item is labeled (user_says, user_has, suggestion, unknown). Asks for missing de",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "action": {
+            "description": "create (default), update after the person edits anything, preview to show the outreach summary, discard to drop the brief",
+            "type": "string",
+            "enum": [
+              "create",
+              "update",
+              "preview",
+              "discard"
+            ]
+          },
+          "brief_id": {
+            "description": "The brief_id from an earlier answer, so the same brief is updated",
+            "type": "string",
+            "pattern": "^cb_[A-Za-z0-9]{10,24}$"
+          },
+          "original_statement": {
+            "description": "A short summary of what happened and what help the person wants, in a few sentences. Keep the same summary on later updates of this brief.",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 4000
+          },
+          "matter": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "description": "Type of legal issue, e.g. 'eviction notice', 'unpaid overtime', 'car keeps breaking down'",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "alternative_types": {
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              },
+              "objective": {
+                "description": "What the person wants to happen",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "state": {
+                "description": "State where the MATTER is. Ask; never guess it from where the person is.",
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 40
+              },
+              "state_confirmed_by_user": {
+                "description": "True only after the person confirmed the state",
+                "type": "boolean"
+              },
+              "county": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "city": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "client_side": {
+                "type": "string",
+                "enum": [
+                  "tenant",
+                  "landlord",
+                  "employee",
+                  "employer",
+                  "buyer",
+                  "seller",
+                  "plaintiff",
+                  "defendant",
+                  "other",
+                  "unknown"
+                ]
+              },
+              "procedural_stage": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "notice_received",
+                  "pre_filing",
+                  "filed",
+                  "hearing_scheduled",
+                  "trial",
+                  "post_judgment",
+                  "appeal",
+                  "unknown"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "facts": {
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "date": {
+                  "description": "YYYY-MM-DD or YYYY-MM, only as the person said it",
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+                },
+                "date_is_approximate": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "type": "string",
+                  "enum": [
+                    "user_says",
+                    "user_has",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "participants": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "me",
+                    "other_side",
+                    "employer",
+                    "landlord",
+                    "seller_or_dealer",
+                    "manufacturer",
+                    "witness",
+                    "agency",
+                    "court",
+                    "other"
+                  ]
+                },
+                "description": {
+                  "description": "Optional. Names stay out of the outreach summary unless the person asks to include them.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              },
+              "required": [
+                "role"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "evidence_have": {
+            "description": "Documents or items the person says they have",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "questions": {
+            "description": "The person's own consultation questions, or the suggested ones after the person edited them",
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "next_steps": {
+            "description": "Next steps the person wrote. ESQ CoPilot does not add legal steps.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "urgency": {
+            "description": "As the person said it",
+            "type": "string",
+            "enum": [
+              "emergency",
+              "critical_deadline",
+              "soon",
+              "routine",
+              "unknown"
+            ]
+          },
+          "user_reported_deadline": {
+            "description": "A date the PERSON reported (court date, notice period). Not checked or calculated.",
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "what": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "additionalProperties": false
+          },
+          "redact": {
+            "description": "Words the person wants left out of the outreach summary",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "include_names_in_outreach": {
+            "description": "Default false: other people's names are replaced by their role",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.matching_engine_prepare_case_brief.get"
+    },
+    {
+      "name": "get_matching_requirements",
+      "title": "What to ask before searching for a lawyer (older name)",
+      "description": "Older name of get_search_filters, kept until 2026-12-15; use get_search_filters. Use first when someone wants a lawyer but the state or type of legal issue is unclear (\"I need a lawyer\", \"help me with my landlord\"). Returns the few filters still needed (state, type of issue, location, timing, budget) and what was understood, for the person to confirm. Does not answer the legal question and stores nothing. This is a listing service, not a lawyer referral service. No lawyer pays for placement or ranking of any kind.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "description": {
+            "description": "Short description of the legal need. Used only to pick a practice area and to notice a cost concern (then free and low-cost options are shown); not stored.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "practice_area": {
+            "description": "Practice area, e.g. 'Landlord-Tenant Law', 'Family Law', 'Criminal Law'",
+            "type": "string",
+            "maxLength": 80
+          },
+          "subpractice_area": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "matter_type": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "civil",
+              "criminal",
+              "administrative",
+              "transactional",
+              "family",
+              "other"
+            ]
+          },
+          "procedural_stage": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "pre_filing",
+              "filed",
+              "hearing_scheduled",
+              "trial",
+              "post_judgment",
+              "appeal",
+              "transaction",
+              "unknown"
+            ]
+          },
+          "client_side": {
+            "description": "Which side the user is on. ESQ Matching Engine has no record of which side lawyers usually represent, so results carry a warning to ask.",
+            "type": "string",
+            "enum": [
+              "tenant",
+              "landlord",
+              "employee",
+              "employer",
+              "plaintiff",
+              "defendant",
+              "buyer",
+              "seller",
+              "other",
+              "unknown"
+            ]
+          },
+          "service_needed": {
+            "type": "string",
+            "enum": [
+              "advice_consultation",
+              "negotiation",
+              "document_preparation",
+              "litigation",
+              "ongoing_representation",
+              "unknown"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+            "description": "US state, two-letter code or name, e.g. CA or California"
+          },
+          "county": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "zip": {
+            "description": "5-digit ZIP code, only if the user agreed to share it",
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          },
+          "court": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "remote_ok": {
+            "description": "User is willing to work with a lawyer remotely (phone or video) anywhere in the state",
+            "type": "boolean"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "emergency",
+              "critical_deadline",
+              "soon",
+              "routine",
+              "long_term"
+            ]
+          },
+          "deadline_date": {
+            "description": "A deadline the USER reported (hearing, filing, response). ESQ Matching Engine does not verify or calculate deadlines.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "deadline_type": {
+            "type": "string",
+            "enum": [
+              "hearing",
+              "filing",
+              "response",
+              "other"
+            ]
+          },
+          "consultation_by": {
+            "description": "Latest date the user wants a first consultation",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "representation_start_by": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Date as YYYY-MM-DD"
+          },
+          "budget_max": {
+            "description": "Total budget the user mentioned, in US dollars",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "budget_min": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "billing_preference": {
+            "type": "string",
+            "enum": [
+              "hourly",
+              "flat_fee",
+              "contingency",
+              "retainer",
+              "any"
+            ]
+          },
+          "max_consultation_fee": {
+            "description": "0 means the user wants a free first consultation",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "payment_plan_needed": {
+            "type": "boolean"
+          },
+          "reduced_fee_eligible": {
+            "description": "User may qualify for pro bono, legal aid or reduced fees",
+            "type": "boolean"
+          },
+          "languages": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "language_required": {
+            "description": "True if the language is essential, not just preferred",
+            "type": "boolean"
+          },
+          "min_years_licensed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "accessibility_needs": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "communication": {
+            "type": "string",
+            "enum": [
+              "phone",
+              "email",
+              "video",
+              "in_person",
+              "any"
+            ]
+          },
+          "exclude_attorney_ids": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "priorities": {
+            "description": "Older way to pick an order; used only when sort is not given (price: published_fees_first, speed: availability_reported_first, experience: years_licensed, proximity: nearest_office).",
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "price",
+                "speed",
+                "experience",
+                "proximity"
+              ]
+            }
+          },
+          "include_unconfirmed_practice_area": {
+            "description": "Also include licensed lawyers whose practice areas are not on record (labeled clearly)",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.matching_engine_get_matching_requirements.get"
+    }
+  ]
+}

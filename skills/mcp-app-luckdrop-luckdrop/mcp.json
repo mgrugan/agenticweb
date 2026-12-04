@@ -1,0 +1,65 @@
+{
+  "name": "app.luckdrop/luckdrop",
+  "title": "LuckDrop",
+  "description": "Read-only access to LuckDrop's free recurring prize draw: state, tickets, market, prizes.",
+  "url": "https://luckdrop.app/mcp",
+  "tools": [
+    {
+      "name": "luckdrop_get_draw",
+      "title": "Get the current LuckDrop draw",
+      "description": "Read the state of the live LuckDrop draw: which draw is running, its phase, the prize, how many tickets are in, and the countdown to the next round. Publishes both weekNumber (the display number) and contractWeekId (the on-chain number) -- they are different numbers for the same draw. The `week` block comes from our database and the `chain` block from the contracts; `chain.inSync` says whether they agree. Trust `chain` when they disagree. Do NOT compare chain.state to week.status yourself: the two advance at different moments and both are correct, so a string comparison reports a healthy draw ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.luckdrop_luckdrop_get_draw.get"
+    },
+    {
+      "name": "luckdrop_get_results",
+      "title": "Get one LuckDrop draw's rounds and winner",
+      "description": "Read a single draw's five rounds and its winner. `week` is the DISPLAY week number by default. If you are following contractWeekId from the chain, pass idSpace='contract' -- the same number means different draws in the two id spaces, and without it you get a valid-looking answer describing the WRONG draw. The response echoes back which space it used, plus both ids.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "The draw number to read."
+          },
+          "idSpace": {
+            "type": "string",
+            "enum": [
+              "display",
+              "contract"
+            ],
+            "description": "Which numbering the `week` argument is in. Defaults to display."
+          }
+        },
+        "required": [
+          "week"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "week": 1
+      },
+      "key": "tools.luckdrop_luckdrop_get_results.get"
+    },
+    {
+      "name": "luckdrop_list_market",
+      "title": "List LuckDrop tickets for sale",
+      "description": "Read the live market: which tickets are listed, at what price, and whether the trading window is currently open. Tickets are NFTs and can be traded while a draw is running. The CONTRACT decides whether trading is open, not the draw's database status, so trust tradingOpen in this result rather than inferring it from the phase. A completed sale pays a fee read from feeBasisPoints() on the market contract, and part of that fee goes into the draw's prize pool -- the share is prizeShareBasisPoints() on the same contract. BOTH are admin setters (fee ceiling 10%), so read both rather than assuming a ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.luckdrop_luckdrop_list_market.get"
+    }
+  ]
+}

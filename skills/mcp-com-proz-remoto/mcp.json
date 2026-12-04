@@ -1,0 +1,215 @@
+{
+  "name": "com.proz/remoto",
+  "title": "Remoto interpreting (ProZ.com)",
+  "description": "Find interpreters, quote per-minute prices and get start links on Remoto by ProZ.",
+  "url": "https://www.proz.com/remoto/api/mcp",
+  "tools": [
+    {
+      "name": "list_services",
+      "title": "List Remoto services",
+      "description": "Remoto's interpreting services — on-demand video/audio, Phone Line (dial-in OPI), scheduled calls, sign language, simultaneous interpreting (RSI) for events, business/agency portal, partner API, pro bono — with who each is for, how it works, how it's billed and a link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.remoto_list_services.get"
+    },
+    {
+      "name": "resolve_language",
+      "title": "Resolve a language name",
+      "description": "Remoto's language code for a language name, including sign languages. Accepts informal names, aliases, dialects, countries/demonyms and codes (\"Farsi\", \"Tagalog\", \"Brazilian Portuguese\", \"Afghan\", \"ASL\", \"es\") and returns the best matches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Language name, alias, dialect, country/demonym or code, e.g. \"Farsi\", \"Tagalog\", \"Afghan\", \"ASL\", \"es\"."
+          },
+          "limit": {
+            "description": "Most matches to return (default 5).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.remoto_resolve_language.get"
+    },
+    {
+      "name": "find_interpreters",
+      "title": "Find interpreters",
+      "description": "Searches Remoto's public interpreter directory by language pair, specialty (medical, legal…), country, mode, online now and HIPAA agreement on file. Returns a short list of public profile fields: name, languages with per-minute price, specialties, rating, online now, profile link. Headlines are interpreter-written text (marked userWritten).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Source language: a name (\"Farsi\", \"Brazilian Portuguese\", \"ASL\") or code (\"fas\", \"spa\", \"ase\")."
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Target language: a name (\"Farsi\", \"Brazilian Portuguese\", \"ASL\") or code (\"fas\", \"spa\", \"ase\")."
+          },
+          "specialty": {
+            "description": "Subject area, e.g. medical, legal, mental health, immigration, education, business.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "country": {
+            "description": "ISO 3166 two-letter country where the interpreter is based, e.g. US, MX.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "interpreting_mode": {
+            "type": "string",
+            "enum": [
+              "consecutive",
+              "simultaneous"
+            ]
+          },
+          "online_only": {
+            "description": "Only interpreters online right now (for an immediate call).",
+            "type": "boolean"
+          },
+          "hipaa_only": {
+            "description": "Only interpreters with a HIPAA agreement on file.",
+            "type": "boolean"
+          },
+          "verified_only": {
+            "description": "Only interpreters with identity/compliance checks on file.",
+            "type": "boolean"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "rating",
+              "price_low",
+              "price_high",
+              "experience"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "limit": {
+            "description": "Results per page (default 5, max 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.remoto_find_interpreters.search"
+    },
+    {
+      "name": "get_start_link",
+      "title": "Get a link to start or book",
+      "description": "A link the person opens to start an on-demand call or book a scheduled one, prefilled with the language pair and/or interpreter. Payment is entered on Remoto's page (card, Apple Pay, Google Pay, PayPal; guests need no account). This tool creates nothing and charges nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "on_demand",
+              "scheduled"
+            ],
+            "description": "on_demand = connect now; scheduled = book a time."
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Source language: a name (\"Farsi\", \"Brazilian Portuguese\", \"ASL\") or code (\"fas\", \"spa\", \"ase\")."
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Target language: a name (\"Farsi\", \"Brazilian Portuguese\", \"ASL\") or code (\"fas\", \"spa\", \"ase\")."
+          },
+          "interpreter_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Interpreter id: the number in the public profile URL (/profile/<id>), or the profile URL itself."
+          },
+          "starts_at": {
+            "description": "Scheduled only: the chosen start time (ISO 8601 with offset, e.g. a bookable time's startsAt). With interpreter_id, source and target the link is a price-locked booking link.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "duration_minutes": {
+            "description": "Scheduled only: booked length in minutes.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 480
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "mode": "on_demand"
+      },
+      "key": "search.remoto_get_start_link.get"
+    },
+    {
+      "name": "search_help",
+      "title": "Search Remoto help",
+      "description": "Search Remoto's support articles, FAQ and security/privacy/HIPAA facts (BAA on request, encryption, recordings, payments, GDPR). Returns snippets with source links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Question or keywords, e.g. \"HIPAA BAA\", \"how is billing calculated\", \"phone line PIN\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.remoto_search_help.search"
+    }
+  ]
+}

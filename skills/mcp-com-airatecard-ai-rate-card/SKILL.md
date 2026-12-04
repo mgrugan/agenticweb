@@ -1,0 +1,13 @@
+# AI Rate Card
+
+Daily-checked AI model API prices from 120+ providers: search, compare, cheapest, cost estimates.
+
+Hosted MCP server `https://airatecard.com/mcp`, listed in the official MCP registry as `com.airatecard/ai-rate-card`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **search_offers** (`search.ai_rate_card_search_offers.search`): Search current AI model offers (one model at one provider = one offer) by words, model type and limits; priced offers first, doubtful prices after sane ones. Each row has offer_id, model_id, provider_id, prices in USD per 1M tokens (or per unit), card_url and a cite line. Next: get_card {"card_id": "offer:<offer_id>"} for one offer, get_model_prices for one model everywhere, estimate_cost / cheapest_for_workload for a cost.
+- **cheapest_offers** (`search.ai_rate_card_cheapest_offers.get`): The cheapest current offers (rows: one model at one provider) of one model type, by input price. For the cheapest MODELS of a job (one row per model) use cheapest_models_by_task; for a monthly workload use cheapest_for_workload.
+- **media_cost** (`search.ai_rate_card_media_cost.get`): The cost of a job sold by its own unit at every model that sells it, the cheapest offer of each model, cheapest first, USD: kind image (quantity = images), video (seconds), tts (characters to speak), stt (minutes of audio to transcribe), sts (seconds of speech to speech), search (web search requests), 3d (3D models, per request). Models priced per token are not in it (use estimate_cost). Each row has card_url and cite.
+- **rag_cost** (`search.ai_rate_card_rag_cost.get`): What a RAG / document-search set-up costs in embeddings and reranking: pages of documents and tokens per page embedded once, the percent changed and re-embedded each month, queries a day embedded, and passages reranked per query - at the cheapest listed seller of every embedding and rerank model, USD, 30 days. The answer LLM is not included (use agent_cost / estimate_cost). Rows have card_url and cite.
+- **agent_cost** (`search.ai_rate_card_agent_cost.get`): What a coding / tool-using agent costs a month on each model: tasks a day, model calls per task, context tokens per call, answer and reasoning tokens per call, percent of the context read from the prompt cache - priced at the cheapest real-time seller of each model (default: 13 usual coding models), cheapest first, USD, 30 days, with each model's reasoning class. Rows have card_url and cite.

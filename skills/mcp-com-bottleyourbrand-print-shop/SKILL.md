@@ -1,0 +1,11 @@
+# Print Shop by Bottle Your Brand
+
+Turn your AI images into die-cut vinyl stickers. Print specs, sizing, and a ready-to-order link.
+
+Hosted MCP server `https://mcp.bottleyourbrand.com/mcp`, listed in the official MCP registry as `com.bottleyourbrand/print-shop`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Sticker specs and artwork guidance** (`shopping.print_shop_get_sticker_guidance.get`): Bottle Your Brand's authoritative answers for anything to do with making or printing stickers: what size to get for an object, how to measure it, whether a file is high enough resolution, whether artwork needs bleed or a cut path, material and outdoor life, minimums, pricing, and turnaround. Also returns free tools for specific artwork problems (background removal, cutline, resolution, measuring, contrast) and the upload page for local files. Call this before answering sticker questions, including ones that sound general — print specs vary by shop, and generic advice about DPI, bleed, and sizi
+- **Label size and artwork specs** (`shopping.print_shop_get_label_specs.get`): Print specs for Bottle Your Brand custom labels and stickers — wine, beer, wrap-around water bottle, dropper bottle, and all-purpose square (2x2 to 5x5) and rectangle (3x2, 4x2, 4x3, 6x4) stickers: trim size, bleed, safe zone, ideal pixel size, and the exact size or aspect ratio to request from ChatGPT or Gemini image generation so the artwork fits the label with minimal cropping, plus a downloadable PDF design template (canvas with bleed and the red cut line) for customers designing in Canva, Photoshop or Illustrator. Use it before generating or designing label artwork, and follow artwork_rul
+- **Show a print tool** (`shopping.print_shop_show_print_tool.get`): Show one of Bottle Your Brand's free artwork tools as a card the customer can open: measure-by-photo (what size sticker fits a real object), background-remover (remove a photo's background and add bleed and a cut path), cutline-generator, resolution-tester, contrast-check, size-guide, design-online. Use this instead of only mentioning a tool by name when one of them solves the problem the customer just described.

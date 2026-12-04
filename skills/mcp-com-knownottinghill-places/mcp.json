@@ -1,0 +1,235 @@
+{
+  "name": "com.knownottinghill/places",
+  "title": "KnowNottingHill",
+  "description": "Curated places in Notting Hill, London: restaurants, coffee, pubs, parks and shops.",
+  "url": "https://knownottinghill.com/mcp",
+  "tools": [
+    {
+      "name": "list_places",
+      "title": "List Notting Hill places",
+      "description": "Curated places in Notting Hill, optionally filtered by category, use-case tag or featured picks. Each result links to its https://knownottinghill.com/place/{slug} page. rankedUrl is https://knownottinghill.com/best/{category} for coffee, restaurant, pub, bakery, park, shop, and https://knownottinghill.com/best for every other category.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "coffee",
+              "bakery",
+              "restaurant",
+              "pub",
+              "park",
+              "shop",
+              "gym",
+              "school",
+              "health",
+              "transport",
+              "other"
+            ],
+            "description": "Place category, for example coffee or restaurant"
+          },
+          "tag": {
+            "type": "string",
+            "enum": [
+              "date-night",
+              "rainy-day",
+              "with-kids",
+              "outdoor-seating",
+              "dog-friendly",
+              "work-from",
+              "sunday-morning",
+              "quick-bite",
+              "special-occasion",
+              "budget",
+              "brunch",
+              "late-night",
+              "historic",
+              "hidden-gem",
+              "view",
+              "live-music",
+              "cosy",
+              "healthy"
+            ],
+            "description": "Use-case tag, for example brunch or with-kids"
+          },
+          "featured": {
+            "type": "boolean",
+            "description": "When true, only return featured picks"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max places to return (default 25)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.places_list_places.get"
+    },
+    {
+      "name": "nearby_places",
+      "title": "Find nearby Notting Hill places",
+      "description": "Nearest curated Notting Hill places to a WGS84 coordinate, with distance in metres. For places near a station or another place in the guide, take the coordinate from get_place (stations are places in category transport) and filter by category here.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "radius": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "Search radius in metres (default 500)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max places to return (default 10)"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "coffee",
+              "bakery",
+              "restaurant",
+              "pub",
+              "park",
+              "shop",
+              "gym",
+              "school",
+              "health",
+              "transport",
+              "other"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "latitude": -90,
+        "longitude": -180,
+        "limit": 3
+      },
+      "key": "tools.places_nearby_places.get"
+    },
+    {
+      "name": "search_places",
+      "title": "Search Notting Hill places",
+      "description": "Filter curated Notting Hill places by category, sub-zone, tags, featured picks or text, ranked the same way as the published best-of lists. Every field carries its source; addresses, coordinates, hours and websites are not included, so call get_place for them. It cannot filter by opening hours: for what is open now, search here, then read openNow from get_place for each candidate. bestOfUrl is included only for coffee, restaurant, pub, bakery, park, shop.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "coffee",
+              "bakery",
+              "restaurant",
+              "pub",
+              "park",
+              "shop",
+              "gym",
+              "school",
+              "health",
+              "transport",
+              "other"
+            ],
+            "description": "Place category, for example coffee or restaurant"
+          },
+          "sub_zone": {
+            "type": "string",
+            "enum": [
+              "notting-hill-gate",
+              "portobello",
+              "westbourne-grove",
+              "ladbroke-grove",
+              "golborne-road"
+            ],
+            "description": "Part of Notting Hill"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "date-night",
+                "rainy-day",
+                "with-kids",
+                "outdoor-seating",
+                "dog-friendly",
+                "work-from",
+                "sunday-morning",
+                "quick-bite",
+                "special-occasion",
+                "budget",
+                "brunch",
+                "late-night",
+                "historic",
+                "hidden-gem",
+                "view",
+                "live-music",
+                "cosy",
+                "healthy"
+              ]
+            },
+            "description": "Use-case tags; a place must carry every tag given"
+          },
+          "featured": {
+            "type": "boolean",
+            "description": "When true, only return featured picks"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Text matched against names and the guide's descriptions and tips"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max places to return (default 25)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.places_search_places.search"
+    },
+    {
+      "name": "list_guides",
+      "title": "List Notting Hill guides",
+      "description": "Published Notting Hill themed guides (https://knownottinghill.com/guides/{slug}), with sourced titles, summaries and place counts.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.places_list_guides.get"
+    }
+  ]
+}

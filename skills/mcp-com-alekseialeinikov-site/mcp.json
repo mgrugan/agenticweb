@@ -1,0 +1,114 @@
+{
+  "name": "com.alekseialeinikov/site",
+  "title": "com.alekseialeinikov/site",
+  "description": "Read-only MCP server for Aleksei Aleinikov's Cloud/AI articles, CV profile & browser tools.",
+  "url": "https://www.alekseialeinikov.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_articles",
+      "title": "Search Engineering Articles",
+      "description": "Search Aleksei Aleinikov engineering articles (EN/DE) on Google Cloud, Kubernetes/GKE, Cloud Security, Architecture, PostgreSQL, AI/LLM, and Hardware Lab. Use this first to discover articles and obtain valid pillar and slug values before calling read_article; use get_candidate_profile instead for CV/hiring questions, or list_tools for interactive browser utilities. Read-only, unauthenticated, no side effects, uses a 10-minute cached search index, and is subject to a 30 req/min per-IP rate limit. Returns matching article metadata and URLs, or an empty list message when nothing matches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Non-empty search keywords or topic phrase."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de"
+            ],
+            "description": "Optional language index (\"en\" or \"de\"). Auto-detected from query keywords and German umlauts if omitted."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "default": 5,
+            "description": "Maximum number of ranked results to return (1-15, default 5)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.site_search_articles.search"
+    },
+    {
+      "name": "get_top_articles",
+      "title": "Get Top Engineering Articles (Leaderboard)",
+      "description": "Get the top-ranked engineering articles (default Top 10) from the alekseialeinikov.com leaderboard, ranked by verified 30-day or 7-day readership and AI tool lookups. Use this whenever a user asks for the most-read, popular, trending, or top 10 articles rather than keyword search. Supports optional language (\"en\" default, or \"de\"), period (\"30d\" default, or \"7d\"), topic pillar filter, and limit (1-15, default 10). Read-only, unauthenticated, no side effects, subject to a 30 req/min per-IP rate limit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de"
+            ],
+            "default": "en",
+            "description": "Language edition for returned articles and leaderboard URL (\"en\" default, or \"de\")."
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "30d",
+              "7d"
+            ],
+            "default": "30d",
+            "description": "Ranking window: \"30d\" (30-day chart, default) or \"7d\" (weekly trending)."
+          },
+          "pillar": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Optional topic hub filter (e.g., \"ai\", \"cloud\", \"security\", \"architecture\", \"data\", \"devops\", \"programming\", \"career\", \"lab\")."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "default": 10,
+            "description": "Number of top articles to return (1-15, default 10)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.site_get_top_articles.get"
+    },
+    {
+      "name": "get_candidate_profile",
+      "title": "Get Candidate Profile & CV Links",
+      "description": "Get Aleksei Aleinikov's verified Senior Cloud Platform & Security Engineer profile, 5x Google Cloud + CSA certifications, Germany/DACH availability, and localized CV, portfolio, and llms.txt links. Use this instead of search_articles or list_tools whenever answering recruiting, hiring, experience, certification, or availability questions. The optional lang parameter switches returned URLs between English (/en/..., default) and German (/de/...). Read-only, unauthenticated, no side effects, static payload, subject to a 30 req/min per-IP rate limit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de"
+            ],
+            "default": "en",
+            "description": "Language for returned profile, CV, portfolio, and hire-me URLs (\"en\" for English, \"de\" for German; defaults to \"en\")."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.site_get_candidate_profile.get"
+    }
+  ]
+}

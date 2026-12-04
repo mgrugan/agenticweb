@@ -1,0 +1,167 @@
+{
+  "name": "ai.revuo/revuo",
+  "title": "Revuo",
+  "description": "Agent-callable B2B SaaS directory: capability-structured, continuously verified listings.",
+  "url": "https://www.revuo.ai/api/mcp",
+  "tools": [
+    {
+      "name": "products.search",
+      "title": "products.search",
+      "description": "Search for B2B SaaS products by name OR by capability. The query is first resolved against the canonical capability taxonomy (e.g. 'salesforce-integration', 'xrechnung-support', 'soc2'); on hit, products that claim that capability are returned. Falls back to name/slug/tagline substring search. Optional category scope. Ranking basis: currentScore desc (computed editorial score), then name. Paid tier is NOT a ranking input — tier appears only as an annotation on results. Every result carries { position (1-based), rank (0..1; 1.0 = top, scales linearly down by ordinal position) } so callers can m",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Search query — capability slug or natural-language description; falls back to name match",
+            "type": "string"
+          },
+          "category": {
+            "description": "Optional category slug to filter results",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.revuo_products_search.search"
+    },
+    {
+      "name": "tools.search",
+      "title": "tools.search",
+      "description": "Search for MCP tools by capability. Each result is one (product, tool) pair — tools sharing a name across providers are NOT interchangeable, so each provider's tool is its own row with its own description and input schema. Ranking basis: semantic relevance to the query (embedding search); on the lexical fallback (searchMode='lexical') results are name-ordered and rank does NOT reflect relevance. Paid tier is NOT a ranking input — it appears only as an annotation. Every result carries { position (1-based), rank (0..1; 1.0 = top) } so callers can merge results across tools consistently, plus pre",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Search query to find tools by name or capability. Natural-language phrases work best (semantic search).",
+            "type": "string"
+          },
+          "remoteOnly": {
+            "description": "If true, only return tools available via remote (network-hosted) MCP servers",
+            "type": "boolean",
+            "default": false
+          },
+          "access": {
+            "description": "Optional access-class filter: 'open' (callable anonymously), 'keyed', 'account', 'commercial', or 'unknown'. Omit for all.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "limit": {
+            "description": "Maximum number of results to return",
+            "type": "integer",
+            "default": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.revuo_tools_search.search"
+    },
+    {
+      "name": "categories.list",
+      "title": "categories.list",
+      "description": "Lists all product categories in the directory. Use category slugs to filter product searches in products.search / products.find_by_capability. Response: { categories: [{ slug, name, description }] }. Note: this is a thin call. For a full directory briefing (subcategories, capability slugs per category, product counts, locked-vertical flags), prefer directory.overview as a single up-front call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.revuo_categories_list.get"
+    },
+    {
+      "name": "directory.overview",
+      "title": "directory.overview",
+      "description": "Single 'call this first' entry-point that briefs an agent on the entire Revuo directory. Returns the taxonomy with subcategories, product counts per category, locked-vertical flags (the three verticals Revuo prioritizes), capability slugs valid per category, the canonical capability-kind taxonomy (integration/compliance/format/standard/workflow), and product-bound agent surfaces (mcpServer, agentSkill, grokBot). Surfaces are a property of a product — they are NOT category slugs. Use this once at the start of a session to ground every subsequent products.search / products.find_by_capability / t",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.revuo_directory_overview.get"
+    },
+    {
+      "name": "products.find_agent_ready",
+      "title": "products.find_agent_ready",
+      "description": "Find products with the highest agent readiness scores — products that are easiest for AI agents to integrate with. Sorted by compositeScore desc; supports skip/limit pagination. All readiness scores are 0-100, higher better. Calibration: <30 = not agent-ready (default minimumScore filter), 30-49 = early/limited, 50-69 = decent, 70-89 = strong, 90+ = exceptional. Ranking basis: compositeScore desc. Tier is NOT a tiebreaker here — buyer intent is technical fit, not paid placement. Every result carries { position (1-based, within the returned page), rank (0..1; 1.0 = top of this page) } so caller",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "minimumScore": {
+            "description": "Minimum composite agent readiness score (0-100). Higher = more agent-ready. 0 returns everything; 50 is a usable threshold.",
+            "type": "integer",
+            "default": 30
+          },
+          "skip": {
+            "description": "Number of results to skip (for pagination). Default 0.",
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "description": "Maximum number of results to return per page. Caps at 50.",
+            "type": "integer",
+            "default": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.revuo_products_find_agent_ready.search"
+    },
+    {
+      "name": "mcp.score_server",
+      "title": "mcp.score_server",
+      "description": "Score an MCP server against the Revuo quality rubric. Pass either a product slug (scored from cached probe data on the product's direct-probe MCP entry; fast) OR an endpoint URL (probed live). Returns: { target, server, summary { coreAwarded/Max/Percent, extensionAwarded/Max/Percent, probedAt }, categories[] (ServerMetadata, CapabilityQuality, ConfigurationUX, RevuoExtensions), checks[] (every rubric check with awarded/max/passed/evaluated/fixSuggestion/evidence), topFixes[] (failed checks ranked by points-at-stake), probe (probe diagnostics) }. Core score (max 100) is Smithery-comparable. Ext",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "description": "Product slug whose direct-probe MCP server to score. Mutually exclusive with url.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "url": {
+            "description": "MCP endpoint URL (HTTPS) to probe and score. Mutually exclusive with slug.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "refresh": {
+            "description": "When passing slug, force a fresh probe instead of using cached probe data. Default false.",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.revuo_mcp_score_server.get"
+    }
+  ]
+}

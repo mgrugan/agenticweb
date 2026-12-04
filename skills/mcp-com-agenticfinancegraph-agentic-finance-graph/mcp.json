@@ -1,0 +1,175 @@
+{
+  "name": "com.agenticfinancegraph/agentic-finance-graph",
+  "title": "Agentic Finance Graph",
+  "description": "Ledger of AI-agent money on Base: agents, payments, detections, Gate, signed Pass, free checks",
+  "url": "https://agenticfinancegraph.com/mcp",
+  "tools": [
+    {
+      "name": "market_state",
+      "title": "Machine money: headline figures",
+      "description": "Use this for today's headline figures. The ledger's headline figures for AI-agent money, each with its value, unit, measurement time and definition id. On Base: money agents paid to others after registration (counted), daily spending by the day it was paid (last day, 7-day and 30-day averages), the part that went into positions they still hold, what left their control, the routing hops and pre-registration history excluded, how many agents are ranked (L7+ paid someone, L8 funded, L9 repeat counterparties), agent income, x402 seller inflow, treasuries, concentration, detections and the address-",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "compact": {
+            "type": "boolean",
+            "description": "Leave out the reading notes and the previous-sample block (figures, data quality and licence stay)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.agentic_finance_grap_market_state.get"
+    },
+    {
+      "name": "find_agent",
+      "title": "Find an agent",
+      "description": "Use this to look up one or many agents by id, name or wallet; agent_record gives one ranked agent's full record. Look up an ERC-8004 agent by token id on Base, slug, wallet address (0x...) or the name it declares. Returns whether it is ranked, its liveness level (L0-L9), bound wallet, stablecoin float, payment totals and open incidents. Up to 25 ids at once, separated by commas. A name is matched among ranked agents only, and a declared name is the agent's own claim, not verified.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Token id (57657), slug (8004-base-57657), wallet (0x...), a declared name, or up to 25 ids separated by commas"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "finance.agentic_finance_grap_find_agent.search"
+    },
+    {
+      "name": "ranked_agents",
+      "title": "Ranked agents",
+      "description": "Use this for the agents that rank highest and why; to look up a known agent by id, name or wallet, use find_agent. The top ranked agents (L7 and above: a bound wallet was seen paying money out of the agent's control after registration). Sorted by level first (L9, then L8, then L7), then by lifetime counted USD; sort_by changes the second key to distinct counterparties or number of payments. A high place means a large counted spender at that level, not a working service: read agent_record before relying on one. Free tier: up to 25.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "How many agents to return, 1 to 25 (default 10)"
+          },
+          "min_level": {
+            "type": "integer",
+            "minimum": 7,
+            "maximum": 9,
+            "description": "Only agents at or above this liveness level"
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "usd",
+              "counterparties",
+              "payments"
+            ],
+            "default": "usd",
+            "description": "Order within each level: lifetime counted USD (default), distinct counterparties, or number of counted payments"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.agentic_finance_grap_ranked_agents.get"
+    },
+    {
+      "name": "detections",
+      "title": "Detections",
+      "description": "Use this for anomalies across the market, or one kind of them; to ask whether one agent's newest payment is in character, use agent_pattern. Anomalies our detectors logged, newest first: drain-shaped payments (each with the share of the wallet's balance it took), retry storms, mint bursts, fleet-funding fan-outs (layering_fan), owner changes under a binding, delegation to unknown code. A detection is a shape with evidence, never a verdict. Filter by agent, kind, severity, time or live incidents only; compact drops the glossaries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": "string",
+            "description": "Optional agent id (act_8453_N or token id)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "How many detections to return, 1 to 25 (default 10)"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "drain_pattern",
+              "test_then_drain",
+              "address_poisoning_loss",
+              "approval_to_plain_key",
+              "fleet_sibling_exposure",
+              "retry_storm",
+              "mint_burst",
+              "layering_fan",
+              "uri_timeout_streak",
+              "bind_closed_after_nft_transfer",
+              "delegate_changed",
+              "god_key_unknown_7702",
+              "reputation_farming",
+              "own_move",
+              "sibling_withdrawn"
+            ],
+            "description": "Only detections of this kind. own_move and sibling_withdrawn are earlier drain alerts that were read again as the wallet's own move and are kept in the log"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "notable",
+              "major"
+            ],
+            "description": "Only detections of this severity"
+          },
+          "since": {
+            "type": "string",
+            "description": "ISO time; only detections at or after it"
+          },
+          "live_only": {
+            "type": "boolean",
+            "description": "Only detections that are live incidents"
+          },
+          "compact": {
+            "type": "boolean",
+            "description": "Leave out the glossaries and tier notes"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.agentic_finance_grap_detections.get"
+    },
+    {
+      "name": "counterparty_preview",
+      "title": "Who paid this address (free preview)",
+      "description": "Use this to see who pays a receiving address, and how much; for measured facts about an address before paying it, use payee_facts. For one receiving address on Base (or an x402 resource URL listed in the Bazaar): how many counted payments registered agents made into it, how many distinct agents and how many at L7 or above, first and last seen, and the routing hops excluded. Counts only; the payer list with levels, binding confidence and transaction hashes is the counterparty pack. An address that only received routing hops is not a payee. Without an address: the endpoints the most ranked agent",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "0x address on Base, or an x402 resource URL; omit for the top endpoints"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.agentic_finance_grap_counterparty_preview.get"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Altair
+
+Free TradingAgents equity research reports and Altair pages; paid signals feed via x402 inside MCP.
+
+Hosted MCP server `https://altairworld.com/mcp`, listed in the official MCP registry as `com.altairworld/site`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **List public pages** (`tools.site_list_pages.get`): Return public Altair page paths, URLs, titles and descriptions. Use this to discover pages before read_page.
+- **Get market breadth** (`tools.site_get_market_breadth.get`): Return the latest S&P 500 sector breadth and S&P 500, Nasdaq-100 and PHLX Semiconductor (SOX) constituent percentages above their 20-session simple moving averages, with SPX, NDX and SOX price-index benchmark levels (no dividends). History uses the loader's constituent lists, not point-in-time membership. Optionally choose 1–252 recent trading sessions; default 20.
+- **Get Nasdaq-100 constituent breadth** (`tools.site_get_nasdaq_breadth.get`): Return the latest Nasdaq-100 constituent snapshot from /api/market/breadth/nasdaq100: dated membership, priced/missing/comparable counts, advancers/unchanged/decliners, SMA20/SMA50 participation and every member's close, previous close, daily change, percent change and moving averages. No inputs or history. Missing prices remain null; percentages are withheld below 95% eligibility. Changes compare the two named sessions, which may include an open session, not live quotes or guaranteed final closes. Uses the checked-in membership, not point-in-time historical membership. Informational data, not
+- **Get market indicators** (`tools.site_get_market_indicators.get`): Return the latest readings of eleven factor indicators, including CNN's Fear & Greed Index, and TD Sequential 9 (daily and weekly) for the S&P 500 (SPX), Nasdaq-100 (NDX) and PHLX Semiconductor (SOX) price indices: value, reading, signal (the band the value is in, named bullish, neutral or bearish for compatibility, not a forecast of direction), marks, the rule's bands and the previous session's value, signal and marks, with each rule's source and evidence of what followed on the S&P 500 and Nasdaq-100. marks says what the reading's band marked in the index history: stress (followed by above-a
+- **List research reports** (`tools.site_list_research_reports.search`): Return published TradingAgents report metadata and URLs newest first, the matching total and counts for all tickers. Use this to find reports before read_research_report, optionally filter by ticker and page with limit and offset.

@@ -1,0 +1,161 @@
+{
+  "name": "com.dimhour/catalog",
+  "title": "Dim Hour",
+  "description": "Search 19,000+ verified places to eat and drink across 24 cities, each with a 0-100 quality score.",
+  "url": "https://mcp.dimhour.com/mcp",
+  "tools": [
+    {
+      "name": "list_cities",
+      "title": "List cities",
+      "description": "List the 27 cities Dim Hour covers, with the city key to pass to the other tools.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_list_cities.get"
+    },
+    {
+      "name": "search_venues",
+      "title": "Search venues",
+      "description": "Search Dim Hour's restaurant, bar and venue catalog. Pass `city` to search one city, or OMIT `city` to search every venue across every city at once (e.g. 'best ramen anywhere', 'michelin spots'). Returns ranked matches with score (0-100 quality), price tier, neighborhood, happy-hour info, and a dimhour.com link. Free-text `query` matches each content word individually across cuisine, dish, vibe, and name (filler like 'best' or 'tonight' is ignored) - one strong keyword beats a sentence; combine with filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City name or key, e.g. 'NYC', 'dallas'. OMIT to search ALL cities at once."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free text; every content word must appear in name, cuisine, neighborhood, tags, dishes, or description (filler like 'best'/'tonight' is ignored). One strong keyword beats a full sentence."
+          },
+          "neighborhood": {
+            "type": "string",
+            "description": "Filter to a neighborhood (substring match)"
+          },
+          "cuisine": {
+            "type": "string",
+            "description": "Filter to a cuisine (substring match)"
+          },
+          "max_price": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "Max price tier 1-4 ($-$$$$)"
+          },
+          "min_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Minimum quality score 0-100"
+          },
+          "happy_hour_only": {
+            "type": "boolean",
+            "description": "Only venues with happy hour info"
+          },
+          "awards_contains": {
+            "type": "string",
+            "description": "Only venues whose awards field matches, e.g. 'michelin', 'james beard', 'bib gourmand'"
+          },
+          "iconic_only": {
+            "type": "boolean",
+            "description": "Only 'Iconic 50' venues (NYC has these today)"
+          },
+          "trending_only": {
+            "type": "boolean",
+            "description": "Only trending venues"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Max results, default 10"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "score_desc",
+              "score_asc",
+              "name_asc"
+            ],
+            "description": "Result order. Default score_desc (highest quality first). Unscored venues come last in both score orders."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Return only these fields on each venue, to keep a result small. `id`, `name` and `url` are in every result, whatever you ask for — `url` is the citation link."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.catalog_search_venues.search"
+    },
+    {
+      "name": "list_new_venues",
+      "title": "List new venues",
+      "description": "Venues recently added to the Dim Hour catalog — across all 27 cities or one city. Use for 'what's new on Dim Hour' / new-opening alerts / weekly digests. Scored places to eat and drink come first; hotels, malls, museums and landmarks carry no `score` and follow them. Recency orders within each group. Dates earlier than 2026-06-06 are estimates reconstructed from history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "Optional city name or key; omit for all cities"
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90,
+            "description": "Look-back window in days, default 30 (max 90)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Max results, default 25"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.catalog_list_new_venues.get"
+    },
+    {
+      "name": "search",
+      "title": "Search Dim Hour",
+      "description": "Search Dim Hour's restaurant, bar and venue catalog across all 27 cities. Returns ranked venues with a dimhour.com link for each. Use for questions about where to eat or drink — by cuisine, dish, neighborhood, city, vibe, or award.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to look for, e.g. 'best ramen in NYC', 'michelin dallas', 'rooftop bar miami'"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.catalog_search.search"
+    }
+  ]
+}

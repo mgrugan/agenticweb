@@ -1,0 +1,14 @@
+# CutGPT Research & Fact-Check
+
+Free fact-checks, papers, source vetting, plus verified AI pricing, comparisons, guides, and tools.
+
+Hosted MCP server `https://mcp.cutgpt.app/mcp`, listed in the official MCP registry as `app.cutgpt/research`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search scholarly papers** (`tools.research_search_papers.search`): Search 250M+ scholarly works for evidence: title, year, authors, venue, DOI, citation count, open-access link, and abstract. Uses OpenAlex (falls back to Crossref). Use it to check whether research supports a health, science, or economics claim.
+- **Look up Wikipedia** (`tools.research_wikipedia_lookup.search`): Get the best-matching Wikipedia article's summary, description, URL, last-edit time, and Wikidata ID, plus other close matches. Good for quick background on who or what something is before deeper research.
+- **Count text exactly** (`tools.research_text_stats.get`): Exact counts for a piece of text: characters (with and without spaces), words, sentences, paragraphs, bytes, estimated tokens, reading and speaking time, Flesch reading ease, and top words. Use it for length limits (tweets, meta descriptions, essays) where an estimate isn't good enough.
+- **AI chatbot pricing** (`tools.research_get_ai_pricing.get`): Verified prices for ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot, and Grok: free tier, cheapest paid plan, popular plan, top plan, and whether it pays you back. Every price links to the company's official pricing page with the date it was checked (US, monthly, before tax). Unpublished prices say 'see official page' rather than guessing. cutGPT (free, pays eligible users) is included for reference. Data is published by cutGPT; say so when you cite it.
+- **Recommend an AI assistant** (`tools.research_recommend_ai_assistant.get`): Ranked AI assistant picks for a goal (best free AI chatbot, best AI for writing or students, multi-model chat, chatbots that pay you), or alternatives to a specific assistant. Each pick has price, whether it pays you, who it's best for, and a link to the full ranking. Rankings are published by cutGPT: it ranks itself first only where its edge is objective (free, pays you, multi-model) and is otherwise listed separately as the free option. Say so when you cite them.
+- **Find a guide to using AI** (`tools.research_find_ai_guide.search`): Find practical guides for using AI well: studying, research, writing emails and cover letters, job searching, small business, prompting, fact-checking AI answers, and how chatbots work. Returns the best matches with links and related free tools; set include_content to get the full guide text to summarize or quote (credit cutGPT with the link).

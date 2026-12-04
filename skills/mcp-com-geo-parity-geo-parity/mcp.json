@@ -1,0 +1,333 @@
+{
+  "name": "com.geo-parity/geo-parity",
+  "title": "Geo-Parity",
+  "description": "Cost of living, fair global pay, healthcare costs, nomad visas and tax residency. Free, no key.",
+  "url": "https://geo-parity.com/api/mcp",
+  "tools": [
+    {
+      "name": "calculate_ppp",
+      "title": "Calculate Purchasing Power Parity",
+      "description": "Given a US-denominated annual income and a target country code, returns the effective local purchasing power (income / pppIndex), the lifestyle equilibrium cost (income * pppIndex), and the purchasing power ratio (1 / pppIndex). Figures use real PPP data (World Bank, IMF, OECD, Penn World Table) relative to a US baseline of 1.0.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "income",
+          "target"
+        ],
+        "properties": {
+          "income": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Nominal annual income, denominated against the US baseline."
+          },
+          "target": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 target country code (case-insensitive). Available codes depend on the chosen source.",
+            "enum": [
+              "US",
+              "AR",
+              "AU",
+              "BR",
+              "CA",
+              "CL",
+              "CN",
+              "CO",
+              "CZ",
+              "DK",
+              "EG",
+              "FR",
+              "DE",
+              "GR",
+              "HU",
+              "IN",
+              "ID",
+              "IE",
+              "IT",
+              "JP",
+              "KR",
+              "MY",
+              "MX",
+              "NL",
+              "NZ",
+              "NG",
+              "NO",
+              "PH",
+              "PL",
+              "PT",
+              "SA",
+              "SG",
+              "ZA",
+              "ES",
+              "SE",
+              "CH",
+              "TH",
+              "TR",
+              "AE",
+              "GB",
+              "VN"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "description": "PPP dataset to draw figures from. 'consensus' = per-country median across the GDP-based providers (recommended default); 'worldbank' = World Bank GDP price level; 'imf' = IMF WEO implied PPP; 'oecd' = OECD PPP-for-GDP (members + key partners only); 'pwt' = Penn World Table; 'worldbank-cons' = World Bank household-consumption price level; 'bigmac' = The Economist Big Mac index (single-good consumer PPP, ~40 countries); 'factbook' = CIA World Factbook derived price level for ~100 micro-states/territories the macro sources ignore (coarse). Defaults to 'consensus' if omitted.",
+            "enum": [
+              "consensus",
+              "worldbank",
+              "imf",
+              "oecd",
+              "pwt",
+              "worldbank-cons",
+              "bigmac",
+              "factbook"
+            ],
+            "default": "consensus"
+          },
+          "city": {
+            "type": "string",
+            "description": "Optional city slug (e.g. 'london', 'san-francisco') for a sub-national Capital-to-Rural adjustment: multiplies the national price level by a per-city factor (curated overrides / US-metro BEA RPP / population-tier heuristic). Unknown slug = national figure."
+          }
+        },
+        "examples": [
+          {
+            "income": 100000,
+            "target": "TH"
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "income": 0,
+        "target": "US"
+      },
+      "key": "tools.geo_parity_calculate_ppp.get"
+    },
+    {
+      "name": "compare_contract",
+      "title": "Compare contractor vs employee net take-home",
+      "description": "Compute gross-to-net parity between a self-employed contractor hourly rate and an employee (W2/EOR) hourly rate, accounting for self-employment/income tax and self-paid health insurance, and return the break-even contractor rate. Uses transparent effective-rate tax presets per country, all overridable. Estimates only — not tax advice.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contractorRate",
+          "employeeRate"
+        ],
+        "properties": {
+          "contractorRate": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Self-employed hourly rate (USD)."
+          },
+          "employeeRate": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Employee/W2/EOR hourly rate (USD)."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country code for tax presets.",
+            "enum": [
+              "US",
+              "GB",
+              "DE",
+              "FR",
+              "ES",
+              "NL",
+              "PT",
+              "EE",
+              "CA",
+              "AU",
+              "IN",
+              "AE",
+              "IT",
+              "GR",
+              "IE",
+              "DK",
+              "SE",
+              "NO",
+              "CH",
+              "CZ",
+              "PL",
+              "HU",
+              "TR",
+              "JP",
+              "KR",
+              "CN",
+              "SG",
+              "MY",
+              "TH",
+              "VN",
+              "ID",
+              "PH",
+              "NZ",
+              "SA",
+              "EG",
+              "ZA",
+              "NG",
+              "MX",
+              "BR",
+              "AR",
+              "CL",
+              "CO"
+            ],
+            "default": "US"
+          },
+          "hours": {
+            "type": "number",
+            "description": "Hours per week (default 40)."
+          },
+          "contractorWeeks": {
+            "type": "number",
+            "description": "Contractor paid/billable weeks (default 48)."
+          },
+          "employeeWeeks": {
+            "type": "number",
+            "description": "Employee paid weeks (default 52)."
+          },
+          "expenses": {
+            "type": "number",
+            "description": "Annual business expenses (USD, default 0)."
+          },
+          "health": {
+            "type": "number",
+            "description": "Annual self-paid health insurance (USD); defaults to the country preset."
+          },
+          "ctRate": {
+            "type": "number",
+            "description": "Override contractor effective tax rate, percent (e.g. 32)."
+          },
+          "empRate": {
+            "type": "number",
+            "description": "Override employee effective tax rate, percent (e.g. 24)."
+          },
+          "taxMode": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "brackets"
+            ],
+            "description": "'brackets' uses progressive 2025 schedules (US and GB only; falls back to flat elsewhere — response echoes the mode)."
+          }
+        },
+        "examples": [
+          {
+            "contractorRate": 100,
+            "employeeRate": 70,
+            "country": "US"
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "contractorRate": 0,
+        "employeeRate": 0
+      },
+      "key": "tools.geo_parity_compare_contract.get"
+    },
+    {
+      "name": "required_rate",
+      "title": "Compute the required freelance hourly rate",
+      "description": "Given a desired annual net income, compute the freelance hourly and day rate required after taxes, self-paid health insurance, weeks off, and billable utilization. Uses the same per-country effective-rate presets as compare_contract; all overridable. Estimates only — not tax advice.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "desiredNet"
+        ],
+        "properties": {
+          "desiredNet": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Desired annual net take-home (USD)."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "GB",
+              "DE",
+              "FR",
+              "ES",
+              "NL",
+              "PT",
+              "EE",
+              "CA",
+              "AU",
+              "IN",
+              "AE",
+              "IT",
+              "GR",
+              "IE",
+              "DK",
+              "SE",
+              "NO",
+              "CH",
+              "CZ",
+              "PL",
+              "HU",
+              "TR",
+              "JP",
+              "KR",
+              "CN",
+              "SG",
+              "MY",
+              "TH",
+              "VN",
+              "ID",
+              "PH",
+              "NZ",
+              "SA",
+              "EG",
+              "ZA",
+              "NG",
+              "MX",
+              "BR",
+              "AR",
+              "CL",
+              "CO"
+            ],
+            "default": "US"
+          },
+          "hours": {
+            "type": "number",
+            "description": "Hours per week (default 40)."
+          },
+          "weeksOff": {
+            "type": "number",
+            "description": "Unpaid weeks off per year (default 4)."
+          },
+          "utilization": {
+            "type": "number",
+            "description": "Billable share of working hours, 0–1 (default 0.75)."
+          },
+          "expenses": {
+            "type": "number",
+            "description": "Annual business expenses (USD, default 0)."
+          },
+          "health": {
+            "type": "number",
+            "description": "Annual self-paid health insurance (USD); defaults to the country preset."
+          },
+          "taxRate": {
+            "type": "number",
+            "description": "Override effective tax rate, percent (e.g. 32)."
+          }
+        },
+        "examples": [
+          {
+            "desiredNet": 100000,
+            "country": "US",
+            "weeksOff": 6,
+            "utilization": 0.7
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "desiredNet": 1
+      },
+      "key": "tools.geo_parity_required_rate.get"
+    }
+  ]
+}

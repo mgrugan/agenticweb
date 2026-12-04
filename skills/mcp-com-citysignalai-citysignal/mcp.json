@@ -1,0 +1,184 @@
+{
+  "name": "com.citysignalai/citysignal",
+  "title": "CitySignal AI",
+  "description": "Live road, transit, weather, power and water signals for US cities, plus your own spots and routes.",
+  "url": "https://citysignalai.com/mcp",
+  "tools": [
+    {
+      "name": "list_cities",
+      "title": "List covered cities",
+      "description": "The cities CitySignal covers, with their slug, timezone, center point, the official sources it reads, and status: live, or preview (still being checked, open to sign-ups, trackers not yet public). Call this when unsure which city slug to pass.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.citysignal_list_cities.get"
+    },
+    {
+      "name": "city_now",
+      "title": "What is happening in the city right now",
+      "description": "Live alerts in a city, deduplicated from official feeds (roads, transit, weather, power, water, construction) and placed by the app's own rule into four buckets: now (live and current), ongoing (live for more than two days, or unconfirmed), ahead (starts later, within 7 days, grouped by day) and recap (ended in the last 12 hours). Each item carries a stable signal_id. Use this for any 'what is going on in <city>' or 'anything I should know before I head out' question. Events and games are in city_events. Items with a real picture carry picture_url. Images in the result are visible to the assis",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "default": "atlanta",
+            "type": "string",
+            "description": "City slug. One of: atlanta, nashville, charlotte, dallas, austin, seattle, chicago, san-francisco, raleigh-durham, houston, greensboro, birmingham, pensacola, louisville, san-jose, memphis, knoxville, wilmington, asheville, salt-lake-city, ogden, provo-orem, las-vegas, phoenix, madison, milwaukee, los-angeles, riverside-san-bernardino, san-diego, sacramento, columbus-oh, cincinnati, cleveland, toledo, akron, charleston, greenville-sc, columbia, myrtle-beach, denver, colorado-springs, savannah, augusta, columbus-ga, macon, portland, chattanooga, el-paso, new-york, minneapolis, stockton, fresno, bakersfield, oxnard, spokane, orlando, tampa, jacksonville, sarasota, lakeland, daytona, melbourne, miami, buffalo, rochester-ny, syracuse, albany, st-louis, kansas-city, philadelphia, pittsburgh, harrisburg, allentown, tucson, san-antonio, hartford, new-haven, bridgeport-stamford, portland-me, boise, baton-rouge, new-orleans, modesto, albuquerque, boston, worcester, springfield-ma, wichita, omaha, des-moines, indianapolis, baltimore, washington-dc, detroit, grand-rapids. Defaults to atlanta. In preview (still being checked, open to sign-ups, trackers not yet public): wilmington, columbus-ga, lakeland, buffalo, rochester-ny, syracuse, albany, st-louis, kansas-city, philadelphia, pittsburgh, harrisburg, allentown, tucson, san-antonio, hartford, new-haven, bridgeport-stamford, portland-me, boise, baton-rouge, new-orleans, modesto, albuquerque, boston, worcester, springfield-ma, wichita, omaha, des-moines, indianapolis, baltimore, washington-dc, detroit, grand-rapids."
+          },
+          "category": {
+            "description": "Only this category: road, transit, weather, power, water, construction, emergency, film, sanitation, government_notice. Omit for all.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Max items per bucket (default 25).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.citysignal_city_now.get"
+    },
+    {
+      "name": "city_near",
+      "title": "Alerts near a point",
+      "description": "Alerts within a radius of a latitude and longitude in a city, nearest first, each with its distance in miles: live ones (bucket now, ongoing or ahead) and ones that ended in the last 12 hours (bucket recap, so 'was there anything here this afternoon' can be answered). Default radius 3 miles, max 25. Use when the person names a place, an address or 'near me' and you have coordinates. It does not geocode: resolve the address to lat and lon first.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "default": "atlanta",
+            "type": "string",
+            "description": "City slug. One of: atlanta, nashville, charlotte, dallas, austin, seattle, chicago, san-francisco, raleigh-durham, houston, greensboro, birmingham, pensacola, louisville, san-jose, memphis, knoxville, wilmington, asheville, salt-lake-city, ogden, provo-orem, las-vegas, phoenix, madison, milwaukee, los-angeles, riverside-san-bernardino, san-diego, sacramento, columbus-oh, cincinnati, cleveland, toledo, akron, charleston, greenville-sc, columbia, myrtle-beach, denver, colorado-springs, savannah, augusta, columbus-ga, macon, portland, chattanooga, el-paso, new-york, minneapolis, stockton, fresno, bakersfield, oxnard, spokane, orlando, tampa, jacksonville, sarasota, lakeland, daytona, melbourne, miami, buffalo, rochester-ny, syracuse, albany, st-louis, kansas-city, philadelphia, pittsburgh, harrisburg, allentown, tucson, san-antonio, hartford, new-haven, bridgeport-stamford, portland-me, boise, baton-rouge, new-orleans, modesto, albuquerque, boston, worcester, springfield-ma, wichita, omaha, des-moines, indianapolis, baltimore, washington-dc, detroit, grand-rapids. Defaults to atlanta. In preview (still being checked, open to sign-ups, trackers not yet public): wilmington, columbus-ga, lakeland, buffalo, rochester-ny, syracuse, albany, st-louis, kansas-city, philadelphia, pittsburgh, harrisburg, allentown, tucson, san-antonio, hartford, new-haven, bridgeport-stamford, portland-me, boise, baton-rouge, new-orleans, modesto, albuquerque, boston, worcester, springfield-ma, wichita, omaha, des-moines, indianapolis, baltimore, washington-dc, detroit, grand-rapids."
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "radius_mi": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 25
+          },
+          "category": {
+            "description": "Only this category: road, transit, weather, power, water, construction, emergency, film, sanitation, government_notice. Omit for all.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Max items per bucket (default 25).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": -90,
+        "lon": -180,
+        "limit": 3
+      },
+      "key": "travel.citysignal_city_near.get"
+    },
+    {
+      "name": "city_week",
+      "title": "This week against last week",
+      "description": "Week-over-week memory for a city: counts by category for the last 7 days and the 7 before, a plain-language read of the week, measured insights, where it concentrated (areas and corridors), why an unusual week was unusual, and what a newsroom published about it. Use for 'how has this week been', 'is this normal', 'where do outages keep happening'.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "default": "atlanta",
+            "type": "string",
+            "description": "City slug. One of: atlanta, nashville, charlotte, dallas, austin, seattle, chicago, san-francisco, raleigh-durham, houston, greensboro, birmingham, pensacola, louisville, san-jose, memphis, knoxville, wilmington, asheville, salt-lake-city, ogden, provo-orem, las-vegas, phoenix, madison, milwaukee, los-angeles, riverside-san-bernardino, san-diego, sacramento, columbus-oh, cincinnati, cleveland, toledo, akron, charleston, greenville-sc, columbia, myrtle-beach, denver, colorado-springs, savannah, augusta, columbus-ga, macon, portland, chattanooga, el-paso, new-york, minneapolis, stockton, fresno, bakersfield, oxnard, spokane, orlando, tampa, jacksonville, sarasota, lakeland, daytona, melbourne, miami, buffalo, rochester-ny, syracuse, albany, st-louis, kansas-city, philadelphia, pittsburgh, harrisburg, allentown, tucson, san-antonio, hartford, new-haven, bridgeport-stamford, portland-me, boise, baton-rouge, new-orleans, modesto, albuquerque, boston, worcester, springfield-ma, wichita, omaha, des-moines, indianapolis, baltimore, washington-dc, detroit, grand-rapids. Defaults to atlanta. In preview (still being checked, open to sign-ups, trackers not yet public): wilmington, columbus-ga, lakeland, buffalo, rochester-ny, syracuse, albany, st-louis, kansas-city, philadelphia, pittsburgh, harrisburg, allentown, tucson, san-antonio, hartford, new-haven, bridgeport-stamford, portland-me, boise, baton-rouge, new-orleans, modesto, albuquerque, boston, worcester, springfield-ma, wichita, omaha, des-moines, indianapolis, baltimore, washington-dc, detroit, grand-rapids."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.citysignal_city_week.get"
+    },
+    {
+      "name": "city_incidents",
+      "title": "What happened, by kind",
+      "description": "Four weeks of what happened in a city, sorted by kind, for one category. roads (default): crashes, stalled vehicles, hazards and debris, closures, vehicle fires. power: outages by size (one home, small, neighborhood, large), planned outages, downed or sparking lines. transit: delays, canceled trips, reduced service, detours, stop and station changes, planned work. roadwork: lane, ramp and full road closures. water: main breaks and leaks, outages and shutoffs, boil water advisories. Reports that did not say are counted as Type not given. With the busiest and quietest hours of the week, each day",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "default": "atlanta",
+            "type": "string",
+            "description": "City slug. One of: atlanta, nashville, charlotte, dallas, austin, seattle, chicago, san-francisco, raleigh-durham, houston, greensboro, birmingham, pensacola, louisville, san-jose, memphis, knoxville, wilmington, asheville, salt-lake-city, ogden, provo-orem, las-vegas, phoenix, madison, milwaukee, los-angeles, riverside-san-bernardino, san-diego, sacramento, columbus-oh, cincinnati, cleveland, toledo, akron, charleston, greenville-sc, columbia, myrtle-beach, denver, colorado-springs, savannah, augusta, columbus-ga, macon, portland, chattanooga, el-paso, new-york, minneapolis, stockton, fresno, bakersfield, oxnard, spokane, orlando, tampa, jacksonville, sarasota, lakeland, daytona, melbourne, miami, buffalo, rochester-ny, syracuse, albany, st-louis, kansas-city, philadelphia, pittsburgh, harrisburg, allentown, tucson, san-antonio, hartford, new-haven, bridgeport-stamford, portland-me, boise, baton-rouge, new-orleans, modesto, albuquerque, boston, worcester, springfield-ma, wichita, omaha, des-moines, indianapolis, baltimore, washington-dc, detroit, grand-rapids. Defaults to atlanta. In preview (still being checked, open to sign-ups, trackers not yet public): wilmington, columbus-ga, lakeland, buffalo, rochester-ny, syracuse, albany, st-louis, kansas-city, philadelphia, pittsburgh, harrisburg, allentown, tucson, san-antonio, hartford, new-haven, bridgeport-stamford, portland-me, boise, baton-rouge, new-orleans, modesto, albuquerque, boston, worcester, springfield-ma, wichita, omaha, des-moines, indianapolis, baltimore, washington-dc, detroit, grand-rapids."
+          },
+          "category": {
+            "default": "roads",
+            "description": "roads (default), power, transit, roadwork or water.",
+            "type": "string",
+            "enum": [
+              "roads",
+              "power",
+              "transit",
+              "roadwork",
+              "water"
+            ]
+          },
+          "hour_of_week": {
+            "description": "0 = Sunday midnight in the city's own time, 17 = Sunday 5 PM, 137 = Friday 5 PM. Omit for the current hour.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 167
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.citysignal_city_incidents.get"
+    },
+    {
+      "name": "cities_report",
+      "title": "Report across every city",
+      "description": "Report mode: how every live CitySignal city is doing, in one call. The CitySignal Index for the last complete week (Sunday to Saturday): each city scored against its own typical week (Quiet, Typical, Busy, Heavy, with how many times typical), per category (roads, water, power, construction, transit), the biggest departure, week over week, plus what is live in each city right now. Use for reporters and anyone asking 'how is everything across cities', 'which city had the roughest week', 'compare Atlanta and Dallas this week'. Compare cities only by how far each is from its own typical week, neve",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "mode": {
+            "default": "summary",
+            "description": "summary (default): the storylines and one line per city, for a quick read. detailed: every city's categories too, for a reporter writing it up. trend: each city's recent weekly totals, oldest first, for 'is this getting worse'.",
+            "type": "string",
+            "enum": [
+              "summary",
+              "detailed",
+              "trend"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.citysignal_cities_report.get"
+    }
+  ]
+}

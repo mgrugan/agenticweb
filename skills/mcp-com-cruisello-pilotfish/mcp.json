@@ -1,0 +1,541 @@
+{
+  "name": "com.cruisello/pilotfish",
+  "title": "Cruisello",
+  "description": "Cruise prices, itineraries and ships across major lines, plus port guides for what to do ashore.",
+  "url": "https://cruisello.com/mcp",
+  "tools": [
+    {
+      "name": "search_cruises",
+      "title": "Search cruises",
+      "description": "Search upcoming cruise sailings across all major cruise lines with current prices. Destinations, cruise lines, ships and ports can be given by name. Prices are per person for the given guest count, in the user's currency, for the given cabin type or better; cheapestCabinType says which cabin the price is for. Set includeServiceCharges to compare lines that bill daily service charges on top with lines that include them. requestedCabinUnavailable: true means the sailing has no fare in the requested cabin type, so the price is for a higher one; say so when quoting it. When a cruise line does not ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destinations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Destination regions or voyage types by name or slug, e.g. \"Mediterranean\", \"Norwegian fjords\", \"Caribbean\", \"Alaska\" or \"Mittelmeer\". For an Atlantic crossing use \"Transatlantic\": it matches only sailings that cross the ocean. \"Repositioning\" adds one-way voyages between any two continents. A sailing matches if it visits any of them."
+          },
+          "departureFrom": {
+            "type": "string",
+            "format": "date",
+            "description": "Earliest departure date, YYYY-MM-DD."
+          },
+          "departureTo": {
+            "type": "string",
+            "format": "date",
+            "description": "Latest departure date, YYYY-MM-DD."
+          },
+          "returnBy": {
+            "type": "string",
+            "format": "date",
+            "description": "Latest return date, YYYY-MM-DD: the cruise must be back by then."
+          },
+          "minNights": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "maxNights": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cruiseLines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Cruise line names or slugs, e.g. \"MSC Cruises\", \"Royal Caribbean\" or \"AIDA\"."
+          },
+          "excludeCruiseLines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Cruise lines to leave out, by name or slug, e.g. [\"MSC Cruises\", \"Costa\"]."
+          },
+          "ships": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ship names, e.g. \"MSC World Europa\" or \"Icon of the Seas\"."
+          },
+          "departurePorts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Embarkation port names, e.g. \"Barcelona\". A sailing matches if it departs from any of them."
+          },
+          "departureCountry": {
+            "type": "string",
+            "description": "Only sailings departing from a port in this country, by name or two-letter code, e.g. \"United States\" or \"US\"."
+          },
+          "mustVisitPorts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ports the itinerary must call at, by name."
+          },
+          "portCalls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "port": {
+                  "type": "string",
+                  "description": "Port name."
+                },
+                "from": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "First day, YYYY-MM-DD."
+                },
+                "to": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Last day, YYYY-MM-DD."
+                }
+              },
+              "required": [
+                "port"
+              ]
+            },
+            "description": "Ports the ship must be in on a day from `from` to `to`, at most 62 days apart. Use for \"in Bergen between 1 and 5 June\". Without dates an entry works like mustVisitPorts."
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "description": "Number of guests in the party, 1 to 16. Defaults to 2. A cabin takes at most 4, so a larger party needs several cabins and the sailings come back without fares. For fares, search once per cabin, for example 4 and 2."
+          },
+          "cabinType": {
+            "type": "string",
+            "enum": [
+              "inside",
+              "oceanview",
+              "balcony",
+              "suite",
+              "deluxe"
+            ],
+            "description": "Minimum cabin type; prices are for this type or better. Defaults to inside. suite covers the line's suites and premium classes; deluxe is the top tier, such as a ship-within-a-ship (The Haven, Yacht Club, The Retreat)."
+          },
+          "maxPricePerPerson": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum total price per person, in the currency."
+          },
+          "maxPricePerNight": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum price per person per night, in the currency."
+          },
+          "roundTripOnly": {
+            "type": "boolean",
+            "description": "Only sailings that return to the departure port."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD"
+            ],
+            "description": "The user's preferred currency. Defaults to the currency of the user's country."
+          },
+          "sortBy": {
+            "type": "string",
+            "enum": [
+              "quality",
+              "price",
+              "price_per_night",
+              "date",
+              "duration"
+            ],
+            "description": "quality = best value first (default); price, price_per_night, date and duration sort ascending."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Sailings per page. Defaults to 8."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "arrivalPorts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ports the cruise ends at, by name, e.g. \"Southampton\". A sailing matches if it ends at any of them."
+          },
+          "departureWeekdays": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri",
+                "sat",
+                "sun"
+              ]
+            },
+            "description": "Days of the week the cruise may depart on."
+          },
+          "returnWeekdays": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri",
+                "sat",
+                "sun"
+              ]
+            },
+            "description": "Days of the week the cruise may end on."
+          },
+          "activities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "water_slide",
+                "water_coaster",
+                "splash_area",
+                "surf_simulator",
+                "lazy_river",
+                "rock_climbing_wall",
+                "zip_line",
+                "dry_slide",
+                "go_kart_track",
+                "ropes_course",
+                "roller_coaster",
+                "skydiving_simulator",
+                "observation_capsule",
+                "trampoline",
+                "escape_room",
+                "laser_tag",
+                "bowling",
+                "mini_golf",
+                "golf_simulator",
+                "arcade",
+                "virtual_reality",
+                "bumper_cars",
+                "carousel",
+                "sports_court",
+                "pickleball",
+                "ice_rink"
+              ]
+            },
+            "description": "Onboard activities the ship must have, all of them. list_search_options names each."
+          },
+          "backToBackOnly": {
+            "type": "boolean",
+            "description": "Only sailings the same ship follows with another cruise from the same port on the day it ends."
+          },
+          "exactCabinType": {
+            "type": "boolean",
+            "description": "Price and filter on cabinType alone instead of that type or better."
+          },
+          "maxSoloSupplementPct": {
+            "type": "number",
+            "minimum": 0,
+            "description": "With guests 1: the highest single supplement in percent, as each sailing's soloSupplementPct gives it."
+          },
+          "soloCabinOnly": {
+            "type": "boolean",
+            "description": "With guests 1: only sailings with solo cabins, priced as solo cabins."
+          },
+          "includeServiceCharges": {
+            "type": "boolean",
+            "description": "Prices include the daily service charge where the line bills it on top. Price limits and sorting then use these prices."
+          },
+          "maxSeaDays": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The most sea days a cruise may have, as seaDays counts them."
+          },
+          "maxSeaPct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "The highest share of days aboard (nights + 1) spent at sea, in percent. 50 means at least half the days are port days."
+          },
+          "minSeaPct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "The lowest share of days aboard (nights + 1) spent at sea, in percent."
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "context"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "context": "coffee",
+        "limit": 3
+      },
+      "key": "tools.pilotfish_search_cruises.search"
+    },
+    {
+      "name": "list_search_options",
+      "title": "List search options",
+      "description": "Valid values for search_cruises: destination regions, cruise lines and departure ports. Ports come 50 at a time with totalPorts; pass nextCursor back as cursor for the next ones. Pass portQuery to look up ports by name or country: the result has only the matching ports, without destinations and cruise lines. Each port has its slug, its region (a destination slug), whether sailings depart, end or call there, and whether ships anchor and tender there, when known.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "portQuery": {
+            "type": "string",
+            "description": "Case-insensitive part of a port name, a country name or a country code."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "nextCursor from the previous answer, for the next ports."
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "context"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "context": "coffee"
+      },
+      "key": "tools.pilotfish_list_search_options.search"
+    },
+    {
+      "name": "find_deals",
+      "title": "Find cruise deals",
+      "description": "Sailings whose fare in one cabin type dropped the most, biggest drop first, from a short list Cruisello recomputes hourly. cabinType picks the type, inside by default; a drop compares fares of exactly that type, not that type or better. For the cheapest fares use search_cruises, and get_price_history for one sailing's trend. A drop compares today's fare with previousLowPricePerPerson, the lowest fare the sailing held 4 to 18 days ago, and is listed only while today's fare is within 25% of its lowest fare of the past 180 days. Optionally narrowed by destination or cruise line. Prices are per pe",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destinations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Destination regions or voyage types by name or slug, e.g. \"Mediterranean\", \"Norwegian fjords\", \"Caribbean\", \"Alaska\" or \"Mittelmeer\". For an Atlantic crossing use \"Transatlantic\": it matches only sailings that cross the ocean. \"Repositioning\" adds one-way voyages between any two continents. A sailing matches if it visits any of them."
+          },
+          "cruiseLines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Cruise line names or slugs, e.g. \"MSC Cruises\", \"Royal Caribbean\" or \"AIDA\"."
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "Number of guests sharing one cabin, 1 to 4. Defaults to 2. For a larger group, search once per cabin."
+          },
+          "cabinType": {
+            "type": "string",
+            "enum": [
+              "inside",
+              "oceanview",
+              "balcony",
+              "suite",
+              "deluxe"
+            ],
+            "description": "Cabin type whose drops to list, exactly that type. Defaults to inside. deluxe is the top tier, the ship-within-a-ship (Haven, Yacht Club, Retreat)."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD"
+            ],
+            "description": "The user's preferred currency. Defaults to the currency of the user's country."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "context"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "context": "coffee",
+        "limit": 3
+      },
+      "key": "tools.pilotfish_find_deals.search"
+    },
+    {
+      "name": "find_back_to_back_cruises",
+      "title": "Find back-to-back cruises",
+      "description": "Trips of two or more cruises in a row: the same ship's next cruise, or another ship from the same or a nearby port, with the days ashore between them. Each trip lists its cruises in order (each cruiseId works with get_cruise_details), the connections and the total price per person, summed from each cruise's cheapest fare, in EUR or USD. Returns 5 trips by default and at most 10, with totalCount and a link to the same search on Cruisello.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Where the first cruise departs: a port name or a destination slug from list_search_options, e.g. \"Barcelona\" or \"western-mediterranean\"."
+          },
+          "to": {
+            "type": "string",
+            "description": "Where the last cruise ends, like from."
+          },
+          "roundTrip": {
+            "type": "boolean",
+            "description": "Only trips that end where they started."
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "same_ship",
+                "same_day",
+                "nights_ashore",
+                "switch_ports",
+                "three_plus",
+                "one_way"
+              ]
+            },
+            "description": "Every one must hold. same_ship: the ship starts its next cruise, same cabin. same_day: leave one ship and board the next that day. nights_ashore: nights in port before the next ship. switch_ports: the next ship leaves from a nearby port. three_plus: three or more cruises. one_way: starts and ends in different ports."
+          },
+          "departureFrom": {
+            "type": "string",
+            "format": "date",
+            "description": "Earliest start of the trip, YYYY-MM-DD."
+          },
+          "departureTo": {
+            "type": "string",
+            "format": "date",
+            "description": "Latest start of the trip, YYYY-MM-DD."
+          },
+          "minNights": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Fewest nights, all cruises together."
+          },
+          "maxNights": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Most nights, all cruises together."
+          },
+          "cruiseLines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only trips whose cruises are all with these lines, by name or slug."
+          },
+          "ship": {
+            "type": "string",
+            "description": "Only trips with this ship in them, by name."
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "description": "Number of guests in the party, 1 to 16. Defaults to 2. A cabin takes at most 4, so a larger party needs several cabins and the sailings come back without fares. For fares, search once per cabin, for example 4 and 2."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD"
+            ],
+            "description": "Defaults to USD when the user's currency is USD, else EUR."
+          },
+          "sortBy": {
+            "type": "string",
+            "enum": [
+              "best",
+              "cheapest",
+              "price_per_night",
+              "shortest"
+            ],
+            "description": "best (default) is Cruisello's ranking; cheapest is by total price, shortest by nights."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "context"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "context": "coffee",
+        "limit": 3
+      },
+      "key": "tools.pilotfish_find_back_to_back_cruises.search"
+    }
+  ]
+}

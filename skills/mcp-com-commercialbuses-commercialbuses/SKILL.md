@@ -1,0 +1,14 @@
+# CommercialBuses
+
+Used buses for sale, skoolie auctions, bus prices, CDL rules and board proposals. Free.
+
+Hosted MCP server `https://commercialbuses.com/api/mcp`, listed in the official MCP registry as `com.commercialbuses/commercialbuses`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search buses for sale** (`tools.commercialbuses_search_buses.search`): Search the commercial buses currently listed for sale by participating dealers. Filter by bus type, seats, wheelchair lift, condition and state. Returns public listing summaries with a link to each listing page. Dealer names and exact prices are not public; to reach the dealer, use request_bus.
+- **Find a skoolie bus** (`tools.commercialbuses_find_skoolie_bus.search`): Find a bus to convert into a skoolie (a school bus or shuttle turned into a camper or tiny home). Returns used school, activity, shuttle and cutaway buses listed by dealers here, live federal surplus auction lots, and ready-made searches on GovDeals, Public Surplus and Municibid filtered by distance and price, and category links into Skoolie Livin' Classifieds. Auction and classified results are links to those sites, not copies of their listings. Free, no account.
+- **Check the CDL requirement** (`tools.commercialbuses_check_cdl_requirement.get`): Whether a bus needs a commercial driver's license under US federal rules, which class (B or C), and which endorsements (passenger, school bus), from the passenger count, weight rating and whether it carries students. Returns a link to buses for sale in that size. Federal only; states can add rules.
+- **Used bus prices and mileage** (`tools.commercialbuses_get_used_bus_prices.get`): Median asking prices and mileage for used buses by model year, measured from current dealer listings on CommercialBuses, with the listing and dealer count behind every figure. Prices cover school, cutaway and paratransit buses; mileage also covers motorcoaches. Asking prices, not sale prices.
+- **Draft a board proposal** (`tools.commercialbuses_draft_board_proposal.get`): Write a bus purchase proposal for a church, school, camp or senior living board: the need, the bus, why not a 15-passenger van, the driver and license plan, a five-year cost table from the buyer's own figures, funding to ask about, an inspection plan and a draft motion with a not-to-exceed amount. Returns Markdown. Invents no costs: blank figures are left out.
+- **Own a bus or outsource?** (`tools.commercialbuses_compare_own_vs_outsource.get`): Yearly cost of owning a bus against charter, a contracted shuttle or rideshare, using only figures the caller supplies. Spreads the purchase over the years kept less resale, adds insurance, maintenance, fuel and driver pay, and names any owning cost left out so a partial answer says it is partial.

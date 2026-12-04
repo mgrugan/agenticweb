@@ -106,7 +106,8 @@ async function main() {
     const dir = join(outDir, "_mcp");
     mkdirSync(dir, { recursive: true });
     const prevPath = join(dir, "servers.json");
-    const prev = existsSync(prevPath) ? (JSON.parse(readFileSync(prevPath, "utf8")) as { servers: Array<Extract<ServerVerdict, { status: "accepted" }>> }).servers : [];
+    // servers.json is a slim index (name, url, tools hash). The full description of each server lives in its skills/mcp-*/mcp.json.
+    const prev = existsSync(prevPath) ? (JSON.parse(readFileSync(prevPath, "utf8")) as { servers: Array<{ name: string; url: string; toolsHash: string }> }).servers : [];
     const prevHash = new Map(prev.map((s) => [s.name, s.toolsHash]));
     const r = await screenRegistry({
       ...(flag("limit") ? { limit: Number(flag("limit")) } : {}),
@@ -118,14 +119,18 @@ async function main() {
       },
     });
     const accepted = r.verdicts.filter((v): v is Extract<ServerVerdict, { status: "accepted" }> => v.status === "accepted");
-    // Servers that dropped out of this run (unreachable today) keep their last good screening, unless flagged dangerous now.
+    // Servers that dropped out of this run (unreachable today, or not reached before the time limit) keep their last
+    // good screening and their folder, unless flagged dangerous now.
     const seen = new Set(r.verdicts.map((v) => v.name));
-    const kept = [...accepted, ...prev.filter((p) => !seen.has(p.name))].sort((a, b) => a.name.localeCompare(b.name));
+    const carried = prev.filter((p) => !seen.has(p.name) && existsSync(join(outDir, mcpSlug(p.name), "mcp.json")));
     const changed = accepted.filter((a) => prevHash.has(a.name) && prevHash.get(a.name) !== a.toolsHash).map((a) => a.name);
     const rejected = r.verdicts.filter((v): v is Extract<ServerVerdict, { status: "rejected" }> => v.status === "rejected");
     const reasons: Record<string, number> = {};
     for (const v of rejected) reasons[v.reason.replace(/".*?"/g, "…").replace(/\(.*\)/, "").trim()] = (reasons[v.reason.replace(/".*?"/g, "…").replace(/\(.*\)/, "").trim()] ?? 0) + 1;
-    writeFileSync(prevPath, `${JSON.stringify({ generatedAt: new Date().toISOString(), servers: kept }, null, 1)}\n`);
+    const dangerous = new Set(rejected.filter((v) => v.danger).map((v) => v.name));
+    const publish = accepted.filter((k) => !dangerous.has(k.name) && k.tools.some((t) => t.verified));
+    const onFile = [...publish.map((v) => ({ name: v.name, url: v.url, toolsHash: v.toolsHash })), ...carried].sort((a, b) => a.name.localeCompare(b.name));
+    writeFileSync(prevPath, `${JSON.stringify({ generatedAt: new Date().toISOString(), servers: onFile })}\n`);
     writeFileSync(
       join(dir, "report.json"),
       `${JSON.stringify(
@@ -145,9 +150,7 @@ async function main() {
       )}\n`,
     );
     // Publish to the skill library: one folder per accepted server; folders of dropped or dangerous servers are removed.
-    const dangerous = new Set(rejected.filter((v) => v.danger).map((v) => v.name));
-    const publish = kept.filter((k) => !dangerous.has(k.name) && k.tools.some((t) => t.verified));
-    const keepSlugs = new Set(publish.map((k) => mcpSlug(k.name)));
+    const keepSlugs = new Set(onFile.map((k) => mcpSlug(k.name)));
     let index = readIndex(outDir).filter((e) => !e.slug.startsWith("mcp-") || keepSlugs.has(e.slug));
     for (const d of readdirSync(outDir)) if (d.startsWith("mcp-") && !keepSlugs.has(d)) rmSync(join(outDir, d), { recursive: true, force: true });
     for (const v of publish) {
@@ -159,7 +162,7 @@ async function main() {
       index = [...index.filter((e) => e.slug !== f.slug), f.entry];
     }
     writeIndex(outDir, index);
-    console.log(`${r.verdicts.length} screened, ${accepted.length} accepted, ${rejected.filter((v) => v.danger).length} flagged dangerous; ${kept.length} servers on file`);
+    console.log(`${r.verdicts.length} screened, ${accepted.length} accepted, ${rejected.filter((v) => v.danger).length} flagged dangerous; ${onFile.length} servers on file`);
     return;
   }
   if (cmd === "portals") {

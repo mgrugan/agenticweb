@@ -1,0 +1,138 @@
+{
+  "name": "com.iaseguro/insurance-comparison-spain",
+  "title": "IAseguro: comparador de seguros en España",
+  "description": "Compare insurance in Spain across 10 lines: prices and coverage. Read-only, no account needed.",
+  "url": "https://mcp.iaseguro.com/mcp/agentes",
+  "tools": [
+    {
+      "name": "recomendar_salud",
+      "title": "Recomendar seguros de salud",
+      "description": "Recomienda hasta 4 seguros de salud privados en España según las preferencias del usuario, con un precio \"desde\". Úsala cuando quieran elegir un seguro de salud y no den la edad; para el precio con su edad, cotizar_salud. Si preguntan qué cubre un producto ya elegido, usa consultar_coberturas (line \"salud\"). Necesita modality o al menos un \"si\"; los \"no\" no cuentan. Sin ninguna, no da error: devuelve en mensaje qué preguntar. Si ningún producto cumple todo, devuelve los más cercanos y lo indica en advertencias. El \"desde\" es una estimación por persona y mes para el perfil más joven: a más edad",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "modality": {
+            "type": "string",
+            "enum": [
+              "cuadro-medico",
+              "reembolso",
+              "mixta"
+            ],
+            "description": "Preferencia: cuadro-medico (red concertada), reembolso (libre elección de médico) o mixta."
+          },
+          "maternity": {
+            "type": "string",
+            "enum": [
+              "si",
+              "no"
+            ],
+            "description": "\"si\" si necesita cobertura de maternidad/parto."
+          },
+          "dental": {
+            "type": "string",
+            "enum": [
+              "si",
+              "no"
+            ],
+            "description": "\"si\" si quiere cobertura dental."
+          },
+          "noCopay": {
+            "type": "string",
+            "enum": [
+              "si",
+              "no"
+            ],
+            "description": "\"si\" si prefiere póliza sin copago por acto médico."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.insurance_comparison_recomendar_salud.get"
+    },
+    {
+      "name": "cotizar_patinete",
+      "title": "Comparar precios de seguros de patinete eléctrico",
+      "description": "Compara el precio del seguro de patinete eléctrico en España entre varias aseguradoras con los datos del usuario. Úsala cuando pregunten cuánto cuesta asegurar un patinete. Si solo preguntan qué cubre, usa consultar_coberturas (line \"patinete\"); para motos y ciclomotores, cotizar_moto. value solo influye con level \"completo\"; sin él se usa un valor medio. No hace falta la edad ni el código postal. Las compañías que no aseguran ese caso no aparecen, las que no dan precio online salen como sin_precio (con teléfono o enlace) y las que fallan van en aseguradorasSinRespuesta. Un precio estimado no ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "responsabilidad-civil",
+              "completo"
+            ],
+            "description": "responsabilidad-civil (solo RC) o completo (RC + robo y daños)."
+          },
+          "value": {
+            "type": "string",
+            "description": "Valor del patinete en euros (opcional), ej. \"600\"."
+          }
+        },
+        "required": [
+          "level"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "level": "responsabilidad-civil"
+      },
+      "key": "tools.insurance_comparison_cotizar_patinete.get"
+    },
+    {
+      "name": "consultar_coberturas",
+      "title": "Consultar qué cubre un seguro",
+      "description": "Explica qué cubren los seguros de una línea en España, producto a producto, con un precio \"desde\" orientativo. Úsala cuando pregunten qué cubre o qué incluye un seguro, o para comparar las coberturas de dos compañías (una llamada por compañía). Para un precio con los datos del usuario, usa cotizar_<línea>; para elegir seguro de salud, recomendar_salud o cotizar_salud. insurer busca por parte del nombre, sin distinguir mayúsculas ni tildes. Si insurer o product no casan con nada, no da error: productos llega vacío y mensaje lista las aseguradoras disponibles. Devuelve como mucho 6 productos y n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "string",
+            "enum": [
+              "vida",
+              "salud",
+              "coche",
+              "hogar",
+              "decesos",
+              "viaje",
+              "mascota",
+              "moto",
+              "patinete",
+              "rc"
+            ],
+            "description": "Línea de seguro. mascota = perros y gatos; patinete = eléctrico; rc = responsabilidad civil particular."
+          },
+          "insurer": {
+            "type": "string",
+            "description": "Aseguradora, ej. \"MAPFRE\", \"Línea Directa\", \"Sanitas\". Sin ella, productos de varias."
+          },
+          "product": {
+            "type": "string",
+            "description": "Producto concreto, ej. \"Plena\". Solo se usa con line \"salud\"; en las demás se ignora."
+          }
+        },
+        "required": [
+          "line"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "line": "vida"
+      },
+      "key": "tools.insurance_comparison_consultar_coberturas.get"
+    },
+    {
+      "name": "consultar_disponibilidad",
+      "title": "Seguros disponibles para comparar",
+      "description": "Lista las líneas de seguro que IAseguro compara en España y, para cada una, si está disponible, qué tool la cotiza y qué datos exige. Úsala solo si no sabes si una línea existe o qué preguntar; si ya la conoces, llama directamente a cotizar_<línea>, recomendar_salud o consultar_coberturas. No devuelve precios ni coberturas. Si una línea sale con disponible false, no la cotices y dilo. La lista es igual para todos y cambia poco: basta una llamada por conversación.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.insurance_comparison_consultar_disponibilidad.get"
+    }
+  ]
+}

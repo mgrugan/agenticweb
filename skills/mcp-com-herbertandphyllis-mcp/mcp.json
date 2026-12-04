@@ -1,0 +1,159 @@
+{
+  "name": "com.herbertandphyllis/mcp",
+  "title": "Herbert & Phyllis Kosher Gifts",
+  "description": "Kosher gift shop: search, compare, delivery dates, checkout links, tree certificates, free Mishnayos",
+  "url": "https://www.herbertandphyllis.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_gifts",
+      "title": "Search gifts",
+      "description": "Search the kosher gift catalogue. Budget, stock and shipping filters are applied as hard constraints before ranking, so nothing above max_price is ever returned. Returns an empty result with an explanation rather than a nearest-miss when nothing matches.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "Free text, e.g. \"dried mango\" or \"large basket\".",
+            "type": "string",
+            "maxLength": 200
+          },
+          "min_price": {
+            "description": "Floor in USD.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "max_price": {
+            "description": "Hard ceiling in USD. Nothing above it is returned.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "occasion": {
+            "description": "An occasion key from list_occasions, e.g. \"shiva\".",
+            "type": "string",
+            "maxLength": 60
+          },
+          "category": {
+            "description": "A category name from a product, e.g. \"Fruit & Nut Gifts\".",
+            "type": "string",
+            "maxLength": 80
+          },
+          "must_ship_nationwide": {
+            "description": "True to exclude the fresh platters, which are hand-delivered in one metro area only.",
+            "type": "boolean"
+          },
+          "include_out_of_stock": {
+            "description": "True to include sold-out products. Default false.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "How many to return, up to 25.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "cursor": {
+            "description": "next_cursor from a previous call.",
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.mcp_search_gifts.search"
+    },
+    {
+      "name": "list_occasions",
+      "title": "List occasions",
+      "description": "The occasion keys search_gifts accepts, with how many gifts each has. Derived from the products themselves, so it never offers a filter that would return nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_list_occasions.get"
+    },
+    {
+      "name": "recommend_gifts",
+      "title": "Recommend gifts",
+      "description": "A short ranked shortlist for an occasion and budget. Each entry carries the reason, built only from facts on the product. The shop holds no ratings or reviews, so none are returned.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "occasion": {
+            "description": "An occasion key from list_occasions, e.g. \"shiva\".",
+            "type": "string",
+            "maxLength": 60
+          },
+          "budget": {
+            "description": "Most the customer wants to spend, in USD.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "must_ship_nationwide": {
+            "description": "True to exclude the fresh platters, which are hand-delivered in the New York City area only.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "How many recommendations to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.mcp_recommend_gifts.get"
+    },
+    {
+      "name": "get_shop_policies",
+      "title": "Shop policies",
+      "description": "Kosher certification wording, cutoffs and delivery dates, shipping cost, sales tax, policy links, and what this server can and cannot do about payment. Read this before telling a customer anything about certification or delivery. Orders placed by 10am ET on a business day ship the same day from California, and the trays from New York ship the same day if ordered by 1pm ET.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_get_shop_policies.get"
+    },
+    {
+      "name": "quote_trees",
+      "title": "Quote trees planted in Israel",
+      "description": "Price for N trees planted in Israel with one dedication certificate, and the optional printed, mailed copy (5). Prices come from the live shop. Trees are not taxed. No key needed.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "tree_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many trees, 1 to 50."
+          },
+          "printed_copy": {
+            "description": "True to add a printed certificate mailed by post (+$5).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "tree_count"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "tree_count": 1
+      },
+      "key": "shopping.mcp_quote_trees.get"
+    }
+  ]
+}

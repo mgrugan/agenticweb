@@ -1,0 +1,10 @@
+# Ask the Clock (Ctrl Worx Watch List)
+
+Live material weakness status and Clock figures for public companies, from their own SEC filings.
+
+Hosted MCP server `https://ctrlworx.com/wp-json/ctrlworx/v1/ask-the-clock`, listed in the official MCP registry as `com.ctrlworx/ask-the-clock`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Look up a company on the Ctrl Worx Watch List** (`tools.ask_the_clock_lookup_company.search`): Looks up one public company by ticker, full company name or SEC CIK number in the live Ctrl Worx Watch List. Returns whether it is on the Watch List, its status, how long the material weakness has been open (years on the Clock and open-since date), the as-of date, its ctrlworx.com page and the SEC filing link. It matches on an exact ticker, CIK or full name. For any other input it returns a list of candidate companies, each with its CIK and status, and no single match.
+- **Headline Clock figures** (`tools.ask_the_clock_clock_headline.get`): Returns the live headline Clock figures from the Ctrl Worx Watch List with their as-of date: public companies on the Clock, how many have been open more than one and three years, and the full on-record count. Also returns the frozen October 2026 report figures with their own as-of date. Each figure comes with its as-of date.

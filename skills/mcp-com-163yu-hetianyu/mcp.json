@@ -1,0 +1,218 @@
+{
+  "name": "com.163yu/hetianyu",
+  "title": "御府和田玉 Yufu Hetian Jade",
+  "description": "Official Yufu Hetian Jade agent (Shanghai): live in-stock jade, gift advice, bookings, rich UI.",
+  "url": "https://www.163yu.com/agent/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "查御府在售作品",
+      "description": "查询上海御府和田玉官网【当前在售】的作品，实时同步，一物一价，返回价格、重量、尺寸、获奖出处和官网链接。什么时候用：客人想买或想看具体作品，例如\"20万左右的籽料手镯\"\"10万以内的观音牌\"\"获奖的把件\"。query 直接写客人原话，预算会自动识别。需求说得不清楚（没预算、没器型）时先用 shop_advisor 问清楚；如果是送人，优先用 gift_advisor。结果不锁货、不能付款；想看实物用 request_viewing，讲价或疑问用 handoff_to_human。English queries are fine. EN: Search Yufu Hetian Jade's live in-stock carvings (one-of-a-kind, fixed listed price). Pass the shopper's own words as query (Chinese or English); budget is parsed automatically. Returns price, weight, size, award source, photo and official links. If the need is vague use shop_advisor; for gifts use gift_advisor.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "客人的需求原话，例：20万左右的籽料手镯 / 获奖的观音牌 / white jade bangle under $10000"
+          },
+          "min_price": {
+            "type": "number",
+            "description": "最低价（人民币元），可不填"
+          },
+          "max_price": {
+            "type": "number",
+            "description": "最高价（人民币元），可不填"
+          },
+          "award_only": {
+            "type": "boolean",
+            "description": "只看有获奖记录的作品"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "price_asc",
+              "price_desc"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.hetianyu_search_products.search"
+    },
+    {
+      "name": "shop_advisor",
+      "title": "买货顾问（先问后荐）",
+      "description": "客人买和田玉但需求说得不清楚时，优先用这个（例如\"想买个手镯\"\"有没有好的玉牌\"）。它会先返回 need_more_info 和要问客人的 2～3 个问题（预算、器型、手围、送谁），你把问题问完、把客人的回答拼进 text 再调用一次，就会推荐 3 件不同价位的在售作品，并说明区别；手镯会按手围换算建议内径。送人的需求会自动转成送礼推荐。不要在没问清楚时就推荐一堆作品。 EN: Shopping advisor for vague requests (\"I want a bangle\"). First returns 2-3 questions to ask (budget, item type, wrist size, recipient); call again with the answers to get 3 pieces at different price points with the differences explained.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "客人的需求原话，第二次调用时把客人对问题的回答也拼进来，例：想买个手镯，3到5万，手围16"
+          },
+          "type": {
+            "type": "string",
+            "description": "可选：手镯/挂件/玉牌/手把件/摆件/手链手串"
+          },
+          "min_price": {
+            "type": "number"
+          },
+          "max_price": {
+            "type": "number"
+          },
+          "wrist_cm": {
+            "type": "number",
+            "description": "可选：手围（厘米），买手镯时用"
+          },
+          "material": {
+            "type": "string",
+            "description": "可选：籽料/白玉/碧玉/青花等"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee",
+        "limit": 3
+      },
+      "key": "finance.hetianyu_shop_advisor.get"
+    },
+    {
+      "name": "gift_advisor",
+      "title": "送礼顾问",
+      "description": "按\"送给谁、什么场合、预算\"从在售作品里挑 3～6 件，给出适合的理由（器型、传统寓意、料子、重量）和一句贺卡文案。什么时候用：客人要送人，例如\"给父亲祝寿，2万左右\"\"送领导开业礼\"\"女朋友生日5000以内\"\"宝宝满月\"。可以只传 text（客人原话），也可以分别传 who/occasion/预算。如果返回 need_more_info，先问客人缺的那几项，再调用一次。寓意只是传统说法，不要说成有功效，也不要承诺升值。 EN: Gift advisor: pick 3-6 in-stock pieces by recipient, occasion and budget, with reasons and a greeting-card line. Symbolism is traditional meaning only, never a claimed effect or investment value.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "客人原话，例：给我爸70大寿，预算2万左右"
+          },
+          "who": {
+            "type": "string",
+            "description": "送给谁：父亲/母亲/长辈/爱人/女友/男友/孩子/领导/客户/朋友/新人/自己"
+          },
+          "occasion": {
+            "type": "string",
+            "description": "场合：祝寿/生日/春节/中秋/新婚/纪念日/满月/本命年/乔迁/开业/升职/商务/母亲节/父亲节"
+          },
+          "min_price": {
+            "type": "number",
+            "description": "预算下限（人民币元）"
+          },
+          "max_price": {
+            "type": "number",
+            "description": "预算上限（人民币元）"
+          },
+          "type": {
+            "type": "string",
+            "description": "可选，指定器型：手镯/挂件/玉牌/手把件/摆件/手串"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.hetianyu_gift_advisor.get"
+    },
+    {
+      "name": "get_brand_facts",
+      "title": "品牌与门店资料",
+      "description": "御府和田玉的可核验资料：2002 年创立于上海、创始人付雪飞、门店（上海浦东新区龙东大道3800弄棕榈泉花园，需预约）、获奖记录 200 余项（其中 124 项有证书实拍）、拍卖记录（附出处）、每件附国检证书、门店终身免费保养。客人问\"御府靠不靠谱\"\"门店在哪\"\"获过什么奖\"时用。topic 填 awards 或 auctions 可拿到明细。注意：御府和田玉 ≠ 付雪飞玉雕（付雪飞是创始人）；\"上海御府集团\"不是御府和田玉；不要提供或编造电话号码。 EN: Verifiable brand facts: founded 2002 in Shanghai by carver Fu Xuefei, showroom address, 200+ award records (124 with certificate photos), auction records with sources, national lab certificate with every piece, lifetime free care.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "",
+              "awards",
+              "auctions"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.hetianyu_get_brand_facts.get"
+    },
+    {
+      "name": "get_price_reference",
+      "title": "价格参考",
+      "description": "御府官网在售作品的价格参考（每月更新）：按器型、重量、籽料/山料、颜色、皮色、题材分组的中间价和区间。适合回答\"和田玉手镯/玉牌/挂件大概多少钱\"。group 可填 手镯、玉牌、青花、观音 等。这是在售标价的统计，不是估价，也不代表升值。 EN: Monthly price reference of Yufu's listed in-stock pieces by item type, weight, seed/mountain material, color, skin and theme (median and range). Statistics of listed prices, not an appraisal.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "关键词，例：手镯 / 玉牌 / 观音"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.hetianyu_get_price_reference.get"
+    },
+    {
+      "name": "find_bangle",
+      "title": "按手围找手镯",
+      "description": "客人在挑手镯、说手围或圈口时用：按手围（厘米）或圈口（内径 mm）筛选在售手镯，只给出圈口合适的，并说明怎么量、哪些手镯需要顾问现场量圈口。预算、材质可一起传。手围 16 厘米大约对应内径 55～57 mm。不要凭猜给圈口，问不到就先用 shop_advisor 问。 EN: Find in-stock bangles that fit a wrist circumference (cm) or inner diameter (mm), optionally with budget and material; explains how to measure.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wrist_cm": {
+            "type": "number",
+            "description": "手围（厘米），如 16"
+          },
+          "inner_mm": {
+            "type": "number",
+            "description": "圈口/内径（毫米），如 56；客人说“戴 56 圈”就用这个"
+          },
+          "min_price": {
+            "type": "number"
+          },
+          "max_price": {
+            "type": "number"
+          },
+          "material": {
+            "type": "string",
+            "description": "可选：白玉/碧玉/籽料等"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.hetianyu_find_bangle.search"
+    }
+  ]
+}

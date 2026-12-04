@@ -1,0 +1,111 @@
+{
+  "name": "com.divingtechnics.indamix/indamix",
+  "title": "In Da Mix",
+  "description": "Gas blending calculator for scuba divers: nitrox, trimix, heliair, heliox, MOD, best mix and fills.",
+  "url": "https://indamix.divingtechnics.com/mcp",
+  "tools": [
+    {
+      "name": "mod",
+      "title": "Maximum operating depth",
+      "description": "Use whenever the user asks how deep a gas can go or checks an existing breathing gas (nitrox, trimix, CCR diluent) against a depth, even if they don't mention In Da Mix; never work a MOD out by hand. Maximum operating depth of a breathing gas: the MOD by the ppO2 limit (as on a cylinder label), and for hypoxic gases the minimum depth. With complete: true also the complete MOD, the deepest depth within the ppO2, END and gas density limits together, with the limit that sets it. Call it with only the gas (o2_percent, he_percent) and the dive mode: leave ppo2_bar out unless the user gave one, so t",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "o2_percent": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Oxygen in the gas, percent (32 for EAN32, 18 for trimix 18/45)."
+          },
+          "he_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99,
+            "default": 0,
+            "description": "Helium in the gas, percent (0 for nitrox)."
+          },
+          "ppo2_bar": {
+            "type": "number",
+            "minimum": 0.16,
+            "maximum": 2,
+            "description": "ppO2 limit, bar. Default from the In Da Mix settings for the dive mode; the value used is listed in `assumed`."
+          },
+          "max_end": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum END for the complete MOD, in depth_unit. Default from the In Da Mix settings for the dive mode; the value used is listed in `assumed`."
+          },
+          "max_density_g_per_l": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Maximum gas density for the complete MOD, g/L. Default from the In Da Mix settings for the dive mode; the value used is listed in `assumed`."
+          },
+          "o2_narcotic": {
+            "type": "boolean",
+            "description": "Count O2 as narcotic in the END. Default from the In Da Mix settings for the dive mode; the value used is listed in `assumed`."
+          },
+          "complete": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also the complete MOD (within the END and gas density limits too). Leave it out at first; set true only when the user says yes to it. Giving max_end or max_density_g_per_l turns it on."
+          },
+          "dive_mode": {
+            "type": "string",
+            "enum": [
+              "OC",
+              "CCR"
+            ],
+            "default": "OC",
+            "description": "Open circuit (OC) or closed-circuit rebreather (CCR). Sets which defaults apply (from the In Da Mix settings: ppO2, END, density, O2 narcotic). The values used are listed in `assumed`."
+          },
+          "depth_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "ft"
+            ],
+            "default": "m",
+            "description": "Unit of every depth in the question and the answer."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "hr"
+            ],
+            "default": "en",
+            "description": "Language of the texts in the answer: en (English) or hr (Croatian). Use the user's language."
+          },
+          "include_steps": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also return the app's ƒx steps (\"How this was calculated\"): every formula with its numbers. Long: only when the user asks how it was calculated."
+          }
+        },
+        "required": [
+          "o2_percent"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "o2_percent": 1
+      },
+      "key": "tools.indamix_mod.get"
+    },
+    {
+      "name": "list_methods",
+      "title": "Calculation methods",
+      "description": "The calculation methods (equations of state) In Da Mix offers, with their ids for the method input. The current default is in the `default` field. Use when the user asks about calculation models: ideal versus real gas, compressibility, Z-factors, Peng-Robinson, MultiDeco. Use for \"which gas models are supported\", \"ideal gas versus Peng-Robinson\", \"koje modele izračuna podržava aplikacija\", \"razlika između real gas i ideal gas\". Always call it rather than relying on a remembered list. Answer: the methods and the current default; the differences briefly, only when asked; don't recommend switchin",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.indamix_list_methods.get"
+    }
+  ]
+}

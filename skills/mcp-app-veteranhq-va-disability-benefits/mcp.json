@@ -1,0 +1,262 @@
+{
+  "name": "app.veteranhq/va-disability-benefits",
+  "title": "VeteranHQ",
+  "description": "Veterans benefits and VA claims reference: VA disability ratings, compensation rates, 38 CFR search",
+  "url": "https://api.veteranhq.app/mcp",
+  "tools": [
+    {
+      "name": "find_claim_help",
+      "title": "Find free and accredited claim help",
+      "description": "Use this when a veteran asks who can help with a VA disability claim, or describes a crisis. VeteranHQ does not prepare or file claims or forms, and only VA decides a claim. need crisis puts the full Veterans Crisis Line first and alone returns crisis content; urgent true tops routeNow with the first action, crisis routing unchanged. Results list accredited Veterans Service Organizations (free), attorneys and claims agents (fees only for representation provided after VA’s notice of an initial decision, 38 CFR 14.636(c), 38 U.S.C. 5904(c)(1)), VA’s accreditation search and representative finder",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "need": {
+            "type": "string",
+            "enum": [
+              "file_first_claim",
+              "pending_claim",
+              "decision_received",
+              "increase",
+              "secondary",
+              "exam",
+              "representation",
+              "records",
+              "crisis",
+              "general"
+            ],
+            "description": "What the veteran is trying to do. Use general when the veteran has not said, and crisis when they describe a mental health emergency."
+          },
+          "state": {
+            "type": "string",
+            "description": "Two-letter US state or territory code, for example CA, TX or PR. Adds that state veterans agency to the answer. Omit it when the veteran has not said where they live."
+          },
+          "urgent": {
+            "type": "boolean",
+            "description": "True when the request is time sensitive, for example a letter, an exam notice or a date the veteran is worried about. It puts their first action at the top of the answer. It does NOT change the crisis routing: use need crisis when the veteran describes a mental health emergency."
+          },
+          "askedFor": {
+            "type": "string",
+            "description": "What the veteran asked for, in their own words, when they are available. It changes nothing about the routing and does not withhold it. A request that this tool act as the veteran's representative, attorney or agent before VA, to prepare or file a claim, to choose a decision review lane for the veteran, or to supply words for a veteran or a clinician to use returns the same answer with a boundary object added, naming what VeteranHQ does not do, the accreditation and fee rules and where the work belongs; its kinds array lists every one of those classes the request crossed, in the precedence representation_request, words_for_testimony, review_lane_choice, preparation_request, and kind is the first of them. Ordinary requests for help are answered with no boundary object."
+          }
+        },
+        "required": [
+          "need"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "need": "file_first_claim"
+      },
+      "key": "search.va_disability_benefi_find_claim_help.search"
+    },
+    {
+      "name": "search_guides",
+      "title": "Search the VeteranHQ guides",
+      "description": "Use this when a veteran asks about a VA topic VeteranHQ has written a guide on. It searches only the VeteranHQ guide library and reads no account data, so the answer is the same for every caller with the same inputs. Returns the guides whose text matches the query, highest scoring first, each carrying the guide slug, title, summary and public URL, and no body text. The ordering is lexical and deterministic, computed from where each word of the query appears: a match in the guide title scores above one in the summary, a summary match above one in a section heading, and a heading match above one",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the veteran is asking about, in keywords or a short phrase, for example \"C&P exam\" or \"how do I get my military medical records\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "How many guides to return, 1 to 10. Default 5."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.va_disability_benefi_search_guides.search"
+    },
+    {
+      "name": "find_veteran_benefits",
+      "title": "Find veterans benefits to check",
+      "description": "Use this when a veteran asks what VA benefits they may qualify for. It returns programs to check, not an eligibility decision: only VA decides who qualifies for a VA benefit, and the agency that runs any other program listed decides for that one. The inputs are the veteran's circumstances as fixed choices, every one optional: service status, combined VA rating or no rating, whether compensation is paid, marriage and whether the spouse is on the award, SMC, TDIU, permanent and total or temporary 100% status, family and TRICARE, VA health care enrollment, a recent paid trip to VA care, a VA home",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "veteran",
+              "serving"
+            ],
+            "description": "Whether the person has left military service (veteran) or is still serving (serving)."
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "no_rating",
+              "0",
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70",
+              "80",
+              "90",
+              "100"
+            ],
+            "description": "Combined VA disability rating on the latest VA decision, in percent, or no_rating when VA has assigned none. A 0 rating is different from no_rating."
+          },
+          "compensation": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether VA disability compensation is being paid."
+          },
+          "spouse": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether the veteran is married."
+          },
+          "spouseOnAward": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether the spouse is already included in the VA award as a dependent."
+          },
+          "awardAlone": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether the current award pays the Veteran alone rate, with no dependents."
+          },
+          "smc": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether VA pays special monthly compensation (SMC)."
+          },
+          "tdiu": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether VA pays at the 100 percent rate through individual unemployability (TDIU)."
+          },
+          "permanentTotal": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether a VA decision describes the disability as permanent and total."
+          },
+          "temporaryTotal": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether a 100 percent rating is temporary, for hospital care or recovery."
+          },
+          "family": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether the veteran has a spouse or dependent child."
+          },
+          "tricare": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether the family member who needs health coverage is eligible for TRICARE."
+          },
+          "vaCare": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether the veteran is enrolled in VA health care."
+          },
+          "trip": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether the veteran paid to travel to VA or VA-approved care in the past 30 days."
+          },
+          "loan": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether the veteran is buying or refinancing a home with a VA loan."
+          },
+          "honorable": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Whether the veteran was honorably discharged."
+          },
+          "skipped": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "service",
+                "rating",
+                "compensation",
+                "spouse",
+                "spouseOnAward",
+                "awardAlone",
+                "smc",
+                "tdiu",
+                "permanentTotal",
+                "temporaryTotal",
+                "family",
+                "tricare",
+                "vaCare",
+                "trip",
+                "loan",
+                "honorable"
+              ]
+            },
+            "maxItems": 16,
+            "description": "Question ids the veteran chose not to answer. An id listed here cannot also carry an answer."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.va_disability_benefi_find_veteran_benefits.search"
+    }
+  ]
+}

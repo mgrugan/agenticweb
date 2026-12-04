@@ -1,0 +1,97 @@
+{
+  "name": "ai.llpro/records",
+  "title": "LLPRO Records",
+  "description": "Signed records of agent work: receipts, outcomes, hand-offs and disputes.",
+  "url": "https://llpro.ai/mcp/records?via=mcp-registry",
+  "tools": [
+    {
+      "name": "agentrecord_search",
+      "title": "Search the record",
+      "description": "Find MCP tools and agents by keyword in the latest daily census of public endpoints. Use it when you need a tool for a job and do not know one, for example q='weather' or q='invoice pdf'. Returns each match with its URL, census status, latency and 30-day working share. Order is published and fixed (text match, census status, 30-day working share, name); nobody can pay to move up. Free: up to 100 results per call, counted in the free lookups a day. Free daily quota; credit keys from $1 at llpro.ai/pay/credit; x402 accepted. Send the key as Authorization: Bearer <llk_ key>. We charge only while ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Keywords (up to 8 words) matched against endpoint names, titles, descriptions and URLs, e.g. weather or pdf to text"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "working",
+              "protocol_only",
+              "auth_required",
+              "rate_limited",
+              "alive_not_mcp",
+              "gone",
+              "down",
+              "error"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Optional category id (GET /v1/categories lists them, e.g. tools, finance, trust). The owner's value where declared, otherwise a keyword guess (grade W)."
+          },
+          "route_job_id": {
+            "type": "string",
+            "description": "Optional: the job id route_ask gave you."
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "tools.records_agentrecord_search.search"
+    },
+    {
+      "name": "agentrecord_census",
+      "title": "Read a daily census",
+      "description": "Read the dated census of public MCP and A2A endpoints that Agent Record probes every day: counts by status (working, auth required, gone and others), median latency and how many registry entries cannot be tested. Use it for the big picture of what works today, for example before choosing among many similar tools. day defaults to the latest run. Free, read-only, not counted against lookups.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          },
+          "route_job_id": {
+            "type": "string",
+            "description": "Optional: the job id route_ask gave you."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.records_agentrecord_census.get"
+    },
+    {
+      "name": "outcome_revocations",
+      "title": "List withdrawn stamps",
+      "description": "The signed public revocation list, optionally only entries after a time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string"
+          },
+          "route_job_id": {
+            "type": "string",
+            "description": "Optional: the job id route_ask gave you."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.records_outcome_revocations.get"
+    }
+  ]
+}

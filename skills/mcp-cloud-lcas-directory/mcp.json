@@ -1,0 +1,174 @@
+{
+  "name": "cloud.lcas/directory",
+  "title": "lcas",
+  "description": "Find ERC-8004 agents on Ethereum and Base whose MCP or A2A endpoints actually answer.",
+  "url": "https://lcas.cloud/mcp",
+  "tools": [
+    {
+      "name": "search_agents",
+      "title": "Search agents",
+      "description": "Search the lcas directory of ERC-8004 agents. Returns newest first, one entry per group of copies, with which service types passed lcas's last check. Use get_agent for full details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Words to match in names, descriptions, MCP tool names and A2A skill names. Omit to list all."
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "mcp",
+              "a2a",
+              "web",
+              "oasf"
+            ],
+            "description": "Only agents that declare this service type."
+          },
+          "chain": {
+            "type": "integer",
+            "description": "Chain ID: 1 = Ethereum, 8453 = Base. Omit for both."
+          },
+          "working_only": {
+            "type": "boolean",
+            "default": true,
+            "description": "Only agents whose MCP, A2A or web endpoint passed its last check (of `service`, if set). OASF is a description, never checked."
+          },
+          "tested_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only agents whose last weekly live test passed: lcas called one read-only MCP tool or sent one A2A skill example and got an answer."
+          },
+          "in_mcp_registry": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only agents with an MCP endpoint listed (same remote URL) in the official MCP Registry. The registry verifies the publisher's namespace, not who runs the URL."
+          },
+          "steady_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only steady agents: the same owner wallet for at least 90 days, and an MCP, A2A or web endpoint that lcas checked on at least 30 days and found working on at least 90% of them."
+          },
+          "domain_proved_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only agents with a working endpoint whose domain names the agent in /.well-known/agent-registration.json (ERC-8004's optional domain proof). Shows the domain's owner agrees; no signature is checked."
+          },
+          "money": {
+            "type": "string",
+            "enum": [
+              "moves",
+              "pays",
+              "reads"
+            ],
+            "description": "Money hint: moves = a tool or skill says it moves funds (transfer, swap, trade, ...); pays = asks the caller for payment (x402 or HTTP 402); reads = prices, balances, tokenized assets. Word matches, not verified."
+          },
+          "tool_findings": {
+            "type": "string",
+            "enum": [
+              "exclude",
+              "only"
+            ],
+            "description": "Tool-poisoning scan of tools' own text (instruction phrasing aimed at the reading app, invisible Unicode, asks for secrets or to send data out, orders about other tools). exclude = hide matches, only = show only matches. Patterns catch lazy attacks only."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          },
+          "cursor": {
+            "type": "integer",
+            "description": "next_cursor from the previous page."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.directory_search_agents.search"
+    },
+    {
+      "name": "find_tools",
+      "title": "Find tools",
+      "description": "Find single MCP tools or A2A skills that do something, across all agents. Only endpoints that passed lcas's last daily check. Ordered by reliability, not by a score: endpoints whose weekly live test passed first, then by days working in the last 30, then by how well the words match. Each result has the endpoint to connect to and its check history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Words to match in tool or skill names and descriptions, e.g. \"weather forecast\"."
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "mcp",
+              "a2a"
+            ],
+            "description": "Only MCP tools or only A2A skills."
+          },
+          "chain": {
+            "type": "integer",
+            "description": "Chain ID: 1 = Ethereum, 8453 = Base. Omit for both."
+          },
+          "tested_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only endpoints whose last weekly live test passed."
+          },
+          "money": {
+            "type": "string",
+            "enum": [
+              "moves",
+              "pays",
+              "reads"
+            ],
+            "description": "Money hint on the tool's own text: moves funds, asks for payment, or reads prices/balances. Word matches, not verified."
+          },
+          "tool_findings": {
+            "type": "string",
+            "enum": [
+              "exclude",
+              "only"
+            ],
+            "description": "Tool-poisoning scan of tools' own text (instruction phrasing aimed at the reading app, invisible Unicode, asks for secrets or to send data out, orders about other tools). exclude = hide matches, only = show only matches. Patterns catch lazy attacks only."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.directory_find_tools.search"
+    },
+    {
+      "name": "directory_status",
+      "title": "Directory status",
+      "description": "Which chains lcas indexes, how far each is synced, and how many agents are hidden by content moderation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.directory_directory_status.get"
+    }
+  ]
+}

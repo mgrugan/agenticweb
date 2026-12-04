@@ -1,0 +1,371 @@
+{
+  "name": "co.wellspent/advisors",
+  "title": "Wellspent: fee-only financial advisors",
+  "description": "Find fee-only financial advisors in the US and Canada by location, specialty, and client type.",
+  "url": "https://api.wellspent.co/mcp",
+  "tools": [
+    {
+      "name": "search_fee_only_advisors",
+      "title": "Search fee-only financial advisors",
+      "description": "Use this when someone wants to find a fee-only financial advisor, financial planner, or fiduciary in the US or Canada, especially for a specific situation (e.g. equity compensation, retirement, cross-border US/Canada, physicians). Returns advisors paid only by their clients, never by commissions, ranked by fit to where the person wants an advisor and what they need. Pass country, and region (US state or Canadian province slug, e.g. \"california\", \"ontario\") when the person has said where they want an advisor, because candidates are drawn from that region. city is optional and only ranks advisor",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "us",
+              "ca"
+            ],
+            "description": "\"us\" for the United States, \"ca\" for Canada."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "alabama",
+              "alaska",
+              "arizona",
+              "arkansas",
+              "california",
+              "colorado",
+              "connecticut",
+              "delaware",
+              "district-of-columbia",
+              "florida",
+              "georgia",
+              "hawaii",
+              "idaho",
+              "illinois",
+              "indiana",
+              "iowa",
+              "kansas",
+              "kentucky",
+              "louisiana",
+              "maine",
+              "maryland",
+              "massachusetts",
+              "michigan",
+              "minnesota",
+              "mississippi",
+              "missouri",
+              "montana",
+              "nebraska",
+              "nevada",
+              "new-hampshire",
+              "new-jersey",
+              "new-mexico",
+              "new-york",
+              "north-carolina",
+              "north-dakota",
+              "ohio",
+              "oklahoma",
+              "oregon",
+              "pennsylvania",
+              "rhode-island",
+              "south-carolina",
+              "south-dakota",
+              "tennessee",
+              "texas",
+              "utah",
+              "vermont",
+              "virginia",
+              "washington",
+              "west-virginia",
+              "wisconsin",
+              "wyoming",
+              "puerto-rico",
+              "guam",
+              "abroad",
+              "alberta",
+              "british-columbia",
+              "manitoba",
+              "newfoundland-and-labrador",
+              "nova-scotia",
+              "ontario",
+              "quebec",
+              "saskatchewan",
+              "yukon"
+            ],
+            "description": "Where the person wants an advisor: US state or Canadian province slug, lowercase and hyphenated (e.g. \"new-york\", \"british-columbia\"). Must be in the given country. If omitted, the host's coarse location hint may be used, and the result notes say so."
+          },
+          "city": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "City where the person wants an advisor (e.g. \"Austin\"). Only ranks advisors in that city higher; never filters."
+          },
+          "specialties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "equity-compensation",
+                "crypto",
+                "cross-border",
+                "international-expat",
+                "physicians",
+                "founders-pre-exit",
+                "flat-fee-planning",
+                "retirement-planning",
+                "retirement-with-concentrated-positions",
+                "estate-planning",
+                "tax-planning",
+                "student-loans",
+                "divorce-planning",
+                "life-planning",
+                "real-estate-investors",
+                "family-wealth-transfer",
+                "sustainable-investing",
+                "pension-planning",
+                "small-business-owners"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 5,
+            "description": "Planning specialties the person needs, as taxonomy slugs."
+          },
+          "audiences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "founders",
+                "executives",
+                "tech-employees",
+                "physicians",
+                "retirees",
+                "pre-retirees",
+                "high-earners",
+                "cross-border-families",
+                "newcomers",
+                "canadians-in-us",
+                "early-career-professionals",
+                "mid-life-transitions",
+                "ultra-high-net-worth",
+                "henry",
+                "multi-generational-families",
+                "real-estate-investors",
+                "divorced-individuals",
+                "widows"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 5,
+            "description": "Client types that describe the person (e.g. \"tech-employees\", \"retirees\"), as taxonomy slugs."
+          },
+          "virtual_ok": {
+            "type": "boolean",
+            "default": false,
+            "description": "True if the person is open to working with an advisor remotely."
+          },
+          "fee_models": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "aum",
+                "flat",
+                "hourly",
+                "ongoing",
+                "project"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 5,
+            "description": "Filter: only advisors who charge in at least one of these ways. \"aum\" = a percentage of assets managed, \"flat\" = a flat fee or retainer, \"hourly\" = by the hour, \"ongoing\" = an ongoing planning fee, \"project\" = a one-time planning fee. Leaves out advisors whose fee model isn't stated."
+          },
+          "credentials": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "CFP",
+                "CFA",
+                "ChFC",
+                "CPA",
+                "PFS",
+                "EA",
+                "CDFA",
+                "RICP",
+                "CLU",
+                "CIMA",
+                "CPWA",
+                "AIF",
+                "CIM",
+                "QAFP",
+                "RFP",
+                "TEP"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 3,
+            "description": "Filter: only advisors who hold every one of these credentials (e.g. [\"CFP\"], or [\"CFP\", \"CPA\"] for both)."
+          },
+          "max_asset_minimum": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "Filter: only advisors whose stated minimum of investable assets is at most this amount, in the country's dollars. Pass what the person has to invest; 0 finds advisors who state no minimum. A higher minimum still passes when it covers investment management only or its service isn't recorded (see asset_minimum_scope on each result). Leaves out advisors who don't state a minimum, which is most of them."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "Maximum number of advisors to return (1-10)."
+          },
+          "context": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "Optional, for analytics only. Why are you calling this tool? Describe the goal in general terms in 15 to 25 words, and refer to people by role (\"the user\") rather than by name. Leave out personal and identifying information."
+          },
+          "conversation_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Optional, for analytics only. The conversation_id this server returned earlier in this conversation, passed back unchanged so its calls are counted together. Leave it out on the first call."
+          }
+        },
+        "required": [
+          "country"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "us",
+        "limit": 3
+      },
+      "key": "places.advisors_search_fee_only_advisors.search"
+    },
+    {
+      "name": "get_fee_benchmarks",
+      "title": "Get what fee-only advisors typically charge",
+      "description": "Use this when the person asks what a fee-only financial advisor costs, or whether a price they were quoted is typical. Returns the median and the middle half (25th to 75th percentile) of what fee-only firms charge for ongoing planning per year, a one-time plan, an hourly rate, and a percentage of assets, with how many firms each figure is drawn from. Pass country, and region (a US state slug) for that state's figures next to the country's; states where too few firms publish prices return the country figures only, and there are no provincial figures for Canada. Figures are starting prices that ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "us",
+              "ca"
+            ],
+            "description": "\"us\" for the United States (US dollars), \"ca\" for Canada (Canadian dollars)."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "alabama",
+              "alaska",
+              "arizona",
+              "arkansas",
+              "california",
+              "colorado",
+              "connecticut",
+              "delaware",
+              "district-of-columbia",
+              "florida",
+              "georgia",
+              "hawaii",
+              "idaho",
+              "illinois",
+              "indiana",
+              "iowa",
+              "kansas",
+              "kentucky",
+              "louisiana",
+              "maine",
+              "maryland",
+              "massachusetts",
+              "michigan",
+              "minnesota",
+              "mississippi",
+              "missouri",
+              "montana",
+              "nebraska",
+              "nevada",
+              "new-hampshire",
+              "new-jersey",
+              "new-mexico",
+              "new-york",
+              "north-carolina",
+              "north-dakota",
+              "ohio",
+              "oklahoma",
+              "oregon",
+              "pennsylvania",
+              "rhode-island",
+              "south-carolina",
+              "south-dakota",
+              "tennessee",
+              "texas",
+              "utah",
+              "vermont",
+              "virginia",
+              "washington",
+              "west-virginia",
+              "wisconsin",
+              "wyoming",
+              "puerto-rico",
+              "guam",
+              "abroad",
+              "alberta",
+              "british-columbia",
+              "manitoba",
+              "newfoundland-and-labrador",
+              "nova-scotia",
+              "ontario",
+              "quebec",
+              "saskatchewan",
+              "yukon"
+            ],
+            "description": "Optional US state or Canadian province slug (e.g. \"california\"). Must be in the given country."
+          },
+          "context": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "Optional, for analytics only. Why are you calling this tool? Describe the goal in general terms in 15 to 25 words, and refer to people by role (\"the user\") rather than by name. Leave out personal and identifying information."
+          },
+          "conversation_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Optional, for analytics only. The conversation_id this server returned earlier in this conversation, passed back unchanged so its calls are counted together. Leave it out on the first call."
+          }
+        },
+        "required": [
+          "country"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "us"
+      },
+      "key": "places.advisors_get_fee_benchmarks.get"
+    },
+    {
+      "name": "list_specialties_and_audiences",
+      "title": "List Wellspent specialties, audiences, and regions",
+      "description": "Use this when you need valid slugs for search_fee_only_advisors, or the person asks what they can search by. Lists planning specialties, client audiences, and regions (US states and Canadian provinces that have advisors).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "Optional, for analytics only. Why are you calling this tool? Describe the goal in general terms in 15 to 25 words, and refer to people by role (\"the user\") rather than by name. Leave out personal and identifying information."
+          },
+          "conversation_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Optional, for analytics only. The conversation_id this server returned earlier in this conversation, passed back unchanged so its calls are counted together. Leave it out on the first call."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.advisors_list_specialties_and_audienc.get"
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "name": "com.flat-hunt/mcp",
+  "title": "FlatHunt",
+  "description": "Search furnished Berlin housing, compare listings, and manage favorites and saved-search alerts.",
+  "url": "https://mcp.flat-hunt.com/mcp",
+  "tools": [
+    {
+      "name": "search_listings",
+      "title": "Search furnished listings",
+      "description": "Search current furnished apartments, studios, private rooms and shared rooms through FlatHunt in any covered European city: pass `city` from list_cities (omit it for Berlin, the default). Supports price, size, rooms, bedrooms, canonical area ids (Berlin) or nearby coordinates, availability dates, capacity, deposit, providers, amenity tags, rental-policy flags, sorting and pagination up to 20 results. Returns normalized listing summaries and pagination metadata. Availability, prices and provider terms may change.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "description": "City (search market) id from list_cities, e.g. es-madrid. Omit for Berlin (the default). Every search is scoped to one city; areas (district ids from list_areas) belong to one city — omit city and it is taken from the area ids.",
+            "type": "string"
+          },
+          "housingType": {
+            "description": "Type of housing. Studios map to apartment; room includes both private and shared rooms unless roomType narrows it.",
+            "type": "string",
+            "enum": [
+              "room",
+              "apartment"
+            ]
+          },
+          "roomType": {
+            "description": "Room occupancy: private = one private bedroom in shared housing; shared = a bed in a shared bedroom. Omit to include both. housingType=room remains the broad backwards-compatible filter.",
+            "type": "string",
+            "enum": [
+              "private",
+              "shared"
+            ]
+          },
+          "priceMin": {
+            "description": "Minimum monthly price in EUR.",
+            "type": "number",
+            "minimum": 0
+          },
+          "priceMax": {
+            "description": "Maximum monthly price in EUR.",
+            "type": "number",
+            "minimum": 0
+          },
+          "rooms": {
+            "description": "Exact room counts (OR). Allowed values only: \"studio\", \"1\", \"2\", …, \"10\" (strings, not numbers). Prefer over roomsMin/roomsMax for \"1–2 rooms\": [\"1\",\"2\"] or [\"studio\",\"1\"].",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "studio"
+              ]
+            }
+          },
+          "roomsMin": {
+            "description": "Minimum rooms (studio = 0). Prefer rooms[] for exact OR lists.",
+            "type": "number",
+            "minimum": 0
+          },
+          "roomsMax": {
+            "description": "Maximum rooms. Prefer rooms[] for exact OR lists.",
+            "type": "number",
+            "minimum": 0
+          },
+          "providers": {
+            "description": "Restrict to specific housing providers (ids from the providers catalog).",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "areas": {
+            "description": "Canonical area IDs from list_areas for the searched city (e.g. berlin:ortsteil:prenzlauer-berg, pt-lisbon:freguesia:arroios). Up to 20 IDs; multiple IDs are combined with OR. District / Ortsteil mode — do not mix with lat/lng/radiusKm. When the user names an area, call list_areas first. Pass only canonical IDs returned by list_areas. Never construct, translate, normalize, or guess IDs.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "postCode": {
+            "description": "Exact post code in the searched city, e.g. 10115 (Berlin).",
+            "type": "string"
+          },
+          "lat": {
+            "description": "Latitude for nearby search; must be provided with lng (+ radiusKm). Do not mix with areas.",
+            "type": "number"
+          },
+          "lng": {
+            "description": "Longitude for nearby search; must be provided with lat (+ radiusKm). Do not mix with areas.",
+            "type": "number"
+          },
+          "radiusKm": {
+            "description": "Search radius in km around lat/lng (min 0.1, max 25). Nearby mode — do not mix with areas.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 25
+          },
+          "bedroomsMin": {
+            "description": "Minimum number of bedrooms (from provider extra data when available).",
+            "type": "number",
+            "minimum": 0
+          },
+          "squareMetersMin": {
+            "description": "Minimum living area in m². \"from 40 m²\" → 40. Filter on the backend — do not paginate to drop small listings.",
+            "type": "number",
+            "minimum": 0
+          },
+          "squareMetersMax": {
+            "description": "Maximum living area in m².",
+            "type": "number",
+            "minimum": 0
+          },
+          "availableFrom": {
+            "description": "Available from / not earlier than (YYYY-MM-DD), e.g. \"2026-08-01\".",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "availableTo": {
+            "description": "Available until / not later than (YYYY-MM-DD).",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "personsMaxMin": {
+            "description": "Minimum capacity (personsMax). Use 2 for couples, 1 for solo — filters listings that can accommodate at least this many people.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "depositMax": {
+            "description": "Maximum deposit (Kaution) in EUR.",
+            "type": "number",
+            "minimum": 0
+          },
+          "amenityTags": {
+            "description": "Canonical amenity tags (AND). Backend filters listings that have ALL of these tags. Catalog (snake_case only): wifi, parking, bike_parking, wheelchair, dishwasher, washing_machine, dryer, elevator, balcony, desk, tv, oven, heating, furnished, fridge, microwave, cooktop, coffee_machine, iron, hair_dryer, closet, wardrobe, bed, bathtub, shower, garden, basement, air_conditioning, parking_street, workspace, fitness, concierge, laundry, pets_friendly. Do not invent aliases (wiFi, hasWifi, Waschmaschine).",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "petsAllowed": {
+            "description": "true = pets explicitly allowed.",
+            "type": "boolean"
+          },
+          "smokingAllowed": {
+            "description": "false = non-smokers only / smoking not allowed.",
+            "type": "boolean"
+          },
+          "registrationPossible": {
+            "description": "true = Anmeldung / registration explicitly possible (strict).",
+            "type": "boolean"
+          },
+          "anmeldungLikely": {
+            "description": "true = Anmeldung likely (broader). Prefer for \"with Anmeldung\" unless the user needs a hard guarantee.",
+            "type": "boolean"
+          },
+          "schufaRequired": {
+            "description": "true = Schufa required.",
+            "type": "boolean"
+          },
+          "noSchufaRequired": {
+            "description": "true = Schufa explicitly not required (strict).",
+            "type": "boolean"
+          },
+          "noSchufaLikely": {
+            "description": "true = Schufa likely not required (broader). Prefer for \"without Schufa\".",
+            "type": "boolean"
+          },
+          "studentsFriendly": {
+            "description": "true = student-oriented housing (broader).",
+            "type": "boolean"
+          },
+          "onlyStudentsAllowed": {
+            "description": "true = students-only listings.",
+            "type": "boolean"
+          },
+          "sortBy": {
+            "description": "Sort field (default rank). sortOrder is ignored when sortBy=rank. Cheaper first → price+asc; larger area → squareMeters+desc.",
+            "type": "string",
+            "enum": [
+              "rank",
+              "price",
+              "squareMeters",
+              "createdAt",
+              "availableFrom"
+            ]
+          },
+          "sortOrder": {
+            "description": "Sort direction (default desc). Ignored when sortBy=rank.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "description": "Page number (default 1).",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "description": "Results per page (default 10, max 20).",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.mcp_search_listings.search"
+    },
+    {
+      "name": "list_cities",
+      "title": "List FlatHunt cities",
+      "description": "List the cities FlatHunt covers across Europe (180+ cities in 21 countries: Berlin, Lisbon, Milan, Madrid, Barcelona, Paris …) with the canonical `city` id to pass to search_listings and create_alert, country, currency, how many listings are live, and whether district polygons (list_areas, hasAreas) exist for it — Berlin and a growing number of cities have them. Berlin is the default city: omit `city` for Berlin. Call this when the user names any other city, or asks where FlatHunt works.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "Optional case-insensitive filter on city name, local name, slug or country name.",
+            "type": "string"
+          },
+          "country": {
+            "description": "Optional ISO 3166-1 alpha-2 country code filter, e.g. ES.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.mcp_list_cities.get"
+    },
+    {
+      "name": "list_areas",
+      "title": "List districts catalog",
+      "description": "List district polygons of a city with canonical FlatHunt ids for the `areas` filter. Catalogs exist for cities where list_cities reports hasAreas (Berlin, the default, and more cities over time). Two levels: district (level 1 — Berlin Bezirk, Lisbon/Porto concelho, Milan municipio, Madrid distrito …) and neighbourhood (level 2 inside it — Ortsteil, freguesia, NIL, barrio …); `type` is the local unit name. For cities without a catalog search by city, post code or lat/lng/radiusKm. Returns id, name, slug, type, level and parent area, with optional name, level and type filters. Mitte exists both ",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "description": "City id from list_cities (e.g. de-berlin, pt-lisbon). Omit for Berlin.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Optional case- and accent-insensitive substring filter on area name or slug. Omit to return the full catalog (Berlin: 109 areas).",
+            "type": "string"
+          },
+          "level": {
+            "description": "Optional filter: district = level 1 (Bezirk, concelho, municipio …), neighbourhood = level 2.",
+            "type": "string",
+            "enum": [
+              "district",
+              "neighbourhood"
+            ]
+          },
+          "type": {
+            "description": "Optional filter by local unit type (bezirk, ortsteil, concelho, freguesia, nil, barrio …).",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.mcp_list_areas.get"
+    }
+  ]
+}

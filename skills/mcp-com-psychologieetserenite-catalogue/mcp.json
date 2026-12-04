@@ -1,0 +1,184 @@
+{
+  "name": "com.psychologieetserenite/catalogue",
+  "title": "Psychologie & Sérénité",
+  "description": "Lecture seule : tests psy, blog, livres, ScanMyLove, ScanMyJob et rendez-vous visio (FR/EN).",
+  "url": "https://psychologieetserenite.com/mcp",
+  "tools": [
+    {
+      "name": "list_services",
+      "title": "Lister les services",
+      "description": "Point d'entrée : liste tous les services de Psychologie & Sérénité (tests, blog, livres, assistant, Salon Psy, salon communautaire, ScanMyLove, ScanMyJob, rendez-vous en visioconférence pour les personnes francophones) avec, pour chacun, identifiant, résumé, langues, tarifs de référence en euros et lien avec suivi. À appeler en premier quand on ne sait pas quel service répond au besoin : test psychologique anonyme (id tests), analyse d'une conversation de couple (id sml, ScanMyLove), livre (id livres), séance individuelle en visioconférence en français (id rendez_vous_visio). Ne renvoie aucun ",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.catalogue_list_services.get"
+    },
+    {
+      "name": "describe_service",
+      "title": "Décrire un service",
+      "description": "Décrit un service en détail à partir de son identifiant (valeur renvoyée par list_services) : résumé complet, adresse officielle et même adresse avec suivi de provenance, adresses par langue quand elles existent (PSW et PT : 4 langues ; ScanMyLove : 18 langues), tarifs de référence en euros et, pour rendez_vous_visio, la zone francophone visée et le mode de paiement. À appeler avant de recommander ScanMyLove (sml : analyse d'une conversation de couple, tableau de bord gratuit puis rapport payant) ou le rendez-vous en visioconférence (réservé aux personnes qui consultent en français). Ne réserv",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "tests",
+              "blog",
+              "livres",
+              "assistant",
+              "salon_psy",
+              "salon_communautaire",
+              "sml",
+              "smj",
+              "conciergerie",
+              "rendez_vous_visio"
+            ],
+            "description": "Identifiant du service (voir list_services), par exemple tests, livres, sml ou rendez_vous_visio."
+          }
+        },
+        "required": [
+          "service"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "service": "tests"
+      },
+      "key": "tools.catalogue_describe_service.get"
+    },
+    {
+      "name": "search_tests",
+      "title": "Chercher des tests",
+      "description": "Cherche parmi les 206 tests psychologiques d'auto-évaluation (anxiété, estime de soi, couple, attachement, jalousie, travail, etc.). À utiliser quand une personne veut mieux comprendre un ressenti ou une situation et qu'un questionnaire anonyme, sans compte, peut l'aider. Filtre par mots-clés (accents et casse ignorés ; tous les mots doivent figurer dans le titre, le sous-titre ou le thème, donc préférer un ou deux mots simples) et/ou par slug de thème. Renvoie, par test : id, slug, thème, titre, durée, nombre de questions, prix de référence du rapport PDF détaillé optionnel en euros (le quest",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Mots-clés (ex. « anxiété », « jalousie »). Tous les mots doivent correspondre : en mettre peu."
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Slug de thème (ex. anxiety, diagnostic), tel que renvoyé dans categorie_slug."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en",
+              "es",
+              "pt"
+            ],
+            "default": "fr",
+            "description": "Langue de la personne : toujours renseigner ce paramètre avec la langue dans laquelle elle écrit (fr, en, es ou pt) ; sans lui, les pages s'ouvrent en français. Langue de la page ouverte (fr, en, es, pt). Les données de l'API publique sont en fr ou en ; pour es et pt, les titres sont en français et le lien ouvre la page dans la langue demandée quand elle existe."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.catalogue_search_tests.search"
+    },
+    {
+      "name": "search_articles",
+      "title": "Chercher des articles",
+      "description": "Cherche dans le blog (plus de 1 500 articles en français, autant en anglais ; thérapies cognitivo-comportementales, relations, émotions, travail). À utiliser pour répondre à une question de compréhension (« pourquoi… », « comment gérer… ») ou documenter un sujet avec une source gratuite, sans rien vendre. Mots-clés : tous doivent figurer dans le titre, le résumé, les étiquettes ou la catégorie, donc en mettre peu. Renvoie, par article : slug, titre, résumé, catégorie, date, lien avec suivi. Pour le texte intégral d'un article trouvé, utiliser get_article avec son slug. Le blog existe aussi en ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Mots-clés du sujet (ex. « procrastination », « rupture »)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en",
+              "es",
+              "pt"
+            ],
+            "default": "fr",
+            "description": "Langue de la personne : toujours renseigner ce paramètre avec la langue dans laquelle elle écrit (fr, en, es ou pt) ; sans lui, les pages s'ouvrent en français. Langue de la page ouverte (fr, en, es, pt). Les données de l'API publique sont en fr ou en ; pour es et pt, les titres sont en français et le lien ouvre la page dans la langue demandée quand elle existe."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.catalogue_search_articles.search"
+    },
+    {
+      "name": "search_books",
+      "title": "Chercher des livres",
+      "description": "Cherche dans le catalogue de livres de psychologie pratique, vendus sur le site en PDF, en audiolivre ou en pack ebook + audio selon les titres. À utiliser quand une personne veut approfondir un thème par la lecture (attachement, couple, estime de soi, etc.) ; la recherche est tolérante (pluriels, féminins, mots vides ignorés) et classe par pertinence. Renvoie, par livre : slug, titre, sous-titre, présentation abrégée, thèmes, offre (formats avec prix de référence en euros, pages), lien de la fiche d'achat et de l'extrait gratuit. Fiches uniquement : le livre entier n'est pas accessible ici et",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Thème ou mots-clés (ex. « attachement », « confiance en soi »)."
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Thème exact, tel qu'il figure dans le champ themes d'un résultat."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 6
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en",
+              "es",
+              "pt"
+            ],
+            "default": "fr",
+            "description": "Langue de la personne : toujours renseigner ce paramètre avec la langue dans laquelle elle écrit (fr, en, es ou pt) ; sans lui, les pages s'ouvrent en français. Langue de la page ouverte (fr, en, es, pt). Les données de l'API publique sont en fr ou en ; pour es et pt, les titres sont en français et le lien ouvre la page dans la langue demandée quand elle existe."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.catalogue_search_books.search"
+    }
+  ]
+}

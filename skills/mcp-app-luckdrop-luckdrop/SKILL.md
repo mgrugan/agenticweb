@@ -1,0 +1,11 @@
+# LuckDrop
+
+Read-only access to LuckDrop's free recurring prize draw: state, tickets, market, prizes.
+
+Hosted MCP server `https://luckdrop.app/mcp`, listed in the official MCP registry as `app.luckdrop/luckdrop`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Get the current LuckDrop draw** (`tools.luckdrop_luckdrop_get_draw.get`): Read the state of the live LuckDrop draw: which draw is running, its phase, the prize, how many tickets are in, and the countdown to the next round. Publishes both weekNumber (the display number) and contractWeekId (the on-chain number) -- they are different numbers for the same draw. The `week` block comes from our database and the `chain` block from the contracts; `chain.inSync` says whether they agree. Trust `chain` when they disagree. Do NOT compare chain.state to week.status yourself: the two advance at different moments and both are correct, so a string comparison reports a healthy draw 
+- **Get one LuckDrop draw's rounds and winner** (`tools.luckdrop_luckdrop_get_results.get`): Read a single draw's five rounds and its winner. `week` is the DISPLAY week number by default. If you are following contractWeekId from the chain, pass idSpace='contract' -- the same number means different draws in the two id spaces, and without it you get a valid-looking answer describing the WRONG draw. The response echoes back which space it used, plus both ids.
+- **List LuckDrop tickets for sale** (`tools.luckdrop_luckdrop_list_market.get`): Read the live market: which tickets are listed, at what price, and whether the trading window is currently open. Tickets are NFTs and can be traded while a draw is running. The CONTRACT decides whether trading is open, not the draw's database status, so trust tradingOpen in this result rather than inferring it from the phase. A completed sale pays a fee read from feeBasisPoints() on the market contract, and part of that fee goes into the draw's prize pool -- the share is prizeShareBasisPoints() on the same contract. BOTH are admin setters (fee ceiling 10%), so read both rather than assuming a 

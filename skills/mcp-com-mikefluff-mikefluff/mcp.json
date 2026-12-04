@@ -1,0 +1,142 @@
+{
+  "name": "com.mikefluff/mikefluff",
+  "title": "Mike Fluff",
+  "description": "Mike Fluff Press books and their discussion, the business diagnostic, AI-text check, call booking.",
+  "url": "https://www.mikefluff.com/mcp",
+  "tools": [
+    {
+      "name": "search_answers",
+      "title": "Search answers and experiments",
+      "description": "Search the answers Mike Fluff Press publishes (questions about crypto history, Bitcoin, stablecoins, fraud, AI agents, software after AI: \"what happened to FTX\", \"who is Satoshi\", \"what is MCP\") and the interactive experiments from the books. Use this first whenever the user asks a factual question these books cover. Returns up to 8 hits, each with the title, a 40-60 word lead answer you can quote, the canonical URL, the book, and the chapter it draws on. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "The question or keywords, in any of the four languages."
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ru",
+              "pt",
+              "es"
+            ],
+            "description": "Language of the results. Defaults to the language the query is written in."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.mikefluff_search_answers.search"
+    },
+    {
+      "name": "list_books",
+      "title": "List the books",
+      "description": "List the books by Mike Fluff Press with title, subtitle, synopsis, status, canonical book page URL and the table of contents (which chapters are free to read). Use it to answer \"what has Mike Fluff written\" or before get_chapter_preview. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ru",
+              "pt",
+              "es"
+            ],
+            "description": "Language of the result: en, ru, pt or es."
+          }
+        },
+        "required": [
+          "locale"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "locale": "en"
+      },
+      "key": "tools.mikefluff_list_books.get"
+    },
+    {
+      "name": "check_text",
+      "title": "Check a text for AI-sounding phrases",
+      "description": "Run the writer linter behind mikefluff.com/ai-text-checker on a text: it flags the stock phrases and rhythms readers recognise as machine-written (\"in today's fast-paced world\", \"it's important to note\", em-dash habits in Russian) and returns a density verdict (clean / borderline / neuroslop suspected), a pass/fail gate for hard bans, and each hit with line, column, category and the matched words. English and Russian only. Up to 20000 characters. It judges the text, not who wrote it. Read-only: the text is not stored.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000,
+            "description": "The text to check (plain text or Markdown)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ru"
+            ],
+            "description": "Language of the text: en or ru."
+          }
+        },
+        "required": [
+          "text",
+          "lang"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee",
+        "lang": "en"
+      },
+      "key": "tools.mikefluff_check_text.get"
+    },
+    {
+      "name": "get_booking_slots",
+      "title": "Free times for a call with Mike Fluff",
+      "description": "List the open 30-minute slots for a free video call with Mike Fluff (business diagnosis, AI automation, compliance, Architect Mode), as ISO 8601 UTC start times. Use before book_call; pass one of these exact values as its \"slot\". Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Earliest day to list, ISO date or date-time (YYYY-MM-DD). Defaults to now."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 21,
+            "description": "How many days to cover from \"from\". Default 7, at most 21."
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ru",
+              "pt",
+              "es"
+            ],
+            "description": "Language for the booking page URL. Default en."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mikefluff_get_booking_slots.get"
+    }
+  ]
+}

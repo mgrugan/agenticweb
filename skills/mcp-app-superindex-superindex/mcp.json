@@ -1,0 +1,134 @@
+{
+  "name": "app.superindex/superindex",
+  "title": "SuperIndex AI model rankings",
+  "description": "AI model rankings from public benchmarks: SI Score, prices, best model per job. Free, no key.",
+  "url": "https://superindex.app/mcp",
+  "tools": [
+    {
+      "name": "leaderboard",
+      "title": "AI model leaderboard",
+      "description": "Top models by SI Score, optionally filtered. Returns rank, SI Score, pillar scores, prices, context, release date, open weights and page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "open_weights_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "max_blended_price": {
+            "type": "number",
+            "description": "USD per 1M tokens, blended 3:1 input:output"
+          },
+          "lab": {
+            "type": "string",
+            "description": "Lab name or id, e.g. 'Anthropic', 'google', 'Qwen'"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.superindex_leaderboard.get"
+    },
+    {
+      "name": "best_for_job",
+      "title": "Best model for a job",
+      "description": "Ranking for one job from job-specific public boards: coding, agentic (tool use), research, screens (judging screenshots/UI), video, computer-use. Includes which top models have not been tested yet.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "job"
+        ],
+        "properties": {
+          "job": {
+            "type": "string",
+            "enum": [
+              "coding",
+              "agentic",
+              "research",
+              "screens",
+              "video",
+              "computer-use"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "job": "coding",
+        "limit": 3
+      },
+      "key": "tools.superindex_best_for_job.get"
+    },
+    {
+      "name": "cheapest_at_score",
+      "title": "Cheapest model at a score",
+      "description": "Models with SI Score at or above min_si, cheapest blended price first. Use to pick the best value at a quality bar.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "min_si"
+        ],
+        "properties": {
+          "min_si": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "open_weights_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "min_si": 0,
+        "limit": 3
+      },
+      "key": "tools.superindex_cheapest_at_score.get"
+    },
+    {
+      "name": "new_releases",
+      "title": "New model releases",
+      "description": "Models released in the last N days, newest first, with SI Score once benchmarked.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "default": 30
+          },
+          "open_weights_only": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.superindex_new_releases.get"
+    }
+  ]
+}

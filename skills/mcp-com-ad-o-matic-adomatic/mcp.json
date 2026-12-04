@@ -1,0 +1,135 @@
+{
+  "name": "com.ad-o-matic/adomatic",
+  "title": "Ad-o-matic Free Mobile App Cross-Promotion",
+  "description": "Free 1-line P2P mobile app cross-promotion (Android, iOS, Flutter, React Native). Zero tracking.",
+  "url": "https://ad-o-matic.com/mcp",
+  "tools": [
+    {
+      "name": "adomatic_get_integration",
+      "title": "Get 1-Line SDK Integration",
+      "description": "Generate the 1-line HouseAdBanner integration snippet and SDK download URLs (or full single-file SDK source code) for Android Jetpack Compose, iOS SwiftUI, Flutter, React Native, or Hybrid WebView. Read-only; does not register the app or modify server state. Returns platform, packageName, oneLineSnippet, targetAudienceGuidance, zeroDependencySdkUrl, mirrorSdkUrl, selfPreviewTestPeriodDays, stepsForAiAgent, and (when includeFullSdkSource is true and platform is not web) sdkSourceCode. Usage: call first when adding Ad-o-matic to an app codebase; immediately call adomatic_onboard_app afterward to",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "android",
+              "ios",
+              "flutter",
+              "react-native",
+              "web"
+            ],
+            "default": "android",
+            "description": "Target mobile framework SDK. Defaults to \"android\" when omitted."
+          },
+          "packageName": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 120,
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z0-9_-]+)+$",
+            "description": "Reverse-DNS Android applicationId or iOS bundleId embedded into the generated snippet. Defaults to \"com.company.myapp\" for preview when omitted.",
+            "examples": [
+              "com.acme.invoicer",
+              "io.studio.chordtuner"
+            ],
+            "default": "com.company.myapp"
+          },
+          "bannerText": {
+            "type": "string",
+            "maxLength": 90,
+            "description": "Short benefit-driven banner tagline compiled into the app build (max 90 chars). Omit to generate a minimal snippet without inline copy.",
+            "examples": [
+              "Offline guitar chord tuner & metronome"
+            ]
+          },
+          "targetAudience": {
+            "type": "string",
+            "maxLength": 220,
+            "description": "Free-form natural-language customer group (2-6 personas, hobbies, or domain keywords plus optional age band 18-24, 25-44, or 45+). Omit if unknown to fall back to automatic metadata inference.",
+            "examples": [
+              "guitarists, musicians, chord tuner, songwriting, 18-44",
+              "freelancers, solo founders, invoicing, 25-44",
+              "amateur astronomers, stargazing, telescope owners"
+            ]
+          },
+          "continueTesting": {
+            "type": "boolean",
+            "default": false,
+            "description": "Optional debug-build flag (never rendered in store-published release builds). Non-live debug builds (isDebugBuild=1) automatically surface peer apps to test to unlock up to 100 free impressions in the published app."
+          },
+          "includeFullSdkSource": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, embeds the complete single-file SDK source code in sdkSourceCode (Android, iOS, Flutter, React Native only; omitted for web). Defaults to false."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.adomatic_adomatic_get_integration.get"
+    },
+    {
+      "name": "adomatic_verify_integration",
+      "title": "Verify SDK Integration & Genesis Eligibility",
+      "description": "Inspect a specific app's live Ad-o-matic integration status, 6-step Genesis Member eligibility checklist, remaining Genesis spots out of 50, and matched audience segments. Read-only; makes no server-side changes. Returns registeredInNetwork (false with onboarding instructions when unregistered), storeVerified, isGenesisMember, automaticGenesisVerificationChecklist, remainingGenesisSpotsOutOf50, matchedAudienceSegments, and recommendedNextStepsForAiAgent. Fails with an error if packageName is missing or not a valid reverse-DNS identifier. Usage: call after adomatic_onboard_app or during QA to c",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "packageName"
+        ],
+        "properties": {
+          "packageName": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 120,
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z0-9_-]+)+$",
+            "description": "Real reverse-DNS Android applicationId or iOS bundleId (5-120 chars; do not use placeholders like com.example.* or com.company.*).",
+            "examples": [
+              "com.acme.invoicer",
+              "io.studio.chordtuner"
+            ]
+          },
+          "bannerText": {
+            "type": "string",
+            "maxLength": 90,
+            "description": "Optional sample banner copy (max 90 chars) to preview audience segment classification before shipping a build. Uses stored app copy when omitted.",
+            "examples": [
+              "Offline guitar chord tuner"
+            ]
+          },
+          "targetAudience": {
+            "type": "string",
+            "maxLength": 220,
+            "description": "Free-form natural-language customer group (2-6 personas, hobbies, or domain keywords plus optional age band 18-24, 25-44, or 45+). Omit if unknown to fall back to automatic metadata inference.",
+            "examples": [
+              "guitarists, musicians, chord tuner, songwriting, 18-44",
+              "freelancers, solo founders, invoicing, 25-44",
+              "amateur astronomers, stargazing, telescope owners"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "packageName": "com.acme.invoicer"
+      },
+      "key": "tools.adomatic_adomatic_verify_integration.get"
+    },
+    {
+      "name": "adomatic_network_status",
+      "title": "Query Genesis Pool & Network Status",
+      "description": "Retrieve live network-wide Ad-o-matic pool metrics and Genesis Member slot availability (first 50 store-verified apps receive permanent founding priority, max 3 per developer). Read-only; takes no parameters and never mutates state. Returns genesisSpotsTotal, genesisSpotsClaimed, genesisSpotsRemaining, maxGenesisSpotsPerDeveloper, registeredAppsCount, distinctDeveloperGroups, bannerTestPeriodDays, and genesisMembers. Usage: call to check overall network health, active peer count, or open Genesis slots before onboarding. To inspect a specific app's integration checklist, call adomatic_verify_in",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.adomatic_adomatic_network_status.get"
+    }
+  ]
+}

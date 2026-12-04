@@ -1,0 +1,11 @@
+# Valuein — SEC EDGAR Fundamentals & Smart-Money Data
+
+Point-in-time, survivorship-free SEC EDGAR fundamentals + smart-money signals for AI agents.
+
+Hosted MCP server `https://mcp.valuein.biz/mcp`, listed in the official MCP registry as `biz.valuein/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Point-in-Time Universe** (`data.mcp_get_pit_universe.get`): Historical index membership, survivorship-free: who was in an index on `as_of_date` (companies that existed and belonged on that exact date, including ones delisted since; no hindsight). Use it INSTEAD OF `search_companies` for any past date ("Was X in the S&P 500 on Y?"); `search_companies` knows only current membership. To check one company, pass `ticker` (better, a CIK) + `index` + the date: present = member. Coverage: S&P 500 members on a date, including former members, from 1996 (reconstructed, incomplete before about 2007); Russell 1000/2000/3000 from 2000-09-30 at medium confidence. Eac
+- **Describe Data Schema** (`data.mcp_describe_schema.get`): Describes the Valuein SEC data warehouse. With no arguments it lists every table with a one-line description and its column count; pass `table` (e.g. 'fact') for that table's columns, types, primary keys and foreign-key references. Use this tool to understand the data model before querying with other tools. No data reads required — schema is embedded in the manifest. Available on all plans.
+- **List Research Playbooks (SOPs)** (`data.mcp_list_sops.get`): List Valuein's expert research playbooks — the step-by-step procedures a senior equity analyst follows, each encoding the exact tool sequence, parallel-wave grouping, and output structure for one task (research brief, screen and shortlist, forensic quality audit, capital-allocation review, survivorship-free backtest, smart-money brief, thesis lifecycle, and more). CALL THIS FIRST for any multi-step financial research request, then load the matching playbook with `get_sop`. Following a playbook produces materially better results than improvising a tool order — the sequences encode which figures

@@ -1,0 +1,148 @@
+{
+  "name": "com.dugganusa/threat-intel",
+  "title": "Jeevesus — DugganUSA threat-intel MCP",
+  "description": "Membrane for AI agents: threat intel you can check, IOC enrichment, pre-install package checks.",
+  "url": "https://analytics.dugganusa.com/api/v1/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search threat intelligence",
+      "description": "Searches threat-intelligence records about threat actors, malware, campaigns, CVEs, breaches, vendors and indicators. The default search covers security topics only; a few public-document archives can be searched by naming them (listed below). It holds no general programming or web content. Hybrid (keyword + semantic) search across the DugganUSA threat-intelligence corpus (live counts: /api/v1/search/stats). Read-only, prompt-injection sanitized. Returns up to 25 hits, each with index, id, title, snippet, source, timestamp and url (null where the record has none), plus `returned` (hits in this",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Search query."
+          },
+          "indexes": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^[a-z0-9_,]+$",
+            "description": "Optional comma-separated indexes. Default: iocs,adversaries,cisa_kev,pulses,blog. Archive indexes (epstein_files, the_finders, bishop_accountability, paranormal) are searched only when named."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Max results (default 10, hard max 25)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.threat_intel_search.search"
+    },
+    {
+      "name": "stix-feed-summary",
+      "title": "Summarize the STIX feed",
+      "description": "Shows what is in the feed right now: useful for \"what's active this week\", feed freshness, or planning SIEM / blocklist ingestion. Shape report on the most recent 5,000 indicators in the DugganUSA STIX 2.1 feed, bounded to a 1-7 day window. Returns how many of those fall in the window (capped at 5,000), the top malware families or list labels (list-based feeds such as Spamhaus's Don't Route Or Peer list label by list, not family), top source feeds, a breakdown by indicator type, and top countries when the records carry one. Useful before pulling the full STIX bundle, to gauge feed depth and fr",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7,
+            "description": "Lookback window in days (1–7). Default 1."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.threat_intel_stix_feed_summary.get"
+    },
+    {
+      "name": "ai-model-price",
+      "title": "Look up AI model prices",
+      "description": "Looks up what an AI model or an agent session costs at list price. Prices are dated and copied from each provider's own pricing page. Returns the per-1M-token USD rates for a model (input, output, and for Anthropic models the 5-minute and 1-hour cache-creation, cache read and fast-mode rates), the date the provider page was checked, and the page it came from. Pass token counts to get an exact list-price cost for a call or a whole session. With no args: lists every priced model and each provider's checked date. With {\"model\":\"claude-opus-5-5\",\"input_tokens\":2,\"cache_read_tokens\":300000,\"output_",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Model id, e.g. \"claude-opus-5-5\", \"gpt-4o-mini\", \"gemini-2.5-flash\". Omit to list all priced models."
+          },
+          "input_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "output_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cache_read_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cache_write_5m_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cache_write_1h_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fast": {
+            "type": "boolean",
+            "description": "Anthropic fast mode (premium rates)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.threat_intel_ai_model_price.get"
+    },
+    {
+      "name": "kev-vendor-risk",
+      "title": "KEV risk by vendor",
+      "description": "Shows where confirmed exploitation concentrates for a vendor or product (Microsoft, Cisco, Fortinet, an appliance, an ERP), for questions like \"what should I patch first\". Vendor / product risk matrix built from CISA's Known Exploited Vulnerabilities (KEV) catalog — where real, confirmed in-the-wild exploitation actually concentrates, not just where CVSS is high. With no args: returns the top vendors ranked by KEV count (e.g. Microsoft, Cisco, Adobe, Ivanti, Citrix). With {\"vendor\":\"Adobe\"}: returns that vendor's or product's known-exploited CVEs (e.g. ColdFusion), most recent first, up to 50,",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vendor": {
+            "type": "string",
+            "description": "Optional vendor or product name (e.g. \"Adobe\", \"Citrix\", \"SharePoint\", \"ColdFusion\"). Omit for the top-vendor risk ranking.",
+            "maxLength": 80
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.threat_intel_kev_vendor_risk.get"
+    },
+    {
+      "name": "kev-exploitation-stickiness",
+      "title": "KEV exploitation stickiness",
+      "description": "Measures whether a product's exploitation risk is chronic or a one-off, for patch prioritization. Does in-the-wild exploitation risk STICK to proven products, or SPREAD to new ones? Analyzes CISA KEV: correlates each product's historical known-exploited count against its RECENT KEV additions (Spearman rho), and splits recent additions into repeat-offenders (products with a prior KEV) vs first-time products. Answers \"how should I prioritize patching — chase the chronic offenders, or watch for newcomers?\" The result is computed live: it reports rho, the repeat-offender versus first-time split, t",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 720,
+            "description": "Recent-window size in days (30-720). Default 180."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.threat_intel_kev_exploitation_stickiness.get"
+    }
+  ]
+}

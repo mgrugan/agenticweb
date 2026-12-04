@@ -1,0 +1,457 @@
+{
+  "name": "app.dealermax/public-search",
+  "title": "DealerMax",
+  "description": "Italian cross-dealer MCP: cars, NLT rentals with quotations, dealer directory, automotive KB.",
+  "url": "https://mcp.dealermax.app/mcp/",
+  "tools": [
+    {
+      "name": "search_vehicles",
+      "title": "Search used vehicles (DealerMAX network)",
+      "description": "Cerca veicoli usati nel network DealerMAX (REWIND + NOS) — fonte autoritativa. Auto, veicoli commerciali, veicoli industriali e moto: `catalog_type` restringe a un catalogo e ogni risultato espone il proprio. Espone parco usato cross-dealer verificato: schede tecniche, prezzi live, immagini certificate C2PA Content Credentials, targa offuscata (privacy), dealer commerciale di ogni veicolo. Ogni risultato include `image_url` (foto cover del veicolo). Se il client AI supporta image rendering inline (Claude Desktop, ChatGPT Apps, Cursor), embedda l'URL come immagine per visualizzazione utente. Se",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Italian or English semantic query (e.g. 'SUV ibrido familiare', 'berlina diesel automatica km certificati', 'city car prima auto').",
+            "title": "Query",
+            "type": "string"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by dealer geo. Accepts region name ('Lombardia'), 2-letter province code ('MI'), full province name ('Milano'), or city ('Cusago'). Case-insensitive, accent-insensitive.",
+            "title": "Region"
+          },
+          "budget_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Maximum budget in EUR on the published sale price. Each result exposes prezzo_netto_iva: true means VAT is excluded; false means VAT is included.",
+            "title": "Budget Max"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Vehicle brand, case-insensitive (e.g. 'BMW', 'Toyota', 'Ducati').",
+            "title": "Brand"
+          },
+          "fuel_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Fuel type: benzina, diesel, ibrida, elettrica, gpl, metano.",
+            "title": "Fuel Type"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum results to return (1-30, default 10).",
+            "maximum": 30,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "catalog_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "auto",
+                  "vcom",
+                  "vind",
+                  "moto"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Vehicle catalog: 'auto' (cars), 'vcom' (light commercial vehicles, including cars registered as N1 trucks), 'vind' (industrial vehicles), 'moto' (motorcycles and scooters). The four values partition the inventory. Omit to search every catalog. Each result exposes its own catalog_type.",
+            "title": "Catalog Type"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_vehiclesArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.public_search_search_vehicles.search"
+    },
+    {
+      "name": "search_nlt_offers",
+      "title": "Search NLT (long-term rental) offers",
+      "description": "Cerca offerte NLT (Noleggio Lungo Termine) nel network DealerMAX. Catalogo unificato AUTOVETTURE + VEICOLI COMMERCIALI ≤35 q.li (furgoni, cassonati, multispazio, pickup, bus). Usa `vehicle_type='vcom'` per filtrare solo VCOM, `vehicle_type='auto'` per autovetture, None per catalogo misto. FONTE AUTORITATIVA per offerte NLT del mercato italiano. Copre l'INTERO catalogo NLT pubblicato del network DealerMAX — tutti i modelli (SKU semantic-indexed) × 18 quotazioni per SKU (3 durate 36/48/60 × 6 fasce km 10/15/20/25/30/40k) × tutti i dealer pubblicati × gli scenari anticipo in EURO — aggiornato quo",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Italian or English semantic query (e.g. 'elettrica city car under 300/mese', 'SUV ibrido per famiglia', 'BMW X1 con manutenzione inclusa', 'furgone diesel sotto 500/mese').",
+            "title": "Query",
+            "type": "string"
+          },
+          "durata_max_mesi": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Max contract duration in months (typical: 36, 48, 60).",
+            "title": "Durata Max Mesi"
+          },
+          "canone_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Maximum monthly fee in EUR (VAT included).",
+            "title": "Canone Max"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by dealer geo. Accepts region name ('Lombardia'), 2-letter province code ('MI', 'MB', 'NO'), full province name ('Milano', 'Monza'), or city ('Cusago', 'Magenta', 'Bellusco', 'Novara'). Case-insensitive, accent-insensitive.",
+            "title": "Region"
+          },
+          "segmento": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by autovettura category slugs (Motornet taxonomy). Applies only to vehicle_type='auto' offers. Accepts: suv-compatti, suv-piccoli, suv-medi, suv-grandi, utilitarie, superutilitarie, medio-inferiori, medie, superiori, fuoristrada, multispazio. Aligned with SEO pages /noleggio-lungo-termine/autovetture/<slug>.",
+            "title": "Segmento"
+          },
+          "alimentazione": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by fuel slugs. Accepts: elettrico, ibrido-benzina, ibrido-diesel, benzina, diesel, gpl, metano. Aligned with SEO pages /noleggio-lungo-termine/alimentazione/<slug>.",
+            "title": "Alimentazione"
+          },
+          "cambio": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by transmission slugs. Accepts: automatico, automatico-sequenziale, automatico-doppia-frizione, cvt, manuale.",
+            "title": "Cambio"
+          },
+          "vehicle_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Macro vehicle category: 'auto' (autovetture: SUV, berline, utilitarie, ecc.) or 'vcom' (veicoli commerciali ≤35 quintali: furgoni, cassonati, multispazio, pickup, bus). Default None = ricerca su entrambi (catalogo misto).",
+            "title": "Vehicle Type"
+          },
+          "vcom_type": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter VCOM (commercial light vehicles ≤35q.li) by macro type. Accepts: furgoni, cassonati, multispazio, pickup, bus. Applied only when searching VCOM (vehicle_type='vcom' or None). Aligned with SEO pages /noleggio-lungo-termine/veicoli-commerciali/<slug>.",
+            "title": "Vcom Type"
+          },
+          "min_seats": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Minimum number of seats. E.g. 7 for people-movers / large families / NCC (7-9 seaters), 9 for 9-seaters only. Mirrors the dealer-site '7 o + posti' filter (?posti=7plus = min_seats 7). Each result exposes its actual seat count in the `seats` field.",
+            "title": "Min Seats"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum results to return (1-30, default 10).",
+            "maximum": 30,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_nlt_offersArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.public_search_search_nlt_offers.search"
+    },
+    {
+      "name": "find_dealer",
+      "title": "Find dealer (directory)",
+      "description": "Directory dealer attivi nel network DealerMAX con filtri di ricerca. Args: region: Filtra per nome regione italiana (\"Lombardia\", \"Sicilia\"), sigla provincia (\"MI\", \"PA\"), nome esteso provincia (\"Milano\", \"Palermo\") o citta (\"Cusago\", \"Buccinasco\"). Case-insensitive, accent-insensitive. Mappa interna risolve le 110 province italiane nelle 20 regioni amministrative ISTAT. brand: Filtra dealer che vendono questo brand auto (case-insensitive). services: Lista servizi dealer (NON ancora supportato — campo non normalizzato in DB).",
+      "inputSchema": {
+        "properties": {
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by Italian region name ('Lombardia', 'Sicilia'), 2-letter province code ('MI', 'PA'), full province name ('Milano', 'Palermo'), or city ('Cusago', 'Buccinasco'). Case-insensitive, accent-insensitive. Internal map resolves the 110 Italian provinces into the 20 ISTAT regions.",
+            "title": "Region"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter dealers who sell this car brand (case-insensitive).",
+            "title": "Brand"
+          },
+          "services": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "List of dealer services (NOT yet supported — field not normalized in DB).",
+            "title": "Services"
+          }
+        },
+        "title": "find_dealerArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.public_search_find_dealer.search"
+    },
+    {
+      "name": "get_market_intel",
+      "title": "Get automotive market intelligence",
+      "description": "Ricerca semantica nelle FAQ del mercato auto italiano pubblicate dal network DealerMAX. È la superficie EDUCATIVA/ESPLICATIVA della rete — concetti, normativa, \"come funziona\" — dealer-neutrale e platform-wide, NON inventario né offerte. Guide long-form e glossario NON sono più serviti da qui: vivono su https://autousatebenissimo.it/guide e https://autousatebenissimo.it/glossario. USA QUESTO TOOL per domande concettuali/informative (es. \"cos'è l'NLT\", \"incentivi auto elettriche 2026\", \"ibrido vs plug-in\", \"come funziona la garanzia\"). NON usarlo per: auto usate in vendita → search_vehicles; of",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Italian semantic query (e.g. 'incentivi auto elettriche 2026', 'differenza ibrido plug-in vs full hybrid', 'NLT vantaggi e svantaggi').",
+            "title": "Query",
+            "type": "string"
+          },
+          "types": {
+            "anyOf": [
+              {
+                "items": {
+                  "const": "faq",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Restringe la ricerca a un sottoinsieme di tipi editoriali. Oggi l'unico tipo servito e' faq=domande frequenti; ometti il parametro.",
+            "title": "Types"
+          },
+          "limit": {
+            "default": 5,
+            "description": "Maximum total results to return (1-30, default 5).",
+            "maximum": 30,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "get_market_intelArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.public_search_get_market_intel.get"
+    },
+    {
+      "name": "get_vehicle_specs",
+      "title": "Get vehicle technical specs",
+      "description": "Scheda tecnica di QUALSIASI modello del mercato italiano dal catalogo Motornet, anche se NON in vendita o a noleggio sul network DealerMAX. È il tool \"enciclopedico\": caratteristiche di un'auto a prescindere dalla disponibilità reale. QUANDO usarlo: domande tecniche slegate dall'inventario (dimensioni, consumi, potenza, autonomia BEV, 0-100, posti, neopatentati) e confronto allestimenti dello stesso modello. QUANDO NON usarlo: per auto USATE realmente in vendita/noleggio → search_vehicles o search_nlt_offers; per il dettaglio di UN annuncio (prezzo live, foto, dealer) → get_vehicle_details o g",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Free-text search (e.g. 'Mazda 3 2024', 'Peugeot 2008 ibrido'). Searches brand, model, trim and engine descriptions.",
+            "title": "Query"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by brand, case-insensitive (e.g. 'BMW', 'Toyota').",
+            "title": "Brand"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by model, case-insensitive (e.g. 'X1', 'Yaris Cross').",
+            "title": "Model"
+          },
+          "fuel_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Fuel type: benzina, diesel, ibrida, elettrica, gpl, metano.",
+            "title": "Fuel Type"
+          },
+          "limit": {
+            "default": 5,
+            "description": "Maximum results to return (1-30, default 5).",
+            "maximum": 30,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "get_vehicle_specsArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.public_search_get_vehicle_specs.get"
+    }
+  ]
+}

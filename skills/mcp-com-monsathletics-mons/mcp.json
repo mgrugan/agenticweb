@@ -1,0 +1,124 @@
+{
+  "name": "com.monsathletics/mons",
+  "title": "MONS Athletics",
+  "description": "Find your next endurance challenge and train for it with your MONS coach.",
+  "url": "https://monsathletics.com/mcp",
+  "tools": [
+    {
+      "name": "about_mons",
+      "title": "About MONS Athletics",
+      "description": "What MONS Athletics is, its training method, who it is for, what it needs (iPhone and Apple Watch), and links to get started.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.mons_about_mons.get"
+    },
+    {
+      "name": "find_next_challenge",
+      "title": "Find the next challenge",
+      "description": "Takes the furthest a person has run, ridden or swum and gives the first question about their training, plus every challenge in that sport. check_readiness picks the challenge once the questions are answered.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sport": {
+            "type": "string",
+            "enum": [
+              "running",
+              "cycling",
+              "swimming"
+            ],
+            "description": "The sport of the challenge: running, cycling or swimming."
+          },
+          "furthest_km": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "The furthest distance the person has ever done in one go in that sport, in kilometres. 0 if never."
+          },
+          "challenge_id": {
+            "description": "Optional: a challenge id from the challenges find_next_challenge lists, when the person names a goal of their own. Omit to get the next step up from their furthest.",
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "sport",
+          "furthest_km"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "sport": "running",
+        "furthest_km": 0
+      },
+      "key": "travel.mons_find_next_challenge.search"
+    },
+    {
+      "name": "check_readiness",
+      "title": "Check readiness for a challenge",
+      "description": "Picks the challenge to aim for from the person's training, whether they are ready for it, and what is still needed if not. Returns the next question while one is unanswered, then the challenge and verdict. Send every answer so far each time.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sport": {
+            "type": "string",
+            "enum": [
+              "running",
+              "cycling",
+              "swimming"
+            ],
+            "description": "The sport of the challenge: running, cycling or swimming."
+          },
+          "furthest_km": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "The furthest distance the person has ever done in one go in that sport, in kilometres. 0 if never."
+          },
+          "challenge_id": {
+            "description": "Optional: a challenge id from the challenges find_next_challenge lists, when the person names a goal of their own. Omit to get the next step up from their furthest.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "answers": {
+            "description": "Answers so far, keyed by question id, each a distance in kilometres: the one the person gave, or the value of the option they chose. Omit before the first answer.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "longest",
+                "long_count",
+                "long_recent",
+                "weekly",
+                "per_week"
+              ]
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "today": {
+            "description": "The person's local date as YYYY-MM-DD, the day before if it is earlier than 05:00 where they are. Omit if unknown.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "sport",
+          "furthest_km"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "sport": "running",
+        "furthest_km": 0
+      },
+      "key": "travel.mons_check_readiness.get"
+    }
+  ]
+}

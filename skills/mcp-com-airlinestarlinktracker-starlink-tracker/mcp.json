@@ -1,0 +1,231 @@
+{
+  "name": "com.airlinestarlinktracker/starlink-tracker",
+  "title": "Airline Starlink Tracker",
+  "description": "Starlink WiFi status for United, Alaska and Hawaiian flights, with per-airline route odds.",
+  "url": "https://airlinestarlinktracker.com/mcp",
+  "tools": [
+    {
+      "name": "check_flight",
+      "title": "Check flight for Starlink",
+      "description": "Use when the user asks \"does my flight have Starlink/WiFi?\" with a specific tracked-airline flight number and date. Returns YES if the published aircraft assignment is a plane verified to have Starlink, LIKELY YES if that plane is listed as Starlink-equipped but not yet verified, NO if it is a plane verified to have other WiFi, or a probability estimate if no assignment exists yet (assignments publish ~2 days out). An assignment can still change through an aircraft swap. For dates further out, call predict_flight_starlink directly — check_flight just falls through to the same estimate with ext",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flight_number": {
+            "type": "string",
+            "description": "Flight number, e.g. 'UA544' or just the digits. Also accepts ICAO airline codes like UAL544; use the marketing flight number (UA5212, not SKW5212).",
+            "examples": [
+              "UA544",
+              "544"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "description": "Flight date in YYYY-MM-DD format, matched to the departure airport's local calendar date (UTC fallback for unmapped airports).",
+            "examples": [
+              "2026-05-15"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "description": "Optional 3-letter IATA departure airport of the traveller's leg (e.g. 'DEN'); scopes the answer to that leg of a multi-leg flight number."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Optional 3-letter IATA arrival airport of the traveller's leg (e.g. 'SAN'); with origin, picks one leg of a multi-leg flight number."
+          },
+          "aircraft_type": {
+            "type": "string",
+            "description": "Optional aircraft type exactly as the traveller's booking shows it (e.g. 'Airbus A350-1000'). Read only for Virgin Atlantic and SAS, answered from the airline's own statement about one aircraft type; pass it only when the traveller's booking or itinerary states it — never guess it."
+          }
+        },
+        "required": [
+          "flight_number",
+          "date"
+        ],
+        "examples": [
+          {
+            "flight_number": "UA544",
+            "date": "2026-05-15"
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "flight_number": "UA544",
+        "date": "2026-05-15"
+      },
+      "key": "tools.starlink_tracker_check_flight.get"
+    },
+    {
+      "name": "get_fleet_stats",
+      "title": "Starlink fleet rollout stats",
+      "description": "Use when the user asks \"how far along is the Starlink rollout?\" or wants overall fleet numbers. Returns tracked airlines Starlink installation counts and percentages across mainline and express fleets, plus a per-aircraft-type breakdown (installed/total per family). Not for per-flight checks — use check_flight for that.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "examples": [
+          {}
+        ]
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.starlink_tracker_get_fleet_stats.get"
+    },
+    {
+      "name": "list_starlink_aircraft",
+      "title": "List Starlink aircraft",
+      "description": "Use when the user asks about the planes themselves — \"which tail numbers have Starlink?\", \"which aircraft types are equipped?\". Returns tracked airlines tail numbers, aircraft types, operators, and install dates (default 50 most recent; pass limit up to 500). Not for finding flights — use search_starlink_flights for that.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fleet": {
+            "type": "string",
+            "enum": [
+              "express",
+              "mainline"
+            ],
+            "description": "Filter to only express (regional) or mainline aircraft.",
+            "examples": [
+              "express"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Maximum number of aircraft to return (default 50).",
+            "examples": [
+              100
+            ]
+          }
+        },
+        "examples": [
+          {
+            "fleet": "express",
+            "limit": 100
+          },
+          {}
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.starlink_tracker_list_starlink_aircraft.get"
+    },
+    {
+      "name": "predict_flight_starlink",
+      "title": "Predict flight Starlink odds",
+      "description": "Use when the user asks \"will my flight have Starlink?\" for a date too far out for a confirmed assignment, or with no date at all. Returns the probability that a tracked-airline flight number gets a Starlink plane, from historical observations. Reliability varies: high-confidence (5+ obs) is the most reliable tier but is not a guarantee; low-confidence (0-1 obs) is just the fleet prior. UA1-2999 (mainline) has materially lower coverage than UA3000-6999 (express) — call get_fleet_stats for the current split rather than assuming a rate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flight_number": {
+            "type": "string",
+            "description": "Flight number, e.g. 'UA544' or just the digits. Also accepts ICAO airline codes like UAL544; use the marketing flight number (UA5212, not SKW5212).",
+            "examples": [
+              "UA544"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "description": "Optional YYYY-MM-DD. ALWAYS PASS if known — the probability is date-agnostic, but when the result is low (<20%) the tool uses this date to look up the actual route and returns a ready-to-run plan_starlink_itinerary call with origin/dest pre-filled, so alternatives can be presented in one turn.",
+            "examples": [
+              "2026-06-01"
+            ]
+          }
+        },
+        "required": [
+          "flight_number"
+        ],
+        "examples": [
+          {
+            "flight_number": "UA544",
+            "date": "2026-06-01"
+          },
+          {
+            "flight_number": "UA544"
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "flight_number": "UA544"
+      },
+      "key": "tools.starlink_tracker_predict_flight_starlink.get"
+    },
+    {
+      "name": "plan_starlink_itinerary",
+      "title": "Plan a Starlink itinerary",
+      "description": "Use when the user asks \"what's the best way to fly X to Y with Starlink?\". Compares Starlink odds on the route across every tracked airline (nonstop, per-carrier). For multi-stop UA routings, connect to unitedstarlinktracker.com/mcp.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Origin airport IATA code (e.g. 'SFO').",
+            "examples": [
+              "SFO"
+            ]
+          },
+          "destination": {
+            "type": "string",
+            "description": "Destination airport IATA code (e.g. 'JAX').",
+            "examples": [
+              "JAX"
+            ]
+          },
+          "max_stops": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Maximum number of connection stops (default 2, max 3). 0=direct only, 1=one connection, etc.",
+            "examples": [
+              1
+            ]
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum number of itineraries with a Starlink-flown flight on every leg (default 8). Up to 3 partial baselines may be appended.",
+            "examples": [
+              8
+            ]
+          },
+          "date": {
+            "type": "string",
+            "description": "Optional YYYY-MM-DD travel date. When within ~2 days (the aircraft-assignment window), uses confirmed tail assignments for higher accuracy. Beyond that, uses historical prediction only — confirmed assignments don't apply to future dates.",
+            "examples": [
+              "2026-05-20"
+            ]
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "examples": [
+          {
+            "origin": "SFO",
+            "destination": "EWR"
+          },
+          {
+            "origin": "ORD",
+            "destination": "JAX",
+            "date": "2026-05-20",
+            "max_stops": 1
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "origin": "SFO",
+        "destination": "JAX",
+        "max_results": 3
+      },
+      "key": "tools.starlink_tracker_plan_starlink_itinerary.get"
+    }
+  ]
+}

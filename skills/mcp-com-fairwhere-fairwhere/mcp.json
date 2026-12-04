@@ -1,0 +1,180 @@
+{
+  "name": "com.fairwhere/fairwhere",
+  "title": "FairWhere",
+  "description": "Free London beta meetup planner. Ranks curated Placelists by journey fairness for the whole group.",
+  "url": "https://www.fairwhere.com/mcp",
+  "tools": [
+    {
+      "name": "ping",
+      "title": "Ping FairWhere",
+      "description": "Verify the FairWhere MCP server is reachable. Returns a greeting echoing the provided note.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "note": {
+            "default": "hello",
+            "description": "Short note to echo back for connectivity testing.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fairwhere_ping.get"
+    },
+    {
+      "name": "list_placelists",
+      "title": "List FairWhere Placelists",
+      "description": "Discover public curated Placelists (venue collections) on FairWhere. Returns id, slug, name, description, best_for, categories, venue count, and canonical URLs. Call this before fair_shortlist. If count is 0 for an activity, that activity is unavailable: refuse to invent restaurants/cocktails and pivot to available_activities.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "default": "London",
+            "description": "City whose public Placelists to list.",
+            "type": "string",
+            "enum": [
+              "London"
+            ]
+          },
+          "activity": {
+            "description": "Activity or synonym (drinks/pubs → pub lists; padel/tennis/squash → sport lists). May return zero: pivot using available_activities.",
+            "type": "string",
+            "enum": [
+              "coffee",
+              "drinks",
+              "pubs",
+              "pub",
+              "pint",
+              "after-work",
+              "cinema",
+              "restaurant",
+              "brunch",
+              "cocktails",
+              "park",
+              "museum",
+              "sport",
+              "sports",
+              "tennis",
+              "padel",
+              "squash",
+              "lido",
+              "swimming",
+              "football",
+              "5-a-side",
+              "meeting-point",
+              "competitive-socialising"
+            ]
+          },
+          "query": {
+            "description": "Optional free-text filter matched against Placelist name, description, best_for, and intent tags.",
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fairwhere_list_placelists.get"
+    },
+    {
+      "name": "open_plan_link",
+      "title": "Open plan on FairWhere",
+      "description": "Build a FairWhere deep link so the group can continue the plan on FairWhere (invite people, vote, live-check journeys). Always offer this link after fair_shortlist: do not keep the decision only inside the chat.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "placelistSlug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Placelist slug from list_placelists (preferred) or a known public slug."
+          },
+          "activity": {
+            "description": "Optional activity to pre-select in the planner.",
+            "type": "string",
+            "enum": [
+              "coffee",
+              "drinks",
+              "cinema",
+              "restaurant",
+              "brunch",
+              "cocktails",
+              "park",
+              "museum",
+              "sport",
+              "meeting-point"
+            ]
+          },
+          "city": {
+            "default": "London",
+            "description": "Meeting city.",
+            "type": "string",
+            "enum": [
+              "London"
+            ]
+          },
+          "forTags": {
+            "description": "Optional Placelist activity filters (e.g. BBQ, kickabout) carried as ?for= tags.",
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "recommendedVenueName": {
+            "description": "Optional venue name to mention in the handoff copy (does not change ranking).",
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "placelistSlug"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "placelistSlug": "London"
+      },
+      "key": "tools.fairwhere_open_plan_link.get"
+    },
+    {
+      "name": "list_meet_pairs",
+      "title": "List FairWhere meet-between area pairs",
+      "description": "List published FairWhere pages that answer “where to meet between area A and area B” in London. Each row has a winner venue, minute gap, FairWhere Score, and citation URL. Prefer this over inventing a midpoint when the user names two neighbourhoods. Only status=live pages are returned.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "default": "London",
+            "description": "City (London beta only).",
+            "type": "string",
+            "enum": [
+              "London"
+            ]
+          },
+          "limit": {
+            "default": 20,
+            "description": "Max live meet-pair pages to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.fairwhere_list_meet_pairs.get"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "name": "com.indiarestros/mcp",
+  "title": "IndiaRestros",
+  "description": "5 lakh+ Indian restaurants: menus with prices, timings, phones and dish search. Free, no API key.",
+  "url": "https://indiarestros.com/mcp",
+  "tools": [
+    {
+      "name": "search_restaurants",
+      "title": "Search restaurants in India",
+      "description": "Find restaurants, cafes, dhabas, bakeries, bars, sweet shops and delivery kitchens anywhere in India by words and place. Each result has id, name, url, kind, cuisines, address, phone, open_now (IST), timings, cost for two, price_band (1 budget, 2 mid-range, 3 upscale, 4 fine dining), menu_items (null = no menu on file), rating_external (the other-platform rating with the most ratings; ratings_external lists all, weigh by count), photo and distance for near-me searches. An empty result with warning unknown_city / unknown_locality / unknown_cuisine means the slug is wrong, not that there are no ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Name, dish or cuisine words. \"biryani in kondapur\" also works."
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "City slug, e.g. bengaluru, mumbai, delhi, hyderabad, chennai, pune, kolkata"
+          },
+          "locality": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Area slug within the city, e.g. indiranagar, koramangala, bandra-west"
+          },
+          "lat": {
+            "type": "number",
+            "minimum": 6,
+            "maximum": 37.5
+          },
+          "lon": {
+            "type": "number",
+            "minimum": 67,
+            "maximum": 98.5
+          },
+          "radius_m": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 25000,
+            "description": "With lat/lon, default 3000"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "restaurant",
+              "cafe",
+              "bakery",
+              "fast-food",
+              "bar",
+              "sweets",
+              "dhaba",
+              "food-court",
+              "cloud-kitchen"
+            ]
+          },
+          "cuisine": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Cuisine slug: north-indian, south-indian, biryani, chinese, pizza, cafe, desserts, street-food, ..."
+          },
+          "diet": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "veg (pure vegetarian places) or halal"
+          },
+          "open_now": {
+            "type": "boolean",
+            "description": "true = only places whose listed timings say open now (IST)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Default 20"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.mcp_search_restaurants.search"
+    },
+    {
+      "name": "search_dishes",
+      "title": "Search dishes across menus",
+      "description": "Find specific dishes on restaurant menus across India: item name, price in INR, veg/non-veg, menu section, and the restaurant (name, area, url). E.g. q \"paneer tikka\" city \"bengaluru\" max_price 300 veg true, or \"masala dosa in indiranagar\". Covers restaurants whose menus we hold (growing daily); if nothing is found, fall back to search_restaurants with the dish words.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Dish words; \"biryani in kondapur\" also works"
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "locality": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "veg": {
+            "type": "boolean",
+            "description": "true = vegetarian items only"
+          },
+          "max_price": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "INR"
+          },
+          "lat": {
+            "type": "number",
+            "minimum": 6,
+            "maximum": 37.5
+          },
+          "lon": {
+            "type": "number",
+            "minimum": 67,
+            "maximum": 98.5
+          },
+          "radius_m": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 25000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.mcp_search_dishes.search"
+    },
+    {
+      "name": "list_places",
+      "title": "List states, cities or areas",
+      "description": "Browse the place hierarchy with restaurant counts. type=state (all), type=city with parent=state:<slug>, type=locality with parent=city:<slug>.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "state",
+              "city",
+              "locality"
+            ]
+          },
+          "parent": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "type": "state",
+        "limit": 3
+      },
+      "key": "search.mcp_list_places.get"
+    },
+    {
+      "name": "about_dataset",
+      "title": "About the dataset",
+      "description": "Counts, sources, top cities, how ranking works and how to read confidence.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.mcp_about_dataset.get"
+    }
+  ]
+}

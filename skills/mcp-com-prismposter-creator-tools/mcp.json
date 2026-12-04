@@ -1,0 +1,168 @@
+{
+  "name": "com.prismposter/creator-tools",
+  "title": "PrismPoster Creator Tools",
+  "description": "Social media frame sizes with sourced safe areas, plus aspect-ratio, bitrate and subtitle tools.",
+  "url": "https://www.prismposter.com/api/mcp",
+  "tools": [
+    {
+      "name": "get_social_media_placement",
+      "title": "Get one social media placement spec",
+      "description": "Look up one social media placement by id and return its frame size, aspect ratio, first-party safe-area insets in px, usable box, and the official page the figures came from. Pass sourceWidth and sourceHeight together to also get the centre-crop and letterbox plan that fits your footage to this placement. Use this when you know the target placement; use list_social_media_placements to browse or compare, check_safe_area to test whether an element is clear of the platform UI, and calculate_aspect_ratio for a ratio that is not a platform placement. For TikTok the insets are null with a reason, be",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "instagramReels",
+              "instagramStory",
+              "instagramFeedTall",
+              "instagramFeedPortrait",
+              "instagramFeedSquare",
+              "instagramFeedLandscape",
+              "tiktokInFeed",
+              "tiktokSquare",
+              "tiktokLandscape",
+              "youtubeShorts",
+              "youtubeLandscape",
+              "youtubeThumbnail",
+              "youtubeBanner",
+              "facebookReels",
+              "facebookFeed",
+              "facebookProfile",
+              "facebookCover",
+              "linkedinFeedSquare",
+              "linkedinFeedLandscape",
+              "linkedinLinkImage",
+              "linkedinProfilePhoto",
+              "linkedinProfileCover",
+              "linkedinPageLogo",
+              "linkedinPageCover",
+              "xFeedLandscape",
+              "xFeedPortrait",
+              "xProfile",
+              "xHeader",
+              "pinterestPin",
+              "instagram-reels",
+              "instagram-story",
+              "instagram-feed-tall",
+              "instagram-feed-portrait",
+              "instagram-feed-square",
+              "instagram-feed-landscape",
+              "tiktok-video",
+              "tiktok-in-feed",
+              "tiktok-square",
+              "tiktok-landscape",
+              "youtube-shorts",
+              "youtube-video",
+              "youtube-landscape",
+              "youtube-thumbnail",
+              "youtube-channel-banner",
+              "youtube-banner",
+              "facebook-reels",
+              "facebook-feed",
+              "linkedin-video",
+              "linkedin-feed-square",
+              "linkedin-feed-landscape",
+              "x-video",
+              "x-feed-landscape",
+              "x-feed-portrait"
+            ],
+            "description": "Placement id, camelCase (instagramReels) or kebab-case (instagram-reels), e.g. tiktok-video, youtube-shorts, youtube-channel-banner."
+          },
+          "sourceWidth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Width of your source footage in px. Requires sourceHeight."
+          },
+          "sourceHeight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Height of your source footage in px. Requires sourceWidth."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "id": "instagramReels"
+      },
+      "key": "tools.creator_tools_get_social_media_placement.get"
+    },
+    {
+      "name": "list_social_media_placements",
+      "title": "List social media placement specs",
+      "description": "List every supported social media placement (or one platform's) with frame size, aspect ratio, safe-area insets in px, usable box and first-party source URL, plus links to the same dataset as CSV, JSON and its DOI. Use this to browse, compare platforms, or find a placement id; use get_social_media_placement when you already know the id and also need a crop/letterbox plan for your footage. The list is a fixed dataset returned whole, with no paging.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "instagram",
+              "tiktok",
+              "youtube",
+              "facebook",
+              "linkedin",
+              "x",
+              "pinterest"
+            ],
+            "description": "Only return placements for this platform. Omit for all platforms."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.creator_tools_list_social_media_placements.get"
+    },
+    {
+      "name": "calculate_aspect_ratio",
+      "title": "Calculate aspect ratio and crop/pad plan",
+      "description": "Reduce any pixel size to its simplest aspect ratio (1920x1080 is 16:9) and the nearest even size an H.264 encoder accepts, and, given a target ratio, solve the missing width or height and return the centre-crop and letterbox/pillarbox plans with the px trimmed or added per edge. Use this for arbitrary sizes and ratios (cinema 2.39:1, a client's 4:5); when the target is a named platform placement, use get_social_media_placement with sourceWidth/sourceHeight instead, which picks the right ratio for you. Errors on a non-integer or out-of-range size, or on only one of targetRatioW/targetRatioH.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Frame width in px."
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Frame height in px."
+          },
+          "targetRatioW": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Width term of the ratio to crop or pad to, e.g. 9 for 9:16 or 2.39 for 2.39:1. Requires targetRatioH."
+          },
+          "targetRatioH": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Height term of the target ratio, e.g. 16 for 9:16. Requires targetRatioW."
+          }
+        },
+        "required": [
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "width": 1,
+        "height": 1
+      },
+      "key": "tools.creator_tools_calculate_aspect_ratio.get"
+    }
+  ]
+}

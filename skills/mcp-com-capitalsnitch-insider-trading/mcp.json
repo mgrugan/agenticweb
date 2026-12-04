@@ -1,0 +1,140 @@
+{
+  "name": "com.capitalsnitch/insider-trading",
+  "title": "CapitalSnitch",
+  "description": "SEC insider trades, Congress trades, 13F funds, earnings and 8-K filings for AI, with SEC links.",
+  "url": "https://capitalsnitch.com/mcp",
+  "tools": [
+    {
+      "name": "find_insider_buying",
+      "title": "Market-wide insider buying scan",
+      "description": "Scan ALL U.S. companies for insider open-market PURCHASES — the strongest insider signal. Ranks companies by total value bought, number of distinct insiders buying ('cluster buying'), or recency. Use for 'which insiders are buying right now?', 'CEO purchases this month', 'companies where 3+ insiders bought'.",
+      "inputSchema": {
+        "properties": {
+          "days": {
+            "default": 30,
+            "description": "Look-back window in days (1–365).",
+            "maximum": 365,
+            "minimum": 1,
+            "title": "Days",
+            "type": "integer"
+          },
+          "min_total_value_usd": {
+            "default": 100000,
+            "description": "Minimum total purchase value per company.",
+            "minimum": 0,
+            "title": "Min Total Value Usd",
+            "type": "number"
+          },
+          "roles": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "CEO",
+                    "CFO",
+                    "COO",
+                    "President",
+                    "Chair",
+                    "Executive Officer",
+                    "Officer",
+                    "Director",
+                    "10% Owner",
+                    "Other"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only count buyers with these roles, e.g. ['CEO','CFO']. Omit for all.",
+            "title": "Roles"
+          },
+          "min_insiders": {
+            "default": 1,
+            "description": "Minimum number of distinct insiders buying (cluster buying).",
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Min Insiders",
+            "type": "integer"
+          },
+          "sort_by": {
+            "default": "value",
+            "description": "Ranking.",
+            "enum": [
+              "value",
+              "insiders",
+              "recent"
+            ],
+            "title": "Sort By",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "description": "Max companies (1–50).",
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "find_insider_buyingArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.insider_trading_find_insider_buying.search"
+    },
+    {
+      "name": "search_companies",
+      "title": "Find a company / ticker",
+      "description": "Look up tickers and official company names (with SEC CIK) from recent insider filings. Use when the user names a company but not its ticker, or a ticker returns no results.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Company name or ticker fragment, e.g. 'palantir' or 'BRK'.",
+            "minLength": 1,
+            "title": "Query",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 25,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "title": "search_companiesArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.insider_trading_search_companies.search"
+    },
+    {
+      "name": "get_data_status",
+      "title": "Data coverage and freshness",
+      "description": "Report what data CapitalSnitch covers, how fresh it is, update schedule, sources, and known limitations. Use when asked 'how current is this?', 'what data do you have?', or before making time-sensitive claims.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "title": "get_data_statusArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.insider_trading_get_data_status.get"
+    }
+  ]
+}

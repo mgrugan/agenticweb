@@ -1,0 +1,94 @@
+{
+  "name": "ai.catalystproject/evidence-graph",
+  "title": "Catalyst evidence graph",
+  "description": "Findings on what compounds and supplements do in the body, with evidence strength, quote and paper.",
+  "url": "https://catalystproject.ai/mcp",
+  "tools": [
+    {
+      "name": "find_evidence",
+      "title": "Find the evidence on a substance or a question",
+      "description": "Answers \"what does X do?\" and \"does X affect Y?\" for a supplement, nutrient, drug, food compound or plant (for example \"does magnesium help sleep?\", \"what is creatine shown to do?\", \"omega-3 and triglycerides\"). Pass the substance as query and the effect or outcome asked about, if there is one, as about. When the person names two substances (\"is creatine safe with caffeine\"), pass one as query and the other as about, in one call; findings about the pair together come back under in_combination. It resolves the name to the node that has findings and returns up to limit findings (default 10), str",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "The substance the person asked about, in their words (e.g. \"magnesium\", \"vitamin D\", \"BPC-157\"), or a node id from search_nodes. For a question about an outcome alone (e.g. \"what lowers blood pressure\"), the outcome."
+          },
+          "about": {
+            "description": "Optional: the effect, outcome or second substance asked about (e.g. \"sleep\", \"blood pressure\", \"caffeine\"), or a node id from search_nodes.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "evidence_strength": {
+            "description": "Optional floor: only findings at this evidence strength or stronger, from strong down to insufficient.",
+            "type": "string",
+            "enum": [
+              "strong",
+              "moderate",
+              "limited",
+              "very_limited",
+              "insufficient"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "description": "Findings to return, strongest evidence first. The default is enough to answer; total_findings says how many match.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "detail": {
+            "default": "brief",
+            "description": "brief (default) returns each finding with its claim, evidence strength, design, population, dose, quote, paper, permalink and a citation to quote as it stands. full adds every other recorded field and is longer; use it only when the person asks for all fields.",
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": {}
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.evidence_graph_find_evidence.search"
+    },
+    {
+      "name": "search_nodes",
+      "title": "Find a compound, outcome or protein",
+      "description": "Looks up the node id for a compound, protein, organism or outcome by name or synonym (for example \"CoQ10\", \"caffeine\", \"CYP1A2\", \"sleep\"). Use it to get the id that get_findings, get_finding, get_relations, get_reactions and reach take; for a question about what a substance does, call find_evidence instead, which needs no id. Returns up to 10 hits, each with id, label, type and the number of findings; hits with findings come first, so the first hit with findings above 0 is usually the one to use. An enzyme or transporter has type protein. It says nothing about a node beyond its id and how many",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "A name, synonym or short phrase, e.g. \"CoQ10\" or \"vitamin D\". One substance per call."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": {}
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.evidence_graph_search_nodes.search"
+    }
+  ]
+}

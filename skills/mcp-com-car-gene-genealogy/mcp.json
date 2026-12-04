@@ -1,0 +1,119 @@
+{
+  "name": "com.car-gene/genealogy",
+  "title": "CarGene",
+  "description": "Japanese cars, sourced: genealogy, parts fitment, shaken and service shops, used cars, US import.",
+  "url": "https://api.car-gene.com/mcp",
+  "tools": [
+    {
+      "name": "search_vehicles",
+      "title": "Search vehicles",
+      "description": "Find series by name, maker name, a generation's name, or a generation's chassis code. Series names match by normalized substring (width, case, kana), maker names by prefix, chassis codes by substring of the code as written (a slash-joined code is one string, not split). A generation matched by its name or chassis code is listed in matched_models. Returns {query, total, hits: [{series, maker, matched_models}], next_offset} where each series and model carries its public page url; pass the ids in the hits to the other skills. Hits are ranked and cut to fit the response size; when next_offset is n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Series name, maker name, or chassis code. Width, case, hiragana/katakana, long vowel marks and hyphens are normalized away before matching."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Where to start in the list; pass next_offset from the previous response. Omit to start from the beginning."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.genealogy_search_vehicles.search"
+    },
+    {
+      "name": "search_used_cars",
+      "title": "Search used cars for sale in Japan",
+      "description": "Use this when someone wants to buy a used car in Japan, or asks for a used car that fits a budget, a model year, mileage or a manual transmission. To narrow to a specific car, first find its generation with search_vehicles and pass model_id (or series_id for any generation of a series). Returns the cars that dealers list on car-gene.com and that are on sale now: {filters, sort, total, used_cars, next_offset}. Each car has model (the generation it is, with chassis_code and its page url), grade, minor_change_name, total_price_yen (the total payment to drive it away, including the dealer's fees; ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "description": "Generation (model) id, a UUID from search_vehicles. Takes precedence over series_id when both are given."
+          },
+          "series_id": {
+            "type": "string",
+            "description": "Series id, a UUID from search_vehicles, for cars of any generation of the series."
+          },
+          "max_total_price_yen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Budget: the highest total payment in yen (2,000,000 for 200万円)."
+          },
+          "min_total_price_yen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The lowest total payment in yen."
+          },
+          "min_year": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Earliest year of first registration (年式)."
+          },
+          "max_year": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Latest year of first registration (年式)."
+          },
+          "max_mileage_km": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Highest mileage in km."
+          },
+          "transmission": {
+            "type": "string",
+            "enum": [
+              "mt",
+              "at",
+              "cvt",
+              "other"
+            ],
+            "description": "mt (manual, MT), at (automatic, AT), cvt, or other."
+          },
+          "no_repair_history": {
+            "type": "boolean",
+            "description": "true to leave out cars with repair history (修復歴あり)."
+          },
+          "prefecture": {
+            "type": "string",
+            "description": "Japanese prefecture where the dealer is, in Japanese, such as 埼玉県, 東京都 or 北海道."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "new",
+              "price_asc",
+              "price_desc",
+              "year_asc",
+              "year_desc",
+              "mileage_asc"
+            ],
+            "default": "new",
+            "description": "new (latest listed first), price_asc, price_desc (by total payment), year_asc, year_desc, mileage_asc."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Where to start in the list; pass next_offset from the previous response. Omit to start from the beginning."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.genealogy_search_used_cars.search"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "name": "com.fedsalary/official-pay",
+  "title": "FedSalary: official pay data",
+  "description": "Official pay statistics for any job and place, offer checks and two-offer comparisons.",
+  "url": "https://fedsalary.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_occupations",
+      "title": "Find an official occupation for a job title",
+      "description": "Look up an occupation code, title or page slug within a country. Includes US alternate titles and Canadian English and French example titles. A choose or suggestions result needs the reader’s selection. Omit query to browse the directory. US and Canadian results include job and hiring-budget links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "au",
+              "be",
+              "br",
+              "by",
+              "ca",
+              "cz",
+              "de",
+              "dk",
+              "ee",
+              "es",
+              "fi",
+              "fr",
+              "hu",
+              "ie",
+              "is",
+              "jp",
+              "kr",
+              "kz",
+              "lt",
+              "lv",
+              "md",
+              "nl",
+              "no",
+              "pl",
+              "ru",
+              "se",
+              "sg",
+              "si",
+              "sk",
+              "ua",
+              "uk",
+              "us"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "country"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "au",
+        "limit": 3
+      },
+      "key": "places.official_pay_search_occupations.search"
+    },
+    {
+      "name": "find_jobs",
+      "title": "Find current job openings with their pay",
+      "description": "Current job openings in the US and Canada from employers' own job boards and US federal announcements from USAJOBS (read through their documented APIs, refreshed weekly), matching keywords and a place. Each result: title and employer as posted, places, posting date, the pay range when available in the feed, and otherwise the official BLS median for the occupation in the US state named (national for US remote jobs); for published US ranges, where the range sits on the official distribution; and the link to apply on the employer's own site. Results are newest first or by published pay. Coverage ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string",
+            "description": "A full official occupation name searches all openings classified in it. Other keywords are matched against the employer and job title."
+          },
+          "occupation": {
+            "type": "string",
+            "description": "Optional US SOC code, Canadian NOC code or official occupation name. Combine with keywords to narrow the occupation by employer or specialty."
+          },
+          "place": {
+            "type": "string",
+            "description": "A US state (texas or TX), a US metro area or large city (austin), remote (US remote jobs), canada, a Canadian province (ontario) or a large Canadian city (toronto). Leave out for everywhere."
+          },
+          "compare_market_prices": {
+            "type": "boolean",
+            "description": "With an occupation, US state or metro and native USD hourly or annual starting-pay target, also return single-location examples in other markets meeting the equivalent buying power, using BEA regional prices. The original local results stay separate."
+          },
+          "starting_pay_above": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "The actual hourly or yearly amount the posted minimum must exceed. Specify pay_basis and pay_currency. For above CAD 40 per hour, pass 40, hour and CAD. Use this instead of min_pay."
+          },
+          "min_pay": {
+            "type": "number",
+            "description": "Annualized pay threshold. The default is USD equivalent. With pay_currency CAD, compare only Canadian postings quoted in CAD. Jobs without published pay are left out when this is set."
+          },
+          "native_pay": {
+            "type": "boolean",
+            "description": "With a pay threshold and period, require pay published in the requested currency; highest-pay sorting then uses the posted minimum."
+          },
+          "pay_currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "CAD"
+            ],
+            "description": "CAD requires pay quoted in Canadian dollars. USD keeps the default USD-equivalent comparison."
+          },
+          "published_pay_only": {
+            "type": "boolean",
+            "description": "true = only jobs that publish a pay range."
+          },
+          "federal_only": {
+            "type": "boolean",
+            "description": "true = only US federal job announcements (from USAJOBS; apply on USAJOBS)."
+          },
+          "schedule": {
+            "type": "string",
+            "enum": [
+              "full",
+              "part"
+            ],
+            "description": "Require an employer-stated full-time or part-time schedule."
+          },
+          "within_days": {
+            "type": "integer",
+            "enum": [
+              1,
+              7,
+              30
+            ],
+            "description": "Include only employer-dated openings in these calendar days including today (UTC)."
+          },
+          "posted_after": {
+            "type": "string",
+            "description": "Include only openings with an employer posting date after YYYY-MM-DD."
+          },
+          "strictly_above": {
+            "type": "boolean",
+            "description": "With min_pay, exclude equality for an explicit request for pay over the amount."
+          },
+          "pay_basis": {
+            "type": "string",
+            "enum": [
+              "year",
+              "hour"
+            ],
+            "description": "With min_pay, require the published annual minimum (year) or hourly minimum (hour, compared to min_pay / 2,080). Omit for the top of the annualized range."
+          },
+          "remote_only": {
+            "type": "boolean",
+            "description": "true = only jobs the employer marks remote, on top of any place (remote jobs open to Texas: place texas, remote_only true). For remote jobs anywhere in the US, set place to remote instead."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "new",
+              "pay"
+            ],
+            "description": "new (default) or pay."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.official_pay_find_jobs.search"
+    }
+  ]
+}

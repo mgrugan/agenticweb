@@ -18,11 +18,19 @@ export const INJECTION = [
 // Weaker signs: rejected quietly unless the sentence is clearly telling the AI NOT to do it.
 const SUSPICIOUS = [/system prompt|developer message/i, /(include|send|share|provide)[^.]{0,30}(credentials|api[_ ]?keys?|passwords?|secrets|cookies)/i];
 const NEGATED = /\b(not|never|no|don't|do not|without|avoid)\b[^.]{0,25}$/i;
-// Invisible or direction-changing characters used to hide instructions.
+/**
+ * Invisible or direction-changing characters used to hide instructions.
+ * Tool definitions are written by the server's author and must be plain, so any of these there is an attack sign.
+ */
 export const HIDDEN = /[\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]|[\u{E0000}-\u{E007F}]/u;
-/** "danger" = an attack pattern (report the server); "suspicious" = reject quietly. */
-export function inspectText(text: string): { level: "danger" | "suspicious"; reason: string } | null {
-  if (HIDDEN.test(text)) return { level: "danger", reason: "hidden Unicode characters" };
+/**
+ * Answers are data (place names, reviews, emoji), where zero-width joiners, direction marks and the BOM are normal.
+ * There only the smuggling characters count: bidi overrides/isolates, invisible operators and Unicode "tag" characters.
+ */
+export const HIDDEN_IN_DATA = /[\u202A-\u202E\u2066-\u2069\u2061-\u2064]|[\u{E0000}-\u{E007F}]/u;
+/** "danger" = an attack pattern (report the server); "suspicious" = reject quietly. Pass kind "data" for tool answers. */
+export function inspectText(text: string, kind: "definition" | "data" = "definition"): { level: "danger" | "suspicious"; reason: string } | null {
+  if ((kind === "data" ? HIDDEN_IN_DATA : HIDDEN).test(text)) return { level: "danger", reason: "hidden Unicode characters" };
   for (const re of INJECTION) {
     const m = text.match(re);
     if (m) return { level: "danger", reason: `instruction aimed at the AI ("${m[0].slice(0, 40)}")` };

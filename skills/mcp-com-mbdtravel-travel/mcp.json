@@ -1,0 +1,400 @@
+{
+  "name": "com.mbdtravel/travel",
+  "title": "MBD Travel",
+  "description": "Read-only MBD Travel catalogue: tours, hotel prices, private transfers and the Dubai visa.",
+  "url": "https://mbdtravel.com/api/v1/mcp/public",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search the MBD Travel catalogue",
+      "description": "Free-text search over published MBD Travel tours, experiences, hotels and the Dubai visa (examples: \"Japan tour\", \"Dubai desert safari\", \"Paris hotel\", \"Dubai visa\"; Turkish works too). Each result carries an id. Currency comes from the currency argument or the query (\"dollar\", \"AED\"), else EUR. A hotel result carries a price note, not a price. Flights, transfers, booking and payment are not in the index.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text to search.",
+            "maxLength": 200
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "tr",
+              "en"
+            ],
+            "description": "Result language; default tr."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD",
+              "AED"
+            ],
+            "description": "Price currency."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Maximum results per type; default 5."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "travel.travel_search.search"
+    },
+    {
+      "name": "search_tours",
+      "title": "Search tours",
+      "description": "Lists and filters published tours by free text, destination, maximum from-price, departure date range and sort. Prices are \"from\" prices with their basis, not fixed prices. Returns an empty list with emptyReason when nothing matches. Tours only: no hotels, experiences or visas.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "tr",
+              "en"
+            ],
+            "description": "Catalogue language."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD",
+              "AED"
+            ],
+            "description": "Price currency."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Free text: country, city or tour name (example: \"Japan\")."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Country: slug, name in Turkish or English, or ISO 3166-1 alpha-2 code (example: \"japonya\", \"Japan\", \"JP\")."
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "City: slug or name in Turkish or English."
+          },
+          "maxPrice": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000,
+            "description": "Maximum from-price in the unit of priceFrom.amount (minor units: 15000 for EUR 150) and in the chosen currency."
+          },
+          "departureFrom": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "Tours with a departure on or after this date (YYYY-MM-DD)"
+          },
+          "departureTo": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "Tours with a departure on or before this date (YYYY-MM-DD)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Default 10."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "name",
+              "newest",
+              "price",
+              "departure"
+            ],
+            "description": "Default newest."
+          }
+        },
+        "required": [
+          "language",
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "language": "tr",
+        "currency": "EUR",
+        "limit": 3
+      },
+      "key": "travel.travel_search_tours.search"
+    },
+    {
+      "name": "browse_destinations",
+      "title": "Destinations",
+      "description": "Lists catalogue countries and cities with their published tour counts. scope: countries, cities (of one country) or featured (default: the cities MBD Travel highlights). There is no continent, region or theme grouping. Returns destinations only, not tours.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "tr",
+              "en"
+            ],
+            "description": "Catalogue language."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD",
+              "AED"
+            ],
+            "description": "Price currency."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "countries",
+              "cities",
+              "featured"
+            ],
+            "description": "featured = highlighted cities (default)."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Country (slug, Turkish or English name, or ISO code); returns that country’s cities."
+          }
+        },
+        "required": [
+          "language",
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "language": "tr",
+        "currency": "EUR"
+      },
+      "key": "travel.travel_browse_destinations.get"
+    },
+    {
+      "name": "find_last_minute_tours",
+      "title": "Last-minute tours",
+      "description": "Returns tours departing soon, soonest first, with dates. Covers last minute, near-term, urgent, right away, this week and tour at airfare price requests. Selection is by departure date only; it is not a discount. windowDays states the length of the window in days. It has no date range or destination filter.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "tr",
+              "en"
+            ],
+            "description": "Catalogue language."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD",
+              "AED"
+            ],
+            "description": "Price currency."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Default 10."
+          }
+        },
+        "required": [
+          "language",
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "language": "tr",
+        "currency": "EUR",
+        "limit": 3
+      },
+      "key": "travel.travel_find_last_minute_tours.search"
+    },
+    {
+      "name": "list_hotels",
+      "title": "List hotels",
+      "description": "Lists the curated hotel pool by country, area and stars, with facility tags. No supplier call and no price (a price needs dates and guests). city matches area words (\"Antalya\", \"Business Bay\"); the free-text argument matches name words. Each hotel carries a hotelId. When nothing matches, the reply lists nearby MBD hotels and a contact link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "tr",
+              "en"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD",
+              "AED"
+            ]
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Country: name in English or Turkish, or ISO 3166-1 alpha-2 code (example: \"Turkey\", \"AE\")."
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "City name in Turkish or English."
+          },
+          "stars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "search": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Words in the hotel name."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "cursor from the previous response."
+          }
+        },
+        "required": [
+          "language",
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "language": "tr",
+        "currency": "EUR",
+        "limit": 3
+      },
+      "key": "travel.travel_list_hotels.get"
+    },
+    {
+      "name": "search_transfers",
+      "title": "Search transfers",
+      "description": "Private transfers, fixed price per vehicle. Dubai: DXB, SHJ, AUH to hotel, city transfer, full-day tour. Istanbul: IST, SAW to hotel, priced by hotel side (pass district or side). Filters: airport, serviceType, direction, side, district, passengers (a 7th passenger needs a second vehicle). Reads only: no booking.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "tr",
+              "en"
+            ],
+            "description": "Catalogue language."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD",
+              "AED"
+            ],
+            "description": "Price currency."
+          },
+          "airport": {
+            "type": "string",
+            "enum": [
+              "DXB",
+              "SHJ",
+              "AUH",
+              "IST",
+              "SAW"
+            ],
+            "description": "Pick-up airport."
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "EUROPE",
+              "ANATOLIA"
+            ],
+            "description": "Istanbul hotel side."
+          },
+          "district": {
+            "type": "string",
+            "description": "Istanbul hotel district, e.g. Kadikoy; sets the side."
+          },
+          "serviceType": {
+            "type": "string",
+            "enum": [
+              "AIRPORT_TO_HOTEL",
+              "CITY_TRANSFER",
+              "FULL_DAY_PRIVATE_TOUR"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "ONE_WAY",
+              "ROUND_TRIP",
+              "TO_AIRPORT"
+            ],
+            "description": "Direction filter."
+          },
+          "passengers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Party size."
+          }
+        },
+        "required": [
+          "language",
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "language": "tr",
+        "currency": "EUR"
+      },
+      "key": "travel.travel_search_transfers.search"
+    }
+  ]
+}

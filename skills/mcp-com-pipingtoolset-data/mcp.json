@@ -1,0 +1,123 @@
+{
+  "name": "com.pipingtoolset/data",
+  "title": "Piping Toolset Engineering Data",
+  "description": "Engineering code-table data with citations: standard, edition, table, row and column.",
+  "url": "https://pipingtoolset.com/mcp",
+  "tools": [
+    {
+      "name": "find_dataset",
+      "title": "Find a code dataset",
+      "description": "Search the engineering code-table datasets by keyword (standard, table, quantity, material). Returns up to 10 matches, each with its id, title, standard, edition and table, whether lookups return a value or a pointer (table, row and column only), and the tier at which values are returned.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Keywords, e.g. 'B31.3 allowable stress A106' or 'support spacing'"
+          },
+          "standard": {
+            "description": "Optional standard filter, e.g. 'ASME B31.1'",
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "developer.data_find_dataset.search"
+    },
+    {
+      "name": "get_skey_map",
+      "title": "SKEY and PCF mapping",
+      "description": "Return the Isogen-style SKEY vocabulary Piping Toolset uses (component prefixes, end-condition suffixes, fitting and support keys) with scope 'isogen', or the PCF record set, substitutions and default SKEYs that import cleanly into CAESAR II with scope 'caesar-safe'. `component` narrows the result to one group, e.g. 'valve_prefix' or 'safe_substitutions'.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "isogen",
+              "caesar-safe"
+            ],
+            "description": "isogen = SKEY registry; caesar-safe = PCF records for CAESAR II import"
+          },
+          "component": {
+            "description": "Optional group name within the scope",
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "scope"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "scope": "isogen"
+      },
+      "key": "developer.data_get_skey_map.get"
+    },
+    {
+      "name": "get_fixture_example",
+      "title": "Worked example for a skill",
+      "description": "Return one worked example case for a Piping Toolset plugin skill: the inputs, the expected outputs and the pass/fail status from the hand-checked calculation fixtures, with case names removed. `case` selects among the skill's cases (0-based; the result gives the count).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "string",
+            "enum": [
+              "pipe-stress-check",
+              "bolted-flange",
+              "nozzle-load",
+              "pipe-support",
+              "load-case-builder",
+              "stress-import",
+              "pressure-design",
+              "stress-screening",
+              "iso-to-pcf"
+            ],
+            "description": "Plugin skill slug (current names first; 0.9.x names stay accepted)"
+          },
+          "case": {
+            "description": "0-based case index (default 0)",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "skill"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "skill": "pipe-stress-check"
+      },
+      "key": "developer.data_get_fixture_example.get"
+    },
+    {
+      "name": "verify_connector",
+      "title": "Check the connection",
+      "description": "Report whether the caller is signed in, the caller's tier, how many datasets return values at that tier, and the remaining daily lookups when the server tracks them. Returns no email, name or account id.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.data_verify_connector.get"
+    }
+  ]
+}

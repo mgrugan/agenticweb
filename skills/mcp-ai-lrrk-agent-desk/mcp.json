@@ -1,0 +1,171 @@
+{
+  "name": "ai.lrrk/agent-desk",
+  "title": "LrrK Agent Desk",
+  "description": "Read-only tools for cited LrrK evidence, weekly publication changes, and reviewed service referrals.",
+  "url": "https://lrrk.ai/mcp/public",
+  "tools": [
+    {
+      "name": "lrrk_check_updates",
+      "title": "Check reviewed LrrK updates",
+      "description": "Get exact record additions, corrections, and withdrawals between saved published version keys and the current public versions. Corrections identify verified changes to public fields where historical detail exists. Withdrawals link to a persistent public notice for the comparison. Follow nextPage with the same knownVersions before saving the new keys. An unknown checkpoint or unavailable source means the exact comparison is incomplete.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "knownVersions": {
+            "description": "Version keys from an earlier response. Omit on the first check.",
+            "type": "object",
+            "properties": {
+              "hal": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "letters": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "intelligence": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "additionalProperties": false
+          },
+          "changePage": {
+            "description": "Copy a source's nextPage exactly and keep the original knownVersions.",
+            "type": "object",
+            "properties": {
+              "corpus": {
+                "type": "string",
+                "enum": [
+                  "hal",
+                  "letters",
+                  "intelligence"
+                ]
+              },
+              "toVersion": {
+                "type": "string",
+                "pattern": "^v2:[a-f0-9]{64}$"
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 20000,
+                "multipleOf": 20
+              }
+            },
+            "required": [
+              "corpus",
+              "toVersion",
+              "offset"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.agent_desk_lrrk_check_updates.get"
+    },
+    {
+      "name": "lrrk_find_evidence",
+      "title": "Find public LrrK evidence",
+      "description": "Search published LrrK Letters, reviewed Hardware Attack Library records, and admitted Intelligence Product metadata. Returns bounded excerpts and canonical source links. Historical paid publication bodies are never returned.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "corpus": {
+            "type": "string",
+            "enum": [
+              "all",
+              "hal",
+              "letters",
+              "intelligence"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.agent_desk_lrrk_find_evidence.search"
+    },
+    {
+      "name": "lrrk_map_coverage",
+      "title": "Map public evidence coverage",
+      "description": "Find published references about a topic. With a device class, match its phrase in HAL titles or device fields, public Letters, and Intelligence titles, products or tags before ranking up to eight results. Each source reports its verified match count or unavailable. A mention does not establish device applicability.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "deviceClass": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "coffee"
+      },
+      "key": "tools.agent_desk_lrrk_map_coverage.get"
+    },
+    {
+      "name": "lrrk_find_service",
+      "title": "Find a LrrK review path",
+      "description": "Find LrrK's human-reviewed Assess, Engage, Monitor, or one-question Evidence Brief path for a stated need. Returns criteria and a first-party link; no inquiry is submitted and no work is initiated.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "need": {
+            "type": "string",
+            "enum": [
+              "one-question",
+              "device-risk",
+              "authorized-test",
+              "change-monitoring",
+              "unsure"
+            ]
+          }
+        },
+        "required": [
+          "need"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "need": "one-question"
+      },
+      "key": "tools.agent_desk_lrrk_find_service.search"
+    }
+  ]
+}

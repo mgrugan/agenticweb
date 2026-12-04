@@ -1,0 +1,131 @@
+{
+  "name": "com.andrewsfreebies/mcp",
+  "title": "Andrew's Freebies",
+  "description": "Find evidence-backed U.S. free trials and savings; public benefits are available by explicit scope.",
+  "url": "https://andrewsfreebies.com/api/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search Andrew’s Freebies",
+      "description": "Use this when the user wants to find, compare, or answer a question about current U.S. free trials, rebates, bonuses, cash back, or other actionable savings. It returns citable answer guides and normalized records. Fetch the best returned id before giving detailed terms. Do not use it for purchases, account access, or guaranteed eligibility.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160,
+            "description": "The user’s natural-language savings question, including a provider, product, desired value, condition, or task when known."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.mcp_search.search"
+    },
+    {
+      "name": "search_freebies",
+      "title": "Search freebies with scope controls",
+      "description": "Use this when the user needs explicit corpus scope, result limits, or a rich normalized list rather than the standard citable search/fetch flow. It is read-only: the default uses site-controlled actionable U.S. trials and savings, while only an explicit open-source scope reads public GitHub. Use public-benefits only for eligibility-based services. Do not use it for purchases, account access, or guaranteed eligibility.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160,
+            "description": "The user's need in natural language, including provider, product, eligibility, or desired value."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "actionable",
+              "software",
+              "savings",
+              "public-benefits",
+              "open-source",
+              "all"
+            ],
+            "default": "auto",
+            "description": "auto routes ordinary requests to actionable trials/savings and explicit public-service needs to the broader benefits corpus."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 12,
+            "description": "Maximum normalized items to return; answer guides are reported separately."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.mcp_search_freebies.search"
+    },
+    {
+      "name": "get_freshness",
+      "title": "Get catalog freshness",
+      "description": "Use this when the user asks about verification freshness for the actionable-candidate corpus, overdue coverage, scheduler liveness, records sharing an audit outcome, or whether one exact non-directory record is still inside cadence. Directory-only leads and public services remain inspectable elsewhere but are excluded from this denominator. For one record, provide both record_type and record_id; its audit outcome still proves only the fields checked. Blocked or unknown never means expired.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "trial",
+              "entitlement"
+            ],
+            "description": "Optional corpus filter; required when record_id is provided."
+          },
+          "record_id": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Optional exact non-directory record id; requires record_type and scopes totals and items to that record."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "confirmed-exact",
+              "confirmed-partial",
+              "terms-changed",
+              "explicitly-expired",
+              "moved",
+              "blocked",
+              "fetch-error",
+              "not-found",
+              "unknown"
+            ],
+            "description": "Optional latest-audit outcome filter; outcomes describe evidence, not guaranteed availability."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50,
+            "description": "Maximum matching records to return."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.mcp_get_freshness.get"
+    }
+  ]
+}

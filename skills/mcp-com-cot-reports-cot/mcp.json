@@ -1,0 +1,173 @@
+{
+  "name": "com.cot-reports/cot",
+  "title": "COT-Reports",
+  "description": "CFTC Commitments of Traders data for every CFTC futures market: positions, history, COT index.",
+  "url": "https://mcp.cot-reports.com",
+  "tools": [
+    {
+      "name": "list_markets",
+      "title": "List COT markets",
+      "description": "Lists the CFTC markets COT-Reports covers (370+): CFTC code, ticker, name, exchange, category and which report families exist for each. Filter by a search text, a category or a report family. Available at every level.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "search": {
+            "description": "Part of a name, ticker, alias or CFTC code.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "category": {
+            "description": "A category or subcategory, e.g. \"Metals\", \"Currencies & Forex\".",
+            "type": "string",
+            "maxLength": 60
+          },
+          "report": {
+            "description": "Report family: legacy (default), disaggregated, tff or supplemental.",
+            "type": "string",
+            "enum": [
+              "legacy",
+              "disaggregated",
+              "tff",
+              "supplemental"
+            ]
+          },
+          "limit": {
+            "description": "At most 50 (default 25).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.cot_list_markets.get"
+    },
+    {
+      "name": "get_latest_snapshot",
+      "title": "Latest COT snapshot of every market",
+      "description": "The latest Legacy COT report of every market, 100 markets per answer (use offset for the next page): net positions of large speculators and commercials, their week-on-week change, and open interest. Filter by category. Available at every level. Both CFTC variants (Futures Only and Futures & Options Combined) with COT Premium and Data API keys; without an account and with a free account, each report's default variant.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "category": {
+            "description": "A category or subcategory, e.g. \"Energy\", \"Stock Indices\".",
+            "type": "string",
+            "maxLength": 60
+          },
+          "offset": {
+            "description": "Paging: skip this many markets (default 0).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "variant": {
+            "description": "CFTC variant: futonly = Futures Only, combined = Futures & Options Combined. Default: the report's own (Legacy: futonly; Disaggregated, TFF: combined; Supplemental is published combined only).",
+            "type": "string",
+            "enum": [
+              "futonly",
+              "combined"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.cot_get_latest_snapshot.get"
+    },
+    {
+      "name": "scan_extremes",
+      "title": "Markets at positioning extremes",
+      "description": "Markets where large speculators are crowded long or short this week (the Crowding score: a blend of the 26-, 52- and 156-week percentiles of their net position as % of open interest; crowded long from 80 until it falls below 75, crowded short from 20 until it rises above 25), from the Legacy Futures Only report. COT Premium only, as on the website.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "side": {
+            "description": "Crowded long, crowded short, or both (default).",
+            "type": "string",
+            "enum": [
+              "long",
+              "short",
+              "both"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.cot_scan_extremes.get"
+    },
+    {
+      "name": "get_weekly_summary",
+      "title": "COT weekly summary",
+      "description": "The weekly summary of the 35 main markets (currencies, crypto, metals, energy, agriculture, stock indices) from the latest Legacy report: net positions of speculators and commercials and their change. Available at every level. Both CFTC variants (Futures Only and Futures & Options Combined) with COT Premium and Data API keys; without an account and with a free account, each report's default variant.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "variant": {
+            "description": "CFTC variant: futonly = Futures Only, combined = Futures & Options Combined. Default: the report's own (Legacy: futonly; Disaggregated, TFF: combined; Supplemental is published combined only).",
+            "type": "string",
+            "enum": [
+              "futonly",
+              "combined"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.cot_get_weekly_summary.get"
+    },
+    {
+      "name": "get_release_schedule",
+      "title": "COT release schedule",
+      "description": "Which COT report is the latest, when it was published, and when the next one is due (the CFTC publishes on Fridays at 3:30 pm Eastern for the Tuesday before; holidays move it). Available at every level.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.cot_get_release_schedule.get"
+    },
+    {
+      "name": "explain_cot",
+      "title": "Explain a COT concept",
+      "description": "A short explanation of a COT concept — the trader groups, net positions, open interest, the four report families, the COT index, release timing — with a link to the full guide. Available at every level.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "what_is_cot",
+              "trader_groups",
+              "net_position",
+              "open_interest",
+              "report_families",
+              "cot_index",
+              "release_timing"
+            ],
+            "description": "The concept to explain."
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "what_is_cot"
+      },
+      "key": "search.cot_explain_cot.get"
+    }
+  ]
+}

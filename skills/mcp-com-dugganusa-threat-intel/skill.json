@@ -1,0 +1,137 @@
+{
+  "slug": "mcp-com-dugganusa-threat-intel",
+  "name": "Jeevesus — DugganUSA threat-intel MCP",
+  "description": "Membrane for AI agents: threat intel you can check, IOC enrichment, pre-install package checks.",
+  "category": "tools",
+  "homepage": "https://analytics.dugganusa.com/api/v1/mcp",
+  "apiBase": "https://analytics.dugganusa.com/api/v1/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.dugganusa%2Fthreat-intel"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.threat_intel_search.search",
+      "name": "Search threat intelligence",
+      "description": "Searches threat-intelligence records about threat actors, malware, campaigns, CVEs, breaches, vendors and indicators. The default search covers security topics only; a few public-document archives can be searched by naming them (listed below). It holds no general programming or web content. Hybrid (keyword + semantic) search across the DugganUSA threat-intelligence corpus (live counts: /api/v1/search/stats). Read-only, prompt-injection sanitized. Returns up to 25 hits, each with index, id, title, snippet, source, timestamp and url (null where the record has none), plus `returned` (hits in this",
+      "method": "MCP",
+      "path": "/search",
+      "operationId": "search",
+      "inputs": [
+        "query",
+        "indexes",
+        "limit"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.threat_intel_stix_feed_summary.get",
+      "name": "Summarize the STIX feed",
+      "description": "Shows what is in the feed right now: useful for \"what's active this week\", feed freshness, or planning SIEM / blocklist ingestion. Shape report on the most recent 5,000 indicators in the DugganUSA STIX 2.1 feed, bounded to a 1-7 day window. Returns how many of those fall in the window (capped at 5,000), the top malware families or list labels (list-based feeds such as Spamhaus's Don't Route Or Peer list label by list, not family), top source feeds, a breakdown by indicator type, and top countries when the records carry one. Useful before pulling the full STIX bundle, to gauge feed depth and fr",
+      "method": "MCP",
+      "path": "/stix-feed-summary",
+      "operationId": "stix-feed-summary",
+      "inputs": [
+        "days"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.threat_intel_ai_model_price.get",
+      "name": "Look up AI model prices",
+      "description": "Looks up what an AI model or an agent session costs at list price. Prices are dated and copied from each provider's own pricing page. Returns the per-1M-token USD rates for a model (input, output, and for Anthropic models the 5-minute and 1-hour cache-creation, cache read and fast-mode rates), the date the provider page was checked, and the page it came from. Pass token counts to get an exact list-price cost for a call or a whole session. With no args: lists every priced model and each provider's checked date. With {\"model\":\"claude-opus-5-5\",\"input_tokens\":2,\"cache_read_tokens\":300000,\"output_",
+      "method": "MCP",
+      "path": "/ai-model-price",
+      "operationId": "ai-model-price",
+      "inputs": [
+        "model",
+        "input_tokens",
+        "output_tokens",
+        "cache_read_tokens",
+        "cache_write_5m_tokens",
+        "cache_write_1h_tokens",
+        "fast"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.threat_intel_kev_vendor_risk.get",
+      "name": "KEV risk by vendor",
+      "description": "Shows where confirmed exploitation concentrates for a vendor or product (Microsoft, Cisco, Fortinet, an appliance, an ERP), for questions like \"what should I patch first\". Vendor / product risk matrix built from CISA's Known Exploited Vulnerabilities (KEV) catalog — where real, confirmed in-the-wild exploitation actually concentrates, not just where CVSS is high. With no args: returns the top vendors ranked by KEV count (e.g. Microsoft, Cisco, Adobe, Ivanti, Citrix). With {\"vendor\":\"Adobe\"}: returns that vendor's or product's known-exploited CVEs (e.g. ColdFusion), most recent first, up to 50,",
+      "method": "MCP",
+      "path": "/kev-vendor-risk",
+      "operationId": "kev-vendor-risk",
+      "inputs": [
+        "vendor"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.threat_intel_kev_exploitation_stickiness.get",
+      "name": "KEV exploitation stickiness",
+      "description": "Measures whether a product's exploitation risk is chronic or a one-off, for patch prioritization. Does in-the-wild exploitation risk STICK to proven products, or SPREAD to new ones? Analyzes CISA KEV: correlates each product's historical known-exploited count against its RECENT KEV additions (Spearman rho), and splits recent additions into repeat-offenders (products with a prior KEV) vs first-time products. Answers \"how should I prioritize patching — chase the chronic offenders, or watch for newcomers?\" The result is computed live: it reports rho, the repeat-offender versus first-time split, t",
+      "method": "MCP",
+      "path": "/kev-exploitation-stickiness",
+      "operationId": "kev-exploitation-stickiness",
+      "inputs": [
+        "days"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "enrich-ioc",
+      "path": "/enrich-ioc",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "correlate",
+      "path": "/correlate",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "check-package",
+      "path": "/check-package",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "check-workflow",
+      "path": "/check-workflow",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "check-repo",
+      "path": "/check-repo",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "08bfbfdabce35e9f18701a99c4926962",
+    "screenedAt": "2026-12-04T08:22:48.729Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:22:48.729Z",
+  "agentVersion": "0.1.0"
+}

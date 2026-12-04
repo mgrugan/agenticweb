@@ -1,0 +1,179 @@
+{
+  "slug": "mcp-com-adminlanding-french-rental-compliance",
+  "name": "com.adminlanding/french-rental-compliance",
+  "description": "FR/EN tools for French rental, frontalier & home-employment (CCN 3239) — sourced, dated answers.",
+  "category": "tools",
+  "homepage": "https://adminlanding.com",
+  "apiBase": "https://api.adminlanding.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.adminlanding%2Ffrench-rental-compliance"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.french_rental_compli_check_zone_tendue.get",
+      "name": "Zone tendue status of a French commune",
+      "description": "Is a commune in zone tendue, and which list (reduced tenant notice, or tax only)? · Une commune est-elle en zone tendue, et sur quelle liste (préavis réduit, ou fiscal seulement) ? — Checks whether a French commune is in the 'zone tendue' perimeter and — crucially — WHICH one: the first list (décret n° 2013-392 annex, 1,434 communes, agglomérations >50k) where the tenant's reduced 1-month notice applies, or the wider TLV tax perimeter added in 2023 where ONLY fiscal measures apply (widely mislabelled 'zone tendue' — the reduced notice does NOT apply there). Deterministic dataset lookup on DILA",
+      "method": "MCP",
+      "path": "/check_zone_tendue",
+      "operationId": "check_zone_tendue",
+      "inputs": [
+        "insee_code",
+        "commune",
+        "code_postal"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.french_rental_compli_calculate_tenant_notice_peri.get",
+      "name": "Tenant notice period (préavis) calculator — French residential lease",
+      "description": "Tenant's notice period to end a French lease (préavis). · Délai de préavis du locataire pour résilier un bail. — Computes the tenant's notice period for terminating a French residential lease (loi n° 89-462 art. 15): furnished = always 1 month; unfurnished = 3 months, reduced to 1 month in a zone tendue commune (first-list perimeter, resolved automatically from insee_code/commune) or on a statutory ground (art. 15 I, 1° à 5° incl. 3° bis). Returns the end date computed de quantième à quantième from the RECEPTION date, plus which justificatifs must accompany the letter. Deterministic legal form",
+      "method": "MCP",
+      "path": "/calculate_tenant_notice_period",
+      "operationId": "calculate_tenant_notice_period",
+      "inputs": [
+        "lease_type",
+        "insee_code",
+        "commune",
+        "code_postal",
+        "zone_tendue",
+        "ground_id",
+        "reception_date"
+      ],
+      "testedWith": {
+        "lease_type": "vide"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.french_rental_compli_check_dpe_rental_restriction.get",
+      "name": "DPE rental restrictions — letting ban, rent freeze, DPE validity",
+      "description": "French rental limits by DPE class: letting ban, rent freeze, DPE validity. · Restrictions locatives selon la classe DPE : interdiction de louer, gel des loyers, validité du DPE. — Given a dwelling's DPE class (A–G), returns the French rental restrictions in force: letting ban status and date (loi n° 2021-1104 Climat et Résilience — G banned since 2025, F from 2028, E from 2034, France métropolitaine), the F/G rent freeze (no rent revision in a class F or G dwelling — loi n° 89-462 art. 17-1, III, for leases concluded, renewed or tacitly continued since 24 August 2022), and — when dpe_issue_dat",
+      "method": "MCP",
+      "path": "/check_dpe_rental_restrictions",
+      "operationId": "check_dpe_rental_restrictions",
+      "inputs": [
+        "dpe_class",
+        "dpe_issue_date"
+      ],
+      "testedWith": {
+        "dpe_class": "A"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.french_rental_compli_calculate_net_swiss_salary.get",
+      "name": "Net Swiss salary calculator (frontalier)",
+      "description": "Net Swiss salary for a cross-border worker. · Salaire suisse net pour un frontalier. — Converts a gross annual Swiss salary (CHF) to net, deducting the employee shares of AVS/AI/APG, AC (chômage), LPP (2nd pillar) and NBU (non-occupational accident) for the given border canton. Deterministic Swiss payroll rules — no AI. Returns annual + monthly net and the deduction breakdown, with the data year of the rates used.",
+      "method": "MCP",
+      "path": "/calculate_net_swiss_salary",
+      "operationId": "calculate_net_swiss_salary",
+      "inputs": [
+        "gross_chf_annual",
+        "age",
+        "canton"
+      ],
+      "testedWith": {
+        "gross_chf_annual": 1000,
+        "age": 16,
+        "canton": "GE"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.french_rental_compli_compare_lamal_cmu.get",
+      "name": "Frontalier health cover — LAMal vs CMU",
+      "description": "Frontalier health cover: LAMal (CH) vs CMU/PUMa (FR). · Couverture santé frontalier : LAMal (CH) ou CMU (FR). — Estimates the monthly cost of the two health-insurance options a France–Switzerland cross-border worker chooses between (droit d'option): Swiss LAMal (in CHF) vs the French contribution (in EUR, 8 % of the worker's OWN income of year N-2 above 25 % of the PASS — CSS art. L. 380-3-1 IV and D. 380-2). Give income_n2_eur (own net income as declared); without it the French figure is an UPPER estimate from the gross salary, flagged as such. Dependants are priced by age band (0-18 child, 1",
+      "method": "MCP",
+      "path": "/compare_lamal_cmu",
+      "operationId": "compare_lamal_cmu",
+      "inputs": [
+        "income_n2_eur",
+        "salary_chf",
+        "age",
+        "canton",
+        "children_ages"
+      ],
+      "testedWith": {
+        "age": 16,
+        "canton": "AG"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.french_rental_compli_calculate_teletravail_fronta.get",
+      "name": "Frontalier telework — 40 % tax; 25 % / 50 % social security",
+      "description": "Frontalier telework thresholds (FR–CH): 40 % tax; social security Swiss below 25 %, French from 25 % unless the employer's A1 (framework agreement, below 50 %), reported separately. · Télétravail frontalier : seuil fiscal 40 % ; sécurité sociale suisse sous 25 %, française dès 25 % sauf A1 de l'employeur (accord-cadre, moins de 50 %). — Projects a typical working week over 46 worked weeks and returns the telework share, the position against BOTH limits (different instruments: the FR–CH tax avenant in force 24/07/2025, applying to pay from 01/01/2023, vs the EU/EFTA social-security framework ag",
+      "method": "MCP",
+      "path": "/calculate_teletravail_frontalier",
+      "operationId": "calculate_teletravail_frontalier",
+      "inputs": [
+        "telework_days_per_week",
+        "days_per_week",
+        "mission_days_per_year",
+        "swiss_employment_start",
+        "france_move_date",
+        "as_of_date",
+        "work_canton"
+      ],
+      "testedWith": {
+        "telework_days_per_week": 0
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "calculate_home_employment_end_of_contract",
+      "path": "/calculate_home_employment_end_of_contract",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "calculate_assistant_maternel_end_of_contract",
+      "path": "/calculate_assistant_maternel_end_of_contract",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "calculate_deposit_restitution",
+      "path": "/calculate_deposit_restitution",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "calculate_rent_revision",
+      "path": "/calculate_rent_revision",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_family_allowances",
+      "path": "/compare_family_allowances",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "check_geneva_quasi_resident",
+      "path": "/check_geneva_quasi_resident",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "426d5536e98390864d669803edcb9143",
+    "screenedAt": "2026-12-04T08:16:18.911Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:16:18.911Z",
+  "agentVersion": "0.1.0"
+}

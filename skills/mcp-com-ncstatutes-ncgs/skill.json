@@ -1,0 +1,189 @@
+{
+  "slug": "mcp-com-ncstatutes-ncgs",
+  "name": "NC General Statutes",
+  "description": "NC statutes, session laws, Constitution, court rules and agency rules: search, read, see changes.",
+  "category": "search",
+  "homepage": "https://ncstatutes.com",
+  "apiBase": "https://mcp.ncstatutes.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.ncstatutes%2Fncgs"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "search.ncgs_search_statutes.search",
+      "name": "Search North Carolina (NC) statutes by topic or keyword",
+      "description": "Search North Carolina (NC) statutes by topic, keyword or phrase. Use this when you know the SUBJECT but not the citation — \"what's the NC law about leaving a dog in a hot car\", \"failure to appear penalty\", \"when can I expunge a misdemeanor\". If you already have a citation, use get_statute instead. Returns ranked sections with highlighted fragments showing why each matched, not full text: pick the one you want and call get_statute for it. Supports quoted \"exact phrases\", -excluded terms and `or`. `match_mode` says how the query was read: \"all_terms\" (every word), \"all_terms_with_synonyms\" (ever",
+      "method": "MCP",
+      "path": "/search_statutes",
+      "operationId": "search_statutes",
+      "inputs": [
+        "query",
+        "chapter",
+        "limit",
+        "include_repealed"
+      ],
+      "testedWith": {
+        "query": "dog fighting",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.ncgs_get_statute.get",
+      "name": "Read a North Carolina (NC) General Statutes section",
+      "description": "Full text of one North Carolina (NC) General Statutes section, by citation. Use for \"what does G.S. 14-72.1 say\". Accepts any spelling — \"14-72.1\", \"G.S. 14-72.1\", \"§ 14-72.1\". Returns catchline, body, history note, and when it was first enacted and last amended. `as_of` gives the text observed on a past date; `pending` lists variants enacted but not yet effective. Carries `codified_through`, `session_laws_through` and a `legislation_note` naming any enacted act that touches this section outside the codified text. An uncodified override (\"Notwithstanding G.S. ...\") is never codified, so it is ",
+      "method": "MCP",
+      "path": "/get_statute",
+      "operationId": "get_statute",
+      "inputs": [
+        "citation",
+        "as_of",
+        "pending",
+        "max_chars",
+        "include_definitions"
+      ],
+      "testedWith": {
+        "citation": "14-72.1"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.ncgs_get_definition.get",
+      "name": "What a term means in North Carolina (NC) statutes, where it applies",
+      "description": "What a term means in the North Carolina (NC) General Statutes — the statutory definition, and where it applies. Use whenever a statute's outcome turns on a word that may be DEFINED rather than plain English (\"motor vehicle\", \"impairing substance\", \"person\", \"dwelling\"). With `section`, returns only the definitions whose scope covers that section, most specific first (section > listed sections > Subpart > Part > Subchapter > Article > Chapter > statewide rules of construction in G.S. 12-3), each with `why` it applies. Without `section`, returns every definition of the term grouped by scope — wh",
+      "method": "MCP",
+      "path": "/get_definition",
+      "operationId": "get_definition",
+      "inputs": [
+        "term",
+        "section",
+        "chapter"
+      ],
+      "testedWith": {
+        "term": "impairing substance"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.ncgs_pending_changes.get",
+      "name": "North Carolina (NC) statute changes enacted but not yet effective",
+      "description": "North Carolina (NC) statute text already enacted but not yet effective. Use for \"what changes to Chapter 14 are coming\". Returns each section's current text alongside the future variant, its effective date, and by default a diff of the two. Distinguishes an AMENDMENT (current text exists) from a NEW SECTION (nothing in force yet, so no diff). Only counts variants dated in the future. For text in force now use get_statute; for already-enacted history use amendment_history or recent_law_changes.",
+      "method": "MCP",
+      "path": "/pending_changes",
+      "operationId": "pending_changes",
+      "inputs": [
+        "chapter",
+        "citation",
+        "include_diff",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.ncgs_amendment_history.get",
+      "name": "When a North Carolina (NC) statute was enacted and amended",
+      "description": "When a North Carolina (NC) statute section was enacted and every time it was amended. Use for \"how often has G.S. 14-33 changed\" or \"when was this last amended\". Returns one entry per session law mined from the section's own history note, grouped by year, plus first-enacted year and total amendment count. Each amendment is listed once even when the section has several versions; an entry marked `not_yet_in_force` is an enacted law whose version of the text has not taken effect yet. These are STATUTORY dates from the legislature's record — not when this database saw the text change. For that use",
+      "method": "MCP",
+      "path": "/amendment_history",
+      "operationId": "amendment_history",
+      "inputs": [
+        "citation"
+      ],
+      "testedWith": {
+        "citation": "14-33"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.ncgs_diff_statute.get",
+      "name": "Diff two versions of a North Carolina (NC) statute",
+      "description": "Word-level diff of a North Carolina (NC) statute section between two versions. `mode=\"pending\"` compares the text in force against an enacted-but-not-yet-effective variant — use this for \"what will change on 1 October\". `mode=\"observed\"` compares versions this database has actually recorded, optionally between two dates. CANNOT show text from before the ingest's first observation: observed history begins then, so most sections have only one version and return diff: null. For earlier change dates use amendment_history; for pending text use pending_changes.",
+      "method": "MCP",
+      "path": "/diff_statute",
+      "operationId": "diff_statute",
+      "inputs": [
+        "citation",
+        "from_date",
+        "to_date",
+        "mode",
+        "format"
+      ],
+      "testedWith": {
+        "citation": "14-78"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "recent_law_changes",
+      "path": "/recent_law_changes",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "chapter_activity",
+      "path": "/chapter_activity",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "cross_references",
+      "path": "/cross_references",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_rules",
+      "path": "/search_rules",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_rule",
+      "path": "/get_rule",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "rule_history",
+      "path": "/rule_history",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_constitution",
+      "path": "/get_constitution",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_court_rule",
+      "path": "/get_court_rule",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_session_law",
+      "path": "/get_session_law",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "f74a840001d84adb26f229a92c4fe56f",
+    "screenedAt": "2026-12-04T08:31:34.888Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:31:34.888Z",
+  "agentVersion": "0.1.0"
+}

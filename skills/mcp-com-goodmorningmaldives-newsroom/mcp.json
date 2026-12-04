@@ -1,0 +1,234 @@
+{
+  "name": "com.goodmorningmaldives/newsroom",
+  "title": "Good Morning Maldives",
+  "description": "Read-only Maldives news, researched entity records, source documents and economy data.",
+  "url": "https://www.goodmorningmaldives.com/mcp",
+  "tools": [
+    {
+      "name": "search_site",
+      "title": "Search everything",
+      "description": "Searches the whole publication at once and says what kind each hit is: news articles, First Light items, entity records, projects, source documents and tracker pages. This is the broad search — prefer it when the question is not already about one kind of thing, because search_articles and the other per-kind tools look only in their own kind. Matching ignores case AND accents, so \"Male\" finds \"Malé\"; a query wrapped in slashes (/min(istry|ister)/) is a regular expression. Every hit carries the canonical URL to cite. Searches the most recent 400 stories and 45 First Light editions, and all refer",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Words to look for, or /a regular expression/."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 8,
+            "description": "Hits to return per kind (1-25, default 8)."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continue a previous result: the nextCursor it returned, unchanged. Only valid with the same other arguments (limit may differ)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "dv"
+            ],
+            "default": "en",
+            "description": "en (English) or dv (Dhivehi)."
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "media.newsroom_search_site.search"
+    },
+    {
+      "name": "search_articles",
+      "title": "Search news articles",
+      "description": "Full-text search of published GMM news articles (title, summary, body), newest first, with an optional desk (section slug) and date range. Partner content is excluded. Matching is the content store's: the words are matched as whole-word prefixes and accents count, so \"Male\" does NOT find \"Malé\". For a forgiving search, or one that also covers First Light, entity records, projects, documents and tracker pages, use search_site. Each result carries the canonical URL to cite. Paginates: when more results remain, the structured answer has a nextCursor (absent on the last page). To continue, call th",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Words to search for."
+          },
+          "section": {
+            "type": "string",
+            "description": "Desk slug, e.g. economy."
+          },
+          "from": {
+            "type": "string",
+            "description": "Earliest publication date, YYYY-MM-DD (Maldives time)."
+          },
+          "to": {
+            "type": "string",
+            "description": "Latest publication date, YYYY-MM-DD, inclusive."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Results to return (1-50, default 10)."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continue a previous result: the nextCursor it returned, unchanged. Only valid with the same other arguments (limit may differ)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "dv"
+            ],
+            "default": "en",
+            "description": "en (English) or dv (Dhivehi)."
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "media.newsroom_search_articles.search"
+    },
+    {
+      "name": "list_recent_articles",
+      "title": "List recent news articles",
+      "description": "The newest published GMM news articles, optionally from one desk (section slug). Partner content is excluded. Paginates: when more results remain, the structured answer has a nextCursor (absent on the last page). To continue, call this tool again with the same arguments and cursor set to that value.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "description": "Desk slug, e.g. economy."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Results to return (1-50, default 10)."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continue a previous result: the nextCursor it returned, unchanged. Only valid with the same other arguments (limit may differ)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "dv"
+            ],
+            "default": "en",
+            "description": "en (English) or dv (Dhivehi)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.newsroom_list_recent_articles.get"
+    },
+    {
+      "name": "get_first_light",
+      "title": "Read a First Light morning brief",
+      "description": "One edition of First Light, the daily morning brief, as markdown: its key number and numbered snippets with links. Omit date for the latest published edition. Only editions already released to readers are available.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Edition date YYYY-MM-DD. Default: the latest published edition."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "dv"
+            ],
+            "default": "en",
+            "description": "en (English) or dv (Dhivehi)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.newsroom_get_first_light.get"
+    },
+    {
+      "name": "list_first_light",
+      "title": "List First Light editions",
+      "description": "The archive of published First Light morning briefs, newest first, with each edition date, title and snippet count. Paginates: when more results remain, the structured answer has a nextCursor (absent on the last page). To continue, call this tool again with the same arguments and cursor set to that value.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 45,
+            "default": 10,
+            "description": "Results to return (1-45, default 10)."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Continue a previous result: the nextCursor it returned, unchanged. Only valid with the same other arguments (limit may differ)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "dv"
+            ],
+            "default": "en",
+            "description": "en (English) or dv (Dhivehi)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.newsroom_list_first_light.get"
+    },
+    {
+      "name": "list_entity_categories",
+      "title": "List the entity categories",
+      "description": "The categories GMM files its entity records under — people, companies, institutions, places and the rest — with each one's slug and how many records it holds. Read this first when you want to narrow a search: the slug is what the `type` argument of list_entities and search_entities takes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "dv"
+            ],
+            "default": "en",
+            "description": "en (English) or dv (Dhivehi)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.newsroom_list_entity_categories.get"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "name": "com.k2kanji/study",
+  "title": "K2 Study Decks & Algorithm",
+  "description": "Study decks for 8 languages plus the K2 spaced-repetition engine, runnable on your items.",
+  "url": "https://k2kanji.com/api/mcp",
+  "tools": [
+    {
+      "name": "list_decks",
+      "title": "list_decks",
+      "description": "The catalog of K2 study decks: nine curated datasets spanning Japanese kanji and vocabulary, HSK Chinese, Korean Hangul, Spanish, French, classical Latin, medical Latin and nature birds. Returns each deck id (the value other tools take), what it teaches, how many entries it has, and what its fields mean. Call this before search_deck.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.study_list_decks.get"
+    },
+    {
+      "name": "search_deck",
+      "title": "search_deck",
+      "description": "Search one deck. `query` substring-matches the term, its reading/pronunciation, its English meanings, and its category, so \"bone\" finds entries glossed as bone and \"ㄱ\" finds that jamo. Narrow with `category` (exact, from list_decks) or `difficulty` (1-5; for the kanji deck this is the school grade). Paginated via `offset`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deck": {
+            "type": "string",
+            "description": "Deck id from list_decks",
+            "enum": [
+              "japanese-kanji",
+              "japanese-vocabulary",
+              "chinese",
+              "hangul",
+              "spanish",
+              "french",
+              "latin",
+              "medica",
+              "nature-birds"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "Substring to match against term, reading, meanings, category"
+          },
+          "category": {
+            "type": "string",
+            "description": "Exact category filter (see list_decks)"
+          },
+          "difficulty": {
+            "type": "number",
+            "description": "Exact difficulty/grade filter (1-5; kanji deck = grade 1-6)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max results (default 20, max 50)"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Skip this many matches (paging)"
+          }
+        },
+        "required": [
+          "deck"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "deck": "japanese-kanji",
+        "limit": 3
+      },
+      "key": "tools.study_search_deck.search"
+    },
+    {
+      "name": "get_entry",
+      "title": "get_entry",
+      "description": "One deck entry in full, matched on the exact term (the kanji, hanzi, jamo, or word itself). Case-insensitive. Returns every field the deck carries, including the deck-specific extras: stroke counts, JLPT level and a memory story (mnemonic) for kanji, component kanji for compounds, declension and English derivatives for Latin, IPA and pronunciation audio for French.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deck": {
+            "type": "string",
+            "description": "Deck id from list_decks",
+            "enum": [
+              "japanese-kanji",
+              "japanese-vocabulary",
+              "chinese",
+              "hangul",
+              "spanish",
+              "french",
+              "latin",
+              "medica",
+              "nature-birds"
+            ]
+          },
+          "term": {
+            "type": "string",
+            "description": "Exact term to fetch"
+          }
+        },
+        "required": [
+          "deck",
+          "term"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "deck": "japanese-kanji",
+        "term": "coffee"
+      },
+      "key": "tools.study_get_entry.get"
+    },
+    {
+      "name": "get_cube_algorithms",
+      "title": "get_cube_algorithms",
+      "description": "Rubik's cube last-layer algorithm sets used by the K2 cube trainer: full OLL (57 cases), full PLL (21), the two-look beginner subsets, full ZBLL, and Roux CMLL (42 cases plus a two-look subset; CMLL algorithms only need to solve the corners and keep both 1x2x3 blocks). Each case returns its primary algorithm plus alternates, with sources and finger-trick notes where recorded. Every algorithm in these sets is verified against a cube simulator by the repo's audit script (app/cube/scripts/audit-algorithms.mjs), run before data changes land. Filter by `case_id` or `group`; omit both for the set's ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "set": {
+            "type": "string",
+            "description": "Algorithm set id",
+            "enum": [
+              "oll",
+              "pll",
+              "two-look-oll",
+              "two-look-pll",
+              "zbll",
+              "cmll",
+              "two-look-cmll"
+            ]
+          },
+          "case_id": {
+            "type": "string",
+            "description": "Single case id, e.g. 'oll-21' or 'pll-t'"
+          },
+          "group": {
+            "type": "string",
+            "description": "Case group filter, e.g. 'T Shapes', 'OCLL'"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max cases (default 20, max 50)"
+          }
+        },
+        "required": [
+          "set"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "set": "oll",
+        "limit": 3
+      },
+      "key": "tools.study_get_cube_algorithms.get"
+    },
+    {
+      "name": "explain_k2_algorithm",
+      "title": "explain_k2_algorithm",
+      "description": "The K2 spaced-repetition engine, described. K2 stores no review dates: each item holds a probability p that halves on a correct answer and doubles on a wrong one, and items are drawn by Monte Carlo rejection sampling, so the pool self-organizes around current weaknesses and expands when it cools. Returns the update rule (including the deliberate hinted-answer exception), the selection and pool-expansion mechanics, the live tuning constants, and notes for porting it. Read this before simulate_k2_session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.study_explain_k2_algorithm.get"
+    },
+    {
+      "name": "get_site_info",
+      "title": "get_site_info",
+      "description": "What K2 is, which apps it runs, what this server does and does not expose, and every machine-readable surface. Also returns the full capability map — every tool, prompt, and resource — so a client with a stale or tools-only roster can still see the whole surface.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.study_get_site_info.get"
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "name": "app.founderprism/founder-prism",
+  "title": "Founder Prism",
+  "description": "Ask great founders anything: exact quotes with timestamped video links from 1,364 clips.",
+  "url": "https://founderprism.app/mcp",
+  "tools": [
+    {
+      "name": "search_passages",
+      "title": "Search transcripts",
+      "description": "Find ranked timestamped transcript passages on a subject, or set exact: true to locate a specific quote. Returns verbatim passages, context, speaker labels and watchAt links.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "exact": {
+            "default": false,
+            "description": "Only passages containing this exact phrase.",
+            "type": "boolean"
+          },
+          "founder": {
+            "description": "Person name, company (Airbnb), unambiguous part (chesky), or Unattributed.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "topic": {
+            "description": "Filter by one of the 13 topic IDs (e.g. hiring, product, growth, fundraising).",
+            "type": "string",
+            "enum": [
+              "ideas",
+              "product",
+              "growth",
+              "hiring",
+              "leadership",
+              "fundraising",
+              "strategy",
+              "resilience",
+              "mindset",
+              "ai",
+              "wealth",
+              "life",
+              "stories"
+            ]
+          },
+          "platform": {
+            "description": "Require a source posted on this platform.",
+            "type": "string",
+            "enum": [
+              "TikTok",
+              "Instagram"
+            ]
+          },
+          "category": {
+            "description": "Only clips with >=50,000 views on one original post.",
+            "type": "string",
+            "const": "popular"
+          },
+          "context": {
+            "default": 1,
+            "description": "Transcript cues before and after each passage (0-3).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "perClip": {
+            "default": 2,
+            "description": "Max passages per clip.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "excludeIds": {
+            "description": "Clip IDs to skip when gathering additional perspectives.",
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "offset": {
+            "default": 0,
+            "description": "Skip this many results. Use nextOffset from the previous page.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "media.founder_prism_search_passages.search"
+    },
+    {
+      "name": "search_clips",
+      "title": "Search clips",
+      "description": "List clips matching words in their lesson, title, speakers or transcript, or browse with filters alone (omit query). Sort by relevance, views, recent or usefulness.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+          },
+          "founder": {
+            "description": "Person name, company (Airbnb), unambiguous part (chesky), or Unattributed.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "topic": {
+            "description": "Filter by one of the 13 topic IDs (e.g. hiring, product, growth, fundraising).",
+            "type": "string",
+            "enum": [
+              "ideas",
+              "product",
+              "growth",
+              "hiring",
+              "leadership",
+              "fundraising",
+              "strategy",
+              "resilience",
+              "mindset",
+              "ai",
+              "wealth",
+              "life",
+              "stories"
+            ]
+          },
+          "platform": {
+            "description": "Require a source posted on this platform.",
+            "type": "string",
+            "enum": [
+              "TikTok",
+              "Instagram"
+            ]
+          },
+          "category": {
+            "description": "Only clips with >=50,000 views on one original post.",
+            "type": "string",
+            "const": "popular"
+          },
+          "maxSeconds": {
+            "description": "Only clips at most this long.",
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 600
+          },
+          "sort": {
+            "default": "relevance",
+            "type": "string",
+            "enum": [
+              "relevance",
+              "views",
+              "recent",
+              "usefulness"
+            ]
+          },
+          "excludeIds": {
+            "description": "Clip IDs to skip when gathering additional perspectives.",
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "offset": {
+            "default": 0,
+            "description": "Skip this many results. Use nextOffset from the previous page.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 12,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.founder_prism_search_clips.search"
+    },
+    {
+      "name": "browse",
+      "title": "Browse collections",
+      "description": "Open a curated collection: handpicked, popular, recent, short (<=45s), top_rated or quotes (word-aligned verbatim quotes). Combine with topic or founder.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "collection": {
+            "type": "string",
+            "enum": [
+              "handpicked",
+              "popular",
+              "recent",
+              "short",
+              "top_rated",
+              "quotes"
+            ]
+          },
+          "topic": {
+            "description": "Filter by one of the 13 topic IDs (e.g. hiring, product, growth, fundraising).",
+            "type": "string",
+            "enum": [
+              "ideas",
+              "product",
+              "growth",
+              "hiring",
+              "leadership",
+              "fundraising",
+              "strategy",
+              "resilience",
+              "mindset",
+              "ai",
+              "wealth",
+              "life",
+              "stories"
+            ]
+          },
+          "founder": {
+            "description": "Person name, company (Airbnb), unambiguous part (chesky), or Unattributed.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "platform": {
+            "description": "Require a source posted on this platform.",
+            "type": "string",
+            "enum": [
+              "TikTok",
+              "Instagram"
+            ]
+          },
+          "offset": {
+            "default": 0,
+            "description": "Skip this many results. Use nextOffset from the previous page.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 12,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "collection"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "collection": "handpicked",
+        "limit": 3
+      },
+      "key": "media.founder_prism_browse.get"
+    },
+    {
+      "name": "list_founders",
+      "title": "List founders",
+      "description": "Search people in the archive by name or company, with clip counts, sourced company links and dated USD net-worth estimates.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "default": "",
+            "description": "Part of a name or company.",
+            "type": "string",
+            "maxLength": 140
+          },
+          "sort": {
+            "default": "name",
+            "type": "string",
+            "enum": [
+              "name",
+              "clips"
+            ]
+          },
+          "offset": {
+            "default": 0,
+            "description": "Skip this many results. Use nextOffset from the previous page.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.founder_prism_list_founders.get"
+    },
+    {
+      "name": "get_library",
+      "title": "Archive overview",
+      "description": "Get archive coverage and counts, the 13 topics with clip counts, collections, attribution guidance and bulk JSON data links.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.founder_prism_get_library.get"
+    },
+    {
+      "name": "search",
+      "title": "Search founder clips (OpenAI research shape)",
+      "description": "Search founder clips in the standard search shape used by research clients (returns {results:[{id,title,url}]}).",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "description": "What to look for, in plain language."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "media.founder_prism_search.search"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Crosby, TX Weather
+
+Crosby, TX weather, air, tropics, floods, fishing, pollen, roads, burn bans, radar, news & schools.
+
+Hosted MCP server `https://crosbynews.com/mcp`, listed in the official MCP registry as `com.crosbynews/weather`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Current conditions** (`travel.weather_get_current_conditions.get`): Current weather for Crosby, TX from the National Weather Service. The `current` block is the NWS hourly forecast period in effect at current.startTime: temperature (°F), sky, probabilityOfPrecipitation, feelsLike, dewpointF, humidityPercent, and wind speed as text in mph. Those are forecast values, not a station observation. `updated` is when this data was refreshed. Also the EPA UV index, a summary of measured air quality (for AQI detail use get_air_quality), and sunrise/sunset. For an AQI-only question, use get_air_quality.
+- **Forecast** (`travel.weather_get_forecast.get`): NWS forecast for Crosby, TX: the 7-day day/night forecast (temperatures °F, wind in mph), or upcoming hourly periods if `hours` is given (1–48, about two days out). For hazards already in effect, use get_alerts first; for flooding, get_river_levels; for Atlantic systems, get_tropical_outlook.
+- **Active alerts** (`travel.weather_get_alerts.get`): Active NWS weather alerts for Crosby, TX, each with event, headline, severity and expiry. Call this first for anything happening now. Returns an empty list when none are active. For later periods use get_forecast; for river flooding, get_river_levels; for roads, get_traffic.
+- **Atlantic tropical outlook** (`travel.weather_get_tropical_outlook.get`): Atlantic-basin tropical activity from the NOAA National Hurricane Center: named storms, and the unnamed areas NHC is watching for development, with formation chances. Not specific to Crosby, TX. Refreshed about hourly; `outlookIssued` is when NHC published the outlook, which outside May 15–November 30 can be weeks old. States a quiet basin only when both lists are empty; an empty `storms` list alone does not mean a quiet basin.
+- **Pollen & mold count** (`travel.weather_get_pollen.get`): The Houston Health Department's measured daily pollen and mold count (National Allergy Bureau scale) — tree, weed, and grass pollen plus mold spores, with the species actually counted. A real measurement, not a model; counts publish weekday mornings and apply regionally to Crosby, TX.
+- **Burn ban status** (`travel.weather_get_burn_ban.get`): Current outdoor-burning ban status for Harris County, TX (which includes Crosby) from the Texas A&M Forest Service, with a lift the Harris County Fire Marshal's Office has announced before the map shows it. Countywide only — TFS has no sub-county resolution, so this is never a Crosby-specific status.

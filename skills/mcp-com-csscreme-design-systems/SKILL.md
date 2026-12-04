@@ -1,0 +1,13 @@
+# CSS Crème
+
+Give your agent a real design system: tokens, measured WCAG contrast, and rules to follow.
+
+Hosted MCP server `https://csscreme.com/mcp`, listed in the official MCP registry as `com.csscreme/design-systems`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search design systems** (`tools.design_systems_search_themes.search`): Find a design system by describing what you are building ("dark developer tool", "calm fintech dashboard", "playful consumer app"). Returns matching themes with their DESIGN.md URL and shadcn install command. Call this first when the user has no design system defined.
+- **List all design systems** (`tools.design_systems_list_themes.get`): Browse the full catalogue of curated themes and templates. Use when the user wants to see options rather than search for one.
+- **How to wire a DESIGN.md into this tool** (`tools.design_systems_how_to_use.get`): Explains where a DESIGN.md belongs for a given coding agent (Claude Code, Cursor, v0, Codex, Lovable) so the design rules apply to every session rather than one message.
+- **Is this CSS feature safe to ship, and who ships it** (`tools.design_systems_css_feature.get`): Answers two questions about a modern CSS feature with data instead of recall. First, its Baseline status (widely available, newly available, or limited availability), the date, and which core browsers lack it, read from the open web-features dataset at build time. Second, how many of CSS Crème's curated, decoded showcase sites ship it, which ones, how many of them guard it with @supports, and the exact @supports conditions they test. Also returns a fallback note where we have one, any name the feature has shipped under before (an agent that learned the old name will otherwise write it), and th
+- **Embed code for a living 3D scene, in a brand's colours** (`tools.design_systems_get_scene_embed.get`): Returns paste-ready code for a CSS Crème Scene: an interactive 3D meadow (four seasons, dandelion clocks, or a garden of peonies, white roses, lilies, irises, hydrangeas, tulips or daffodils, at any hour) grown by code in the browser, with no models or images to load. Give it the `roles` (and optionally `colors`) from a decode_url result and the three flowers take that site's declared colours, each with its source named; or pass a `palette` of hex values. It reads no URL itself. Returns the <creme-scene> element, an iframe, a full-screen link and the licence line. Free to embed with the visibl

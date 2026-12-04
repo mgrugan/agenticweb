@@ -1,0 +1,146 @@
+{
+  "name": "com.kevwire/kevwire",
+  "title": "KEVWire",
+  "description": "Exploited vulnerabilities, critical CVEs, breaches and AI security incidents, with primary sources.",
+  "url": "https://kevwire.com/mcp",
+  "tools": [
+    {
+      "name": "search_vulnerabilities",
+      "title": "Search vulnerabilities, breaches, and advisories",
+      "description": "Search the KEVWire corpus (CISA KEV, NVD high/critical CVEs, GitHub advisories, national CERTs, security reporting, editorial records) by words, technology, kind or exploitation. Use it to answer \"is X affected\" or \"what is known about Y\"; for a known ID use get_record, and for a plain \"what is being exploited lately\" list use list_recent_exploited. Default order is \"urgent\": the last 30 days first, then known exploitation, CVSS 9+, breaches. Results are paged (see hasMore and offset) and include source URLs to cite.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Words to match, e.g. \"php rce\", a CVE ID, a product, or an event name like \"PHP2Shell\"."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "vulnerability",
+              "breach",
+              "advisory",
+              "ai-research"
+            ]
+          },
+          "known_exploited_only": {
+            "type": "boolean",
+            "description": "Only records in the CISA Known Exploited Vulnerabilities catalog."
+          },
+          "technologies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "maxItems": 50,
+            "description": "Technology labels, e.g. [\"Microsoft Windows\", \"PHP\"]. Matches any."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "urgent",
+              "newest",
+              "priority",
+              "cvss",
+              "epss"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.kevwire_search_vulnerabilities.search"
+    },
+    {
+      "name": "list_recent_exploited",
+      "title": "Recently exploited vulnerabilities",
+      "description": "Vulnerabilities with documented exploitation (CISA KEV or explicit reporting) published within the last N days, most urgent first. Use it for briefings such as \"what was exploited this week\"; to narrow by product or words, use search_vulnerabilities with known_exploited_only. Paged with offset and hasMore.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "default": 30
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.kevwire_list_recent_exploited.get"
+    },
+    {
+      "name": "list_technologies",
+      "title": "List technology labels",
+      "description": "Technology labels (vendors and products) usable in search_vulnerabilities' technologies filter, with how many records each covers, most covered first. Use it to find the exact label before filtering. Optionally filter by text.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.kevwire_list_technologies.get"
+    },
+    {
+      "name": "list_sources",
+      "title": "List data sources and their status",
+      "description": "Every source KEVWire ingests, with scope, limitations, retrieval status, last success and record counts. Use it to describe coverage honestly or to explain why something may be missing.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.kevwire_list_sources.get"
+    }
+  ]
+}

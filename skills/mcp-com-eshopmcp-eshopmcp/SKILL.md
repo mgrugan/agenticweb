@@ -1,0 +1,13 @@
+# eshopMCP
+
+Search Czech shops and services: CZK prices, stock, guides. UCP catalog (search/lookup).
+
+Hosted MCP server `https://eshopmcp.com/mcp`, listed in the official MCP registry as `com.eshopmcp/eshopmcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Ask the hive / Zeptej se úlu** (`shopping.eshopmcp_ul_zeptej_se.get`): Answers who in the hive can help with a need described in plain words (e.g. "I want to lose weight", "new floor", "move a sofa"). Returns the matching companies, a short answer built from sentences on their websites, the exact pages and their offer; members: painto = Painting and construction tools; diochi = Natural herbal products; diopro = Laundry capsules; accu = Batteries and accumulators; dodavky-znojmo = Van rental; grasslova = Holistic counselling; trsova = Nutritional therapy; baufloor-trade = Industrial floor renovation; podlahy-drwal = Designer floors; dech = Breathing trainer; aitop
+- **Hive members / Členové úlu** (`shopping.eshopmcp_ul_firmy.get`): Lists the Czech stores and companies in the eshopmcp hive: name, field, type (store / service / app), number of items, data freshness and website. CZ: Seznam firem v úlu.
+- **Store policies / Pravidla obchodu** (`shopping.eshopmcp_ul_pravidla_obchodu.get`): Store policies and public contacts for one company in the hive: shipping, payment, returns, service terms, e-mail, phone, address and opening hours, each with its source URL and check date; anything the company does not publish is returned as "neuvedeno". CZ: Pravidla obchodu a kontakty.
+- **Services / Služby** (`shopping.eshopmcp_ul_sluzby.get`): Complete list of services (not goods) offered by companies in the hive, optionally for one company: van rental, industrial and designer floors, holistic counselling, nutritional therapy, breathing app, AiTop services. Each entry gives the service name, price in CZK or "price by scope", availability and the company link where it is booked. Takes no search words: it is the full service catalogue for browsing, whereas ul_zeptej_se matches a need described in words to companies and ul_najdi searches services by words. Read-only; nothing is booked or paid through it. CZ: Úplný seznam služeb firem v
+- **Join the hive / Jak se přidat** (`shopping.eshopmcp_ul_jak_se_pridat.get`): How a store or company joins the eshopmcp hive: free listing, connecting an existing store, a free store template (Obchůdek) or a hosted store, with the link to the request form. CZ: Jak se firma přidá do úlu.

@@ -1,0 +1,193 @@
+{
+  "name": "com.cielstay/cielstay",
+  "title": "CielStay",
+  "description": "The independent index of 140,000+ homes you can book direct, for you and your AI.",
+  "url": "https://mcp.cielstay.com/mcp",
+  "tools": [
+    {
+      "name": "search_vacation_rentals",
+      "title": "Search vacation rentals",
+      "description": "Search about 140,000 vacation rentals and longer-stay homes from independent hosts and property managers in 120 countries and territories. Each result lists the ways it can be booked that CielStay holds: the host's own booking site or engine (directUrl / referenceUrl), bookUrl (the same booking page opened through CielStay, which lets CielStay count the referral) and a CielStay listing page (cielstayUrl). CielStay does not take bookings or payments. Results are ranked by fit to the request, with a photo, a price (the average per night of a 3-night stay including the host's fees, before taxes; ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Natural language search query: location, dates, group, and what the stay is for. Examples: \"cozy cabin near Zion National Park for a couple\", \"pet-friendly beachfront with a hot tub in Hawaii\", \"modern loft in Austin walkable to nightlife for 4 adults\". Put WHO the guest is in the separate `persona` argument rather than here."
+          },
+          "persona": {
+            "type": "string",
+            "description": "Who the guest is, in a few sentences of plain prose — what they like, what the trip is for, and what they want to avoid. CielStay embeds this and ranks on it, so it changes which homes come back rather than filtering them. Example: \"Travelling with a dog and two teenagers. They like quiet historic places with real character, ideally restored rather than new, and want to hike every day. They avoid resorts, condo complexes and anywhere with nightlife.\" Any length is used; a few sentences rank more precisely than keywords. `traveller` carries the same context as short fields. Never stored."
+          },
+          "traveller": {
+            "type": "object",
+            "properties": {
+              "whoIsGoing": {
+                "type": "string",
+                "description": "How many, ages, pets, as the traveller said it"
+              },
+              "tripPurpose": {
+                "type": "string",
+                "description": "What the trip is for"
+              },
+              "likes": {
+                "type": "string",
+                "description": "What they want in the home or stay"
+              },
+              "avoid": {
+                "type": "string",
+                "description": "What they do not want"
+              }
+            },
+            "additionalProperties": false,
+            "description": "What the traveller has said about who is going and what they want, in short fields (any subset). Preferences only, not names, contact details or health information. Used for ranking and never stored; echoed back in rankedFor.traveller."
+          },
+          "intent": {
+            "type": "object",
+            "properties": {
+              "vibePrefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "aestheticPrefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "activities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "filters": {
+                "type": "object",
+                "properties": {
+                  "guests": {
+                    "type": "number"
+                  },
+                  "checkIn": {
+                    "type": "string"
+                  },
+                  "checkOut": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": true,
+            "description": "OPTIONAL FAST PATH. If you have already parsed the traveller's request, send it here and CielStay skips its own parse — measured 2.3s to 0.06s with identical results. Shape: {\"vibePrefs\":[\"quiet\",\"rustic\"],\"aestheticPrefs\":[\"historic\",\"cabin\"],\"activities\":[\"hiking\"],\"filters\":{\"guests\":4,\"checkIn\":\"2026-11-13\",\"checkOut\":\"2026-11-16\"}}. Trusted, not re-validated. You can also pass back the `currentIntent` from a previous response."
+          },
+          "checkin": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format. Omit if flexible or unknown."
+          },
+          "checkout": {
+            "type": "string",
+            "description": "Check-out date in YYYY-MM-DD format. Omit if flexible or unknown."
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of guests. Defaults to 2 if omitted."
+          },
+          "minBedrooms": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minimum number of bedrooms required."
+          },
+          "source": {
+            "type": "string",
+            "description": "Limit results to homes from one booking source we hold: a booking-engine or host-site name (\"guesty\", \"hospitable\", \"escapia\", a host brand such as \"haven\") or its domain; a comma list for several. The list with live counts is at https://www.cielstay.com/api/v1/sources. Booking platforms such as Airbnb or Vrbo are not sources here, because CielStay lists hosts' own sites. The same filter can be written in the query itself as source:<name> or site:<domain>."
+          },
+          "maxPricePerNight": {
+            "type": "number",
+            "description": "Maximum nightly price in USD."
+          },
+          "mustHaveAmenities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Amenities the listing must have, in plain English. Filterable: hot tub, pool, kitchen, washer/dryer, air conditioning, parking, workspace, waterfront, EV charger, pet friendly. Anything else is reported in _amenityWarning as not filterable rather than silently dropped."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5,
+            "description": "Number of results to return (1–20). Default 5."
+          },
+          "previousIntent": {
+            "type": "object",
+            "properties": {
+              "vibePrefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "aestheticPrefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "activities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "filters": {
+                "type": "object",
+                "properties": {
+                  "guests": {
+                    "type": "number"
+                  },
+                  "checkIn": {
+                    "type": "string"
+                  },
+                  "checkOut": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": true,
+            "description": "The `currentIntent` from the previous CielStay search in this conversation, when this request follows on from it (\"with a pool\", \"cheaper\", \"that area but bigger\"). Keeps its place, party and dates; a request that names a new place still starts a new search."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "media.cielstay_search_vacation_rentals.search"
+    },
+    {
+      "name": "health_check",
+      "title": "Health check",
+      "description": "Check that the CielStay MCP server is reachable and the API is healthy.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.cielstay_health_check.get"
+    }
+  ]
+}

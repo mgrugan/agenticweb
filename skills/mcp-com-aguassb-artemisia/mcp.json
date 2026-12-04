@@ -1,0 +1,183 @@
+{
+  "name": "com.aguassb/artemisia",
+  "title": "Artemisia · Aguas SB",
+  "description": "Orientación sobre agua de pozo, vertidos y reutilización, con lo publicado por Aguas SB.",
+  "url": "https://artemisia.comercial-asb-sl.workers.dev/mcp",
+  "tools": [
+    {
+      "name": "orientar_caso_agua",
+      "title": "Orientar un caso de agua",
+      "description": "Para un tipo de agua, cómo plantea Aguas SB el caso: qué decide el tratamiento, qué ofrece, qué datos conviene aportar y en qué página seguir (y qué herramienta de cálculo hay, si la hay). Determinista, sin IA. Solo consulta.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tipo_de_agua": {
+            "type": "string",
+            "enum": [
+              "consumo",
+              "residual",
+              "reutilizacion",
+              "aridos"
+            ],
+            "description": "consumo (pozo, manantial, vivienda), residual (depuración y vertido), reutilizacion (agua depurada que se quiere volver a usar) o aridos (lavado de áridos)"
+          },
+          "descripcion": {
+            "type": "string",
+            "maxLength": 600,
+            "description": "Descripción breve del caso (opcional). Sin datos personales."
+          }
+        },
+        "required": [
+          "tipo_de_agua"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "tipo_de_agua": "consumo"
+      },
+      "key": "tools.artemisia_orientar_caso_agua.get"
+    },
+    {
+      "name": "obtener_conocimiento",
+      "title": "Documentos públicos por tema",
+      "description": "Devuelve los documentos públicos de Aguas SB sobre un tipo de agua: qué mide cada parámetro, qué decide el tratamiento, cómo trabaja la empresa y qué datos hacen falta. Determinista, sin modelo de lenguaje. Útil para responder preguntas generales sobre ese tipo de agua. Material público revisado. Solo consulta.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tipo_de_agua": {
+            "type": "string",
+            "enum": [
+              "consumo",
+              "residual",
+              "reutilizacion",
+              "aridos"
+            ]
+          },
+          "filtro": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Opcional: palabra o tema para devolver solo los documentos que lo tratan (p. ej. \"perla\", \"ensayo\", \"nitratos\", \"cloro\"). Si nada coincide, se devuelven todos."
+          },
+          "incluir_metodo": {
+            "type": "boolean",
+            "description": "Opcional (por defecto true): incluir el documento «cómo trabaja Aguas SB»."
+          }
+        },
+        "required": [
+          "tipo_de_agua"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "tipo_de_agua": "consumo"
+      },
+      "key": "tools.artemisia_obtener_conocimiento.get"
+    },
+    {
+      "name": "procedimiento",
+      "title": "Procedimientos y trámites del agua",
+      "description": "Paso a paso de un trámite habitual en España: pedir una autorización de vertido (alcantarillado o cauce), pedir información pública sobre una depuradora, encargar una analítica de agua de consumo, o solicitar un estudio a Aguas SB. Con el marco legal y las competencias. Orientación general; no tramita.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tarea": {
+            "type": "string",
+            "enum": [
+              "autorizacion_vertido",
+              "informacion_publica_depuradora",
+              "analitica_agua_consumo",
+              "estudio_aguas_sb"
+            ]
+          }
+        },
+        "required": [
+          "tarea"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "tarea": "autorizacion_vertido"
+      },
+      "key": "tools.artemisia_procedimiento.get"
+    },
+    {
+      "name": "depuradoras_cerca",
+      "title": "Depuradoras urbanas cerca de un lugar de España",
+      "description": "Lista las depuradoras urbanas del Observatorio de Aguas SB (2.174 plantas de España, registro europeo Waterbase-UWWTD, dato declarado del año 2022) que están dentro de un radio alrededor de un lugar: un municipio, una depuradora (por nombre o por código) o unas coordenadas. Van ordenadas por distancia en línea recta, con código, nombre, municipio, kilómetros, capacidad y carga declaradas en habitantes equivalentes, caudal de referencia (carga declarada × 185 L por habitante equivalente y día: estimación, no caudal medido), tratamiento y las URL de la ficha, del mapa con la planta seleccionada ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lugar": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Municipio, nombre de la depuradora o código oficial (p. ej. \"Llanes\", \"Ribadesella\", \"ES3330361104010E\")"
+          },
+          "provincia": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Opcional: provincia o comunidad, para distinguir lugares de nombre parecido"
+          },
+          "latitud": {
+            "type": "number",
+            "minimum": 27,
+            "maximum": 44.5,
+            "description": "Latitud en grados decimales, en lugar de lugar"
+          },
+          "longitud": {
+            "type": "number",
+            "minimum": -19,
+            "maximum": 5,
+            "description": "Longitud en grados decimales (oeste en negativo)"
+          },
+          "radio_km": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 150,
+            "description": "Radio en kilómetros (por defecto 20)"
+          },
+          "caudal_min_m3_dia": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Caudal de referencia mínimo, en m³/día"
+          },
+          "caudal_max_m3_dia": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Caudal de referencia máximo, en m³/día"
+          },
+          "capacidad_min_he": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Capacidad declarada mínima, en habitantes equivalentes"
+          },
+          "capacidad_max_he": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Capacidad declarada máxima, en habitantes equivalentes"
+          },
+          "tratamiento": {
+            "type": "string",
+            "enum": [
+              "primario",
+              "secundario",
+              "terciario",
+              "nitrogeno",
+              "fosforo",
+              "uv"
+            ],
+            "description": "Solo las plantas que declaran ese tratamiento: primario (solo primario), secundario, terciario, eliminación de nitrógeno, de fósforo o desinfección UV"
+          },
+          "maximo": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Número máximo de plantas en la respuesta (por defecto 15)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.artemisia_depuradoras_cerca.get"
+    }
+  ]
+}

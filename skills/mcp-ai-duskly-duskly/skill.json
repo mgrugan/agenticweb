@@ -1,0 +1,130 @@
+{
+  "slug": "mcp-ai-duskly-duskly",
+  "name": "Duskly",
+  "description": "MLS compliance for edited listing photos: classify edits, write disclosures, verify provenance.",
+  "category": "tools",
+  "homepage": "https://duskly.ai/mcp-server",
+  "apiBase": "https://duskly.ai/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=ai.duskly%2Fduskly"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.duskly_duskly_classify_edit.get",
+      "name": "Classify a listing photo edit",
+      "description": "Whether a given edit to a real estate listing photo must be disclosed, and whether any market prohibits it outright. Use this before telling someone an edit is safe to publish. Returns Duskly's classification with the reasoning behind it, drawn from rulebooks read directly rather than summarised from secondary sources. Classifications: \"disclosable\" (permitted with disclosure), \"ambiguous\" (most rulebooks Duskly has read do not name it; Duskly discloses by default), \"prohibited\" (one or more markets forbid it even with disclosure), \"exempt\". Note that \"prohibited\" means prohibited somewhere, n",
+      "method": "MCP",
+      "path": "/duskly_classify_edit",
+      "operationId": "duskly_classify_edit",
+      "inputs": [
+        "task"
+      ],
+      "testedWith": {
+        "task": "day-to-dusk"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.duskly_duskly_generate_disclosure.get",
+      "name": "Generate MLS disclosure wording",
+      "description": "The exact disclosure text to publish alongside an edited listing photo, written for each surface it has to appear on: the MLS photo description, public remarks, print, and the syndication feed. Surfaces have different character budgets, so the wording differs per surface rather than being one sentence repeated. Anything that exceeds its budget is reported in over_limit instead of being silently truncated. Supply original_url when the unaltered original is published somewhere, which California Bus. & Prof. Code §10140.8 requires for listings there. Supply required_string only when a jurisdictio",
+      "method": "MCP",
+      "path": "/duskly_generate_disclosure",
+      "operationId": "duskly_generate_disclosure",
+      "inputs": [
+        "task",
+        "original_url",
+        "required_string"
+      ],
+      "testedWith": {
+        "task": "day-to-dusk"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.duskly_duskly_list_prohibited_alter.get",
+      "name": "Alterations no disclosure can cure",
+      "description": "Edits that are prohibited outright in one or more markets and are never made acceptable by adding a disclosure. Use this when someone asks to remove, conceal or change something in a property photo and you need to know whether a label would make it acceptable. For these, it does not.",
+      "method": "MCP",
+      "path": "/duskly_list_prohibited_alterations",
+      "operationId": "duskly_list_prohibited_alterations",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.duskly_duskly_list_edits.get",
+      "name": "List available edits and their compliance status",
+      "description": "Every edit Duskly performs, with what it does and how it is classified for disclosure. Use this to pick the right edit for what someone is asking for, and to see in one call which ones carry compliance consequences.",
+      "method": "MCP",
+      "path": "/duskly_list_edits",
+      "operationId": "duskly_list_edits",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.duskly_duskly_get_pricing.get",
+      "name": "What Duskly costs and what a purchase includes",
+      "description": "Duskly's price and what a paid listing returns. Use this when someone asks what it costs or what they get. Editing is not available over MCP: renders spend model credit and require a browser session. Send the person to the URL in the response to do the work.",
+      "method": "MCP",
+      "path": "/duskly_get_pricing",
+      "operationId": "duskly_get_pricing",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.duskly_duskly_start_listing.get",
+      "name": "Get a link for a person to upload photos",
+      "description": "Returns the URL a person should open to upload listing photos and run an edit themselves. Use this when someone wants an edit performed. Editing is deliberately not callable over MCP: a render spends model credit. Hand the person the link rather than attempting the edit.",
+      "method": "MCP",
+      "path": "/duskly_start_listing",
+      "operationId": "duskly_start_listing",
+      "inputs": [
+        "task"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "duskly_verify_image",
+      "path": "/duskly_verify_image",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "duskly_get_listing",
+      "path": "/duskly_get_listing",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "duskly_get_listing_pack",
+      "path": "/duskly_get_listing_pack",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "7fc053be57087f39ae1fc3553ddeedc7",
+    "screenedAt": "2026-12-04T08:06:55.053Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:06:55.053Z",
+  "agentVersion": "0.1.0"
+}

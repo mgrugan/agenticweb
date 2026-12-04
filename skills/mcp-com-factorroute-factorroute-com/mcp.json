@@ -1,0 +1,279 @@
+{
+  "name": "com.factorroute/factorroute-com",
+  "title": "FactorRoute: invoice factoring rules, math and rates",
+  "description": "US invoice factoring: state disclosure laws, UCC, prompt pay, liens, cost math, live prime and SOFR.",
+  "url": "https://factorroute.com/mcp",
+  "tools": [
+    {
+      "name": "list_disclosure_law_states",
+      "title": "States with commercial financing disclosure laws",
+      "description": "Every US state whose commercial financing disclosure law is in effect or enacted, with dollar threshold, effective date, citation, whether it reaches factoring (accounts receivable purchase) transactions, whether an APR is required, and any provider registration. Use for \"which states regulate factoring\" or \"which states require disclosures on business loans and MCAs\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.factorroute_com_list_disclosure_law_states.get"
+    },
+    {
+      "name": "estimate_factoring_cost",
+      "title": "Factoring cost and effective annual rate",
+      "description": "Cost of factoring one invoice (or one month of invoices): cash advanced, fees, rebate, cost as a percent of the invoice and the effective annual rate on the cash actually received, next to a bank line. Same math as FactorRoute's factoring cost calculator. Fee is a flat rate per 30 days billed in blocks of increment_days (30, 15, 10 or 1 for daily proration).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_amount": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Invoice face value in dollars."
+          },
+          "fee_pct_per_30_days": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 15,
+            "description": "Discount fee, percent per 30 days (e.g. 2.5)."
+          },
+          "days_outstanding": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Days until the customer pays."
+          },
+          "advance_rate_pct": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Advance rate, percent. Default 85."
+          },
+          "increment_days": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Billing block in days. Default 30."
+          },
+          "monthly_fees": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Recurring monthly fees in dollars (service, lockbox). Default 0."
+          },
+          "bank_apr_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50,
+            "description": "Bank line APR to compare. Default 10."
+          }
+        },
+        "required": [
+          "invoice_amount",
+          "fee_pct_per_30_days",
+          "days_outstanding"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "invoice_amount": 1,
+        "fee_pct_per_30_days": 0,
+        "days_outstanding": 1
+      },
+      "key": "tools.factorroute_com_estimate_factoring_cost.get"
+    },
+    {
+      "name": "compare_mca_vs_factoring",
+      "title": "Merchant cash advance vs. factoring",
+      "description": "Estimated APR of a merchant cash advance from its funded amount, factor rate, fees and term, next to the cost of raising the same cash by factoring invoices. Same math as FactorRoute's MCA vs. factoring tool (IRR of the payment schedule, the method state disclosure rules use to estimate APR).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "funded": {
+            "type": "number",
+            "minimum": 1000,
+            "description": "MCA amount funded, dollars."
+          },
+          "factor_rate": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "Factor rate, e.g. 1.35."
+          },
+          "term_months": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 36,
+            "description": "Months to pay back."
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly"
+            ],
+            "description": "Payment frequency. Default daily."
+          },
+          "origination_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "Fees withheld, percent of funded. Default 0."
+          },
+          "factoring_fee_pct_per_30_days": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10,
+            "description": "Factoring fee to compare. Default 2.5."
+          },
+          "days_to_pay": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 120,
+            "description": "How long your customers take to pay. Default 45."
+          }
+        },
+        "required": [
+          "funded",
+          "factor_rate",
+          "term_months"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "funded": 1000,
+        "factor_rate": 1,
+        "term_months": 1
+      },
+      "key": "tools.factorroute_com_compare_mca_vs_factoring.get"
+    },
+    {
+      "name": "check_factoring_fit",
+      "title": "Does this business fit invoice factoring?",
+      "description": "A first-pass fit check, the same logic as FactorRoute's \"Do I qualify?\" tool: who pays the invoices, industry, monthly invoicing, facility size, days to pay, the situation (bank declined, MCA refinance, switching factors...) and existing liens. Returns the likely funding route (express to $500K, direct to $3MM, network placement $3MM to $25MM, specialty or outside), why, what to expect and the documents to gather.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customers": {
+            "type": "string",
+            "enum": [
+              "b2b",
+              "government",
+              "consumer",
+              "mixed"
+            ]
+          },
+          "industry": {
+            "type": "string",
+            "description": "One of: staffing-agencies, government-contractors, construction-subcontractors, manufacturers, wholesale-distribution, aerospace-defense, business-services, marine-services, oilfield-services, textile-apparel, trucking-freight, medical-insurance, other."
+          },
+          "monthly_invoicing": {
+            "type": "string",
+            "enum": [
+              "under-25k",
+              "25k-100k",
+              "100k-500k",
+              "500k-2mm",
+              "2mm-10mm",
+              "over-10mm"
+            ]
+          },
+          "facility_size": {
+            "type": "string",
+            "enum": [
+              "under-50k",
+              "50k-500k",
+              "500k-3mm",
+              "3mm-25mm",
+              "over-25mm"
+            ]
+          },
+          "days_to_pay": {
+            "type": "string",
+            "enum": [
+              "under-30",
+              "30-45",
+              "45-60",
+              "60-90",
+              "over-90"
+            ]
+          },
+          "situation": {
+            "type": "string",
+            "enum": [
+              "bank-declined",
+              "line-of-credit-called",
+              "covenant-default",
+              "mca-refinance",
+              "switch-factoring-companies",
+              "growth-outpacing-credit",
+              "seasonal-cash-flow",
+              "slow-paying-customers",
+              "startup-factoring",
+              "tax-liens",
+              "bad-credit",
+              "customer-concentration",
+              "none"
+            ]
+          },
+          "encumbrances": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "tax-liens",
+                "existing-factor",
+                "mca",
+                "sba-loan"
+              ]
+            }
+          },
+          "state": {
+            "type": "string",
+            "description": "Two-letter state code."
+          }
+        },
+        "required": [
+          "customers",
+          "facility_size"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "customers": "b2b",
+        "facility_size": "under-50k"
+      },
+      "key": "tools.factorroute_com_check_factoring_fit.get"
+    },
+    {
+      "name": "get_benchmark_rates",
+      "title": "Prime, SOFR and fed funds today",
+      "description": "Today's bank prime loan rate (Federal Reserve H.15), SOFR and 30-day average SOFR (New York Fed) and the fed funds target range, with as-of dates and sources. These price prime-plus factoring and asset-based lines; most flat factoring fees do not move with them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.factorroute_com_get_benchmark_rates.get"
+    },
+    {
+      "name": "define_factoring_term",
+      "title": "Factoring glossary",
+      "description": "Plain-English definition of an invoice factoring, AR finance, MCA, SBA, UCC, construction or government contracting term (advance rate, recourse, notification, reserve, UCC-1, assignment of claims, retainage, intercreditor...).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "description": "The term to define."
+          }
+        },
+        "required": [
+          "term"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "term": "coffee"
+      },
+      "key": "tools.factorroute_com_define_factoring_term.get"
+    }
+  ]
+}

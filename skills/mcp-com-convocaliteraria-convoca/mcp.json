@@ -1,0 +1,270 @@
+{
+  "name": "com.convocaliteraria/convoca",
+  "title": "Convoca",
+  "description": "Open literary prizes and contests in Spanish and Catalan, with winners and awarded books.",
+  "url": "https://convocaliteraria.com/mcp",
+  "tools": [
+    {
+      "name": "buscar_convocatorias",
+      "title": "Buscar convocatorias abiertas",
+      "description": "Busca convocatorias de premios y concursos literarios con el plazo abierto: por texto, género, lengua, plazo, edad de quien escribe, cuota, dotación y ámbito. Devuelve primero las que cierran antes, con su página en Convoca y sus bases. Un null no consta en la fuente. Cada convocatoria dice en por_comprobar qué filtro pasa solo porque el dato no consta (compruébalo en las bases), y fuera_por_no_constar cuenta las que un filtro dejó fuera por no tener el dato. Para verlas todas, sigue con el cursor «siguiente»; con breve, cada una en pocos campos, y ver_convocatoria la amplía.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "texto": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Palabras del título o de quien convoca, p. ej. «Sant Jordi» o «Ayuntamiento de Elche»."
+          },
+          "genero": {
+            "type": "string",
+            "enum": [
+              "poesia",
+              "novela",
+              "cuento",
+              "teatro",
+              "comic",
+              "ensayo",
+              "periodismo",
+              "traduccion",
+              "no_ficcion",
+              "obra_publicada",
+              "otro"
+            ],
+            "description": "cuento es relato y microrrelato; teatro incluye guion; ensayo incluye investigación; periodismo, artículos. Las bases que dicen «narrativa» sin más salen con cuento y con novela. La literatura para la infancia no es un género: pide para_la_infancia."
+          },
+          "para_la_infancia": {
+            "type": "boolean",
+            "description": "Solo las de literatura para niños y jóvenes (temática «infantil»). Un concurso donde escriben menores no lo es: eso se pide con edad."
+          },
+          "lengua": {
+            "type": "string",
+            "enum": [
+              "castellano",
+              "catala",
+              "galego",
+              "euskera",
+              "ingles"
+            ],
+            "description": "Lengua en la que se puede escribir la obra."
+          },
+          "edad": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 120,
+            "description": "Edad de quien escribe: quita las que piden otra edad. Las que no dicen edad se quedan."
+          },
+          "sin_cuota": {
+            "type": "boolean",
+            "description": "Quita las que piden pagar por presentarse. Las que no dicen nada de la cuota se quedan, con «cuota» en por_comprobar: casi todas las que hablan de la cuota son gratis, pero hay que mirarlo en las bases."
+          },
+          "tema_libre": {
+            "type": "boolean",
+            "description": "Quita las que acotan el tema: las que tienen un tema en palabras o una etiqueta de tema. Las que no dicen nada del tema se quedan, con «tema» en por_comprobar. «infantil» no acota: dice quién lee, no de qué trata."
+          },
+          "solo_sin_residencia": {
+            "type": "boolean",
+            "description": "Solo las que no piden residir en un sitio concreto."
+          },
+          "premio_minimo": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Dotación mínima en euros."
+          },
+          "cierra_antes_de": {
+            "type": "string",
+            "format": "date",
+            "description": "AAAA-MM-DD: solo las que cierran ese día o antes."
+          },
+          "ambito": {
+            "type": "string",
+            "enum": [
+              "España",
+              "Latinoamérica",
+              "Internacional"
+            ],
+            "description": "Ámbito del concurso según la fuente. Las que no lo dicen se quedan."
+          },
+          "incluir_por_designacion": {
+            "type": "boolean",
+            "default": false,
+            "description": "Incluir premios a los que no se presenta una misma, porque las candidaturas las proponen terceros."
+          },
+          "breve": {
+            "type": "boolean",
+            "default": false,
+            "description": "Cada convocatoria en pocos campos (id, título, cierre, dotación, enlaces y lo que queda por comprobar). ver_convocatoria da el resto."
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15,
+            "description": "Cuántas devolver como mucho (15 si no se dice)."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "El «siguiente» de la respuesta anterior, para seguir por donde iba, con los mismos filtros."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.convoca_buscar_convocatorias.get"
+    },
+    {
+      "name": "buscar_premios",
+      "title": "Buscar premios",
+      "description": "Encuentra premios literarios por nombre, quien convoca, género o lengua, tengan o no la convocatoria abierta. Devuelve su identificador (slug) para ver_premio.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "texto": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Palabras del nombre o de quien convoca."
+          },
+          "genero": {
+            "type": "string",
+            "enum": [
+              "poesia",
+              "novela",
+              "cuento",
+              "teatro",
+              "comic",
+              "ensayo",
+              "periodismo",
+              "traduccion",
+              "no_ficcion",
+              "obra_publicada",
+              "otro"
+            ],
+            "description": "Género del premio, con los valores de buscar_convocatorias: cuento es relato y microrrelato; teatro incluye guion; ensayo incluye investigación; periodismo, artículos."
+          },
+          "lengua": {
+            "type": "string",
+            "enum": [
+              "castellano",
+              "catala",
+              "galego",
+              "euskera",
+              "ingles"
+            ],
+            "description": "Lengua en la que se escriben las obras del premio."
+          },
+          "solo_abiertos": {
+            "type": "boolean",
+            "description": "Solo los que tienen la convocatoria abierta."
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15,
+            "description": "Cuántos devolver como mucho (15 si no se dice)."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "El «siguiente» de la respuesta anterior, para seguir por donde iba, con los mismos filtros."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.convoca_buscar_premios.get"
+    },
+    {
+      "name": "palmares",
+      "title": "Palmarés",
+      "description": "Quién ganó los premios literarios que sigue Convoca: año, obra, autoría y libro publicado, con la fuente donde se anunció el fallo. Solo fallos validados a mano o con dos fuentes. Filtra por premio, autoría, obra o año.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "premio": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Nombre o slug del premio."
+          },
+          "autor": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Nombre de quien ganó, entero o en parte; no cuentan los acentos ni las mayúsculas."
+          },
+          "obra": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Título de la obra premiada o de su libro, entero o en parte; no cuentan los acentos ni las mayúsculas."
+          },
+          "anyo": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2100,
+            "description": "Año del premio."
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Cuántos fallos devolver como mucho (20 si no se dice)."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "El «siguiente» de la respuesta anterior, para seguir por donde iba, con los mismos filtros."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.convoca_palmares.get"
+    },
+    {
+      "name": "libros_premiados",
+      "title": "Libros premiados",
+      "description": "Libros publicados que han ganado un premio literario, del más reciente al más antiguo, con editorial, ISBN, fecha y su ficha en Convoca. Filtra por texto (título, autoría o premio), lengua del libro y año.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "texto": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Palabras del título del libro, de la obra premiada, de quien la escribió o del nombre del premio."
+          },
+          "lengua": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Lengua del libro, en palabras: «catalán», «castellano», «gallego»…"
+          },
+          "desde_anyo": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2100,
+            "description": "Solo premios de ese año en adelante."
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Cuántos devolver como mucho (20 si no se dice)."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "El «siguiente» de la respuesta anterior, para seguir por donde iba, con los mismos filtros."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.convoca_libros_premiados.get"
+    }
+  ]
+}

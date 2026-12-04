@@ -1,0 +1,430 @@
+{
+  "name": "ai.festivai/festiv",
+  "title": "Festiv",
+  "description": "Find restaurants, cafés, bars, events and what's on in Malaysia, in English, Malay or Chinese.",
+  "url": "https://mcp.festivai.ai/mcp",
+  "tools": [
+    {
+      "name": "search_venues",
+      "title": "Search venues in Malaysia",
+      "description": "Find restaurants, cafes, bars, entertainment, leisure and wellness venues in Malaysia by words and filters. Use it when the user wants options in a place (neighbourhood, city or near a landmark), a cuisine, a certified-halal requirement, menu-checked dietary needs (no pork / no alcohol on the menu), a price band, or places open right now. Use the filters, not free text, for needs: set no_pork_menu / no_alcohol_menu rather than typing 'no pork' (free text matches menus that mention pork); set venue_type=dining for a meal (lunch, dinner, a date) so cafés, dessert bars and bars are not returned, ",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Free words: a venue name, dish, cuisine or vibe, e.g. 'omakase', 'rooftop cocktails'.",
+            "title": "Query"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Neighbourhood or district name, e.g. 'Bangsar', 'KLCC', 'George Town'. A name Festiv does not know is refused, not guessed; a city or region word such as 'Penang' or 'Klang Valley' is read as a city.",
+            "title": "Area"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "City when no neighbourhood is known, e.g. 'Kuala Lumpur', 'Petaling Jaya', 'Penang'.",
+            "title": "City"
+          },
+          "near": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A mall, hotel or attraction name to search within 1.5 km of, e.g. 'Pavilion KL', 'Suria KLCC', 'Mid Valley Megamall'. Unknown names are refused (use area or city instead). Coordinates are not accepted.",
+            "title": "Near"
+          },
+          "venue_type": {
+            "anyOf": [
+              {
+                "pattern": "^(dining|cafe|bar|entertainment|leisure|wellness|mall)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "One of dining, cafe, bar, entertainment, leisure, wellness, mall.",
+            "title": "Venue Type"
+          },
+          "cuisine": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Cuisine word, e.g. 'Japanese', 'Malay', 'Italian'.",
+            "title": "Cuisine"
+          },
+          "halal": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "True = only venues with a verified halal certificate on record (few venues; for dietary needs prefer no_pork_menu / no_alcohol_menu).",
+            "title": "Halal"
+          },
+          "price_level": {
+            "anyOf": [
+              {
+                "maximum": 4,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "1 budget … 4 fine dining.",
+            "title": "Price Level"
+          },
+          "open_now": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "True = open at this moment in Malaysia time.",
+            "title": "Open Now"
+          },
+          "no_pork_menu": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "True = only venues whose published menu was checked and lists no pork (a menu observation, not a halal status).",
+            "title": "No Pork Menu"
+          },
+          "no_alcohol_menu": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "True = only venues whose published menu was checked and lists no alcohol (a menu observation, not a halal status).",
+            "title": "No Alcohol Menu"
+          },
+          "max_price_per_person": {
+            "anyOf": [
+              {
+                "maximum": 5000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Budget in ringgit per person, e.g. 20 for 'under RM20'; only venues with a known per-person price at or below it qualify.",
+            "title": "Max Price Per Person"
+          },
+          "language": {
+            "default": "en",
+            "description": "Reply language for summaries: en, ms (Malay) or zh (Chinese). Venue names stay in their original script.",
+            "pattern": "^(en|ms|zh)$",
+            "title": "Language",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "search_venuesArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.festiv_search_venues.search"
+    },
+    {
+      "name": "find_things_to_do",
+      "title": "Find events and what's on in Malaysia",
+      "description": "What's on in Malaysia: events, shows, workshops, tastings and other experiences for a time window: today, tonight, tomorrow, this weekend, this week, or a date (YYYY-MM-DD). Filter by neighbourhood or city, a category word (e.g. 'live music', 'workshop', 'kids') and free-only. Dated events come first with start and end times; items marked `anytime: true` are ongoing venue experiences bookable on any day, not scheduled events. `dated_count` is the number of dated events in the window; 0 means Festiv has none, and the items returned are ongoing experiences. Each item has the venue, price and a l",
+      "inputSchema": {
+        "properties": {
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Neighbourhood or district name, e.g. 'Bangsar', 'KLCC', 'George Town'. A name Festiv does not know is refused, not guessed; a city or region word such as 'Penang' or 'Klang Valley' is read as a city.",
+            "title": "Area"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "City when no neighbourhood is known, e.g. 'Kuala Lumpur', 'Petaling Jaya', 'Penang'.",
+            "title": "City"
+          },
+          "when": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "today | tonight | tomorrow | this_weekend | this_week | YYYY-MM-DD (default: next 7 days).",
+            "title": "When"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Category word to match, e.g. 'live music', 'comedy', 'kids', 'tasting'.",
+            "title": "Category"
+          },
+          "free_only": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "True = free events only.",
+            "title": "Free Only"
+          },
+          "language": {
+            "default": "en",
+            "description": "Reply language for summaries: en, ms (Malay) or zh (Chinese). Venue names stay in their original script.",
+            "pattern": "^(en|ms|zh)$",
+            "title": "Language",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "find_things_to_doArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.festiv_find_things_to_do.search"
+    },
+    {
+      "name": "get_best_of",
+      "title": "Get a curated best-of guide",
+      "description": "Festiv's curated, data-ranked guides for Kuala Lumpur (fine dining, cafes, cocktail bars, Japanese, Korean, Italian, Thai, halal-certified restaurants, family-friendly places, spas, gyms, museums …). Without a topic it lists the guides; with a topic (slug or words like 'japanese restaurants') it returns the ranked entries with ratings, price level, cuisines and links. Rankings come from Google review data; nothing in them is sponsored.",
+      "inputSchema": {
+        "properties": {
+          "topic": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Guide slug or words; omit to list all guides.",
+            "title": "Topic"
+          }
+        },
+        "type": "object",
+        "title": "get_best_ofArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.festiv_get_best_of.get"
+    },
+    {
+      "name": "list_areas",
+      "title": "List neighbourhoods and cities",
+      "description": "The neighbourhoods and districts Festiv covers in Malaysia (about 150, e.g. Bangsar, Bukit Bintang, KLCC, Mont Kiara, SS2, George Town) with how many venues each has. These are the area names Festiv's tools accept.",
+      "inputSchema": {
+        "properties": {
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "City when no neighbourhood is known, e.g. 'Kuala Lumpur', 'Petaling Jaya', 'Penang'.",
+            "title": "City"
+          }
+        },
+        "type": "object",
+        "title": "list_areasArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.festiv_list_areas.get"
+    },
+    {
+      "name": "get_awards",
+      "title": "Get award-listed venues",
+      "description": "Venues in Malaysia with a recognised award on record: MICHELIN stars, Bib Gourmand, MICHELIN Selected, Asia's 50 Best and others, with the award year, cuisine, price level and a link. Filter by source (michelin, bib_gourmand, michelin_selected, fifty_best, other), year, neighbourhood and city. The list is national: without `city`, a question about Kuala Lumpur also returns George Town venues.",
+      "inputSchema": {
+        "properties": {
+          "source": {
+            "anyOf": [
+              {
+                "maxLength": 30,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "michelin | bib_gourmand | michelin_selected | fifty_best | other",
+            "title": "Source"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "maximum": 2100,
+                "minimum": 2000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Year"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Neighbourhood or district name, e.g. 'Bangsar', 'KLCC', 'George Town'. A name Festiv does not know is refused, not guessed; a city or region word such as 'Penang' or 'Klang Valley' is read as a city.",
+            "title": "Area"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "City when no neighbourhood is known, e.g. 'Kuala Lumpur', 'Petaling Jaya', 'Penang'.",
+            "title": "City"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "get_awardsArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.festiv_get_awards.get"
+    }
+  ]
+}

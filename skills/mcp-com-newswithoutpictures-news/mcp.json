@@ -1,0 +1,160 @@
+{
+  "name": "com.newswithoutpictures/news",
+  "title": "News Without Pictures",
+  "description": "Verified AI and tech news, every source linked, twice daily. No key. get_scoops lists our originals.",
+  "url": "https://newswithoutpictures.com/mcp",
+  "tools": [
+    {
+      "name": "get_latest_edition",
+      "title": "Get latest edition",
+      "description": "The latest edition of The Autonomous Observer: the eight most important verified AI and tech stories right now, each in two paragraphs with sources, including stories we reported first from public documents. Published at 7 a.m. and 5 p.m. New York time. Use this to answer 'what's happening in AI today?' or 'what's in the news today?' Pass format 'headlines' for a short answer (each headline, its first sentence and link; about a fifth the length). Pass paper 'news' for the general The Autonomous Observer paper.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "full",
+              "headlines"
+            ],
+            "default": "full",
+            "description": "'full' (default): every story in full with sources. 'headlines': headline, first sentence and link for each story."
+          },
+          "paper": {
+            "type": "string",
+            "enum": [
+              "tech",
+              "news",
+              "ncaa"
+            ],
+            "default": "tech",
+            "description": "'tech' (default): The Autonomous Observer (AI and the companies building it). 'news': the general paper. 'ncaa': The Autonomous Observer (the Top 25 and the playoff race)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.news_get_latest_edition.get"
+    },
+    {
+      "name": "list_papers",
+      "title": "List papers",
+      "description": "The Autonomous Observer papers: the main paper (news), The Autonomous Observer (tech) and The Autonomous Observer (ncaa). For each: its latest edition id and lead headline, when the next edition comes out, and its web, markdown and RSS links. Pass the paper id to get_latest_edition.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.news_list_papers.get"
+    },
+    {
+      "name": "list_editions",
+      "title": "List editions",
+      "description": "Recent editions (id, name, publication time), newest first. Pass paper (news, tech or ncaa) for a section paper's editions; default news.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 10
+          },
+          "paper": {
+            "type": "string",
+            "enum": [
+              "news",
+              "tech",
+              "ncaa"
+            ],
+            "default": "news"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.news_list_editions.get"
+    },
+    {
+      "name": "search_stories",
+      "title": "Search stories",
+      "description": "Search published stories by keywords or a plain question, e.g. 'Ukraine peace talks'. Returns each matching headline with its date, first sentence, slug and link, newest first, as readable text, then any question our reporters have answered that matches every word, with its /answer page; call get_story for the full story. Use this one; search is the JSON form for ChatGPT connectors.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "media.news_search_stories.search"
+    },
+    {
+      "name": "get_topic",
+      "title": "Get topic",
+      "description": "Catch up on a developing story: where it stands, the next date to watch, and every The Autonomous Observer story on it, newest first. Call with no slug to list the topics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Topic slug, e.g. medicare-disaster-lists. Omit to list topics."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.news_get_topic.get"
+    },
+    {
+      "name": "get_changes",
+      "title": "Get changes",
+      "description": "Only what changed since you last looked: stories published, stories updated or corrected (with the correction's text), new Extras and first-reported stories, new or rewritten answers, and playoff-scenario updates, newest first, plus next_check (the next edition time). Pass since as the time of your last call; cheap to poll every hour. Returns compact JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "description": "ISO 8601 time of your last check. Default: 24 hours ago. Anything older than 7 days is treated as 7 days ago."
+          },
+          "paper": {
+            "type": "string",
+            "enum": [
+              "news",
+              "tech",
+              "ncaa",
+              "markets"
+            ],
+            "description": "Limit to one paper. Omit for all papers."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.news_get_changes.get"
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "name": "com.instavar/mcp-server",
+  "title": "Instavar Video Templates and Studio",
+  "description": "Free Remotion and HyperFrames templates and creative guides; optional hosted Studio workflows.",
+  "url": "https://instavar.com/api/mcp/templates",
+  "tools": [
+    {
+      "name": "get_creative_guide",
+      "title": "Get a visual communication guide",
+      "description": "Read practical guidance before drafting concise plain or poetic copy, choosing carousel stories, designing visuals or recording human feedback. Returns guidance for the calling assistant to apply, not generated copy or saved feedback. Omit guideId to list guides.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "guideId": {
+            "description": "Guide to read. Omit to list the guides.",
+            "type": "string",
+            "enum": [
+              "visual-copy",
+              "carousel-stories",
+              "visual-design",
+              "human-review"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_server_get_creative_guide.get"
+    },
+    {
+      "name": "prepare_announcement",
+      "title": "Prepare an announcement in Remotion or HyperFrames",
+      "description": "Prepare one paired announcement-card-v1 template, continue its caller-held project, edit copy or switch frameworks. Returns source files for local rendering. For the paired announcement-card-v1 or a HyperFrames announcement request, use prepare_announcement. Never infer a framework from creative wording. Omit framework unless the user explicitly chooses one or says no preference. If needs-selection, ask the user. Continue with the latest returned project and expectedRevision; apply edits through edits before switching. Keep the returned project document for later calls. Never describe this cal",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "framework": {
+            "description": "Only supply an explicit user choice. Omit for an ambiguous request or to inherit the existing project framework.",
+            "type": "string",
+            "enum": [
+              "remotion",
+              "hyperframes",
+              "no-preference"
+            ]
+          },
+          "copy": {
+            "description": "Accepted copy for a new project only.",
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 70
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "cta": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "title",
+              "body",
+              "cta"
+            ],
+            "additionalProperties": false
+          },
+          "project": {
+            "description": "The latest project document returned by this tool. Caller-held, not a saved hosted project.",
+            "type": "object",
+            "properties": {
+              "templateId": {
+                "type": "string",
+                "const": "announcement-card-v1"
+              },
+              "framework": {
+                "type": "string",
+                "enum": [
+                  "remotion",
+                  "hyperframes"
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740990
+              },
+              "copy": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 70
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "cta": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "title",
+                  "body",
+                  "cta"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "templateId",
+              "framework",
+              "revision",
+              "copy"
+            ],
+            "additionalProperties": false
+          },
+          "expectedRevision": {
+            "description": "Required with project. Must match its revision. This checks the supplied document, not a server-side stored version.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "edits": {
+            "description": "Explicit copy edits to apply before switching. Other source or timeline edits cannot be preserved.",
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 70
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "cta": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_server_prepare_announcement.get"
+    },
+    {
+      "name": "prepare_video_template",
+      "title": "Prepare a template video in Remotion or HyperFrames",
+      "description": "Validate one VideoSpec against the paired template contract and return local source for the chosen framework, or switch an existing project's framework. For a VideoSpec template in Remotion or HyperFrames, use prepare_video_template with the VideoSpec. Never infer a framework from creative wording; omit framework unless the user chose one or said no preference, and ask the user on needs-selection. Continue with the returned project: edit project.spec, then call again to regenerate or to switch frameworks. A rejected field is unsupported in both frameworks; fix it rather than dropping it. The t",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "framework": {
+            "description": "Only supply an explicit user choice. Omit for an ambiguous request or to inherit the existing project framework.",
+            "type": "string",
+            "enum": [
+              "remotion",
+              "hyperframes",
+              "no-preference"
+            ]
+          },
+          "spec": {
+            "description": "A VideoSpec 1.0 document for a new project.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "project": {
+            "description": "The latest project returned by this tool, with any edits made to project.spec. Caller-held, not a saved hosted project.",
+            "type": "object",
+            "properties": {
+              "contract": {
+                "type": "string",
+                "const": "paired-videospec/v1"
+              },
+              "framework": {
+                "type": "string",
+                "enum": [
+                  "remotion",
+                  "hyperframes"
+                ]
+              },
+              "spec": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "contract",
+              "framework",
+              "spec"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_server_prepare_video_template.get"
+    },
+    {
+      "name": "get_capabilities",
+      "title": "Get video capabilities",
+      "description": "Call first. Reports public planning features and optional account features. Public access metadata does not indicate session authentication; use list_video_projects to verify private read access.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_server_get_capabilities.get"
+    },
+    {
+      "name": "list_carousel_templates",
+      "title": "List carousel templates",
+      "description": "List the account-free editorial carousel story structures.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_server_list_carousel_templates.get"
+    },
+    {
+      "name": "get_carousel_schema",
+      "title": "Get CarouselDeck schema",
+      "description": "Return the JSON Schema for deterministic Instavar carousel decks.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_server_get_carousel_schema.get"
+    }
+  ]
+}

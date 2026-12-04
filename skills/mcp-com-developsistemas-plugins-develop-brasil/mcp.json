@@ -1,0 +1,89 @@
+{
+  "name": "com.developsistemas.plugins/develop-brasil",
+  "title": "Develop Brasil",
+  "description": "Brazilian business tools: CNPJ, CEP, NCM, NFS-e, Simples, MEI, CLT payroll, IBS/CBS tax reform.",
+  "url": "https://plugins.developsistemas.com/brasil/mcp",
+  "tools": [
+    {
+      "name": "qual_nota_emitir",
+      "title": "Preciso emitir nota? Qual?",
+      "description": "Use quando a pessoa pergunta se precisa emitir nota fiscal, qual nota (NFS-e de serviço, NF-e ou NFC-e de produto, nota avulsa), onde emitir, se precisa de certificado digital, o que muda para o MEI em 2027 (\"MEI vai ser obrigado a emitir nota em 2027?\", \"MEI precisa dar nota para pessoa física?\", \"ME do Simples pode usar o sistema da prefeitura?\") ou qual o prazo para cancelar. Responde pela regra oficial (Lei Complementar 123, resoluções do Comitê Gestor do Simples, inclusive a CGSN 195/2026, e normas da NFS-e Nacional), conforme o tipo de empresa, o que vende, para quem e a data. Não emite ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tipo_empresa": {
+            "type": "string",
+            "enum": [
+              "mei",
+              "simples",
+              "fora_do_simples",
+              "sem_cnpj"
+            ],
+            "description": "mei; simples (ME ou EPP do Simples Nacional); fora_do_simples (lucro presumido ou real); sem_cnpj (autônomo pessoa física)."
+          },
+          "vende": {
+            "type": "string",
+            "enum": [
+              "servico",
+              "produto",
+              "os_dois"
+            ],
+            "description": "O que a empresa vende."
+          },
+          "cliente": {
+            "type": "string",
+            "enum": [
+              "pessoa_fisica",
+              "empresa",
+              "os_dois"
+            ],
+            "description": "Para quem vende (padrão: os dois)."
+          },
+          "data": {
+            "type": "string",
+            "description": "Data da venda ou do serviço, dd/mm/aaaa (padrão: hoje). Use 01/01/2027 ou depois para a regra de 2027."
+          },
+          "cidade": {
+            "type": "string",
+            "description": "Cidade (opcional): diz se ela usa o Emissor Nacional ou sistema próprio."
+          },
+          "uf": {
+            "type": "string",
+            "description": "Sigla do estado."
+          }
+        },
+        "required": [
+          "tipo_empresa",
+          "vende"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "tipo_empresa": "mei",
+        "vende": "servico"
+      },
+      "key": "tools.develop_brasil_qual_nota_emitir.get"
+    },
+    {
+      "name": "emissor_nfse_situacao",
+      "title": "Emissor da NFS-e: está no ar? Minha cidade usa?",
+      "description": "Use quando a pessoa pergunta se o Emissor Nacional da NFS-e (nota fiscal de serviço) está fora do ar, lento ou com problema agora, ou se a cidade dela já emite pelo sistema nacional ou ainda pelo da prefeitura (\"o emissor nacional caiu?\", \"minha cidade usa a nota nacional?\", \"onde o MEI de Campinas emite nota?\"). Testa na hora o site do emissor, a consulta pública e a API, mostra paradas avisadas pelo governo e lê a lista oficial de municípios aderentes. Não emite nota.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cidade": {
+            "type": "string",
+            "description": "Cidade (opcional), ex.: \"Mogi das Cruzes\"."
+          },
+          "uf": {
+            "type": "string",
+            "description": "Sigla do estado (ajuda quando há cidades com o mesmo nome)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.develop_brasil_emissor_nfse_situacao.get"
+    }
+  ]
+}

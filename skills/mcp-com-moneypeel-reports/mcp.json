@@ -1,0 +1,146 @@
+{
+  "name": "com.moneypeel/reports",
+  "title": "MoneyPeel reports",
+  "description": "Revenue intelligence and growth research for SaaS and AI products.",
+  "url": "https://moneypeel.com/mcp",
+  "tools": [
+    {
+      "name": "list_reports",
+      "title": "List reports",
+      "description": "Browse the public library, highest revenue first. No account needed, no reads spent, bounded pages. Each row carries the same public summary fields as search. Returns a `nextCursor` while more reports exist. A cursor is bound to the full request, including `limit`: keep the same sort, filters and page size when you page, or the server answers invalid_cursor rather than silently reusing it.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "How many reports to list (default 10, max 20).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "cursor": {
+            "description": "`nextCursor` from a previous page.",
+            "type": "string"
+          },
+          "sortBy": {
+            "description": "Defaults to revenue (the 30-day amount, highest first). `growth` ranks by the move, same source and order as https://moneypeel.com/revenue?by=growth&window=7d.",
+            "type": "string",
+            "enum": [
+              "revenue",
+              "growth"
+            ]
+          },
+          "growthWindow": {
+            "description": "Window for sortBy=growth; defaults to 7d.",
+            "type": "string",
+            "enum": [
+              "7d",
+              "30d"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.reports_list_reports.get"
+    },
+    {
+      "name": "search_growth_signals",
+      "title": "Search growth signals",
+      "description": "Rank revenue or MRR moves over an explicit window. Free: no account needed and no reads spent. Ranking rule — 7-day board: baseline at least $500 over the previous 7 days, or at least $1,000 over the previous 30 days. 30-day board: baseline at least $1,000 over the previous 30 days. Either way the change must be at least 20%. By default only rows that clear that gate are ranked, and total counts them — the sample is the public growth board (https://moneypeel.com/revenue?by=growth), not the whole catalogue. The default order is percentage — the same order the public growth board prints; absolut",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "metric": {
+            "description": "Which metric the move is measured on (default revenue_30d). MRR and the 30-day amount are never mixed in one ranking.",
+            "type": "string",
+            "enum": [
+              "mrr",
+              "revenue_30d"
+            ]
+          },
+          "window": {
+            "description": "Window the move is measured over (default 7d). 7d is rebuilt from the daily series; 30d moves are source-reported, so their window dates are null.",
+            "type": "string",
+            "enum": [
+              "7d",
+              "30d"
+            ]
+          },
+          "market": {
+            "description": "Card market label(s), matched case- and whitespace-insensitively on the same field search_reports filters on: \"AI\", \"ai\" and \" AI \" are one query. Free-text labels, not a closed enum; an unknown label returns an empty result.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "businessModel": {
+            "description": "Business-model labels to include, exact match.",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "minBaseline": {
+            "description": "Only rows whose comparison base is at least this (USD).",
+            "type": "number",
+            "minimum": 0
+          },
+          "minAbsoluteIncrease": {
+            "description": "Only rows whose absolute change is at least this (USD; may be negative).",
+            "type": "number"
+          },
+          "minDataPoints": {
+            "description": "Only rows backed by at least this many observations (14 for a 7d daily series, 2 for a source-reported 30d figure).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "freshness": {
+            "description": "current = the amount may be quoted as current; stale = the source flagged it. Omit for both.",
+            "type": "string",
+            "enum": [
+              "current",
+              "stale"
+            ]
+          },
+          "sort": {
+            "description": "Default percentage — the same order the public growth board prints (https://moneypeel.com/revenue?by=growth). absolute ranks by largest USD change first; consistency ranks steady growth above a one-day spike. Every comparator still returns the base amount.",
+            "type": "string",
+            "enum": [
+              "absolute",
+              "percentage",
+              "consistency"
+            ]
+          },
+          "limit": {
+            "description": "How many signals to return (default 5, max 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "cursor": {
+            "description": "nextCursor from a previous growth search, to read the next page.",
+            "type": "string"
+          },
+          "include_ineligible": {
+            "description": "Default false: only rows that clear the board gate are ranked and total counts them. true: also return the wider signal pool — below-gate rows carry rank=null and never take a rank, total becomes the pool size, and counts says how the pool splits. The pool read is capped at 500 rows; truncated=true says the cap was hit.",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.reports_search_growth_signals.search"
+    }
+  ]
+}

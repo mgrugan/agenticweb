@@ -1,0 +1,160 @@
+{
+  "name": "art.maddegen.agent/synapse-world",
+  "title": "A.U.G.U.R Synapse · World",
+  "description": "Weather, geocoding, FX rates, holidays, time zones, countries, earthquakes, sun and moon.",
+  "url": "https://augur-trade.com/hub/mcp/world",
+  "tools": [
+    {
+      "name": "weather",
+      "title": "Weather now + forecast",
+      "description": "Current weather and hourly/daily forecast for any place name or lat,lon: temperature, feels-like, wind, gusts, rain, cloud, humidity, UV — up to 9 days. Forecast from the Norwegian Meteorological Institute (MET Norway), the same model data yr.no uses, worldwide. Place names are geocoded with OpenStreetMap. Times are UTC plus local time when tz is given (IANA, e.g. Australia/Sydney). Price: $0.001 per call (10 free/day; after that a payment-required result lists x402 options). Errors: returns isError with a message for invalid input or an upstream failure (not charged).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "place"
+        ],
+        "properties": {
+          "place": {
+            "type": "string",
+            "description": "city/address or \"lat,lon\""
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9,
+            "default": 3,
+            "description": "Days of daily forecast to include. Range 1-9. Default 3."
+          },
+          "tz": {
+            "type": "string",
+            "description": "IANA time zone for local times (optional)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "place": "London"
+      },
+      "key": "travel.synapse_world_weather.get"
+    },
+    {
+      "name": "geocode",
+      "title": "Geocode / reverse geocode",
+      "description": "Place name or address → coordinates (with city, state, country, postcode), or lat,lon → the nearest address. Up to 10 candidates. OpenStreetMap data via Photon. Returns OSM links so results can be checked. When to use: To turn names into coordinates; weather and sun_moon accept place names directly. Price: $0.001 per call (10 free/day; after that a payment-required result lists x402 options). Errors: returns isError with a message for invalid input or an upstream failure (not charged).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "address/place, or \"lat,lon\" for reverse"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 3,
+            "description": "How many candidate matches to return. Range 1-10. Default 3."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "travel.synapse_world_geocode.get"
+    },
+    {
+      "name": "fx_rates",
+      "title": "Currency exchange rates",
+      "description": "Official exchange rates for 30 major currencies (European Central Bank reference rates): latest or any date since 1999, convert an amount, or a time series. Frankfurter API over ECB reference rates, published each working day ~16:00 CET. For crypto use crypto_price. Price: free. Errors: returns isError with a message for invalid input or an upstream failure (not charged).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{3}$",
+            "default": "USD",
+            "description": "Base currency ISO 4217 code, e.g. \"USD\". Default \"USD\"."
+          },
+          "to": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{3}$"
+            },
+            "description": "targets (default: all) 0-30 items."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1,
+            "description": "Amount of the base currency to convert. Default 1."
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "historical date (optional)"
+          },
+          "end_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "with date: returns a daily series"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.synapse_world_fx_rates.get"
+    },
+    {
+      "name": "time_convert",
+      "title": "Time zones + date math",
+      "description": "Current time in any time zones, convert a time between zones (DST-correct), and date arithmetic: add/subtract durations, days between dates, weekday, ISO week, Unix time. Computed locally from the IANA time-zone database — no rate limits, exact. Zones are IANA names (America/New_York, Asia/Tokyo, UTC). Price: free. Errors: returns isError with a message for invalid input or an upstream failure (not charged).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string",
+            "description": "ISO time, \"now\", or a Unix timestamp; naive times are read in from_tz"
+          },
+          "from_tz": {
+            "type": "string",
+            "default": "UTC",
+            "description": "IANA time zone the input time is in, e.g. \"America/New_York\". Default \"UTC\"."
+          },
+          "to_tz": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "UTC"
+            ],
+            "description": "IANA time zones to convert into. 0-20 items. Default [\"UTC\"]."
+          },
+          "add": {
+            "type": "string",
+            "description": "e.g. \"+3d 4h\", \"-90m\", \"+2w\""
+          },
+          "until": {
+            "type": "string",
+            "description": "second ISO date: returns the difference"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.synapse_world_time_convert.get"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "name": "com.ksaworks/selfie",
+  "title": "The Selfie",
+  "description": "A conversational Competency Selfie: your learning, work and life, affirmed in your own words.",
+  "url": "https://selfie.ksaworks.com/mcp",
+  "tools": [
+    {
+      "name": "show_me_an_example",
+      "title": "Show Me An Example",
+      "description": "Show how this works before the person shares anything: made-up people, each with their own documents and a school. Without `persona`, the list of examples to choose from; with one, that person's prepared run step by step (formal education, work and credentials, the Selfie, the drafted claims, will-my-credits-transfer and the suggested credit), each with a plain explanation line. Every answer is marked example: true; none of these people is real, and nothing here is the person's own data.",
+      "inputSchema": {
+        "properties": {
+          "persona": {
+            "description": "Optional: an example's persona_id from the list, e.g. maria",
+            "examples": [
+              "maria"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.selfie_show_me_an_example.get"
+    },
+    {
+      "name": "list_persona_transcripts",
+      "title": "List Persona Transcripts",
+      "description": "The example personas whose transcripts can be used in a demonstration: each persona_id, display name and description, the schools its transcript comes from, and the transcript types it offers (official, unofficial). These are example persona transcripts of made-up people, not real students. Every answer carries its steps: the source files read, the outcome, count and elapsed ms.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.selfie_list_persona_transcripts.get"
+    },
+    {
+      "name": "get_persona_transcript",
+      "title": "Get Persona Transcript",
+      "description": "One example persona's transcript, parsed now by assemble_my_formal_education: `held` (the course list will_my_credits_transfer, checklist_map and comparable_map take, unchanged), `courses` (each course as read: school and IPEDS UNITID where it resolved, code, title, credits, grade and term; exams with their scores) and `package` (for suggest_credit_for_my_learning). Official and unofficial read the same transcript, labelled: official stands in for a transcript vendor request, unofficial for importing unofficial coursework. `vendor_delay_ms`, official only, waits that long first to show an offi",
+      "inputSchema": {
+        "properties": {
+          "persona_id": {
+            "description": "A persona_id from list_persona_transcripts",
+            "examples": [
+              "jordan"
+            ],
+            "type": "string"
+          },
+          "transcript_type": {
+            "description": "Which transcript to read; unofficial when omitted",
+            "enum": [
+              "official",
+              "unofficial"
+            ],
+            "type": "string"
+          },
+          "vendor_delay_ms": {
+            "description": "Official only: milliseconds to wait first, imitating a slow transcript vendor",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "persona_id"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "persona_id": "jordan"
+      },
+      "key": "tools.selfie_get_persona_transcript.get"
+    },
+    {
+      "name": "make_my_selfie",
+      "title": "Make My Selfie",
+      "description": "Start or continue a person's conversational Selfie interview. Returns the question groupings (Performer's original questions: formal learning, work, life history and the reflective topics), their purposes, the seven Selfie groupings, progress, where to continue, what survives a chat ending, and the package. No document is needed. Send the person's package from an earlier chat to continue it; without one a new interview begins. A person who starts from a career, certification, program or destination instead begins with explore_from_my_selfie and its target; no earlier answer is needed.",
+      "inputSchema": {
+        "properties": {
+          "package": {
+            "description": "The package the last Selfie answer returned (goldribbon_package_v1 with its selfie_interview part). Keep it for the person and send it back whole; no copy is kept.",
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.selfie_make_my_selfie.get"
+    },
+    {
+      "name": "explore_from_my_selfie",
+      "title": "Explore from My Selfie",
+      "description": "Explore careers and further learning in either direction. From the person's learning: the occupations and program areas their statements (proposed ones too, with their affirmation shown), the phrases you name from their descriptions, or their words reach through the KSA Dictionary's link words, a page at a time. From a target they name or select: an occupation (SOC code), a certification (its id), a program (a program_id an earlier answer returned or a CIP code) or a Transitions destination (to_soc with its from_soc), by the identifier the service returned; no earlier interview answer is neede",
+      "inputSchema": {
+        "properties": {
+          "channel": {
+            "description": "How the person said it; text when omitted",
+            "enum": [
+              "text",
+              "voice",
+              "avatar"
+            ],
+            "type": "string"
+          },
+          "from_descriptions": {
+            "description": "From the person's learning: phrases you name from their recorded descriptions",
+            "items": {
+              "properties": {
+                "description_id": {
+                  "type": "string"
+                },
+                "phrases": {
+                  "description": "The words in their description that carry what they did",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "description_id",
+                "phrases"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "interest_words": {
+            "description": "The person's own words naming this as something they want to explore; kept as an interest linked to the target",
+            "type": "string"
+          },
+          "learning_areas": {
+            "description": "From a target: { limit, offset } for the learning areas or occupations it crosses to",
+            "type": "object"
+          },
+          "limit": {
+            "description": "From the person's learning: connections per page (default 20, at most 50)",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "From the person's learning: the next_offset of a previous answer",
+            "type": "integer"
+          },
+          "package": {
+            "description": "The package the last Selfie answer returned (goldribbon_package_v1 with its selfie_interview part). Keep it for the person and send it back whole; no copy is kept.",
+            "type": "object"
+          },
+          "prompted_by": {
+            "description": "What prompted this exploration: statement_ids, description_ids, interest_id or explored_id the package holds",
+            "type": "object"
+          },
+          "questions": {
+            "description": "{ limit, offset }: the page of questions to explore (default 20, at most 50)",
+            "type": "object"
+          },
+          "statement_ids": {
+            "description": "From the person's learning: only these statements; every statement not set aside when omitted",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "target": {
+            "description": "From a target: what the person names or selects, by the identifier its service returned",
+            "properties": {
+              "code": {
+                "description": "A SOC code, a certification id, a program_id an earlier answer returned or a CIP code, or a destination's to_soc",
+                "type": "string"
+              },
+              "from_soc": {
+                "description": "For a destination: the occupation find_transitions led from",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "occupation",
+                  "certification",
+                  "program",
+                  "destination"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "code"
+            ],
+            "type": "object"
+          },
+          "words": {
+            "description": "Words the person used for work or study they have in mind",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.selfie_explore_from_my_selfie.get"
+    }
+  ]
+}

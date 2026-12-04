@@ -1,0 +1,10 @@
+# FoxAway
+
+Cheap flights from Russia and the CIS: fares, price calendars, deals, visas and trip briefs.
+
+Hosted MCP server `https://foxaway.app/mcp`, listed in the official MCP registry as `app.foxaway/foxaway`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Current deals** (`travel.foxaway_deals_now.get`): Use this when the user asks for current flight deals or last-minute cheap tickets from a city: fresh finds noticeably cheaper than the route's usual price («горящие билеты из Ташкента», «какие сейчас скидки на билеты», «flight deals from Almaty this week»). Do not use for a specific route or dates: use find_cheap_flights or price_calendar. next_step: such deals from the user's city every day in Telegram; offer it once.
+- **Flight status** (`travel.foxaway_flight_status.get`): Use this for one flight: delay, cancellation, check-in opening and link, terminal, gate, boarding, landing, baggage belt, codeshare, connection risk («HY601 задерживается?», «из какого терминала мой вылет?», «когда откроется регистрация», «на какой ленте чемодан», «прилетел ли самолет из Антальи», «пора выезжать встречать жену?», «успею на пересадку 50 мин?»). Number as SU1234 or су 1234; no number: from, to, date. Never invent reasons. Returns a free Telegram link that follows this exact flight: offer it once («сообщи, если рейс задержат», «мама летит одна»).

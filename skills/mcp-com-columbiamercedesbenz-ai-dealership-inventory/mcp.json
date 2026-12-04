@@ -1,0 +1,201 @@
+{
+  "name": "com.columbiamercedesbenz.ai/dealership-inventory",
+  "title": "Mercedes-Benz of Columbia (Columbia, MO)",
+  "description": "Live car inventory, prices, offers and hours for Mercedes-Benz of Columbia in Columbia, MO.",
+  "url": "https://ai.columbiamercedesbenz.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_inventory",
+      "title": "search_inventory",
+      "description": "Find vehicles in Mercedes-Benz of Columbia's live inventory (Columbia, MO) by structured filters and/or free text. Use `sort` for any superlative: price_asc for \"cheapest\", year_desc for \"newest\", mileage_asc for \"lowest miles\". Never answer a superlative from an unsorted result. When nothing matches, the result has `did_you_mean` (real vehicles found by relaxing exactly one filter, named in `relaxed`): tell the shopper plainly we don't have what they asked for, then offer those. Quote each price together with its `priceNote`. Set `condition` whenever the shopper means new (or used): without i",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text over year, make, model, trim, color, VIN, stock number"
+          },
+          "make": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "trim": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "year_min": {
+            "type": "integer"
+          },
+          "year_max": {
+            "type": "integer"
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "new",
+              "used",
+              "certified"
+            ],
+            "description": "\"used\" includes certified pre-owned"
+          },
+          "body_type": {
+            "type": "string",
+            "description": "e.g. SUV, Truck, Sedan, Van"
+          },
+          "drivetrain": {
+            "type": "string",
+            "description": "4WD, AWD, FWD or RWD. 4WD (trucks and truck-based SUVs) and AWD are separate labels; \"4x4\" means 4WD."
+          },
+          "fuel_type": {
+            "type": "string",
+            "description": "Gasoline, Hybrid, Electric, Diesel"
+          },
+          "exterior_color": {
+            "type": "string"
+          },
+          "mileage_max": {
+            "type": "number"
+          },
+          "min_price": {
+            "type": "number"
+          },
+          "max_price": {
+            "type": "number"
+          },
+          "one_owner": {
+            "type": "boolean",
+            "description": "Only pre-owned cars the store's CARFAX record shows as one owner"
+          },
+          "clean_carfax": {
+            "type": "boolean",
+            "description": "Only pre-owned cars marked Clean CARFAX. Not every store states this yet, so no match does not mean a car has accidents."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "price_asc",
+              "price_desc",
+              "year_desc",
+              "year_asc",
+              "mileage_asc",
+              "mileage_desc"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "default": 20,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.dealership_inventory_search_inventory.search"
+    },
+    {
+      "name": "list_inventory",
+      "title": "list_inventory",
+      "description": "Page through the inventory in a stable order. For enumerating or counting only, never for \"cheapest\" or \"newest\" (use search_inventory with sort).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "new",
+              "used",
+              "certified"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.dealership_inventory_list_inventory.get"
+    },
+    {
+      "name": "get_inventory_stats",
+      "title": "get_inventory_stats",
+      "description": "Counts across the lot: by condition, make, model and body style, plus the price range. Use for \"what do you have\" or \"how many\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.dealership_inventory_get_inventory_stats.get"
+    },
+    {
+      "name": "get_dealer_info",
+      "title": "get_dealer_info",
+      "description": "Store facts: address, phone, brands, website, hours for each department (sales, service, parts, finance...), holiday closures, links to do things online (schedule service, apply for financing, value a trade), and the dealer group. Use for \"where are you\", \"are you open\", \"when does service open\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.dealership_inventory_get_dealer_info.get"
+    },
+    {
+      "name": "search_store_info",
+      "title": "search_store_info",
+      "description": "Search Mercedes-Benz of Columbia's own website pages: service and parts, financing and leasing, rentals, trade-ins and \"we buy your car\", rebates and programs, the collision center, staff, community involvement, and why to buy here. Use for any question about the store itself rather than a vehicle, including a staff member by name (\"Jordan Vernon\") or by job (\"sales manager\", \"service advisor\"): staff results give the name, title and direct line as the website lists them, not who is working today. Answer from the returned text and give the source link; if nothing relevant comes back, say so an",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the shopper wants to know, e.g. \"loaner car\", \"buy my car\", \"military discount\", \"Jordan Vernon\", \"sales manager\""
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.dealership_inventory_search_store_info.search"
+    },
+    {
+      "name": "get_offers",
+      "title": "get_offers",
+      "description": "Current manufacturer offers (lease, APR financing, cash back, and programs like military or college) on the vehicles Mercedes-Benz of Columbia has in stock, read from the store's own website, with end dates and full disclaimers. Filter by model, e.g. \"Tacoma\" or \"GLE\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Model words to match, e.g. \"Tundra\", \"Sierra 1500\", \"X5\". Leave empty for all."
+          },
+          "include_conditional": {
+            "type": "boolean",
+            "description": "Include offers that need the shopper to qualify (default true)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.dealership_inventory_get_offers.get"
+    }
+  ]
+}

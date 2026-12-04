@@ -1,0 +1,216 @@
+{
+  "name": "com.havoptic/releases",
+  "title": "Havoptic AI Release Intelligence",
+  "description": "Release intelligence for AI coding tools: releases, typed changes, breaking changes, cadence.",
+  "url": "https://mcp.havoptic.com/mcp",
+  "tools": [
+    {
+      "name": "list_tracked_tools",
+      "title": "List tracked AI coding tools",
+      "description": "Deprecated: use list_tools. All AI coding tools Havoptic tracks (Claude Code, OpenAI Codex CLI, Cursor, Gemini CLI, Kiro CLI, GitHub Copilot CLI, Devin Desktop/Windsurf, Antigravity CLI, Grok Build), with release counts and their latest release.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.releases_list_tracked_tools.get"
+    },
+    {
+      "name": "latest_releases",
+      "title": "Latest releases",
+      "description": "Deprecated: use get_latest_releases. Most recent AI coding tool releases (newest first), optionally filtered to one tool. Returns summaries; use get_release for full notes. Default detail=brief omits infographic URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Tool id, e.g. 'claude-code', 'openai-codex', 'cursor', 'gemini-cli', 'kiro', 'github-copilot', 'windsurf', 'antigravity-cli', 'grok-build', 'cline', 'opencode', 'zed', 'factory-droid', 'devin', 'lovable', 'amp', 'copilot-vscode', 'replit-agent', 'bolt', 'v0', 'openai-platform', 'anthropic-api', 'gemini-api', 'xai-api', 'mistral-api', 'deepseek-api', 'amazon-bedrock', 'gemini-agent-platform', 'mcp-spec', 'openai-agents-python', 'openai-agents-js', 'claude-agent-sdk-python', 'claude-agent-sdk-typescript', 'vercel-ai-sdk', 'langgraph-python', 'langgraph-js', 'llamaindex', 'crewai', 'mastra', 'cloudflare-agents-sdk', 'ollama', 'vllm', 'lm-studio', 'huggingface-transformers'. Use list_tools for the live list."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max releases to return (default 10)"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "standard",
+              "full"
+            ],
+            "description": "brief omits infographics and fullNotes; full includes complete notes on single-release reads."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.releases_latest_releases.get"
+    },
+    {
+      "name": "search_release_notes",
+      "title": "Search release notes",
+      "description": "Deprecated: use search_changes. Full-text search across all tracked release notes — flags, error strings, feature names, config keys. Returns ranked matches with snippet context.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Search terms, e.g. '--dangerously-skip-permissions' or 'MCP OAuth'"
+          },
+          "tool": {
+            "type": "string",
+            "description": "Tool id, e.g. 'claude-code', 'openai-codex', 'cursor', 'gemini-cli', 'kiro', 'github-copilot', 'windsurf', 'antigravity-cli', 'grok-build', 'cline', 'opencode', 'zed', 'factory-droid', 'devin', 'lovable', 'amp', 'copilot-vscode', 'replit-agent', 'bolt', 'v0', 'openai-platform', 'anthropic-api', 'gemini-api', 'xai-api', 'mistral-api', 'deepseek-api', 'amazon-bedrock', 'gemini-agent-platform', 'mcp-spec', 'openai-agents-python', 'openai-agents-js', 'claude-agent-sdk-python', 'claude-agent-sdk-typescript', 'vercel-ai-sdk', 'langgraph-python', 'langgraph-js', 'llamaindex', 'crewai', 'mastra', 'cloudflare-agents-sdk', 'ollama', 'vllm', 'lm-studio', 'huggingface-transformers'. Use list_tools for the live list."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Max results (default 10)"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.releases_search_release_notes.search"
+    },
+    {
+      "name": "feature_timeline",
+      "title": "Feature introduction timeline",
+      "description": "Deprecated: use feature_adoption. Which tool shipped each notable cross-tool feature first (MCP support, subagents, planning mode, hooks, checkpoints, ...), follower lag in days, and copying-trend insights. Optionally filter to one feature.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "feature": {
+            "type": "string",
+            "description": "Feature id or name substring, e.g. 'subagents', 'mcp', 'planning'"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.releases_feature_timeline.get"
+    },
+    {
+      "name": "list_tools",
+      "title": "List tracked products",
+      "description": "Catalog of the products Havoptic tracks (AI coding tools plus model/API platforms, agent SDKs and inference runtimes): id, name, vendor, category, release count and latest release. Use first to find valid tool ids (fuzzy query: 'copilot', 'devin').",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "coding-agent-cli",
+              "ide",
+              "ide-extension",
+              "model-api",
+              "agent-sdk",
+              "framework",
+              "infra",
+              "hosted-agent",
+              "protocol"
+            ]
+          },
+          "vendor": {
+            "type": "string",
+            "description": "Vendor id slug, e.g. 'anthropic', 'google'"
+          },
+          "query": {
+            "type": "string",
+            "description": "Fuzzy match on name/alias"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.releases_list_tools.get"
+    },
+    {
+      "name": "get_latest_releases",
+      "title": "Latest releases",
+      "description": "Newest releases (newest first) across all or selected tools. Successor to latest_releases and release_history (pass since/until for a date window). Default channel=stable, detail=brief.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "Tool ids (fuzzy: 'claude', 'codex', 'copilot' resolve). Omit for all tools; see list_tools."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max releases (default 10)"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "stable",
+              "prerelease",
+              "all"
+            ],
+            "description": "Default stable"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "standard",
+              "full"
+            ],
+            "description": "brief (default) omits infographics and raw notes; standard adds evidence and links; full adds complete release notes."
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 200,
+            "maximum": 8000,
+            "description": "Soft cap on the text response, estimated as ceil(chars/3.5). Default 1500."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only releases on/after this ISO date"
+          },
+          "until": {
+            "type": "string",
+            "description": "Only releases on/before this ISO date"
+          },
+          "cursor": {
+            "type": "string",
+            "description": "next_cursor from a previous truncated response."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.releases_get_latest_releases.get"
+    }
+  ]
+}

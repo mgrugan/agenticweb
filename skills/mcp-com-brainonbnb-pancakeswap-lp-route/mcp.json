@@ -1,0 +1,98 @@
+{
+  "name": "com.brainonbnb/pancakeswap-lp-route",
+  "title": "com.brainonbnb/pancakeswap-lp-route",
+  "description": "PancakeSwap fee tier, V3 range, position and best swap route on BNB Chain, measured, free",
+  "url": "https://brainonbnb.com/mcp/pancakeswap",
+  "tools": [
+    {
+      "name": "pancakeswap_fee_tiers",
+      "title": "pancakeswap_fee_tiers",
+      "description": "Measure which PancakeSwap fee tier of a pair actually pays liquidity providers, to decide WHERE to put liquidity. A first read of a pair reads an hour of swaps in every tier and takes about 8-12 s; a repeat within minutes is faster. Use it before adding liquidity to a pair; once the pool is chosen use pancakeswap_range_plan for the price range, for a position you already hold use pancakeswap_position_look, and for a swap (not liquidity) use pancakeswap_best_route. Pass a token to compare all its pools against its main quote, or a pool address to pin the exact pair. A pair lives in up to five p",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "A BSC token address (all of its PancakeSwap pools against its main quote are compared), or one PancakeSwap pool address to pin that exact pair; 0x + 40 hex",
+            "examples": [
+              "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+            ]
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "address": "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+      },
+      "key": "tools.pancakeswap_lp_route_pancakeswap_fee_tiers.get"
+    },
+    {
+      "name": "pancakeswap_range_plan",
+      "title": "pancakeswap_range_plan",
+      "description": "Replay real swaps to compare PRICE RANGE widths for a PancakeSwap V3 position: fees each width would have earned and how long it stayed in range. Use it after the pool is chosen (pancakeswap_fee_tiers picks the tier); for a position you already hold use pancakeswap_position_look. Read-only, free, no key. For a liquidity provider who has picked a PancakeSwap V3 pool and now has to pick a PRICE RANGE - the decision concentrated liquidity actually forces, and the one every interface answers with a preset. This does not model and does not forecast. It replays: the V3 Swap event carries the liquidi",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "A BSC token address, or a PancakeSwap V3 pool address to pin the pool",
+            "examples": [
+              "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+            ]
+          },
+          "capitalUsd": {
+            "type": "number",
+            "description": "Size of the position in dollars, optional - defaults to 1000. It sets your share of the active liquidity at each swap, so the fees depend on it"
+          },
+          "quote": {
+            "type": "string",
+            "description": "The other side of the pair, optional: BNB, USDT, USDC, USD1 or BUSD, or its address. Without it the quote with the deepest V3 pool is used, so pass it whenever a pair was named (CAKE/BNB)"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "address": "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+      },
+      "key": "tools.pancakeswap_lp_route_pancakeswap_range_plan.get"
+    },
+    {
+      "name": "pancakeswap_best_route",
+      "title": "pancakeswap_best_route",
+      "description": "For an agent about to swap on PancakeSwap, and for the two questions it has to answer before signing. FIRST: which of the up-to-five pools the pair lives in actually returns the most AT THIS SIZE, quoted by the venue itself rather than ranked by depth - the deepest pool is regularly not the cheapest one for the trade being made. SECOND: what comes back if the proceeds are sold straight back on the same route, with the transfer tax (measured from executed trades, or simulated on chain when there was no trade to measure: transfer_tax.source says which) applied to the amounts carried between the ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "A BSC token address, or a PancakeSwap pool address to pin the pair",
+            "examples": [
+              "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+            ]
+          },
+          "usd": {
+            "type": "number",
+            "description": "Trade size in dollars, optional - defaults to 250"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "address": "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+      },
+      "key": "tools.pancakeswap_lp_route_pancakeswap_best_route.get"
+    }
+  ]
+}

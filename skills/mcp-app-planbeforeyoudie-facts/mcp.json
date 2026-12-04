@@ -1,0 +1,262 @@
+{
+  "name": "app.planbeforeyoudie/facts",
+  "title": "Plan Before You Die facts",
+  "description": "Checked US family-readiness facts with official sources: forms, state rules and deadlines.",
+  "url": "https://planbeforeyoudie.app/mcp",
+  "tools": [
+    {
+      "name": "state_rules",
+      "title": "Read a state reference row",
+      "description": "Return the complete published state row, conditions and source passages, each with its official source and the date it was checked. Topics: death_certificates (death certificates), small_estate (small estate limits), estate_tax (estate and inheritance tax), unclaimed_money (unclaimed money), advance_directive_forms (advance directive forms), caregiver_programs (paid family caregiver programs), intestacy (who inherits without a will, from each state intestacy statute). This reference does not decide eligibility, a share of an estate, or any individual legal result.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "AK",
+              "AL",
+              "AR",
+              "AZ",
+              "CA",
+              "CO",
+              "CT",
+              "DC",
+              "DE",
+              "FL",
+              "GA",
+              "HI",
+              "IA",
+              "ID",
+              "IL",
+              "IN",
+              "KS",
+              "KY",
+              "LA",
+              "MA",
+              "MD",
+              "ME",
+              "MI",
+              "MN",
+              "MO",
+              "MS",
+              "MT",
+              "NC",
+              "ND",
+              "NE",
+              "NH",
+              "NJ",
+              "NM",
+              "NV",
+              "NY",
+              "OH",
+              "OK",
+              "OR",
+              "PA",
+              "RI",
+              "SC",
+              "SD",
+              "TN",
+              "TX",
+              "UT",
+              "VA",
+              "VT",
+              "WA",
+              "WI",
+              "WV",
+              "WY"
+            ],
+            "description": "U.S. state or District of Columbia"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "death_certificates",
+              "small_estate",
+              "estate_tax",
+              "unclaimed_money",
+              "advance_directive_forms",
+              "caregiver_programs",
+              "intestacy"
+            ],
+            "description": "Published reference topic"
+          }
+        },
+        "required": [
+          "state",
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "state": "AK",
+        "topic": "death_certificates"
+      },
+      "key": "tools.facts_state_rules.get"
+    },
+    {
+      "name": "inherited_ira_rule",
+      "title": "Inherited IRA rule and schedule",
+      "description": "Use the existing sourced calculator. Returns review conditions and timing. Dollar amounts require an optional prior December 31 balance. It does not choose a spouse option or an election.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account_type": {
+            "type": "string",
+            "enum": [
+              "traditional",
+              "roth",
+              "employer"
+            ],
+            "description": "What type of account is it?"
+          },
+          "arrangement": {
+            "type": "string",
+            "enum": [
+              "sole_direct",
+              "multiple",
+              "entity",
+              "successor",
+              "unsure"
+            ],
+            "description": "How is the inherited account held?"
+          },
+          "beneficiary_category": {
+            "type": "string",
+            "enum": [
+              "spouse",
+              "child",
+              "disabled",
+              "chronically_ill",
+              "within_ten",
+              "other",
+              "estate_trust_charity"
+            ],
+            "description": "Which beneficiary category applied at death?"
+          },
+          "owner_birth_year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2026,
+            "description": "Owner's birth year"
+          },
+          "date_of_death": {
+            "type": "string",
+            "format": "date",
+            "description": "Owner's date of death"
+          },
+          "beneficiary_birth_year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2026,
+            "description": "Beneficiary's birth year"
+          },
+          "death_year_withdrawal_completed": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Did the owner complete the death-year withdrawal?"
+          },
+          "required_beginning_date": {
+            "type": "string",
+            "enum": [
+              "before",
+              "on_after",
+              "unsure"
+            ],
+            "description": "What did the custodian confirm about the beginning date?"
+          },
+          "child_under_21": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Was the owner's child under 21 at death?"
+          },
+          "exact_ten_year_age_gap": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Do exact birth dates confirm the ten-year category?"
+          },
+          "existing_method": {
+            "type": "string",
+            "enum": [
+              "life_expectancy",
+              "ten_year",
+              "unsure"
+            ],
+            "description": "Which existing method did the custodian confirm?"
+          },
+          "previous_dec31_balance": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,2})?$",
+            "description": "Balance on December 31 before this year. Optional statement balance in dollars and cents"
+          }
+        },
+        "required": [
+          "account_type"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "account_type": "traditional"
+      },
+      "key": "tools.facts_inherited_ira_rule.get"
+    },
+    {
+      "name": "agency_permissions",
+      "title": "Read agency permission routes",
+      "description": "Return the published agency routes with forms, conditions, incapacity and death limits. The situation selects a reading focus and never grants authority.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agency": {
+            "type": "string",
+            "enum": [
+              "ssa",
+              "rrb",
+              "irs",
+              "medicare",
+              "va",
+              "opm",
+              "usps",
+              "tsp"
+            ],
+            "description": "Agency"
+          },
+          "situation": {
+            "type": "string",
+            "enum": [
+              "well",
+              "capacity",
+              "death"
+            ],
+            "description": "Reading focus. All conditions remain in the returned rows"
+          }
+        },
+        "required": [
+          "agency",
+          "situation"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "agency": "ssa",
+        "situation": "well"
+      },
+      "key": "tools.facts_agency_permissions.get"
+    }
+  ]
+}

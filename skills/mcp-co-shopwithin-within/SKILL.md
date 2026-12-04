@@ -1,0 +1,11 @@
+# within · luxury boutiques
+
+Live stock at independent luxury boutiques: sizes, prices, where to buy, what it costs delivered.
+
+Hosted MCP server `https://shopwithin.co/mcp`, listed in the official MCP registry as `co.shopwithin/within`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search clothes, shoes and bags in stock** (`finance.within_search_pieces.search`): Search what is in stock right now at independent luxury boutiques: clothes, shoes, bags, jewellery, watches and home objects, new and pre-owned. Each result has the price in the boutique's currency, the sizes in stock, the shop that has it and the shopwithin.co page to buy it. Use this when someone wants to find or shop for an item, a designer's items, something in their size or under a price, or what is in stock in a city. A plain sentence works as the query (prices like 'under $400' and 'cheapest' are understood); designers, categories, sizes, women's or men's, boutiques, city and price narr
+- **Guides and answers from within** (`finance.within_find_notes.search`): within's own guides for a question: journal notes (how a designer's sizes run, where to shop in a city, what to wear to an occasion, how to tell real from fake) and edits (items picked around one idea). Give the question in plain words; up to five come back, each with its title, one line and its shopwithin.co link. Use this when someone asks a how, which or is-it-worth-it question about designer fashion.
+- **What is trending this week** (`finance.within_trending_now.get`): within's chart of the designer items trending at independent boutiques this week, updated daily: the ten leading items in order, each with its reason (Google searches, Pinterest searches, what boutiques worldwide are stocking, what people look at on within), its place last week and its weeks on the list, plus the designers of the week. Use this when someone asks what is trending in designer or luxury fashion right now, which designers, sneakers or bags are popular this week, or what is trending in one kind of item (sneakers, bags, jackets, boots, jewelry). dept narrows to women or men; kind to

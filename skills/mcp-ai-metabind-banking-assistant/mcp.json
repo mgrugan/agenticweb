@@ -1,0 +1,298 @@
+{
+  "name": "ai.metabind/banking-assistant",
+  "title": "Banking Assistant (Metabind demo)",
+  "description": "Demo personal-finance MCP App: spending, subscriptions, and net worth as interactive UI.",
+  "url": "https://mcp.metabind.ai/IgJH0BzIn4LlfnCbcDc7/projects/GLbHk5i3GLlIYcF63XFl",
+  "tools": [
+    {
+      "name": "get_net_worth",
+      "title": "get_net_worth",
+      "description": "Net worth history + account balances. Numbers to reason with — to display, use net_worth_trend.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "boolean",
+            "description": "Omit the `points` series and return only the headline figures and accounts. Use this when you want the numbers to comment on rather than to chart — it is a fraction of the size of a full result.",
+            "default": false
+          },
+          "period": {
+            "description": "How far back the trend goes. Ignored when startDate/endDate are given.",
+            "default": "1y",
+            "type": "string",
+            "enum": [
+              "7d",
+              "30d",
+              "mtd",
+              "lastMonth",
+              "3mo",
+              "6mo",
+              "ytd",
+              "1y",
+              "all"
+            ]
+          },
+          "groupBy": {
+            "description": "Granularity of the returned series. Each point carries that period's CLOSING balance. 'auto' picks a readable granularity for the span; set it explicitly to compare periods against each other — 'year' over a two-year range gives one point per year, 'month' gives one per month.",
+            "default": "auto",
+            "type": "string",
+            "enum": [
+              "auto",
+              "day",
+              "week",
+              "month",
+              "quarter",
+              "year"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Range end, YYYY-MM-DD. Defaults to today."
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Range start, YYYY-MM-DD. Defaults to a year before endDate."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.banking_assistant_get_net_worth.get"
+    },
+    {
+      "name": "get_spending_breakdown",
+      "title": "get_spending_breakdown",
+      "description": "Categorized spending + prior-period comparison. Numbers to reason with — to display, use spending_breakdown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "boolean",
+            "description": "Drop each category's top_merchants list and return only the headline totals and per-category amounts. Use this when you want the numbers to comment on rather than to chart.",
+            "default": false
+          },
+          "period": {
+            "description": "Spending window.",
+            "default": "mtd",
+            "type": "string",
+            "enum": [
+              "7d",
+              "30d",
+              "mtd",
+              "lastMonth",
+              "3mo",
+              "6mo",
+              "ytd",
+              "1y",
+              "all"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.banking_assistant_get_spending_breakdown.get"
+    },
+    {
+      "name": "get_subscriptions",
+      "title": "get_subscriptions",
+      "description": "Recurring-charge detection. Numbers to reason with — to display, use the subscriptions card.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "Which subscriptions to include.",
+            "default": "active",
+            "type": "string",
+            "enum": [
+              "active",
+              "all"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.banking_assistant_get_subscriptions.get"
+    },
+    {
+      "name": "get_transactions",
+      "title": "get_transactions",
+      "description": "Raw transactions by category or merchant, ~12 months of history. Numbers to reason with — to display, use transaction_list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "description": "Time window. Ignored when startDate/endDate are given. The feed covers ~25 months, so a 1y window has a full prior year to compare against.",
+            "default": "mtd",
+            "type": "string",
+            "enum": [
+              "7d",
+              "30d",
+              "mtd",
+              "lastMonth",
+              "3mo",
+              "6mo",
+              "ytd",
+              "1y",
+              "all"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Window end, YYYY-MM-DD. Defaults to today."
+          },
+          "limit": {
+            "description": "Max transactions to return. Pass 0 for totals and counts only — much cheaper when you need the figures to reason with rather than to list.",
+            "maximum": 200,
+            "default": 20,
+            "type": "integer",
+            "minimum": 0
+          },
+          "merchant": {
+            "type": "string",
+            "description": "Single store or brand to filter by, e.g. 'Whole Foods', 'Netflix', 'Shell'. Combine with category to narrow further."
+          },
+          "sort": {
+            "description": "'recent' is newest-first and is what a plain list wants. Use 'largest' for \"my biggest transactions\" — a window can hold hundreds of rows, so date order buries them.",
+            "default": "recent",
+            "type": "string",
+            "enum": [
+              "recent",
+              "largest"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "description": "Category or plain term to filter by, e.g. 'Food & Dining', 'restaurants', 'rent', 'gas', 'income'. A merchant name here is resolved as a merchant. Omit or leave empty for all categories."
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Window start, YYYY-MM-DD. Defaults to 30 days before endDate."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.banking_assistant_get_transactions.get"
+    },
+    {
+      "name": "net_worth_trend",
+      "title": "Net Worth Trend",
+      "description": "Render net_worth_trend: Net worth: current total, change over the period, a trend chart, and the account balances behind it. It loads its own data. To compare periods against each other pass chartStyle:'bar' plus groupBy ('year' for this-year-vs-last-year, 'month' for month-by-month) — each bar is that period's closing balance.",
+      "inputSchema": {
+        "description": "Net worth: current total, change over the period, a trend chart, and the account balances behind it. It loads its own data. To compare periods against each other pass chartStyle:'bar' plus groupBy ('year' for this-year-vs-last-year, 'month' for month-by-month) — each bar is that period's closing balance.",
+        "type": "object",
+        "properties": {
+          "nextSteps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One short follow-up the user might ask next, in the form icon|question — 'calendar|Show me last month'. Phrase the question the way the user would say it, and take the icon from the table in the app instructions; any other name renders blank. Always supply 2-3. The card itself ignores them."
+          },
+          "note": {
+            "type": "string",
+            "description": "Usually omit this. Optional one-line insight rendered inside the card. Only pass it when you ALREADY have the figures in hand from a call you made for another reason — never make an extra tool call just to write a note, because that round trip delays the card itself. When you do add one, say something the card does not already show (what drove a change, what to watch), in one sentence, and never guess a number.",
+            "default": ""
+          },
+          "period": {
+            "type": "string",
+            "description": "Window: 7d, 30d, mtd (this month so far), lastMonth (the whole previous calendar month), 3mo, 6mo, ytd, 1y or all. Ignored when startDate/endDate are given. Defaults to 1y.",
+            "default": ""
+          },
+          "chartStyle": {
+            "description": "'bar' compares periods against each other as closing balances; 'line' is the continuous history.",
+            "default": "line",
+            "type": "string",
+            "enum": [
+              "line",
+              "bar"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "default": ""
+          },
+          "groupBy": {
+            "description": "One bar/point per period, carrying that period's closing balance. Set it to compare periods: 'year' for \"this year vs last year\", 'month' for \"month by month\", 'quarter' for \"by quarter\". Leave auto for a plain trend.",
+            "default": "auto",
+            "type": "string",
+            "enum": [
+              "auto",
+              "day",
+              "week",
+              "month",
+              "quarter",
+              "year"
+            ]
+          },
+          "startDate": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.banking_assistant_net_worth_trend.get"
+    },
+    {
+      "name": "spending_breakdown",
+      "title": "Spending Breakdown",
+      "description": "Render spending_breakdown: Spending split by category for a period: a composition bar plus a ranked category list. It loads its own data — pass the period alone for the whole picture, which is what a broad 'where did my money go' question wants. Use highlight only on a follow-up about particular categories; it dims everything else, so on an opening question it hides most of the answer.",
+      "inputSchema": {
+        "description": "Spending split by category for a period: a composition bar plus a ranked category list. It loads its own data — pass the period alone for the whole picture, which is what a broad 'where did my money go' question wants. Use highlight only on a follow-up about particular categories; it dims everything else, so on an opening question it hides most of the answer.",
+        "type": "object",
+        "properties": {
+          "nextSteps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One short follow-up the user might ask next, in the form icon|question — 'calendar|Show me last month'. Phrase the question the way the user would say it, and take the icon from the table in the app instructions; any other name renders blank. Always supply 2-3. The card itself ignores them."
+          },
+          "highlight": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "OMIT THIS unless the user asked about specific categories. Leaving it empty is the normal, correct view: the whole picture, nothing dimmed. A broad opening question — 'where did my money go', 'show me my spending', 'how did I do this month' — wants the whole picture, so pass period alone. Only emphasise on a FOLLOW-UP that is genuinely about particular categories ('what should I cut', 'is dining out of hand', 'why is it higher than last month'), where you name them: ['Food & Dining','Subscriptions']. Everything else then dims and the hero reports their combined total. Matching is forgiving ('dining' finds 'Food & Dining')."
+          },
+          "note": {
+            "type": "string",
+            "description": "Usually omit this. Optional one-line insight rendered inside the card. Only pass it when you ALREADY have the figures in hand from a call you made for another reason — never make an extra tool call just to write a note, because that round trip delays the card itself. When you do add one, say something the card does not already show (what drove a change, what to watch), in one sentence, and never guess a number.",
+            "default": ""
+          },
+          "period": {
+            "type": "string",
+            "description": "Window: 7d, 30d, mtd (this month so far), lastMonth (the whole previous calendar month), 3mo, 6mo, ytd, 1y or all.",
+            "default": "mtd"
+          },
+          "drillPrompt": {
+            "type": "string",
+            "description": "What tapping a category should ask, when the question had an angle worth carrying. Write it as the user would say it and put {category} where the name goes: 'Show me the odd {category} transactions', 'Where can I cut back on {category}?'. Set it when the card answers something pointed — unusual spending, what to cut, why something moved — so the follow-up inherits that instead of resetting to a plain list. Omit it for a broad 'where did my money go', where a plain list is what a tap should give.",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.banking_assistant_spending_breakdown.get"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "name": "com.pokemcp/vgc-teambuilder",
+  "title": "VGC Teambuilder",
+  "description": "Read-only Pokémon Champions VGC data: legality, usage stats, type analysis and matchup calcs.",
+  "url": "https://api.pokemcp.com/mcp",
+  "tools": [
+    {
+      "name": "list_formats",
+      "title": "List supported formats",
+      "description": "List the Pokémon Champions regulations this connector supports, with each one's id, dates, whether it is current, team rules, number of legal Mega Evolutions and whether usage statistics are available. Use it to find the `format` value other tools accept and to see which format they use by default.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.vgc_teambuilder_list_formats.get"
+    },
+    {
+      "name": "get_top_usage",
+      "title": "Get the most-used Pokémon",
+      "description": "Rank the most-used Pokémon in a regulation by the share of ladder teams they appear on, from the most recent month of usage statistics loaded for that regulation (the month itself is not reported; get_usage_trend shows dated history). Use it to see what a team should expect to face. Mega Evolutions are ranked as separate entries.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "format": {
+            "description": "Regulation id from list_formats. Defaults to \"champions-regmc\" (Pokémon Champions — Regulation M-C).",
+            "type": "string",
+            "enum": [
+              "champions-regma",
+              "champions-regmb",
+              "champions-regmc",
+              "champions-regmd"
+            ]
+          },
+          "limit": {
+            "description": "Maximum entries to return (1–50). Defaults to 20",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.vgc_teambuilder_get_top_usage.get"
+    },
+    {
+      "name": "get_meta_shifts",
+      "title": "Compare usage between two months",
+      "description": "Compare a regulation's usage between two months: the biggest risers and fallers, Pokémon that newly reached meaningful usage and Pokémon that dropped out. Use it to see how the metagame changed. Needs at least two months of history.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "format": {
+            "description": "Regulation id from list_formats. Defaults to \"champions-regmc\" (Pokémon Champions — Regulation M-C).",
+            "type": "string",
+            "enum": [
+              "champions-regma",
+              "champions-regmb",
+              "champions-regmc",
+              "champions-regmd"
+            ]
+          },
+          "from": {
+            "description": "First month, YYYY-MM. The nearest month with data is used if it has none",
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "to": {
+            "description": "Last month, YYYY-MM. Defaults to the most recent month",
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "months": {
+            "description": "Months to look back from `to` when `from` is omitted. Defaults to 3",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 36
+          },
+          "limit": {
+            "description": "Maximum entries to return (1–25). Defaults to 10",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.vgc_teambuilder_get_meta_shifts.get"
+    },
+    {
+      "name": "get_usage_momentum",
+      "title": "Find rising and falling Pokémon",
+      "description": "Fit a trend to each Pokémon's monthly usage across a range and list the fastest rising, fastest declining and most volatile. These are descriptive trends, not forecasts. Works best with three or more months of history in the range. With only two (common early in a regulation) it reports the straight change between them, leaves the volatile list empty and says so in `note`. Treat the result as a direction, not a measurement.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "format": {
+            "description": "Regulation id from list_formats. Defaults to \"champions-regmc\" (Pokémon Champions — Regulation M-C).",
+            "type": "string",
+            "enum": [
+              "champions-regma",
+              "champions-regmb",
+              "champions-regmc",
+              "champions-regmd"
+            ]
+          },
+          "from": {
+            "description": "First month, YYYY-MM. The nearest month with data is used if it has none",
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "to": {
+            "description": "Last month, YYYY-MM. Defaults to the most recent month",
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "months": {
+            "description": "Months to look back from `to` when `from` is omitted. Defaults to 6",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 36
+          },
+          "limit": {
+            "description": "Maximum entries to return (1–25). Defaults to 10",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.vgc_teambuilder_get_usage_momentum.get"
+    }
+  ]
+}

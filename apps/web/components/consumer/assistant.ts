@@ -171,26 +171,33 @@ async function find(query: string, ctx: Ctx, run = false): Promise<Message> {
 
 /** Actions in one category (by key, or by its display name), one or two per site so many sites show. */
 async function category(arg: string, ctx: Ctx): Promise<Message> {
-  let items: ActionDTO[] = [];
+  let counts: Record<string, number>;
   try {
-    items = visibleActions((await consumerApi.all()).items);
+    counts = await consumerApi.categoryCounts();
   } catch {
     return reply("I couldn't load that category just now. Please try again in a moment.");
   }
   const want = arg.trim().toLowerCase();
-  const key = [...new Set(items.map((a) => a.category))].find((c) => c.toLowerCase() === want || categoryName(c).toLowerCase() === want);
+  const key = Object.keys(counts).find((c) => c.toLowerCase() === want || categoryName(c).toLowerCase() === want);
   if (!key) return categories();
+  let items: ActionDTO[] = [];
+  try {
+    items = visibleActions((await consumerApi.inCategory(key)).items);
+  } catch {
+    return reply("I couldn't load that category just now. Please try again in a moment.");
+  }
   const perSite = new Map<string, number>();
   const picked = items.filter((a) => {
-    if (a.category !== key) return false;
     const n = perSite.get(a.serviceSlug) ?? 0;
     perSite.set(a.serviceSlug, n + 1);
     return n < 2;
   });
-  const total = items.filter((a) => a.category === key).length;
+  const total = Math.max(counts[key] ?? 0, items.length);
   const top = picked.slice(0, 8).map(toRef);
+  if (!top.length) return categories();
   const site = (s: string) => ctx.siteNames?.[s] ?? siteName(s);
-  return reply(`${categoryName(key)}: ${total} tested action${total === 1 ? "" : "s"} across ${perSite.size} site${perSite.size === 1 ? "" : "s"}. Here are some from ${[...new Set(top.map((a) => site(a.serviceSlug)))].slice(0, 3).join(", ")}${perSite.size > 3 ? " and more" : ""}. Pick one and I'll run it here.`, {
+  const sites = [...new Set(top.map((a) => site(a.serviceSlug)))];
+  return reply(`${categoryName(key)}: ${total} tested action${total === 1 ? "" : "s"}. Here are some from ${sites.slice(0, 3).join(", ")}${perSite.size > 3 ? " and more" : ""}. Pick one and I'll run it here.`, {
     kind: "results",
     actions: top,
     chips: [{ label: "Other categories", send: "/categories" }],
@@ -199,12 +206,10 @@ async function category(arg: string, ctx: Ctx): Promise<Message> {
 
 async function categories(): Promise<Message> {
   try {
-    const items = visibleActions((await consumerApi.all()).items);
-    const counts = new Map<string, number>();
-    for (const a of items) counts.set(a.category, (counts.get(a.category) ?? 0) + 1);
-    const chips = [...counts.entries()]
+    const counts = await consumerApi.categoryCounts();
+    const chips = Object.entries(counts)
       .sort((a, b) => b[1] - a[1])
-      .map(([c, n]) => ({ label: `${categoryName(c)} · ${n}`, send: `/category ${c}` }));
+      .map(([c, n]) => ({ label: `${categoryName(c)} · ${n.toLocaleString()}`, send: `/category ${c}` }));
     return reply("Pick a category to see what I can do there:", { kind: "results", chips });
   } catch {
     return reply("I couldn't load the categories just now. Please try again in a moment.");

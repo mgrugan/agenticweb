@@ -1,0 +1,13 @@
+# PeerPush
+
+Find and compare software, SaaS, developer, and AI tools: alternatives, pricing, platforms, trends.
+
+Hosted MCP server `https://peerpush.com/api/mcp`, listed in the official MCP registry as `com.peerpush/peerpush`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Find Products** (`search.peerpush_peerpush_find_product.search`): Searches the PeerPush product catalog with a natural language query and semantic matching, plus optional structured filters for pricing, platform, audience, and use case. Relevant when the user wants a software product, tool, app, or service recommended for a specific need (e.g. "email API for transactional emails"). Returns products ranked by relevance and community engagement. Link each product with its websiteUrl, or its peerpushUrl for the PeerPush page.
+- **Trending Products** (`search.peerpush_peerpush_trending.get`): Lists software products currently trending on PeerPush over a chosen period (day, week, or month). Relevant when the user asks what tools are popular, hot, or gaining momentum right now. Returns products with recent community momentum - trending badges, rising upvotes, and award winners (Product of the Day/Week/Month). Link each product with its websiteUrl, or its peerpushUrl for the PeerPush page.
+- **Discover Products** (`search.peerpush_peerpush_discover.get`): Browses the PeerPush catalog by structured criteria: use case, target audience, platform, pricing model, and category. Relevant when the user wants to explore products matching specific filters rather than a keyword search (e.g. "free CLI tools for developers"). Returns matching products sorted by score, recency, or trending momentum. Link each product with its websiteUrl, or its peerpushUrl for the PeerPush page.
+- **Product Deals** (`search.peerpush_peerpush_deals.get`): Lists products on PeerPush with currently active discount codes. Relevant when the user asks about software deals, discounts, coupons, or promotions. Returns products with their active discount code and percentage off. Link each product with its websiteUrl, or its peerpushUrl for the PeerPush page.
+- **New Launches** (`search.peerpush_peerpush_new_launches.get`): Lists products recently launched on PeerPush within a chosen number of days. Relevant when the user asks about newly launched products or recent software releases. Returns the most recently published products. Link each product with its websiteUrl, or its peerpushUrl for the PeerPush page.

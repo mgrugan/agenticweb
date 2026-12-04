@@ -1,0 +1,11 @@
+# Atlasly
+
+UK site research and worldwide CAD/GIS site context (DXF, GeoJSON, SVG) for architects
+
+Hosted MCP server `https://mcp.atlasly.app/mcp`, listed in the official MCP registry as `app.atlasly/atlasly`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Maps & Sites** (`tools.atlasly_open_atlasly_workspace.get`): Purpose: open Atlasly's interactive maps and site workspace. When to use: when the user wants to explore Atlasly tasks or open its workspace; call the specific evidence tool directly for a specific question. Returns: a task chooser with site checks, maps, comparisons, supplied-boundary export, 2D source-context export and saved developments. Limitations: UK-first evidence; no terrain, 3D, DWG or direct desktop execution. Parameter guidance: accepts empty arguments for exploration. To show an already prepared result, pass its exact details.widget_payload_url as prepared_result_url. Do not recon
+- **Search Tools** (`tools.atlasly_search_tools.search`): Discover available Atlasly tools by keyword. Call this first when unsure which tool to use. Returns tool names, one-line summaries, and required parameters. To search standards, policy frameworks or official datasets, use search_aec_knowledge instead. Chaining: every response returns site_ref; pass it unchanged into another Atlasly tool to reuse the canonical site, coordinates, boundary confidence, LPA, evidence links, and project context.
+- **Get LPA Adapter Status** (`tools.atlasly_get_lpa_adapter_status.get`): Purpose: inspect Atlasly top-LPA planning source adapter coverage, operational status, cache state, record counts, and geometry coverage. When to use: use when inspecting local-adapter registrations and reported operational state. Development-site application cells and planning evidence readiness do not query these adapters. Returns: registered adapters, adapter type, manual-check status, cache timestamps, cached record counts, geometry coverage percentages, sources and next actions. Limitations: status is operational telemetry, not a completeness guarantee for every address or proposal; live 

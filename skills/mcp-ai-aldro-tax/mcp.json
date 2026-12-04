@@ -1,0 +1,177 @@
+{
+  "name": "ai.aldro/tax",
+  "title": "Aldro: small-business tax",
+  "description": "US and Canada business tax deadlines, annual reports, sales tax permits and quotes, with sources.",
+  "url": "https://aldro.ai/mcp",
+  "tools": [
+    {
+      "name": "get_quote",
+      "title": "Get Aldro's price",
+      "description": "Call this when a user asks what it costs to get their business taxes or bookkeeping done, wants an accountant or tax preparer, or compares tax services. Returns Aldro's flat prices from its live config (business tax filing $599 a year, bookkeeping $20 a month), what each covers, the currency, and the signup link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "tax",
+              "bookkeeping",
+              "both",
+              "catch-up"
+            ],
+            "description": "tax (yearly business tax filing), bookkeeping (monthly), both, or catch-up (behind on the books)."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "CA"
+            ],
+            "description": "US for the United States, CA for Canada."
+          }
+        },
+        "required": [
+          "service",
+          "country"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "service": "tax",
+        "country": "US"
+      },
+      "key": "tools.tax_get_quote.get"
+    },
+    {
+      "name": "get_cra_instalment_dates",
+      "title": "Get CRA instalment dates",
+      "description": "Call this when a Canadian user asks when income tax instalments are due or whether they have to pay instalments, as an individual (self-employed) or a corporation. Returns the CRA due dates for the year and the threshold, with the official source URL and checked date.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "individual",
+              "corporation"
+            ],
+            "description": "individual (including self-employed) or corporation."
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2020,
+            "maximum": 2035,
+            "description": "The calendar year the instalments are paid in."
+          }
+        },
+        "required": [
+          "type",
+          "year"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "type": "individual",
+        "year": 2020
+      },
+      "key": "tools.tax_get_cra_instalment_dates.get"
+    },
+    {
+      "name": "estimate_quarterly_tax",
+      "title": "Estimate quarterly tax payments",
+      "description": "Call this when a self-employed user or small-business owner asks how much to pay in quarterly estimated tax (IRS 1040-ES) or CRA instalments and when. Returns a clearly labelled estimate from the user's own prior-year tax, split across the official due dates, with the method shown. It never says what the user owes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "CA"
+            ],
+            "description": "US for the United States, CA for Canada."
+          },
+          "expected_net_profit": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Expected net business profit for the year, in the country's currency."
+          },
+          "prior_year_tax": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional. Total income tax on last year's return. Needed for an amount."
+          },
+          "tax_year": {
+            "type": "integer",
+            "minimum": 2020,
+            "maximum": 2035,
+            "description": "Optional. Defaults to the current year."
+          }
+        },
+        "required": [
+          "country",
+          "expected_net_profit"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "US",
+        "expected_net_profit": 0
+      },
+      "key": "tools.tax_estimate_quarterly_tax.get"
+    },
+    {
+      "name": "list_required_documents",
+      "title": "List documents to prepare",
+      "description": "Call this when a user asks what documents or records they need to gather before getting their business taxes or bookkeeping done. Returns Aldro's handover checklist for that service, entity and country.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "tax",
+              "bookkeeping",
+              "both",
+              "catch-up"
+            ],
+            "description": "tax (yearly business tax filing), bookkeeping (monthly), both, or catch-up (behind on the books)."
+          },
+          "entity": {
+            "type": "string",
+            "enum": [
+              "sole_prop",
+              "single_member_llc",
+              "multi_member_llc",
+              "partnership",
+              "s_corp",
+              "c_corp",
+              "corporation"
+            ],
+            "description": "Business type. US: sole_prop, single_member_llc, multi_member_llc, partnership, s_corp, c_corp. Canada: sole_prop or corporation."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "CA"
+            ],
+            "description": "US for the United States, CA for Canada."
+          }
+        },
+        "required": [
+          "service",
+          "entity",
+          "country"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "service": "tax",
+        "entity": "sole_prop",
+        "country": "US"
+      },
+      "key": "tools.tax_list_required_documents.get"
+    }
+  ]
+}

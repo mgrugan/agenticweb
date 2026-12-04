@@ -1,0 +1,154 @@
+{
+  "name": "app.airtune/radio",
+  "title": "Airtune Radio",
+  "description": "Search 50,000+ live radio stations: what's playing, on air now, recent songs, schedules, charts.",
+  "url": "https://airtune.app/mcp",
+  "tools": [
+    {
+      "name": "search_stations",
+      "title": "Search radio stations",
+      "description": "Find live radio stations in Airtune's catalogue of 50,000+ stations from 200+ countries. Search by name (typo-tolerant) and/or filter by country, genre, mood or language. With no query, returns the most popular stations matching the filters. Returns each station's slug (needed by the other tools) and its Airtune page URL, where the user can listen.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Station name or part of it, e.g. \"BBC Radio 1\" or \"kexp\".",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "country": {
+            "description": "ISO 3166-1 alpha-2 country code, e.g. \"JP\".",
+            "pattern": "^[A-Za-z]{2}$",
+            "type": "string"
+          },
+          "genre": {
+            "description": "Genre tag, e.g. \"jazz\". The main genres, with the most stations: classical, country, dance, electronic, folk, hip-hop, jazz, news, pop, religious, rock, talk. The filter matches a station tag exactly, so some other common tags also work (\"ambient\", \"lofi\", \"top40\") with fewer stations, but spelling matters: \"smooth-jazz\" matches nothing. If a genre returns no stations, use the closest main genre or put the style in `query` instead of guessing another tag.",
+            "maxLength": 32,
+            "type": "string"
+          },
+          "mood": {
+            "description": "Mood id, one of: chill, energetic, focus, relax, happy, sleep. Any other value matches no station. For a mood not in this list, use the closest one, or describe the style with `genre` or `query`.",
+            "maxLength": 32,
+            "type": "string"
+          },
+          "language": {
+            "description": "Broadcast language, ISO 639-1, e.g. \"es\".",
+            "pattern": "^[a-z]{2}$",
+            "type": "string"
+          },
+          "limit": {
+            "description": "How many stations to return (1-20).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 20,
+            "type": "integer"
+          },
+          "locale": {
+            "description": "Language for country, genre and language names (ISO 639-1). Default: en.",
+            "enum": [
+              "en",
+              "tr",
+              "ar",
+              "ja",
+              "ru",
+              "pt",
+              "es",
+              "de",
+              "fr",
+              "it",
+              "nl",
+              "pl",
+              "zh",
+              "ko",
+              "hi",
+              "el"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.radio_search_stations.search"
+    },
+    {
+      "name": "airing_now",
+      "title": "Programmes on air now",
+      "description": "Radio programmes on air right now (or starting within 30 minutes), across stations that publish a schedule, most popular stations first. Optionally limited to one country. Each item names the show, its station and the station's Airtune page.",
+      "inputSchema": {
+        "properties": {
+          "country": {
+            "description": "ISO 3166-1 alpha-2 country code, e.g. \"DE\". Default: all countries.",
+            "pattern": "^[A-Za-z]{2}$",
+            "type": "string"
+          },
+          "limit": {
+            "description": "How many programmes to return (1-20).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 20,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.radio_airing_now.get"
+    },
+    {
+      "name": "list_categories",
+      "title": "Countries, genres, moods and languages",
+      "description": "The valid values for search_stations filters: country codes, genre slugs, mood slugs or language codes, each with a display name and the number of stations. Largest first.",
+      "inputSchema": {
+        "properties": {
+          "kind": {
+            "description": "Which list to return.",
+            "enum": [
+              "countries",
+              "genres",
+              "moods",
+              "languages"
+            ],
+            "type": "string"
+          },
+          "locale": {
+            "description": "Language for country, genre and language names (ISO 639-1). Default: en.",
+            "enum": [
+              "en",
+              "tr",
+              "ar",
+              "ja",
+              "ru",
+              "pt",
+              "es",
+              "de",
+              "fr",
+              "it",
+              "nl",
+              "pl",
+              "zh",
+              "ko",
+              "hi",
+              "el"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "kind": "countries"
+      },
+      "key": "search.radio_list_categories.get"
+    }
+  ]
+}

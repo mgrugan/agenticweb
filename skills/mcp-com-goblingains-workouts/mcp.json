@@ -1,0 +1,374 @@
+{
+  "name": "com.goblingains/workouts",
+  "title": "goblingains",
+  "description": "Conditioning workouts from a coached library: suggest, vary or invent one for your kit and time.",
+  "url": "https://api.goblingains.com/mcp",
+  "tools": [
+    {
+      "name": "list_archetypes",
+      "title": "List workout types",
+      "description": "The workout archetypes the generator makes, one per line: key, name, formats, minutes, line count, and the session slots it serves.",
+      "inputSchema": {
+        "properties": {
+          "style": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Keep only one style's archetypes: crossfit, hyrox or hybrid; all when omitted. Example: \"hyrox\".",
+            "title": "Style"
+          }
+        },
+        "title": "list_archetypesArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.workouts_list_archetypes.get"
+    },
+    {
+      "name": "list_equipment",
+      "title": "List equipment",
+      "description": "The equipment generate_workouts' `equipment` takes, one per line: key: name, with \"(machine)\" on ergometers (rower, ski erg, bikes). Keys, names and common names (\"echo\", \"row erg\", \"DB\", \"kb\") all work.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_equipmentArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.workouts_list_equipment.get"
+    },
+    {
+      "name": "find_movements",
+      "title": "Find movements",
+      "description": "Movement slugs whose name holds `query` (e.g. \"row\", \"sled\"), for generate_workouts' include and exclude, machines and runs first.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Text the movement name holds, any case. Example: \"sled\".",
+            "maxLength": 100,
+            "title": "Query",
+            "type": "string"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Keep one movement kind only, one of strength, olympic, plyo, cyclic, carry, mobility (cyclic: row, ski, bike, run); all when omitted. Example: \"cyclic\".",
+            "title": "Kind"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "find_movementsArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.workouts_find_movements.search"
+    },
+    {
+      "name": "generate_workouts",
+      "title": "Generate new workouts",
+      "description": "New workouts from our generator (no AI), as text: built from patterns counted in thousands of real workouts, for a training style, minutes, kit and who trains. Nothing is saved; other ones each call. Example, two people with an echo bike, rower and ski erg, 40-60 min: generate_workouts(count=5, people=2, partner=True, minutes_min=40, minutes_max=60, equipment=[\"echo-bike\", \"row-ergometer\", \"ski-erg\"]) A shortfall says what blocked it.",
+      "inputSchema": {
+        "properties": {
+          "count": {
+            "default": 3,
+            "description": "How many workouts, at most 5. Example: 3.",
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Count",
+            "type": "integer"
+          },
+          "format": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this format: for_time, amrap, emom, intervals. Any when omitted. Example: \"amrap\".",
+            "title": "Format"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the workout is for, in words: an intent (recovery, aerobic, long, threshold, vo2max, speed, test, compromised, strength-endurance, technique, partner) or a workout type (\"fartlek\", \"tempo\", \"hero wod\"). Several words keep what they share. Any when omitted. Example: \"recovery\".",
+            "title": "Intent"
+          },
+          "include": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                "maxItems": 30,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Movement slugs or names (from find_movements) every workout must hold; fewer come back the more are named. Example: [\"wallballs\"].",
+            "title": "Include"
+          },
+          "exclude": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                "maxItems": 30,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Movement slugs or names (from find_movements) every workout must leave out. Example: [\"burpees\"].",
+            "title": "Exclude"
+          },
+          "minutes_min": {
+            "anyOf": [
+              {
+                "maximum": 240,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Shortest estimated workout length, in minutes. Example: 10.",
+            "title": "Minutes Min"
+          },
+          "minutes_max": {
+            "anyOf": [
+              {
+                "maximum": 240,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Longest estimated workout length, in minutes. Example: 25.",
+            "title": "Minutes Max"
+          },
+          "equipment": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                "maxItems": 30,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the athletes have, as list_equipment keys or names (\"echo-bike\" or \"echo\", \"row erg\", \"ski erg\"), one item per entry. Say \"1 dumbbell\" or \"1 kettlebell\" when there is only one: movements needing a pair (farmers carry, dumbbell bench press) are left out. Other counts are ignored (\"1 echo\" is the echo bike): say how many train in people. Movements needing anything else (a bench press needs a bench) are left out; runs need \"running\" in the list. A name matching several keys or none is an error naming them. Example: [\"1 dumbbell\", \"box\", \"ski-erg\"]. Omitted is a full gym.",
+            "title": "Equipment"
+          },
+          "bodyweight": {
+            "default": true,
+            "description": "False also leaves out movements needing no equipment (burpees, runs), so only the listed equipment is used. Example: false.",
+            "title": "Bodyweight",
+            "type": "boolean"
+          },
+          "style": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this training style: running, hyrox, hybrid or crossfit. Any when omitted. Example: \"hyrox\".",
+            "title": "Style"
+          },
+          "partner": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "True: only partner workouts (two people share the work). False: none. Omitted: either when people is above 1, else none. Example: true.",
+            "title": "Partner"
+          },
+          "people": {
+            "default": 1,
+            "description": "How many train together with one of each machine. Above 1, only workouts they can share come back: partner workouts (taking turns on a station), workouts on no machine (side by side), or EMOMs/intervals with a different machine on every line and at least one line per person (start apart, rotate). Example: 2.",
+            "maximum": 20,
+            "minimum": 1,
+            "title": "People",
+            "type": "integer"
+          },
+          "sex": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Who trains, for the weights and machine doses: \"men\", \"women\", or \"mixed\" (a man and a woman together: each at their own; Hyrox stations at the mixed doubles race load). Omitted when the user did not say: every line reads both, men's/women's (\"9/6 kg\", \"12/10 kcal\"). Anything but men gets only workouts with a women's weight on every loaded line. Example: \"women\".",
+            "title": "Sex"
+          },
+          "show_scores": {
+            "default": false,
+            "description": "True adds a line of scores under each workout: can do it (%, the share of gym-goers who finish it as written), hard (0-100, how close the median gym-goer gets to their limit) and load (minutes x effort), and against the workout it was made from: stimulus (0-1, CrossFit's stimulus kept, with the levers changed), work (x the seed's), mix shift (how far the work moved between movement patterns), design (0-1) and, for Hyrox workouts, race fidelity (0-1). Off unless asked. Example: true.",
+            "title": "Show Scores",
+            "type": "boolean"
+          },
+          "cap_minutes": {
+            "anyOf": [
+              {
+                "maximum": 240,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A time cap the workout must fit, in whole minutes: no printed cap passes it. Words in intent such as \"time cap 30\" set it too. Example: 30.",
+            "title": "Cap Minutes"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "maximum": 3,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Level 1 to 3, 3 the toughest. 1 scaled: dumbbells, kettlebells and sandbags a size lighter, barbells 0.7x Rx, easier skills (ring rows for pull-ups). 2 Rx and Hyrox Open. 3: a size heavier, barbells 1.25x Rx, Hyrox Pro, harder skills (chest-to-bar for pull-ups, legless rope climbs). Words in intent such as \"pro\", \"open\", \"rx\" or \"scaled\" set it too; 2 when none. Example: 3.",
+            "title": "Level"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this body region: \"lower\" (legs, hips, cardio), \"upper\" (push, pull, core, ski and row) or \"core\" (core, cardio). Words in intent such as \"leg workout\", \"upper body\" or \"core\" set it too. Example: \"lower\".",
+            "title": "Region"
+          },
+          "rounds": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Exactly this many rounds: a for-time or interval workout repeated that often, an EMOM that many turns through its stations; never an AMRAP or a workout in parts. Words in intent such as \"5 rounds\" set it too. Example: 5.",
+            "title": "Rounds"
+          },
+          "zone_min": {
+            "anyOf": [
+              {
+                "maximum": 5,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Every zone the work names at least this, 1-5; a workout naming no zone is left out. Words in intent such as \"zones 2-4\" set it too. Example: 2.",
+            "title": "Zone Min"
+          },
+          "zone_max": {
+            "anyOf": [
+              {
+                "maximum": 5,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Every zone the work names at most this, 1-5. Example: 4.",
+            "title": "Zone Max"
+          }
+        },
+        "title": "generate_workoutsArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "count": 3
+      },
+      "key": "tools.workouts_generate_workouts.get"
+    }
+  ]
+}

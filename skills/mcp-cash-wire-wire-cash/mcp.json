@@ -1,0 +1,83 @@
+{
+  "name": "cash.wire/wire-cash",
+  "title": "Wire Cash: bank wire fees and transfer costs",
+  "description": "US bank wire fees, cutoff times and the cheapest ways to send money to Mexico, India, Philippines.",
+  "url": "https://wire.cash/mcp",
+  "tools": [
+    {
+      "name": "compare_bank_wire_fees",
+      "title": "Compare wire fees across banks",
+      "description": "Ranks US banks from lowest to highest published fee for one kind of wire (outgoing or incoming, domestic or international, in dollars or foreign currency), for personal or business accounts. Pass 2 to 17 banks, or none to rank every bank covered. Banks that do not publish the fee or do not offer the wire are listed last with the reason.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wire_type": {
+            "type": "string",
+            "enum": [
+              "domestic_outgoing",
+              "domestic_incoming",
+              "international_outgoing_usd",
+              "international_outgoing_foreign_currency",
+              "international_incoming"
+            ],
+            "description": "Which fee to compare: domestic_outgoing, domestic_incoming, international_outgoing_usd, international_outgoing_foreign_currency or international_incoming."
+          },
+          "banks": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 17,
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 60
+            },
+            "description": "Bank names to compare, e.g. [\"Chase\",\"Wells Fargo\",\"Ally\"]. Omit to rank all covered banks."
+          },
+          "account_type": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "business"
+            ],
+            "default": "personal",
+            "description": "personal (17 banks) or business (9 banks). Default personal."
+          }
+        },
+        "required": [
+          "wire_type"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "wire_type": "domestic_outgoing"
+      },
+      "key": "finance.wire_cash_compare_bank_wire_fees.get"
+    },
+    {
+      "name": "get_wire_cutoff_times",
+      "title": "Wire cutoff times and Fedwire hours",
+      "description": "Same-day wire cutoff times as each bank publishes them (latest first, Eastern time used for sorting), the Fedwire Funds Service operating hours, and the 2026 Federal Reserve holidays. Pass a date to learn whether it is a Fedwire business day and, if not, the next one. Pass a bank to get only its cutoffs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bank": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Optional bank name, e.g. \"Wells Fargo\". Omit for every bank."
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^2026-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "Optional date in 2026 as YYYY-MM-DD, e.g. 2026-11-27, to check whether Fedwire is open that day."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.wire_cash_get_wire_cutoff_times.get"
+    }
+  ]
+}

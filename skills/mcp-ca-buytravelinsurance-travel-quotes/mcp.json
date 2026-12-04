@@ -1,0 +1,238 @@
+{
+  "name": "ca.buytravelinsurance/travel-quotes",
+  "title": "BuyTravelInsurance.ca — Canada Travel & Super Visa",
+  "description": "Anonymous lookup of published Canadian Super Visa & travel insurance rate tables (FSRA #24229985).",
+  "url": "https://api.buytravelinsurance.ca/mcp",
+  "tools": [
+    {
+      "name": "get_travel_quotes",
+      "title": "Compare Published Canadian Travel Insurance Rate Tables",
+      "description": "Anonymous lookup of publicly published CAD rate tables across 14 Canadian insurers by age, duration, limit, deductible, and plan_tier (all, standard, enhanced). Returns side-by-side brochures and external links. Do NOT use for auto, home, or commercial insurance. Never request, collect, or pass personal health information, medical history, diagnoses, or pre-existing condition status. Any eligibility or medical questionnaire is completed solely on the licensed insurer's external website after handoff.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "traveler_age"
+        ],
+        "properties": {
+          "traveler_age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99,
+            "description": "Primary traveller age in years for rate-table bracket lookup (0 to 99, e.g., 68)."
+          },
+          "program": {
+            "type": "string",
+            "enum": [
+              "super_visa",
+              "visitors",
+              "abroad",
+              "student"
+            ],
+            "description": "Travel product category: 'super_visa', 'visitors', 'abroad', or 'student' (defaults to 'super_visa' for 365 days, otherwise 'visitors')."
+          },
+          "trip_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Trip duration in days between 1 and 365 (e.g., 365 for annual, 30 for a one-month visit)."
+          },
+          "coverage_amount": {
+            "type": "integer",
+            "minimum": 10000,
+            "maximum": 10000000,
+            "description": "Published policy limit in CAD (default 100000; supported tiers: 10000, 15000, 25000, 50000, 100000, 150000, 200000, 300000, 500000, 1000000, 2000000, 5000000)."
+          },
+          "deductible": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Per-claim deductible in CAD (default 0; published tiers: 0, 100, 250, 500, 1000, 2500, 5000, 10000)."
+          },
+          "plan_tier": {
+            "type": "string",
+            "enum": [
+              "all",
+              "standard",
+              "enhanced"
+            ],
+            "description": "Published product tier filter: 'all' compares standard and enhanced published rate tiers side-by-side, 'standard' shows base published plans, 'enhanced' shows extended-tier published plans (default 'all')."
+          },
+          "couple_age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99,
+            "description": "Optional second traveller age in years (0 to 99, e.g., 66) for two-person published rate comparison."
+          },
+          "destination": {
+            "type": "string",
+            "enum": [
+              "usa",
+              "non-usa",
+              "canada"
+            ],
+            "description": "Destination region for Canadians travelling abroad ('usa', 'non-usa', or 'canada', e.g., 'usa')."
+          },
+          "trip_type": {
+            "type": "string",
+            "enum": [
+              "single",
+              "multi"
+            ],
+            "description": "Trip structure for Canadians travelling abroad ('single' for one trip or 'multi' for annual multi-trip)."
+          },
+          "monthly_only": {
+            "type": "boolean",
+            "description": "Set true to filter published plans that offer monthly installment billing schedules (e.g., true)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "description": "Maximum number of published plans to return, from 1 to 15 (default 8)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "traveler_age": 0,
+        "limit": 3
+      },
+      "key": "travel.travel_quotes_get_travel_quotes.get"
+    },
+    {
+      "name": "quote_canada_super_visa_insurance",
+      "title": "Compare Published Super Visa Rate Tables",
+      "description": "Anonymous lookup of publicly published $100,000+ CAD 365-day IRCC Super Visa rate tables across 14 Canadian insurers by age, deductible, and plan_tier (all, standard, enhanced). Returns side-by-side rates and external links. Do NOT use for auto, home, or commercial insurance. Never request, collect, or pass personal health information, medical history, diagnoses, or pre-existing condition status. Any eligibility or medical questionnaire is completed solely on the licensed insurer's external website after handoff.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "applicant_age"
+        ],
+        "properties": {
+          "applicant_age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99,
+            "description": "Age in years for published 365-day Super Visa rate-table lookup (0 to 99, e.g., 68)."
+          },
+          "coverage_amount_cad": {
+            "type": "integer",
+            "minimum": 100000,
+            "maximum": 1000000,
+            "description": "Published Super Visa policy limit in CAD (default 100000; IRCC tiers: 100000, 150000, 200000, 300000, 500000, 1000000)."
+          },
+          "deductible_cad": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Per-claim deductible in CAD (default 0; published tiers: 0, 100, 250, 500, 1000, 2500, 5000, 10000)."
+          },
+          "plan_tier": {
+            "type": "string",
+            "enum": [
+              "all",
+              "standard",
+              "enhanced"
+            ],
+            "description": "Published product tier filter: 'all' compares standard and enhanced published rate tiers side-by-side, 'standard' shows base published plans, 'enhanced' shows extended-tier published plans (default 'all')."
+          },
+          "prefer_monthly_plan": {
+            "type": "boolean",
+            "description": "Set true to filter published tables to plans with monthly installment billing options (default false)."
+          },
+          "couple_age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99,
+            "description": "Optional age in years of a second parent or grandparent for couple rate-table comparison (e.g., 66)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "description": "Maximum number of published plans to return, from 1 to 15 (default 8)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "applicant_age": 0,
+        "limit": 3
+      },
+      "key": "travel.travel_quotes_quote_canada_super_visa_insu.get"
+    },
+    {
+      "name": "quote_visitor_to_canada_medical",
+      "title": "Compare Published Visitor to Canada Rate Tables",
+      "description": "Anonymous lookup of publicly published CAD Visitor to Canada rate tables across 14 Canadian insurers by age, trip duration, deductible, and plan_tier (all, standard, enhanced). Returns side-by-side rates and external links. Do NOT use for auto, home, or commercial insurance. Never request, collect, or pass personal health information, medical history, diagnoses, or pre-existing condition status. Any eligibility or medical questionnaire is completed solely on the licensed insurer's external website after handoff.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "applicant_age",
+          "trip_duration_days"
+        ],
+        "properties": {
+          "applicant_age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99,
+            "description": "Age in years of the visitor for published rate-table bracket lookup (0 to 99, e.g., 62)."
+          },
+          "trip_duration_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Visit duration in days from 1 to 365 (e.g., 30 for a one-month stay or 90 for three months)."
+          },
+          "coverage_amount_cad": {
+            "type": "integer",
+            "minimum": 10000,
+            "maximum": 1000000,
+            "description": "Published Visitor policy limit in CAD (default 100000; tiers: 10000, 15000, 25000, 50000, 100000, 150000, 200000, 300000, 500000, 1000000)."
+          },
+          "deductible_cad": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Per-claim deductible in CAD (default 0; published tiers: 0, 100, 250, 500, 1000, 2500, 5000, 10000)."
+          },
+          "plan_tier": {
+            "type": "string",
+            "enum": [
+              "all",
+              "standard",
+              "enhanced"
+            ],
+            "description": "Published product tier filter: 'all' compares standard and enhanced published rate tiers side-by-side, 'standard' shows base published plans, 'enhanced' shows extended-tier published plans (default 'all')."
+          },
+          "prefer_monthly_plan": {
+            "type": "boolean",
+            "description": "Set true to filter published plans offering monthly installment billing options (default false)."
+          },
+          "couple_age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99,
+            "description": "Optional companion age in years (0 to 99, e.g., 59) for two-person published rate-table lookup."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "description": "Maximum number of published plans to return, from 1 to 15 (default 8)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "applicant_age": 0,
+        "trip_duration_days": 1,
+        "limit": 3
+      },
+      "key": "travel.travel_quotes_quote_visitor_to_canada_medi.get"
+    }
+  ]
+}

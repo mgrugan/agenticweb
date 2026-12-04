@@ -1,0 +1,14 @@
+# european eSIM — one eSIM for all of Europe
+
+Travel eSIM for 33 European countries, 90 days: live quotes by GB, country check, buy link.
+
+Hosted MCP server `https://europeanesim.com/wp-json/europeanesim/mcp`, listed in the official MCP registry as `com.europeanesim/esim-catalog`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Shop facts** (`travel.esim_catalog_get_shop_facts.get`): What european eSIM is and how it works, in the shop’s own words: one mobile-data eSIM for 33 countries in Europe, one data pool, validity (90 days from the first connection), recharge, delivery, installation, devices, payment, refunds, My eSIM, e-mails, support. Use for any question that is not a price or a country.
+- **List coverage** (`travel.esim_catalog_list_coverage.get`): Every country the european eSIM includes (33 in Europe, the UK, Norway, Iceland and Turkey among them), the European countries that are NOT included, and the starting price (the smallest data size). Use to show where the eSIM works.
+- **Is a country included?** (`travel.esim_catalog_check_country.get`): Is one country included? Pass its name in any language or its ISO-2 code (map a city to its country first). Returns included true/false; when included, the server price of the european eSIM at the asked (or default) data size and its buy_url. Countries such as Switzerland or Serbia come back included=false.
+- **Quote the eSIM** (`travel.esim_catalog_quote_esim.get`): Use while the customer is still deciding — "how much is …?": the exact server price of ONE european eSIM at a data size — the amount the customer would pay — with the number of countries, the validity (90 days from the first connection), hotspot, the recharge options and prices, and a buy_url for reference. Quote the price as returned; never compute or scale it. When the customer says they want to buy, call start_checkout.
+- **Price grid** (`travel.esim_catalog_price_grid.get`): Every data size (or the sizes asked for) in one call, each with the server price and its own buy_url. Same server prices as quote_esim.
+- **Start secure checkout** (`travel.esim_catalog_start_checkout.get`): Use only once the customer has decided to buy ("I'll take it", "how do I buy?"): the checkout handoff for one choice (same input as quote_esim). Returns the buy_url to give the customer, the final price and a ready-to-send checkout block (next_step, payment_methods, delivery) — the shop page opens preset to exactly this data size; the customer presses the buy button (buy_button in the result, e.g. "Get your eSIM" in English) and pays securely. No account needed; the eSIM is delivered on screen and by e-mail right after payment. No in-chat order tracking, no discount codes. For prices while the

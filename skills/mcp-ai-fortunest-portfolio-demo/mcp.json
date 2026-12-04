@@ -1,0 +1,354 @@
+{
+  "name": "ai.fortunest/portfolio-demo",
+  "title": "Fortunest demo",
+  "description": "Free demo of Fortunest: a sample multi-broker portfolio your AI can query. No account needed.",
+  "url": "https://app.fortunest.ai/mcp/demo",
+  "tools": [
+    {
+      "name": "get_core",
+      "title": "Portfolio overview",
+      "description": "DEMO portfolio (synthetic, shared, read-only). Read the whole portfolio as one small digest (at most 16 000 characters, about 4 000 tokens) instead of the enormous get_context union: asOf, the value/cash/day-change/P-L totals with the per-account split, time-weighted and money-weighted performance, the six risk headlines (max drawdown, current drawdown, volatility p.a., Sharpe, Sortino, worst day), the ten largest holdings by weight with weight, value, day change and total gain, the asset-class and sector allocation with target drift where targets are set, the trade plan's buy/sell/net totals ",
+      "inputSchema": {
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "memories",
+                "notes",
+                "strategy",
+                "macro",
+                "recentTrades"
+              ]
+            },
+            "maxItems": 5,
+            "minItems": 0
+          }
+        },
+        "required": [],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.portfolio_demo_get_core.get"
+    },
+    {
+      "name": "holdings",
+      "title": "Holdings",
+      "description": "DEMO portfolio (synthetic, shared, read-only). Read the holdings table — the positions themselves — instead of the whole context. sort: weight (default), value, dayChange (today's money move), dayChangePct (today's move in percent), gainPct, gainAbs, loss (biggest losses first), name, symbol; order desc|asc overrides the sensible default for the key. limit is 1-50 (default 10) with offset/nextOffset paging. filter narrows by account label, assetClass (Equities, Bonds, Gold & commodities, Real estate, Crypto, Cash, Other), category, sector, region, currency, an explicit symbols list and minWeig",
+      "inputSchema": {
+        "properties": {
+          "sort": {
+            "enum": [
+              "weight",
+              "value",
+              "dayChange",
+              "dayChangePct",
+              "gainPct",
+              "gainAbs",
+              "loss",
+              "name",
+              "symbol"
+            ]
+          },
+          "order": {
+            "enum": [
+              "desc",
+              "asc"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "filter": {
+            "type": "object",
+            "properties": {
+              "account": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "assetClass": {
+                "enum": [
+                  "Equities",
+                  "Bonds",
+                  "Gold & commodities",
+                  "Real estate",
+                  "Crypto",
+                  "Cash",
+                  "Other"
+                ]
+              },
+              "category": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48
+              },
+              "sector": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "region": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "currency": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12
+              },
+              "symbols": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "maxItems": 60,
+                "minItems": 0
+              },
+              "minWeight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "fields": {
+            "enum": [
+              "core",
+              "fundamentals",
+              "lots",
+              "all"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.portfolio_demo_holdings.get"
+    },
+    {
+      "name": "holding",
+      "title": "One holding",
+      "description": "DEMO portfolio (synthetic, shared, read-only). Read ONE position in depth — the asset drawer, as data. Give symbol, or symbols for SEVERAL positions in one call (up to 25; the two are mutually exclusive and one of them is required). A batch answers {batch: true, symbols, results keyed by ticker, missing, truncated} — never call this once per ticker when you already know the list. The symbol may be held or merely on the watchlist. include picks the blocks: fundamentals (valuation, growth, fair value, analyst view), lots (open and tax-free quantity, next maturity), news (the cached recent headli",
+      "inputSchema": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "symbols": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "maxItems": 25,
+            "minItems": 1,
+            "description": "Several tickers in ONE call — up to 25. Send this instead of calling once per ticker; `symbol` and `symbols` are mutually exclusive. The answer is keyed by symbol under `results`, with `missing` naming the ones that had no data."
+          },
+          "include": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "fundamentals",
+                "lots",
+                "news",
+                "insider",
+                "events",
+                "correlations",
+                "warnings",
+                "priceHistory",
+                "description",
+                "checks"
+              ]
+            },
+            "maxItems": 8,
+            "minItems": 0
+          },
+          "range": {
+            "enum": [
+              "1m",
+              "3m",
+              "6m",
+              "1y",
+              "ytd",
+              "max"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.portfolio_demo_holding.get"
+    },
+    {
+      "name": "allocation",
+      "title": "Allocation",
+      "description": "DEMO portfolio (synthetic, shared, read-only). Read ONE dimension of the portfolio's allocation — where the money is, and how far that is from the user's saved targets — instead of the whole context. dimension: assetClass, sector, region, currency, cap, type, account (default assetClass; there is no separate broker dimension — an account label IS its broker). depth (1-30, default 10) keeps the largest segments and groups the rest into `other`; a segment already named 'Other' is the app's own fold of its smallest segments. withTargets (default true) adds targetPct and driftPct in percentage poi",
+      "inputSchema": {
+        "properties": {
+          "dimension": {
+            "enum": [
+              "assetClass",
+              "sector",
+              "region",
+              "currency",
+              "cap",
+              "type",
+              "account"
+            ]
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "withTargets": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.portfolio_demo_allocation.get"
+    },
+    {
+      "name": "risk",
+      "title": "Risk summary",
+      "description": "DEMO portfolio (synthetic, shared, read-only). Read the portfolio's risk picture in selectable pieces instead of the whole context. include (default ['metrics']) ⊆ metrics, drawdown, correlations, diversification, benchmarks, fxAttribution, fingerprint. metrics = volatility, Sharpe, Sortino, max and current drawdown, best and worst day, plus the note on what the per-holding risk figures mean. drawdown = the max drawdown's peak, trough, recovery and length, and the current one. correlations = the strongest pairs, strongest absolute correlation first, with the effective number of independent bet",
+      "inputSchema": {
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "metrics",
+                "drawdown",
+                "correlations",
+                "diversification",
+                "benchmarks",
+                "fxAttribution",
+                "fingerprint"
+              ]
+            },
+            "maxItems": 7,
+            "minItems": 0
+          },
+          "range": {
+            "enum": [
+              "all",
+              "1y"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.portfolio_demo_risk.get"
+    },
+    {
+      "name": "chart_values",
+      "title": "Chart values",
+      "description": "DEMO portfolio (synthetic, shared, read-only). The Portfolio value chart's lines on up to 6 dates, from the series the chart draws: value, valueDate, change and returnPct since the chart start (from), ranking, highestBenchmark. date: YYYY-MM-DD or \"today\" (one or a list; omitted = today). lines: \"Portfolio Total\", an account, type:/sector:/category:<name>, or \"inflation\" (the inflation hurdle; adds real returns). from: YYYY-MM-DD, or \"\" for the first transaction. benchmarks: keys or custom benchmark names. In the in-app chat lines, benchmarks and from default to the chart on screen. A benchmar",
+      "inputSchema": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "maxItems": 6,
+                "minItems": 1
+              }
+            ]
+          },
+          "benchmarks": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "sp500",
+                    "world",
+                    "nasdaq",
+                    "bonds",
+                    "gold",
+                    "usd",
+                    "btc"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                }
+              ]
+            },
+            "maxItems": 7,
+            "minItems": 0
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 12,
+            "minItems": 0
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          }
+        },
+        "required": [],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.portfolio_demo_chart_values.get"
+    }
+  ]
+}

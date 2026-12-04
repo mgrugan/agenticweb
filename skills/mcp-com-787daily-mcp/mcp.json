@@ -1,0 +1,169 @@
+{
+  "name": "com.787daily/mcp",
+  "title": "com.787daily/mcp",
+  "description": "Puerto Rico news summaries and live island conditions from 787daily, read-only over MCP.",
+  "url": "https://mcp.787daily.com/mcp",
+  "tools": [
+    {
+      "name": "get_daily_briefing",
+      "title": "Puerto Rico Morning Brief",
+      "description": "Today's Morning Brief from 787daily: the day's top Puerto Rico stories as the brief curates them, in its order, each with its one-line takeaway. Each story's url is 787daily's summary page; sourceUrl is the outlet's original report, most of them in Spanish (null for 787daily's own pieces). moreAt is the brief itself. Returns summaries + links only; for the newest stories as they publish, use keyword_search_news with no query.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "description": "How many stories to return (default 10)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_get_daily_briefing.get"
+    },
+    {
+      "name": "keyword_search_news",
+      "title": "Search Puerto Rico news by keyword",
+      "description": "Keyword search over 787daily's Puerto Rico news archive by title/summary and optional section (Act 60 stories count as business). Accents are optional: 'mayaguez' finds Mayagüez. Returns news only (no guide listings), newest first, each with a link to 787daily's summary page, which credits and links the outlet's original report; 787daily's own desk pieces, running-story timelines and feature stories (/features/) are in it too. For semantic/vector search, use search_news.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "Keyword search over title + summary; omit for the newest stories",
+            "type": "string",
+            "maxLength": 200
+          },
+          "section": {
+            "description": "Filter to one section slug",
+            "type": "string",
+            "enum": [
+              "politics",
+              "infrastructure",
+              "business",
+              "community",
+              "culture"
+            ]
+          },
+          "limit": {
+            "description": "Max results (default 20)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_keyword_search_news.search"
+    },
+    {
+      "name": "search_pr_news",
+      "title": "Search Puerto Rico news by keyword (legacy name)",
+      "description": "Legacy alias for keyword_search_news. Keyword search over title/summary and optional section; use search_news for semantic/vector search.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "Keyword search over title + summary; omit for the newest stories",
+            "type": "string",
+            "maxLength": 200
+          },
+          "section": {
+            "description": "Filter to one section slug",
+            "type": "string",
+            "enum": [
+              "politics",
+              "infrastructure",
+              "business",
+              "community",
+              "culture"
+            ]
+          },
+          "limit": {
+            "description": "Max results (default 20)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_search_pr_news.search"
+    },
+    {
+      "name": "list_sections",
+      "title": "787daily news sections",
+      "description": "List 787daily's news sections (categories) and what each covers.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_list_sections.get"
+    },
+    {
+      "name": "list_condition_spots",
+      "title": "Surf, dive and kite spots",
+      "description": "List every 787daily Puerto Rico adventure spot with its activities and the CURRENT activity-window verdict (good/fair/marginal/poor, scored from buoy + marine data at the site's last build). Use a spot's key with get_conditions for live numbers.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_list_condition_spots.get"
+    },
+    {
+      "name": "search_news",
+      "title": "Search Puerto Rico news by meaning",
+      "description": "Semantic vector search over 787daily's Puerto Rico news corpus. Returns the most relevant article matches (title, URL, topic, date, score, and for a story the outlet that reported it: source, sourceUrl) for a free-text query — without generating an answer. Use this when you want matching articles rather than a synthesized answer. Every url is absolute. Limited to 30 calls a minute per client (the site's own limit); keyword_search_news has no such cap. (Written answers for people are at https://787daily.com/ask; there is no answer tool here.)",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Free-text question or topic to search for (up to 300 characters)"
+          },
+          "topK": {
+            "description": "Max results to return (default 6)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "media.mcp_search_news.search"
+    }
+  ]
+}

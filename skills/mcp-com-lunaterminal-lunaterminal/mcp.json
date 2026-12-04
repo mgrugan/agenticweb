@@ -1,0 +1,386 @@
+{
+  "name": "com.lunaterminal/lunaterminal",
+  "title": "LunaTerminal",
+  "description": "Planning calculators and market data for financial advisors: Roth, RMD, Social Security, 13F.",
+  "url": "https://lunaterminal.com/mcp",
+  "tools": [
+    {
+      "name": "compliance_screen",
+      "title": "Compliance screen",
+      "description": "Screen draft client communications (emails, letters, social posts, meeting notes) for common FINRA/SEC communication-rule problems, including guarantees, misleading projections, pressure tactics, testimonials, specific recommendations, tax claims, missing performance disclosures, and Social Security or account numbers. Returns a status (clear, review or revise), findings with suggested revisions, and disclosure language for the firm’s compliance review.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 60000,
+            "description": "The text to screen, up to 60,000 characters."
+          },
+          "clientFacing": {
+            "type": "boolean",
+            "description": "True (default) when the text goes to a client or the public; checks for a general risk disclosure."
+          },
+          "hasProfile": {
+            "type": "boolean",
+            "description": "True when the client has a documented risk profile on file; lowers the severity of specific recommendations."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee"
+      },
+      "key": "finance.lunaterminal_compliance_screen.get"
+    },
+    {
+      "name": "risk_profile_score",
+      "title": "Risk profile score",
+      "description": "Score the eight-question risk questionnaire and map the client to a model portfolio. Four questions measure capacity to absorb losses and four measure willingness to take risk. The profile uses the lower of the two. With no answers, the result contains the questions and choices. With eight answers scored from 1 to 5, it returns the profile, score, rationale, model allocation, and illustrative return and volatility.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "All eight answers, each 1-5 (1 = first option). Omit to get the questionnaire.",
+            "properties": {
+              "horizon": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "When will the client need to start withdrawing a significant part of this money? 1 = Within 3 years; 2 = 3 to 5 years; 3 = 6 to 10 years; 4 = 11 to 15 years; 5 = More than 15 years."
+              },
+              "withdrawals": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "How much of the portfolio will the client withdraw each year over the next five years? 1 = More than 10%; 2 = 6% to 10%; 3 = 3% to 5%; 4 = Less than 3%; 5 = None."
+              },
+              "income": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "How stable is the client’s income, excluding this portfolio? 1 = No other income; relies on this portfolio; 2 = Unstable; 3 = Somewhat stable; 4 = Stable; 5 = Very stable with a surplus."
+              },
+              "reserves": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "How much emergency savings does the client hold outside this portfolio? 1 = None; 2 = Less than 3 months of expenses; 3 = 3 to 6 months; 4 = 6 to 12 months; 5 = More than 12 months."
+              },
+              "drawdown": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "If the portfolio fell 20% over a few months, the client would most likely… 1 = Sell everything; 2 = Sell some; 3 = Wait it out; 4 = Rebalance into stocks; 5 = Add significant new money."
+              },
+              "range": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "Which one-year range of outcomes would the client accept? (illustrative) 1 = −2% to +6%; 2 = −6% to +12%; 3 = −12% to +20%; 4 = −20% to +30%; 5 = −30% to +45%."
+              },
+              "objective": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "What is the client’s primary objective for this money? 1 = Preserve capital; 2 = Generate income; 3 = Balance growth and income; 4 = Growth; 5 = Aggressive growth."
+              },
+              "experience": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "How would you describe the client’s investing experience? 1 = None; 2 = Limited; 3 = Moderate; 4 = Experienced; 5 = Extensive, including market downturns."
+              }
+            }
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.lunaterminal_risk_profile_score.get"
+    },
+    {
+      "name": "retirement_plan",
+      "title": "Retirement plan (Monte Carlo)",
+      "description": "Run a retirement Monte Carlo simulation in today's dollars: probability that savings last through the planning age, the range of portfolio values at retirement and at the end, median depletion age when paths fail, the initial withdrawal rate, the effect of three levers (save more, retire two years later, spend 10% less) and the highest spending that keeps the target success rate. Required: currentAge, retirementAge, planToAge, savings and spending. Return and volatility default to afa's capital market assumptions for the chosen model (a step more conservative in retirement); other optional inp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "currentAge",
+          "retirementAge",
+          "planToAge",
+          "savings",
+          "spending"
+        ],
+        "properties": {
+          "currentAge": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 100,
+            "description": "Current age."
+          },
+          "retirementAge": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 100,
+            "description": "Retirement age."
+          },
+          "planToAge": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 110,
+            "description": "Plan through age."
+          },
+          "savings": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000000,
+            "description": "Current investable savings."
+          },
+          "contribution": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Annual savings until retirement."
+          },
+          "contributionGrowth": {
+            "type": "number",
+            "minimum": -10,
+            "maximum": 10,
+            "description": "Annual savings growth above inflation (%)."
+          },
+          "spending": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Annual retirement spending from the portfolio and other income, in today’s dollars."
+          },
+          "otherIncome": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Social Security, pensions and other income per year, in today’s dollars."
+          },
+          "otherIncomeAge": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 100,
+            "description": "Age other income starts."
+          },
+          "expectedReturn": {
+            "type": "number",
+            "minimum": -5,
+            "maximum": 20,
+            "description": "Expected annual return before retirement (%)."
+          },
+          "volatility": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Annual volatility before retirement (%)."
+          },
+          "expectedReturnRetired": {
+            "type": "number",
+            "minimum": -5,
+            "maximum": 20,
+            "description": "Expected annual return in retirement (%)."
+          },
+          "volatilityRetired": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Annual volatility in retirement (%)."
+          },
+          "inflation": {
+            "type": "number",
+            "minimum": -2,
+            "maximum": 15,
+            "description": "Inflation (%)."
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "conservative",
+              "moderately_conservative",
+              "moderate",
+              "growth",
+              "aggressive"
+            ],
+            "description": "Model portfolio used for omitted return and volatility inputs: conservative (20% stocks), moderately_conservative (40% stocks), moderate (60% stocks), growth (75% stocks), aggressive (90% stocks). Default moderate."
+          },
+          "trials": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 10000,
+            "description": "Number of simulated market paths (default 2000)."
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483648,
+            "description": "Random seed; the same inputs and seed give the same result (default 1)."
+          },
+          "withdrawalTaxRate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Average tax rate on withdrawals in percent; withdrawals are grossed up for it (default 0)."
+          },
+          "distribution": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "fat"
+            ],
+            "description": "normal (default) or fat-tailed returns (Student-t), which make severe years more frequent."
+          },
+          "targetSuccess": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 99,
+            "description": "Success rate in percent used for sustainable spending (default 85)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "currentAge": 18,
+        "retirementAge": 30,
+        "planToAge": 60,
+        "savings": 0,
+        "spending": 0
+      },
+      "key": "finance.lunaterminal_retirement_plan.get"
+    },
+    {
+      "name": "roth_conversion_plan",
+      "title": "Roth conversion plan",
+      "description": "Compare Roth conversion strategies year by year under 2026 federal tax law in today's dollars: no conversions versus filling the 12%, 22%, 24% or 32% bracket each year until RMDs start (or stopAge). Models RMDs, Social Security taxation, the senior deduction, a flat state tax and heirs' tax on the remaining traditional balance, and flags IRMAA years. Returns each strategy's lifetime tax, after-tax wealth and amount converted, the best strategy by after-tax wealth, its year-by-year schedule, and the assumptions. Required: filingStatus, birthYear and traditional balance.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "filingStatus",
+          "birthYear",
+          "traditional"
+        ],
+        "properties": {
+          "filingStatus": {
+            "type": "string",
+            "enum": [
+              "single",
+              "mfj"
+            ],
+            "description": "single or mfj (married filing jointly)."
+          },
+          "birthYear": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2026,
+            "description": "Client birth year."
+          },
+          "spouseBirthYear": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2026,
+            "description": "Spouse birth year (mfj only; default same as client)."
+          },
+          "traditional": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Traditional IRA/401(k) balance in dollars."
+          },
+          "roth": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Roth balance (default 0)."
+          },
+          "taxable": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Taxable account balance that pays conversion tax (default 0)."
+          },
+          "otherIncome": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Wages and pensions per year (default 0)."
+          },
+          "otherIncomeEndAge": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120,
+            "description": "Age when other income stops (default never)."
+          },
+          "socialSecurity": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Household Social Security benefits.",
+            "properties": {
+              "annual": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Household benefits per year, today's dollars."
+              },
+              "startAge": {
+                "type": "integer",
+                "minimum": 62,
+                "maximum": 70,
+                "description": "Client age when benefits start."
+              }
+            }
+          },
+          "startAge": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 110,
+            "description": "First plan year age (default the client's age in 2026)."
+          },
+          "endAge": {
+            "type": "integer",
+            "minimum": 19,
+            "maximum": 120,
+            "description": "Last plan year age (default 95)."
+          },
+          "stopAge": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120,
+            "description": "Last conversion age (default the year before RMDs start)."
+          },
+          "realReturn": {
+            "type": "number",
+            "minimum": -10,
+            "maximum": 15,
+            "description": "Annual return after inflation in percent (default 0)."
+          },
+          "stateTaxRate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 15,
+            "description": "Flat state income tax rate in percent (default 0)."
+          },
+          "heirTaxRate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50,
+            "description": "Heirs' tax rate on the inherited traditional balance in percent (default 24)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "filingStatus": "single",
+        "birthYear": 1900,
+        "traditional": 0
+      },
+      "key": "finance.lunaterminal_roth_conversion_plan.get"
+    }
+  ]
+}

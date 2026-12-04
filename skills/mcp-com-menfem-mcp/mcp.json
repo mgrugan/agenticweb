@@ -1,0 +1,177 @@
+{
+  "name": "com.menfem/mcp",
+  "title": "MenFem",
+  "description": "AI infrastructure and markets, with our own money in: calls, company research, compute data.",
+  "url": "https://menfem.com/mcp",
+  "tools": [
+    {
+      "name": "findArticles",
+      "title": "Search articles",
+      "description": "Search MenFem's published articles by title and excerpt. Returns up to 20 matches with slug, title, excerpt, and publish date.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query — at least 2 characters.",
+            "minLength": 2
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max results (1-20, default 10).",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "data.mcp_findarticles.search"
+    },
+    {
+      "name": "checkClaim",
+      "title": "Check a claim against the record",
+      "description": "Search The Primary Record — MenFem's ledger of market-moving claims graded against companies' own primary documents. Returns each claim's sourcing grade (anonymous/named/official-filing), what the company's attested filing says, and whether it was CONFIRMED, DENIED, PARTIAL, or is still OPEN. Use to answer 'was that report ever confirmed?' or 'what does the filing actually say?'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Company name, ticker, or claim keywords.",
+            "minLength": 2
+          },
+          "status": {
+            "type": "string",
+            "description": "Optional filter: OPEN, CONFIRMED, DENIED, or PARTIAL.",
+            "enum": [
+              "OPEN",
+              "CONFIRMED",
+              "DENIED",
+              "PARTIAL"
+            ]
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max results (1-20, default 10).",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "data.mcp_checkclaim.get"
+    },
+    {
+      "name": "getRecentMarketCalls",
+      "title": "Recent market calls",
+      "description": "List MenFem's most recently published market calls — on-the-record predictions with entry prices and time horizons. A row is a summary by default, without the thesis; pass detail: \"full\" for the thesis. It pages: total is every open call, and nextOffset, when it is not null, is the offset of the next page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          },
+          "offset": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0,
+            "description": "How many calls to skip, newest first: pass the nextOffset of the page before."
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "full"
+            ],
+            "default": "summary",
+            "description": "summary (default) leaves out each thesis; full returns it."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.mcp_getrecentmarketcalls.get"
+    },
+    {
+      "name": "getTokenPrices",
+      "title": "Model list prices (dated)",
+      "description": "Per-model LLM inference list prices — a DATED, HAND-READ price table, not a live index. The swept Token Price Index was retired on 2026-08-19; what this returns is the constant that replaced it, stamped with the date it was read (see the `observedAt` on the response and on every row). Treat a row as a historical observation, not a current quote, and re-check the provider before quoting a price. Returns one row per model (input/output $ per Mtok, cached-input price, context window), filterable by capability tier, access (open-weight vs closed-API), and provider. Fully open — no auth or scope re",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": "string",
+            "enum": [
+              "frontier",
+              "strong",
+              "mid",
+              "small"
+            ],
+            "description": "Filter by capability tier."
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ],
+            "description": "Filter by model access — open-weight or closed/API-only."
+          },
+          "provider": {
+            "type": "string",
+            "description": "Filter by provider name (case-insensitive substring match)."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max rows (1-100, default 50).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.mcp_gettokenprices.get"
+    },
+    {
+      "name": "getPriceSpreads",
+      "title": "Open vs closed price spreads",
+      "description": "Open-vs-closed price spreads — per capability tier, the cheapest open-weight vs closed-API model price and the resulting cost multiple, computed across three workload profiles (general/agentic/reasoning, weighted by input:output ratio). Derived from the same DATED, HAND-READ price table as getTokenPrices: the swept Token Price Index was retired on 2026-08-19, so the response `observedAt` is when the underlying prices were read, not now. Fully open — no auth or scope required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": "string",
+            "description": "Optional capability-tier filter (case-insensitive substring, e.g. \"frontier\"). Omit for all tiers."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.mcp_getpricespreads.get"
+    }
+  ]
+}

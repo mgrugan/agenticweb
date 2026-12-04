@@ -1,0 +1,965 @@
+{
+  "name": "com.openagentguide/catalog",
+  "title": "Open Agent Guide",
+  "description": "Find and compare AI products by API, MCP support, pricing, compliance, and more.",
+  "url": "https://www.openagentguide.com/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Search Products",
+      "description": "Search AI-native products by free text, membership (category, job-to-be-done, capability, publisher organization or person, SDK language, license, certification, access control, agent skill, benchmark, documentation resource, MFA type), AI-native ``tier``, active-offer ``billing_model``/``payment_method``, or affordance booleans (``has_mcp`` selects hosted MCP servers; ``has_mcp_url`` narrows that to a dialable endpoint url; ``has_api_spec`` and ``spec_type`` select API specs). Membership and reference filters take one slug or an array (OR within a filter; filters combine with AND). ``view=\"co",
+      "inputSchema": {
+        "properties": {
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Free-text search across products. Search matches product name, description, and related capability and job-to-be-done names by meaning, so query the capability a product provides, such as \"weather forecast\", not the user's whole goal, such as \"plan a family outing based on weather\". When set, the response carries a page-level `strong_match` boolean: `false` means every returned product surfaced only through approximate meaning-similarity, or there were none, so narrow the search before relying on a result. On a `false` match the response also lists `suggested_categories` and `suggested_jobs_to_be_done` (lexical matches most-populated first, semantic matches nearest-intent first; each with a `product_count` and a `match_kind`) — pass a suggestion's slug to the matching filter to switch from free-text search to exact membership. `match_kind` is `lexical` when the term's label contained your wording and `semantic` when it is a close match on intent worth checking. An empty suggestion list means neither your wording nor its intent matched a term; retry with a shorter query or browse the taxonomy."
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Deprecated alias for search; renames to the same catalog parameter. Use search instead (ADR-0033)."
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by category slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "job_to_be_done": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by job-to-be-done slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "capability": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Deprecated alias for capability_slug. Supply only one spelling."
+          },
+          "capability_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by capability slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "organization": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by publisher organization slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "person": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by publisher person slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "sdk_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by a product SDK's programming-language slug, e.g. python. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "certification": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by compliance certification slug, e.g. soc-2. List tool: list_compliance_certifications. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "license": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by license slug, e.g. apache-2-0. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "access_control": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by access-control slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "agent_skill": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by agent-skill slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "benchmark": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by benchmark slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "documentation_resource": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by documentation-resource slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "mfa_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by multi-factor-auth type slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "billing_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by an active offer's billing-model slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "payment_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by an active offer's payment-method slug. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "AI-native tier: S, A, B, C, D, or Unrated. A letter matches only products whose coverage clears the research threshold; Unrated matches the rest. Accepts one slug or a nonempty array of slugs; an array matches any (OR). Separate filters combine with AND."
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Comma-separated top-level response fields to include, following the REST ?fields= grammar. The response always keeps id. Narrows the payload for compact reads; an expanded relation is still returned only when its field is in the selection. Omit for the full record."
+          },
+          "view": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Opt-in named projection, mirroring the REST `view` parameter. `compact` returns the shortlist field set for a first pass: product identity, the ai_native_tier, ai_native_score, coverage_score, and unrated rating signals, the has_* affordance booleans, and the connect summary. It omits the *_ids arrays and the null-heavy decision scalars. Pagination, the weak-match signal, and the suggested categories and jobs are unchanged. Cannot combine with fields. Omit for the full record."
+          },
+          "expand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Comma-separated product relations to expand inline as full objects rather than opaque *_ids, following the REST ?expand= grammar. Example: mcp_servers,developer_kits,capabilities. Lets you resolve a result's affordance IDs (SDK languages, spec URLs, MCP endpoints) without a follow-up get_product call. An invalid value returns the allowed set. Omit it for the lighter id-only page."
+          },
+          "page_size": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Results per page (1-100)."
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Opaque cursor from a previous page's response."
+          },
+          "has_mcp": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "has_mcp_url": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "has_api_spec": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "has_a2a": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "has_cli": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "has_sdk": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "self_hostable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Matches the recorded boolean; excludes unknown. Accepts true/false, 1/0, yes/no, or on/off, ignoring case and whitespace. Omit to leave unfiltered."
+          },
+          "open_source": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Matches the recorded boolean; excludes unknown. Accepts true/false, 1/0, yes/no, or on/off, ignoring case and whitespace. Omit to leave unfiltered."
+          },
+          "data_export": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Recorded data export support: full, partial, or none. Supply an array for OR matching. Unknown values are excluded."
+          },
+          "headless_signup": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "no_training": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "open_standards": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "sandbox": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "web_mcp": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "zero_data_retention": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "free_plan": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "True matches products with an active Offer containing a structured pricing option with price_kind: free. False returns zero matches until the catalog supports offer absence. Missing offers remain unknown. Omit to leave unfiltered. Prose-only free allowances do not match without a qualifying structured option. Offers can have quotas, eligibility restrictions, noncommercial terms, or attribution requirements. Inspect offer terms and url. Example: search_products(free_plan=true, expand=\"offers\"). Accepts true/false, 1/0, yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid."
+          },
+          "pay_go": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Accepts true/false, 1/0 (JSON boolean or number), yes/no, or on/off, ignoring case and surrounding whitespace. Empty values are invalid. Omit to leave unfiltered."
+          },
+          "spec_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "API specification type: openapi, grpc, or graphql. Supply an array for OR matching. Invalid values return the allowed set."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_search_products.search"
+    },
+    {
+      "name": "list_categories",
+      "title": "List Categories",
+      "description": "List product categories, optionally narrowed by ``search`` across names, verbose names, and slugs. Pass a category's slug to ``search_products`` to filter by it.",
+      "inputSchema": {
+        "properties": {
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Free-text search across names, slugs, and text."
+          },
+          "page_size": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Results per page (1-100)."
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Opaque cursor from a previous page's response."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_list_categories.get"
+    },
+    {
+      "name": "list_jobs_to_be_done",
+      "title": "List Jobs To Be Done",
+      "description": "List jobs-to-be-done, optionally narrowed by ``search`` across names, verbose names, descriptions, and slugs. Pass a job's slug to ``search_products`` to filter by it.",
+      "inputSchema": {
+        "properties": {
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Free-text search across names, slugs, and text."
+          },
+          "page_size": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Results per page (1-100)."
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Opaque cursor from a previous page's response."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_list_jobs_to_be_done.get"
+    },
+    {
+      "name": "list_capabilities",
+      "title": "List Capabilities",
+      "description": "List capabilities, optionally narrowed by ``search`` across names, verbose names, descriptions, and slugs. Pass a capability's slug to ``search_products`` to filter by it.",
+      "inputSchema": {
+        "properties": {
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Free-text search across names, slugs, and text."
+          },
+          "page_size": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Results per page (1-100)."
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Opaque cursor from a previous page's response."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_list_capabilities.get"
+    },
+    {
+      "name": "list_compliance_certifications",
+      "title": "List Compliance Certifications",
+      "description": "List compliance certifications (e.g. SOC 2, ISO 27001, HIPAA), optionally narrowed by ``search`` across names, verbose names, and slugs. Use this to resolve the opaque ``compliance_certification_ids`` that ``get_product`` returns to named certifications, and to enumerate which certifications the catalog tracks.",
+      "inputSchema": {
+        "properties": {
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Free-text search across names, slugs, and text."
+          },
+          "page_size": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Results per page (1-100)."
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Opaque cursor from a previous page's response."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_list_compliance_certificatio.get"
+    }
+  ]
+}

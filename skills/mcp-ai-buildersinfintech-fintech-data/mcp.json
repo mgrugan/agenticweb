@@ -1,0 +1,265 @@
+{
+  "name": "ai.buildersinfintech/fintech-data",
+  "title": "Builders in Fintech",
+  "description": "Latest fintech news, rounds, companies, investors, products, Agent-Ready scores. Free and keyless.",
+  "url": "https://buildersinfintech.ai/mcp",
+  "tools": [
+    {
+      "name": "search_funds",
+      "title": "Search venture funds",
+      "description": "Venture funds (fintech, partly fintech or generalist) with their manager, status, stages, latest close and size or target. Amounts are as announced, in their own currency, never converted. size is from the latest first/interim/final close with an amount; a target is never reported as size. Funds focused on other sectors are not included. Arguments: q (or query) matched against fund and manager name; fintech_focus; stage; country (ISO-style country slug, e.g. 'italy'); status; closed_after (YYYY-MM-DD: a close on or after this date); limit. Newest close first. Unknown arguments are rejected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Text matched against fund and manager names."
+          },
+          "fintech_focus": {
+            "type": "string",
+            "enum": [
+              "fintech",
+              "fintech_partial",
+              "generalist"
+            ],
+            "description": "fintech, fintech_partial or generalist."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "pre_seed",
+              "seed",
+              "series_a",
+              "growth",
+              "late",
+              "secondaries",
+              "venture_debt",
+              "fund_of_funds"
+            ],
+            "description": "Stage the fund invests in."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country slug, e.g. 'united-kingdom'."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "launched",
+              "first_close",
+              "interim_close",
+              "final_close"
+            ],
+            "description": "Fund status."
+          },
+          "closed_after": {
+            "type": "string",
+            "description": "Only funds with a close on or after this date (YYYY-MM-DD)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Max rows (≤200)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.fintech_data_search_funds.search"
+    },
+    {
+      "name": "list_fund_closes",
+      "title": "List fund closes",
+      "description": "Approved venture-fund closes, newest first: fund, manager, close_type (launch, target, first, interim, final, unspecified), date, amount and currency as announced, source. Amounts are as announced, in their own currency, never converted. size is from the latest first/interim/final close with an amount; a target is never reported as size. Funds focused on other sectors are not included. Arguments: since / until (YYYY-MM-DD), close_type, fintech_focus, limit. Without close_type only first, interim and final closes are listed. Unknown arguments are rejected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "description": "Earliest close date (YYYY-MM-DD)."
+          },
+          "until": {
+            "type": "string",
+            "description": "Latest close date (YYYY-MM-DD)."
+          },
+          "close_type": {
+            "type": "string",
+            "enum": [
+              "launch",
+              "target",
+              "first",
+              "interim",
+              "final",
+              "unspecified"
+            ],
+            "description": "Only this close type."
+          },
+          "fintech_focus": {
+            "type": "string",
+            "enum": [
+              "fintech",
+              "fintech_partial",
+              "generalist"
+            ],
+            "description": "fintech, fintech_partial or generalist."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Max rows (≤200)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.fintech_data_list_fund_closes.get"
+    },
+    {
+      "name": "list_deploying_funds",
+      "title": "List funds deploying now",
+      "description": "Funds that raised in the last 24 months and are backing fintech rounds in the last 12: approved funds (not other-sector) whose latest first/interim/final close is within 24 months and whose manager invested in public equity rounds in the last 12 months (at least 1 for fintech funds, 2 for generalist or unknown focus). Per fund: manager, latest close, size or target as announced (never converted), rounds_12m, rounds_since_close and the 3 latest rounds. Optional filters apply to the qualifying rounds: topic (topic slug, via the news linked to the round), country (company's country slug), stage (",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Topic slug, e.g. 'payments'."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country slug, e.g. 'united-kingdom'."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "pre-seed",
+              "seed",
+              "series-a",
+              "series-b",
+              "series-c-plus",
+              "growth"
+            ],
+            "description": "Stage bucket of the rounds."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Max rows (≤200)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.fintech_data_list_deploying_funds.get"
+    },
+    {
+      "name": "coverage_check",
+      "title": "Coverage check: investors behind matching fintech rounds",
+      "description": "How many investors backed public fintech equity rounds in the last 12 months that match a country / stage / sub-sector, the top 3 investors by matching rounds (with whether they have a fund on Deploying now), and a coverage caveat (share of rounds in the period with a known country). Optional filters apply to the qualifying rounds: topic (topic slug, via the news linked to the round), country (company's country slug), stage (pre-seed, seed, series-a, series-b, series-c-plus, growth — derived from round_type). All arguments optional. Unknown arguments are rejected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Country slug, e.g. 'italy'."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "pre-seed",
+              "seed",
+              "series-a",
+              "series-b",
+              "series-c-plus",
+              "growth"
+            ],
+            "description": "Stage bucket."
+          },
+          "topic": {
+            "type": "string",
+            "description": "Topic slug, e.g. 'payments'."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.fintech_data_coverage_check.get"
+    },
+    {
+      "name": "search_reports",
+      "title": "Search fintech reports",
+      "description": "Fintech reports, white papers, surveys and data, newest first, with publisher, type, date and gated flag. Reports are published by the companies, investors, consultancies and analysts named as publisher; we link to the publisher's page and never host the file. Figures are quoted exactly as written, each with page_ref (a page number, or 'web' for an HTML page). gated = registration required at the publisher. Arguments: q (or query, ≥2 characters) matched against title and summary; topic (topic slug); publisher (organisation or person slug); report_type; year; gated (true/false); limit (≤50); cu",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Text matched against report title and summary (at least 2 characters)."
+          },
+          "topic": {
+            "type": "string",
+            "description": "Topic slug, e.g. 'stablecoins'."
+          },
+          "publisher": {
+            "type": "string",
+            "description": "Publisher slug (organisation or person)."
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "survey",
+              "market_data",
+              "index",
+              "white_paper",
+              "regulatory_analysis",
+              "industry_research"
+            ],
+            "description": "survey, market_data, index, white_paper, regulatory_analysis or industry_research."
+          },
+          "year": {
+            "type": "integer",
+            "description": "Publication year, e.g. 2026."
+          },
+          "gated": {
+            "type": "boolean",
+            "description": "true = registration required at the publisher; false = free to read."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max rows (≤50)."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "next_cursor from a previous call."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.fintech_data_search_reports.search"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "name": "ch.opencaselaw/swiss-caselaw",
+  "title": "OpenCaseLaw — Swiss Caselaw, Statutes & Doctrine",
+  "description": "1M+ Swiss court decisions, statutes & doctrine with citation graph (DE/FR/IT). CC0, free, 42 tools.",
+  "url": "https://mcp.opencaselaw.ch/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search decisions (basic)",
+      "description": "Minimal search tool following the deep-research search/fetch convention. Returns a ranked list of Swiss court decisions matching a query, each as {id, title, url, snippet}. Pair with `fetch` to retrieve a decision's full text by id. General (non-deep-research) clients should prefer `search_decisions`, which exposes filters (court, canton, date, language) and richer metadata. Relevance-ranked, so not the way to the newest rulings: use search_decisions with sort='date_desc' or published_from, and expect the newest decision dates to trail today, since courts publish weeks to months after deciding",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Natural-language or keyword query."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results (default 10, max 50).",
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.swiss_caselaw_search.search"
+    },
+    {
+      "name": "search_decisions",
+      "title": "Search decisions",
+      "description": "Use this tool to find COURT DECISIONS (Rechtsprechung): 1,040,000+ Swiss federal and cantonal decisions plus ~2,800 ECtHR decisions concerning Switzerland. Full-text search with keywords, phrases (in quotes), Boolean operators (AND, OR, NOT), prefix matching (word*), docket lookup (6B_1234/2025) and column-scoped search (regeste:keyword). Filter by court, canton, language, date range, chamber. Results are relevance-ranked and enriched with citation counts, statute references and is_leading_case. Use offset to page. Newest decision dates: empty query + sort='date_desc' + court filter; they trai",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "Search query. Best results: 3-8 precise terms, one search per legal issue — never paste document text. Max 4,000 chars; input over 500 chars is auto-condensed to its citations + key terms. Examples:\n- Simple: Mietrecht Kündigung\n- Phrase: \"Treu und Glauben\"\n- Boolean: Arbeitsrecht AND Kündigung NOT Probezeit\n- Prefix: Verfassung*\n- By docket: 6B_1234/2025\n- By article: \"Art. 8 BV\"\n- Column: regeste:Mietrecht AND full_text:Kündigung"
+          },
+          "court": {
+            "type": "string",
+            "description": "Filter by court code. Federal: bger, bge, bvger, bstger, bpatger, mkg. European Court of Human Rights: bge_egmr (BGE-published DE translations, Swiss cases), hudoc_ch (HUDOC Switzerland-tagged), ecthr_chamber and ecthr_grand_chamber (all respondent states, importance 1-3, FR or EN). ecthr_committee is empty by design — the Committee's docket is entirely importance 4. UN treaty bodies (decisions on individual communications, all States, FR or EN): untb_ccpr, untb_cat, untb_cerd, untb_cedaw, untb_crc, untb_crpd, untb_cescr, untb_ced; unwgad = Working Group on Arbitrary Detention opinions (2010-); canton='CH' for cases against Switzerland. Court of Justice of the EU: cjeu (judgments on the EU acts Swiss courts follow — Brussels/Lugano, Dublin/Schengen, free movement and social security, air passengers, VAT, data protection; German text, FR/IT keywords). International Court of Justice: icj (judgments, advisory opinions, substantive orders; FR, else EN). Cantonal: zh_obergericht, be_verwaltungsgericht, etc."
+          },
+          "canton": {
+            "type": "string",
+            "description": "Filter by canton (CH for federal, ZH, BE, GE, etc.)"
+          },
+          "language": {
+            "type": "string",
+            "description": "OPTIONAL filter. Restricts results to ONE language. Omit (recommended default) to search across all languages — Swiss federal decisions are issued in DE, FR, or IT depending on the case, so a language filter silently excludes valid hits in the other two. Set ONLY when the user explicitly asks for a single-language result; do NOT auto-apply based on the conversation's language. 'en' reaches ECtHR, UN and ICJ texts whose only authoritative text is English, and SIX Exchange Regulation sanction decisions (court='six_ser'), many published only in English — no Swiss court publishes in English.",
+            "enum": [
+              "de",
+              "fr",
+              "it",
+              "rm",
+              "en"
+            ]
+          },
+          "date_from": {
+            "type": "string",
+            "description": "Decided on or after this date (YYYY-MM-DD): decision_date, not publication_date."
+          },
+          "date_to": {
+            "type": "string",
+            "description": "Decided on or before this date (YYYY-MM-DD): decision_date, not publication_date."
+          },
+          "published_from": {
+            "type": "string",
+            "description": "Only decisions the court PUBLISHED on or after this date (YYYY-MM-DD) — publication_date, not decision_date. Use this, not date_from, for a 'what is newly published' alert: the Federal Supreme Court often publishes weeks or months after it rules. May be limited to decisions decided up to 18 months before published_from (always without a court filter); the response then names the limit in publication_window_decided_from, and an earlier date_from widens it. publication_date exists for BGer rulings published since May 2026, BVGer, BStGer and several cantonal courts (VD, VS, BS, SG and others); decisions without one never match. BGer rulings are indexed the day they are published, other courts with the nightly rebuild, up to two days later: for a recurring alert, start each run's window 3 days back and skip decision_ids already reported."
+          },
+          "published_to": {
+            "type": "string",
+            "description": "Only decisions published on or before this date (YYYY-MM-DD, inclusive). Requires published_from."
+          },
+          "chamber": {
+            "type": "string",
+            "description": "Filter by chamber/division (substring match). Examples: 'Abteilung V' (BVGer asylum), 'Zivilrechtliche', 'CASSO', 'Strafrechtliche'"
+          },
+          "marked_for_publication": {
+            "type": "boolean",
+            "description": "If true, return only Federal Supreme Court rulings flagged for the official BGE collection (the Neuheiten '*' marker, 'für die Publikation vorgesehen') — future leading cases, flagged before the BGE number is assigned. Populated for BGer decisions published from mid-2026 onward; older rows are unflagged."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results to return (max 2000). Omit to use default of 50. Do not set low values like 5 or 10 unless the user explicitly asked for fewer results.",
+            "default": 50
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Skip this many results (for pagination). Default 0.",
+            "default": 0
+          },
+          "sort": {
+            "type": "string",
+            "description": "Sort order: 'relevance' (default for FTS), 'date_desc' / 'date_asc' (decision_date), 'published_desc' (newest publication_date first; decisions without one last).",
+            "enum": [
+              "relevance",
+              "date_desc",
+              "date_asc",
+              "published_desc"
+            ]
+          },
+          "fields": {
+            "type": "string",
+            "description": "Response detail level: 'full' (default) includes snippet/regeste/URL, 'compact' returns only docket, date, court, language, decision_id.",
+            "enum": [
+              "full",
+              "compact"
+            ]
+          },
+          "include_pinpoint": {
+            "type": "boolean",
+            "description": "Attach a pinpoint Erwägung citation to the top results when a confident match exists (BM25 over the per-decision Erwägungen FTS5 index, gap-confidence ≥ medium). Defaults true; set false to skip the per-result lookup (typically saves 0.2-2 s on the top 5 results; more for long or statute-heavy queries).",
+            "default": true
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.swiss_caselaw_search_decisions.search"
+    },
+    {
+      "name": "list_courts",
+      "title": "List courts",
+      "description": "List all available courts with decision counts, decision-date ranges, and language coverage. Use this to discover what data is available. A court's latest decision date is not its last update: courts publish weeks to months after deciding, and this corpus is updated daily.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.swiss_caselaw_list_courts.get"
+    },
+    {
+      "name": "get_statistics",
+      "title": "Corpus statistics",
+      "description": "Get aggregate statistics about the dataset. Optionally filter by court, canton, or year. by_year counts decision years: the latest years keep rising for months as courts publish, so their lower counts are publication lag, not missing data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "court": {
+            "type": "string",
+            "description": "Filter by court code"
+          },
+          "canton": {
+            "type": "string",
+            "description": "Filter by canton code"
+          },
+          "year": {
+            "type": "integer",
+            "description": "Filter by year"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.swiss_caselaw_get_statistics.get"
+    },
+    {
+      "name": "find_leading_cases",
+      "title": "Find leading cases",
+      "description": "Find the most-cited decisions for a topic or statute. Authority ranking based on citation graph, so recent decisions rank low (not yet cited); for the newest use search_decisions(sort='date_desc'). A free-text topic ranks decisions whose regeste carries the query terms first (`regeste_match`: share of terms found, null without a regeste). Filter by statute (law_code + article), topic query, court, and date range. Top-3 results auto-attach a `pinpoint` field {e_number, matched_sentence, confidence, url, score, source} anchoring the most-relevant Erwägung (surface it as 'E. <e_number>' when conf",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional text query to filter by topic (FTS search)"
+          },
+          "law_code": {
+            "type": "string",
+            "description": "Optional law code (e.g., BV, OR, ZGB, EMRK, StGB)"
+          },
+          "article": {
+            "type": "string",
+            "description": "Optional article number (requires law_code)"
+          },
+          "court": {
+            "type": "string",
+            "description": "Optional court filter (e.g., bger, bge, bvger)"
+          },
+          "date_from": {
+            "type": "string",
+            "description": "Optional start date (YYYY-MM-DD)"
+          },
+          "date_to": {
+            "type": "string",
+            "description": "Optional end date (YYYY-MM-DD)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results (default 20, max 100)",
+            "default": 20
+          },
+          "include_pinpoint": {
+            "type": "boolean",
+            "description": "Attach a pinpoint Erwägung citation to the top 3 leading cases when a confident match exists. Defaults true.",
+            "default": true
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.swiss_caselaw_find_leading_cases.search"
+    },
+    {
+      "name": "analyze_legal_trend",
+      "title": "Analyze legal trend",
+      "description": "Year-by-year decision counts showing jurisprudence evolution. Use with a statute reference (law_code + article), a text query, or both. Returns yearly counts with visual bar chart. Years are decision years: the latest one or two keep rising as courts publish weeks to months after deciding, so a dip at the end is publication lag, not a trend or a gap.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional text query (FTS search)"
+          },
+          "law_code": {
+            "type": "string",
+            "description": "Optional law code (e.g., BV, OR, EMRK). Requires article."
+          },
+          "article": {
+            "type": "string",
+            "description": "Article number (requires law_code)"
+          },
+          "court": {
+            "type": "string",
+            "description": "Optional court filter"
+          },
+          "date_from": {
+            "type": "string",
+            "description": "Optional start date (YYYY-MM-DD)"
+          },
+          "date_to": {
+            "type": "string",
+            "description": "Optional end date (YYYY-MM-DD)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.swiss_caselaw_analyze_legal_trend.get"
+    }
+  ]
+}

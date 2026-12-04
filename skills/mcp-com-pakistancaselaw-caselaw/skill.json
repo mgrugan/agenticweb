@@ -1,0 +1,165 @@
+{
+  "slug": "mcp-com-pakistancaselaw-caselaw",
+  "name": "Pakistan Case Law",
+  "description": "Search 230,000+ Pakistani court judgments by keyword, citation, or the legal question they settle.",
+  "category": "search",
+  "homepage": "https://pakistancaselaw.com/for-ai",
+  "apiBase": "https://pakistancaselaw.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.pakistancaselaw%2Fcaselaw"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "search.caselaw_caselaw_search.search",
+      "name": "Search judgments",
+      "description": "Full-text search of Pakistani judgments (Supreme Court, High Courts, Federal Shariat Court and tribunals, 1970 onward), with optional filters by court, judge, author, law report and year. Ranking follows how lawyers research: nearness to the legal point decides which cases are returned; among comparably-near cases, more senior court > larger bench > more recent > more cited. For the current state of the law, add year_from (e.g. 2025); use sort='court' for the most authoritative first. With no query, the filters list judgments newest first - e.g. court='Supreme Court' gives the latest Supreme C",
+      "method": "MCP",
+      "path": "/caselaw_search",
+      "operationId": "caselaw_search",
+      "inputs": [
+        "query",
+        "court",
+        "judge",
+        "author",
+        "journal",
+        "year_from",
+        "year_to",
+        "limit",
+        "offset",
+        "sort",
+        "response_format"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.caselaw_caselaw_search_questions.search",
+      "name": "Search legal questions",
+      "description": "Find judgments by the QUESTION they settle, rather than by words they contain. Every judgment summary on this corpus records the questions that judgment actually decides — e.g. \"Does delay in lodging the FIR by itself entitle the accused to bail?\" This searches those questions, so it matches the shape a legal problem arrives in rather than the vocabulary a 1987 bench happened to use. COVERAGE IS PARTIAL: only some judgments have a summary with questions yet (the response's `coverage_note` gives the current live ratio, which keeps growing). An empty result means no *summarised* judgment matched",
+      "method": "MCP",
+      "path": "/caselaw_search_questions",
+      "operationId": "caselaw_search_questions",
+      "inputs": [
+        "query",
+        "court",
+        "judge",
+        "year_from",
+        "year_to",
+        "limit",
+        "offset",
+        "response_format"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.caselaw_caselaw_get_case.get",
+      "name": "Read a judgment",
+      "description": "Fetch one judgment by id. section='summary' (default) returns metadata + the headnote (plain-language summary, the laws/provisions referred, and keyword tags) — read this first to judge relevance cheaply. section='full' additionally returns the judgment text; a long judgment arrives in its first part and says so. Long judgment: section='outline' gives a map (the judge's paragraph numbers, each separate opinion, the order), then paras='41-55' reads exactly those paragraphs (paras='2:3-5' = opinion 2, paragraphs 3-5, where separate opinions each restart their numbers), find='words' returns the p",
+      "method": "MCP",
+      "path": "/caselaw_get_case",
+      "operationId": "caselaw_get_case",
+      "inputs": [
+        "case_id",
+        "section",
+        "paras",
+        "find",
+        "start",
+        "response_format"
+      ],
+      "testedWith": {
+        "case_id": 1
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.caselaw_caselaw_get_citations.get",
+      "name": "Cases a judgment cites",
+      "description": "Walk the citation graph FORWARD: list the in-corpus cases that THIS judgment cites (the precedents it relied on). Combine with caselaw_get_cited_by to traverse precedent backward and forward until a research question is resolved. Most useful on RECENT judgments: a 2024-25 case usually has nobody citing it yet, but its own citation list is a curated map of the established authority on the point.",
+      "method": "MCP",
+      "path": "/caselaw_get_citations",
+      "operationId": "caselaw_get_citations",
+      "inputs": [
+        "case_id",
+        "limit",
+        "offset",
+        "response_format"
+      ],
+      "testedWith": {
+        "case_id": 1,
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.caselaw_caselaw_get_cited_by.get",
+      "name": "Later cases citing a judgment",
+      "description": "Walk the citation graph BACKWARD: list later cases that cite THIS judgment (how it was subsequently treated — followed, distinguished, relied upon). Returns newest first. Most useful on OLDER or landmark judgments: it shows whether the case is still followed and where the principle has been applied since. A leading case can have hundreds of citing cases.",
+      "method": "MCP",
+      "path": "/caselaw_get_cited_by",
+      "operationId": "caselaw_get_cited_by",
+      "inputs": [
+        "case_id",
+        "limit",
+        "offset",
+        "response_format"
+      ],
+      "testedWith": {
+        "case_id": 1,
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.caselaw_caselaw_most_cited.get",
+      "name": "Most-cited judgments",
+      "description": "List the most-cited (landmark) judgments in the corpus, ranked by how many other cases cite them. A good entry point for the leading authorities on Pakistani law.",
+      "method": "MCP",
+      "path": "/caselaw_most_cited",
+      "operationId": "caselaw_most_cited",
+      "inputs": [
+        "limit",
+        "offset",
+        "response_format"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "caselaw_lookup_citation",
+      "path": "/caselaw_lookup_citation",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "f87f72af8311de76afd136468a30b042",
+    "screenedAt": "2026-12-04T08:32:44.163Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:32:44.163Z",
+  "agentVersion": "0.1.0"
+}

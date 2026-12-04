@@ -1,0 +1,83 @@
+{
+  "name": "ai.nerdnoir/nerdy",
+  "title": "Nerdy by Nerd/Noir",
+  "description": "A field manual for product and engineering leaders. Search it, or build its nine frameworks.",
+  "url": "https://nerdnoir.ai/api/mcp",
+  "tools": [
+    {
+      "name": "search_collection",
+      "title": "Search the collection",
+      "description": "Semantic search across the collection, the same engine as the chat on nerdnoir.ai. Returns the closest notes with slug, title, a short excerpt, and the page URL, best first. Optional filters narrow by frontmatter. For a signed-in reader with workshop access, results can include slides from those workshop decks (kind \"slide\"). Read a note in full with get_note. For Nerd/Noir's judgment on the reader's own situation, use lil_nerdy_ask_question instead.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What to look for, in plain words."
+          },
+          "limit": {
+            "description": "Maximum results to return (default 10, max 50).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "filters": {
+            "description": "Frontmatter filters. All of them must match.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "eq",
+                    "neq",
+                    "in",
+                    "has",
+                    "link_eq"
+                  ],
+                  "description": "eq/neq: scalar frontmatter equality. in: scalar is in a list. has: an array field (such as tags) contains the value. link_eq: a frontmatter wikilink resolves to the given slug."
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Frontmatter field: type, framework, source, tags, authors, and so on."
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "description": "A string, or a list of strings for `in`."
+                }
+              },
+              "required": [
+                "op",
+                "key",
+                "value"
+              ]
+            }
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.nerdy_search_collection.search"
+    }
+  ]
+}

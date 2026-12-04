@@ -1,0 +1,130 @@
+{
+  "name": "ca.nlledger/nl-ledger",
+  "title": "NL Ledger",
+  "description": "NL provincial and federal spending records, each with its source. Addresses do not locate work.",
+  "url": "https://nlledger.ca/mcp",
+  "tools": [
+    {
+      "name": "get_pay",
+      "title": "Pay by employer",
+      "description": "Published pay above $100,000 by employer and calendar year, people, common titles, overtime and severance. Missing lists are not zero; this is not total payroll. Omit employer to list employers. Individuals use search_records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "employer": {
+            "type": "string"
+          },
+          "year": {
+            "type": "string",
+            "pattern": "^\\d{4}$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.nl_ledger_get_pay.get"
+    },
+    {
+      "name": "get_body",
+      "title": "Public body records",
+      "description": "A public body's reported values by year and source, and largest suppliers, matching its page. Award values are not payments; overlapping and federal sources stay labelled. Omit name to list bodies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.nl_ledger_get_body.get"
+    },
+    {
+      "name": "tax_receipt",
+      "title": "Employment income tax receipt",
+      "description": "Estimate provincial income tax on annual employment income and illustrate department spending shares, using the receipt page's assumptions. Not a personal tax assessment or a trace of your tax payments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "income": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          }
+        },
+        "required": [
+          "income"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "income": 0
+      },
+      "key": "tools.nl_ledger_tax_receipt.get"
+    },
+    {
+      "name": "get_totals",
+      "title": "Totals and rankings",
+      "description": "Full-record totals or rankings filtered by supplier, named buyer, year or source. Groups by supplier, buyer/department, year or source, separately by source and currency with overlap exclusions. Awards are not payments; use get_department for program spending. No paginated-search sums.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "supplier",
+              "body",
+              "department",
+              "year",
+              "source"
+            ]
+          },
+          "supplier": {
+            "type": "string"
+          },
+          "supplier_id": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "body_id": {
+            "type": "string"
+          },
+          "department": {
+            "type": "string"
+          },
+          "year": {
+            "type": "string",
+            "description": "Original record calendar year or published fiscal period; not annual spending."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ppa",
+              "fed_contract",
+              "fed_grant",
+              "canadabuys",
+              "pa_pss",
+              "pa_tp",
+              "sunshine",
+              "minister",
+              "mha"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.nl_ledger_get_totals.get"
+    }
+  ]
+}

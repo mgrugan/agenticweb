@@ -1,0 +1,241 @@
+{
+  "name": "com.dataworthai/buyer-directory",
+  "title": "DataWorth AI: AI data buyer directory",
+  "description": "Search 33 AI data buyers and check which programs' published rules a company meets. Read-only.",
+  "url": "https://dataworthai.com/mcp",
+  "tools": [
+    {
+      "name": "search_buyers",
+      "title": "Search AI data buyers",
+      "description": "Search DataWorth AI's directory of companies and programs that license a business's operating records (email, chat, files, CRM, code, CAD) to AI developers. Facts come from each company's own site; payouts are quoted in its own words and are not offers. Results are alphabetical (or by text relevance when a query is given), never by referral fee. Use this to list or compare buyers; to compare one company's facts with programs' eligibility rules, use check_fit.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Free text, e.g. 'source code', 'law firm', 'wind-down'.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "industry": {
+            "description": "Only buyers whose own pages name this industry. Many buyers take records from any industry; omit to see them.",
+            "type": "string",
+            "enum": [
+              "legal",
+              "accounting",
+              "finance",
+              "medical",
+              "dental",
+              "insurance",
+              "staffing",
+              "title-escrow",
+              "property-management",
+              "real-estate-brokerage",
+              "software",
+              "engineering",
+              "manufacturing",
+              "life-sciences",
+              "games",
+              "construction-trades",
+              "auto-services",
+              "agriculture",
+              "warehouse-distribution",
+              "restaurant",
+              "commercial-cleaning",
+              "other"
+            ]
+          },
+          "region": {
+            "description": "outside_US = buyers whose pages say they take or estimate for non-US companies.",
+            "type": "string",
+            "enum": [
+              "US",
+              "outside_US"
+            ]
+          },
+          "data_type": {
+            "description": "Kind of records the buyer says it licenses.",
+            "type": "string",
+            "enum": [
+              "email",
+              "chat",
+              "documents",
+              "crm",
+              "code",
+              "cad_engineering",
+              "support_tickets",
+              "calls",
+              "finance_erp",
+              "healthcare",
+              "media",
+              "agent_traces"
+            ]
+          },
+          "accepts_closed": {
+            "description": "true = only buyers whose pages say they take winding-down or closed companies.",
+            "type": "boolean"
+          },
+          "max_results": {
+            "description": "Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40
+          },
+          "detail": {
+            "description": "full (default) = every field with quotes; summary = id, name, type, where, size rule and page only (smaller response; use get_buyer for one entry's full detail).",
+            "type": "string",
+            "enum": [
+              "full",
+              "summary"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "max_results": 3
+      },
+      "key": "search.buyer_directory_search_buyers.search"
+    },
+    {
+      "name": "list_situations",
+      "title": "List buyer situations",
+      "description": "The directory's situation lists (closed or winding-down companies, under 30 employees, outside the US, source code, engineering/CAD, professional services) with the buyers in each and the page link.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.buyer_directory_list_situations.get"
+    },
+    {
+      "name": "check_fit",
+      "title": "Check which buyers a company fits",
+      "description": "Use when someone asks whether a specific company qualifies to license its records to AI data buyers. Compares the company's industry, size, years, country, status and number of business systems with the published eligibility rules of every buyer in DataWorth AI's directory that publishes clear rules (programs DataWorth AI works with and buyers it has no relationship with alike, using the same rules as DataWorth AI's quiz for the former). Returns one row per buyer, ordered by fit and then alphabetically: meets / does not meet / needs more info, reasons quoted from that buyer's own wording, Data",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "industry": {
+            "type": "string",
+            "enum": [
+              "legal",
+              "accounting",
+              "finance",
+              "medical",
+              "dental",
+              "insurance",
+              "staffing",
+              "title-escrow",
+              "property-management",
+              "real-estate-brokerage",
+              "software",
+              "engineering",
+              "manufacturing",
+              "life-sciences",
+              "games",
+              "construction-trades",
+              "auto-services",
+              "agriculture",
+              "warehouse-distribution",
+              "restaurant",
+              "commercial-cleaning",
+              "other"
+            ],
+            "description": "legal, accounting, finance, medical, dental, insurance, staffing, title-escrow, property-management, real-estate-brokerage, software, engineering (incl. architecture/design), manufacturing (incl. machine shops), life-sciences (labs and research), games, construction-trades (construction, plumbing, HVAC, electrical), auto-services, agriculture (farms, nurseries, grounds), warehouse-distribution, restaurant (incl. commercial kitchens), commercial-cleaning, or other."
+          },
+          "employees": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "Employees today (full-time)."
+          },
+          "years_operating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 300,
+            "description": "Years the company has operated / has records for."
+          },
+          "country": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Where the company is based: US, CA, UK, AU, or any other country name (treated as OTHER)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "operating",
+              "winding_down",
+              "closed",
+              "acquired"
+            ],
+            "description": "operating, winding_down, closed, or acquired."
+          },
+          "systems_count": {
+            "description": "How many business systems it uses (email, chat, file storage, CRM, practice/billing, projects, tickets, calls). Mode asks for 5+.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "systems": {
+            "description": "Alternative to systems_count: which systems it uses.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "chat",
+                "files",
+                "crm",
+                "practice",
+                "billing",
+                "projects",
+                "tickets",
+                "calls"
+              ]
+            }
+          },
+          "peak_employees_ever": {
+            "description": "Most people it has ever employed (used for Lunchbreak's '20+ staff at some point').",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "industry",
+          "employees",
+          "years_operating",
+          "country",
+          "status"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "industry": "legal",
+        "employees": 0,
+        "years_operating": 0,
+        "country": "London",
+        "status": "operating"
+      },
+      "key": "search.buyer_directory_check_fit.get"
+    },
+    {
+      "name": "get_changelog",
+      "title": "Directory changelog",
+      "description": "What changed in the buyer directory and when (newest first), plus what was left out and why.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.buyer_directory_get_changelog.get"
+    }
+  ]
+}

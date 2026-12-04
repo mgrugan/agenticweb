@@ -1,0 +1,296 @@
+{
+  "name": "app.everloot/knowledge",
+  "title": "Everloot: WoW Forever data",
+  "description": "World of Warcraft: Forever lore and player-observed drops, vendors, quests, professions and talents.",
+  "url": "https://everloot.app/mcp/public",
+  "tools": [
+    {
+      "name": "search_knowledge",
+      "title": "Search the Everloot knowledge base",
+      "description": "Searches partial names, keywords or a topic across agreed gameplay names, released zones, reference catalogs (achievements, factions, titles, quest chains, mounts, legacy perks, races, instances) and the lore archive; exact-name matches rank first. Use get_by_name only for a known exact full name. Check kind, gameVersion and sourceKind: lore is historical background, not current Forever gameplay. Pass recordId (also id) to get_entity, or fetch as a string; pass a verified gameId to item_page, npc_page, object_page or quest_page. For world_map_near.zone stringify the zone gameId. Lore has no ga",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "What to look up: names, questions, keywords. Question words are ignored."
+          },
+          "kind": {
+            "description": "Narrow to one record kind. item, npc, object and quest include names 3 installs agree on; zone uses released UiMap ids from the game files. achievement, faction, title, quest_chain, mount, legacy_perk, race and instance come from the game files (found in game files, unconfirmed); spell, lore_page, creator and realm come from the knowledge release; build is an Everloot team starter talent build, not observed. Without it, every kind.",
+            "type": "string",
+            "enum": [
+              "item",
+              "npc",
+              "object",
+              "quest",
+              "zone",
+              "spell",
+              "lore_page",
+              "creator",
+              "realm",
+              "achievement",
+              "faction",
+              "title",
+              "quest_chain",
+              "mount",
+              "legacy_perk",
+              "race",
+              "instance",
+              "build"
+            ]
+          },
+          "version": {
+            "description": "Narrow to one game version: forever, classic, retail or lore. Without it, every version.",
+            "type": "string",
+            "enum": [
+              "forever",
+              "classic",
+              "retail",
+              "lore"
+            ]
+          },
+          "limit": {
+            "default": 8,
+            "description": "Most hits, 1 to 25, default 8.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "data.knowledge_search_knowledge.search"
+    },
+    {
+      "name": "get_entity",
+      "title": "Get one knowledge record by id",
+      "description": "Returns one knowledge record's summary, by the numeric id a search_knowledge or get_by_name hit gave: title, a short excerpt in the source's words, the URL to cite, source, licence and date. Gameplay metadata separates recordId from gameId and labels sourceKind, build or observed snapshot support. A game-file record carries its build and says when player uploads confirm it. Use it to read one hit again by its id; for the whole text, call fetch with the same id as a string. An id no record has returns a null hit, not an error. Give field, a JSON pointer such as /questIds, to read one value of t",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The numeric id of a search_knowledge or get_by_name hit."
+          },
+          "field": {
+            "description": "A JSON pointer into the record's data, such as /criteria or /reagents/0. Without it, the whole record.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "offset": {
+            "description": "Row to start at when the field is an array; default 0. Use nextOffset from the last answer.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "description": "Rows per answer, default and at most 48.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 48
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "id": -9007199254740991,
+        "limit": 3
+      },
+      "key": "data.knowledge_get_entity.get"
+    },
+    {
+      "name": "search",
+      "title": "Search (ChatGPT connector contract)",
+      "description": "Searches the knowledge base in the shape ChatGPT connectors and deep research call by name: up to 10 results, each with an id for fetch, a title and a URL to cite. It is the same search as search_knowledge. Use it only when the client expects the search and fetch pair; other clients should call search_knowledge. The text block is the same JSON as a string.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "What to look up: names, questions, keywords. Question words are ignored."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "data.knowledge_search.search"
+    },
+    {
+      "name": "world_map_near",
+      "title": "What is near a place on the map",
+      "description": "Lists the entrances, NPCs, vendors and treasures near a spot, nearest first, with straight-line distances in yards. Give a zone (name or map id) with x and y from 0 to 100, or an NPC id to start from where that NPC stands. Entrances come from the game files; one is confirmed once 3 installs zoned in from it. NPCs, vendors and treasures are player-observed and listed only where 3 installs agree on the position. Zones the files hold back as possibly unreleased are not offered. Use it for what is near a spot; use npc_page, vendor_page or entity_relations for one entity's own facts. Reads Everloot",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "zone": {
+            "description": "Zone name or map id, such as Elwynn Forest or 1429. Needs x and y.",
+            "type": "string",
+            "maxLength": 80
+          },
+          "x": {
+            "description": "Across the zone map, 0 (west) to 100 (east).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "y": {
+            "description": "Down the zone map, 0 (north) to 100 (south).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "npcId": {
+            "description": "Start from this NPC's agreed position instead of a zone and x, y.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "radius": {
+            "default": 500,
+            "description": "Search radius in yards, up to 5000, default 500.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 5000
+          },
+          "limit": {
+            "default": 5,
+            "description": "Most results per list, 1 to 20, default 5.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.knowledge_world_map_near.get"
+    },
+    {
+      "name": "item_categories",
+      "title": "Item categories: class, subclass, slot and quality",
+      "description": "Lists item categories from the game files (found in game files, unconfirmed, with the build): class and subclass with the client's English names and slugs, slot and quality. With no arguments, the whole tree with item counts. With item, that item's category path. With class (a slug such as weapon or armor), and optionally subclass, slot and quality slugs, the item ids in it. Use it to place an item in its category or to list a category; use item_page for an item's name and stats, and entity_relations for where it comes from. Ids only: item names come from player uploads, through item_page.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "item": {
+            "description": "An item id: answers its class, subclass, slot and quality.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "class": {
+            "description": "Class slug, such as weapon, armor, consumable or trade-goods.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "subclass": {
+            "description": "Subclass slug or number within the class, such as one-handed-swords or cloth.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "slot": {
+            "description": "Slot slug, such as head, chest, one-hand or trinket.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "quality": {
+            "description": "poor, common, uncommon, rare, epic, legendary, artifact or heirloom.",
+            "type": "string",
+            "enum": [
+              "poor",
+              "common",
+              "uncommon",
+              "rare",
+              "epic",
+              "legendary",
+              "artifact",
+              "heirloom"
+            ]
+          },
+          "limit": {
+            "default": 25,
+            "description": "Most items listed, 1 to 100, default 25.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.knowledge_item_categories.get"
+    },
+    {
+      "name": "talent_tree",
+      "title": "Talent trees for one class",
+      "description": "Returns the WoW: Forever talent trees of one class from the game files (found in game files, unconfirmed, with the build): every node with its talents, ranks, grid position, prerequisites and row gate, plus the levels talent points arrive at. Node ids are the ids a share code names. Use it to read or explain a class's trees; use talent_plan to decode a share code against them, and class_races for which races can be the class. Narrow to one tree by name; without it the answer holds every node of every tree. With builds, the answer also lists the Everloot team's published starter builds for the ",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "class": {
+            "type": "string",
+            "enum": [
+              "warrior",
+              "paladin",
+              "hunter",
+              "rogue",
+              "priest",
+              "shaman",
+              "mage",
+              "warlock",
+              "druid"
+            ],
+            "description": "Class slug, such as mage."
+          },
+          "tree": {
+            "description": "One tree by name, such as Arcane. Without it, every tree.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "builds": {
+            "default": false,
+            "description": "Also list the Everloot team's starter builds for the class, with share codes. They are the team's, not observed.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "class"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "class": "warrior"
+      },
+      "key": "data.knowledge_talent_tree.get"
+    }
+  ]
+}

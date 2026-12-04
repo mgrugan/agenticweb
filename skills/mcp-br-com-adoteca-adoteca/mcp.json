@@ -1,0 +1,450 @@
+{
+  "name": "br.com.adoteca/adoteca",
+  "title": "Adoteca — Adoção de Pets no Brasil",
+  "description": "Cães e gatos para adoção no Brasil, de ONGs e protetores. Busque por cidade, porte, idade e saúde.",
+  "url": "https://api.adoteca.com.br/mcp",
+  "tools": [
+    {
+      "name": "search_pets",
+      "title": "Buscar pets para adoção",
+      "description": "Busca em TODO o catálogo de cães e gatos para adoção no Brasil, por filtros como cidade, espécie, porte e idade, ou pelo nome do pet. É a busca padrão de quem quer adotar. Inclui pets já adotados, indicados em `status`; cada pet traz o `adoption_url` da ficha.",
+      "inputSchema": {
+        "properties": {
+          "species": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Espécie: 'dog'/'cachorro' ou 'cat'/'gato'.",
+            "title": "Species"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Nome do MUNICÍPIO por extenso, não do bairro nem abreviado: 'Belo Horizonte', não 'BH'. Acento é opcional. Se o nome for ambíguo, ou se nenhuma ONG tiver pets ali hoje, o erro explica o que corrigir; isso não significa que a cidade não exista.",
+            "title": "City"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Sigla de duas letras da UF (SP, MG), apenas para desambiguar `city`. Busca só por estado NÃO é suportada: sempre envie `city` junto.",
+            "title": "State"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Porte: 'small'/'pequeno', 'medium'/'medio', 'large'/'grande'.",
+            "title": "Size"
+          },
+          "sex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Sexo: 'male'/'macho' ou 'female'/'femea'.",
+            "title": "Sex"
+          },
+          "breed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Raça: slug ('golden-retriever') ou nome em português ('pastor alemão'). A maioria do catálogo é SRD (sem raça definida).",
+            "title": "Breed"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Nome do pet como a pessoa escreveu ('nina', 'bebe'). Acentos e maiúsculas não importam; erros de grafia geralmente NÃO são encontrados. `name_match.confidence` diz quão certo é o pet encontrado. Se a lista vier vazia, o nome não foi encontrado como escrito.",
+            "title": "Name"
+          },
+          "rescuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Restringe a busca a UMA ONG ou protetor: o código curto do link ou o @ do Instagram da ONG. Combina com os outros filtros ('gatos filhotes desta ONG'). Sem ele a busca cobre o catálogo inteiro.",
+            "title": "Rescuer"
+          },
+          "age_max_months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Idade máxima em meses. O catálogo só distingue três faixas — filhote, adulto e idoso — então sem porte 6 e 12 selecionam os mesmos pets. Os cortes mudam com espécie e porte: idoso a partir de 8 anos no cão grande, 9 no médio, 10 no pequeno e no gato.",
+            "title": "Age Max Months"
+          },
+          "vaccinated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "true devolve somente pets vacinados. `false` é IGNORADO: a maioria dos anúncios não informa vacinação, então filtrar por 'não vacinado' esconderia quase todo o catálogo. O valor de cada pet está em `vaccinated` (null = a ONG não informou).",
+            "title": "Vaccinated"
+          },
+          "neutered": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "true devolve somente pets castrados. `false` é IGNORADO pelo mesmo motivo de `vaccinated`; o valor de cada pet está em `neutered`.",
+            "title": "Neutered"
+          },
+          "special_needs": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "true devolve somente pets com cuidados especiais; false devolve somente os que não têm nenhum registrado.",
+            "title": "Special Needs"
+          },
+          "good_with_cats": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Somente pets que convivem bem com gatos.",
+            "title": "Good With Cats"
+          },
+          "good_with_dogs": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Somente pets que convivem bem com cães.",
+            "title": "Good With Dogs"
+          },
+          "good_with_kids": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Somente pets que convivem bem com crianças.",
+            "title": "Good With Kids"
+          },
+          "include_older": {
+            "default": false,
+            "description": "Sem efeito no momento: o catálogo devolve os pets anunciados em qualquer data, independente deste parâmetro. Mantido por compatibilidade. Um resultado pode ser antigo: `days_without_update`, quando vem, diz há quanto tempo.",
+            "title": "Include Older",
+            "type": "boolean"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Amplia a busca em volta de `city`: 'city'/'cidade' (padrão, só a cidade), 'neighbors'/'vizinhas' (mais as cidades que fazem divisa) ou 'radius'/'raio' (mais as cidades a até `radius_km` km). Resultados: a cidade primeiro, depois as vizinhas, depois o resto. Não combina com `name`.",
+            "title": "Area"
+          },
+          "radius_km": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Raio em km (1 a 100) para `area=radius`. Mandar só `radius_km` já significa raio.",
+            "title": "Radius Km"
+          },
+          "widen_if_empty": {
+            "default": false,
+            "description": "Se a área pedida não tiver pets disponíveis com os filtros, amplia a partir dela: cidades vizinhas, depois raio de 50 km, depois 100 km, parando no primeiro passo com pets. `searched_area` diz o que foi usado.",
+            "title": "Widen If Empty",
+            "type": "boolean"
+          },
+          "page": {
+            "default": 1,
+            "description": "Página, começando em 1.",
+            "title": "Page",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Quantos resultados devolver por página. Valores acima de 24 são reduzidos a 24. Buscar por `name` devolve no máximo 5: é uma lista para confirmar, não para navegar.",
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false,
+        "title": "search_petsArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.adoteca_search_pets.search"
+    },
+    {
+      "name": "search_rescuers",
+      "title": "Buscar ONGs e protetores na cidade",
+      "description": "Use quando perguntarem QUAIS ONGs ou protetores existem em uma cidade. Lista quem tem pets no catálogo ali, com o link de cada um. Vem só de anúncios, que podem ser antigos: não é registro completo e não indica se a ONG está ativa nem se tem vaga para acolher.",
+      "inputSchema": {
+        "properties": {
+          "city": {
+            "description": "Nome do MUNICÍPIO por extenso, ou o slug devolvido pela resolução de cidade. Obrigatório: a resposta é sempre de uma cidade. Se o nome for ambíguo ou ninguém tiver pets ali hoje, o erro diz o que fazer.",
+            "title": "City",
+            "type": "string"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Sigla de duas letras da UF (SP, MG), se a pessoa informou. Opcional.",
+            "title": "State"
+          },
+          "page": {
+            "default": 1,
+            "description": "Página, começando em 1.",
+            "title": "Page",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Quantos resultados devolver por página. Valores acima de 24 são reduzidos a 24. Buscar por `name` devolve no máximo 5: é uma lista para confirmar, não para navegar.",
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "city"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "search_rescuersArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "limit": 3
+      },
+      "key": "tools.adoteca_search_rescuers.search"
+    },
+    {
+      "name": "search_cities",
+      "title": "Encontrar a cidade no catálogo",
+      "description": "Converte o nome de uma cidade (com ou sem acento, com erro de grafia) no slug oficial do catálogo, com a UF. Use quando a pessoa citar uma cidade. `ambiguous` vem true quando o nome existe em mais de um estado. Não traz os números da cidade.",
+      "inputSchema": {
+        "properties": {
+          "city": {
+            "description": "Nome do município como a pessoa escreveu, ex.: 'sao paulo', 'Cachoeirinha'.",
+            "title": "City",
+            "type": "string"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Sigla de duas letras da UF (SP, MG), se a pessoa informou. Opcional.",
+            "title": "State"
+          }
+        },
+        "required": [
+          "city"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "search_citiesArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London"
+      },
+      "key": "tools.adoteca_search_cities.search"
+    },
+    {
+      "name": "get_city_stats",
+      "title": "Ver números do catálogo na cidade",
+      "description": "Números do catálogo em UMA cidade já resolvida: quantos pets, por espécie, porte e idade, entradas em 24h, adoções, quantas ONGs e as raças mais comuns. Use para 'quantos pets tem em X?'. Não devolve pets, não resolve o nome da cidade e não lista QUAIS são as ONGs.",
+      "inputSchema": {
+        "properties": {
+          "city": {
+            "description": "Nome do MUNICÍPIO por extenso, ou o slug devolvido pela resolução de cidade. Obrigatório: a resposta é sempre de uma cidade. Se o nome for ambíguo ou ninguém tiver pets ali hoje, o erro diz o que fazer.",
+            "title": "City",
+            "type": "string"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Sigla de duas letras da UF (SP, MG), se a pessoa informou. Opcional.",
+            "title": "State"
+          }
+        },
+        "required": [
+          "city"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "get_city_statsArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London"
+      },
+      "key": "tools.adoteca_get_city_stats.get"
+    },
+    {
+      "name": "list_breeds",
+      "title": "Listar raças com pets",
+      "description": "Raças com pets no catálogo hoje, mais comuns primeiro, com o slug aceito no filtro `breed`. Use quando perguntarem quais raças existem ou antes de filtrar por raça. A maioria do catálogo é SRD (sem raça definida).",
+      "inputSchema": {
+        "properties": {
+          "species": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Espécie: 'dog'/'cachorro' ou 'cat'/'gato'.",
+            "title": "Species"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false,
+        "title": "list_breedsArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.adoteca_list_breeds.get"
+    },
+    {
+      "name": "search_guides",
+      "title": "Consultar guias da Adoteca",
+      "description": "Guias da Adoteca sobre adoção, saúde e cuidados especiais (FIV, FeLV, leishmaniose, pet surdo, custos) e ajuda sobre como o site funciona. Use para dúvidas que não são busca de pets. Cada guia traz `summary` e `url`; lista vazia significa que não há guia sobre o tema.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "A dúvida da pessoa, como ela escreveu, ex.: 'meu gato tem FIV' ou 'quanto custa ter um cachorro'. Acentos e erros de grafia são tolerados.",
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "search_guidesArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.adoteca_search_guides.search"
+    }
+  ]
+}

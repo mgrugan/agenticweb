@@ -1,0 +1,259 @@
+{
+  "name": "com.gearsnyper/mcp",
+  "title": "Gear Snyper",
+  "description": "Read-only deal search for Gear Snyper. Buy links are affiliate links; we may earn commission.",
+  "url": "https://gearsnyper.com/mcp",
+  "tools": [
+    {
+      "name": "get_buy_or_wait_verdict",
+      "title": "Buy or wait?",
+      "description": "Is now a good time to buy this product on this site? Returns the site's own verdict from its recorded prices, the best current offer and every offer on this site. Pass product (the id from search_products or get_product, or a product slug such as search_deals' product_slug) or a query. Each offer's url is an affiliate link: show its disclosure next to it. If there isn't enough history the answer says so.",
+      "inputSchema": {
+        "$defs": {
+          "ProductArg": {
+            "anyOf": [
+              {
+                "description": "A product id.",
+                "format": "int64",
+                "type": "integer"
+              },
+              {
+                "description": "A product id as text, or a product slug.",
+                "type": "string"
+              }
+            ],
+            "description": "A `get_product` argument: search_products returns `id` as a number, and\nclients may pass it as a number or as text."
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "product": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProductArg"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The product: its `id` from search_products or get_product (a number, or\nthe same number as text), or its slug (search_deals' `product_slug`).\nUsed instead of `query` when both are given."
+          },
+          "query": {
+            "description": "Or a product name to look up, for example \"Big Agnes Copper Spur\".",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_get_buy_or_wait_verdict.get"
+    },
+    {
+      "name": "get_price_history",
+      "title": "Get price history",
+      "description": "Recorded price history of one product on this site. Pass product (the id from search_products or get_product, or a product slug such as search_deals' product_slug) or a query. Claims like the lowest recorded price are only given when the site has at least 30 days of history.",
+      "inputSchema": {
+        "$defs": {
+          "ProductArg": {
+            "anyOf": [
+              {
+                "description": "A product id.",
+                "format": "int64",
+                "type": "integer"
+              },
+              {
+                "description": "A product id as text, or a product slug.",
+                "type": "string"
+              }
+            ],
+            "description": "A `get_product` argument: search_products returns `id` as a number, and\nclients may pass it as a number or as text."
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "days": {
+            "description": "How many days of history to return: a number from 1 to 365 (default 90).\nOther values are rounded and limited to that range.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "product": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProductArg"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The product: its `id` from search_products or get_product (a number, or\nthe same number as text), or its slug (search_deals' `product_slug`).\nUsed instead of `query` when both are given."
+          },
+          "query": {
+            "description": "Or a product name to look up, for example \"Big Agnes Copper Spur\".",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_get_price_history.get"
+    },
+    {
+      "name": "search_deals",
+      "title": "Search deals",
+      "description": "Search this site's current deals by keyword. Results come only from the site this MCP endpoint is hosted on. Each result's `url` is an affiliate link: show the result's `disclosure` text next to any link you share.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "description": "How many deals to return (1-20, default 10).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_price": {
+            "description": "Only deals at or below this price, in US dollars.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "min_discount_percent": {
+            "description": "Only deals with at least this discount off the retail price, in percent\n(0-95).",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "query": {
+            "description": "Keywords to look for in deal titles, for example \"rain jacket\". Every\nword of 2 or more characters must match.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "shopping.mcp_search_deals.search"
+    },
+    {
+      "name": "search_guides",
+      "title": "Search buying guides",
+      "description": "Search this site's published buying guides by keyword (or list the newest). Each result has the guide's page url on this site to cite.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "description": "How many guides to return (1-10, default 5).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "query": {
+            "description": "Keywords to look for in guide titles, summaries and tags, for example\n\"backpacking tent\". Every word of 2 or more characters must match. Leave\nit out to list the newest guides.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_search_guides.search"
+    },
+    {
+      "name": "search_products",
+      "title": "Search products",
+      "description": "Search everything this site sells (its whole catalogue, not only current deals) by keyword, with optional brand, category, price range and on-sale filters. Results come only from the site this endpoint is hosted on. Each result's `url` is an affiliate link: show the result's `disclosure` next to any link you share. If `status` is `searching`, call again with the same arguments in a few seconds.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "brand": {
+            "description": "Only this brand, for example \"Patagonia\".",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "description": "Only this category, for example \"tents\".",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "description": "How many products to return (1-20, default 10).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_price": {
+            "description": "Only products at or below this price, in US dollars.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "min_price": {
+            "description": "Only products at or above this price, in US dollars.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "on_sale_only": {
+            "description": "Only products on sale (priced below the merchant's regular price).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "query": {
+            "description": "Keywords to look for, for example \"2 person tent\". Every word of 2 or\nmore characters must match.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "shopping.mcp_search_products.search"
+    }
+  ]
+}

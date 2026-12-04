@@ -1,0 +1,130 @@
+{
+  "name": "ai.llmintel/model-lifecycle",
+  "title": "LLMIntel Model Lifecycle",
+  "description": "Check whether an LLM model id is deprecated, retiring, or retired, and what to migrate to.",
+  "url": "https://llmintel.ai/v1/mcp",
+  "tools": [
+    {
+      "name": "list_retiring_models",
+      "title": "List models retiring soon",
+      "description": "List tracked models scheduled to retire within a time window, soonest first. Use this to audit a codebase or plan migration work.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "withinDays": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 1095,
+            "default": 180,
+            "description": "Only include models retiring within this many days. Defaults to 180."
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "openai",
+              "anthropic",
+              "azure",
+              "bedrock",
+              "google",
+              "vertex",
+              "mistral",
+              "cohere"
+            ],
+            "description": "Restrict to one provider. Omit for all providers."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.model_lifecycle_list_retiring_models.get"
+    },
+    {
+      "name": "search_models",
+      "title": "Search the model catalog",
+      "description": "List tracked models, optionally filtered by provider and lifecycle state. Use this to discover what is currently available from a provider.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "openai",
+              "anthropic",
+              "azure",
+              "bedrock",
+              "google",
+              "vertex",
+              "mistral",
+              "cohere"
+            ],
+            "description": "Filter by provider."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "announced",
+              "active",
+              "legacy",
+              "deprecated",
+              "retiring",
+              "retired"
+            ],
+            "description": "Filter by canonical lifecycle state, e.g. 'active' or 'deprecated'."
+          },
+          "limit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 200,
+            "default": 50,
+            "description": "Maximum results."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.model_lifecycle_search_models.search"
+    },
+    {
+      "name": "recent_lifecycle_changes",
+      "title": "Recent lifecycle changes",
+      "description": "Lifecycle state changes across all tracked providers, newest first. Use this to answer 'what model deprecations happened recently?'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sinceDays": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 365,
+            "default": 30,
+            "description": "Look back this many days. Defaults to 30."
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "openai",
+              "anthropic",
+              "azure",
+              "bedrock",
+              "google",
+              "vertex",
+              "mistral",
+              "cohere"
+            ],
+            "description": "Restrict to one provider."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.model_lifecycle_recent_lifecycle_changes.get"
+    }
+  ]
+}

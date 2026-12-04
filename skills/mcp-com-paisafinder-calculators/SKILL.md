@@ -1,0 +1,14 @@
+# PaisaFinder
+
+Indian finance calculators with charts: EMI, SIP, FD, PPF, NPS, income tax, salary, GST and more.
+
+Hosted MCP server `https://mcp.paisafinder.com/mcp`, listed in the official MCP registry as `com.paisafinder/calculators`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Loan EMI** (`finance.calculators_calculate_loan_emi.get`): Monthly EMI, total interest and total repayment for a home, car or personal loan in India (reducing-balance method, monthly rests). Optional part-payments (a yearly amount, and a one-time amount in a chosen year) keep the EMI and shorten the loan, as banks do by default; the result then shows the interest saved and when the loan ends.
+- **SIP projection** (`finance.calculators_project_sip.get`): Projected value of a monthly SIP (systematic investment plan) in mutual funds, optionally increased every year (step-up). Assumes the investment is made at the start of each month and compounds monthly at the expected return. Returns are not guaranteed.
+- **Fixed deposit maturity** (`finance.calculators_calculate_fd_maturity.get`): Maturity value and interest on a bank fixed deposit in India, compounded quarterly, before tax.
+- **How much home loan can I afford?** (`finance.calculators_home_loan_affordability.get`): Largest home loan a monthly take-home pay supports, the way Indian banks work it out: all EMIs together within a share of take-home pay (FOIR, default 50%), and RBI's loan-to-value limits (90% of the home's value up to Rs 30 lakh, 80% up to Rs 75 lakh, 75% above). Optionally checks whether a given home price fits, with the EMI and down payment. Stamp duty and registration (about 6-8%) are extra and not financed.
+- **Income tax: old vs new regime** (`finance.calculators_compare_income_tax_regimes.get`): Income tax for FY 2026-27 (tax year 2026-27) under the new and old regimes for a salaried resident individual below 60, including the standard deduction, rebate, marginal relief, surcharge and 4% cess. Starts from salary: the HRA exemption is worked out from basic pay, HRA received and rent. Old-regime deductions (HRA, 80C, 80D, own NPS 80CCD(1B), home loan interest) are optional inputs; employer NPS counts in both regimes (up to 14% of basic in the new regime, 10% in the old). Taxable income and total tax are rounded to the nearest Rs 10 (Income-tax Act, 2025, s.516).
+- **Salary in-hand from CTC** (`finance.calculators_calculate_salary_in_hand.get`): Monthly and yearly in-hand salary from an annual CTC in India under the new tax regime (FY 2026-27). Assumes employee and employer PF at 12% of basic capped at Rs 1,800 a month, gratuity at 4.81% of basic, and professional tax of Rs 200 a month. Variable pay is shown separately after its own tax.

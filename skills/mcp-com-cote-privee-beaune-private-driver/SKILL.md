@@ -1,0 +1,12 @@
+# Côte Privée: private driver in Burgundy
+
+Private driver in Beaune, Burgundy: places, events, prices, availability, quotes, bookings.
+
+Hosted MCP server `https://www.cote-privee.com/mcp`, listed in the official MCP registry as `com.cote-privee/beaune-private-driver`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search places in Burgundy** (`tools.beaune_private_drive_search_places.search`): Wine villages, châteaux, things to do and MICHELIN-starred restaurants: id, commune, drive and price by private driver from Beaune (per vehicle, one way / same-day return), the drive and fare from Paris and from Lyon airport (fromParis, fromLyon: the same both ways), the wine day of its page and its price, page and booking link; a restaurant's stars and cheapest menu (no opening days in the data). near and radiusKm: the places around a place, nearest first. 8 results unless limit; compact drops summaries.
+- **Find events and wine festivals** (`tools.beaune_private_drive_find_events.search`): Wine fairs, festivals, auctions and cultural events between two dates, at their next appearance: id (event:<id>, which quote takes as to), placeId, dates and whether they are confirmed, website, and a driver quote for the day asked within the event (dated once confirmed): a wine day for a wine event in a wine village, else the ride from Beaune (or origin) and back later the same day.
+- **Prices** (`tools.beaune_private_drive_get_prices.get`): Every price per vehicle, taxes, tolls and parking included: the cars (the Polestar 2, 4 guests, included; a Mercedes E-Class or V-Class, up to 7, on request for a supplement per day of service), the day by the hour, every length and its price (byTheHour), the named wine days and which one a place needs by its distance (wineDayByDistance), trips from Beaune and same-day returns, transfers, and when the price is paid (in full, once the driver confirms). Tastings are paid to the estates.
+- **Booking rules and the car** (`tools.beaune_private_drive_get_policies.get`): The booking rules as facts: the cars, the guests and the bags each takes, when the price is paid (in full, once the driver confirms), booking window and today in Beaune, service hours, luggage, waiting, cancellation, child seats, languages, the hours bookings are answered, the kind of licence and the SIREN, and the FAQ answers about them. A rule not published yet is null or left out.

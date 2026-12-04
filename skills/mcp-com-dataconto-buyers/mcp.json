@@ -1,0 +1,513 @@
+{
+  "name": "com.dataconto/buyers",
+  "title": "Dataconto: who buys company records and code",
+  "description": "Who pays owners for company records, code and datasets, closed companies included. Sourced terms.",
+  "url": "https://dataconto.com/mcp",
+  "tools": [
+    {
+      "name": "list_buyers",
+      "title": "List who buys company records and code",
+      "description": "Programs that pay owners for company records (email, chat, tickets, docs, CRM, databases) or private code, including from closed or winding-down companies. Returns each program's summary, who qualifies, published payout range or rates, countries and its Dataconto page. Programs listed on Dataconto's buyer pages come first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "side": {
+            "type": "string",
+            "enum": [
+              "company",
+              "code"
+            ],
+            "description": "company = business records, code = private source code."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "pays_owner",
+              "marketplace",
+              "invite_only"
+            ],
+            "description": "pays_owner = the program pays the owner itself; marketplace = it places the data with buyers; invite_only = no open intake."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "invite",
+              "paused",
+              "closed"
+            ],
+            "description": "Intake status."
+          },
+          "country": {
+            "type": "string",
+            "description": "Two-letter ISO 3166 code of the owner's country, e.g. US, GB, DE. Programs with no country limit are included."
+          },
+          "min_payout": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Only programs whose published payout reaches at least this many US dollars."
+          },
+          "listed": {
+            "type": "boolean",
+            "description": "true = only programs on Dataconto's buyer pages and fit check."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Results to return, default 20."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "developer.buyers_list_buyers.get"
+    },
+    {
+      "name": "get_market_facts",
+      "title": "Dated market facts on data and code buyers",
+      "description": "Dated, sourced facts across programs: payout ranges, per-token rates, payout caps, platform fees, payment timing, eligibility. History is kept when a term changes (current=false rows). Press-only figures are flagged with source_type press.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "program": {
+            "type": "string",
+            "description": "Program id from list_buyers."
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "payout_range",
+              "payout_rate",
+              "payout_cap",
+              "payout_total",
+              "platform_fee",
+              "payment_timing",
+              "exclusivity",
+              "eligibility",
+              "buys",
+              "process",
+              "deal",
+              "ownership",
+              "legal_entity"
+            ],
+            "description": "Kind of fact."
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "press",
+              "register"
+            ],
+            "description": "primary = quoted from the buyer's own page."
+          },
+          "since": {
+            "type": "string",
+            "description": "Observed on or after this date, YYYY-MM-DD."
+          },
+          "current": {
+            "type": "boolean",
+            "description": "true = only terms in force; false = only superseded ones."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Results to return, default 30."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "developer.buyers_get_market_facts.get"
+    },
+    {
+      "name": "get_tool_terms",
+      "title": "What a business tool's terms say about customer data",
+      "description": "For business tools companies keep records in (chat, email, tickets, docs, CRM, call recordings, code hosts): who owns the customer's data, whether the vendor trains AI on it (generative and other models, by plan), whether it keeps aggregated use, what can be exported on which plan and by whom, how much history the plan keeps, and how long data stays after cancellation. Each answer is quoted word for word from the vendor's own terms, AI page, data processing addendum or help article, with the date read. \"The terms don't say\" means every contract was read and none answers; \"Not read yet\" means a",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Tool id, e.g. \"slack\", \"microsoft-365\", \"google-workspace\", \"salesforce\", \"notion\". Omit for a short index of every tool's headline answers."
+          },
+          "record_type": {
+            "type": "string",
+            "description": "Kind of record: slack-and-teams, email, support-tickets, jira-and-linear, crm, call-recordings, documents-and-sops."
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "ownership",
+              "ai_training",
+              "aggregate_use",
+              "export",
+              "retention",
+              "after_cancel"
+            ],
+            "description": "One question: ownership, ai_training, aggregate_use, export, retention or after_cancel."
+          },
+          "plan": {
+            "type": "string",
+            "description": "A plan name as the vendor spells it, e.g. \"Free\", \"Enterprise\"."
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "vendor",
+              "shared",
+              "not_stated",
+              "no",
+              "opt_in",
+              "opt_out",
+              "yes",
+              "reserved",
+              "not_reserved",
+              "all",
+              "partial",
+              "none",
+              "days",
+              "export",
+              "no_export"
+            ],
+            "description": "Keep tools whose headline answer has this token, e.g. opt_out with field=ai_training."
+          },
+          "facts": {
+            "type": "boolean",
+            "description": "false = headline answers only, no quoted facts. Default true when a tool is named, false otherwise."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Tools to return, default 20."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "developer.buyers_get_tool_terms.get"
+    },
+    {
+      "name": "fit_check",
+      "title": "Check which buyers fit a company's records or code",
+      "description": "Runs Dataconto's fit check: each listed buyer's published criteria against the owner's answers. Returns, per buyer program, a verdict (strong = every criterion met, possible = none failed but some unknown, none = a criterion failed), each criterion as met, failed or unknown, the reasons for a miss, the buyer's published figure with the date checked and its Dataconto page. Unanswered questions count as unknown; `missing` lists the ones worth asking, and `questions` gives every question for this owner with its choices and the answer so far (the card view asks the open ones itself). Where the car",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "side": {
+            "type": "string",
+            "enum": [
+              "company",
+              "code"
+            ],
+            "description": "company = business records, code = private source code."
+          },
+          "answers": {
+            "type": "object",
+            "description": "Answer what you know; leave the rest out.",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "operating",
+                  "closing",
+                  "closed"
+                ],
+                "description": "Company side."
+              },
+              "industry": {
+                "type": "string",
+                "enum": [
+                  "legal",
+                  "finance",
+                  "nonprofit",
+                  "other"
+                ],
+                "description": "Company side. finance covers accounting, finance and medical."
+              },
+              "staff": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000,
+                "description": "Company side. People now, or at the peak if closing or closed."
+              },
+              "years": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "Company side. Years of records still held."
+              },
+              "country": {
+                "type": "string",
+                "enum": [
+                  "us",
+                  "uk",
+                  "ca",
+                  "au",
+                  "eu4",
+                  "eu",
+                  "in",
+                  "sg",
+                  "other"
+                ],
+                "description": "Company side. Headquarters: us, uk, ca, au, eu4 (Ireland, Netherlands, Germany or France), eu (another EU country), in, sg, other."
+              },
+              "english": {
+                "type": "string",
+                "enum": [
+                  "most",
+                  "some",
+                  "little"
+                ],
+                "description": "Company side. How much of the records is in English."
+              },
+              "systems": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "slackteams",
+                    "chat",
+                    "email",
+                    "calls",
+                    "tickets",
+                    "support",
+                    "docs",
+                    "databases",
+                    "crm",
+                    "accounting",
+                    "code"
+                  ]
+                },
+                "description": "Company side. slackteams = Slack or Microsoft Teams; tickets = Jira, Linear, Asana; support = Zendesk, Intercom."
+              },
+              "access": {
+                "type": "string",
+                "enum": [
+                  "yes",
+                  "some",
+                  "exports",
+                  "none"
+                ],
+                "description": "Company side, closing or closed only. Can someone still sign in."
+              },
+              "signer": {
+                "type": "string",
+                "enum": [
+                  "founder",
+                  "officeholder",
+                  "assignee",
+                  "unsure"
+                ],
+                "description": "Company side, closing or closed only. Who can sign now."
+              },
+              "sensitive": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "pii",
+                    "health",
+                    "card",
+                    "contractor"
+                  ]
+                },
+                "description": "Company side."
+              },
+              "owner": {
+                "type": "string",
+                "enum": [
+                  "me",
+                  "company",
+                  "client",
+                  "unsure"
+                ],
+                "description": "Code side."
+              },
+              "public": {
+                "type": "string",
+                "enum": [
+                  "never",
+                  "some",
+                  "unsure"
+                ],
+                "description": "Code side. Was any of it ever public."
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "original",
+                  "fork",
+                  "mix"
+                ],
+                "description": "Code side."
+              },
+              "written": {
+                "type": "string",
+                "enum": [
+                  "people",
+                  "assisted",
+                  "ai"
+                ],
+                "description": "Code side. Who wrote the code: people, people with AI tools helping, or mostly AI tools."
+              },
+              "history": {
+                "type": "string",
+                "enum": [
+                  "full",
+                  "partial",
+                  "none"
+                ],
+                "description": "Code side. Git history."
+              },
+              "repos": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000,
+                "description": "Code side. Number of repositories."
+              },
+              "contents": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "secrets",
+                    "customerdata",
+                    "thirdparty",
+                    "contractor"
+                  ]
+                },
+                "description": "Code side."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "side"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "side": "company"
+      },
+      "key": "developer.buyers_fit_check.get"
+    },
+    {
+      "name": "estimate",
+      "title": "Run three buyers' published payout estimators",
+      "description": "What micro1's, Telegraph's and Grepped's own public estimators give for a company's records, from team size, years in business and headquarters. Grepped prices from the kinds of records held, so pass records for its figure. Each range is the buyer's formula, checked against its live page on the date given; none is an offer and Dataconto adds no figure of its own. Pass offer_usd (and offer_from) to place an offer the owner received against each range and the offering buyer's published range. Also returns the other listed buyers these answers don't rule out.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "operating",
+              "closing",
+              "closed"
+            ],
+            "description": "Default operating. micro1's estimator covers running companies only."
+          },
+          "staff": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "People now, or at the peak."
+          },
+          "years": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Years in business."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "us",
+              "uk",
+              "ca",
+              "au",
+              "eu4",
+              "eu",
+              "in",
+              "sg",
+              "other"
+            ],
+            "description": "Headquarters: us, uk, ca, au, eu4 (Ireland, Netherlands, Germany or France), eu (another EU country), in, sg, other. Default us."
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "slackteams",
+                "chat",
+                "email",
+                "calls",
+                "tickets",
+                "support",
+                "docs",
+                "databases",
+                "crm",
+                "accounting",
+                "code"
+              ]
+            },
+            "description": "Kinds of records the company still has. Grepped's estimate needs at least one; without them it returns no figure."
+          },
+          "offer_usd": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000000,
+            "description": "An offer the owner received, in US dollars."
+          },
+          "offer_from": {
+            "type": "string",
+            "enum": [
+              "micro1",
+              "mode",
+              "scale",
+              "turing",
+              "telegraph",
+              "handshake",
+              "mercor-data",
+              "grepped",
+              "miro-advisory",
+              "patronus",
+              "sourcex",
+              "maryah",
+              "other"
+            ],
+            "description": "Who made the offer."
+          }
+        },
+        "required": [
+          "staff",
+          "years"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "staff": 1,
+        "years": 1
+      },
+      "key": "developer.buyers_estimate.get"
+    }
+  ]
+}

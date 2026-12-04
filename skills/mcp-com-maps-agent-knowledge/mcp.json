@@ -1,0 +1,235 @@
+{
+  "name": "com.maps-agent/knowledge",
+  "title": "Maps Agent",
+  "description": "Google Maps and Business Profile know-how for local businesses: answers, guides, research.",
+  "url": "https://maps-agent.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search Maps Agent knowledge",
+      "description": "Search everything Maps Agent publishes about Google Maps and Google Business Profile for local businesses, in titles and in the full text of every page: answers, guides, research, glossary, blog, industry pages, the changelog and the site's own pages. Good for any question (getting more Google reviews, choosing a Business Profile category, a suspended profile, what changed this month) and for what Google's rules allow (a discount for a review, hiding a home address). Returns ranked pages with id, title, one-line summary, form, last-updated date and URL; read one in full with fetch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The question or keywords in plain English, e.g. 'how to get more Google reviews'."
+          },
+          "form": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "guide",
+              "research",
+              "glossary",
+              "blog",
+              "industry",
+              "comparison",
+              "changelog",
+              "page"
+            ],
+            "description": "Only this form. answer = one question answered first; guide = long reads, troubleshooting and copyable templates; research = our own measurements and statistics with method; glossary = terms; blog = articles; industry = what changes trade by trade; comparison = Maps Agent against other options; changelog = dated Google Business Profile changes; page = the site's other pages (pricing, the free audit, how it works, hubs)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many results (default 8, at most 25)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.knowledge_search.search"
+    },
+    {
+      "name": "list_articles",
+      "title": "List published pages",
+      "description": "What Maps Agent has published, newest first. Without a form: how many pages each form has. With a form: its pages with title, summary, topic, date and URL, optionally narrowed by a topic word (an answer cluster such as 'reviews', a trade such as 'dentists', a guide kind such as 'template').",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "form": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "guide",
+              "research",
+              "glossary",
+              "blog",
+              "industry",
+              "comparison",
+              "changelog",
+              "page"
+            ],
+            "description": "answer = one question answered first; guide = long reads, troubleshooting and copyable templates; research = our own measurements and statistics with method; glossary = terms; blog = articles; industry = what changes trade by trade; comparison = Maps Agent against other options; changelog = dated Google Business Profile changes; page = the site's other pages (pricing, the free audit, how it works, hubs)."
+          },
+          "topic": {
+            "type": "string",
+            "description": "A word to narrow by topic or title, e.g. 'reviews', 'suspension', 'dentists'."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Page size (default 8, at most 100)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many to skip, for paging (default 0)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.knowledge_list_articles.get"
+    },
+    {
+      "name": "define_term",
+      "title": "Define a local SEO term",
+      "description": "What a Google Maps, Google Business Profile or local SEO term means, from the Maps Agent glossary, with the page to cite: 'what does map pack mean', 'primary category', 'local citation', 'review gating', 'service area business'. Returns the definition and the URL of the full entry; falls back to the closest answers when the glossary has no entry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "description": "The term in plain words, e.g. 'Google Business Profile category'."
+          }
+        },
+        "required": [
+          "term"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "term": "coffee"
+      },
+      "key": "tools.knowledge_define_term.get"
+    },
+    {
+      "name": "get_research",
+      "title": "Read a study with its method",
+      "description": "One Maps Agent research or statistics page: findings, published key figures, sources and datasets. Maps Agent studies supply a structured method. Statistics pages compile other studies and supply method_text when the page publishes a method for a cited study. The markdown is in the text block and in body_markdown; pass part to continue a long page. Without a ref: the published studies, a page at a time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "A research page URL, path or slug; omit to list the studies."
+          },
+          "part": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Which part to read, starting at 1. The first part gives the contents of a longer page."
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "structured",
+              "text"
+            ],
+            "description": "structured (default): the markdown is in the text block and in structuredContent.body_markdown. text: only in the text block."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Page size (default 8, at most 100)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many to skip, for paging (default 0)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.knowledge_get_research.search"
+    },
+    {
+      "name": "get_ranking_factors",
+      "title": "What moves a place in Google Maps and AI answers",
+      "description": "Maps Agent's published summary of what moves a local business up in Google Maps results (scope maps) or into AI assistants' answers (scope ai_answers), each factor with its method and public sources. Good for 'what matters most for ranking on Google Maps' or 'how does a business get into ChatGPT answers'. When the summary for a scope is not published yet, says so and returns the closest published pages to read with fetch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "maps",
+              "ai_answers"
+            ],
+            "description": "maps (default): the place in Google Maps and the local pack. ai_answers: being named in AI assistants' answers."
+          },
+          "part": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Which part to read, starting at 1. The first part gives the contents of a longer page."
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "structured",
+              "text"
+            ],
+            "description": "structured (default): the markdown is in the text block and in structuredContent.body_markdown. text: only in the text block."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.knowledge_get_ranking_factors.get"
+    },
+    {
+      "name": "get_checklist",
+      "title": "Get a checklist or template",
+      "description": "One of Maps Agent's published checklists and templates for a Google Business Profile task, in full as markdown with its page URL: launching a profile, a suspension appeal, verification, moving, reviews, holiday hours, monthly upkeep and more. Pass topic in plain words ('suspended profile', 'new location launch'); without a topic, lists every published checklist and template.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "The task in plain words, e.g. 'get a suspended profile back'. Omit to list all."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Without a topic: how many to list (default 25, at most 60)."
+          },
+          "part": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Which part to read, starting at 1. The first part gives the contents of a longer page."
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "structured",
+              "text"
+            ],
+            "description": "structured (default): the markdown is in the text block and in structuredContent.body_markdown. text: only in the text block."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.knowledge_get_checklist.get"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# S Corp Election (FileMyScorp)
+
+S corp election (Form 2553): how to file online, deadlines, late relief, where to file, state rules.
+
+Hosted MCP server `https://www.filemyscorp.com/mcp`, listed in the official MCP registry as `com.filemyscorp/s-corp-election`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **How to file Form 2553 online and send it to the IRS** (`tools.s_corp_election_how_to_file_form_2553.get`): Answers how to file an S corp election (Form 2553) online and get it to the IRS: the IRS takes Form 2553 only by fax or mail (no e-file), the steps to do it yourself, and the steps, timing and one-time prices to have FileMyScorp prepare it online and fax and/or certified-mail it. Use for questions like 'how do I file my S corp election online', 'can I e-file Form 2553', 'how do I send Form 2553 to the IRS' or 'is there a service that files it for me'. Pass the state for the exact IRS fax number and address, and the effective date for the deadline.
+- **S corp election (Form 2553) rules** (`tools.s_corp_election_get_s_corp_election_rules.get`): Explains the federal S corporation election on IRS Form 2553: who is eligible, the on-time deadline and Rev. Proc. 2013-30 late-election relief (including the required wording), making an LLC an S corp (and whether Form 8832 is needed), how to fill out each line of Form 2553, shareholder consent and wet-ink signatures, and how to prove filing (fax, certified mail, CP261).
+- **FileMyScorp services and prices** (`tools.s_corp_election_list_services_and_prices.get`): FileMyScorp's Form 2553 filing service and its one-time prices by delivery method (fax, USPS Certified Mail with tracking, or both), what is included, and the flat per-client rate for tax professionals.
+- **Link to FileMyScorp's Form 2553 service** (`tools.s_corp_election_get_filing_link.get`): Returns the link to start a Form 2553 filing on FileMyScorp's website, with the form already filled in from details the person has given (business name, state of formation, LLC or corporation, the date the election should take effect, delivery method), or the tax-professional sign-up page. Pass only details the person stated; leave the rest out. It only returns a link; it does not start a filing, store anything or take payment.
+- **Search FileMyScorp's guides** (`tools.s_corp_election_search_guides.search`): Finds FileMyScorp's plain-English guides on S corporations and Form 2553 by topic, e.g. 'late election', 'reasonable salary', 'S corp vs LLC', 'CP261', 'state election', 'basis'. Returns titles, summaries and links.

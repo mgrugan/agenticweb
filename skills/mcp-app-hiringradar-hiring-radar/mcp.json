@@ -1,0 +1,495 @@
+{
+  "name": "app.hiringradar/hiring-radar",
+  "title": "Hiring Radar",
+  "description": "Read-only AI/ML job-market data: which skills job postings ask for, by city, seniority and role.",
+  "url": "https://hiringradar.app/mcp",
+  "tools": [
+    {
+      "name": "search_jobs",
+      "title": "search_jobs",
+      "description": "Find job postings, with the same filters and results as the Hiring Radar dashboard's job list. Every filter is optional; filters combine with AND. - skills: skill ids or names, e.g. [\"rag\", \"python\"]. A job must list every one. Names are matched to our skill list (\"RAG\", \"Retrieval Augmented Generation\" and \"rag\" are the same skill); an unknown name is an error that suggests ids. - requirement: \"required\" (default) counts a skill only where the posting requires it; \"all\" also counts it where it is only nice-to-have. - city: any of these places; a job in several places matches each of them. - s",
+      "inputSchema": {
+        "properties": {
+          "skills": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Skills"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "Berlin",
+                    "San Francisco",
+                    "New York",
+                    "Hamburg",
+                    "Frankfurt",
+                    "Munich",
+                    "Austin",
+                    "Boston",
+                    "London",
+                    "Amsterdam",
+                    "Seattle",
+                    "Los Angeles",
+                    "Chicago",
+                    "San Jose",
+                    "Remote (EU)"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "City"
+          },
+          "seniority": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "junior",
+                    "mid",
+                    "senior"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Seniority"
+          },
+          "family": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "ai-engineer",
+                    "ml-engineer",
+                    "data-scientist",
+                    "ml-platform",
+                    "research",
+                    "forward-deployed-engineer"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Family"
+          },
+          "requirement": {
+            "default": "required",
+            "enum": [
+              "required",
+              "all"
+            ],
+            "title": "Requirement",
+            "type": "string"
+          },
+          "window": {
+            "default": "open",
+            "enum": [
+              "open",
+              "30d",
+              "90d",
+              "all"
+            ],
+            "title": "Window",
+            "type": "string"
+          },
+          "german": {
+            "default": "any",
+            "enum": [
+              "any",
+              "none",
+              "not_required",
+              "required"
+            ],
+            "title": "German",
+            "type": "string"
+          },
+          "degree": {
+            "default": "any",
+            "enum": [
+              "any",
+              "none",
+              "open",
+              "required"
+            ],
+            "title": "Degree",
+            "type": "string"
+          },
+          "production": {
+            "default": "any",
+            "enum": [
+              "any",
+              "none",
+              "not_required",
+              "required"
+            ],
+            "title": "Production",
+            "type": "string"
+          },
+          "company_or_title": {
+            "default": "",
+            "title": "Company Or Title",
+            "type": "string"
+          },
+          "text": {
+            "default": "",
+            "title": "Text",
+            "type": "string"
+          },
+          "min_salary": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Salary"
+          },
+          "sort": {
+            "default": "newest",
+            "enum": [
+              "newest",
+              "oldest",
+              "reposts",
+              "company",
+              "salary"
+            ],
+            "title": "Sort",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "search_jobsArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.hiring_radar_search_jobs.search"
+    },
+    {
+      "name": "search_postings",
+      "title": "search_postings",
+      "description": "Count the job postings whose text mentions some words, split by city and by career track, and list them. Answers \"how many Berlin jobs mention Claude?\" or \"how many jobs ask for Kubernetes and German, per city?\" in one call, for anything our skill list does not track: a product, a company, a tool, a phrase. - text (required): the words to find in the posting text, e.g. \"Claude\" or \"visa sponsorship\". Every word must appear somewhere in the posting, in any order and not necessarily together; case and accents do not matter. Words are matched whole, so \"Claude\" does not find \"Claudette\", and punc",
+      "inputSchema": {
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "skills": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Skills"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "Berlin",
+                    "San Francisco",
+                    "New York",
+                    "Hamburg",
+                    "Frankfurt",
+                    "Munich",
+                    "Austin",
+                    "Boston",
+                    "London",
+                    "Amsterdam",
+                    "Seattle",
+                    "Los Angeles",
+                    "Chicago",
+                    "San Jose",
+                    "Remote (EU)"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "City"
+          },
+          "seniority": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "junior",
+                    "mid",
+                    "senior"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Seniority"
+          },
+          "family": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "ai-engineer",
+                    "ml-engineer",
+                    "data-scientist",
+                    "ml-platform",
+                    "research",
+                    "forward-deployed-engineer"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Family"
+          },
+          "requirement": {
+            "default": "required",
+            "enum": [
+              "required",
+              "all"
+            ],
+            "title": "Requirement",
+            "type": "string"
+          },
+          "window": {
+            "default": "open",
+            "enum": [
+              "open",
+              "30d",
+              "90d",
+              "all"
+            ],
+            "title": "Window",
+            "type": "string"
+          },
+          "german": {
+            "default": "any",
+            "enum": [
+              "any",
+              "none",
+              "not_required",
+              "required"
+            ],
+            "title": "German",
+            "type": "string"
+          },
+          "degree": {
+            "default": "any",
+            "enum": [
+              "any",
+              "none",
+              "open",
+              "required"
+            ],
+            "title": "Degree",
+            "type": "string"
+          },
+          "production": {
+            "default": "any",
+            "enum": [
+              "any",
+              "none",
+              "not_required",
+              "required"
+            ],
+            "title": "Production",
+            "type": "string"
+          },
+          "company_or_title": {
+            "default": "",
+            "title": "Company Or Title",
+            "type": "string"
+          },
+          "min_salary": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Salary"
+          },
+          "sort": {
+            "default": "newest",
+            "enum": [
+              "newest",
+              "oldest",
+              "reposts",
+              "company",
+              "salary"
+            ],
+            "title": "Sort",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object",
+        "title": "search_postingsArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee",
+        "limit": 3
+      },
+      "key": "finance.hiring_radar_search_postings.search"
+    },
+    {
+      "name": "rising_skills",
+      "title": "rising_skills",
+      "description": "Find which skills are being asked for by a larger or smaller share of open jobs lately, with the same answer as the Hiring Radar dashboard's \"What's rising\" panel. Answers \"what's getting hotter in Berlin AI jobs?\". skill_demand is one snapshot; this compares two periods. The two periods: \"current\" is the last 28 days, \"previous\" the 28 days before that. A job counts in every period it was open during. - city: any of these places; leave it out for every place we have collected long enough to compare (see places below). - family: ai-engineer, ml-engineer, data-scientist, ml-platform, research o",
+      "inputSchema": {
+        "properties": {
+          "city": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "Berlin",
+                    "San Francisco",
+                    "New York",
+                    "Hamburg",
+                    "Frankfurt",
+                    "Munich",
+                    "Austin",
+                    "Boston",
+                    "London",
+                    "Amsterdam",
+                    "Seattle",
+                    "Los Angeles",
+                    "Chicago",
+                    "San Jose",
+                    "Remote (EU)"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "City"
+          },
+          "family": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "ai-engineer",
+                    "ml-engineer",
+                    "data-scientist",
+                    "ml-platform",
+                    "research",
+                    "forward-deployed-engineer"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Family"
+          },
+          "requirement": {
+            "default": "required",
+            "enum": [
+              "required",
+              "all"
+            ],
+            "title": "Requirement",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "title": "rising_skillsArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.hiring_radar_rising_skills.get"
+    }
+  ]
+}

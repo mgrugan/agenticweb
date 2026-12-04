@@ -1,0 +1,206 @@
+{
+  "name": "com.onecoworking.www/mcp",
+  "title": "One Coworking",
+  "description": "Find and compare coworking spaces and offices in 300+ European cities; get office quotes.",
+  "url": "https://www.onecoworking.com/api/mcp",
+  "tools": [
+    {
+      "name": "start_office_brief",
+      "title": "Start an office brief",
+      "description": "Use this when someone is looking for an office, desks for a team or a team space, before searching or shortlisting. Pass what the person already said; returns the questions still open (in a broker's order, with the city's real districts) and when to search. Call it again as answers come in. Not for day passes or meeting rooms.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "team_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "team_size_in_12_months": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "format": {
+            "description": "private_room = a room with a door.",
+            "type": "string",
+            "enum": [
+              "private_room",
+              "fixed_desks",
+              "flex_desks"
+            ]
+          },
+          "area": {
+            "description": "Districts, a station or street they named.",
+            "type": "string",
+            "maxLength": 160
+          },
+          "budget_monthly_eur": {
+            "description": "Total per month for the team.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000
+          },
+          "move_in": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "usage_term": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "must_haves": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "context": {
+            "description": "Stage, what matters most, current space.",
+            "type": "string",
+            "maxLength": 400
+          },
+          "current_lease_end": {
+            "description": "When their current lease ends, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "decision": {
+            "description": "Who decides and by when: a role (themselves, founder, CFO, board, parent company), never a person's name, plus the date if they named one.",
+            "type": "string",
+            "maxLength": 300
+          },
+          "alternatives": {
+            "description": "What else they consider: a traditional lease, a sublease, staying, going remote, another broker, spaces asked directly.",
+            "type": "string",
+            "maxLength": 300
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.mcp_start_office_brief.get"
+    },
+    {
+      "name": "search_venues",
+      "title": "Search coworking venues",
+      "description": "Use this when the person wants spaces in a city listed on One Coworking. product filters (day_pass, meeting_room, private_office, office_suite, flex_desk, fix_desk, day_office, membership); max_price is EUR in that product's unit (offices: per desk per month, day passes: per day, meeting rooms: per hour). For private_office / office_suite the answer is a broker's shortlist — the well-known brands in the city, then local operators that fit team_size and area; view \"list\" gives the plain list ranked by fit and price instead. bookable \"instant\" / \"online\" keeps venues that book online. Cite the v",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "City name in English, e.g. \"Berlin\", \"Munich\", \"London\"."
+          },
+          "product": {
+            "type": "string",
+            "enum": [
+              "day_pass",
+              "meeting_room",
+              "private_office",
+              "flex_desk",
+              "fix_desk",
+              "day_office",
+              "membership",
+              "office_suite"
+            ]
+          },
+          "max_price": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000
+          },
+          "bookable": {
+            "type": "string",
+            "enum": [
+              "instant",
+              "online"
+            ]
+          },
+          "team_size": {
+            "description": "People the office must seat. Ranks offices that fit first; applies with product private_office or office_suite.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "area": {
+            "description": "Districts the person wants, e.g. \"Kreuzberg or Mitte\" — office shortlists prefer spaces there.",
+            "type": "string",
+            "maxLength": 160
+          },
+          "near": {
+            "description": "A station, landmark, hotel or street address in the city to be close to, e.g. \"Hauptbahnhof\", \"Rudi-Dutschke-Straße 5\". Ranks spaces by walking minutes from it.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "max_walk_minutes": {
+            "description": "Walking radius from near, in minutes: answers with only the spaces within it, nearest first, as a short list (no office shortlist), and says so plainly when none is. With it, near may also be a venue slug in the city, e.g. the venue the person is looking at, to count from that venue (not listed itself). For \"5 min away\" pass 5; for \"nearby\" without a number, 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "budget_monthly_eur": {
+            "description": "Total monthly budget for the team, EUR — office shortlists say which options fit it.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000
+          },
+          "view": {
+            "description": "Office searches only: shortlist (default) or the plain ranked list.",
+            "type": "string",
+            "enum": [
+              "shortlist",
+              "list"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "limit": 3
+      },
+      "key": "search.mcp_search_venues.search"
+    },
+    {
+      "name": "city_prices",
+      "title": "City price ranges",
+      "description": "Typical starting list prices in a city across its public venues: day pass per day, private office per desk per month, desks (flex / fixed) per month, meeting room per hour — 10th–90th percentile with the median, recomputed hourly from live listings. Private offices and desks are separate lines: the office range never includes a desk price.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London"
+      },
+      "key": "search.mcp_city_prices.get"
+    }
+  ]
+}

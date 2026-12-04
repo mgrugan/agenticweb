@@ -1,0 +1,205 @@
+{
+  "name": "com.etfiq/etfiq",
+  "title": "ETFIQ",
+  "description": "Independent US ETF data for research agents: 33 tools, holdings to risk checks, each dated.",
+  "url": "https://mcp.etfiq.com",
+  "tools": [
+    {
+      "name": "etf_search",
+      "title": "Find an ETF",
+      "description": "Find US listed ETFs by ticker, fund name or a word from the name; etf_profile then takes the ticker. A former ticker answers with the fund it trades as now, a closed fund with its page and closing day. Funds filed but not trading come back in filed, never as results. Refuses rather than returning a near match.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A ticker, a fund name or a word from the name, case-insensitive, such as JEPI or semiconductor."
+          },
+          "desk": {
+            "type": "string",
+            "description": "Optional: only funds on this desk, such as income or leverage."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Most results to return. Default 10."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "data.etfiq_etf_search.search"
+    },
+    {
+      "name": "etf_themes",
+      "title": "All themes",
+      "description": "Every theme ETFIQ publishes and how many funds each holds. Call when unsure what a theme is called, then etf_theme.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.etfiq_etf_themes.get"
+    },
+    {
+      "name": "etfiq_sections",
+      "title": "What ETFIQ publishes",
+      "description": "What ETFIQ publishes, section by section with page counts, and start_here: the main pages (flows, weekly report, model portfolios, issuers, methodology, rankings, screener). Start here when the question is not about one fund.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.etfiq_etfiq_sections.get"
+    },
+    {
+      "name": "etf_screen",
+      "title": "Screen ETFs by filters",
+      "description": "Every fund matching filters, with net assets and the source and date of that number. Filters: desk, issuer, max_fee_pct, min_assets_usd, tracks (index), min_yield_pct (12-month), pays (payout frequency), sort. count is the whole set: when fewer rows return, truncated and note say so; first names every fund tied at the top. Fees are percentages. Funds with no data for a filter are set aside and counted, not failed. For \"find all X\" and \"cheapest X\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "desk": {
+            "type": "string",
+            "enum": [
+              "buffer",
+              "income",
+              "themes",
+              "leverage",
+              "crypto",
+              "alternatives",
+              "core"
+            ],
+            "description": "Optional: only funds on this desk."
+          },
+          "issuer": {
+            "type": "string",
+            "description": "Optional: the issuer, matched exactly, case-insensitive, such as Vanguard."
+          },
+          "max_fee_pct": {
+            "type": "number",
+            "description": "Optional: the highest expense ratio, in percent (0.25 is 0.25%)."
+          },
+          "min_assets_usd": {
+            "type": "number",
+            "description": "Optional: the smallest net assets, in US dollars."
+          },
+          "tracks": {
+            "type": "string",
+            "description": "The index the funds track, such as S&P 500."
+          },
+          "min_yield_pct": {
+            "type": "number",
+            "description": "12-month yield of at least this many percent (10 is 10%)."
+          },
+          "pays": {
+            "type": "string",
+            "enum": [
+              "weekly",
+              "monthly",
+              "quarterly",
+              "semiannual",
+              "annual"
+            ],
+            "description": "Payout frequency, published for income ETFs."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "assets",
+              "fee",
+              "yield"
+            ],
+            "description": "assets: largest first; fee: lowest first; yield: highest first."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Most rows to return. Default 25; at most 200."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.etfiq_etf_screen.get"
+    },
+    {
+      "name": "etf_rankings",
+      "title": "Published rankings",
+      "description": "The ranked lists ETFIQ publishes, or one of them. Each ranks one published number inside a stated set, such as the cheapest funds in a theme or buffer funds closest to their cap. No argument lists them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Optional: one ranking's slug, to read that ranking. Omit to list the published rankings."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Most rankings to list when slug is omitted. Default 40, at most 400."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.etfiq_etf_rankings.get"
+    },
+    {
+      "name": "etf_flows",
+      "title": "ETF fund flows",
+      "description": "Fund flows as ETFIQ computes them: daily change in shares outstanding times NAV. With ticker: that fund's net flow over 1D, 1W, 1M, 3M, YTD and 1Y with dates, share of starting net assets and streak. Without: the biggest inflows and outflows among funds with daily data for window (default 1W), funds counted, each row's last day (through), and the latest weekly report. Filter by desk, category or issuer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Optional: one fund's flows, such as SPY. Omit for the ranked lists."
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "1D",
+              "1W",
+              "1M",
+              "3M",
+              "YTD",
+              "1Y"
+            ],
+            "description": "The window the flows cover. Default 1W."
+          },
+          "desk": {
+            "type": "string",
+            "description": "Optional: only funds on this desk, such as leverage. Ignored when ticker is given."
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional: only funds in this category. Ignored when ticker is given."
+          },
+          "issuer": {
+            "type": "string",
+            "description": "Optional: only funds from this issuer. Ignored when ticker is given."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Most rows in each ranked list, 1 to 50. Default 10."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.etfiq_etf_flows.get"
+    }
+  ]
+}

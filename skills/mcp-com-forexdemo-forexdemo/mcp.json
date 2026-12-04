@@ -1,0 +1,724 @@
+{
+  "name": "com.forexdemo/forexdemo",
+  "title": "ForexDemo.com",
+  "description": "Forex, gold and futures trading calculators and Forex demo account research at 59 brokers.",
+  "url": "https://forexdemo.com/mcp",
+  "tools": [
+    {
+      "name": "calculate_pip",
+      "title": "Pip Calculator",
+      "description": "What one pip is worth in the account currency for a Forex pair or gold at a given trade size, and optionally the profit or loss of a move in pips. Same calculation as the Pip Calculator page at https://forexdemo.com/pip-calculator.html. Every input is optional unless marked required; left-out inputs use the page's defaults, which are listed in the reply.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pair": {
+            "type": "string",
+            "enum": [
+              "EUR/USD",
+              "GBP/USD",
+              "USD/JPY",
+              "USD/CHF",
+              "USD/CAD",
+              "AUD/USD",
+              "NZD/USD",
+              "EUR/GBP",
+              "EUR/JPY",
+              "GBP/JPY",
+              "AUD/JPY",
+              "CAD/JPY",
+              "CHF/JPY",
+              "NZD/JPY",
+              "EUR/CHF",
+              "EUR/CAD",
+              "EUR/AUD",
+              "EUR/NZD",
+              "GBP/CHF",
+              "GBP/CAD",
+              "GBP/AUD",
+              "GBP/NZD",
+              "AUD/CAD",
+              "AUD/CHF",
+              "AUD/NZD",
+              "NZD/CAD",
+              "NZD/CHF",
+              "CAD/CHF",
+              "XAU/USD"
+            ],
+            "description": "Currency pair or gold (XAU/USD). EURUSD and eur-usd are accepted too.",
+            "default": "EUR/USD"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "JPY",
+              "CHF",
+              "CAD",
+              "AUD",
+              "NZD"
+            ],
+            "description": "The currency the trading account is held in.",
+            "default": "USD"
+          },
+          "sizeUnit": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "mini",
+              "micro",
+              "nano",
+              "units"
+            ],
+            "description": "How the size is given: standard (100,000 units), mini (10,000), micro (1,000), nano (100) lots, or units.",
+            "default": "standard"
+          },
+          "size": {
+            "type": "number",
+            "description": "Trade size, counted in sizeUnit.",
+            "default": 1
+          },
+          "rate": {
+            "type": "number",
+            "description": "Only needed when the account currency is not in the pair: the price of the market pair that converts it (for example the GBP/USD price for EUR/GBP in a USD account). Leave it out to use the example price shown on the page."
+          },
+          "pipsMoved": {
+            "type": "number",
+            "description": "Optional price move to value. Negative for a loss."
+          },
+          "moveUnit": {
+            "type": "string",
+            "enum": [
+              "pips",
+              "points",
+              "dollars"
+            ],
+            "description": "Unit of pipsMoved: pips, points (MetaTrader, 10 points = 1 pip) or, for gold only, dollars an ounce.",
+            "default": "pips"
+          },
+          "goldPip": {
+            "type": "string",
+            "enum": [
+              "0.01",
+              "0.10"
+            ],
+            "description": "Gold only: the price change your broker calls one pip.",
+            "default": "0.01"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.forexdemo_calculate_pip.get"
+    },
+    {
+      "name": "calculate_position_size",
+      "title": "Position Size Calculator",
+      "description": "How many lots to trade so that hitting the stop-loss loses a set percentage or amount of the account. Same calculation as the Position Size Calculator page at https://forexdemo.com/position-size-calculator.html. Every input is optional unless marked required; left-out inputs use the page's defaults, which are listed in the reply.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pair": {
+            "type": "string",
+            "enum": [
+              "EUR/USD",
+              "GBP/USD",
+              "USD/JPY",
+              "USD/CHF",
+              "USD/CAD",
+              "AUD/USD",
+              "NZD/USD",
+              "EUR/GBP",
+              "EUR/JPY",
+              "GBP/JPY",
+              "AUD/JPY",
+              "CAD/JPY",
+              "CHF/JPY",
+              "NZD/JPY",
+              "EUR/CHF",
+              "EUR/CAD",
+              "EUR/AUD",
+              "EUR/NZD",
+              "GBP/CHF",
+              "GBP/CAD",
+              "GBP/AUD",
+              "GBP/NZD",
+              "AUD/CAD",
+              "AUD/CHF",
+              "AUD/NZD",
+              "NZD/CAD",
+              "NZD/CHF",
+              "CAD/CHF"
+            ],
+            "description": "Currency pair, such as EUR/USD. EURUSD and eur-usd are accepted too.",
+            "default": "EUR/USD"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "JPY",
+              "CHF",
+              "CAD",
+              "AUD",
+              "NZD"
+            ],
+            "description": "The currency the trading account is held in.",
+            "default": "USD"
+          },
+          "balance": {
+            "type": "number",
+            "description": "Account balance in the account currency. Needed when riskMode is percent.",
+            "default": 10000
+          },
+          "riskMode": {
+            "type": "string",
+            "enum": [
+              "percent",
+              "money"
+            ],
+            "description": "percent: risk is a percentage of the balance. money: risk is an amount in the account currency.",
+            "default": "percent"
+          },
+          "risk": {
+            "type": "number",
+            "description": "Risk per trade: a percentage (1 for 1%) or an amount, per riskMode.",
+            "default": 1
+          },
+          "stopMode": {
+            "type": "string",
+            "enum": [
+              "pips",
+              "prices"
+            ],
+            "description": "pips: give the stop distance in stopPips. prices: give the entry and stop prices.",
+            "default": "pips"
+          },
+          "stopPips": {
+            "type": "number",
+            "description": "Stop-loss distance (stopMode pips).",
+            "default": 50
+          },
+          "stopUnit": {
+            "type": "string",
+            "enum": [
+              "pips",
+              "points"
+            ],
+            "description": "Unit of stopPips: pips or points (10 points = 1 pip).",
+            "default": "pips"
+          },
+          "entry": {
+            "type": "number",
+            "description": "Entry price (stopMode prices)."
+          },
+          "stop": {
+            "type": "number",
+            "description": "Stop-loss price (stopMode prices)."
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "description": "buy (long) or sell (short).",
+            "default": "buy"
+          },
+          "price": {
+            "type": "number",
+            "description": "Optional pair price, for the position value. Leave it out to use the example price."
+          },
+          "rate": {
+            "type": "number",
+            "description": "Only needed when the account currency is not in the pair: the price of the market pair that converts it (for example the GBP/USD price for EUR/GBP in a USD account). Required when the account currency is not in the pair."
+          },
+          "spread": {
+            "type": "number",
+            "description": "Optional spread to add to the stop distance, in costUnit (buys only, as on the page)."
+          },
+          "slippage": {
+            "type": "number",
+            "description": "Optional stop slippage allowance, in costUnit."
+          },
+          "costUnit": {
+            "type": "string",
+            "enum": [
+              "pips",
+              "points"
+            ],
+            "description": "Unit of spread and slippage.",
+            "default": "pips"
+          },
+          "commission": {
+            "type": "number",
+            "description": "Optional commission per standard lot, in the account currency."
+          },
+          "commissionBasis": {
+            "type": "string",
+            "enum": [
+              "side",
+              "round"
+            ],
+            "description": "side: charged when opening and again when closing. round: once per round trip.",
+            "default": "side"
+          },
+          "lotStep": {
+            "type": "string",
+            "enum": [
+              "1",
+              "0.1",
+              "0.01",
+              "0.001",
+              "units"
+            ],
+            "description": "The smallest size step your broker allows.",
+            "default": "0.01"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.forexdemo_calculate_position_size.get"
+    },
+    {
+      "name": "calculate_compounding",
+      "title": "Forex Compounding Calculator",
+      "description": "How an account grows when the same percentage gain is made every trade, day, week, month or year, with optional deposits, withdrawals and losing periods. Same calculation as the Forex Compounding Calculator page at https://forexdemo.com/forex-compounding-calculator.html. Every input is optional unless marked required; left-out inputs use the page's defaults, which are listed in the reply.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "number",
+            "description": "Starting balance.",
+            "default": 10000
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "JPY",
+              "CHF",
+              "CAD",
+              "AUD",
+              "NZD"
+            ],
+            "description": "The currency the trading account is held in.",
+            "default": "USD"
+          },
+          "gain": {
+            "type": "number",
+            "description": "Gain per period in percent. Negative for a loss. Give 2 for 2%.",
+            "default": 2
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "trade",
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "description": "How often the gain is made.",
+            "default": "month"
+          },
+          "periods": {
+            "type": "number",
+            "description": "Number of periods.",
+            "default": 12
+          },
+          "target": {
+            "type": "number",
+            "description": "Optional target balance."
+          },
+          "flowType": {
+            "type": "string",
+            "enum": [
+              "none",
+              "deposit",
+              "withdraw",
+              "share"
+            ],
+            "description": "Optional regular money in or out: deposit, withdraw (an amount) or share (a percentage of the profit).",
+            "default": "none"
+          },
+          "flow": {
+            "type": "number",
+            "description": "Amount (or percentage for share) of each deposit or withdrawal."
+          },
+          "flowEvery": {
+            "type": "string",
+            "description": "How many periods between deposits or withdrawals. Defaults to about once a month."
+          },
+          "lossCount": {
+            "type": "number",
+            "description": "Not for period trade: how many losing periods in each group of lossEvery."
+          },
+          "lossEvery": {
+            "type": "number",
+            "description": "Not for period trade: the size of the group, such as 1 loss every 4 months."
+          },
+          "winRate": {
+            "type": "number",
+            "description": "Only for period trade: the share of trades that win. Give 2 for 2%."
+          },
+          "lossPercent": {
+            "type": "number",
+            "description": "The percentage lost in each losing period or losing trade. Give 2 for 2%."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.forexdemo_calculate_compounding.get"
+    },
+    {
+      "name": "calculate_margin",
+      "title": "Margin and Leverage Calculator",
+      "description": "Margin needed to open a Forex or gold trade at a given leverage or margin percentage, and, with a balance, the free margin, margin level and the prices of the margin call and stop out. Same calculation as the Margin and Leverage Calculator page at https://forexdemo.com/forex-margin-calculator.html. Every input is optional unless marked required; left-out inputs use the page's defaults, which are listed in the reply.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pair": {
+            "type": "string",
+            "enum": [
+              "EUR/USD",
+              "GBP/USD",
+              "USD/JPY",
+              "USD/CHF",
+              "USD/CAD",
+              "AUD/USD",
+              "NZD/USD",
+              "EUR/GBP",
+              "EUR/JPY",
+              "GBP/JPY",
+              "AUD/JPY",
+              "CAD/JPY",
+              "CHF/JPY",
+              "NZD/JPY",
+              "EUR/CHF",
+              "EUR/CAD",
+              "EUR/AUD",
+              "EUR/NZD",
+              "GBP/CHF",
+              "GBP/CAD",
+              "GBP/AUD",
+              "GBP/NZD",
+              "AUD/CAD",
+              "AUD/CHF",
+              "AUD/NZD",
+              "NZD/CAD",
+              "NZD/CHF",
+              "CAD/CHF",
+              "XAU/USD"
+            ],
+            "description": "Currency pair or gold (XAU/USD). EURUSD and eur-usd are accepted too.",
+            "default": "EUR/USD"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "description": "buy (long) or sell (short).",
+            "default": "buy"
+          },
+          "size": {
+            "type": "number",
+            "description": "Trade size, counted in sizeUnit.",
+            "default": 1
+          },
+          "sizeUnit": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "mini",
+              "micro",
+              "nano",
+              "units"
+            ],
+            "description": "How the size is given: standard (100,000 units), mini (10,000), micro (1,000), nano (100) lots, or units.",
+            "default": "standard"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "JPY",
+              "CHF",
+              "CAD",
+              "AUD",
+              "NZD"
+            ],
+            "description": "The currency the trading account is held in.",
+            "default": "USD"
+          },
+          "price": {
+            "type": "number",
+            "description": "Pair price when the trade opens. Leave it out to use the example price."
+          },
+          "rate": {
+            "type": "number",
+            "description": "Only needed when the account currency is not in the pair: the price of the market pair that converts it (for example the GBP/USD price for EUR/GBP in a USD account). Leave it out to use the example price."
+          },
+          "marginMode": {
+            "type": "string",
+            "enum": [
+              "leverage",
+              "percent"
+            ],
+            "description": "leverage: give leverage. percent: give the margin requirement as a percentage.",
+            "default": "leverage"
+          },
+          "leverage": {
+            "type": "string",
+            "description": "Leverage, such as 30 or 1:30.",
+            "default": "50"
+          },
+          "marginPercent": {
+            "type": "number",
+            "description": "Margin requirement in percent (marginMode percent). Give 2 for 2%."
+          },
+          "balance": {
+            "type": "number",
+            "description": "Optional account balance, for free margin, margin level and margin call prices."
+          },
+          "marginCallLevel": {
+            "type": "number",
+            "description": "Margin call level in percent.",
+            "default": 100
+          },
+          "stopOutLevel": {
+            "type": "number",
+            "description": "Stop out level in percent.",
+            "default": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.forexdemo_calculate_margin.get"
+    },
+    {
+      "name": "calculate_drawdown",
+      "title": "Forex Drawdown Calculator",
+      "description": "What a run of losing trades does to an account, the gain needed to win it back, how likely such a run is, and the chance of reaching a drawdown limit. Same calculation as the Forex Drawdown Calculator page at https://forexdemo.com/forex-drawdown-calculator.html. Every input is optional unless marked required; left-out inputs use the page's defaults, which are listed in the reply.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "number",
+            "description": "Account balance.",
+            "default": 10000
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "JPY",
+              "CHF",
+              "CAD",
+              "AUD",
+              "NZD"
+            ],
+            "description": "The currency the trading account is held in.",
+            "default": "USD"
+          },
+          "risk": {
+            "type": "number",
+            "description": "Risk per trade in percent. Give 2 for 2%.",
+            "default": 2
+          },
+          "riskBase": {
+            "type": "string",
+            "enum": [
+              "current",
+              "start"
+            ],
+            "description": "current: risk is a share of the current balance. start: of the starting balance.",
+            "default": "current"
+          },
+          "losses": {
+            "type": "number",
+            "description": "Losing trades in a row.",
+            "default": 10
+          },
+          "winRate": {
+            "type": "number",
+            "description": "Win rate in percent, for the chance of a losing run. Give 2 for 2%.",
+            "default": 50
+          },
+          "reward": {
+            "type": "number",
+            "description": "Average win as a multiple of the risk, such as 1.5.",
+            "default": 1.5
+          },
+          "trades": {
+            "type": "number",
+            "description": "Number of trades to look ahead.",
+            "default": 100
+          },
+          "limit": {
+            "type": "number",
+            "description": "Drawdown limit in percent, such as a prop firm's. Give 2 for 2%.",
+            "default": 20
+          },
+          "limitType": {
+            "type": "string",
+            "enum": [
+              "peak",
+              "start",
+              "lock"
+            ],
+            "description": "Where the limit is measured from: peak (highest balance), start (starting balance) or lock (trailing until it locks at the start).",
+            "default": "peak"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.forexdemo_calculate_drawdown.get"
+    },
+    {
+      "name": "calculate_risk_reward",
+      "title": "Risk Reward Calculator",
+      "description": "Risk-reward ratio of a trade from its entry, stop-loss and take-profit, the win rate at which trades of that shape break even, and the likely result over many trades. Same calculation as the Risk Reward Calculator page at https://forexdemo.com/risk-reward-calculator.html. Every input is optional unless marked required; left-out inputs use the page's defaults, which are listed in the reply.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "prices",
+              "distance"
+            ],
+            "description": "prices: give entry, stop and target prices. distance: give stopDistance and targetDistance.",
+            "default": "prices"
+          },
+          "pair": {
+            "type": "string",
+            "enum": [
+              "EUR/USD",
+              "GBP/USD",
+              "USD/JPY",
+              "USD/CHF",
+              "USD/CAD",
+              "AUD/USD",
+              "NZD/USD",
+              "EUR/GBP",
+              "EUR/JPY",
+              "GBP/JPY",
+              "AUD/JPY",
+              "CAD/JPY",
+              "CHF/JPY",
+              "NZD/JPY",
+              "EUR/CHF",
+              "EUR/CAD",
+              "EUR/AUD",
+              "EUR/NZD",
+              "GBP/CHF",
+              "GBP/CAD",
+              "GBP/AUD",
+              "GBP/NZD",
+              "AUD/CAD",
+              "AUD/CHF",
+              "AUD/NZD",
+              "NZD/CAD",
+              "NZD/CHF",
+              "CAD/CHF",
+              "XAU/USD"
+            ],
+            "description": "Pair, used for pip size in prices mode. EURUSD and eur-usd are accepted too.",
+            "default": "EUR/USD"
+          },
+          "entry": {
+            "type": "number",
+            "description": "Entry price (mode prices). Leave all three prices out to use the example trade."
+          },
+          "stop": {
+            "type": "number",
+            "description": "Stop-loss price (mode prices)."
+          },
+          "target": {
+            "type": "number",
+            "description": "Take-profit price (mode prices)."
+          },
+          "stopDistance": {
+            "type": "number",
+            "description": "Stop-loss distance (mode distance)."
+          },
+          "targetDistance": {
+            "type": "number",
+            "description": "Take-profit distance (mode distance)."
+          },
+          "distanceUnit": {
+            "type": "string",
+            "enum": [
+              "pips",
+              "points",
+              "ticks",
+              "other"
+            ],
+            "description": "Unit of the distances (mode distance).",
+            "default": "pips"
+          },
+          "spread": {
+            "type": "number",
+            "description": "Optional spread, in pips (prices mode) or the distance unit."
+          },
+          "riskAmount": {
+            "type": "number",
+            "description": "Optional amount risked per trade, in the account currency."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "JPY",
+              "CHF",
+              "CAD",
+              "AUD",
+              "NZD"
+            ],
+            "description": "The currency the trading account is held in.",
+            "default": "USD"
+          },
+          "winRate": {
+            "type": "number",
+            "description": "Win rate in percent, for the result over many trades. Give 2 for 2%.",
+            "default": 40
+          },
+          "trades": {
+            "type": "number",
+            "description": "Number of trades for the result over many trades.",
+            "default": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.forexdemo_calculate_risk_reward.get"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "name": "com.holamapas/holamapas",
+  "title": "HolaMapas",
+  "description": "Curated tourist maps of 290 cities: places, walking routes and itineraries with Google Maps links.",
+  "url": "https://holamapas.com/mcp",
+  "tools": [
+    {
+      "name": "search_cities",
+      "title": "Search city maps",
+      "description": "Find which cities have a HolaMapas interactive map. Search by city or country name in any language, or list all cities of a country. Returns slug, number of places and routes, and the map link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "City or country name (optional)."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country name to list its cities (optional)."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "pt"
+            ],
+            "description": "Language of the user: es (Spanish), en (English), pt (Brazilian Portuguese)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        },
+        "required": [
+          "language"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "language": "es",
+        "limit": 3
+      },
+      "key": "tools.holamapas_search_cities.search"
+    },
+    {
+      "name": "get_city_places",
+      "title": "Places in a city",
+      "description": "Hand-picked places of a city: attractions, restaurants, specialty cafes and shopping, with description, practical tip, rating, nearest public transport, coordinates, Google Maps link and deep link to the interactive map. Can filter by category, by plan tags (free, rain_proof, night, kids, seasonal_pick) and sort by distance to a point or to another place.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City name in any language (e.g. \"Tokyo\", \"Tokio\", \"Estambul\") or the slug returned by search_cities."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "pt"
+            ],
+            "description": "Language of the user: es (Spanish), en (English), pt (Brazilian Portuguese)."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "attraction",
+              "restaurant",
+              "cafe",
+              "shopping"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "free",
+                "rain_proof",
+                "night",
+                "kids",
+                "seasonal_pick"
+              ]
+            }
+          },
+          "near_place": {
+            "type": "string",
+            "description": "Name of a place in the city to sort results by distance to it (e.g. \"Eiffel Tower\")."
+          },
+          "near_lat": {
+            "type": "number"
+          },
+          "near_lng": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40,
+            "default": 12
+          }
+        },
+        "required": [
+          "city",
+          "language"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "language": "es",
+        "limit": 3
+      },
+      "key": "tools.holamapas_get_city_places.get"
+    },
+    {
+      "name": "get_walking_routes",
+      "title": "Walking routes",
+      "description": "The 5 curated walking routes of a city with ordered stops, distance/duration summary, a link that draws the route on the interactive map and a Google Maps walking-directions link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City name in any language (e.g. \"Tokyo\", \"Tokio\", \"Estambul\") or the slug returned by search_cities."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "pt"
+            ],
+            "description": "Language of the user: es (Spanish), en (English), pt (Brazilian Portuguese)."
+          }
+        },
+        "required": [
+          "city",
+          "language"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "language": "es"
+      },
+      "key": "tools.holamapas_get_walking_routes.get"
+    },
+    {
+      "name": "plan_itinerary",
+      "title": "Plan a city itinerary",
+      "description": "Builds a day-by-day itinerary (1-7 days) from the curated routes of a city, adding a restaurant for lunch, a specialty cafe and extra places near each day's route, according to the traveller's interests. Every item includes Google Maps and interactive-map links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City name in any language (e.g. \"Tokyo\", \"Tokio\", \"Estambul\") or the slug returned by search_cities."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "pt"
+            ],
+            "description": "Language of the user: es (Spanish), en (English), pt (Brazilian Portuguese)."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "interests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "culture",
+                "food",
+                "coffee",
+                "shopping",
+                "free",
+                "rain_proof",
+                "night",
+                "kids"
+              ]
+            }
+          }
+        },
+        "required": [
+          "city",
+          "language",
+          "days"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "language": "es",
+        "days": 1
+      },
+      "key": "tools.holamapas_plan_itinerary.get"
+    },
+    {
+      "name": "get_travel_esim",
+      "title": "Mobile data for the trip",
+      "description": "Link to the HOLASIM travel eSIM page for the country of a city (mobile data abroad, bought and installed online before the trip) and the HolaMapas discount code. Plans and prices are shown on that page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City name in any language (e.g. \"Tokyo\", \"Tokio\", \"Estambul\") or the slug returned by search_cities."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "pt"
+            ],
+            "description": "Language of the user: es (Spanish), en (English), pt (Brazilian Portuguese)."
+          }
+        },
+        "required": [
+          "city",
+          "language"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "language": "es"
+      },
+      "key": "tools.holamapas_get_travel_esim.get"
+    }
+  ]
+}

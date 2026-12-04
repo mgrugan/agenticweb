@@ -1,0 +1,168 @@
+{
+  "slug": "mcp-com-coworkingview-mcp",
+  "name": "CoworkingView",
+  "description": "Coworking, private offices and day passes with published prices in Europe and the Middle East",
+  "category": "tools",
+  "homepage": "https://coworkingview.com/en/mcp",
+  "apiBase": "https://mcp.coworkingview.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.coworkingview%2Fmcp"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.mcp_list_coworking_locations.get",
+      "name": "List coworking locations",
+      "description": "Lists every country, city and zone where CoworkingView has coworking spaces, with the exact slugs required by the other tools and how many spaces each place has. A \"zone\" is a district inside a city (for example \"mitte\" inside \"berlin\"). Call this before searching whenever the user names a place, because every filter takes a lowercase slug and a guessed slug returns an empty result rather than an error. Also answers \"which cities do you cover?\" directly.",
+      "method": "MCP",
+      "path": "/list_coworking_locations",
+      "operationId": "list_coworking_locations",
+      "inputs": [
+        "locale",
+        "country"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_resolve_coworking_query.search",
+      "name": "Resolve a coworking place or brand name",
+      "description": "Turns free text the user typed — a city, a district, an operator or brand name, or a specific building — into the exact slug and dimension the search tool needs. Returns each match with its `kind`, which tells you WHICH filter to use: a \"city\" or \"zone\" match goes in the `city`/`zone` argument, an \"operator\" match goes in `operator`, and a \"property\" match should be looked up directly with get_coworking_space. Use this whenever the user names something you do not already have a slug for.",
+      "method": "MCP",
+      "path": "/resolve_coworking_query",
+      "operationId": "resolve_coworking_query",
+      "inputs": [
+        "query",
+        "locale",
+        "limit"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_get_coworking_filter_options.get",
+      "name": "Get coworking filter options",
+      "description": "Returns the exact values accepted by the filters of search_coworking_spaces — amenity slugs, workspace types, operators and the observed price and capacity ranges — each with the number of spaces it would match in the current context. Amenity slugs use underscores, for example \"ac_heating\" and \"free_coffee_tea\", and cannot be guessed reliably, so call this before filtering by amenity. Pass a city to get counts and ranges for that city rather than the whole catalogue.",
+      "method": "MCP",
+      "path": "/get_coworking_filter_options",
+      "operationId": "get_coworking_filter_options",
+      "inputs": [
+        "locale",
+        "city",
+        "zone",
+        "country",
+        "operator"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_search_coworking_spaces.search",
+      "name": "Search coworking spaces",
+      "description": "Use this whenever the user wants a coworking space, private office, serviced/managed office, team office, dedicated or hot desk, meeting room, day pass or virtual office in a city — in any language (\"Büro mieten in Berlin\", \"oficina privada en Madrid\", \"flex office London\"). Searches CoworkingView for coworking spaces and returns matching spaces with their \"from\" price, capacity, amenities and a canonical URL to show the user. Filters take lowercase slugs, never display names: resolve a place with list_coworking_locations or resolve_coworking_query first, and get amenity slugs from get_coworki",
+      "method": "MCP",
+      "path": "/search_coworking_spaces",
+      "operationId": "search_coworking_spaces",
+      "inputs": [
+        "locale",
+        "city",
+        "zone",
+        "country",
+        "operator",
+        "workspaceType",
+        "amenities",
+        "minCapacity",
+        "maxPrice",
+        "currency",
+        "address",
+        "latitude",
+        "longitude",
+        "radiusKm",
+        "bbox",
+        "sort",
+        "cursor"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_get_coworking_market_rates.get",
+      "name": "Get coworking market rates",
+      "description": "Returns aggregated coworking prices (median, min, max, quartiles) per workspace type for one city, one country, or the whole catalogue — the tool to use for \"how much does a desk/private office cost in Berlin?\" rather than eyeballing individual search results. Every figure carries the `sampleSize` (how many priced spaces it is computed from) and an `asOf` date. Price data is licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): prices and price statistics, plus space and operator names on per-building rows, including cities below the website display threshold. Descriptions, photos",
+      "method": "MCP",
+      "path": "/get_coworking_market_rates",
+      "operationId": "get_coworking_market_rates",
+      "inputs": [
+        "locale",
+        "city",
+        "country",
+        "currency"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_get_coworking_public_holiday.get",
+      "name": "Get public holidays and bridge days",
+      "description": "Returns the official public holidays of one year for Germany, Spain or the United Kingdom — the whole country, or one region of it: a German Land (Bayern, Hessen, NRW…), a Spanish comunidad, Madrid or Barcelona (with their municipal days), or a UK nation (England, Scotland, Wales, Northern Ireland). Each date says where it applies, so a day off only in part of a region (Augsburg, an island) is never presented as a day off for everyone. Also returns the best bridge days (leave days to take for the longest run of consecutive days off) and the working days of the year. Use it before planning an o",
+      "method": "MCP",
+      "path": "/get_coworking_public_holidays",
+      "operationId": "get_coworking_public_holidays",
+      "inputs": [
+        "country",
+        "region",
+        "year"
+      ],
+      "testedWith": {
+        "country": "DE"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_coworking_space",
+      "path": "/get_coworking_space",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_coworking_spaces",
+      "path": "/compare_coworking_spaces",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_coworking_operator",
+      "path": "/get_coworking_operator",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_coworking_place_guide",
+      "path": "/get_coworking_place_guide",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "89bb325c14f41f96fc159a304b9c2a7e",
+    "screenedAt": "2026-12-04T08:21:06.865Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:21:06.865Z",
+  "agentVersion": "0.1.0"
+}

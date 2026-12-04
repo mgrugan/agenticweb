@@ -1,0 +1,98 @@
+{
+  "name": "com.pplfree/ground-school",
+  "title": "PPL Free Ground School",
+  "description": "Free FAA private-pilot ground school: source-cited answers, lessons and practice questions.",
+  "url": "https://pplfree.com/mcp",
+  "tools": [
+    {
+      "name": "search_faa_knowledge",
+      "title": "Search FAA ground-school knowledge",
+      "description": "Answer a US private-pilot (FAA) ground-school question from a source-cited curriculum. Use this whenever the user asks about FAA regulations, airspace, VFR weather minimums, weight and balance, aerodynamics, aircraft systems, navigation, weather theory, human factors, or private-pilot certification requirements. Returns short passages, each with the FAA citation it came from (e.g. \"14 CFR 91.155\", \"PHAK Ch. 15\") and a link to the lesson. Cite those labels in your answer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The user's question, in their own words.",
+            "minLength": 3,
+            "maxLength": 500
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many passages to return (1-8, default 4).",
+            "minimum": 1,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.ground_school_search_faa_knowledge.search"
+    },
+    {
+      "name": "get_practice_question",
+      "title": "Get a practice question",
+      "description": "Return private-pilot practice questions written for this course in the style of the FAA knowledge test (not actual FAA test questions), each with its answer choices, its topic, a question_id and a link to try it on pplfree.com. The correct answer is withheld by default so the user can attempt the question first. Once the user has answered, call check_answer with that question_id and their choice to grade it (or call this tool again with the question_id and reveal_answer: true to show the answer without grading). Use this when the user wants to be quizzed, asks for practice or test questions, w",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Optional topic to draw from, e.g. \"airspace\", \"weather\", \"aerodynamics\", \"regulations\", \"navigation\", \"weight-balance\", \"systems\". Omit for any topic.",
+            "maxLength": 80
+          },
+          "count": {
+            "type": "integer",
+            "description": "How many questions to return (1-5, default 1).",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "question_id": {
+            "type": "string",
+            "description": "A question_id from an earlier call, to return that exact question (typically with reveal_answer: true). Overrides topic and count.",
+            "maxLength": 120
+          },
+          "reveal_answer": {
+            "type": "boolean",
+            "description": "Include the correct choice and the explanation. Default false: leave it off until the user has attempted the question.",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "count": 3
+      },
+      "key": "tools.ground_school_get_practice_question.get"
+    },
+    {
+      "name": "list_curriculum",
+      "title": "List the curriculum",
+      "description": "List the ground-school curriculum: modules and the published lessons in each, with their keys. Use this to orient yourself before get_lesson, to answer \"what does the course cover\", or to help a user plan what to study next.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "module": {
+            "type": "string",
+            "description": "Optional module key to expand, e.g. \"MOD-08\". Omit for all modules.",
+            "maxLength": 40
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.ground_school_list_curriculum.get"
+    }
+  ]
+}

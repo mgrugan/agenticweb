@@ -1,0 +1,9 @@
+# Jock Taxes for Claude
+
+Pro athlete after-tax salary calculators for MLB, NBA, NFL and NHL, built for Claude.
+
+Hosted MCP server `https://jocktaxes.com/mcp/claude`, listed in the official MCP registry as `com.jocktaxes/claude`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **List calculator inputs** (`tools.claude_list_tax_calculator_inputs.get`): List leagues, seasons, filing statuses, and team codes accepted by the NHL, NFL, MLB, and NBA tax calculators. Does not use calculation quota.

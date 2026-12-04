@@ -1,0 +1,144 @@
+{
+  "slug": "mcp-com-filadepuentes-mcp",
+  "name": "Fila de Puentes",
+  "description": "Live US-Mexico border wait times: 32 CBP ports, best crossing, history, cameras, border news.",
+  "category": "media",
+  "homepage": null,
+  "apiBase": "https://chat.filadepuentes.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.filadepuentes%2Fmcp"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "media.mcp_get_wait_times.get",
+      "name": "Live border wait times",
+      "description": "Current US–Mexico border crossing wait times (minutes) per bridge or port: the number filadepuentes.com publishes (CBP, adjusted by fresh community reports; in el-paso also cameras and manual verification). A crossing whose data_status is not 'live' (estimate, cbp_frozen, unverified, stale, no_data, no_vehicle_lanes) has standard_min null on purpose: quote data_note, never a number. Use for 'how long is the line right now'. Returns standard (car; Ready Lane is part of it), SENTRI and pedestrian waits, lanes open, and a source_url. Lerdo is SENTRI-only (sentri_only true): its number is SENTRI, ",
+      "method": "MCP",
+      "path": "/get_wait_times",
+      "operationId": "get_wait_times",
+      "inputs": [
+        "city"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "media.mcp_best_crossing.get",
+      "name": "Fastest crossing right now",
+      "description": "Which bridge or port in a city has the shortest car line right now. Ranks open crossings by their published live standard-lane wait (estimates, frozen and stale readings are left out). In el-paso, best is chosen among the in-town bridges (Puente Libre, Zaragoza, Santa Fe; Libre wins a tie); Tornillo and Santa Teresa are listed apart in out_of_town, and SENTRI-only Lerdo is never ranked. Use for 'which bridge is fastest' / 'por dónde cruzo'. Cities: el-paso, tijuana, mexicali, nogales, agua-prieta, laredo, piedras-negras, acuna, reynosa, matamoros, progreso.",
+      "method": "MCP",
+      "path": "/best_crossing",
+      "operationId": "best_crossing",
+      "inputs": [
+        "city"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "media.mcp_best_time_to_cross.get",
+      "name": "Best time to cross",
+      "description": "Historical pattern, not live data: average and peak waits, best and worst day of the week, best hour, per bridge. Use for 'when is the line shortest', 'best time to cross', 'best day', 'cuándo hay menos fila'. Every city: el-paso uses the site's published number; the other cities use CBP's car-lane history. Hours are local time at the crossing. These are ordinary-week averages: for a holiday (Thanksgiving / Black Friday, Christmas, New Year, Semana Santa, paisano season) also call border_knowledge, because those days run far above them.",
+      "method": "MCP",
+      "path": "/best_time_to_cross",
+      "operationId": "best_time_to_cross",
+      "inputs": [
+        "city",
+        "bridge_slug",
+        "days"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "media.mcp_wait_history.get",
+      "name": "Recent wait history",
+      "description": "Hourly standard (car) lane averages for one Juárez–El Paso bridge, newest hour first. Use for 'is it getting better or worse'. Slugs: santa-fe, puente-libre, lerdo, zaragoza, tornillo, santa-teresa.",
+      "method": "MCP",
+      "path": "/wait_history",
+      "operationId": "wait_history",
+      "inputs": [
+        "bridge_slug",
+        "hours"
+      ],
+      "testedWith": {
+        "bridge_slug": "santa-fe"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "media.mcp_border_news.get",
+      "name": "Border news",
+      "description": "Latest border news stories from filadepuentes.com/noticias, aggregated from ~48 Mexican and US outlets and summarized in Spanish. Use for 'what is happening at the border / at the bridges today'. Optional city filter. Each story has a url.",
+      "method": "MCP",
+      "path": "/border_news",
+      "operationId": "border_news",
+      "inputs": [
+        "city",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "media.mcp_bridge_cameras.get",
+      "name": "Live bridge cameras",
+      "description": "Live camera views of the crossings, so the person can see the line themselves: for 'is there a camera at Puente Libre', 'show me the San Ysidro line', 'cámaras del puente'. Returns each camera's latest still frame (image_url, a JPEG refreshed every ~15 min; captured_at says when), what it shows, and page_url, the filadepuentes.com page with the live video. Cameras: el-paso (Santa Fe, Puente Libre, Zaragoza, Lerdo, Tornillo), tijuana, mexicali, laredo, nogales, piedras-negras, matamoros, reynosa. Never tell the person a crossing has no camera without calling this.",
+      "method": "MCP",
+      "path": "/bridge_cameras",
+      "operationId": "bridge_cameras",
+      "inputs": [
+        "city",
+        "bridge_slug"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "answer_wait_question",
+      "path": "/answer_wait_question",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "border_knowledge",
+      "path": "/border_knowledge",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "southbound_line",
+      "path": "/southbound_line",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "watch_bridge",
+      "path": "/watch_bridge",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "12601e2a2391f276f6bafe3d3cb6a0b9",
+    "screenedAt": "2026-12-04T08:24:38.164Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:24:38.164Z",
+  "agentVersion": "0.1.0"
+}

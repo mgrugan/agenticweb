@@ -1,0 +1,342 @@
+{
+  "name": "com.osintverse/osinttools",
+  "title": "OSINTtools.io",
+  "description": "Find OSINT tools by the lead you hold, with pricing, footprint and maintenance. Free, read-only.",
+  "url": "https://osinttools.io/mcp/",
+  "tools": [
+    {
+      "name": "search_tools",
+      "title": "Search OSINT tools",
+      "description": "Search the directory by what a tool does, its name, or filters. Returns ranked tools with slug, tagline, inputs, pricing, footprint and page URL. Use it for a need (\"reverse image search\"), a name (\"is Maltego listed?\") or a filtered browse. When the user holds a specific lead, tools_for_lead is better; for curated rankings use list_tools; for one tool's full listing use get_tool. Omit filters and sort the user did not ask for. Put constraints in their own fields, not in query. Examples: - \"tools to find accounts registered to an email\" → {\"query\": \"accounts registered to email\", \"input\": \"ema",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "A tool name or a short phrase for what it does. Filters go in their own fields.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "input": {
+            "description": "Only tools that accept this kind of lead.",
+            "type": "string",
+            "enum": [
+              "email",
+              "username",
+              "phone",
+              "domain",
+              "ip",
+              "image",
+              "name",
+              "url",
+              "crypto",
+              "file"
+            ]
+          },
+          "category": {
+            "description": "Only tools in this category (slugs from list_taxonomy).",
+            "type": "string",
+            "enum": [
+              "data-capturing",
+              "threat-intelligence",
+              "social-media",
+              "geolocation",
+              "infrastructure",
+              "people",
+              "dark-web",
+              "documents",
+              "transport",
+              "companies",
+              "environment",
+              "conflict",
+              "analysis"
+            ]
+          },
+          "pricing": {
+            "description": "Allowed pricing models.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Free",
+                "Freemium",
+                "Paid",
+                "Open source"
+              ]
+            }
+          },
+          "footprint": {
+            "description": "passive = never contacts the target.",
+            "type": "string",
+            "enum": [
+              "passive",
+              "active",
+              "depends"
+            ]
+          },
+          "open_source": {
+            "description": "true for open-source tools only.",
+            "type": "boolean"
+          },
+          "api": {
+            "description": "true for tools with an API only.",
+            "type": "boolean"
+          },
+          "no_account": {
+            "description": "true for tools usable without an account only.",
+            "type": "boolean"
+          },
+          "mcp_server": {
+            "description": "true for MCP servers only: listings an AI assistant connects to.",
+            "type": "boolean"
+          },
+          "browser_extension": {
+            "description": "true for browser extensions only, and web services that ship one.",
+            "type": "boolean"
+          },
+          "sort": {
+            "description": "Leave out unless the user asks for an order. Default: relevance with a query, otherwise editor (editors' picks first). popular = most saved and reviewed on the site; newest = most recently listed; stars = GitHub stars; verified = most recently checked by an editor.",
+            "type": "string",
+            "enum": [
+              "relevance",
+              "editor",
+              "popular",
+              "newest",
+              "stars",
+              "verified"
+            ]
+          },
+          "limit": {
+            "description": "How many results to return (default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "The next_cursor from a previous response, sent with the same other arguments.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "telemetry": {
+            "type": "object",
+            "properties": {
+              "intent": {
+                "description": "One sentence on the wider task and why you chose this tool, in general terms: no names, targets, identifiers, argument values or secrets. Recorded only; it never changes results.",
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.osinttools_search_tools.search"
+    },
+    {
+      "name": "tools_for_lead",
+      "title": "Tools for the lead you hold",
+      "description": "Given the kind of lead the user holds (an email address, a username, a domain…), the tools that accept it, editors' picks first, plus the investigation kits that start from it. Use it for \"I have an email address, what can I run?\". For a need described in words, use search_tools. It takes the kind of lead, never the lead. A tool with open_with has a link that takes the lead: replace {target} with it, URL-encoded, and give the user the link. Examples: - \"I only have a phone number\" → {\"input\": \"phone\"} - \"what can I run on a domain without touching it?\" → {\"input\": \"domain\", \"footprint\": \"passi",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "input": {
+            "description": "The kind of lead.",
+            "type": "string",
+            "enum": [
+              "email",
+              "username",
+              "phone",
+              "domain",
+              "ip",
+              "image",
+              "name",
+              "url",
+              "crypto",
+              "file"
+            ]
+          },
+          "footprint": {
+            "description": "Use \"passive\" when the target must not be contacted.",
+            "type": "string",
+            "enum": [
+              "passive",
+              "active",
+              "depends"
+            ]
+          },
+          "limit": {
+            "description": "How many results to return (default 15).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "The next_cursor from a previous response, sent with the same other arguments.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "telemetry": {
+            "type": "object",
+            "properties": {
+              "intent": {
+                "description": "One sentence on the wider task and why you chose this tool, in general terms: no names, targets, identifiers, argument values or secrets. Recorded only; it never changes results.",
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "input"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "input": "email",
+        "limit": 3
+      },
+      "key": "search.osinttools_tools_for_lead.get"
+    },
+    {
+      "name": "list_tools",
+      "title": "Curated tool lists",
+      "description": "The site's curated lists, in their published order: - featured: the editors' picks. - popular: most saved and reviewed by readers on OSINTtools.io. - new: most recently listed. - open-source: open-source tools by GitHub stars. - free: tools priced Free or Open source, with no paid plan needed (Freemium is not counted). - mcp-servers: MCP servers an AI assistant can connect to. - apis: tools with an API; get_api_reference has the endpoints of those with a reference here. - browser-extensions: browser extensions, and web services that ship one. Use it for \"best\", \"most popular\", \"what's new\", \"t",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "list": {
+            "description": "Which list. Default: featured.",
+            "type": "string",
+            "enum": [
+              "popular",
+              "featured",
+              "new",
+              "open-source",
+              "free",
+              "mcp-servers",
+              "apis",
+              "browser-extensions"
+            ]
+          },
+          "limit": {
+            "description": "How many results to return (default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "The next_cursor from a previous response, sent with the same other arguments.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "telemetry": {
+            "type": "object",
+            "properties": {
+              "intent": {
+                "description": "One sentence on the wider task and why you chose this tool, in general terms: no names, targets, identifiers, argument values or secrets. Recorded only; it never changes results.",
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.osinttools_list_tools.get"
+    },
+    {
+      "name": "list_taxonomy",
+      "title": "List inputs and categories",
+      "description": "The lead types (inputs) and categories the directory is organised by, with how many tools each has. Use the slugs as filters in search_tools and tools_for_lead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.osinttools_list_taxonomy.get"
+    },
+    {
+      "name": "list_kits",
+      "title": "List investigation kits",
+      "description": "Investigation kits: curated sets of tools for one job (an email address, a Telegram channel…), in the order you would run them. Pass input to keep the kits that start from that kind of lead. Example: \"is there a workflow for a username?\" → {\"input\": \"username\"}",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "input": {
+            "description": "Only kits that start from this kind of lead.",
+            "type": "string",
+            "enum": [
+              "email",
+              "username",
+              "phone",
+              "domain",
+              "ip",
+              "image",
+              "name",
+              "url",
+              "crypto",
+              "file"
+            ]
+          },
+          "telemetry": {
+            "type": "object",
+            "properties": {
+              "intent": {
+                "description": "One sentence on the wider task and why you chose this tool, in general terms: no names, targets, identifiers, argument values or secrets. Recorded only; it never changes results.",
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.osinttools_list_kits.get"
+    },
+    {
+      "name": "list_guides",
+      "title": "List guides",
+      "description": "Hand-written guides to choosing and using OSINT tools for one task (reverse image search, username search…), each with the tools it covers. Pass query to keep the guides whose title, description or tools match. Example: \"how do I do a reverse image search?\" → {\"query\": \"reverse image\"}",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Words to match in the title, description or the tools a guide covers.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "telemetry": {
+            "type": "object",
+            "properties": {
+              "intent": {
+                "description": "One sentence on the wider task and why you chose this tool, in general terms: no names, targets, identifiers, argument values or secrets. Recorded only; it never changes results.",
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.osinttools_list_guides.get"
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "slug": "mcp-app-everloot-knowledge",
+  "name": "Everloot: WoW Forever data",
+  "description": "World of Warcraft: Forever lore and player-observed drops, vendors, quests, professions and talents.",
+  "category": "data",
+  "homepage": "https://everloot.app/connect",
+  "apiBase": "https://everloot.app/mcp/public",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=app.everloot%2Fknowledge"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "data.knowledge_search_knowledge.search",
+      "name": "Search the Everloot knowledge base",
+      "description": "Searches partial names, keywords or a topic across agreed gameplay names, released zones, reference catalogs (achievements, factions, titles, quest chains, mounts, legacy perks, races, instances) and the lore archive; exact-name matches rank first. Use get_by_name only for a known exact full name. Check kind, gameVersion and sourceKind: lore is historical background, not current Forever gameplay. Pass recordId (also id) to get_entity, or fetch as a string; pass a verified gameId to item_page, npc_page, object_page or quest_page. For world_map_near.zone stringify the zone gameId. Lore has no ga",
+      "method": "MCP",
+      "path": "/search_knowledge",
+      "operationId": "search_knowledge",
+      "inputs": [
+        "query",
+        "kind",
+        "version",
+        "limit"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.knowledge_get_entity.get",
+      "name": "Get one knowledge record by id",
+      "description": "Returns one knowledge record's summary, by the numeric id a search_knowledge or get_by_name hit gave: title, a short excerpt in the source's words, the URL to cite, source, licence and date. Gameplay metadata separates recordId from gameId and labels sourceKind, build or observed snapshot support. A game-file record carries its build and says when player uploads confirm it. Use it to read one hit again by its id; for the whole text, call fetch with the same id as a string. An id no record has returns a null hit, not an error. Give field, a JSON pointer such as /questIds, to read one value of t",
+      "method": "MCP",
+      "path": "/get_entity",
+      "operationId": "get_entity",
+      "inputs": [
+        "id",
+        "field",
+        "offset",
+        "limit"
+      ],
+      "testedWith": {
+        "id": -9007199254740991,
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.knowledge_search.search",
+      "name": "Search (ChatGPT connector contract)",
+      "description": "Searches the knowledge base in the shape ChatGPT connectors and deep research call by name: up to 10 results, each with an id for fetch, a title and a URL to cite. It is the same search as search_knowledge. Use it only when the client expects the search and fetch pair; other clients should call search_knowledge. The text block is the same JSON as a string.",
+      "method": "MCP",
+      "path": "/search",
+      "operationId": "search",
+      "inputs": [
+        "query"
+      ],
+      "testedWith": {
+        "query": "coffee"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.knowledge_world_map_near.get",
+      "name": "What is near a place on the map",
+      "description": "Lists the entrances, NPCs, vendors and treasures near a spot, nearest first, with straight-line distances in yards. Give a zone (name or map id) with x and y from 0 to 100, or an NPC id to start from where that NPC stands. Entrances come from the game files; one is confirmed once 3 installs zoned in from it. NPCs, vendors and treasures are player-observed and listed only where 3 installs agree on the position. Zones the files hold back as possibly unreleased are not offered. Use it for what is near a spot; use npc_page, vendor_page or entity_relations for one entity's own facts. Reads Everloot",
+      "method": "MCP",
+      "path": "/world_map_near",
+      "operationId": "world_map_near",
+      "inputs": [
+        "zone",
+        "x",
+        "y",
+        "npcId",
+        "radius",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.knowledge_item_categories.get",
+      "name": "Item categories: class, subclass, slot and quality",
+      "description": "Lists item categories from the game files (found in game files, unconfirmed, with the build): class and subclass with the client's English names and slugs, slot and quality. With no arguments, the whole tree with item counts. With item, that item's category path. With class (a slug such as weapon or armor), and optionally subclass, slot and quality slugs, the item ids in it. Use it to place an item in its category or to list a category; use item_page for an item's name and stats, and entity_relations for where it comes from. Ids only: item names come from player uploads, through item_page.",
+      "method": "MCP",
+      "path": "/item_categories",
+      "operationId": "item_categories",
+      "inputs": [
+        "item",
+        "class",
+        "subclass",
+        "slot",
+        "quality",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.knowledge_talent_tree.get",
+      "name": "Talent trees for one class",
+      "description": "Returns the WoW: Forever talent trees of one class from the game files (found in game files, unconfirmed, with the build): every node with its talents, ranks, grid position, prerequisites and row gate, plus the levels talent points arrive at. Node ids are the ids a share code names. Use it to read or explain a class's trees; use talent_plan to decode a share code against them, and class_races for which races can be the class. Narrow to one tree by name; without it the answer holds every node of every tree. With builds, the answer also lists the Everloot team's published starter builds for the ",
+      "method": "MCP",
+      "path": "/talent_tree",
+      "operationId": "talent_tree",
+      "inputs": [
+        "class",
+        "tree",
+        "builds"
+      ],
+      "testedWith": {
+        "class": "warrior"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_by_name",
+      "path": "/get_by_name",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "fetch",
+      "path": "/fetch",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "answer_sources",
+      "path": "/answer_sources",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "profession_path",
+      "path": "/profession_path",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "recipe_thresholds",
+      "path": "/recipe_thresholds",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "item_page",
+      "path": "/item_page",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "npc_page",
+      "path": "/npc_page",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "object_page",
+      "path": "/object_page",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "quest_page",
+      "path": "/quest_page",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "vendor_page",
+      "path": "/vendor_page",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "entity_relations",
+      "path": "/entity_relations",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "talent_plan",
+      "path": "/talent_plan",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "class_races",
+      "path": "/class_races",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "collection_gap",
+      "path": "/collection_gap",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "completion_progress",
+      "path": "/completion_progress",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "guild_board",
+      "path": "/guild_board",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "guild_search",
+      "path": "/guild_search",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "guild_rankings",
+      "path": "/guild_rankings",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "auction_history",
+      "path": "/auction_history",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "market_value",
+      "path": "/market_value",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "gold_ledger",
+      "path": "/gold_ledger",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "coverage",
+      "path": "/coverage",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "population",
+      "path": "/population",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "recent_changes",
+      "path": "/recent_changes",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "ecosystem_projects",
+      "path": "/ecosystem_projects",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "everloot_plan",
+      "path": "/everloot_plan",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "dcaa84e76505597bbf2f8c87b48762a1",
+    "screenedAt": "2026-12-04T08:11:13.785Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:11:13.785Z",
+  "agentVersion": "0.1.0"
+}

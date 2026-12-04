@@ -1,0 +1,206 @@
+{
+  "slug": "mcp-com-mofcloud-pricing",
+  "name": "MofCloud Pricing MCP",
+  "description": "Free daily list prices for servers, GPUs, disks, egress, IPs and databases across 15 clouds.",
+  "category": "tools",
+  "homepage": "https://mofcloud.com/mcp",
+  "apiBase": "https://mcp.mofcloud.com/",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.mofcloud%2Fpricing"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.pricing_compare_bandwidth.get",
+      "name": "Compare fixed bandwidth cost",
+      "description": "Compare fixed-bandwidth (按带宽) cost across clouds: the monthly USD cost of an N-Mbps public pipe from a region, tier-accumulated ($/Mbps is tiered, typically flat to 5 Mbps then steeper). charge_type 'subscription' (包月, default) or 'on_demand' (按量按小时, scaled ×730 to a month so both compare on one axis). This is the alternative to pay-by-traffic (compare_egress): a fixed pipe is cheaper for steady high-throughput, egress for bursty/low volume. Filter by provider/region/country/continent/near; cheapest first.",
+      "method": "MCP",
+      "path": "/compare_bandwidth",
+      "operationId": "compare_bandwidth",
+      "inputs": [
+        "provider",
+        "region",
+        "country",
+        "continent",
+        "near",
+        "radius_km",
+        "mbps",
+        "charge_type",
+        "sort_desc",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.pricing_compare_disk_providers.get",
+      "name": "Cheapest disk per cloud",
+      "description": "For a disk requirement (category and/or min_iops), return the single cheapest disk from EACH cloud provider, ordered cheapest-first. Best for 'which cloud has the cheapest SSD sustaining 50k IOPS'.",
+      "method": "MCP",
+      "path": "/compare_disk_providers",
+      "operationId": "compare_disk_providers",
+      "inputs": [
+        "provider",
+        "region",
+        "country",
+        "continent",
+        "near",
+        "radius_km",
+        "category",
+        "disk_type",
+        "charge_type",
+        "min_iops",
+        "min_throughput_mbps",
+        "max_gib_month_usd",
+        "sort_desc",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.pricing_compare_egress.get",
+      "name": "Compare internet egress cost",
+      "description": "Compare internet egress (出网流量/按流量) cost across clouds: the monthly USD cost of sending volume_gb/month to the public internet from a region, tier-accumulated (egress is tiered, so a single $/GB understates it). Egress is often the hidden #1 cost — a cheap server with pricey egress can lose to a pricier one. Filter by provider/region/country/continent/near; returns cheapest regions first. Add to a server's monthly cost for the true bill. Use this for pay-by-traffic; use compare_bandwidth for a fixed Mbps pipe.",
+      "method": "MCP",
+      "path": "/compare_egress",
+      "operationId": "compare_egress",
+      "inputs": [
+        "provider",
+        "region",
+        "country",
+        "continent",
+        "near",
+        "radius_km",
+        "volume_gb",
+        "sort_desc",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.pricing_compare_eip.get",
+      "name": "Compare public IP cost",
+      "description": "Compare the monthly USD cost of a public IP (EIP/弹性公网IP) across clouds, per region. Default scope 'eip_bound' = the IP cost while ATTACHED to a running instance: AWS/GCP/Azure charge ~$3.65/mo ($0.005/h) for every public IPv4, and Volcengine/UCloud charge a smaller fee; clouds ABSENT from the result give a bound IP for FREE (AlibabaCloud, TencentCloud, BaiduCloud, Huawei standard EIP) — absent means free, not missing data. Scope 'eip_idle' instead returns the penalty rate for an unbound/reserved IP. Pair with compare_egress + compare_bandwidth for a server's full public-network cost.",
+      "method": "MCP",
+      "path": "/compare_eip",
+      "operationId": "compare_eip",
+      "inputs": [
+        "provider",
+        "region",
+        "country",
+        "continent",
+        "near",
+        "radius_km",
+        "scope",
+        "sort_desc",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.pricing_compare_snapshots.get",
+      "name": "Compare snapshot storage cost",
+      "description": "Compare snapshot (快照) storage cost across clouds: the USD $/GiB·month to store snapshot data, per region (also given as the cost of a 100 GiB snapshot/month). Snapshots are billed flat per GiB — no type/IOPS dimension like disks. Filter by provider/region/country/continent/near; cheapest first.",
+      "method": "MCP",
+      "path": "/compare_snapshots",
+      "operationId": "compare_snapshots",
+      "inputs": [
+        "provider",
+        "region",
+        "country",
+        "continent",
+        "near",
+        "radius_km",
+        "sort_desc",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "compare_providers",
+      "path": "/compare_providers",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_instance",
+      "path": "/get_instance",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "gpu_options",
+      "path": "/gpu_options",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_db_categories",
+      "path": "/list_db_categories",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_facets",
+      "path": "/list_facets",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_regions",
+      "path": "/list_regions",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "price_changes",
+      "path": "/price_changes",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_databases",
+      "path": "/search_databases",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_disks",
+      "path": "/search_disks",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_instances",
+      "path": "/search_instances",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "1a706b9a237baf157b3d0f1756e7a7ea",
+    "screenedAt": "2026-12-04T08:31:11.453Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:31:11.453Z",
+  "agentVersion": "0.1.0"
+}

@@ -1,0 +1,344 @@
+{
+  "slug": "mcp-ch-opencaselaw-swiss-caselaw",
+  "name": "OpenCaseLaw — Swiss Caselaw, Statutes & Doctrine",
+  "description": "1M+ Swiss court decisions, statutes & doctrine with citation graph (DE/FR/IT). CC0, free, 42 tools.",
+  "category": "tools",
+  "homepage": "https://opencaselaw.ch",
+  "apiBase": "https://mcp.opencaselaw.ch/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=ch.opencaselaw%2Fswiss-caselaw"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.swiss_caselaw_search.search",
+      "name": "Search decisions (basic)",
+      "description": "Minimal search tool following the deep-research search/fetch convention. Returns a ranked list of Swiss court decisions matching a query, each as {id, title, url, snippet}. Pair with `fetch` to retrieve a decision's full text by id. General (non-deep-research) clients should prefer `search_decisions`, which exposes filters (court, canton, date, language) and richer metadata. Relevance-ranked, so not the way to the newest rulings: use search_decisions with sort='date_desc' or published_from, and expect the newest decision dates to trail today, since courts publish weeks to months after deciding",
+      "method": "MCP",
+      "path": "/search",
+      "operationId": "search",
+      "inputs": [
+        "query",
+        "limit"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.swiss_caselaw_search_decisions.search",
+      "name": "Search decisions",
+      "description": "Use this tool to find COURT DECISIONS (Rechtsprechung): 1,040,000+ Swiss federal and cantonal decisions plus ~2,800 ECtHR decisions concerning Switzerland. Full-text search with keywords, phrases (in quotes), Boolean operators (AND, OR, NOT), prefix matching (word*), docket lookup (6B_1234/2025) and column-scoped search (regeste:keyword). Filter by court, canton, language, date range, chamber. Results are relevance-ranked and enriched with citation counts, statute references and is_leading_case. Use offset to page. Newest decision dates: empty query + sort='date_desc' + court filter; they trai",
+      "method": "MCP",
+      "path": "/search_decisions",
+      "operationId": "search_decisions",
+      "inputs": [
+        "query",
+        "court",
+        "canton",
+        "language",
+        "date_from",
+        "date_to",
+        "published_from",
+        "published_to",
+        "chamber",
+        "marked_for_publication",
+        "limit",
+        "offset",
+        "sort",
+        "fields",
+        "include_pinpoint"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.swiss_caselaw_list_courts.get",
+      "name": "List courts",
+      "description": "List all available courts with decision counts, decision-date ranges, and language coverage. Use this to discover what data is available. A court's latest decision date is not its last update: courts publish weeks to months after deciding, and this corpus is updated daily.",
+      "method": "MCP",
+      "path": "/list_courts",
+      "operationId": "list_courts",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.swiss_caselaw_get_statistics.get",
+      "name": "Corpus statistics",
+      "description": "Get aggregate statistics about the dataset. Optionally filter by court, canton, or year. by_year counts decision years: the latest years keep rising for months as courts publish, so their lower counts are publication lag, not missing data.",
+      "method": "MCP",
+      "path": "/get_statistics",
+      "operationId": "get_statistics",
+      "inputs": [
+        "court",
+        "canton",
+        "year"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.swiss_caselaw_find_leading_cases.search",
+      "name": "Find leading cases",
+      "description": "Find the most-cited decisions for a topic or statute. Authority ranking based on citation graph, so recent decisions rank low (not yet cited); for the newest use search_decisions(sort='date_desc'). A free-text topic ranks decisions whose regeste carries the query terms first (`regeste_match`: share of terms found, null without a regeste). Filter by statute (law_code + article), topic query, court, and date range. Top-3 results auto-attach a `pinpoint` field {e_number, matched_sentence, confidence, url, score, source} anchoring the most-relevant Erwägung (surface it as 'E. <e_number>' when conf",
+      "method": "MCP",
+      "path": "/find_leading_cases",
+      "operationId": "find_leading_cases",
+      "inputs": [
+        "query",
+        "law_code",
+        "article",
+        "court",
+        "date_from",
+        "date_to",
+        "limit",
+        "include_pinpoint"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.swiss_caselaw_analyze_legal_trend.get",
+      "name": "Analyze legal trend",
+      "description": "Year-by-year decision counts showing jurisprudence evolution. Use with a statute reference (law_code + article), a text query, or both. Returns yearly counts with visual bar chart. Years are decision years: the latest one or two keep rising as courts publish weeks to months after deciding, so a dip at the end is publication lag, not a trend or a gap.",
+      "method": "MCP",
+      "path": "/analyze_legal_trend",
+      "operationId": "analyze_legal_trend",
+      "inputs": [
+        "query",
+        "law_code",
+        "article",
+        "court",
+        "date_from",
+        "date_to"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "fetch",
+      "path": "/fetch",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_decision",
+      "path": "/get_decision",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_decisions",
+      "path": "/get_decisions",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_citations",
+      "path": "/find_citations",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_appeal_chain",
+      "path": "/find_appeal_chain",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "draft_mock_decision",
+      "path": "/draft_mock_decision",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_case_brief",
+      "path": "/get_case_brief",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_decision_structure",
+      "path": "/get_decision_structure",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_erwaegung",
+      "path": "/get_erwaegung",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_relevant_erwaegung",
+      "path": "/find_relevant_erwaegung",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_article_purpose",
+      "path": "/get_article_purpose",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_botschaft",
+      "path": "/search_botschaft",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_article_history",
+      "path": "/get_article_history",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_regeste",
+      "path": "/get_regeste",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "check_claim_support",
+      "path": "/check_claim_support",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "attest_response",
+      "path": "/attest_response",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "cite",
+      "path": "/cite",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_doctrine",
+      "path": "/get_doctrine",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "generate_exam_question",
+      "path": "/generate_exam_question",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_law",
+      "path": "/get_law",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_laws",
+      "path": "/search_laws",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_commentary",
+      "path": "/get_commentary",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_commentaries",
+      "path": "/search_commentaries",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_scholarship",
+      "path": "/search_scholarship",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_scholarship",
+      "path": "/get_scholarship",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_scholarship_citing_statute",
+      "path": "/find_scholarship_citing_statute",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_scholarship_citing_decision",
+      "path": "/find_scholarship_citing_decision",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_scholarship_sources",
+      "path": "/list_scholarship_sources",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_scholarship_full_text",
+      "path": "/get_scholarship_full_text",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_materialien",
+      "path": "/get_materialien",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_materialien",
+      "path": "/search_materialien",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_debates",
+      "path": "/search_debates",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_debate",
+      "path": "/get_debate",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_business",
+      "path": "/get_business",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_legislation",
+      "path": "/search_legislation",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_legislation",
+      "path": "/get_legislation",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "browse_legislation_changes",
+      "path": "/browse_legislation_changes",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_practice",
+      "path": "/search_practice",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_practice",
+      "path": "/get_practice",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "54631d9a0f1a56ead32aa5c558dfd4db",
+    "screenedAt": "2026-12-04T08:14:45.184Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:14:45.184Z",
+  "agentVersion": "0.1.0"
+}

@@ -1,0 +1,11 @@
+# Besot: Musician Fashion Resale
+
+Cross-source price compare for clothing musicians designed, wore, or founded. Real listings.
+
+Hosted MCP server `https://mcp.besot.com`, listed in the official MCP registry as `com.besot/catalogue`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Find where to buy fandom fashion on the resale market** (`shopping.catalogue_search_pieces.search`): Find where to buy a specific piece of clothing or footwear connected to the people we obsess over, and get its live resale listings in one call. Use this when someone asks questions like: where can I buy the Gucci HA HA HA blazer; is the Ivy Park Drip 2 hoodie listed in a medium; what is the Pleasing crewneck going for right now; which platforms have the Oasis adidas Original Forever trainers in a UK 9; what Beatles Comme des Garcons pieces are on the resale market today. Most of these garments are sold out at retail and exist only on resale, scattered across marketplaces under inconsistent se
+- **Browse the fandom collections besot covers** (`shopping.catalogue_list_collections.get`): List the collections besot indexes: collaborations between the people we obsess over and design houses, capsule drops, and brands they founded and own. Use this when someone asks what a given artist has made, which artists have worked with a given brand, or what is covered before running a search. For example: what fashion has Harry Styles designed; which artists have collaborated with adidas; what Beatles clothing collections exist. Coverage includes Harry Styles (Gucci HA HA HA, Pleasing), Beyonce (Ivy Park with adidas, Levi's, Balmain, Tiffany & Co.), Taylor Swift (Stella McCartney, Keds), 
+- **See the real filter values a search can use** (`shopping.catalogue_get_facets.get`): Return the values that actually exist in the catalog for filtering a search: sizes, conditions, source platforms, artists, designers, and the price range. Use this before search_pieces when you want to build a precise query from real values rather than guesses. For example, to check which sizes of a garment are genuinely listed right now, or which platforms currently carry a given collection.

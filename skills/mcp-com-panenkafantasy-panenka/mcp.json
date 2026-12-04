@@ -1,0 +1,827 @@
+{
+  "name": "com.panenkafantasy/panenka",
+  "title": "Panenka: Fantasy Premier League (soccer)",
+  "description": "Fantasy Premier League (soccer) stats, projections, matchups, odds, xG, trades and lineups.",
+  "url": "https://panenkafantasy.com/mcp",
+  "tools": [
+    {
+      "name": "search_players",
+      "title": "Search Premier League players",
+      "description": "Find current English Premier League (soccer) players by name or club short name (e.g. ARS). Returns each one's club, position, availability, fantasy points this season with rank, rest-of-season projection, the id the other tools accept, and a link to his page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A name, part of one, or a club short name."
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "GK",
+              "DEF",
+              "MID",
+              "FWD"
+            ],
+            "description": "Only players at this position (the league's positions)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many to return (default 10)."
+          },
+          "league": {
+            "type": "object",
+            "description": "The user's league. Leave it out for an official FPL Draft league (FPL scoring and positions, 10 teams, 11 starters + 4 bench). Set only what differs.",
+            "properties": {
+              "scoring": {
+                "type": "string",
+                "enum": [
+                  "fpl",
+                  "panenka"
+                ],
+                "description": "The league's scoring system, which every point, projection, trade value and matchup rating depends on. Two are built in: fpl (default): official Fantasy Premier League scoring, which FPL Draft shares: points for minutes played, goals (by position), assists, clean sheets, saves (1 per 3), goals conceded, penalties, cards, own goals, bonus and defensive contributions. panenka: Panenka's default scoring, built on 25 match stats so creative and defensive work scores as well as goals and clean sheets. Every position: goal 10, assist 6, key pass 1.5, big chance created 2, shot on target 2, successful dribble 1, tackle won 1, interception 1, effective clearance 0.3, penalty won 2, dispossessed -0.5; accurate cross 1, aerial won 1 (0.5 MID/FWD) and blocked shot 1 for outfielders; clean sheet 6 GK/DEF, 1 MID; goals conceded in tiers; goalkeepers also save 2, high claim 1, punch 1, penalty saved 8; penalty missed -4, own goal -5, yellow card -2, second yellow -3, red card -7. Any other league: start from either and set scoring_changes."
+              },
+              "scoring_changes": {
+                "type": "object",
+                "description": "Custom points on top of the chosen scoring, keyed \"position.category\" (positions gk, def, mid, fwd), e.g. {\"def.goals\": 8, \"mid.keyPasses\": 0.5}. Categories: goals, assists, keyPasses, bigChancesCreated, shotsOnTarget, successfulDribbles, accurateCrosses, tacklesWon, interceptions, effectiveClearances, aerialsWon, blockedShots, dispossessed, cleanSheet, goalsConceded, saves, highClaimsSuccessful, punches, penaltiesMissed, penaltiesSaved, penaltiesWon, ownGoals, yellowCards, secondYellowCards, redCards. goalsConceded is points per goal conceded.",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "positions": {
+                "type": "string",
+                "enum": [
+                  "fpl",
+                  "panenka"
+                ],
+                "description": "Whose positions players are listed at: official FPL's (default with fpl scoring) or Panenka's, which follows each club's own squad list (more wide players are forwards)."
+              },
+              "fpl_draft_league_id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "An official FPL Draft league's id (the number in its draft.premierleague.com address). Its real rosters are used: league size, who owns whom, free agents, a team's squad."
+              },
+              "teams": {
+                "type": "integer",
+                "enum": [
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  18,
+                  20
+                ],
+                "description": "Teams in the league (default 10). Use the nearest even size."
+              },
+              "starters": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Starting lineup size (default 11)."
+              },
+              "bench": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20,
+                "description": "Bench size (default 4)."
+              },
+              "position_limits": {
+                "type": "object",
+                "description": "Starting lineup min/max per position, e.g. {\"gk\":{\"min\":1,\"max\":1},\"def\":{\"min\":3,\"max\":5},\"mid\":{\"min\":2,\"max\":5},\"fwd\":{\"min\":1,\"max\":3}} (the FPL default).",
+                "properties": {
+                  "gk": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "def": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "mid": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "fwd": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.panenka_search_players.search"
+    },
+    {
+      "name": "rank_players",
+      "title": "Rank Premier League players",
+      "description": "Rank English Premier League (soccer) players for fantasy: by points this season (official FPL points by default), rest-of-season projection, projected points over the next few gameweeks (waiver and streaming picks), or trade value in the user's league (draft and trade rankings). Filter by position, club or availability. With an FPL Draft league id, lists that league's free agents.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "season_points",
+              "projected_rest_of_season",
+              "projected_next_gameweeks",
+              "trade_value"
+            ],
+            "description": "What to rank on (default projected_rest_of_season)."
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "GK",
+              "DEF",
+              "MID",
+              "FWD"
+            ],
+            "description": "Only players at this position (the league's positions)."
+          },
+          "club": {
+            "type": "string",
+            "description": "A club's short name, e.g. LIV."
+          },
+          "gameweeks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "For projected_next_gameweeks: how many gameweeks ahead (default 5)."
+          },
+          "available_only": {
+            "type": "boolean",
+            "description": "Leave out injured and suspended players."
+          },
+          "free_agents_only": {
+            "type": "boolean",
+            "description": "With league.fpl_draft_league_id: only players no team in that league owns (default true there)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many to return (default 20)."
+          },
+          "league": {
+            "type": "object",
+            "description": "The user's league. Leave it out for an official FPL Draft league (FPL scoring and positions, 10 teams, 11 starters + 4 bench). Set only what differs.",
+            "properties": {
+              "scoring": {
+                "type": "string",
+                "enum": [
+                  "fpl",
+                  "panenka"
+                ],
+                "description": "The league's scoring system, which every point, projection, trade value and matchup rating depends on. Two are built in: fpl (default): official Fantasy Premier League scoring, which FPL Draft shares: points for minutes played, goals (by position), assists, clean sheets, saves (1 per 3), goals conceded, penalties, cards, own goals, bonus and defensive contributions. panenka: Panenka's default scoring, built on 25 match stats so creative and defensive work scores as well as goals and clean sheets. Every position: goal 10, assist 6, key pass 1.5, big chance created 2, shot on target 2, successful dribble 1, tackle won 1, interception 1, effective clearance 0.3, penalty won 2, dispossessed -0.5; accurate cross 1, aerial won 1 (0.5 MID/FWD) and blocked shot 1 for outfielders; clean sheet 6 GK/DEF, 1 MID; goals conceded in tiers; goalkeepers also save 2, high claim 1, punch 1, penalty saved 8; penalty missed -4, own goal -5, yellow card -2, second yellow -3, red card -7. Any other league: start from either and set scoring_changes."
+              },
+              "scoring_changes": {
+                "type": "object",
+                "description": "Custom points on top of the chosen scoring, keyed \"position.category\" (positions gk, def, mid, fwd), e.g. {\"def.goals\": 8, \"mid.keyPasses\": 0.5}. Categories: goals, assists, keyPasses, bigChancesCreated, shotsOnTarget, successfulDribbles, accurateCrosses, tacklesWon, interceptions, effectiveClearances, aerialsWon, blockedShots, dispossessed, cleanSheet, goalsConceded, saves, highClaimsSuccessful, punches, penaltiesMissed, penaltiesSaved, penaltiesWon, ownGoals, yellowCards, secondYellowCards, redCards. goalsConceded is points per goal conceded.",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "positions": {
+                "type": "string",
+                "enum": [
+                  "fpl",
+                  "panenka"
+                ],
+                "description": "Whose positions players are listed at: official FPL's (default with fpl scoring) or Panenka's, which follows each club's own squad list (more wide players are forwards)."
+              },
+              "fpl_draft_league_id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "An official FPL Draft league's id (the number in its draft.premierleague.com address). Its real rosters are used: league size, who owns whom, free agents, a team's squad."
+              },
+              "teams": {
+                "type": "integer",
+                "enum": [
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  18,
+                  20
+                ],
+                "description": "Teams in the league (default 10). Use the nearest even size."
+              },
+              "starters": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Starting lineup size (default 11)."
+              },
+              "bench": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20,
+                "description": "Bench size (default 4)."
+              },
+              "position_limits": {
+                "type": "object",
+                "description": "Starting lineup min/max per position, e.g. {\"gk\":{\"min\":1,\"max\":1},\"def\":{\"min\":3,\"max\":5},\"mid\":{\"min\":2,\"max\":5},\"fwd\":{\"min\":1,\"max\":3}} (the FPL default).",
+                "properties": {
+                  "gk": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "def": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "mid": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "fwd": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.panenka_rank_players.get"
+    },
+    {
+      "name": "get_fpl_draft_league",
+      "title": "Read an FPL Draft league",
+      "description": "Read an official FPL Draft league (draft.premierleague.com) by its id: its teams and every roster as Premier League (soccer) players, with points this season and rest-of-season projections, plus the best free agents. Passing the same id as league.fpl_draft_league_id to the other tools uses these real rosters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "league_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The league's id: the number in its draft.premierleague.com address."
+          },
+          "team": {
+            "type": "string",
+            "description": "Only this team's roster, by its name or FPL entry id."
+          },
+          "free_agents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25,
+            "description": "How many of the best free agents to list (default 10)."
+          },
+          "league": {
+            "type": "object",
+            "description": "The user's league. Leave it out for an official FPL Draft league (FPL scoring and positions, 10 teams, 11 starters + 4 bench). Set only what differs.",
+            "properties": {
+              "scoring": {
+                "type": "string",
+                "enum": [
+                  "fpl",
+                  "panenka"
+                ],
+                "description": "The league's scoring system, which every point, projection, trade value and matchup rating depends on. Two are built in: fpl (default): official Fantasy Premier League scoring, which FPL Draft shares: points for minutes played, goals (by position), assists, clean sheets, saves (1 per 3), goals conceded, penalties, cards, own goals, bonus and defensive contributions. panenka: Panenka's default scoring, built on 25 match stats so creative and defensive work scores as well as goals and clean sheets. Every position: goal 10, assist 6, key pass 1.5, big chance created 2, shot on target 2, successful dribble 1, tackle won 1, interception 1, effective clearance 0.3, penalty won 2, dispossessed -0.5; accurate cross 1, aerial won 1 (0.5 MID/FWD) and blocked shot 1 for outfielders; clean sheet 6 GK/DEF, 1 MID; goals conceded in tiers; goalkeepers also save 2, high claim 1, punch 1, penalty saved 8; penalty missed -4, own goal -5, yellow card -2, second yellow -3, red card -7. Any other league: start from either and set scoring_changes."
+              },
+              "scoring_changes": {
+                "type": "object",
+                "description": "Custom points on top of the chosen scoring, keyed \"position.category\" (positions gk, def, mid, fwd), e.g. {\"def.goals\": 8, \"mid.keyPasses\": 0.5}. Categories: goals, assists, keyPasses, bigChancesCreated, shotsOnTarget, successfulDribbles, accurateCrosses, tacklesWon, interceptions, effectiveClearances, aerialsWon, blockedShots, dispossessed, cleanSheet, goalsConceded, saves, highClaimsSuccessful, punches, penaltiesMissed, penaltiesSaved, penaltiesWon, ownGoals, yellowCards, secondYellowCards, redCards. goalsConceded is points per goal conceded.",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "positions": {
+                "type": "string",
+                "enum": [
+                  "fpl",
+                  "panenka"
+                ],
+                "description": "Whose positions players are listed at: official FPL's (default with fpl scoring) or Panenka's, which follows each club's own squad list (more wide players are forwards)."
+              },
+              "fpl_draft_league_id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "An official FPL Draft league's id (the number in its draft.premierleague.com address). Its real rosters are used: league size, who owns whom, free agents, a team's squad."
+              },
+              "teams": {
+                "type": "integer",
+                "enum": [
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  18,
+                  20
+                ],
+                "description": "Teams in the league (default 10). Use the nearest even size."
+              },
+              "starters": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Starting lineup size (default 11)."
+              },
+              "bench": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20,
+                "description": "Bench size (default 4)."
+              },
+              "position_limits": {
+                "type": "object",
+                "description": "Starting lineup min/max per position, e.g. {\"gk\":{\"min\":1,\"max\":1},\"def\":{\"min\":3,\"max\":5},\"mid\":{\"min\":2,\"max\":5},\"fwd\":{\"min\":1,\"max\":3}} (the FPL default).",
+                "properties": {
+                  "gk": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "def": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "mid": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "fwd": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "league_id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "league_id": 1
+      },
+      "key": "tools.panenka_get_fpl_draft_league.get"
+    },
+    {
+      "name": "fixture_difficulty",
+      "title": "Fixture difficulty and swings",
+      "description": "How kind each Premier League (soccer) club's upcoming fixtures are for a position, under the league's scoring: each opponent rated by the fantasy points it has allowed per 90 minutes to that position this season. Views: clubs with the easiest or hardest runs, the biggest swings from recent opponents to upcoming ones, established players whose runs turn kinder, and top players facing hard runs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "easiest_runs",
+              "hardest_runs",
+              "biggest_swings",
+              "players_with_easier_runs",
+              "top_players_with_hard_runs"
+            ],
+            "description": "Which list (default easiest_runs)."
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "GK",
+              "DEF",
+              "MID",
+              "FWD"
+            ],
+            "description": "The position the fixtures are rated for (default all positions together)."
+          },
+          "gameweeks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "How many gameweeks ahead (default 5)."
+          },
+          "free_agents_only": {
+            "type": "boolean",
+            "description": "Player views with league.fpl_draft_league_id: only that league's free agents (default true there)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "How many to return (default 10)."
+          },
+          "league": {
+            "type": "object",
+            "description": "The user's league. Leave it out for an official FPL Draft league (FPL scoring and positions, 10 teams, 11 starters + 4 bench). Set only what differs.",
+            "properties": {
+              "scoring": {
+                "type": "string",
+                "enum": [
+                  "fpl",
+                  "panenka"
+                ],
+                "description": "The league's scoring system, which every point, projection, trade value and matchup rating depends on. Two are built in: fpl (default): official Fantasy Premier League scoring, which FPL Draft shares: points for minutes played, goals (by position), assists, clean sheets, saves (1 per 3), goals conceded, penalties, cards, own goals, bonus and defensive contributions. panenka: Panenka's default scoring, built on 25 match stats so creative and defensive work scores as well as goals and clean sheets. Every position: goal 10, assist 6, key pass 1.5, big chance created 2, shot on target 2, successful dribble 1, tackle won 1, interception 1, effective clearance 0.3, penalty won 2, dispossessed -0.5; accurate cross 1, aerial won 1 (0.5 MID/FWD) and blocked shot 1 for outfielders; clean sheet 6 GK/DEF, 1 MID; goals conceded in tiers; goalkeepers also save 2, high claim 1, punch 1, penalty saved 8; penalty missed -4, own goal -5, yellow card -2, second yellow -3, red card -7. Any other league: start from either and set scoring_changes."
+              },
+              "scoring_changes": {
+                "type": "object",
+                "description": "Custom points on top of the chosen scoring, keyed \"position.category\" (positions gk, def, mid, fwd), e.g. {\"def.goals\": 8, \"mid.keyPasses\": 0.5}. Categories: goals, assists, keyPasses, bigChancesCreated, shotsOnTarget, successfulDribbles, accurateCrosses, tacklesWon, interceptions, effectiveClearances, aerialsWon, blockedShots, dispossessed, cleanSheet, goalsConceded, saves, highClaimsSuccessful, punches, penaltiesMissed, penaltiesSaved, penaltiesWon, ownGoals, yellowCards, secondYellowCards, redCards. goalsConceded is points per goal conceded.",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "positions": {
+                "type": "string",
+                "enum": [
+                  "fpl",
+                  "panenka"
+                ],
+                "description": "Whose positions players are listed at: official FPL's (default with fpl scoring) or Panenka's, which follows each club's own squad list (more wide players are forwards)."
+              },
+              "fpl_draft_league_id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "An official FPL Draft league's id (the number in its draft.premierleague.com address). Its real rosters are used: league size, who owns whom, free agents, a team's squad."
+              },
+              "teams": {
+                "type": "integer",
+                "enum": [
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  18,
+                  20
+                ],
+                "description": "Teams in the league (default 10). Use the nearest even size."
+              },
+              "starters": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Starting lineup size (default 11)."
+              },
+              "bench": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20,
+                "description": "Bench size (default 4)."
+              },
+              "position_limits": {
+                "type": "object",
+                "description": "Starting lineup min/max per position, e.g. {\"gk\":{\"min\":1,\"max\":1},\"def\":{\"min\":3,\"max\":5},\"mid\":{\"min\":2,\"max\":5},\"fwd\":{\"min\":1,\"max\":3}} (the FPL default).",
+                "properties": {
+                  "gk": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "def": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "mid": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "fwd": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.panenka_fixture_difficulty.get"
+    },
+    {
+      "name": "gameweek_odds",
+      "title": "Next gameweek's odds",
+      "description": "The next Premier League (soccer) gameweek's chances from Panenka's projections: each club's clean-sheet chance and projected goals, and the players likeliest to score at least once (with their projected goals). The same under every scoring system.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "string",
+            "enum": [
+              "GK",
+              "DEF",
+              "MID",
+              "FWD"
+            ],
+            "description": "Only scorers at this position."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "How many clubs and scorers to list (default 10)."
+          },
+          "league": {
+            "type": "object",
+            "description": "The user's league. Leave it out for an official FPL Draft league (FPL scoring and positions, 10 teams, 11 starters + 4 bench). Set only what differs.",
+            "properties": {
+              "scoring": {
+                "type": "string",
+                "enum": [
+                  "fpl",
+                  "panenka"
+                ],
+                "description": "The league's scoring system, which every point, projection, trade value and matchup rating depends on. Two are built in: fpl (default): official Fantasy Premier League scoring, which FPL Draft shares: points for minutes played, goals (by position), assists, clean sheets, saves (1 per 3), goals conceded, penalties, cards, own goals, bonus and defensive contributions. panenka: Panenka's default scoring, built on 25 match stats so creative and defensive work scores as well as goals and clean sheets. Every position: goal 10, assist 6, key pass 1.5, big chance created 2, shot on target 2, successful dribble 1, tackle won 1, interception 1, effective clearance 0.3, penalty won 2, dispossessed -0.5; accurate cross 1, aerial won 1 (0.5 MID/FWD) and blocked shot 1 for outfielders; clean sheet 6 GK/DEF, 1 MID; goals conceded in tiers; goalkeepers also save 2, high claim 1, punch 1, penalty saved 8; penalty missed -4, own goal -5, yellow card -2, second yellow -3, red card -7. Any other league: start from either and set scoring_changes."
+              },
+              "scoring_changes": {
+                "type": "object",
+                "description": "Custom points on top of the chosen scoring, keyed \"position.category\" (positions gk, def, mid, fwd), e.g. {\"def.goals\": 8, \"mid.keyPasses\": 0.5}. Categories: goals, assists, keyPasses, bigChancesCreated, shotsOnTarget, successfulDribbles, accurateCrosses, tacklesWon, interceptions, effectiveClearances, aerialsWon, blockedShots, dispossessed, cleanSheet, goalsConceded, saves, highClaimsSuccessful, punches, penaltiesMissed, penaltiesSaved, penaltiesWon, ownGoals, yellowCards, secondYellowCards, redCards. goalsConceded is points per goal conceded.",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "positions": {
+                "type": "string",
+                "enum": [
+                  "fpl",
+                  "panenka"
+                ],
+                "description": "Whose positions players are listed at: official FPL's (default with fpl scoring) or Panenka's, which follows each club's own squad list (more wide players are forwards)."
+              },
+              "fpl_draft_league_id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "An official FPL Draft league's id (the number in its draft.premierleague.com address). Its real rosters are used: league size, who owns whom, free agents, a team's squad."
+              },
+              "teams": {
+                "type": "integer",
+                "enum": [
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  18,
+                  20
+                ],
+                "description": "Teams in the league (default 10). Use the nearest even size."
+              },
+              "starters": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Starting lineup size (default 11)."
+              },
+              "bench": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20,
+                "description": "Bench size (default 4)."
+              },
+              "position_limits": {
+                "type": "object",
+                "description": "Starting lineup min/max per position, e.g. {\"gk\":{\"min\":1,\"max\":1},\"def\":{\"min\":3,\"max\":5},\"mid\":{\"min\":2,\"max\":5},\"fwd\":{\"min\":1,\"max\":3}} (the FPL default).",
+                "properties": {
+                  "gk": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "def": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "mid": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "fwd": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.panenka_gameweek_odds.get"
+    }
+  ]
+}

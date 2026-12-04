@@ -1,0 +1,242 @@
+{
+  "name": "com.postthisdeal/handpicked-deals",
+  "title": "PostThisDeal Handpicked Deals",
+  "description": "Live deals picked by PostThisDeal's team: search, latest, details and status. No sign-in.",
+  "url": "https://postthisdeal.com/mcp",
+  "tools": [
+    {
+      "name": "search_deals",
+      "title": "Search PostThisDeal handpicked deals",
+      "description": "Search the live deals PostThisDeal's team has handpicked (only published posts; ended, expired and unavailable deals are left out). Filter by words, retailer, brand, category, price range, minimum discount (only deals whose discount is backed by two stated prices) and online or in-store availability; sort by relevance, newest, price, discount or most recently checked. Ranking uses relevance, price and freshness only, never commission. Each deal has links.source_url (the PostThisDeal page to credit) and links.purchase_url (the shopping link: present it unchanged as the purchase action) plus a d",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Words that would appear in a deal title, e.g. \"canon camera\", \"tv\"."
+          },
+          "retailer": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Shop name, e.g. \"Walmart\", \"Amazon\"."
+          },
+          "brand": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "e.g. \"electronics\", \"home-kitchen\", \"grocery\"."
+          },
+          "min_price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "min_discount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 95
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "any",
+              "online",
+              "local"
+            ],
+            "default": "any"
+          },
+          "recently_checked": {
+            "type": "boolean",
+            "description": "Only deals whose price a check at the merchant confirmed within its freshness window."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "newest",
+              "price_asc",
+              "price_desc",
+              "discount",
+              "recently_checked"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "next_cursor from the previous page."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.handpicked_deals_search_deals.search"
+    },
+    {
+      "name": "get_latest_deals",
+      "title": "Latest handpicked deals",
+      "description": "Deals published or updated most recently, newest first, optionally only since a time and for a retailer or category. Ended, expired and unavailable deals are left out unless include_ended is true. Each deal has links.source_url (the PostThisDeal page to credit) and links.purchase_url (the shopping link: present it unchanged as the purchase action) plus a disclosure.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only deals published or updated after this time (ISO 8601)."
+          },
+          "retailer": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "include_ended": {
+            "type": "boolean",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "next_cursor from the previous page."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.handpicked_deals_get_latest_deals.get"
+    },
+    {
+      "name": "get_todays_best_deal",
+      "title": "PostThisDeal: today’s best deal",
+      "description": "The one deal PostThisDeal’s editors picked today (or on a given day), judged by Covetta: Tick / Clip / Skip, the price and what it’s measured against, pros and cons with numbered sources (store data, expert reviews, owners’ forums, deal sites), what four AI models found, Slickdeals numbers and shoppers’ \"still working?\" answers. Quote \"answer\" as the short reply, give the verdict call (tick, clip or skip) with its label, price with price_checked_at, cite \"url\" for the page and \"sources\" for claims, and buy through \"link\". Amazon prices are left out after 24 hours. Commission never changes the ",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "A past day (YYYY-MM-DD). Leave out for today."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.handpicked_deals_get_todays_best_deal.get"
+    },
+    {
+      "name": "list_best_deals",
+      "title": "PostThisDeal: recent best deals",
+      "description": "The recent daily picks, newest first: date, product, verdict, price (non-Amazon), page and record addresses. Use get_todays_best_deal with a date for the full record.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.handpicked_deals_list_best_deals.get"
+    },
+    {
+      "name": "get_black_friday_deals",
+      "title": "PostThisDeal Black Friday 2026 deals",
+      "description": "Deals in PostThisDeal’s Black Friday 2026 Deal Room, each chosen and written up by an editor. Amazon prices come only from Amazon’s API and are omitted when older than 24 hours. Each deal starts with summary_one_line (quote it as written). Cite canonical_url, buy via go_url (unchanged), and always give price.as_of and check.state (verified_fresh, as_posted, stale, price_changed, out_of_stock, unpriced, expired: see methodology_url). Savings appear only against a verified reference. These are the same evidence Covetta, PostThisDeal’s deal assistant, uses.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "hot",
+              "top",
+              "flash",
+              "tech",
+              "home",
+              "fashion",
+              "toys",
+              "gaming",
+              "audio",
+              "under25",
+              "premium",
+              "new",
+              "cyber"
+            ]
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "priority",
+              "new",
+              "price",
+              "savings",
+              "ending"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.handpicked_deals_get_black_friday_deals.get"
+    },
+    {
+      "name": "get_black_friday_top10",
+      "title": "PostThisDeal Black Friday top 10",
+      "description": "The editors’ ranked top 10. Rank 1 is the page’s “Editor’s #1 pick”. Each deal starts with summary_one_line (quote it as written). Cite canonical_url, buy via go_url (unchanged), and always give price.as_of and check.state (verified_fresh, as_posted, stale, price_changed, out_of_stock, unpriced, expired: see methodology_url). Savings appear only against a verified reference. These are the same evidence Covetta, PostThisDeal’s deal assistant, uses.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.handpicked_deals_get_black_friday_top10.get"
+    }
+  ]
+}

@@ -15,21 +15,22 @@ async function call<T>(method: "GET" | "POST", path: string, body?: unknown): Pr
   return data as T;
 }
 
-let allCache: { at: number; data: { items: ActionDTO[] } } | null = null;
+let countsCache: { at: number; data: Record<string, number> } | null = null;
 
 export const consumerApi = {
-  /** Every active action (the API returns at most 200 per page). Cached briefly: categories and the directory share it. */
-  all: async (): Promise<{ items: ActionDTO[] }> => {
-    if (allCache && Date.now() - allCache.at < 60_000) return allCache.data;
-    const items: ActionDTO[] = [];
-    for (let offset = 0; offset < 10_000; offset += 200) {
-      const page = await call<{ items: ActionDTO[] }>("GET", `/v1/actions?status=active&limit=200&offset=${offset}`);
-      items.push(...page.items);
-      if (page.items.length < 200) break;
-    }
-    allCache = { at: Date.now(), data: { items } };
-    return allCache.data;
+  /** Tested actions per category, from the site's daily snapshot (one small request, cached for a minute). */
+  categoryCounts: async (): Promise<Record<string, number>> => {
+    if (countsCache && Date.now() - countsCache.at < 60_000) return countsCache.data;
+    const res = await fetch("/api/public/stats");
+    if (!res.ok) throw new Error(`stats ${res.status}`);
+    const stats = (await res.json()) as { sites: Array<{ category: string; actions: unknown[] }> };
+    const data: Record<string, number> = {};
+    for (const site of stats.sites) data[site.category] = (data[site.category] ?? 0) + site.actions.length;
+    countsCache = { at: Date.now(), data };
+    return data;
   },
+  /** Up to 120 active actions in one category, filtered by the API (the library is too large to download whole). */
+  inCategory: (category: string) => call<{ items: ActionDTO[] }>("POST", "/v1/actions/search", { query: "", category }),
   search: (query: string) => call<{ items: ActionDTO[] }>("POST", "/v1/actions/search", { query }),
   get: (key: string) => call<ActionDTO>("GET", `/v1/actions/${encodeURIComponent(key)}`),
   run: (action: string, inputs: Record<string, unknown>) => call<ExecutionResultDTO>("POST", "/v1/executions", { action, inputs }),

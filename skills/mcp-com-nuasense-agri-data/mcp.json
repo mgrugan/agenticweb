@@ -1,0 +1,191 @@
+{
+  "name": "com.nuasense/agri-data",
+  "title": "NuaSense Agricultural Data",
+  "description": "East African agriculture: fertilizer and crop prices, satellite demand, news, farm sensors.",
+  "url": "https://mcp.nuasense.com/",
+  "tools": [
+    {
+      "name": "market_meta",
+      "title": "Market data menu",
+      "description": "The valid names: fertilizer varieties, price fields, sources and the counties with data, plus the menu of analyses and trust guidance on how to answer. Use it when a name is refused or to see what can be asked.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.agri_data_market_meta.get"
+    },
+    {
+      "name": "demand_board",
+      "title": "Demand board",
+      "description": "'Where are crops growing above their seasonal normal right now?', 'where should I focus fertilizer sales?'. Ranks ALL counties by current fertilizer DEMAND pull. Top = cropland most ABOVE its own seasonal normal (blended with cropland_intensity + affordability). The relative view that discriminates (demand_signal says 'rising' for most in the rains). Set country=tz/ug/rw to rank that country's admin units instead of Kenya.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Top N units (default 15). Max = every ranked unit of the country (ke 47, tz 31, ug 135, rw 30) — pass a high limit (e.g. 200) for the FULL national board; the response reports returned vs total_counties, and absence from a truncated list only ever means ranked below the cut."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "ke",
+              "tz",
+              "ug",
+              "rw"
+            ],
+            "description": "Country for the satellite demand series: ke (Kenya, default), tz (Tanzania regions), ug (Uganda districts), rw (Rwanda districts). For tz/ug/rw the 'county' slug is that country's admin unit (region/district), and only the satellite signal is available (KAMIS prices/affordability are Kenya-only)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.agri_data_demand_board.get"
+    },
+    {
+      "name": "fertilizer_market_size",
+      "title": "Fertilizer market size",
+      "description": "Country-level fertilizer MARKET SIZING for Kenya, Tanzania or Uganda (FAOSTAT + JRC ASAP). Returns fertilizer_use (N/P/K consumption, imports, and use_per_area_of_cropland kg/ha — LOW kg/ha = under-fertilized = sales upside), top_crops_by_area (where demand sits), and crop_condition (current ASAP production anomaly). Use for 'how big / how underserved is the <country> fertilizer market'. FAOSTAT is annual (lags ~1-2y); fertilizer retail prices stay Kenya-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "ke",
+              "tz",
+              "ug"
+            ],
+            "description": "ke (Kenya), tz (Tanzania), ug (Uganda)."
+          }
+        },
+        "required": [
+          "country"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "ke"
+      },
+      "key": "media.agri_data_fertilizer_market_size.get"
+    },
+    {
+      "name": "global_fertilizer_benchmark",
+      "title": "World fertilizer benchmark",
+      "description": "World Bank GLOBAL benchmark prices (USD/metric tonne) for DAP, urea, MOP, TSP, phosphate rock, each with 12-month change, plus a world_summary. Import-cost / world-direction signal — context for local moves.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.agri_data_global_fertilizer_benchmark.get"
+    },
+    {
+      "name": "affordability_index",
+      "title": "Affordability index",
+      "description": "'Is fertilizer worth buying at today's maize price?'. Per-county fertilizer-to-maize value-cost ratio (kg of maize to buy 1 kg fertilizer). LOWER = more worth applying. (For the richer income read use crop_economy / county_brief.)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "variety": {
+            "type": "string",
+            "description": "Fertilizer type slug: dap, urea, can, npk, mop, tsp, sulphate_of_ammonia, ammonia_anhydrous. Defaults to dap."
+          },
+          "window_days": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Lookback days (default 120)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.agri_data_affordability_index.get"
+    },
+    {
+      "name": "news_signals",
+      "title": "News signals",
+      "description": "Read-only. 'Is there a fertilizer subsidy or a government programme?', 'why did the maize price move?', 'what changed for farmers this week?'. Daily signals about East African agriculture, extracted by AI from published news articles: fertilizer subsidies, supply disruptions, policy changes, input-cost changes and prices mentioned in articles. Covers Kenya (default), Tanzania, Uganda and Rwanda (country=tz|ug|rw, or all), including Swahili, French, Kinyarwanda and Luganda sources. Use it for questions about what is happening in a market or why a price or supply is moving. Each signal has the s",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "commodity": {
+            "type": "string",
+            "description": "Commodity slug, e.g. fertilizer, fuel_diesel, maize_dry, sugar, tea. Omit for all commodities."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "ke",
+              "tz",
+              "ug",
+              "rw",
+              "all"
+            ],
+            "description": "Country (default ke). tz/ug/rw = a neighbor; all = every country. For tz/ug/rw the 'county' slug is that country's admin region."
+          },
+          "county": {
+            "type": "string",
+            "description": "Kenyan county slug, lowercase, e.g. nakuru, uasin_gishu, kiambu. Omit for all (most ag news is national). For tz/ug/rw this is that country's admin region slug."
+          },
+          "signal_type": {
+            "type": "string",
+            "enum": [
+              "price_level",
+              "price_direction",
+              "demand_direction",
+              "supply_direction",
+              "input_cost",
+              "policy",
+              "production",
+              "new_entrant",
+              "product_launch",
+              "partnership",
+              "government_program"
+            ],
+            "description": "Filter to one kind of signal (industry types: new_entrant, product_launch, partnership, government_program)."
+          },
+          "trust": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "all"
+            ],
+            "description": "Min source trust (default medium = high+medium; high = mainstream only)."
+          },
+          "days": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Lookback days (default 7, max 60)."
+          },
+          "limit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Max signals (default 25, max 100)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.agri_data_news_signals.get"
+    }
+  ]
+}

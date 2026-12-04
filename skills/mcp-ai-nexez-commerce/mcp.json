@@ -1,0 +1,126 @@
+{
+  "name": "ai.nexez/commerce",
+  "title": "Nexez Agentic Commerce",
+  "description": "Find Nexez sellers, inspect offers, and validate checkout or negotiation before buyer approval.",
+  "url": "https://nexez.app/mcp",
+  "tools": [
+    {
+      "name": "nexez_search",
+      "title": "Search Nexez offers",
+      "description": "Find services or products for a specific buyer request. Returns JSON text with ranked results, structured offers, listing slugs, agent.json URLs, and applied filters. Use nexez_directory for broad browsing, then nexez_get_page to inspect an exact offer before a dry run.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "What the buyer is looking for"
+          },
+          "location": {
+            "type": "string",
+            "description": "Optional city/region filter"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum results; defaults to 10 and is rounded down and clamped to 1-50."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "all",
+              "professional",
+              "consumer"
+            ],
+            "description": "Marketplace category; omit or use all to include both professional and consumer listings."
+          },
+          "industry": {
+            "type": "string",
+            "description": "Case-insensitive substring filter on the published industry, for example plumbing."
+          },
+          "min_readiness": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Minimum listing readiness score (0-100); omit for no readiness threshold."
+          },
+          "min_trust": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Minimum marketplace trust score (0-100); omit for no trust threshold. Not a guarantee of seller performance."
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "Filter by seller verification signal: true requires a signal, false requires its absence; omit to include both."
+          },
+          "nexez_checkout_ready": {
+            "type": "boolean",
+            "description": "Owner payout state confirms Nexez-settled checkout readiness"
+          },
+          "supports_checkout": {
+            "type": "boolean",
+            "description": "Deprecated compatibility filter: any actionable offer or provider handoff"
+          },
+          "supports_negotiation": {
+            "type": "boolean",
+            "description": "Filter by negotiation availability: true for eligible listings, false for non-negotiable listings; omit to include both."
+          },
+          "price_band": {
+            "type": "string",
+            "enum": [
+              "free",
+              "under_100",
+              "100_500",
+              "500_2000",
+              "2000_plus",
+              "custom"
+            ],
+            "description": "Filter by the listing marketplace price band. Inspect the exact offer for its price and currency; this is not a checkout quote."
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "search.commerce_nexez_search.search"
+    },
+    {
+      "name": "nexez_directory",
+      "title": "Browse the Nexez directory",
+      "description": "Browse published Nexez listings without requiring a buyer query. All filters are optional. Returns directory JSON text with listing summaries and readiness information. Use nexez_search when you need ranked matches for a specific buyer request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "all",
+              "professional",
+              "consumer"
+            ],
+            "description": "Marketplace category; defaults to all."
+          },
+          "q": {
+            "type": "string",
+            "description": "Optional case-insensitive text filter across listing name, description, audience, and location."
+          },
+          "min_readiness": {
+            "type": "number",
+            "description": "Minimum listing readiness score, normally 0-100; defaults to 0 (no threshold)."
+          },
+          "location": {
+            "type": "string",
+            "description": "Optional city or region filter matched against published location and service-area information."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.commerce_nexez_directory.get"
+    }
+  ]
+}

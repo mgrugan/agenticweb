@@ -1,0 +1,196 @@
+{
+  "name": "com.clear-to-fly/weather",
+  "title": "ClearToFly Weather",
+  "description": "High-res DWD ICON-D2 weather for Central Europe: forecasts, storms, VFR route and limit checks",
+  "url": "https://clear-to-fly.com/mcp",
+  "tools": [
+    {
+      "name": "search_locations",
+      "title": "Find airfields and cities",
+      "description": "Find forecast locations (airfields by ICAO code or name, cities by name) inside the ICON-D2 domain. Use when a place name is ambiguous or to find airfields near a town. Returns ids usable as `location` in every other tool. Every other tool also accepts names directly, so this is only needed to disambiguate.",
+      "inputSchema": {
+        "properties": {
+          "kind": {
+            "default": "any",
+            "enum": [
+              "any",
+              "airfield",
+              "city"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 8,
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Name, ICAO code, or partial name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "travel.weather_search_locations.search"
+    },
+    {
+      "name": "get_current_conditions",
+      "title": "Current weather",
+      "description": "Weather right now at an airfield or city. Airfields with a DWD/AWOS station use the latest observation (≤ 60 min old) for wind, visibility, QNH, temperature and weather; otherwise the current forecast hour. Airfields also get the next 21 h as seven 3-hour GAFOR blocks (VFR categories C/O/D/M/X) with worst-case ceiling, visibility, wind and crosswind, plus sunrise/sunset.",
+      "inputSchema": {
+        "properties": {
+          "location": {
+            "description": "Airfield ICAO code (e.g. \"EDDF\", \"EDAZ\"), city or airfield name (e.g. \"Munich\", \"Schönhagen\"), a location id from search_locations (e.g. \"munich-de\"), or \"lat,lon\". Covers the ICON-D2 domain (Central Europe: Germany, Benelux, Switzerland, Austria, Czechia, Poland, Denmark, northern France/Italy, southern UK, …).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "location": "London"
+      },
+      "key": "travel.weather_get_current_conditions.get"
+    },
+    {
+      "name": "get_hourly_forecast",
+      "title": "Hourly forecast",
+      "description": "Hour-by-hour forecast for up to 120 h (5 days) at an airfield or city: temperature, wind/gusts, precipitation per step, weather, cloud cover by layer. detail=\"aviation\" adds ceiling (ft AGL), visibility, freezing level (ft AMSL), CAPE, QNH and GAFOR in knots; \"general\" (default) is for everyday questions (km/h, humidity). Times are given in UTC and local time. Models: RUC (0–14 h), ICON-D2 (to 48 h), ICON-EU (to 120 h, 3-hourly after 78 h).",
+      "inputSchema": {
+        "properties": {
+          "detail": {
+            "default": "general",
+            "enum": [
+              "general",
+              "aviation",
+              "full"
+            ],
+            "type": "string"
+          },
+          "hours": {
+            "default": 24,
+            "maximum": 120,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "location": {
+            "description": "Airfield ICAO code (e.g. \"EDDF\", \"EDAZ\"), city or airfield name (e.g. \"Munich\", \"Schönhagen\"), a location id from search_locations (e.g. \"munich-de\"), or \"lat,lon\". Covers the ICON-D2 domain (Central Europe: Germany, Benelux, Switzerland, Austria, Czechia, Poland, Denmark, northern France/Italy, southern UK, …).",
+            "type": "string"
+          },
+          "start": {
+            "description": "Start: \"tomorrow\", \"YYYY-MM-DD\" (local midnight) or \"YYYY-MM-DDTHH:MM\" local. Default now.",
+            "type": "string"
+          },
+          "step_hours": {
+            "description": "Default 1 (≤ 48 h) or 3.",
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "location": "London"
+      },
+      "key": "travel.weather_get_hourly_forecast.get"
+    },
+    {
+      "name": "get_daily_forecast",
+      "title": "Daily forecast (up to 15 days)",
+      "description": "Day-by-day summary: high/low, precipitation total, wet hours, max wind/gust, daytime cloud, most significant weather, sunrise/sunset, daytime GAFOR range, and a plain-language sentence for the region. Days within ~5 days come from the hourly ICON forecast; later days from the ECMWF 15-day outlook (lower confidence, marked in `source`). Best tool for \"what will the week be like\" or planning a trip.",
+      "inputSchema": {
+        "properties": {
+          "days": {
+            "default": 7,
+            "maximum": 15,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "location": {
+            "description": "Airfield ICAO code (e.g. \"EDDF\", \"EDAZ\"), city or airfield name (e.g. \"Munich\", \"Schönhagen\"), a location id from search_locations (e.g. \"munich-de\"), or \"lat,lon\". Covers the ICON-D2 domain (Central Europe: Germany, Benelux, Switzerland, Austria, Czechia, Poland, Denmark, northern France/Italy, southern UK, …).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "location": "London"
+      },
+      "key": "travel.weather_get_daily_forecast.get"
+    },
+    {
+      "name": "get_regional_overview",
+      "title": "Regional weather story",
+      "description": "The big picture: the day's synoptic overview, the AI-written aviation synopsis for the region a location falls in (by time block, with GAFOR changes), a plain-language multi-day summary, and the deterministic synoptic analysis (pressure systems, fronts/troughs, flow, föhn, convection) behind them. Use to explain *why* the weather is doing what it does. Without location/zone returns the overview and all 14 zones.",
+      "inputSchema": {
+        "properties": {
+          "include_synoptic_analysis": {
+            "default": true,
+            "type": "boolean"
+          },
+          "location": {
+            "description": "Airfield ICAO code (e.g. \"EDDF\", \"EDAZ\"), city or airfield name (e.g. \"Munich\", \"Schönhagen\"), a location id from search_locations (e.g. \"munich-de\"), or \"lat,lon\". Covers the ICON-D2 domain (Central Europe: Germany, Benelux, Switzerland, Austria, Czechia, Poland, Denmark, northern France/Italy, southern UK, …).",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Synopsis zone id (alternative to location).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.weather_get_regional_overview.get"
+    },
+    {
+      "name": "get_thunderstorms",
+      "title": "Live thunderstorm cells",
+      "description": "Live radar-tracked thunderstorm cells (DWD KONRAD3D, updated every 5 min) near a location: distance, severity, hail / severe gust / heavy rain flags, echo top, movement and the closest predicted approach in the next 60 min. Covers Germany and near border regions only.",
+      "inputSchema": {
+        "properties": {
+          "location": {
+            "description": "Airfield ICAO code (e.g. \"EDDF\", \"EDAZ\"), city or airfield name (e.g. \"Munich\", \"Schönhagen\"), a location id from search_locations (e.g. \"munich-de\"), or \"lat,lon\". Covers the ICON-D2 domain (Central Europe: Germany, Benelux, Switzerland, Austria, Czechia, Poland, Denmark, northern France/Italy, southern UK, …).",
+            "type": "string"
+          },
+          "radius_km": {
+            "default": 100,
+            "maximum": 300,
+            "minimum": 5,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "location": "London"
+      },
+      "key": "travel.weather_get_thunderstorms.get"
+    }
+  ]
+}

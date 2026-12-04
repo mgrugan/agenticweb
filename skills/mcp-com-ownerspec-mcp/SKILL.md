@@ -1,0 +1,13 @@
+# OwnerSpec
+
+Cited home water treatment answers, part matching and sizing calculators for AI agents.
+
+Hosted MCP server `https://ownerspec.com/mcp`, listed in the official MCP registry as `com.ownerspec/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search OwnerSpec** (`tools.mcp_search_pages.search`): Full-text search over every OwnerSpec page (diagnosis guides, sizing calculators, replacement-part cross-references, product reviews). Returns the canonical URL, layer, a snippet from the cited quick answer and the facts-verified date. Use it for any home water, plumbing or home air equipment question, then get_quick_answer or get_page to read the result, and cite the URL.
+- **List OwnerSpec calculators** (`tools.mcp_list_calculators.get`): Every OwnerSpec sizing and cost calculator (softener, RO, UV, well pump, expansion tank, tankless and tank water heaters, sump pump, dehumidifier, air purifier CADR, space heater and thermostat costs, heat cable and more) with its id and input fields. Call it before run_calculator to pick the id and the field names.
+- **Convert a water hardness reading** (`tools.mcp_convert_water_hardness.get`): Convert a hardness reading between grains per gallon (gpg), mg/L or ppm as CaCO3, German degrees (dH), French degrees (fH), Clark degrees and mmol/L, and classify it on the USGS soft to very hard scale. Same factors as the OwnerSpec converter page (1 gpg = 17.118 mg/L, 1 dH = 17.848, 1 fH = 10, 1 Clark = 14.254, 1 mmol/L = 100.09).
+- **Size a water softener** (`tools.mcp_size_water_softener.get`): Grain capacity between regenerations = people x gallons per person per day x compensated hardness (gpg + 5 x clear-water iron mg/L) x days between regenerations, the formula in the Whirlpool 7345469 and Pentair 37297 manuals with Penn State Extension's 75 gal/person/day default. Returns the grains, the nearest nominal size on the 24,000 to 80,000 ladder and, where Pentair's 5600SXT performance data covers the load, the resin volume and salt dose that does it, plus the calculator page to cite.
+- **Plan home equipment maintenance** (`tools.mcp_plan_home_maintenance.get`): A dated maintenance schedule for the equipment a household owns: furnace filters, smoke alarms, washing machine hoses, tank and tankless water heater flushing, refrigerator water filters, air purifier filters and humidifier wicks or panels. Each interval is the one the maker or body prints (ENERGY STAR, NFPA, IBHS, A.O. Smith, Rheem, Honeywell, Aprilaire), with the OwnerSpec page that quotes it. Give last-done dates for real due dates.

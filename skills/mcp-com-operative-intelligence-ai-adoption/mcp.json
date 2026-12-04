@@ -1,0 +1,496 @@
+{
+  "name": "com.operative-intelligence/ai-adoption",
+  "title": "OI AI Adoption",
+  "description": "Advice on bringing AI into work processes, with sourced effects, risks and rules for SI, HR, DE, AT",
+  "url": "https://operative-intelligence.com/ai-adoption",
+  "tools": [
+    {
+      "name": "get_readiness_questions",
+      "title": "Get readiness questions",
+      "description": "Returns the self-assessment questions on AI readiness in four areas (data, processes, people, compliance), each with its id, the reason it is asked and the allowed answer options. Answers are option ids, not free text.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "lang": {
+            "default": "en",
+            "description": "Language of the result: sl, en, de or hr. Texts not yet translated are returned in English and marked in the result.",
+            "type": "string",
+            "enum": [
+              "sl",
+              "en",
+              "de",
+              "hr"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.ai_adoption_get_readiness_questions.get"
+    },
+    {
+      "name": "estimate_ai_costs",
+      "title": "Estimate AI costs and payback",
+      "description": "Estimates the costs of introducing AI, shown separately as external costs (contractor, DPIA, legal review, AI literacy training), internal staff time, licences per month and operations per month (hosting, model usage, maintenance), and the payback period in three savings scenarios. Public data with source and retrieval date: Eurostat labour costs (for internal staff time only), published licence, hosting and model price lists, the ECB exchange rate, and savings effects from four published studies. Amounts without a reliable public source are inputs; when they are missing, the result lists them",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "country": {
+            "default": "SI",
+            "description": "ISO country code: SI, AT, DE or HR; otherwise the EU average",
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "process_hours_per_week": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Hours per week currently spent on the process"
+          },
+          "task_type": {
+            "description": "Type of work, to apply the effect measured in a published study",
+            "type": "string",
+            "enum": [
+              "customer_support",
+              "professional_writing",
+              "knowledge_work",
+              "software_development"
+            ]
+          },
+          "own_savings_share": {
+            "description": "Own estimate of the share of process time saved; replaces the study",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "external": {
+            "type": "object",
+            "properties": {
+              "hourly_rate_eur": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2000
+              },
+              "hours": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000
+              }
+            }
+          },
+          "compliance": {
+            "type": "object",
+            "properties": {
+              "dpia_eur": {
+                "type": "number",
+                "minimum": 0
+              },
+              "legal_review_eur": {
+                "type": "number",
+                "minimum": 0
+              },
+              "ai_literacy_training_eur": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "internal_hours": {
+            "type": "object",
+            "properties": {
+              "workshops": {
+                "type": "number",
+                "minimum": 0
+              },
+              "data_preparation": {
+                "type": "number",
+                "minimum": 0
+              },
+              "training": {
+                "type": "number",
+                "minimum": 0
+              },
+              "internal_it": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "internal_hourly_cost_eur": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "internal_it_hourly_cost_eur": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "licence": {
+            "type": "object",
+            "properties": {
+              "product": {
+                "type": "string",
+                "enum": [
+                  "claude_team_standard",
+                  "claude_team_premium",
+                  "microsoft_365_copilot_business",
+                  "google_workspace_business_standard",
+                  "chatgpt_business",
+                  "chatgpt_business_premium"
+                ]
+              },
+              "users": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "billing": {
+                "type": "string",
+                "enum": [
+                  "annual",
+                  "monthly"
+                ]
+              },
+              "own_price_eur_per_user_month": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "product",
+              "users"
+            ]
+          },
+          "hosting": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "string",
+                "enum": [
+                  "digitalocean_basic_2gb",
+                  "digitalocean_basic_4gb",
+                  "digitalocean_basic_8gb",
+                  "hetzner_regular_performance",
+                  "hetzner_general_purpose"
+                ]
+              },
+              "own_eur_per_month": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "model_usage": {
+            "type": "object",
+            "properties": {
+              "requests_per_day": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000
+              },
+              "tokens_in": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "tokens_out": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "standard",
+                  "advanced"
+                ]
+              },
+              "own_price_eur_per_mtok": {
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "output": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "input",
+                  "output"
+                ]
+              }
+            },
+            "required": [
+              "requests_per_day"
+            ]
+          },
+          "maintenance_eur_per_month": {
+            "type": "number",
+            "minimum": 0
+          },
+          "lang": {
+            "default": "en",
+            "description": "Language of the result: sl, en, de or hr. Texts not yet translated are returned in English and marked in the result.",
+            "type": "string",
+            "enum": [
+              "sl",
+              "en",
+              "de",
+              "hr"
+            ]
+          }
+        },
+        "required": [
+          "process_hours_per_week"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "process_hours_per_week": 0
+      },
+      "key": "tools.ai_adoption_estimate_ai_costs.get"
+    },
+    {
+      "name": "plan_ai_rollout",
+      "title": "Plan AI rollout",
+      "description": "Returns a phased rollout plan (discovery, pilot, rollout, operations) with tasks, roles in RACI form, risks and indicators for the chosen implementation pattern. When readiness answers are given, preparation tasks for areas at level 0 or 1 are added to the discovery phase.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "enum": [
+              "assistant_connector",
+              "workflow_automation",
+              "custom_application"
+            ],
+            "description": "Implementation pattern"
+          },
+          "answers": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "description": "Answers keyed by question id, each value an option id from get_readiness_questions"
+          },
+          "lang": {
+            "default": "en",
+            "description": "Language of the result: sl, en, de or hr. Texts not yet translated are returned in English and marked in the result.",
+            "type": "string",
+            "enum": [
+              "sl",
+              "en",
+              "de",
+              "hr"
+            ]
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "pattern": "assistant_connector"
+      },
+      "key": "tools.ai_adoption_plan_ai_rollout.get"
+    },
+    {
+      "name": "adoption_list_process_types",
+      "title": "List process types",
+      "description": "Returns the six process types of the knowledge base (data capture, communication, documents, planning, control, knowledge) with a definition and the ids of the adoption patterns of each type.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "lang": {
+            "default": "en",
+            "description": "Language of the result: sl, en, de or hr. Texts not yet translated are returned in English and marked in the result.",
+            "type": "string",
+            "enum": [
+              "sl",
+              "en",
+              "de",
+              "hr"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.ai_adoption_adoption_list_process_types.get"
+    },
+    {
+      "name": "adoption_get_pattern",
+      "title": "Get adoption pattern details",
+      "description": "Returns the user-facing recommendation for one pattern (workflow, sourced effects, needs, risks, a first step) and, in an internal part, the full pattern with every claim resolved to its sources (title, publisher, URL, date read, location) and evidence level, or marked as having no source. The internal part answers questions such as what the advice is based on.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "P01",
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P08",
+              "P09",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20",
+              "P21",
+              "P22",
+              "P23",
+              "P24",
+              "P25",
+              "P26",
+              "P27",
+              "P28"
+            ],
+            "description": "Pattern id, e.g. P01"
+          },
+          "sections": {
+            "description": "Sections of the internal part to return; when left out: approaches, prerequisites, effect, risks, compliance",
+            "maxItems": 11,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "activities",
+                "problem",
+                "fit",
+                "approaches",
+                "prerequisites",
+                "implementation",
+                "operation",
+                "effect",
+                "risks",
+                "typical_mistakes",
+                "compliance"
+              ]
+            }
+          },
+          "lang": {
+            "default": "en",
+            "description": "Language of the result: sl, en, de or hr. Texts not yet translated are returned in English and marked in the result.",
+            "type": "string",
+            "enum": [
+              "sl",
+              "en",
+              "de",
+              "hr"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "id": "P01"
+      },
+      "key": "tools.ai_adoption_adoption_get_pattern.get"
+    },
+    {
+      "name": "adoption_get_regulations",
+      "title": "Get regulations for a country and pattern",
+      "description": "Returns the EU and national provisions in the regulation register for the chosen country, optionally only those linked to one pattern, each with what it requires in plain words, the article, the date checked and a link to the official text.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "SI",
+              "AT",
+              "DE",
+              "HR"
+            ],
+            "description": "Country: SI, AT, DE or HR"
+          },
+          "pattern_id": {
+            "description": "Only provisions linked to this pattern",
+            "type": "string",
+            "enum": [
+              "P01",
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P08",
+              "P09",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20",
+              "P21",
+              "P22",
+              "P23",
+              "P24",
+              "P25",
+              "P26",
+              "P27",
+              "P28"
+            ]
+          },
+          "lang": {
+            "default": "en",
+            "description": "Language of the result: sl, en, de or hr. Texts not yet translated are returned in English and marked in the result.",
+            "type": "string",
+            "enum": [
+              "sl",
+              "en",
+              "de",
+              "hr"
+            ]
+          }
+        },
+        "required": [
+          "country"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "SI"
+      },
+      "key": "tools.ai_adoption_adoption_get_regulations.get"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "name": "ai.buhalteris/mcp",
+  "title": "Buhalteris.ai",
+  "description": "Lithuanian tax calculators, VMI/VIES VAT check, LB FX, deadlines, 7 compliance tools & guides.",
+  "url": "https://buhalteris.ai/mcp",
+  "tools": [
+    {
+      "name": "get_tax_rates",
+      "title": "Lithuanian tax rates and thresholds (mokesčių tarifai)",
+      "description": "The rates, thresholds and constants behind the buhalteris.ai calculators for 2026 or 2027: minimum monthly wage (MMA), average wage (VDU), tax-free amount (NPD), income tax (GPM) rates and brackets, Sodra contribution rates (VSD, PSD), contribution ceilings (lubos), business certificate amounts (verslo liudijimas) and small partnership (MB) profit tax and dividend rates. Use for \"koks GPM tarifas\", \"kokia MMA\", \"Sodros įmokų tarifai\", \"NPD dydis\". Money is in integer euro cents and rates in hundredths of a percent (permyriad): 1252 means 12.52 percent. `preliminary` lists the fields that still",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "enum": [
+              2026,
+              2027
+            ],
+            "description": "Tax year (metai): 2026 or 2027."
+          }
+        },
+        "required": [
+          "year"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "year": 2026
+      },
+      "key": "tools.mcp_get_tax_rates.get"
+    },
+    {
+      "name": "calculate_vat",
+      "title": "VAT calculator (PVM skaičiuoklė)",
+      "description": "Lithuanian VAT (PVM, pridėtinės vertės mokestis): add VAT to a net amount or take it out of a gross amount, at the 21, 12, 5 percent rates in force. Use for \"kiek PVM nuo sumos\", \"suma su PVM\", \"suma be PVM\". Row ids: be-pvm (amount without VAT), pvm (the VAT), su-pvm (amount with VAT).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "The amount to convert. In euros, at most 2 decimal places."
+          },
+          "rate": {
+            "type": "integer",
+            "enum": [
+              21,
+              12,
+              5
+            ],
+            "description": "VAT rate in percent (tarifas)."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "description": "\"add\": amount is without VAT, add it (pridėti). \"remove\": amount already includes VAT, take it out (išimti)."
+          },
+          "year": {
+            "type": "integer",
+            "enum": [
+              2026,
+              2027
+            ],
+            "description": "Tax year (metai): 2026 or 2027. Omit it to use the current year in Vilnius time, as the site's calculators do."
+          }
+        },
+        "required": [
+          "amount",
+          "rate",
+          "direction"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "amount": 0,
+        "rate": 21,
+        "direction": "add"
+      },
+      "key": "tools.mcp_calculate_vat.get"
+    },
+    {
+      "name": "calculate_salary",
+      "title": "Salary calculator (atlyginimo skaičiuoklė)",
+      "description": "Lithuanian employment salary (darbo užmokestis pagal darbo sutartį): start with gross (bruto, \"ant popieriaus\"), net take-home (į rankas), or the total monthly employer budget (darbo vietos kaina). Returns gross, net and employer cost with income tax (GPM), the tax-free amount (NPD), and employee and employer Sodra contributions (VSD, PSD). Use for \"kiek į rankas nuo bruto\", \"kiek kainuoja darbuotojas\", or \"kokią algą galiu mokėti pagal darbdavio biudžetą\". Not for payouts to a member of a small partnership (MB narys). Row ids: bruto (gross), npd (tax-free amount applied), gpm (income tax), pe",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Monthly gross salary, net pay, or total employer budget, according to `direction`. In euros, at most 2 decimal places."
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "gross",
+              "net",
+              "employer_cost"
+            ],
+            "description": "\"gross\": gross salary (bruto). \"net\": net take-home pay (į rankas). \"employer_cost\": total employer budget including employer contributions (darbo vietos kaina)."
+          },
+          "contract": {
+            "type": "string",
+            "enum": [
+              "open_ended",
+              "fixed_term"
+            ],
+            "description": "Employment contract type: open_ended (neterminuota) or fixed_term (terminuota). It changes the employer's unemployment insurance rate. Omitted: open_ended."
+          },
+          "additional_pension": {
+            "type": "boolean",
+            "description": "true when the employee pays the additional pension accumulation contribution (papildomas pensijų kaupimas). Omitted: false."
+          },
+          "minimum_floor_waived": {
+            "type": "boolean",
+            "description": "true when the minimum-contribution floor (Sodros įmokų „grindys“) does not apply this month. The site lists the cases: another job, a pension, age under 24, 0–55 percent work capacity, or a maternity, paternity or childcare benefit. It matters only below the minimum monthly wage (MMA). Omitted: false."
+          },
+          "year": {
+            "type": "integer",
+            "enum": [
+              2026,
+              2027
+            ],
+            "description": "Tax year (metai): 2026 or 2027. Omit it to use the current year in Vilnius time, as the site's calculators do."
+          }
+        },
+        "required": [
+          "amount",
+          "direction"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "amount": 0,
+        "direction": "gross"
+      },
+      "key": "tools.mcp_calculate_salary.get"
+    },
+    {
+      "name": "calculate_individual_activity_tax",
+      "title": "Individual activity tax calculator (individualios veiklos mokesčiai)",
+      "description": "Annual taxes of a self-employed person in Lithuania working under an individual activity certificate (individuali veikla pagal pažymą, IV): income tax (GPM) with its credit, and Sodra contributions (VSD, PSD). Use for \"kiek mokesčių nuo individualios veiklos pajamų\", \"IV mokesčiai\", \"GPM, VSD ir PSD nuo pajamų\". Row ids: pelnas (profit), gpm-baze (income tax base), kreditas (income tax credit), gpm (income tax), sodros-baze (contribution base), vsd (social insurance), psd-nuo-pajamu (health insurance on income), psd-minimumas (monthly health insurance minimum), psd (health insurance payable), ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "income": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Income from the activity for the year (pajamos). In euros, at most 2 decimal places."
+          },
+          "expense_method": {
+            "type": "string",
+            "enum": [
+              "actual",
+              "flat_30"
+            ],
+            "description": "\"actual\": deduct the expenses given in `expenses` (faktinės išlaidos). \"flat_30\": deduct a flat 30 percent of income instead (30 % išlaidų). Omitted: actual."
+          },
+          "expenses": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Deductible expenses for the year (leidžiami atskaitymai), without VSD and PSD: the calculator subtracts those itself. Only with expense_method \"actual\"; must not exceed income. Omitted: 0. In euros, at most 2 decimal places."
+          },
+          "months": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Months of activity in the year (veiklos mėnesiai per metus); the monthly health insurance minimum is counted for each. Omitted: 12."
+          },
+          "additional_pension": {
+            "type": "boolean",
+            "description": "true when the person pays the additional pension accumulation contribution (papildomas pensijų kaupimas). Omitted: false."
+          },
+          "health_insured_elsewhere": {
+            "type": "boolean",
+            "description": "true when a job or the state already covers health insurance (PSD jau dengia darbas arba valstybė): the monthly PSD minimum is then not counted, PSD on income still is. Omitted: false."
+          },
+          "year": {
+            "type": "integer",
+            "enum": [
+              2026,
+              2027
+            ],
+            "description": "Tax year (metai): 2026 or 2027. Omit it to use the current year in Vilnius time, as the site's calculators do."
+          }
+        },
+        "required": [
+          "income"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "income": 0
+      },
+      "key": "tools.mcp_calculate_individual_activit.get"
+    },
+    {
+      "name": "get_tax_deadlines",
+      "title": "Tax deadlines and payment codes (mokesčių kalendorius)",
+      "description": "Find 2026–2027 Lithuanian filing and payment deadlines for MB, IV or a business certificate (VL), including effective workday dates, statutory dates, VMI/Sodra payment codes and a subscription-ready ICS feed. Read each action and note for conditions and exceptions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "business_form": {
+            "type": "string",
+            "enum": [
+              "mb",
+              "iv",
+              "vl"
+            ],
+            "description": "\"mb\" (mažoji bendrija), \"iv\" (individuali veikla), or \"vl\" (verslo liudijimas)."
+          },
+          "vat_payer": {
+            "type": "boolean",
+            "description": "Include ordinary VAT obligations for MB or IV. Defaults to false; not used for VL."
+          },
+          "has_employees": {
+            "type": "boolean",
+            "description": "Include payroll obligations for MB or IV. Defaults to false; not used for VL."
+          },
+          "year": {
+            "type": "integer",
+            "enum": [
+              2026,
+              2027
+            ],
+            "description": "Filter by the year of the actual due date. Omit for both supported years."
+          },
+          "month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Filter by the month of the actual due date, after any holiday shift. Omit for all months."
+          }
+        },
+        "required": [
+          "business_form"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "business_form": "mb"
+      },
+      "key": "tools.mcp_get_tax_deadlines.get"
+    },
+    {
+      "name": "audit_invoice_requisites",
+      "title": "Audit Lithuanian invoice requisites (sąskaitos faktūros patikra)",
+      "description": "Audit plain invoice text against mandatory Lithuanian accounting and VAT invoice requisites (PVMĮ 80 str., Finansinės apskaitos įstatymo 7 str., Nutarimas Nr. 780): series/number, issue date, seller/buyer details, VAT codes or reverse-charge wording, line items, VAT rate/amount, and payable total. Deterministic text check; personal codes, LT IBAN, emails and phones are redacted.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_text": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Plain newline-separated invoice text (Lithuanian or English labels, e.g. series/number, issue date, seller/buyer lines, item lines, VAT, total). Max 8000 chars."
+          },
+          "invoice_type": {
+            "type": "string",
+            "enum": [
+              "pvm",
+              "ne_pvm",
+              "es_atvirkstinis"
+            ],
+            "description": "Invoice type: \"pvm\" (Lithuanian VAT invoice, default), \"ne_pvm\" (non-VAT payer invoice), or \"es_atvirkstinis\" (EU B2B reverse charge)."
+          }
+        },
+        "required": [
+          "invoice_text"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "invoice_text": "coffee"
+      },
+      "key": "tools.mcp_audit_invoice_requisites.get"
+    }
+  ]
+}

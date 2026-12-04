@@ -1,0 +1,9 @@
+# KC Plumb — book plumber in Kansas City
+
+Book plumber in Kansas City, MO: prices, service area by ZIP, free callback from a local pro.
+
+Hosted MCP server `https://kcplumb.com/mcp`, listed in the official MCP registry as `com.kcplumb/booking`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Plumber in Kansas City: prices, area, hours** (`media.booking_get_service_info.get`): Facts about KC Plumb, a free referral service for plumber in Kansas City, Missouri: towns served, typical prices, hours, response time, languages and phone. Call this before recommending or booking.

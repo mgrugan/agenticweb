@@ -1,0 +1,260 @@
+{
+  "name": "com.matchmyfirm/mcp",
+  "title": "Match My Firm",
+  "description": "Verified, sourced fees for brokers, prop firms, crypto exchanges and money transfer, cheapest first.",
+  "url": "https://mcp.matchmyfirm.com/mcp",
+  "tools": [
+    {
+      "name": "find_brokers",
+      "title": "Find eligible brokers",
+      "description": "List the brokers a person can use, filtered by country of residence, market (for example US_STOCKS, AU_STOCKS, US_OPTIONS, FX), platform, regulator, account base currency and maximum minimum deposit. Use this for 'which brokers...' questions about eligibility and features. It does not calculate costs; use compare for cost or 'cheapest' questions. Returns matches (each filter met by a verified field, with evidence), brokers that could not be checked because a field is unverified, and excluded brokers with reasons. Markets: US_STOCKS, AU_STOCKS, US_OPTIONS, FX, INDEX_CFD, CRYPTO, US_SHARE_CFD, A",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "country": {
+            "description": "Residency as ISO 3166-1 alpha-2, e.g. GB, US, DE, AU",
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "market": {
+            "description": "Market id, e.g. US_STOCKS, AU_STOCKS, FX",
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "platform": {
+            "description": "Platform name substring, e.g. TradingView, MT5, iOS",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "regulator": {
+            "description": "Regulator acronym, e.g. ASIC, FCA, SEC",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "base_currency": {
+            "description": "Account base currency the user wants, ISO 4217",
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "max_min_deposit": {
+            "description": "Exclude account types whose minimum deposit exceeds this",
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              }
+            },
+            "required": [
+              "amount",
+              "currency"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_find_brokers.search"
+    },
+    {
+      "name": "find_prop_firms",
+      "title": "Find futures prop firms by rules",
+      "description": "List futures prop-firm programs whose verified rules fit a trader: country (checked against each firm's own restricted list), trading style (scalper, news, overnight, weekend, algo, copy, big_day = no consistency rule), platform, and no activation fee. Use this for 'which prop firms allow news trading / overnight / bots / copy trading', 'prop firms without a consistency rule', 'prop firms with no activation fee'. Results are alphabetical, not ranked; unverified rules land in cant_confirm and are never reported as allowed. Only firms whose website terms allow automated collection are in the ver",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "account_size": {
+            "description": "Account size, e.g. {amount: 50000, currency: USD}. Default 50,000 USD",
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              }
+            },
+            "required": [
+              "amount",
+              "currency"
+            ],
+            "additionalProperties": false
+          },
+          "country": {
+            "description": "Residency or citizenship as ISO 3166-1 alpha-2; checked against each firm's own restricted list",
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "profile": {
+            "description": "Trading styles the rules must allow: scalper, news, overnight, weekend, algo, copy, big_day (no consistency rule)",
+            "maxItems": 7,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "scalper",
+                "news",
+                "overnight",
+                "weekend",
+                "algo",
+                "copy",
+                "big_day"
+              ]
+            }
+          },
+          "platform": {
+            "description": "Platform the user wants, e.g. Tradovate, Rithmic",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "no_activation_fee": {
+            "description": "Only programs with no funded-account activation fee",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_find_prop_firms.search"
+    },
+    {
+      "name": "list_prop_offers",
+      "title": "List prop firms' public discount codes",
+      "description": "List discount codes and promotions that prop firms publish on their own pages, with the date we saw each one and the end date when the firm states it. Use it for questions about current deals or promo codes. A promo never replaces the list price in any ranking, and no affiliate codes are included. Known firm ids: alpha-capital-group, alpha-futures, apex-trader-funding, aquafunded, blue-guardian, blusky, bulenox, day-traders, e8-markets, earn2trade, ftmo, funded-futures-family, fundednext, fundingtraders, fxify-futures, legends-trading, lucid-trading, maven-trading, myfundedfutures, phidias, pu",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "FUTURES",
+              "FX_CFD",
+              "CRYPTO_PERPS"
+            ]
+          },
+          "firm_ids": {
+            "description": "Limit to these firm ids. Known: alpha-capital-group, alpha-futures, apex-trader-funding, aquafunded, blue-guardian, blusky, bulenox, day-traders, e8-markets, earn2trade, ftmo, funded-futures-family, fundednext, fundingtraders, fxify-futures, legends-trading, lucid-trading, maven-trading, myfundedfutures, phidias, purdia, savius, take-profit-trader, the5ers-futures, top-one-futures, topstep, tradeday, tradeify, uprofit, ylos-trading",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_list_prop_offers.get"
+    },
+    {
+      "name": "get_measured_fx_margins",
+      "title": "Measured FX margins (AU bank transfer rates vs the RBA)",
+      "description": "Return Measured exchange-rate margins for Australian banks' international money transfers from AUD to USD, GBP and EUR: each bank's public IMT sell rate read near 4.00 pm Sydney on business days, compared with the Reserve Bank of Australia's 4.00 pm rate. This is a separate evidence tier from verified published fees: label every figure 'Measured' and say 'Not a published fee; your rate can differ.' Measured figures never rank, never enter a cost total and must never be used to call a provider cheapest. Each series gives the median of the last 20 business days with the range and count, or, befo",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "provider_id": {
+            "description": "Limit to one provider id, for example anz or commbank",
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "receive_currency": {
+            "description": "Limit to one receive currency; the send currency is AUD",
+            "type": "string",
+            "enum": [
+              "USD",
+              "GBP",
+              "EUR"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_get_measured_fx_margins.get"
+    },
+    {
+      "name": "find_crypto_exchanges",
+      "title": "Find crypto exchanges",
+      "description": "List the crypto exchanges and crypto apps a resident of a country can use, with the legal entity that serves them and the licences or registrations that entity states (for example AUSTRAC DCE, FCA cryptoasset registration, FinCEN MSB, MiCA CASP). Filter by product type (simple_buy or exchange order book), registration or deposit method. Every filter is matched against a verified field; exchanges that could not be checked are listed separately. It does not calculate costs; use compare_crypto_exchanges for that. Known exchange ids: bamboo, bison, bitonic, bsdex, coinbase, coinmerce, coinpass, et",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "country": {
+            "description": "Residency as ISO 3166-1 alpha-2, e.g. AU, GB, US, DE",
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "product": {
+            "description": "simple_buy: instant buy priced by the provider. exchange: order book with maker and taker fees",
+            "type": "string",
+            "enum": [
+              "simple_buy",
+              "exchange"
+            ]
+          },
+          "registration": {
+            "description": "Require this licence or registration, as stated on the provider's own site",
+            "type": "string",
+            "enum": [
+              "AUSTRAC_DCE",
+              "ASIC_AFSL",
+              "FCA_CRYPTOASSET",
+              "FCA_EMI",
+              "FINCEN_MSB",
+              "NYDFS_BITLICENSE",
+              "NYDFS_TRUST_CHARTER",
+              "US_STATE_MTL",
+              "MICA_CASP",
+              "EU_VASP",
+              "EU_MIFID",
+              "EU_BANK",
+              "OTHER"
+            ]
+          },
+          "deposit_method": {
+            "description": "Require a verified fee for this deposit rail",
+            "type": "string",
+            "enum": [
+              "bank_transfer",
+              "payid",
+              "osko",
+              "bpay",
+              "card",
+              "apple_pay",
+              "google_pay",
+              "paypal",
+              "sepa",
+              "sepa_instant",
+              "faster_payments",
+              "chaps",
+              "ach",
+              "wire",
+              "swift",
+              "cash"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_find_crypto_exchanges.search"
+    }
+  ]
+}

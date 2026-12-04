@@ -1,0 +1,148 @@
+{
+  "name": "com.eancheck/barcode-tools",
+  "title": "EAN Check barcode and shipping tools",
+  "description": "GS1 barcodes, check digits, freight class, CBM, Julian dates and shelf life, worked out from input.",
+  "url": "https://eancheck.com/api/mcp",
+  "tools": [
+    {
+      "name": "julian_date",
+      "title": "julian_date",
+      "description": "Convert a day-number date code (a \"Julian date\" on packaging: DDD, YDDD, YYDDD, CYYDDD or YYYYDDD) or an astronomical Julian Date (JD, MJD) to a calendar date, or a calendar date to every code form. Give `code` or `date`, not both. Dates from 1583-01-01 to 9999-12-31. A code that is not a date gets an error and a hint, not a guess. An answer for a code with a year in it says how old the date is, counted from `today`; for a three-digit code, the day this year once it has come.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "One code as printed: 3 digits (day of year, as on egg cartons), 4 (last digit of year + day), 5 (two-digit year + day), 6 (JD Edwards CYYDDD) or 7 (four-digit year + day). A separator between year and day is allowed (25-319, 2025-319, 2025.319). Letters around one group of digits are left out (\"LOT 25319 B2\" reads 25319); two groups of digits (\"042 155\") are refused as two codes. For an astronomy number send the decimals (2460994.5) or put JD or MJD in front (MJD 61360). One code per call."
+          },
+          "date": {
+            "type": "string",
+            "description": "A Gregorian calendar date as YYYY-MM-DD, from 1583-01-01 to 9999-12-31, to get its day number and codes."
+          },
+          "today": {
+            "type": "string",
+            "description": "Optional, YYYY-MM-DD, from 1583-01-01 to 9999-12-31 (default: today in UTC). The date a one-digit or two-digit year is read against, and the date the age of the result is counted from. A two-digit year is read as a year from today minus 89 years to today plus 10, moved to stay inside 1583 to 9999; a one-digit year as the latest year ending in that digit, not after this year. Set it to the date the item was handled when the code is old."
+          }
+        },
+        "additionalProperties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.barcode_tools_julian_date.get"
+    },
+    {
+      "name": "shelf_life_calculator",
+      "title": "shelf_life_calculator",
+      "description": "Work out an expiry date, a production date or a shelf life from the other two, and how much of the shelf life is left on a check date. Send two of `production`, `shelf_life` and `expiry`, or only `expiry` for the days left. Months and years are calendar months: a day that does not exist in the new month becomes its last day (31 January + 1 month = 28 February), and the answer says so. Dates are read as packs print them, GS1 dates included. An expiry given as month and year is the last day of the month, a production date given as month and year the first day (a GS1 date with day 00 stays the la",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "production": {
+            "type": "string",
+            "description": "The production date: 2026-03-15, 15 Mar 2026, 15.03.2026, 03/15/2026 (see `date_order`) or a GS1 date such as (11)260315. Month and year only (MFG 03/2026) means the first day of the month; a GS1 date with day 00 stays the last day, as GS1 defines it."
+          },
+          "shelf_life": {
+            "type": "string",
+            "description": "The shelf life with a unit: 540 days, 12 weeks, 18 months, 2 years, or 2 years 6 months. Whole numbers only; 1,000 and 1 000 are read as one thousand."
+          },
+          "expiry": {
+            "type": "string",
+            "description": "The expiry or best-before date as printed: 2027-09-15, EXP 11/2027 (month and year mean the last day of the month), BBE 30.11.2027, or a GS1 date such as (17)271100 (day 00 means the last day of the month). Sent alone, it gives the days left."
+          },
+          "find": {
+            "type": "string",
+            "enum": [
+              "expiry",
+              "production",
+              "shelf_life"
+            ],
+            "description": "Optional: what to work out. Default: the one of the three that is not sent. Do not send the value of the field being found."
+          },
+          "check_date": {
+            "type": "string",
+            "description": "Optional, the date to count the days left from, as YYYY-MM-DD (default: today in UTC), such as the day the goods arrive."
+          },
+          "minimum": {
+            "type": "string",
+            "description": "Optional minimum life left: a share (2/3, 1/2, 70%) or a time (105 days, 3 months)."
+          },
+          "date_type": {
+            "type": "string",
+            "enum": [
+              "15",
+              "16",
+              "17"
+            ],
+            "description": "Optional GS1 AI for the printed forms: 17 expiry or use-by (default), 15 best before, 16 sell by."
+          },
+          "includes_production_day": {
+            "type": "boolean",
+            "description": "Optional, default false. True when the shelf life counts the production day as day 1, so the expiry is one day earlier."
+          },
+          "date_order": {
+            "type": "string",
+            "enum": [
+              "dmy",
+              "mdy"
+            ],
+            "description": "Optional, how to read a date with slashes such as 05/06/2026: dmy (5 June, default) or mdy (May 6). Dates with dots are always day first. Send YYYY-MM-DD to avoid the question."
+          }
+        },
+        "additionalProperties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.barcode_tools_shelf_life_calculator.get"
+    },
+    {
+      "name": "barcode_size",
+      "title": "barcode_size",
+      "description": "Give the printed size of a barcode type at a GS1 magnification (retail and carton types) or an X-dimension, with the GS1 allowed range.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "upc-a",
+              "ean-13",
+              "ean-8",
+              "itf-14",
+              "code-128",
+              "code-39",
+              "code-93",
+              "interleaved-2-of-5",
+              "codabar",
+              "msi",
+              "pharmacode",
+              "data-matrix",
+              "pdf417",
+              "aztec"
+            ],
+            "description": "Barcode type"
+          },
+          "magnification": {
+            "type": "number",
+            "description": "GS1 types: size in percent"
+          },
+          "x_mm": {
+            "type": "number",
+            "description": "Other types: narrowest bar width in mm"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": {}
+      },
+      "verified": true,
+      "testedWith": {
+        "type": "upc-a"
+      },
+      "key": "tools.barcode_tools_barcode_size.get"
+    }
+  ]
+}

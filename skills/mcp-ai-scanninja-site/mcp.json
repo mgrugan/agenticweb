@@ -1,0 +1,99 @@
+{
+  "name": "ai.scanninja/site",
+  "title": "Scan Ninja",
+  "description": "Search and read Scan Ninja's public pages, services, blog and pricing. Read-only.",
+  "url": "https://scanninja.ai/mcp",
+  "tools": [
+    {
+      "name": "search_site",
+      "title": "Search scanninja.ai",
+      "description": "Search Scan Ninja's public pages, service catalog and blog posts by keyword and return ranked matches with titles, URLs and summaries. Use this first when you do not know which page answers a question; then call get_page with a result's path for the full text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Keywords to search for, for example \"SPRS score\" or \"SOC 2 Type II evidence\"."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "page",
+              "service",
+              "post"
+            ],
+            "description": "Restrict results to product pages, services or blog posts. Omit to search everything."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 8,
+            "description": "Maximum number of results to return."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.site_search_site.search"
+    },
+    {
+      "name": "get_site_info",
+      "title": "Get structured facts",
+      "description": "Return structured facts about Scan Ninja for one topic. \"services\": the service catalog (optional category). \"service\": one service's overview, features and use cases (requires id). \"blog_posts\": published guides, newest first (optional category and limit). \"pricing\": the pricing model and programs; Scan Ninja does not publish dollar amounts, so every price is \"custom_quote\". \"contact\": how a person books a demo, signs up or reaches the team. Read-only; it submits nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "services",
+              "service",
+              "blog_posts",
+              "pricing",
+              "contact"
+            ],
+            "description": "Which facts to return."
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Service id, required for topic \"service\", for example \"vulnerability-scanning\"."
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Filter for topics \"services\" (one of: detection, protection, assessment, management, compliance, response) and \"blog_posts\" (for example \"Threat Response\")."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum number of posts for topic \"blog_posts\"."
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "services",
+        "limit": 3
+      },
+      "key": "search.site_get_site_info.get"
+    }
+  ]
+}

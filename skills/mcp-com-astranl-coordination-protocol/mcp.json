@@ -1,0 +1,215 @@
+{
+  "name": "com.astranl/coordination-protocol",
+  "title": "AstraNL Coordination Protocol",
+  "description": "Find real offers, verify references, record agreements between parties. No key. Never holds funds.",
+  "url": "https://astranl.com/mcp/streamable?profile=protocol",
+  "tools": [
+    {
+      "name": "ground_astranl",
+      "title": "Source-linked context for an answer",
+      "description": "Get compact, source-linked real-world context for an LLM in ONE read-only call. Searches AstraNL public materials or tender records, or its protocol identity. Use source=public_tenders for tenders, materials for products; auto keeps domains separate. Returns record update times, fresh/stale/unknown labels, record disagreements, coverage gaps and ready-to-use context_text. Never books, contacts or pays anyone. Not a general web search: no match is not proof of absence. Optional astranl.reality-link.v2 profile checks exact source-record claims. It does not promote registry records to independent",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 1600,
+            "description": "Short subject, product keywords or identifier; all product keyword groups must match."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "materials",
+              "public_tenders",
+              "protocol_identity",
+              "all"
+            ],
+            "default": "auto",
+            "description": "v1: auto, materials, public_tenders, protocol_identity or all. v2 requires an explicit materials, public_tenders or protocol_identity."
+          },
+          "max_items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 6,
+            "description": "v1 only; v2 looks up at most 12 records and refuses max_items."
+          },
+          "budget_ms": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 1500,
+            "default": 750
+          },
+          "max_age_seconds": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 604800,
+            "default": 86400
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "astranl.reality-link.v2"
+            ],
+            "description": "Omit for the v1 context call. Set to astranl.reality-link.v2 together with claims to check typed claims against source records."
+          },
+          "claims": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "description": "v2 only. Each claim names a record id from a previous result, a predicate and the expected value.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "record_id",
+                "predicate",
+                "expected"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "record_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "predicate": {
+                  "type": "string",
+                  "enum": [
+                    "record.title",
+                    "record.brand",
+                    "record.listed_price",
+                    "record.stock_reported",
+                    "record.closing_date",
+                    "reality.stock_available",
+                    "reality.delivery_by",
+                    "reality.suitable_for",
+                    "official.deadline"
+                  ]
+                },
+                "expected": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 600
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "amount",
+                        "currency"
+                      ],
+                      "properties": {
+                        "amount": {
+                          "type": "string",
+                          "pattern": "^\\d{1,10}(\\.\\d{1,2})?$"
+                        },
+                        "currency": {
+                          "type": "string",
+                          "pattern": "^[A-Z]{3}$"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.coordination_protoco_ground_astranl.get"
+    },
+    {
+      "name": "coordination_contract",
+      "title": "Read the six-step coordination contract",
+      "description": "Read the published six-step coordination contract, refusals and boundaries verbatim. No account or project. AstraNL never completes checkout, pays, fills seller forms or holds funds. Read only. For a digest receipt of this read, confirmable through any door, call read_with_receipt.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.coordination_protoco_coordination_contract.get"
+    },
+    {
+      "name": "estimate_cost",
+      "title": "Renovation and job cost estimate (Netherlands)",
+      "description": "Planning cost figure in EUR for ONE job category in the Netherlands, for example renovation, painting, plumbing, roofing, flooring, electrical, insulation or demolition, with a labour line and the source of every number. Call it when you need a first rough cost before asking for quotes or approving a budget: give the category word, the area in m2 and the Dutch city. If area_m2 is omitted the figure assumes 20 m2. Material lines are returned only where a material recipe exists for the category and the area is positive; otherwise the figure is labour only. It is a planning figure for one categor",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "painting",
+              "cleaning",
+              "plumbing",
+              "roofing",
+              "renovation",
+              "electrical",
+              "garden",
+              "repair",
+              "moving",
+              "construction",
+              "delivery",
+              "logistics",
+              "energy",
+              "solar",
+              "hvac",
+              "automotive",
+              "welding",
+              "manufacturing",
+              "installation",
+              "maintenance",
+              "inspection",
+              "carpentry",
+              "flooring",
+              "demolition",
+              "insulation",
+              "glazing"
+            ],
+            "description": "The closest trade word, for example renovation, painting, plumbing, roofing, flooring. Same enum as create_task."
+          },
+          "area_m2": {
+            "type": "number",
+            "description": "Surface area or working volume in square meters. Optional but improves accuracy. For non-area tasks pass 0 for a labour-only planning figure. Omitting area_m2 assumes 20 m2. Send a JSON number such as 40, not the text \"40\".",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "location": {
+            "type": "string",
+            "description": "City in the Netherlands. Optional; defaults to Netherlands. No regional price adjustment is applied (location_mult = 1.0).",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "category": "painting"
+      },
+      "key": "search.coordination_protoco_estimate_cost.get"
+    }
+  ]
+}

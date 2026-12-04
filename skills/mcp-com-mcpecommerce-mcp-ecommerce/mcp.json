@@ -1,0 +1,221 @@
+{
+  "name": "com.mcpecommerce/mcp-ecommerce",
+  "title": "MCP Ecommerce",
+  "description": "Directory and matchmaker of MCP servers for e-commerce, with guides and a glossary. Read-only.",
+  "url": "https://mcpecommerce.com/mcp",
+  "tools": [
+    {
+      "name": "list_platforms",
+      "title": "List e-commerce platforms",
+      "description": "List the e-commerce platforms covered (Shopify, WooCommerce, BigCommerce, Magento 2, Magento 1, PrestaShop, Shopware, Wix, Squarespace, custom) with their MCP support status and how many MCP options each has.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_ecommerce_list_platforms.get"
+    },
+    {
+      "name": "get_platform",
+      "title": "Get MCP support for a platform",
+      "description": "Full detail for one e-commerce platform: MCP status, summary, every known MCP option (official and community) with access level and caution, where to start, and FAQ.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "shopify",
+              "woocommerce",
+              "bigcommerce",
+              "magento-2",
+              "magento-1",
+              "prestashop",
+              "shopware",
+              "wix",
+              "squarespace",
+              "custom"
+            ],
+            "description": "Platform slug, for example shopify, woocommerce, magento-2 or custom. Get the list from list_platforms."
+          }
+        },
+        "required": [
+          "platform"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "platform": "shopify"
+      },
+      "key": "shopping.mcp_ecommerce_get_platform.get"
+    },
+    {
+      "name": "list_servers",
+      "title": "List MCP servers for e-commerce",
+      "description": "Browse the directory of MCP servers relevant to online stores and agencies. Filter by category, access level, vendor-published only, or a free-text query. Returns summaries; use get_server for depth.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "category": {
+            "description": "Limit to one directory category, for example Advertising, Analytics, Email and CRM, Payments, Support and reviews, SEO or Agency operations.",
+            "type": "string",
+            "enum": [
+              "Store platform",
+              "Advertising",
+              "Analytics",
+              "Email and CRM",
+              "Support and reviews",
+              "Payments",
+              "Shipping and inventory",
+              "Marketplaces",
+              "SEO",
+              "Creative and content",
+              "Automation",
+              "Agency operations"
+            ]
+          },
+          "access": {
+            "description": "Limit to servers with this access level. Read-only is the safest starting point.",
+            "type": "string",
+            "enum": [
+              "Read-only",
+              "Read and write",
+              "Varies by tool"
+            ]
+          },
+          "official_only": {
+            "description": "When true, return only servers published by the vendor itself and skip community projects.",
+            "type": "boolean"
+          },
+          "query": {
+            "description": "Free text matched against server name, vendor, summary and category, for example 'google ads' or 'helpdesk'.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum number of servers to return, 1 to 60. Defaults to 60.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.mcp_ecommerce_list_servers.get"
+    },
+    {
+      "name": "match_servers",
+      "title": "Match MCP servers to a store",
+      "description": "The site's matchmaker. Given an e-commerce platform and optional goals, return the MCP servers that fit (official first, read-only first), with honest gaps where nothing exists yet.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "shopify",
+              "woocommerce",
+              "bigcommerce",
+              "magento-2",
+              "magento-1",
+              "prestashop",
+              "shopware",
+              "wix",
+              "squarespace",
+              "custom"
+            ],
+            "description": "The store's platform: shopify, woocommerce, bigcommerce, magento-2, magento-1, prestashop, shopware, wix, squarespace or custom."
+          },
+          "goals": {
+            "description": "What the user wants to do. Any of: store (Ask about my store data), ads (Analyze ad performance), analytics (Web analytics), email (Email, SMS and CRM), payments (Payments and finance), build (Build or customize the store), shoppers (Let AI shoppers find and buy), automate (Automate workflows), support (Customer support), seo (SEO and content), ship (Shipping and marketplaces). Omit to match every goal.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "store",
+                "ads",
+                "analytics",
+                "email",
+                "payments",
+                "build",
+                "shoppers",
+                "automate",
+                "support",
+                "seo",
+                "ship"
+              ]
+            }
+          }
+        },
+        "required": [
+          "platform"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "platform": "shopify"
+      },
+      "key": "shopping.mcp_ecommerce_match_servers.get"
+    },
+    {
+      "name": "search_guides",
+      "title": "Search guides",
+      "description": "Search the site's plain-English guides on MCP for e-commerce (connecting Claude or ChatGPT to Shopify, Google Ads, Meta Ads, GA4, security, agencies, agentic commerce). Returns each guide's short answer; use get_guide for the full text.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the user is trying to do or learn, in plain words, for example 'connect claude to google ads'."
+          },
+          "limit": {
+            "description": "Maximum number of guides to return, 1 to 20. Defaults to 8.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.mcp_ecommerce_search_guides.search"
+    },
+    {
+      "name": "lookup_term",
+      "title": "Look up a term",
+      "description": "Plain-English definitions of MCP, e-commerce, advertising, analytics and tracking terms (MCP server, OAuth, prompt injection, POAS, ROAS, CAPI, GA4, SKU, LTV and about 160 more).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "description": "The term or phrase to define, for example POAS, server-side tracking or prompt injection."
+          }
+        },
+        "required": [
+          "term"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "term": "coffee"
+      },
+      "key": "shopping.mcp_ecommerce_lookup_term.search"
+    }
+  ]
+}

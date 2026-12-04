@@ -1,0 +1,86 @@
+{
+  "name": "com.portalrunner/portalrunner-mcp",
+  "title": "PortalRunner — QuickBooks to Coupa AP Autopilot",
+  "description": "QBO-to-Coupa AP portal invoice autopilot, silent-rejection radar, and Ed25519 receipt verifier.",
+  "url": "https://portalrunner.com/mcp",
+  "tools": [
+    {
+      "name": "list_invoice_jobs",
+      "title": "List Invoice Jobs",
+      "description": "Lists SAMPLE PortalRunner invoice jobs from a fictional demo company (status, Procore commitment, totals, portal id). Customer accounts are never exposed over this public server; this tool shows what job data looks like.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "staged_draft",
+              "penny_verified",
+              "submitted",
+              "halted_drift",
+              "halted_after_send"
+            ],
+            "description": "Optional status filter (e.g. staged_draft, halted_drift, queued)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.portalrunner_mcp_list_invoice_jobs.get"
+    },
+    {
+      "name": "check_flagged_jobs",
+      "title": "Check Flagged Sample Jobs",
+      "description": "Returns the SAMPLE invoice jobs that the pre-submit penny check stopped, with the reason. Fictional demo data only; it does not read customer accounts or poll any portal.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.portalrunner_mcp_check_flagged_jobs.get"
+    },
+    {
+      "name": "simulate_coupa_po_flip",
+      "title": "Simulate the Penny Check (Sample)",
+      "description": "Simulates the pre-submit penny check on a fictional sample invoice. Nothing is sent to any portal and no QuickBooks data is used. Pass inject_drift_cents (e.g. 1) to see the check stop; otherwise it returns a sample receipt signed with a throwaway key (not trusted).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "inject_drift_cents": {
+            "type": "integer",
+            "description": "Optional tax/rounding drift in cents to inject (e.g. 1 for +$0.01 Halt-on-Drift check). Defaults to 0 (penny-exact pass).",
+            "default": 0
+          },
+          "invoice_number": {
+            "type": "string",
+            "description": "Optional sample invoice number (default: INV-1084)."
+          },
+          "buyer_name": {
+            "type": "string",
+            "description": "Optional buyer name (default: a fictional sample buyer)."
+          },
+          "po_number": {
+            "type": "string",
+            "description": "Optional PO number (default: PO-100912)."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "autopilot",
+              "draft_first"
+            ],
+            "description": "Simulated mode: autopilot (would submit) or draft_first (would save a draft). Default: autopilot."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.portalrunner_mcp_simulate_coupa_po_flip.get"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Broombook: cleaning business calculators
+
+Free cleaning business calculators: house cleaning prices, state minimums, commercial bids, profit
+
+Hosted MCP server `https://broombook.com/mcp`, listed in the official MCP registry as `com.broombook/free-tools`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **House cleaning price calculator** (`tools.free_tools_price_house_cleaning.get`): What a cleaning business should charge for a standard recurring house cleaning, from the home size and the cleaner pay. Returns the recommended flat price per visit, the time it takes and the cost breakdown (labor, supplies, overhead, profit). Use when a cleaner or cleaning business owner asks how much to charge to clean a house. Defaults are typical US numbers; pass a state for that state’s minimum price.
+- **Minimum cleaning price by state** (`tools.free_tools_minimum_cleaning_price_by_st.get`): The least a US cleaning business can charge per cleaner-hour and for a standard 3 bedroom, 2 bathroom clean without losing money, from the median cleaner wage in that state (Bureau of Labor Statistics) plus payroll costs, supplies, overhead and profit. Leave the state out for the national figures.
+- **Commercial cleaning bid calculator** (`tools.free_tools_bid_commercial_cleaning.get`): A monthly bid for a commercial cleaning contract (office, medical office, school, retail, gym, church, warehouse) from the cleanable square feet and how often it is cleaned. Returns the monthly price, price per visit, price per square foot, labor hours and profit. Production rates are starting assumptions to replace with timed numbers.
+- **Cleaning business profit calculator** (`tools.free_tools_cleaning_business_profit.get`): Monthly revenue, costs, profit, margin and break-even for a residential cleaning business, from the number of clients, how often they are cleaned and the average price. Use for "how much does a cleaning business make" or "is my cleaning business profitable". Unset costs use typical small-business numbers.
+- **Cleaning business name ideas** (`tools.free_tools_cleaning_business_names.get`): Name ideas for a cleaning business, optionally built around a city and a keyword (the owner’s name, a word they like), in one of five styles. Check each name with the state business registry and for a free domain before using it.
+- **Find a cleaning business guide or free tool** (`tools.free_tools_find_cleaning_business_guide.search`): Searches Broombook’s free guides, checklists and tools for cleaning business owners (starting a cleaning business in each US state, pricing, insurance, licenses, hiring, getting clients, contracts, checklists, commercial cleaning) and for homeowners (how to clean specific things). Returns titles and links to cite.

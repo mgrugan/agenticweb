@@ -1,0 +1,244 @@
+{
+  "name": "com.finzdata/mcp",
+  "title": "FinzData",
+  "description": "Point-in-time stocks, ETFs, futures, GEX, crypto, FX, macro, COT, 13F, ships, ports, flights, power.",
+  "url": "https://api.finzdata.com/mcp",
+  "tools": [
+    {
+      "name": "search_datasets",
+      "title": "Search datasets",
+      "description": "Answers 'which FinzData dataset holds this data?' Give a search phrase such as 'crude oil', 'insider trading' or 'housing'. Returns matching dataset ids, titles and descriptions. Use an id with describe_dataset, then call that dataset's tool (for example get_bars for prices, get_macro_vintage for macro). Free; no as_of needed. Use when: you do not yet know which dataset or tool holds the data you need. Do not use when: you already have a dataset id (call describe_dataset) or know the data tool (call it directly). Limits: returns dataset metadata only, never data rows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search text."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "examples": [
+          {
+            "query": "insider trading"
+          },
+          {
+            "query": "crude oil"
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "finance.mcp_search_datasets.search"
+    },
+    {
+      "name": "get_universe",
+      "title": "Get universe",
+      "description": "Answers 'which US stocks were trading on this date - including ones that later delisted?' Give as_of (YYYY-MM-DD, defaults to today); optionally index top500/top1000/top3000 for the most-traded names priced at least $5 that day, prefix to filter, offset to page through 500 at a time. Returns the symbols trading that day across 16,000+ US stocks since 2000, delisted included. Free keys see the last 12 months; full history with a FinzData plan. Use when: you need the point-in-time list of US stocks trading on a date, including names that later delisted - for example to build a survivorship-free ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "description": "Point-in-time cutoff (YYYY-MM-DD). Nothing dated after this is returned, preventing look-ahead bias. Defaults to today (UTC)."
+          },
+          "index": {
+            "type": "string",
+            "enum": [
+              "top500",
+              "top1000",
+              "top3000"
+            ],
+            "description": "Optional liquidity-ranked subset."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Paging offset (default 0)."
+          },
+          "prefix": {
+            "type": "string",
+            "description": "Only symbols starting with this."
+          }
+        },
+        "required": [],
+        "examples": [
+          {
+            "as_of": "2020-01-01"
+          },
+          {
+            "as_of": "2008-09-30",
+            "index": "top500",
+            "offset": 0
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_get_universe.get"
+    },
+    {
+      "name": "get_quant_model",
+      "title": "Get FinzData Quantitative Model readings",
+      "description": "Answers 'what macro regime are we in, and how stressed is the S&P 500?' Give as_of (defaults to today), or nothing for the latest reading. Returns the FinzData Quantitative Model labels as known on that date - financial-conditions and risk direction, growth level and direction, inflation direction, macro quadrant (GOLDILOCKS/REFLATION/STAGFLATION/SLOWDOWN), liquidity and credit - plus the growth/inflation nowcast and the daily S&P 500 market-stress probability. Labels use each input as published on that date, never later revisions. Use when: you need the FinzData Quantitative Model's regime, f",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "description": "Point-in-time cutoff (YYYY-MM-DD). Nothing dated after this is returned, preventing look-ahead bias. Defaults to today (UTC)."
+          }
+        },
+        "required": [],
+        "examples": [
+          {
+            "as_of": "2024-03-31"
+          },
+          {}
+        ]
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_get_quant_model.get"
+    },
+    {
+      "name": "get_gex",
+      "title": "Get point-in-time GEX (dealer gamma)",
+      "description": "Answers 'is dealer gamma long or short for this ticker - where are the gamma flip, call wall and put wall?' Give a ticker plus start/end for a time series, or a date alone for every name that session ranked by absolute net gamma. Returns one row per ticker per session: spot, net/call/put gamma in $bn per 1% move, flip, call/put walls, put-call open-interest ratio and at-the-money IV, each stamped with knowledge_time (17:00 New York). Point-in-time GEX for US stocks, ETFs and major indexes. A ticker series also returns `summary`: regime (long/short gamma), distance to the flip and walls, and a ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD, cross-section mode"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "boolean",
+            "description": "add the plain-language read (default true)"
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Point-in-time cutoff (YYYY-MM-DD). Nothing dated after this is returned, preventing look-ahead bias. Defaults to today (UTC)."
+          }
+        },
+        "required": [],
+        "examples": [
+          {
+            "ticker": "SPY",
+            "start": "2025-03-01",
+            "end": "2025-03-31"
+          },
+          {
+            "date": "2025-03-21"
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_get_gex.get"
+    },
+    {
+      "name": "get_political_spending",
+      "title": "Get political spending (PoliSpend)",
+      "description": "Answers 'who is spending election money, where, and on what?' Give a table (races, candidates, donor_geo, race_geo, flows, spending, vendors, state_local, state_local_geo); optionally cycle (2026, 2022 or 2018), state (2-letter code) and office (H or S). Returns cleaned, rolled-up FEC plus state and city filings. Free keys get every race's totals and national/regional/state donor geography; deeper tables need a PoliSpend purchase. Use when: you need cleaned FEC or state/local election spending - races, candidates, donors, vendors or geography. Do not use when: you need market or price data of ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "enum": [
+              "races",
+              "candidates",
+              "donor_geo",
+              "race_geo",
+              "flows",
+              "spending",
+              "vendors",
+              "state_local",
+              "state_local_geo"
+            ]
+          },
+          "cycle": {
+            "type": "integer",
+            "description": "Election cycle, e.g. 2026 (default), 2022, 2018."
+          },
+          "state": {
+            "type": "string",
+            "description": "2-letter state code filter."
+          },
+          "office": {
+            "type": "string",
+            "enum": [
+              "H",
+              "S"
+            ]
+          }
+        },
+        "required": [
+          "table"
+        ],
+        "examples": [
+          {
+            "table": "races",
+            "state": "OH",
+            "office": "S"
+          },
+          {
+            "table": "donor_geo",
+            "cycle": 2026
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "table": "races"
+      },
+      "key": "finance.mcp_get_political_spending.get"
+    },
+    {
+      "name": "get_13f",
+      "title": "Get 13F filings",
+      "description": "Answers 'who owns this stock, and what does this manager hold?' Give a query such as a manager name ('BERKSHIRE') or a ticker ('AAPL'). Returns 13F holdings as known on as_of (defaults to today); filings after as_of are hidden. Free keys get the last 12 months; full history with a FinzData plan. Use when: you need institutional 13F holdings - who owns a stock, or what a named manager holds - as known on a date. Do not use when: you need current prices or fundamentals. Limits: filings after as_of are hidden; results follow filing availability, not trade dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Point-in-time cutoff (YYYY-MM-DD). Nothing dated after this is returned, preventing look-ahead bias. Defaults to today (UTC)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "examples": [
+          {
+            "query": "BERKSHIRE",
+            "as_of": "2023-06-30"
+          },
+          {
+            "query": "AAPL"
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "finance.mcp_get_13f.get"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "name": "com.foodeist/restaurants",
+  "title": "Foodeist",
+  "description": "Restaurant guide: best restaurants by city and cuisine, nearby search, ratings, hours, menus.",
+  "url": "https://foodeist.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search Foodeist",
+      "description": "Free-text search over Foodeist restaurants. Understands \"<cuisine or name> in <city>\" (\"best tacos in Austin\", \"Joe's Pizza in New York\") and plain restaurant names. Returns ids to pass to fetch. Prefer top_restaurants / search_restaurants when you can fill their fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the user is looking for."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "places.restaurants_search.search"
+    },
+    {
+      "name": "find_cities",
+      "title": "Find cities",
+      "description": "Look up cities Foodeist covers by name. Use it to disambiguate (\"Portland\" → Oregon or Maine) and get the slug for other tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "City name or its beginning."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "How many results (default 5, max 10)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "places.restaurants_find_cities.search"
+    },
+    {
+      "name": "top_restaurants",
+      "title": "Top restaurants in a city",
+      "description": "Best-ranked restaurants in a city by the Foodeist ranking, optionally only one cuisine. Answers \"best X in Y\" questions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City name (\"Austin, TX\", \"London\", \"Paris, France\") or a city slug from find_cities (\"austin-tx\")."
+          },
+          "cuisine": {
+            "type": "string",
+            "description": "Cuisine or dish type, e.g. \"pizza\", \"sushi\", \"mexican\", \"steakhouse\", \"vegan\", \"coffee\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10,
+            "description": "How many results (default 10, max 30)."
+          }
+        },
+        "required": [
+          "city"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London",
+        "limit": 3
+      },
+      "key": "places.restaurants_top_restaurants.get"
+    },
+    {
+      "name": "restaurants_nearby",
+      "title": "Restaurants near a point",
+      "description": "Restaurants around coordinates, best first (or nearest first). Use when the user gives a location, address you can geocode, or \"near me\" with coordinates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "radius_m": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 10000,
+            "default": 1500,
+            "description": "Search radius in meters (default 1500, max 10000)."
+          },
+          "cuisine": {
+            "type": "string",
+            "description": "Cuisine or dish type, e.g. \"pizza\", \"sushi\", \"mexican\", \"steakhouse\", \"vegan\", \"coffee\"."
+          },
+          "open_now": {
+            "type": "boolean",
+            "description": "Only places open right now (by their local time)."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "best",
+              "distance"
+            ],
+            "default": "best"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10,
+            "description": "How many results (default 10, max 30)."
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": -90,
+        "lng": -180,
+        "limit": 3
+      },
+      "key": "places.restaurants_restaurants_nearby.get"
+    }
+  ]
+}

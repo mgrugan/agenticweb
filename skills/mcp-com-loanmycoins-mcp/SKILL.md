@@ -1,0 +1,11 @@
+# Loan My Coins
+
+Education-only MCP tools for Bitcoin loan illustrations, from Loan My Coins.
+
+Hosted MCP server `https://loanmycoins.com/mcp`, listed in the official MCP registry as `com.loanmycoins/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Find a published Loan My Coins answer** (`tools.mcp_find_answer.search`): Searches Loan My Coins's published answers and returns up to five, word for word as the site publishes them, best first, each with its page url (including a stable answer anchor where the page has one). Only approved published content is returned. Quote the answer text word for word. An empty answers list means no published answer matches: check noMatch for the explanation, and handoff when the question belongs on a sister site or a same-site tool. A handoff is never a published answer from this site and never includes another brand's answer text. Deterministic; no model.
+- **Prepare a Loan My Coins introduction request** (`tools.mcp_prepare_introduction.get`): Returns the programme, enquiry type, and acquisition-source context for the Loan My Coins introduction form, and where a person can complete it. Programme is always lmc and the enquiry type is always bitcoin_loan_referral. An LMC introduction never creates a TBA advisory commission. It does not fill personal fields and does not submit anything. Only a person submits the form.
+- **Read the Reality Check dashboard** (`tools.mcp_read_reality_check.get`): Returns one curated weekly Reality Check edition: for Strategy (MSTR), Strive (ASST), and Metaplanet (3350), over 1 week, 1 month, 3 months, 6 months, and 12 months, three separate readings: the equity's unlevered performance relative to BTC, the financed deployment result against holding the original 1 BTC after the documented repurchase economics (break-even needs a 1 BTC terminal value), and coverage of the 0.95 BTC repurchase obligation with any shortfall. Prices are sourced adjusted closes in the edition record; Metaplanet is converted from JPY with the recorded USD/JPY rate. Historical, 

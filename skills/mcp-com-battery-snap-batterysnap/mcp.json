@@ -1,0 +1,337 @@
+{
+  "name": "com.battery-snap/batterysnap",
+  "title": "BatterySnap",
+  "description": "Real-world Android battery stats from BatterySnap users: device, model and fleet rankings.",
+  "url": "https://mcp.battery-snap.com/mcp",
+  "tools": [
+    {
+      "name": "brands",
+      "title": "List brands",
+      "description": "List the phone brands BatterySnap has battery statistics for, most devices first, with each brand's number of models and of devices (50 brands unless `limit` says otherwise; `offset` pages). Each entry also gives the largest single-model device count within the brand (`max_devices_per_model`); `model_count` counts the models with a known marketing name. Each entry also includes a `url` to the public BatterySnap web page for the brand (e.g. https://www.battery-snap.com/brands/samsung). Pass `min_device_count` / `max_device_count` and `min_model_count` / `max_model_count` to filter brands by rec",
+      "inputSchema": {
+        "properties": {
+          "min_device_count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Drop entries with fewer than this many recorded devices. Defaults to 1 (keep all)."
+          },
+          "max_device_count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Drop entries with more than this many recorded devices. Use to skip very common entries. Omit for no upper bound."
+          },
+          "min_model_count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Drop brands with fewer than this many distinct models. Defaults to 0 (keep all)."
+          },
+          "max_model_count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Drop brands with more than this many distinct models. Omit for no upper bound."
+          },
+          "sort": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "by": {
+                  "description": "Value to sort on.",
+                  "enum": [
+                    "brand",
+                    "model_count",
+                    "device_count",
+                    "max_devices_per_model",
+                    "remarkable_device_count"
+                  ],
+                  "type": "string"
+                },
+                "order": {
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ],
+                  "type": "string",
+                  "description": "'asc' (smallest / A first) or 'desc' (largest / Z first). When omitted: 'desc' for counts and other numbers, 'asc' for names."
+                }
+              },
+              "required": [
+                "by"
+              ],
+              "type": "object"
+            },
+            "type": "array",
+            "description": "Objects like [{\"by\":\"model_count\",\"order\":\"desc\"}] (most models first), order asc or desc. Keys apply in list order: each next key only orders entries the keys before it tie, e.g. [{\"by\": \"device_count\"}] = most devices first, [{\"by\": \"model_count\", \"order\": \"desc\"}, {\"by\": \"device_count\"}]. Missing values go last. Sorting runs before `limit` / `offset`, so [{\"by\": \"device_count\"}] with limit=10 is the 10 with the most devices. Omit for most devices first; brand always breaks the ties left."
+          },
+          "limit": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Return at most this many entries (50 when omitted). Page with `offset`, or pass a larger limit for more."
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Skip this many entries before returning results — use with `limit` to page through a long list. Defaults to 0."
+          },
+          "fields": {
+            "items": {
+              "enum": [
+                "brand",
+                "model_count",
+                "device_count",
+                "max_devices_per_model",
+                "url",
+                "remarkable_device_count"
+              ],
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Attributes to keep in each returned entry, to shrink the response. Omit (or pass an empty list) for all of them."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.batterysnap_brands.get"
+    },
+    {
+      "name": "models",
+      "title": "List models",
+      "description": "List the phone models BatterySnap has battery statistics for (of one `brand`, several `brands` or all), most devices first, with each model's number of devices, average battery temperature in Celsius, median awake ratio, median discharge and charge hours per 100% and Android SDK range (50 models unless `limit` says otherwise; `offset` pages). Each entry is grouped by the resolved street name (e.g. 'Galaxy S23'), which may cover several raw Android Build.MODEL identifiers (carrier variants, regional SKUs, …). For URL building, every entry also exposes: * `raw_model_code`: a representative raw B",
+      "inputSchema": {
+        "properties": {
+          "brand": {
+            "type": "string",
+            "description": "One lowercase brand identifier (e.g. 'samsung'), as in the other tools. Use `brands` for several."
+          },
+          "brands": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Several lowercase brand identifiers (e.g. ['samsung', 'xiaomi']) to fetch models for. Matched case-insensitively. Omit `brand` and `brands` to list models across all brands."
+          },
+          "min_device_count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Drop entries with fewer than this many recorded devices. Defaults to 1 (keep all)."
+          },
+          "max_device_count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Drop entries with more than this many recorded devices. Use to skip very common entries. Omit for no upper bound."
+          },
+          "sort": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "by": {
+                  "description": "Value to sort on.",
+                  "enum": [
+                    "brand",
+                    "model",
+                    "device_count",
+                    "temperature_c",
+                    "awake_ratio",
+                    "discharge_hours",
+                    "ac_charge_hours",
+                    "usb_charge_hours",
+                    "wireless_charge_hours",
+                    "min_android_api_level",
+                    "max_android_api_level",
+                    "remarkable_device_count"
+                  ],
+                  "type": "string"
+                },
+                "order": {
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ],
+                  "type": "string",
+                  "description": "'asc' (smallest / A first) or 'desc' (largest / Z first). When omitted: 'desc' for counts and other numbers, 'asc' for names."
+                }
+              },
+              "required": [
+                "by"
+              ],
+              "type": "object"
+            },
+            "type": "array",
+            "description": "Objects like [{\"by\":\"discharge_hours\",\"order\":\"desc\"}] (longest lasting first), order asc or desc. Keys apply in list order: each next key only orders entries the keys before it tie, e.g. [{\"by\": \"device_count\"}] = most devices first, [{\"by\": \"discharge_hours\", \"order\": \"desc\"}, {\"by\": \"device_count\"}]. Missing values go last. Sorting runs before `limit` / `offset`, so [{\"by\": \"device_count\"}] with limit=10 is the 10 with the most devices. Omit for most devices first; brand then model always breaks the ties left."
+          },
+          "limit": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Return at most this many models, after filtering and sorting (50 when omitted)."
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Skip this many entries before returning results — use with `limit` to page through a long list. Defaults to 0."
+          },
+          "fields": {
+            "items": {
+              "enum": [
+                "brand",
+                "model",
+                "raw_model_code",
+                "url",
+                "device_count",
+                "temperature_c",
+                "awake_ratio",
+                "discharge_hours",
+                "ac_charge_hours",
+                "usb_charge_hours",
+                "wireless_charge_hours",
+                "min_android_api_level",
+                "max_android_api_level",
+                "remarkable_device_count"
+              ],
+              "type": "string"
+            },
+            "type": "array",
+            "description": "Attributes to keep in each returned entry, to shrink the response. Omit (or pass an empty list) for all of them."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.batterysnap_models.get"
+    },
+    {
+      "name": "fleet_totals",
+      "title": "Fleet totals",
+      "description": "Live fleet-wide counters: total devices, models, snapshots, sessions, the running snapshot-ingest rate (snapshots/sec) and the timing of the last insert batch. Use this for one-shot 'how big is the dataset / how fast is it growing' questions. Unlike `fleet_summary`, no per-device aggregation is involved — these are raw running counts from the database.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.batterysnap_fleet_totals.get"
+    },
+    {
+      "name": "fleet_summary",
+      "title": "Fleet battery summary",
+      "description": "Aggregate battery metrics across the entire fleet, or across one brand when `brand` is provided, optionally restricted to one `country` / `continent`. Returns mean / median / p25 / p75 / min / max for the same set of metrics as `model_summary`. Use this for fleet-wide baselines that a single device or model can be compared against. A region scope with fewer than 5 devices is refused; to compare several regions at once use `region_summary`.",
+      "inputSchema": {
+        "properties": {
+          "brand": {
+            "type": "string",
+            "description": "Optional lowercase brand identifier. If set, aggregates across that brand only; otherwise across the entire fleet."
+          },
+          "country": {
+            "type": "string",
+            "description": "Optional ISO 3166 alpha-2 country code (e.g. 'FR', 'IN', 'US'), case-insensitive. Keeps only devices whose time zone belongs to that country. The region comes from the phone's time-zone setting, not GPS / IP."
+          },
+          "continent": {
+            "enum": [
+              "Africa",
+              "Antarctica",
+              "Asia",
+              "Europe",
+              "North America",
+              "Oceania",
+              "South America"
+            ],
+            "type": "string",
+            "description": "Optional continent. Keeps only devices whose time zone lies there. Combine with `country` for an intersection."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.batterysnap_fleet_summary.get"
+    },
+    {
+      "name": "region_summary",
+      "title": "Battery stats by region",
+      "description": "Compare battery behaviour across regions in one call: one entry per continent or per country, each with the same mean / median / p25 / p75 / min / max blocks as `fleet_summary` (temperature, level, discharge and charge hours, awake ratio). Narrow with `brand` / `model` (e.g. how one model fares per continent) or with `continent` (e.g. group_by='country' within 'Africa'). The region is derived from the time zone the phone is set to (not GPS / IP), so travellers and manual settings blur it. Regions with fewer than 5 devices are left out and only counted (`suppressed_*`), as are devices whose tim",
+      "inputSchema": {
+        "properties": {
+          "group_by": {
+            "default": "continent",
+            "description": "'continent' (default) or 'country' (ISO 3166 alpha-2).",
+            "enum": [
+              "continent",
+              "country"
+            ],
+            "type": "string"
+          },
+          "brand": {
+            "type": "string",
+            "description": "Optional lowercase brand filter."
+          },
+          "model": {
+            "type": "string",
+            "description": "Optional model filter — matches resolved street name or raw Build.MODEL, case-insensitive."
+          },
+          "country": {
+            "type": "string",
+            "description": "Optional ISO 3166 alpha-2 country code (e.g. 'FR', 'IN', 'US'), case-insensitive. Keeps only devices whose time zone belongs to that country. The region comes from the phone's time-zone setting, not GPS / IP."
+          },
+          "continent": {
+            "enum": [
+              "Africa",
+              "Antarctica",
+              "Asia",
+              "Europe",
+              "North America",
+              "Oceania",
+              "South America"
+            ],
+            "type": "string",
+            "description": "Optional continent. Keeps only devices whose time zone lies there. Combine with `country` for an intersection."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.batterysnap_region_summary.get"
+    },
+    {
+      "name": "top_devices_by_uptime",
+      "title": "Top devices by uptime",
+      "description": "Return the devices with the longest single uptime ever recorded between reboots (max_elapsed_time). Optionally filter by brand and/or model. Useful to find which physical phones in the fleet are champions of staying powered on for weeks/months at a time. Each entry includes a `device_uid` you can feed into `device_summary` for deeper analysis, and a `url` pointing at the device's interactive battery history page on https://www.battery-snap.com.",
+      "inputSchema": {
+        "properties": {
+          "brand": {
+            "type": "string",
+            "description": "Optional lowercase brand filter. When omitted, devices from any brand are ranked together."
+          },
+          "model": {
+            "type": "string",
+            "description": "Optional model filter — matches resolved street name or raw Build.MODEL, case-insensitive. When omitted, no model filter applies."
+          },
+          "limit": {
+            "default": 10,
+            "description": "Number of devices to return, 1..100.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.batterysnap_top_devices_by_uptime.get"
+    }
+  ]
+}

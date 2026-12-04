@@ -1,0 +1,13 @@
+# GraphChinese: Chinese dictionary and grammar
+
+Chinese dictionary (124k entries), HSK levels, text segmentation and 195 grammar points.
+
+Hosted MCP server `https://graphchinese.com/mcp`, listed in the official MCP registry as `com.graphchinese/chinese-dictionary-grammar`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search the Chinese dictionary** (`tools.chinese_dictionary_g_search_dictionary.search`): Search a Mandarin Chinese dictionary by Chinese characters, pinyin or an English word. Returns up to 10 matching words, each with its pinyin, a short meaning, its HSK level when it has one, and a link to its dictionary page. Use this when the user wants the Chinese for an English word, or does not know the exact headword. Do not use it for whole sentences (use segment_text) or grammar questions.
+- **Break Chinese text into words** (`tools.chinese_dictionary_g_segment_text.get`): Split a Chinese sentence or short passage into words. Returns each word in order with its dictionary pinyin, a short meaning and its HSK level, plus a count of words per HSK level. The pinyin is each word's dictionary reading, not a reading chosen for this sentence. Use this to gloss a sentence word by word or to judge how hard a text is. Do not use it to translate a whole passage.
+- **What to learn first at an HSK level** (`tools.chinese_dictionary_g_get_study_order.get`): Get the opening vocabulary lessons of an HSK level, in the order GraphChinese teaches them, each a themed group of words with pinyin and meaning. This is a learning order, not an alphabetical word list. Use this when the user asks what words to learn first, or what to start with at HSK 1 to 5. Do not use it to look up one word (use lookup_word).
+- **Most common Chinese characters** (`tools.chinese_dictionary_g_get_common_characters.get`): List the most frequent Chinese characters, most common first, each with its pinyin, meaning, HSK level and the cumulative share of running text it covers, plus how many characters are needed to cover 50, 80, 90 and 95 percent. Counted over GraphChinese's 145 graded readings. Use this when the user asks which characters matter most or how many they need. Do not use it for one character's meaning (use lookup_word).
+- **Chinese vocabulary by topic** (`tools.chinese_dictionary_g_get_topic_words.get`): Get the core Chinese words for a topic such as food, family, travel or business, with pinyin, meaning and HSK level. Call it with no topic to list the 30 topics and their slugs. Use this when the user wants words for a situation or subject. Do not use it to translate a specific word.

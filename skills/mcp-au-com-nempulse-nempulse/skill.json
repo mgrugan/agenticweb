@@ -1,0 +1,136 @@
+{
+  "slug": "mcp-au-com-nempulse-nempulse",
+  "name": "au.com.nempulse/nempulse",
+  "description": "Australian NEM battery (BESS) data for AI agents: revenue, dispatch, FCAS, events. Free, no auth.",
+  "category": "data",
+  "homepage": "https://nempulse.com.au",
+  "apiBase": "https://nempulse.com.au/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=au.com.nempulse%2Fnempulse"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "data.nempulse_list_bess_units.get",
+      "name": "List NEM battery units",
+      "description": "Reference list of every NEM-registered grid-scale battery. Call this first to turn a station name into the DUID the other tools need. Returns the whole fleet in one response (no filters): DUID, station, region, MW/MWh, MLF, coordinates, is_commissioning, commercial_context, unit_class, peer_comparable, rev_per_mw_yr. Caveats on the fields follow. rev_per_mw_yr is trailing 365-day energy + FCAS revenue (NOT FPP), gross (no MLF), divided by Max Cap MW, then annualised over the days the unit actually had dispatch data — not over a fixed 365-day denominator. This is a rough simulator guide, NOT a ",
+      "method": "MCP",
+      "path": "/list_bess_units",
+      "operationId": "list_bess_units",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.nempulse_get_fleet_summary.get",
+      "name": "NEM battery fleet summary",
+      "description": "Fleet-wide snapshot for the NEM battery fleet: unit_count, active_unit_count, total_mw, total_mwh, fleet_rev_mtd, avg_efficiency_pct, last_interval and spot_prices (latest price per region, $/MWh). Covers month-to-date unless date_from and date_to are given. fleet_rev_mtd is gross spot revenue (energy + FCAS + FPP) over that window, whatever its length, despite the name. avg_efficiency_pct is dollar-weighted actual energy revenue as a share of the perfect-foresight optimum (a capture rate), null if the optimisation has not run for the window. Commissioning units are excluded from the efficienc",
+      "method": "MCP",
+      "path": "/get_fleet_summary",
+      "operationId": "get_fleet_summary",
+      "inputs": [
+        "date_from",
+        "date_to",
+        "include_commissioning"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.nempulse_list_events.get",
+      "name": "List NEM price events",
+      "description": "List NEM spot-price events, newest first. An event is a run of 5-minute intervals in one region where the price stays above $500/MWh or below -$200/MWh (short gaps are bridged), typed by its peak price: negative (below -$200), elevated (peak $500 to $1,000), spike ($1,000 to $5,000) or extreme ($5,000 and above). Each event has event_id, region, event_type, started_at, ended_at, duration_min, peak_rrp, avg_rrp and is_open (still ongoing). Filter by region, event_type and a date range. By default only event summaries are returned; set include_responses to true to also get how each battery behav",
+      "method": "MCP",
+      "path": "/list_events",
+      "operationId": "list_events",
+      "inputs": [
+        "region",
+        "event_type",
+        "date_from",
+        "date_to",
+        "limit",
+        "offset",
+        "include_responses"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_battery_detail",
+      "path": "/get_battery_detail",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "query_nem_data",
+      "path": "/query_nem_data",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_battery_revenue",
+      "path": "/get_battery_revenue",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_battery_optimal",
+      "path": "/get_battery_optimal",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_event_detail",
+      "path": "/get_event_detail",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_regional_prices",
+      "path": "/get_regional_prices",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_simulator_revenue",
+      "path": "/get_simulator_revenue",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_rankings",
+      "path": "/get_rankings",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_network_access",
+      "path": "/get_network_access",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_battery_network_access",
+      "path": "/get_battery_network_access",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_battery_mlf",
+      "path": "/get_battery_mlf",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "e6f0ea9de753f7c01dbe305881e1a3a5",
+    "screenedAt": "2026-12-04T08:13:44.176Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:13:44.176Z",
+  "agentVersion": "0.1.0"
+}

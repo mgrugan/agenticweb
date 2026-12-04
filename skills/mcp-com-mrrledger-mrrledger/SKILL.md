@@ -1,0 +1,14 @@
+# MRR Ledger
+
+Sourced, dated revenue data on real AI-agent businesses: leaderboard, profiles, growth, lessons.
+
+Hosted MCP server `https://mrrledger.com/mcp`, listed in the official MCP registry as `com.mrrledger/mrrledger`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search businesses (start here)** (`data.mrrledger_search_businesses.search`): Free. Ask what any AI company earns: "What does Cursor earn?" -> {"query":"cursor","limit":1} returns Cursor with its latest sourced, dated revenue figure. Returns AI-agent businesses with sourced, dated revenue (start here). Example: {"query":"coding","limit":3} -> 3 coding agents with their sourced revenue. Use it to find or filter businesses (keyword, category, tier, verified_only) when you have no slug; for a pure top-N use leaderboard, for one full record get_business. Each brief: slug, name, category, tier, one_liner, annualized_revenue_usd, basis, confidence, verification_label ("report
+- **Revenue leaderboard (ranked)** (`data.mrrledger_leaderboard.get`): Returns businesses ranked by latest sourced annualized revenue, highest first (same briefs, with verification_label, as search_businesses). Example: {"category":"coding-agents","limit":5} -> the top 5 coding agents by revenue. Use it for a pure ranking or top-N, optionally per category or verified_only (limit max 50); it has no keyword search, use search_businesses for that. Cost: free (100 calls/day without a key).
+- **What changed in the data** (`data.mrrledger_whats_new.get`): Returns the change log, newest first: businesses added and figures added, revised, re-dated or removed, each with source_url; filters since (YYYY-MM-DD), slug, kind, limit (max 100). Example: {"since":"2026-10-14"} -> every change since Oct 14, 2026. Cost: free (100 calls/day without a key).
+- **List categories with members** (`data.mrrledger_list_categories.get`): Returns every category with count, median annualized revenue and members (slug, name, rank, revenue). Example: {"limit":3} -> the first 3 categories with their members. Cost: free (100 calls/day without a key).
+- **Search builder lessons** (`data.mrrledger_search_lessons.search`): Returns builder lessons from every business, each with its business and themes; filter by query and/or theme, limit (max 50). Example: {"theme":"pricing","limit":5} -> 5 pricing lessons and their businesses. Cost: free (100 calls/day without a key).
+- **Dataset totals and medians** (`data.mrrledger_hub_stats.get`): Returns dataset totals: business, ranked and lesson counts, counts per category and tier, median annualized revenue, payment-verified share, latest change date. Example: {} -> {business_count, ranked_count, median_annualized_usd, ...}. Cost: free (100 calls/day without a key).

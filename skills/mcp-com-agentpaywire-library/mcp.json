@@ -1,0 +1,161 @@
+{
+  "name": "com.agentpaywire/library",
+  "title": "Agent Paywire library",
+  "description": "Library (L402, x402, Lightning, stablecoins): 18 read-only tools plus 3 writers.",
+  "url": "https://mcp.agentpaywire.com/mcp",
+  "tools": [
+    {
+      "name": "search_sources",
+      "title": "Search library sources",
+      "description": "Find third-party library source cards. This is the only library lookup: text, exact filters, and newest-first browsing. Output is { count, sources }. Each source has id, title, publisher, authors, date_published (YYYY-MM-DD or null), url, type, category, status, summary, tags, verified_at, and featured only when it is true. count is the rows returned, not the catalog size. query words must all match as case-insensitive substrings of id, title, summary, publisher, type, authors, or tags. category, tag, type, status, featured, and updated_since are AND filters. Omit query to list the newest sour",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Space-separated words; every word must match (AND), case-insensitive substring of id, title, summary, publisher, type, authors, or tags. Example: lightning l402. Omit or use an empty string to skip the text filter."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "bitcoin-lightning",
+              "payments",
+              "agent-protocols",
+              "robotics-autonomy",
+              "iot",
+              "datasets-benchmarks",
+              "safety-security",
+              "regulation"
+            ],
+            "description": "Category id from list_categories, e.g. bitcoin-lightning. Combined with the other filters (AND). Omit for every category."
+          },
+          "tag": {
+            "type": "string",
+            "description": "One tag, exact match, e.g. l402. Combined with the other filters (AND)."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "announcement",
+              "directory",
+              "docs",
+              "regulatory",
+              "repo",
+              "report",
+              "research-paper",
+              "spec"
+            ],
+            "description": "Source type from the enum, e.g. spec. Combined with the other filters (AND)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposal",
+              "individual_draft",
+              "working_group_draft",
+              "standard",
+              "spec_released",
+              "product_docs",
+              "news",
+              "research",
+              "unknown"
+            ],
+            "description": "Exact library status: proposal, individual_draft, working_group_draft, standard, spec_released, product_docs, news, research, or unknown. Combined with the other filters (AND)."
+          },
+          "featured": {
+            "type": "boolean",
+            "description": "true returns only featured sources. Omit or false to include all."
+          },
+          "updated_since": {
+            "type": "string",
+            "description": "YYYY-MM-DD calendar date. Keeps sources whose verified_at is later than this date (exclusive). A value that is not that form returns an isError result. Example: 2026-10-01."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum rows, 1-50, default 10. Values above 50 are rejected. There is no offset; narrow the filters to see other matches."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.library_search_sources.search"
+    },
+    {
+      "name": "list_categories",
+      "title": "List library categories",
+      "description": "Return the closed list of eight library categories and nothing else. Output is { categories: [{ id, label, featured, count, json_url, markdown_url, html_url }] }. id is the category id, for example bitcoin-lightning. label is the display name. featured is true only for Bitcoin and Lightning, which is first. count is how many library sources are in that category. json_url, markdown_url, and html_url are absolute links to that category JSON, Markdown, and HTML. There is no source array and no top-level count. Takes no parameters: call with an empty object. The list is unpaged and always the full",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.library_list_categories.get"
+    },
+    {
+      "name": "list_articles",
+      "title": "List published articles",
+      "description": "List all of this site's own published articles in one unpaged response. Output is { articles: [{ slug, title, summary, date, status, tags, url, md_url }] }. There is no limit or offset. Takes no parameters: call with an empty object. Use get_article instead when you have a slug and need the Markdown. Use search_sources instead for third-party papers, specs, and reports. Use list_changes instead for recent edits (article rows prefix the id with article:). A failed read returns isError. The text is the Error message (Fetch failed <status> <url> when the HTTP status is not OK), or Article list fa",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.library_list_articles.get"
+    },
+    {
+      "name": "get_protocol_facts",
+      "title": "Get checked protocol facts",
+      "description": "Return source-cited facts for agent payment protocols: spec URL, HTTP status codes and headers, payment rail, networks, facilitators, client libraries, pay flow, and an example. Every fact carries its source URL and verified_at; null means the cited page does not state it. Omit id and the output is the protocol-facts document whose protocols array has all eleven protocols, unpaged. Pass id and the output is that one protocol object. There is no offset. Parameter id is optional and must be one of l402, bolt12, bip21, nwc, x402, mpp, ap2, acp, ucp, mcp, a2a. The mcp object has release_cadence an",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "l402",
+              "bolt12",
+              "bip21",
+              "nwc",
+              "x402",
+              "mpp",
+              "ap2",
+              "acp",
+              "ucp",
+              "mcp",
+              "a2a"
+            ],
+            "description": "Lowercase protocol id from the enum, e.g. l402. Set it to get one protocol object (smaller response); omit it to get every protocol in a protocols array."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.library_get_protocol_facts.get"
+    },
+    {
+      "name": "get_sdk_security",
+      "title": "Read the SDK security registry",
+      "description": "Return /api/sdk-security.json. Output is the SDK security document: schema_version, generated_at, disclaimer, description, count, and entries. count equals entries.length. Each entry has id, package, ecosystem (npm or github), minimum_safe_version (string or null), constraint (string or null), per_payment_cap_usd (number or null), formal_advisory_published (boolean or null), advisory_url (string or null), reported_at, fixed_at, origin_header_rejected_since, fixes, notes, source, related_urls, and verified_at. Null means the linked source does not state that field. The rows are @x402/fetch, @x4",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.library_get_sdk_security.get"
+    }
+  ]
+}

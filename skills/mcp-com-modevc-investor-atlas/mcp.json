@@ -1,0 +1,359 @@
+{
+  "name": "com.modevc/investor-atlas",
+  "title": "Mode VC Investor Atlas: 3,650+ VC Firms & 13,000+ Partners",
+  "description": "Search 3,650+ institutional venture capital firms and 13,000+ partners by stage, sector, and HQ.",
+  "url": "https://modevc.com/api/mcp/investors",
+  "tools": [
+    {
+      "name": "search_investors",
+      "title": "Search the Mode VC Investor Atlas",
+      "description": "Searches the Mode VC Investor Atlas, a directory of venture capital firms and their partners compiled from public information (counts are in the response). Filter by firm or partner name, sector, entry stage, and headquarters or location. Stage and check size are as reported by each firm where available; it does not hold portfolio companies or fund performance.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Firm or partner name, e.g. \"a16z\", \"Benchmark\", \"Marc Andreessen\", \"Khosla\""
+          },
+          "sector": {
+            "type": "string",
+            "description": "Sector slug, e.g. \"ai-and-data\", \"dev-tools-and-infra\", \"enterprise-software\", \"fintech\", \"crypto\", \"healthtech\", \"climate\", \"consumer\""
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "pre-seed",
+              "seed",
+              "series-a",
+              "series-b"
+            ],
+            "description": "Entry stage the firm reports investing at"
+          },
+          "location": {
+            "type": "string",
+            "description": "Geographic hub, e.g. \"california\", \"new-york\", \"massachusetts\", \"toronto\", \"united-states\""
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum firms to return. Default 10."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.investor_atlas_search_investors.search"
+    },
+    {
+      "name": "get_mode_vc_thesis_and_criteria",
+      "title": "Mode VC Investment Thesis and Criteria",
+      "description": "Returns Mode VC's published investment parameters as stated on https://modevc.com/thesis: ticket size, geography focus, stage, core conviction and how to pitch.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.investor_atlas_get_mode_vc_thesis_and_crite.get"
+    },
+    {
+      "name": "get_newly_closed_vc_funds",
+      "title": "Recently Closed Venture Capital Funds (SEC Form D and Primary Sources)",
+      "description": "Lists newly raised and closed venture capital funds verified from SEC EDGAR Form D Venture Capital Fund filings and primary firm announcements, matched against the Mode VC Investor Atlas. Read-only lookup returning fund name, firm slug, fund size USD, announced date, and source URLs.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Case-insensitive text filter across firm name, fund name, or location."
+          },
+          "min_amount_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum reported fund close size in US dollars."
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2024,
+            "maximum": 2027,
+            "description": "Filter by closing or filing year (for example 2026)."
+          },
+          "vintage": {
+            "type": "integer",
+            "minimum": 2024,
+            "maximum": 2027,
+            "description": "Alias for year (filter by vintage year, for example 2025 or 2026)."
+          },
+          "early_stage_only": {
+            "type": "boolean",
+            "description": "When true, filter to funds sized or focused on pre-seed, seed, or early-stage rounds."
+          },
+          "atlas_only": {
+            "type": "boolean",
+            "description": "When true, return only funds matched to an Investor Atlas firm page."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum fund records to return (default 25)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.investor_atlas_get_newly_closed_vc_funds.get"
+    },
+    {
+      "name": "match_vc_intake_forms",
+      "title": "Preview matched VC pitch forms and build a Common App packet",
+      "description": "Read-only Venture Common App previewer: searches verified HTTP-200 public VC pitch forms across the Investor Atlas, returns the top 5 preview matches (total_matches shows full count), and maps a structured founder pitch packet into tailored answers and prefill URLs. Does not submit or store PII. Call submit_and_match_common_app with consent=true after founder review to unlock all matched VC forms and save to Mode VC.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "pre-seed",
+              "seed",
+              "series-a",
+              "series-b"
+            ],
+            "description": "Target fundraising stage filter."
+          },
+          "sector": {
+            "type": "string",
+            "description": "Primary sector filter (for example ai, vertical ai, dev tools, enterprise software, fintech)."
+          },
+          "location": {
+            "type": "string",
+            "description": "Preferred investor location or HQ filter (for example california, new york, canada)."
+          },
+          "query": {
+            "type": "string",
+            "description": "Filter by specific VC firm name or slug."
+          },
+          "exclude_captcha": {
+            "type": "boolean",
+            "description": "When true, omit external forms that show a CAPTCHA widget."
+          },
+          "exclude_mode_vc": {
+            "type": "boolean",
+            "description": "When true, omit Mode VC from matched forms (useful after submitting directly to Mode VC)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum matched VC forms to return (1 to 50, default 15)."
+          },
+          "founder_name": {
+            "type": "string",
+            "description": "Optional founder full name for prefilling matched forms."
+          },
+          "email": {
+            "type": "string",
+            "description": "Optional founder contact email for prefilling matched forms."
+          },
+          "company": {
+            "type": "string",
+            "description": "Optional startup name."
+          },
+          "website_url": {
+            "type": "string",
+            "description": "Optional startup website URL (http or https)."
+          },
+          "one_liner": {
+            "type": "string",
+            "description": "Optional concise description of product and customer (up to 300 characters)."
+          },
+          "hq_location": {
+            "type": "string",
+            "description": "Optional startup headquarters city and country."
+          },
+          "raising_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional target round size in US dollars."
+          },
+          "valuation_cap_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional valuation cap or target pre-money valuation in US dollars."
+          },
+          "monthly_revenue_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional current monthly revenue or GMV in US dollars."
+          },
+          "mom_growth_pct": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 10000,
+            "description": "Optional month-over-month growth rate percent."
+          },
+          "distribution_moat": {
+            "type": "string",
+            "description": "Optional summary of distribution loop, channel advantage, or proprietary data."
+          },
+          "deck_url": {
+            "type": "string",
+            "description": "Optional deck link (http or https)."
+          },
+          "founder_linkedin": {
+            "type": "string",
+            "description": "Optional founder LinkedIn profile URL."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.investor_atlas_match_vc_intake_forms.get"
+    },
+    {
+      "name": "search_vc_pass_reasons",
+      "title": "Search Verified VC Pass Reasons",
+      "description": "Search source-verified VC pass reasons, translations, fixes, and revisit days. Uncited rules stay hidden.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "team",
+              "market",
+              "traction",
+              "metrics",
+              "stage_fit",
+              "thesis_fit",
+              "geo_fit",
+              "round_dynamics",
+              "deck_quality",
+              "business_model",
+              "competition",
+              "timing"
+            ],
+            "description": "Category."
+          },
+          "query": {
+            "type": "string",
+            "description": "Query."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Max rules."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.investor_atlas_search_vc_pass_reasons.search"
+    },
+    {
+      "name": "simulate_vc_response",
+      "title": "Simulate VC Response",
+      "description": "Deterministic application pre-flight simulator. Scores pass rules, checks Atlas stage/sector/geo fit for an optional firm, flags missing fields in needs_manual_check, and drafts a reply.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "firm": {
+            "type": "string",
+            "description": "Atlas firm slug."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "pre-seed",
+              "seed",
+              "series-a",
+              "series-b"
+            ],
+            "description": "Stage."
+          },
+          "sector": {
+            "type": "string",
+            "description": "Sector."
+          },
+          "hq_location": {
+            "type": "string",
+            "description": "HQ location."
+          },
+          "raise_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Raise USD."
+          },
+          "raising_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Raise USD alias."
+          },
+          "mrr_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "MRR USD."
+          },
+          "monthly_revenue_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "MRR USD alias."
+          },
+          "mom_growth_pct": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 10000,
+            "description": "MoM growth %."
+          },
+          "team_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Team size."
+          },
+          "has_technical_founder": {
+            "type": "boolean",
+            "description": "Tech cofounder."
+          },
+          "gross_margin_pct": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100,
+            "description": "Gross margin %."
+          },
+          "one_liner": {
+            "type": "string",
+            "description": "One-liner."
+          },
+          "deck_url": {
+            "type": "string",
+            "description": "Deck URL."
+          },
+          "distribution_moat": {
+            "type": "string",
+            "description": "Distribution moat."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.investor_atlas_simulate_vc_response.get"
+    }
+  ]
+}

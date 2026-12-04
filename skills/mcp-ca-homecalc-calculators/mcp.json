@@ -1,0 +1,343 @@
+{
+  "name": "ca.homecalc/calculators",
+  "title": "HomeCalc — Canadian Mortgage & Tax Calculators",
+  "description": "34 read-only Canadian mortgage, tax and home-buying tools, including nationwide LTT coverage.",
+  "url": "https://homecalc.ca/api/mcp",
+  "tools": [
+    {
+      "name": "income_tax",
+      "title": "Canadian Income Tax & Take-Home Calculator",
+      "description": "2026 Canadian federal + provincial income tax, CPP/QPP, EI, QPIP (Quebec), Ontario surtax and Health Premium where applicable, and take-home pay, for any province.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "annualIncome": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Gross annual employment income in CAD"
+          },
+          "province": {
+            "type": "string",
+            "enum": [
+              "Ontario",
+              "British Columbia",
+              "Alberta",
+              "Quebec",
+              "Manitoba",
+              "Saskatchewan",
+              "Nova Scotia",
+              "New Brunswick",
+              "PEI",
+              "Newfoundland & Labrador"
+            ],
+            "description": "Province of residence"
+          },
+          "employmentType": {
+            "default": "employed",
+            "description": "Self-employed pays both CPP/QPP halves",
+            "type": "string",
+            "enum": [
+              "employed",
+              "self_employed"
+            ]
+          },
+          "rrspContribution": {
+            "default": 0,
+            "description": "Annual RRSP contribution in CAD",
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "annualIncome",
+          "province"
+        ],
+        "examples": [
+          {
+            "annualIncome": 95000,
+            "province": "Ontario"
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "annualIncome": 0,
+        "province": "Ontario"
+      },
+      "key": "tools.calculators_income_tax.get"
+    },
+    {
+      "name": "capital_gains_tax",
+      "title": "Canadian Capital Gains Tax Calculator",
+      "description": "Estimate Canadian capital gains tax on real estate, stocks, crypto, a business or a rental: 50% inclusion, principal-residence exemption, LCGE for QSBC shares, capital losses and rental CCA recapture. The gain is taxed on top of other income with the income_tax engine (credits, Ontario surtax + Health Premium, Quebec abatement; no AMT).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "salePrice": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Gross sale proceeds in CAD"
+          },
+          "purchasePrice": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Original purchase price in CAD"
+          },
+          "province": {
+            "default": "Ontario",
+            "description": "Province/territory of residence",
+            "type": "string",
+            "enum": [
+              "Ontario",
+              "British Columbia",
+              "Alberta",
+              "Quebec",
+              "Manitoba",
+              "Saskatchewan",
+              "Nova Scotia",
+              "New Brunswick",
+              "PEI",
+              "Newfoundland & Labrador",
+              "Northwest Territories",
+              "Nunavut",
+              "Yukon"
+            ]
+          },
+          "annualIncome": {
+            "default": 0,
+            "description": "Other annual income in CAD; the gain is taxed on top of it",
+            "type": "number",
+            "minimum": 0
+          },
+          "assetType": {
+            "default": "real-estate",
+            "description": "What was sold; decides which exemptions apply",
+            "type": "string",
+            "enum": [
+              "real-estate",
+              "stocks",
+              "crypto",
+              "business",
+              "rental",
+              "other"
+            ]
+          },
+          "sellingCosts": {
+            "default": 0,
+            "description": "Commission, legal and other selling costs",
+            "type": "number",
+            "minimum": 0
+          },
+          "buyingCosts": {
+            "default": 0,
+            "description": "Land transfer tax, legal and other buying costs",
+            "type": "number",
+            "minimum": 0
+          },
+          "capitalImprovements": {
+            "default": 0,
+            "description": "Capital improvements added to the adjusted cost base",
+            "type": "number",
+            "minimum": 0
+          },
+          "isPrincipalResidence": {
+            "default": false,
+            "description": "Real estate only: claim the principal residence exemption",
+            "type": "boolean"
+          },
+          "yearsOwned": {
+            "default": 0,
+            "description": "Years owned (for principal-residence proration)",
+            "type": "number",
+            "minimum": 0
+          },
+          "yearsDesignated": {
+            "default": 0,
+            "description": "Years designated as your principal residence",
+            "type": "number",
+            "minimum": 0
+          },
+          "isQSBC": {
+            "default": false,
+            "description": "Business only: qualified small business corporation shares (LCGE)",
+            "type": "boolean"
+          },
+          "lcgeRemaining": {
+            "default": 0,
+            "description": "Remaining lifetime capital gains exemption room in CAD",
+            "type": "number",
+            "minimum": 0
+          },
+          "capitalLosses": {
+            "default": 0,
+            "description": "Capital losses (prior or current) to offset the gain",
+            "type": "number",
+            "minimum": 0
+          },
+          "taxpayerType": {
+            "default": "individual",
+            "description": "Who sold the asset",
+            "type": "string",
+            "enum": [
+              "individual",
+              "corporation",
+              "trust"
+            ]
+          },
+          "taxYear": {
+            "default": 2026,
+            "description": "Tax year of the disposition",
+            "type": "number",
+            "minimum": 2020,
+            "maximum": 2035
+          },
+          "landValue": {
+            "description": "Rental only: land portion of the sale price (splits land vs building gain)",
+            "type": "number",
+            "minimum": 0
+          },
+          "originalBuildingCost": {
+            "description": "Rental only: original building cost for CCA recapture",
+            "type": "number",
+            "minimum": 0
+          },
+          "ccaClaimedToDate": {
+            "description": "Rental only: total CCA claimed to date",
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "salePrice",
+          "purchasePrice"
+        ],
+        "examples": [
+          {
+            "salePrice": 900000,
+            "purchasePrice": 600000,
+            "annualIncome": 85000,
+            "sellingCosts": 40000
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "salePrice": 0,
+        "purchasePrice": 0
+      },
+      "key": "tools.calculators_capital_gains_tax.get"
+    },
+    {
+      "name": "mortgage_affordability",
+      "title": "Mortgage Affordability Calculator (Canada)",
+      "description": "Maximum home price a Canadian buyer qualifies for: the highest price that keeps GDS (39%) and TDS (44%) within limits at the OSFI stress-test rate, honouring the Dec-2024 minimum down payment tiers and the $1.5M CMHC insurability ceiling. Returns max price, max mortgage, CMHC premium, monthly payment and GDS/TDS.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "annualIncome": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Primary applicant gross annual income in CAD"
+          },
+          "downPayment": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Down payment — dollars, or a percent if downPaymentMode='percent'"
+          },
+          "coApplicantIncome": {
+            "default": 0,
+            "description": "Co-applicant gross annual income in CAD (0 = none)",
+            "type": "number",
+            "minimum": 0
+          },
+          "downPaymentMode": {
+            "default": "dollar",
+            "description": "downPayment as dollars or percent",
+            "type": "string",
+            "enum": [
+              "dollar",
+              "percent"
+            ]
+          },
+          "monthlyDebts": {
+            "default": 0,
+            "description": "Other monthly debt payments (car, cards, student loans)",
+            "type": "number",
+            "minimum": 0
+          },
+          "annualPropertyTax": {
+            "default": 4800,
+            "description": "Estimated annual property tax in CAD",
+            "type": "number",
+            "minimum": 0
+          },
+          "monthlyHeating": {
+            "default": 175,
+            "description": "Estimated monthly heating cost in CAD",
+            "type": "number",
+            "minimum": 0
+          },
+          "propertyType": {
+            "default": "single-family",
+            "description": "Type of home being bought",
+            "type": "string",
+            "enum": [
+              "single-family",
+              "condo",
+              "townhouse"
+            ]
+          },
+          "condoFees": {
+            "default": 0,
+            "description": "Monthly condo fees — 50% counts toward GDS/TDS for condos",
+            "type": "number",
+            "minimum": 0
+          },
+          "province": {
+            "default": "Ontario",
+            "description": "Province of the purchase",
+            "type": "string"
+          },
+          "interestRatePct": {
+            "default": 5.25,
+            "description": "Contract mortgage rate as a percent, e.g. 4.79",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "amortizationYears": {
+            "default": 25,
+            "description": "Amortization: 25 or 30 years",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 25
+              },
+              {
+                "type": "number",
+                "const": 30
+              }
+            ]
+          }
+        },
+        "required": [
+          "annualIncome",
+          "downPayment"
+        ],
+        "examples": [
+          {
+            "annualIncome": 110000,
+            "downPayment": 80000,
+            "monthlyDebts": 400
+          }
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "annualIncome": 0,
+        "downPayment": 0
+      },
+      "key": "tools.calculators_mortgage_affordability.get"
+    }
+  ]
+}

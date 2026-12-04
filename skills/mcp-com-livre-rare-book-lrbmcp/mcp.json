@@ -1,0 +1,450 @@
+{
+  "name": "com.livre-rare-book/lrbmcp",
+  "title": "Livre Rare Book",
+  "description": "Search millions of rare, antiquarian and secondhand books from professional booksellers worldwide.",
+  "url": "https://mcp.livre-rare-book.com/",
+  "tools": [
+    {
+      "name": "search_books",
+      "title": "Search Books",
+      "description": "Search the Livre Rare Book public marketplace — millions of rare, antiquarian, secondhand and collectible books from professional booksellers worldwide. Covers all subjects and periods, from children's books to first editions. Text criteria: quickSearch, author, title, description, keywords, ISBN, bookseller reference. Filters: price range (EUR), publication year range, century (real calendar centuries: 19 = 1801-1900, valid 14-22), book language (languageCode), book type, topic, bookseller (id, country, city, syndicate), autograph (SIGNED = signed incl. inscribed copies, INSCRIBED = inscribed",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "quickSearch": {
+            "description": "General search across all fields (author, title, description, keywords)",
+            "type": "string"
+          },
+          "author": {
+            "description": "Search by author name",
+            "type": "string"
+          },
+          "title": {
+            "description": "Search by book title",
+            "type": "string"
+          },
+          "titleExactPhrase": {
+            "description": "If true, title must match as an exact phrase. Cannot be combined with matchType BOOLEAN (the search is refused).",
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Search in book description",
+            "type": "string"
+          },
+          "keywords": {
+            "description": "Search by keywords",
+            "type": "string"
+          },
+          "isbn": {
+            "description": "Search by ISBN (10 or 13 digits)",
+            "type": "string"
+          },
+          "reference": {
+            "description": "Search by bookseller reference",
+            "type": "string"
+          },
+          "bookType": {
+            "description": "Filter by book type code(s) (use get_book_types to list available codes). Accepts a single code or an array; multiple codes are combined with OR. The code ALL is the one get_book_types serves for books whose bookseller never specified a type: as a filter it narrows nothing, so omit the parameter rather than sending it. An array holds at most 100 values.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "languageCode": {
+            "description": "Filter by book language code(s) (ISO 639-1, e.g. \"fr\", \"en\", \"de\"; use get_search_filters to list valid codes — an unknown code is REJECTED with a validation error naming its position, not ignored). Accepts a single code or an array; multiple codes are combined with OR. This filters the books; it does not translate the response (see the language parameter). An array holds at most 100 values.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "minimumPrice": {
+            "description": "Minimum price in euros (must be >= 0)",
+            "type": "number",
+            "minimum": 0
+          },
+          "maximumPrice": {
+            "description": "Maximum price in euros (must be >= 0)",
+            "type": "number",
+            "minimum": 0
+          },
+          "minimumYear": {
+            "description": "Minimum publication year (must be >= 0; BC dates unsupported)",
+            "type": "number",
+            "minimum": 0
+          },
+          "maximumYear": {
+            "description": "Maximum publication year (must be >= 0; BC dates unsupported)",
+            "type": "number",
+            "minimum": 0
+          },
+          "century": {
+            "description": "Filter by publication century using the real calendar definition: 19 means the 19th century, i.e. years 1801-1900. Valid values are 14 to 22 (14th to 22nd century), plus 0 which means \"no century filter\"; any other value is rejected with a validation error naming its position. Accepts a single century or an array, as numbers or digit strings (facet values work as-is); multiple values are combined with OR. An array holds at most 100 values.",
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d+$"
+                  }
+                ]
+              },
+              {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^\\d+$"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "autograph": {
+            "description": "Filter by autograph: SIGNED = carries a handwritten signature, which includes inscribed/dedicated copies; INSCRIBED = a personalised authorial inscription (presentation copy) only. Use SIGNED (or [\"SIGNED\", \"INSCRIBED\"]) for \"signed\" in the broad sense, [\"INSCRIBED\"] for inscriptions/dedications only. These two are the only accepted values — there is no value for \"unsigned\", since the absence of a signature is not a claim that the copy has none. Accepts a single value or an array (autograph facet values work as-is); multiple values are combined with OR. An array holds at most 100 values.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "SIGNED",
+                  "INSCRIBED"
+                ]
+              },
+              {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "SIGNED",
+                    "INSCRIBED"
+                  ]
+                }
+              }
+            ]
+          },
+          "tags": {
+            "description": "Filter by binary tags: FIRST_EDITION, DUST_JACKET, HARDCOVER, PAPERBACK. A copy can carry several at once. Accepts a single value or an array (tags facet values work as-is); multiple values are combined with OR — [\"FIRST_EDITION\", \"DUST_JACKET\"] returns books carrying either, not only those carrying both. An array holds at most 100 values.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "FIRST_EDITION",
+                  "DUST_JACKET",
+                  "HARDCOVER",
+                  "PAPERBACK"
+                ]
+              },
+              {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "FIRST_EDITION",
+                    "DUST_JACKET",
+                    "HARDCOVER",
+                    "PAPERBACK"
+                  ]
+                }
+              }
+            ]
+          },
+          "hasImage": {
+            "description": "Tri-state image filter: true = only books with at least one photo, false = only books without photos, omit = no filter.",
+            "type": "boolean"
+          },
+          "hasIsbn": {
+            "description": "Tri-state ISBN filter: true = only books with an ISBN, false = only books without one, omit = no filter.",
+            "type": "boolean"
+          },
+          "booksellerCity": {
+            "description": "Restrict results to booksellers located in this city. Case- and accent-insensitive (e.g. \"Paris\", \"lyon\"). For broader regional searches, use latitude/longitude instead.",
+            "type": "string"
+          },
+          "booksellerCountryCode": {
+            "description": "Restrict results to booksellers in this country (ISO 3166-1 alpha-2, e.g. \"FR\", \"US\", \"GB\"; use get_search_filters to list valid codes — an unknown code is rejected).",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "latitude": {
+            "description": "Latitude for geographic search. Use with longitude to find books from booksellers near these coordinates. The search automatically expands radius (15km → 40km → 100km) until results are found. Prefer this over booksellerCity for regional searches.",
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Longitude for geographic search. Must be used together with latitude.",
+            "type": "number"
+          },
+          "booksellerId": {
+            "description": "Filter by specific bookseller ID",
+            "type": "number"
+          },
+          "booksellerSuggestion": {
+            "description": "Restrict results to booksellers whose corporate name contains this text (case-insensitive). Counts as a content criterion when it holds a word of 3+ characters. Combined with latitude/longitude it narrows the nearby booksellers; a text matching no bookseller returns no books. To look a bookseller up by name, use search_bookseller.",
+            "type": "string"
+          },
+          "syndicate": {
+            "description": "Filter by bookseller syndicate(s), i.e. professional bookseller associations (e.g. \"SLAM\", \"ILAB\"). Use get_search_filters to list valid values — the filter needs the exact string, and an unknown value is rejected with a validation error naming its position. Accepts a single name or an array; multiple names are combined with OR. An array holds at most 100 values.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "topicId": {
+            "description": "Filter by topic/theme ID(s) (use get_topics to list available topics). Accepts a single ID or an array, as numbers or digit strings (facet values work as-is); multiple IDs are combined with OR. An array holds at most 100 values.",
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d+$"
+                  }
+                ]
+              },
+              {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^\\d+$"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "language": {
+            "description": "Response language as a 2-letter ISO 639-1 code (e.g. \"fr\", \"en\"). Localizes server-generated labels in the response (sent as Accept-Language). This does NOT filter the books; use languageCode for that. Omit to follow the Accept-Language header of the MCP request, else the server default (\"fr\").",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "sorting": {
+            "description": "Sort order for results (default: RELEVANCE). RELEVANCE falls back to author A-Z when the query contains no free-text term to rank on. PRICE_ASCENDING/PRICE_DESCENDING compare comparablePrice (EUR), not the displayed price. TIME_SEGMENTS lists the most recently changed listings first, by lastChangedAt — not the date a book was put on sale; books without that date come last. Sorting by seller is not supported on this public multi-bookseller search.",
+            "type": "string",
+            "enum": [
+              "RELEVANCE",
+              "AUTHOR_AZ",
+              "AUTHOR_ZA",
+              "TITLE_AZ",
+              "TITLE_ZA",
+              "PRICE_ASCENDING",
+              "PRICE_DESCENDING",
+              "TIME_SEGMENTS"
+            ]
+          },
+          "matchType": {
+            "description": "How to match search terms: ALL (all words must match; the default), ANY (any word matches), PHRASE (exact phrase), BOOLEAN (boolean operators). An invalid BOOLEAN expression (unbalanced quotes or parentheses, dangling operator) is refused, and BOOLEAN cannot be combined with titleExactPhrase. ANY and the | of BOOLEAN hold at most 50 alternatives, every criterion together; BOOLEAN at most 50 quoted phrases.",
+            "type": "string",
+            "enum": [
+              "ALL",
+              "ANY",
+              "PHRASE",
+              "BOOLEAN"
+            ]
+          },
+          "ageFilter": {
+            "description": "Keep only listings whose lastChangedAt falls within the window: LAST_DAY (1 day), LAST_3_DAYS (3 days), LAST_WEEK (7 days), LAST_MONTH (31 days); ALL (the default) applies no window. It reads the last change to the listing, not the date a book was put on sale — a price change brings a listing back into the window.",
+            "type": "string",
+            "enum": [
+              "ALL",
+              "LAST_DAY",
+              "LAST_3_DAYS",
+              "LAST_WEEK",
+              "LAST_MONTH"
+            ]
+          },
+          "resultsPerPage": {
+            "description": "Number of results per page (default: 25, max: 100). Values above ~50 with the default fieldLength can exceed typical MCP client response-size limits; prefer paginating with the default page size.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "page": {
+            "description": "Page number (0-based, default: 0). Only the first `reachable` results can be paged to: a page past them comes back empty.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "faceted": {
+            "description": "When true, the response includes facet aggregations (facets, priceBrackets, pricePercentiles) that describe how the whole result set breaks down — they are identical on every page of the same query. Default: true on page 0, false on later pages (you already hold the facets from the first page). Pass true explicitly to get facets on a later page, e.g. when entering a paginated search mid-way.",
+            "type": "boolean"
+          },
+          "fieldLength": {
+            "description": "Maximum length in characters of long text fields (e.g. description), truncated server-side. Default: 400. Pass 0 explicitly for untruncated text — but beware that 0 combined with a large resultsPerPage can exceed typical MCP client response-size limits. Use get_book to retrieve the full details of a specific book.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.lrbmcp_search_books.search"
+    },
+    {
+      "name": "get_bookseller",
+      "title": "Get Bookseller",
+      "description": "Get a bookseller by ID, small code, URL name, or corporate name. ID is exact; small code, URL name and corporate name are exact and case-insensitive. Provide exactly one parameter. All four reach the same booksellers: every one whose page exists, a bookseller on hold included; a bookseller who is gone, or who asked not to appear online, is found by none of them. A corporate name is routinely shared: when several booksellers match, all of them are reported and none is chosen.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "id": {
+            "description": "Get by bookseller ID.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "smallCode": {
+            "description": "Get by 3-character small code (exact, case-insensitive).",
+            "type": "string"
+          },
+          "urlName": {
+            "description": "Get by URL-friendly name (exact, case-insensitive).",
+            "type": "string"
+          },
+          "corporateName": {
+            "description": "Get by exact corporate name (case-insensitive). A corporate name is routinely shared: several booksellers may match, in which case they are all reported and none is picked.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.lrbmcp_get_bookseller.get"
+    },
+    {
+      "name": "get_book_types",
+      "title": "Get Book Types",
+      "description": "List all available book/object types (e.g. \"Livre\", \"Revue\", \"Estampe\", \"Manuscrit\"). Use the returned codes as the bookType parameter in search_books. Supports localized names. One entry, code ALL, is not a type but the value a book carries when its bookseller never specified one — it is listed so such a book can be named, and it is the one code not to use as a filter, since it narrows nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "language": {
+            "description": "Language code (ISO 639-1) for localized names (default: the language of the Accept-Language header of the MCP request, else \"fr\"). Examples: \"fr\", \"en\", \"de\"",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.lrbmcp_get_book_types.get"
+    },
+    {
+      "name": "get_topics",
+      "title": "Get Topics",
+      "description": "List the top-level topics/themes of the thematic catalogue for filtering book searches (e.g. \"Littérature\", \"Histoire\", \"Sciences\"). Each topic's \"id\" field is the value expected by the topicId filter of search_books. Only the roots are listed; the counts are books a search finds. The topicId filter matches a topic ALONE, never its sub-topics, so filtering on a root returns its directBookCount (subtreeBookCount is the size of the whole theme). To reach the finer sub-topics (subTopicCount of them, not returned here), run search_books and read the values of its topicId facet, which are valid top",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.lrbmcp_get_topics.get"
+    },
+    {
+      "name": "get_search_filters",
+      "title": "Get Search Filters",
+      "description": "List the reference values needed to build valid search_books filters — these values cannot be guessed: syndicates (professional bookseller associations; the syndicate filter needs the exact string; an unknown value is rejected), countries (booksellerCountryCode filter, ISO 3166-1 alpha-2; an unknown code is rejected), and languages (languageCode filter, ISO 639-1; an unknown code is rejected). Country names are localized via the language parameter (default: the language of the Accept-Language header of the MCP request, else \"fr\"). For bookType filter values use get_book_types, and for topicId ",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "language": {
+            "description": "Language code (ISO 639-1) used to localize country names (default: the language of the Accept-Language header of the MCP request, else \"fr\"). Examples: \"fr\", \"en\", \"de\"",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.lrbmcp_get_search_filters.search"
+    },
+    {
+      "name": "get_random_book",
+      "title": "Get Random Book",
+      "description": "Get a random book that has an image, optionally constrained to a price range in EUR (minPrice/maxPrice, both inclusive; defaults cover the whole catalog — the bounds are in EUR, while the book itself is priced in its own bookseller currency, so a book returned under a 50 EUR cap can be shown as 45 CHF). Useful for discovery and serendipity — \"show me something interesting\", gift ideas, sampling the marketplace. Every call is an independent draw that picks a bookseller first, then one of its books, so small catalogues show as often as large ones. The result has the same detailed format as get_b",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "minPrice": {
+            "description": "Minimum price in EUR, inclusive (default: 0)",
+            "type": "number",
+            "minimum": 0
+          },
+          "maxPrice": {
+            "description": "Maximum price in EUR, inclusive (default: 1000000, i.e. effectively no upper bound)",
+            "type": "number",
+            "minimum": 0
+          },
+          "language": {
+            "description": "Language code (ISO 639-1) for localized topic names (default: the language of the Accept-Language header of the MCP request, else \"fr\"). Examples: \"fr\", \"en\", \"de\"",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.lrbmcp_get_random_book.get"
+    }
+  ]
+}

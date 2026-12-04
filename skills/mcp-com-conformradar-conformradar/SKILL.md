@@ -1,0 +1,12 @@
+# ConformRadar
+
+Check online shops and pages against French e-commerce and consumer law, with legal references.
+
+Hosted MCP server `https://conformradar.com/mcp`, listed in the official MCP registry as `com.conformradar/conformradar`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **check_text** (`shopping.conformradar_check_text.get`): Check plain text you are writing (product description, ad or newsletter copy, terms of sale, legal notice) before publishing. product_description and marketing: banned or vague environmental claims ("biodegradable", "eco-friendly", "carbon neutral", "recycled" without a percentage); product_description also checks the GPSR manufacturer block and textile composition and origin. terms: legal guarantee box, consumer mediator, outdated EU ODR link, withdrawal wording, EPR unique identifier. legal_notice: seller identity, EPR unique identifier, mediator. French texts are fully supported; English te
+- **find_rules** (`shopping.conformradar_find_rules.search`): Search the register of French rules that apply to websites (about 160 rules, each read in the official text). robot_coverage tells whether ConformRadar checks the rule automatically ("auto"), partly ("partial") or not at all ("self": a human must check it). Rule texts are in French; use get_rule for the full obligation, texts, penalties and authority. Args: sector: "vente-en-ligne" (online shop selling to consumers), "immobilier" (estate agency) or "entreprise" (any business site). theme: one of tous, vente-en-ligne, b2b, immobilier, sante, alimentation, alcool-tabac-jeux, professions, finance
+- **list_deadlines** (`shopping.conformradar_list_deadlines.get`): Dated changes in the register: rules that recently came into force and upcoming changes, sorted by date. Args: sector: "vente-en-ligne", "immobilier" or "entreprise"; all rules when omitted. since: first date, YYYY-MM-DD (default: 90 days ago). until: last date, YYYY-MM-DD (default: no limit).
+- **lookup_epr_id** (`shopping.conformradar_lookup_epr_id.search`): Find French EPR unique identifiers (identifiant unique REP, format FR123456_01ABCD) in the public ADEME register (SYDEREP). A producer covered by an EPR scheme (packaging, textiles, furniture, electronics, toys…) must show them in its terms of sale. Args: query: a SIREN (9 digits) or SIRET (14 digits), an identifier (FR…_…), or a company name (at least 3 characters).

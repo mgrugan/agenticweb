@@ -1,0 +1,258 @@
+{
+  "name": "co.seatac/rides",
+  "title": "Seatac Co trip planner",
+  "description": "Plan and book a whole SEA or Seattle trip: rides, hotels, flights, cruises, tours, in one plan link.",
+  "url": "https://seatac.co/api/mcp",
+  "tools": [
+    {
+      "name": "get_service_info",
+      "title": "Seatac Co service info",
+      "description": "Describe Seatac Co: private, pre-booked rides between Seatac Airport and the Seattle area, plus hourly charters. Returns the service area, vehicle types with passenger and bag capacity, booking requirements, and the cancellation and refund policy. Fares are quoted per trip; use quote_ride for a live price.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.rides_get_service_info.get"
+    },
+    {
+      "name": "compare_airport_options",
+      "title": "Compare ways to and from SEA",
+      "description": "Compare every way to get between Seatac Airport (SEA) and a Seattle-area place for one trip: a private Seatac Co ride, driving and parking at the SEA garage, a rental car, app rideshare or taxi, and Link light rail. Priced options carry real numbers (Port of Seattle garage rates, typical rental costs, example or live ride fares); rideshare and light rail are described, not priced, because their prices are not fixed. direction: \"departing\" (flying out of SEA: the alternative is parking), \"arriving\" (visiting: the alternative is a rental), or \"both\". Ranks the priced options cheapest first.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "trip_days": {
+            "description": "Length of the trip in days (1-30): days parked, or nights in town for a rental.",
+            "maximum": 30,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "area": {
+            "description": "Seattle-area place the trip starts or ends at (default downtown-seattle).",
+            "enum": [
+              "downtown-seattle",
+              "waterfront",
+              "bellevue",
+              "kirkland",
+              "tacoma",
+              "federal-way",
+              "renton"
+            ],
+            "type": "string"
+          },
+          "direction": {
+            "description": "departing = a local flying out of SEA (compare parking); arriving = a visitor flying in (compare a rental); both (default).",
+            "enum": [
+              "departing",
+              "arriving",
+              "both"
+            ],
+            "type": "string"
+          },
+          "rental_daily_rate": {
+            "description": "Optional: the traveler's own daily rental rate before tax, USD.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "address": {
+            "description": "Optional exact pickup/drop-off address in the Seattle area for a live fare instead of the stored example fare, e.g. \"1301 5th Ave, Seattle\". Needs pickup_datetime. Uses one rate-limited live quote.",
+            "type": "string"
+          },
+          "pickup_datetime": {
+            "description": "With address: the ride's pickup date and time, ISO 8601, Seattle local time when no offset, e.g. 2026-11-02T14:30.",
+            "type": "string"
+          },
+          "passengers": {
+            "description": "Passengers for the live fare (1-12, default 2).",
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "bags": {
+            "description": "Checked-size bags for the live fare (0-12, default 2).",
+            "maximum": 12,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "trip_days"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "trip_days": 1
+      },
+      "key": "travel.rides_compare_airport_options.get"
+    },
+    {
+      "name": "compare_parking_vs_ride",
+      "title": "Compare SEA parking vs a ride",
+      "description": "Compare parking at the Seatac (SEA) airport garage for a trip with a round-trip private ride to and from the airport, using the same numbers as seatac.co/parking: Port of Seattle drive-up rates (taxes included) against example sedan fares from seven Seattle-area starting points. Returns both totals, which is cheaper and by how much, and the trip length where the ride starts winning. Optional: pass address + pickup_datetime for a live fare (one rate-limited quote).",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "description": "Days the car would be parked (whole 24-hour days, 1-60).",
+            "maximum": 60,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "from_area": {
+            "description": "Where the traveler drives from (default downtown-seattle).",
+            "enum": [
+              "downtown-seattle",
+              "waterfront",
+              "bellevue",
+              "kirkland",
+              "tacoma",
+              "federal-way",
+              "renton"
+            ],
+            "type": "string"
+          },
+          "address": {
+            "description": "Optional exact pickup/drop-off address in the Seattle area for a live fare instead of the stored example fare, e.g. \"1301 5th Ave, Seattle\". Needs pickup_datetime. Uses one rate-limited live quote.",
+            "type": "string"
+          },
+          "pickup_datetime": {
+            "description": "With address: the ride's pickup date and time, ISO 8601, Seattle local time when no offset, e.g. 2026-11-02T14:30.",
+            "type": "string"
+          },
+          "passengers": {
+            "description": "Passengers for the live fare (1-12, default 2).",
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "bags": {
+            "description": "Checked-size bags for the live fare (0-12, default 2).",
+            "maximum": 12,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "days"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "days": 1
+      },
+      "key": "travel.rides_compare_parking_vs_ride.get"
+    },
+    {
+      "name": "compare_rental_vs_ride",
+      "title": "Compare SEA rental car vs a ride",
+      "description": "Compare renting a car at Seatac (SEA) for a stay with a private ride from the airport and back, as seatac.co/seatac-car-rental does: typical SEA daily rate, taxes and airport fees, the facility charge, and hotel parking every night (gas left out), against example sedan fares. Override the daily rate or hotel parking with the traveler's own quote. Returns the breakdown, which is cheaper, a ride booking link, and a rental search link (partner; seatac.co may earn a commission). Optional live fare with address + pickup_datetime (one rate-limited quote).",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "nights": {
+            "description": "Nights in town (1-30); the rental runs one day per night.",
+            "maximum": 30,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "staying_in": {
+            "description": "Where the traveler stays (default downtown-seattle).",
+            "enum": [
+              "downtown-seattle",
+              "waterfront",
+              "bellevue",
+              "kirkland",
+              "tacoma"
+            ],
+            "type": "string"
+          },
+          "rental_daily_rate": {
+            "description": "Optional: the traveler's own daily rental rate before tax, USD.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "hotel_parking_per_night": {
+            "description": "Optional: the hotel's overnight parking per night, USD.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "start_date": {
+            "description": "Optional rental pickup date (YYYY-MM-DD) for the rental search link.",
+            "format": "date",
+            "type": "string"
+          },
+          "address": {
+            "description": "Optional exact pickup/drop-off address in the Seattle area for a live fare instead of the stored example fare, e.g. \"1301 5th Ave, Seattle\". Needs pickup_datetime. Uses one rate-limited live quote.",
+            "type": "string"
+          },
+          "pickup_datetime": {
+            "description": "With address: the ride's pickup date and time, ISO 8601, Seattle local time when no offset, e.g. 2026-11-02T14:30.",
+            "type": "string"
+          },
+          "passengers": {
+            "description": "Passengers for the live fare (1-12, default 2).",
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "bags": {
+            "description": "Checked-size bags for the live fare (0-12, default 2).",
+            "maximum": 12,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "nights"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "nights": 1
+      },
+      "key": "travel.rides_compare_rental_vs_ride.get"
+    },
+    {
+      "name": "find_things_to_do",
+      "title": "Find things to do in Seattle",
+      "description": "Seattle experiences the trip planner offers (Space Needle and Chihuly Garden, a harbor cruise, the Museum of Flight, food tours and more): what each is, how long it takes, which parts of the day it fits, rough price level, where it is, a ticket link, and with hotel_slug about how long it takes to get there. Each has a pick_id to pass to plan_seattle_trip's picks.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "part": {
+            "description": "Only those that fit this part of the day.",
+            "enum": [
+              "morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "evening"
+            ],
+            "type": "string"
+          },
+          "hotel_slug": {
+            "description": "Our hotel (from plan_seattle_trip's hotel_options) to estimate travel time from.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "How many (default 10).",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.rides_find_things_to_do.search"
+    }
+  ]
+}

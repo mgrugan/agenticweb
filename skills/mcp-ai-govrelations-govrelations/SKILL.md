@@ -1,0 +1,14 @@
+# Gov Relations
+
+Federal and state lobbying data: who lobbies for whom, spending, bills, agencies. From LDA filings.
+
+Hosted MCP server `https://govrelations.ai/mcp`, listed in the official MCP registry as `ai.govrelations/govrelations`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search lobbyists, firms and clients** (`data.govrelations_search_lobbying.search`): Find registered federal lobbyists, lobbying firms, clients (organizations that hire lobbyists), issues, agencies and bills by name. Returns matches with their Gov Relations page. Use it first to turn a name into a slug for get_firm, get_client or get_lobbyist.
+- **Latest lobbying filings** (`data.govrelations_latest_filings.get`): The newest federal lobbying disclosures as they post to lda.gov: new registrations (a firm hired by a new client), terminations, quarterly reports and amendments, with client, firm, amount, issues and lobbyists. Optionally filter by kind, issue code or a name.
+- **Quarterly lobbying rankings** (`data.govrelations_quarter_rankings.get`): For one quarter: total disclosed federal lobbying spending, the top lobbying firms by income, the top spenders, and the busiest issues, with the change from a year earlier. Defaults to the latest quarter whose reports are due.
+- **Lobbying rankings (top firms, lobbyists, spenders)** (`data.govrelations_lobbying_rankings.get`): Ranked lists from the filings: the top lobbying firms by income, top spenders, top lobbyists by number of clients, former government officials who lobby, fastest-growing firms, most lobbied issues and agencies, by year, by issue (e.g. appropriations, health care, tax, defense), by industry, or by state (e.g. top lobbyists in Colorado). Every row has a source filing link. Use for any "top", "biggest", "leading" or "best-known" lobbying question.
+- **Lobbying by industry** (`data.govrelations_industry_lobbying.get`): An industry's federal lobbying over the past 12 months: the organizations in it that spent the most, their combined spending, and the lobbying firms with the most clients in it. Call with no industry to list the industries available.
+- **State lobbying** (`data.govrelations_state_lobbying.get`): Lobbying at the state level, from state lobbyist registration records. With a state only: how many lobbyists and clients it has and the busiest clients and firms. With a state and a name: the matching clients, firms and lobbyists in that state and who lobbies for whom, with pay where the state discloses it. With a name only: the states where an organization has registered lobbyists. Coverage grows as more states are added; the result lists the states available.

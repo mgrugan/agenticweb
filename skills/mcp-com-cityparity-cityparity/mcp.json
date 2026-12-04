@@ -1,0 +1,189 @@
+{
+  "name": "com.cityparity/cityparity",
+  "title": "cityparity — Cost-of-Living & Quality-of-Life Comparison",
+  "description": "Cost-of-living & quality-of-life comparison: take-home pay, equivalent salary, safety-net deltas.",
+  "url": "https://mcp.cityparity.com/mcp",
+  "tools": [
+    {
+      "name": "list_cities",
+      "title": "List supported cities by country",
+      "description": "List all city slugs supported by cityparity, grouped by country. Call this first to discover valid slugs before any other tool; the optional country filter narrows to one country. Read-only, no side effects; returns a text summary plus structured JSON.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "country": {
+            "description": "Optional case-insensitive country filter. Use the canonical name as stored in city_data.country (e.g. \"Norway\", \"USA\", \"United Kingdom\"). If omitted, returns all countries.",
+            "type": "string",
+            "maxLength": 64
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.cityparity_list_cities.get"
+    },
+    {
+      "name": "rank_cities",
+      "title": "Rank cities by composite quality score",
+      "description": "Rank supported cities by composite quality-of-life score across five weighted dimensions (financial, healthcare, vacation, childcare, safety_net). Returns top N (default 10), with filters for country, countries, region (europe/asia/north_america/south_america/oceania), has_universal_healthcare, include_cities, and exclude_cities. Use this to shortlist across many cities; for a head-to-head between two named cities use compare_cities. The same scenario is applied to every city so scores are directly comparable (default: single person, 2BR rent, $100k USD-equivalent gross). Read-only, no side ef",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "weights": {
+            "description": "Override the composite-score weights. Defaults: financial 30, healthcare 20, vacation 15, childcare 15, safety_net 20.",
+            "type": "object",
+            "properties": {
+              "financial": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "healthcare": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "vacation": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "childcare": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "safety_net": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          },
+          "filter": {
+            "description": "Restrict which cities are ranked, by country, region, universal-healthcare flag, or explicit include/exclude slug lists. Omit to rank all supported cities.",
+            "type": "object",
+            "properties": {
+              "country": {
+                "description": "Restrict to one country (case-insensitive match against city_data.country, e.g. \"Germany\", \"USA\", \"United Kingdom\").",
+                "type": "string",
+                "maxLength": 64
+              },
+              "countries": {
+                "description": "Restrict to multiple countries.",
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 64
+                }
+              },
+              "region": {
+                "description": "Restrict to one region.",
+                "type": "string",
+                "enum": [
+                  "europe",
+                  "asia",
+                  "north_america",
+                  "south_america",
+                  "oceania"
+                ]
+              },
+              "has_universal_healthcare": {
+                "description": "If true, only return cities with universal healthcare; if false, only without.",
+                "type": "boolean"
+              },
+              "include_cities": {
+                "description": "Restrict to a specific set of city slugs. Combined with other filters via intersection.",
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 64
+                }
+              },
+              "exclude_cities": {
+                "description": "Skip these specific city slugs from the result.",
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 64
+                }
+              }
+            }
+          },
+          "scenario": {
+            "description": "Override the default ranking scenario. The same scenario is applied to every city so scores are comparable.",
+            "type": "object",
+            "properties": {
+              "gross_salary_usd": {
+                "description": "USD-equivalent salary to model in each city (converts to local currency). Default 100000.",
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 5000000
+              },
+              "has_partner": {
+                "description": "Default false.",
+                "type": "boolean"
+              },
+              "partner_gross_salary_usd": {
+                "description": "Required when has_partner=true.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5000000
+              },
+              "kids_ages": {
+                "description": "Default [].",
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 25
+                }
+              },
+              "bedrooms": {
+                "description": "Default 2.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "housing_mode": {
+                "description": "Default rent.",
+                "type": "string",
+                "enum": [
+                  "rent",
+                  "own",
+                  "own_outright"
+                ]
+              },
+              "lifestyle": {
+                "description": "Default typical.",
+                "type": "string",
+                "enum": [
+                  "frugal",
+                  "typical",
+                  "generous"
+                ]
+              }
+            }
+          },
+          "limit": {
+            "description": "Max results to return. Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.cityparity_rank_cities.get"
+    }
+  ]
+}

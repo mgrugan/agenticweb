@@ -1,0 +1,140 @@
+{
+  "name": "com.hoopsnightly/hoops-nightly",
+  "title": "Hoops Nightly",
+  "description": "Live NBA data: scores, TV channels, standings, injuries, player stats and open datasets.",
+  "url": "https://hoopsnightly.com/mcp",
+  "tools": [
+    {
+      "name": "get_standings",
+      "title": "NBA standings",
+      "description": "Current NBA standings for the season: rank, wins-losses, win %, games back, streak, last 10, home and road records. Optional conference filter (East or West). Use for 'standings', 'who leads the West', 'playoff picture', 'X's record'.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "conference": {
+            "description": "East or West; omit for both",
+            "type": "string",
+            "enum": [
+              "East",
+              "West"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.hoops_nightly_get_standings.get"
+    },
+    {
+      "name": "get_scores",
+      "title": "NBA scores by date",
+      "description": "All NBA games on a date (Eastern Time) with status (scheduled with tip-off ET/PT, live with clock, final), score, TV channels, top scorers and the link to each game page (recap and box score). Default: today in ET.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "date": {
+            "description": "YYYY-MM-DD, Eastern Time; omit for today",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.hoops_nightly_get_scores.get"
+    },
+    {
+      "name": "get_injuries",
+      "title": "NBA injury report",
+      "description": "Current NBA injury report: every listed player with status (Out, Doubtful, Questionable, Day-To-Day), injury and estimated return. Optional team filter and status filter. Checked every 15 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "team": {
+            "description": "Team slug, nickname, city or tricode; omit for the whole league",
+            "type": "string"
+          },
+          "status": {
+            "description": "Only this status",
+            "type": "string",
+            "enum": [
+              "Out",
+              "Doubtful",
+              "Questionable",
+              "Day-To-Day"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.hoops_nightly_get_injuries.get"
+    },
+    {
+      "name": "list_open_datasets",
+      "title": "Hoops Nightly open datasets",
+      "description": "List Hoops Nightly's original NBA datasets, free under CC BY 4.0 (on/off net rating, injury impact, injury wave, rest and travel, defense vs position, simulator odds, coaches, contracts value, milestones, trade-rumor ledger and more): name, what it measures, coverage, data-as-of time, page and JSON link. Use get_open_dataset to read one.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.hoops_nightly_list_open_datasets.get"
+    },
+    {
+      "name": "get_open_dataset",
+      "title": "Read a Hoops Nightly open dataset",
+      "description": "Read one Hoops Nightly CC BY 4.0 dataset (same content as /api/open?part=...). Long lists are paged with offset and limit; the reply says how many rows exist. Parts: injury-wave, defense-vs-position, on-off, margin, rest-and-travel, injury-impact, ledger, milestones, simulator, coaches, contracts, press.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "part": {
+            "type": "string",
+            "enum": [
+              "injury-wave",
+              "defense-vs-position",
+              "on-off",
+              "margin",
+              "rest-and-travel",
+              "injury-impact",
+              "ledger",
+              "milestones",
+              "simulator",
+              "coaches",
+              "contracts",
+              "press"
+            ],
+            "description": "Dataset id, from list_open_datasets"
+          },
+          "offset": {
+            "description": "First row of long lists (default 0)",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "limit": {
+            "description": "Rows per long list (default 25, max 100)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "part"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "part": "injury-wave",
+        "limit": 3
+      },
+      "key": "data.hoops_nightly_get_open_dataset.get"
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "name": "ai.teampredict/hr-calculators",
+  "title": "TeamPredict HR Calculators",
+  "description": "HR, payroll and date calculators: turnover, eNPS, US take-home pay, bonus tax, overtime. No key.",
+  "url": "https://www.teampredict.ai/mcp",
+  "tools": [
+    {
+      "name": "employee_turnover_cost",
+      "title": "Employee turnover cost",
+      "description": "Estimate what employee turnover costs a company per year, and how much cutting turnover would save. Use it when you know headcount, average salary and the annual turnover rate and want the dollar cost of people leaving. Use employee_turnover_rate instead to work out the turnover rate itself from headcounts and leavers, and cost_of_a_bad_hire for the cost of one specific failed hire. Returns departures per year, cost per departure, total annual cost and the yearly saving from a given cut in turnover. Same formula as the TeamPredict turnover cost calculator.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "employees": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "description": "Number of employees (headcount), a whole number from 1 to 1,000,000."
+          },
+          "average_salary_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Average annual salary per employee, in US dollars. For example 70000."
+          },
+          "annual_turnover_rate_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Share of employees who leave in a year, as a percentage from 0 to 100. 15 means 15%."
+          },
+          "replacement_cost_percent_of_salary": {
+            "default": 50,
+            "description": "What replacing one person costs, as a percentage of their annual salary. 50 means half a year of pay, which is the calculator's default; published estimates range from about 30 to 200.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "target_reduction_points": {
+            "default": 3,
+            "description": "Percentage points of annual turnover you want to cut, for the savings figure. Capped at the turnover rate. Default 3.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "employees",
+          "average_salary_usd",
+          "annual_turnover_rate_percent"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "employees": 1,
+        "average_salary_usd": 0,
+        "annual_turnover_rate_percent": 0
+      },
+      "key": "tools.hr_calculators_employee_turnover_cost.get"
+    },
+    {
+      "name": "employee_turnover_rate",
+      "title": "Employee turnover rate",
+      "description": "Calculate the employee turnover (attrition) rate for a month, quarter or year from starting headcount, ending headcount and the number of people who left. Use it when you have headcounts and separations and need the rate; it also annualizes a monthly or quarterly rate. Use employee_retention_rate instead when you can split leavers into people who were there at the start and people hired during the period, and employee_turnover_cost to price the turnover in dollars. Returns the turnover rate for the period, the annualized rate, average headcount and a simple retention rate.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "period": {
+            "default": "year",
+            "description": "The length of the measurement period: month, quarter or year. Default year.",
+            "type": "string",
+            "enum": [
+              "month",
+              "quarter",
+              "year"
+            ]
+          },
+          "starting_headcount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Employees on the payroll at the start of the period."
+          },
+          "ending_headcount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Employees on the payroll at the end of the period."
+          },
+          "separations": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "People who left during the period, voluntarily or not."
+          }
+        },
+        "required": [
+          "starting_headcount",
+          "ending_headcount",
+          "separations"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "starting_headcount": 0,
+        "ending_headcount": 0,
+        "separations": 0
+      },
+      "key": "tools.hr_calculators_employee_turnover_rate.get"
+    },
+    {
+      "name": "employee_retention_rate",
+      "title": "Employee retention rate",
+      "description": "Calculate the employee retention rate exactly, by separating leavers who were on the payroll at the start of the period from leavers who were hired during it. Use it when you can tell those two groups of leavers apart; it returns the standard retention rate, the new-hire retention rate, the turnover rate and the ending headcount, and shows why retention and turnover do not add up to 100%. Use employee_turnover_rate instead when you only have one total for people who left.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "starting_headcount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Employees on the payroll when the period opened."
+          },
+          "new_hires": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "People hired during the period."
+          },
+          "leavers_from_starting_group": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Leavers who were already on the payroll when the period opened. Cannot exceed starting_headcount."
+          },
+          "leavers_from_new_hires": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Leavers who were hired during the period. Cannot exceed new_hires."
+          }
+        },
+        "required": [
+          "starting_headcount",
+          "new_hires",
+          "leavers_from_starting_group",
+          "leavers_from_new_hires"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "starting_headcount": 0,
+        "new_hires": 0,
+        "leavers_from_starting_group": 0,
+        "leavers_from_new_hires": 0
+      },
+      "key": "tools.hr_calculators_employee_retention_rate.get"
+    },
+    {
+      "name": "cost_of_a_bad_hire",
+      "title": "Cost of a bad hire",
+      "description": "Estimate the total cost of one bad hire: the salary paid for lost productivity plus recruiting, onboarding, manager time, severance and the cost of hiring a replacement. Use it for a single failed hire with a known salary and tenure. Use employee_turnover_cost instead for the company-wide cost of turnover across many employees, and severance_pay for the pay owed to a departing employee. Every cost line is optional and defaults to the TeamPredict calculator's default; set a line to 0 to leave it out.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "annual_salary_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Annual salary of the role, in US dollars."
+          },
+          "months_employed": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 120,
+            "description": "Months the hire stayed before leaving or being let go, 0 to 120."
+          },
+          "lost_productivity_percent": {
+            "default": 60,
+            "description": "Share of the salary paid during the tenure that bought no useful work, 0 to 100. Default 60.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "recruiting_cost_usd": {
+            "default": 5000,
+            "description": "Recruiting and agency cost, in US dollars. Default 5000.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "onboarding_cost_usd": {
+            "default": 3000,
+            "description": "Onboarding and training cost, in US dollars. Default 3000.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "manager_time_cost_usd": {
+            "default": 4000,
+            "description": "Value of manager and team time spent on the hire, in US dollars. Default 4000.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "severance_and_exit_cost_usd": {
+            "default": 5000,
+            "description": "Severance and exit cost, in US dollars. Default 5000.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "rehire_cost_usd": {
+            "default": 8000,
+            "description": "Cost of finding and hiring the replacement, in US dollars. Default 8000.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "annual_salary_usd",
+          "months_employed"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "annual_salary_usd": 0,
+        "months_employed": 0
+      },
+      "key": "tools.hr_calculators_cost_of_a_bad_hire.get"
+    },
+    {
+      "name": "fte_calculator",
+      "title": "Full-time equivalent (FTE) and ACA count",
+      "description": "Count full-time equivalent employees (FTE) from full-time staff and groups of part-time staff, and run the Affordable Care Act count that decides whether an employer has 50 or more full-time equivalents. Use it for workforce planning, headcount reporting or checking applicable-large-employer status. FTE is total weekly hours divided by the hours of one full-time schedule; the ACA count uses the IRS rule (30 hours a week is full-time, other employees count their monthly hours up to 120 each, divided by 120). Returns both counts; assumes every month looks like the one entered.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "full_time_employees": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Number of full-time employees."
+          },
+          "full_time_hours_per_week": {
+            "default": 40,
+            "description": "Weekly hours of one full-time schedule at your company. Default 40.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 168
+          },
+          "part_time_groups": {
+            "default": [],
+            "description": "Up to 6 groups of part-time staff, each with a head count and weekly hours per person. Leave empty if there are none.",
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "people": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000000,
+                  "description": "People in this group."
+                },
+                "hours_per_week": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 168,
+                  "description": "Hours each person in the group works per week."
+                }
+              },
+              "required": [
+                "people",
+                "hours_per_week"
+              ]
+            }
+          }
+        },
+        "required": [
+          "full_time_employees"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "full_time_employees": 0
+      },
+      "key": "tools.hr_calculators_fte_calculator.get"
+    }
+  ]
+}

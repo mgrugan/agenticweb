@@ -1,0 +1,127 @@
+{
+  "name": "com.clickdecay/mcp-server",
+  "title": "Click Decay",
+  "description": "CTR change, click decomposition and known Search Console data anomalies for numbers you provide.",
+  "url": "https://clickdecay.com/mcp",
+  "tools": [
+    {
+      "name": "project_clicks_at_ctr",
+      "title": "Project clicks at a CTR",
+      "description": "Calculates the clicks a number of impressions would earn at a CTR you choose (impressions × CTR). Use it for a what-if on one period; compare_ctr_periods is for two observed periods and impressions_needed_for_clicks for the opposite direction. The result is a modelled value and may be fractional.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "impressions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Impressions of the period, a whole number."
+          },
+          "ctrPercent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "CTR as a percentage from 0 to 100: 3 means 3%, 0.5 means 0.5%. Not a fraction."
+          }
+        },
+        "required": [
+          "impressions",
+          "ctrPercent"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "impressions": 0,
+        "ctrPercent": 0
+      },
+      "key": "search.mcp_server_project_clicks_at_ctr.get"
+    },
+    {
+      "name": "impressions_needed_for_clicks",
+      "title": "Impressions needed for a click target",
+      "description": "Calculates how many impressions a click target needs at a CTR you choose (clicks ÷ CTR). Use it to size a goal; project_clicks_at_ctr goes the other way. The result is a modelled value. With a CTR of 0 there is no answer, and the result gives the reason instead of a number.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "clicks": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "The click target, a whole number."
+          },
+          "ctrPercent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "CTR as a percentage from 0 to 100: 3 means 3%, 0.5 means 0.5%. Not a fraction."
+          }
+        },
+        "required": [
+          "clicks",
+          "ctrPercent"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "clicks": 0,
+        "ctrPercent": 0
+      },
+      "key": "search.mcp_server_impressions_needed_for_click.get"
+    },
+    {
+      "name": "check_gsc_reporting_issues",
+      "title": "Check known Search Console reporting issues",
+      "description": "Lists the known Google Search Console reporting issues, taken from Google's own notices, that overlap the dates you give, with the affected metrics, the sources they apply to and the source link. Without dates it lists every known issue. compare_ctr_periods runs the same check on its own periods; this tool is for dates you compare elsewhere.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "periods": {
+            "description": "Up to four date ranges to check. Leave out to list every known issue.",
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "description": "First day, YYYY-MM-DD, inclusive."
+                },
+                "end": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "description": "Last day, YYYY-MM-DD, inclusive."
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "gsc_ui_export",
+              "bulk_export",
+              "api",
+              "other"
+            ],
+            "description": "Where the numbers come from: gsc_ui_export (Search Console Performance report or its export), bulk_export (BigQuery bulk export), api (Search Console API) or other. Some reporting issues apply to one source only."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.mcp_server_check_gsc_reporting_issues.get"
+    }
+  ]
+}

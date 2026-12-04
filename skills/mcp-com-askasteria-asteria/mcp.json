@@ -1,0 +1,281 @@
+{
+  "name": "com.askasteria/asteria",
+  "title": "Asteria: Astrology, Tarot & Rituals",
+  "description": "Birth chart, synastry, daily horoscope, Waite-Smith tarot, Moon sky, rituals & talismans.",
+  "url": "https://askasteria.com/mcp",
+  "tools": [
+    {
+      "name": "sky_today",
+      "title": "Today's sky, Moon phase and retrogrades",
+      "description": "The sky of a day (default today, or any date): Moon phase, illumination and meaning; Sun and Moon signs; all current planets in signs and degrees; which planets are retrograde (Mercury retrograde, etc.); tightest major sky aspects of the day; and the next new moon and full moon with signs and eclipses. Does not depend on a birth chart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The day to inspect, YYYY-MM-DD (default: today — supports any date)."
+          },
+          "current_city": {
+            "type": "string",
+            "description": "City used to cut the calendar day in local time (optional)."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA time zone used to cut the day (default UTC, or derived from current_city)."
+          },
+          "language": {
+            "type": "string",
+            "description": "Language of the readings: native Asteria texts in en, fr, es, pt-BR, de, ja or zh-Hant (default en; variants like pt-PT, zh-TW or fr-CA normalize automatically; any other language code falls back to English texts with a translation note)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.asteria_sky_today.get"
+    },
+    {
+      "name": "tarot_draw",
+      "title": "Tarot reading (Waite-Smith draw)",
+      "description": "Draws 1 to 10 distinct cards at random from the 78-card Waite-Smith (1909) tarot deck and returns the reading of each, in the order drawn: a card of the day, or a free spread whose positions you assign in that order. Cards are shown from the 1909 Waite-Smith deck (with preview in Vitraux and 1713 Marseille in the interactive view). Returns each card's meaning, key sentence and deterministic table signals (tonality, dominants, fate balance, dominant suit & pace, Waite recurrences, quintessence): synthesizing the draw as a whole for the person's question is left to the assistant, from these text",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "How many cards to draw (default 1)."
+          },
+          "deck": {
+            "type": "string",
+            "enum": [
+              "full",
+              "majors"
+            ],
+            "description": "full: all 78 cards (default); majors: the 22 major arcana."
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "full",
+              "short"
+            ],
+            "description": "full: each card's whole reading; short: its opening meaning, as in a spread (default: full up to 3 cards, short beyond)."
+          },
+          "allow_reversed": {
+            "type": "boolean",
+            "description": "Whether cards may be drawn reversed (default false, upright with polarity carried by the table; set true if the person asks for reversed cards)."
+          },
+          "question": {
+            "type": "string",
+            "description": "The person's question, in her words, if she asked one (never stored)."
+          },
+          "language": {
+            "type": "string",
+            "description": "Language of the readings: native Asteria texts in en, fr, es, pt-BR, de, ja or zh-Hant (default en; variants like pt-PT, zh-TW or fr-CA normalize automatically; any other language code falls back to English texts with a translation note)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "count": 3
+      },
+      "key": "tools.asteria_tarot_draw.get"
+    },
+    {
+      "name": "tarot_yes_no",
+      "title": "Tarot yes or no",
+      "description": "Answers a yes-or-no question with the Waite-Smith tarot, by the app's rule: major arcana are turned over one by one until a card decides (Judgement says yes, The Hanged Man says no, The Fool asks to rephrase the question). Supports optional deck cutting (`cut: true`). Returns the answer, the deciding card with its reading, and the cards turned before it, which tell why. Cards are shown from the 1909 Waite-Smith deck (with preview in Vitraux and 1713 Marseille in the interactive view). Returns each card's meaning, key sentence and deterministic table signals (tonality, dominants, fate balance, ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deck": {
+            "type": "string",
+            "enum": [
+              "majors",
+              "full"
+            ],
+            "description": "majors: the 22 major arcana (default); full: all 78 cards."
+          },
+          "cut": {
+            "type": "boolean",
+            "description": "Optional: cut the shuffled deck before turning cards (French 'à la coupe' gesture)."
+          },
+          "question": {
+            "type": "string",
+            "description": "The person's question, in her words, if she asked one (never stored)."
+          },
+          "language": {
+            "type": "string",
+            "description": "Language of the readings: native Asteria texts in en, fr, es, pt-BR, de, ja or zh-Hant (default en; variants like pt-PT, zh-TW or fr-CA normalize automatically; any other language code falls back to English texts with a translation note)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.asteria_tarot_yes_no.get"
+    },
+    {
+      "name": "tarot_spread",
+      "title": "Tarot spread reading",
+      "description": "Lays out one of the app's multi-card tarot spreads (Three cards, Lunation arc, Relationship mirror, Decision fork, Seven cards, Celtic Cross, Twelve houses) using the 1909 Waite-Smith deck and draws a card for each position. Returns the spread, every position's name, meaning and card reading, plus deterministic table signals (tonality, dominants, fate balance, suit pace, Waite recurrences, quintessence). For `three_card`, pass `lens: \"intentions\"` when reading what two people think, feel and want. By default only the 22 major arcana are drawn, as in the app; deck \"full\" draws from all 78. Card",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "spread": {
+            "type": "string",
+            "enum": [
+              "three_card",
+              "lunation_arc",
+              "relationship_mirror",
+              "decision_fork",
+              "seven_card",
+              "celtic_cross",
+              "twelve_houses"
+            ],
+            "description": "Which multi-card spread to lay out."
+          },
+          "lens": {
+            "type": "string",
+            "enum": [
+              "general",
+              "intentions"
+            ],
+            "description": "For `three_card`: `general` (Past / Present / Direction, default) or `intentions` (Head / Heart / Desire — someone's intentions)."
+          },
+          "deck": {
+            "type": "string",
+            "enum": [
+              "majors",
+              "full"
+            ],
+            "description": "majors: the 22 major arcana (default); full: all 78 cards."
+          },
+          "allow_reversed": {
+            "type": "boolean",
+            "description": "Whether cards may be drawn reversed (default false, upright with polarity carried by the table; set true if the person asks for reversed cards)."
+          },
+          "question": {
+            "type": "string",
+            "description": "The person's question, in her words, if she asked one (never stored)."
+          },
+          "language": {
+            "type": "string",
+            "description": "Language of the readings: native Asteria texts in en, fr, es, pt-BR, de, ja or zh-Hant (default en; variants like pt-PT, zh-TW or fr-CA normalize automatically; any other language code falls back to English texts with a translation note)."
+          }
+        },
+        "required": [
+          "spread"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "spread": "three_card"
+      },
+      "key": "tools.asteria_tarot_spread.get"
+    },
+    {
+      "name": "ritual",
+      "title": "Ritual (Moon, protection, Kabbalah & guardian angels)",
+      "description": "Finds authentic magical rituals in the Asteria app's 170-ritual catalogue — from 3-minute gestures with no material (`effort: \"no_material\"`), tonight's Moon rituals (`moon_phase: \"today\"`), protection, love, home or cleansing rites, to the great Kabbalah ceremonies (Kabbalistic Cross, pentagram, middle pillar) — and returns every step in order with spoken words, phonetic pronunciation and meaning side by side, verses, timing and materials. Search by intention (beginning, calm, clarity, cleansing, confidence, energy, gratitude, grief, home, love, money, protection, release, work), by Moon phas",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "intention": {
+            "type": "string",
+            "enum": [
+              "beginning",
+              "calm",
+              "clarity",
+              "cleansing",
+              "confidence",
+              "energy",
+              "gratitude",
+              "grief",
+              "home",
+              "love",
+              "money",
+              "protection",
+              "release",
+              "work"
+            ],
+            "description": "What the ritual is for."
+          },
+          "moon_phase": {
+            "type": "string",
+            "enum": [
+              "new_moon",
+              "waxing_crescent",
+              "first_quarter",
+              "waxing_gibbous",
+              "full_moon",
+              "waning_gibbous",
+              "last_quarter",
+              "waning_crescent",
+              "today"
+            ],
+            "description": "A Moon phase, or \"today\" for the phase of the day."
+          },
+          "effort": {
+            "type": "string",
+            "enum": [
+              "no_material",
+              "simple",
+              "all"
+            ],
+            "description": "Filter by preparation needed: `no_material` (short gestures with nothing to prepare), `simple` (1–2 everyday items, ≤ 15 min), or `all`."
+          },
+          "family": {
+            "type": "string",
+            "enum": [
+              "ceremony",
+              "moon",
+              "purification",
+              "prayer",
+              "psalm",
+              "talisman",
+              "fire",
+              "offering"
+            ],
+            "description": "A family of rituals."
+          },
+          "name": {
+            "type": "string",
+            "description": "A ritual's name or id, e.g. Kabbalistic Cross, qabalistic-cross, middle-pillar."
+          },
+          "birth_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Birth date, YYYY-MM-DD: returns the guardian angels (genii) of that birth."
+          },
+          "birth_time": {
+            "type": "string",
+            "pattern": "^\\d{1,2}:\\d{2}$",
+            "description": "Birth time on the local clock of the birth place, HH:MM: adds the angel of the hour of birth."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA time zone used to cut the day for moon_phase \"today\" (default UTC)."
+          },
+          "question": {
+            "type": "string",
+            "description": "The person's question, in her words, if she asked one (never stored)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "A search lists 10 rituals at a time: the rank of the first to list (default 0)."
+          },
+          "language": {
+            "type": "string",
+            "description": "Language of the readings: native Asteria texts in en, fr, es, pt-BR, de, ja or zh-Hant (default en; variants like pt-PT, zh-TW or fr-CA normalize automatically; any other language code falls back to English texts with a translation note)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.asteria_ritual.get"
+    }
+  ]
+}

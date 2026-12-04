@@ -1,0 +1,14 @@
+# Pira Experience
+
+Sport fishing in Paraguay: areas, species, rules, river levels and local lodges, guides and boats.
+
+Hosted MCP server `https://mcp.piraexperience.com/mcp`, listed in the official MCP registry as `com.piraexperience/pira-experience`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Buscar prestadores de pesca** (`tools.pira_experience_buscar_prestadores.get`): Busca en el directorio de Pira Experience (lodges de pesca, guías, alojamientos, barcos hotel, embarcaciones, excursiones, tiendas de pesca y torneos de Paraguay) por zona, categoría, especie que se pesca en su zona, idioma en que atienden o texto libre. Devuelve hasta 20 prestadores (nombre, rubro, zona, precio orientativo o Consultar, idiomas, puntaje de Google si lo hay y link a la ficha, donde está su contacto) y el total encontrado. No da teléfonos ni mails.
+- **Listar las zonas de pesca** (`tools.pira_experience_listar_zonas.get`): Devuelve las zonas de pesca de la guía sobre los ríos de Paraguay, con su departamento, río, qué las distingue, qué especies se pescan, cuántos prestadores hay por rubro y el link a su página. Con una especie, devuelve solo las zonas donde se pesca.
+- **Ficha de una especie** (`tools.pira_experience_info_especie.get`): Devuelve la ficha de una especie de pesca deportiva de Paraguay: nombre en tres idiomas, nombre científico, temporada, técnica, zonas donde se pesca, talla mínima legal y el link a su página. Sin especie, devuelve la lista de las especies de la guía.
+- **Normas de pesca en Paraguay** (`tools.pira_experience_normas_de_pesca.get`): Devuelve las normas de pesca deportiva de Paraguay tal como las publica la guía: licencia del MADES, tallas mínimas, artes permitidas y cupo, veda anual, medidas extraordinarias vigentes y lo que corre para pescadores extranjeros, con el link a la página de cada tema. Sin tema, devuelve todas.
+- **Nivel del río hoy** (`tools.pira_experience_nivel_del_rio.get`): Devuelve la última altura publicada por la Dirección de Meteorología e Hidrología de Paraguay en la estación de cada zona (o de una zona), con la variación del día, la de los últimos 7 días y la fecha de cada lectura. Una estación sin lectura reciente sale marcada, sin cifra de hoy.
+- **Cómo llegar y cruzar la frontera** (`tools.pira_experience_como_llegar.get`): Devuelve los pasos de frontera y aeropuertos con control migratorio que sirven para llegar a una zona de pesca (o todos los de un país vecino): qué une cada paso, horario, notas y cierres vigentes, más los pasos que Migraciones tiene inhabilitados, la fecha de la consulta y el link a la página con documentos, auto y vuelta con el pescado.

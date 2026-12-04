@@ -1,0 +1,237 @@
+{
+  "name": "app.awardia/awardia",
+  "title": "Awardia",
+  "description": "EU public tenders for AI agents: open tenders, award history, competitors and bid intelligence.",
+  "url": "https://awardia.app/mcp",
+  "tools": [
+    {
+      "name": "get_coverage",
+      "title": "Data coverage",
+      "description": "FREE. What data Awardia holds: sources, countries, date range, number of open tenders and award notices. Useful to check before searching a country or period.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.awardia_get_coverage.get"
+    },
+    {
+      "name": "search_tenders",
+      "title": "Search open tenders",
+      "description": "Free during beta. Find OPEN public tenders (deadline still in the future) by keywords, country, region, CPV sector and value. EU-wide from TED; for Portugal also every national call for tender of any value (Diário da República). Returns title, buyer, country, region, CPV codes, estimated value, submission deadline, official link and tender documents link, plus 'competition': how contested this buyer's past contracts in the same kind of work were (median bidders, single-bid share, median % below the estimate, sample size). Use bid_intelligence for a price range and rivals. If nothing matches ex",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "description": "What you are looking for. English works across all countries (matched via the EU CPV vocabulary); adding the same words in the target country's language (e.g. 'school renovation escola requalificação') also matches tender titles and descriptions.",
+            "type": "string",
+            "maxLength": 300
+          },
+          "countries": {
+            "description": "ISO 3166-1 alpha-2 country codes where the work is performed, e.g. [\"PT\",\"ES\"]",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            }
+          },
+          "cpv_prefixes": {
+            "description": "CPV code prefixes; '45' = construction, '72' = IT services, '3021' = computers",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 8
+            }
+          },
+          "min_value": {
+            "description": "Minimum estimated value",
+            "type": "number"
+          },
+          "max_value": {
+            "description": "Maximum estimated value",
+            "type": "number"
+          },
+          "deadline_after": {
+            "description": "ISO date; default now",
+            "type": "string"
+          },
+          "region": {
+            "description": "Place name: district or municipality (e.g. 'Lisboa', 'Sintra'). Matches the work location or the buyer's name; most precise for Portugal.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "limit": {
+            "description": "Max results, default 10, max 25",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.awardia_search_tenders.search"
+    },
+    {
+      "name": "award_history",
+      "title": "Past contract awards",
+      "description": "Free during beta. Who won past public contracts, at what price, against how many bidders, and by which procedure (open call, prior consultation, direct award). Filter by buyer, winner, CPV sector and region. For Portugal covers every public contract (Portal BASE), incl. small direct awards. Returns summary stats, top winners and recent awards.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "buyer": {
+            "description": "Part of the contracting authority's name",
+            "type": "string",
+            "maxLength": 200
+          },
+          "winner": {
+            "description": "Part of the winning company's name",
+            "type": "string",
+            "maxLength": 200
+          },
+          "cpv_prefixes": {
+            "description": "CPV code prefixes; '45' = construction, '72' = IT services, '3021' = computers",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 8
+            }
+          },
+          "countries": {
+            "description": "ISO 3166-1 alpha-2 country codes where the work is performed, e.g. [\"PT\",\"ES\"]",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            }
+          },
+          "region": {
+            "description": "Place name: district or municipality (e.g. 'Lisboa', 'Sintra'). Matches the work location or the buyer's name; most precise for Portugal.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "since": {
+            "description": "ISO date, e.g. 2024-01-01",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Max results, default 10, max 25",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.awardia_award_history.get"
+    },
+    {
+      "name": "bid_intelligence",
+      "title": "Bid / no-bid and price range",
+      "description": "Free during beta. Should I bid, and at what price? For an open tender (tender_id from search_tenders/match_company, or a pasted tender link) or a buyer+sector, analyses comparable past contracts: typical number of bidders, share of single-bid contests, how far below the estimate winners bid, a price range for this tender, incumbents, the companies that most often bid (with win rates), how often the buyer awards without an open call, and recent awards. Compares with the same buyer and sector, else the same kind of work nearby (district). States its sample size. Does not read the tender document",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "tender_id": {
+            "description": "Id of an open tender, e.g. '673746-2026', or a link to it (awardia.app/t/…, TED or Portal BASE page)",
+            "type": "string",
+            "maxLength": 400
+          },
+          "buyer": {
+            "description": "Buyer name or tax id (if no tender_id)",
+            "type": "string",
+            "maxLength": 200
+          },
+          "cpv": {
+            "description": "CPV code or prefix of the sector (if no tender_id)",
+            "type": "string",
+            "maxLength": 8
+          },
+          "country": {
+            "description": "ISO alpha-2 country, e.g. PT",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.awardia_bid_intelligence.get"
+    },
+    {
+      "name": "expiring_contracts",
+      "title": "Contracts ending soon",
+      "description": "Free during beta. Public contracts whose term ends soon, so the buyer will likely re-tender: a sales pipeline before tenders are published. Returns buyer, incumbent supplier(s), value, start and expected end date.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cpv_prefixes": {
+            "description": "CPV code prefixes; '45' = construction, '72' = IT services, '3021' = computers",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 8
+            }
+          },
+          "countries": {
+            "description": "ISO 3166-1 alpha-2 country codes where the work is performed, e.g. [\"PT\",\"ES\"]",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            }
+          },
+          "region": {
+            "description": "Place name: district or municipality (e.g. 'Lisboa', 'Sintra'). Matches the work location or the buyer's name; most precise for Portugal.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "buyer": {
+            "description": "Part of the buyer's name",
+            "type": "string",
+            "maxLength": 200
+          },
+          "months_ahead": {
+            "description": "Look-ahead window, default 12 months",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 36
+          },
+          "min_value": {
+            "description": "Minimum awarded value",
+            "type": "number"
+          },
+          "limit": {
+            "description": "Max results, default 10, max 50",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.awardia_expiring_contracts.get"
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "name": "com.fortitude21/dangerous-goods",
+  "title": "Fortitude21 Dangerous Goods, Packaging and CBAM Tools",
+  "description": "Dangerous goods and CBAM calculators plus search and quote tools for Fortitude21's container range",
+  "url": "https://fortitude21.com/mcp",
+  "tools": [
+    {
+      "name": "un_number_packaging",
+      "title": "UN number to permitted UN packaging",
+      "description": "Find which UN-approved packagings may carry a dangerous liquid under ADR 2025 Table A and its packing instructions. Use when: the user has a UN number from section 14 of a safety data sheet, or a substance name, and asks what it can travel in and how large. Instead: decode_un_packaging_mark to read a mark already on a container; adr_1000_points to test a vehicle load. Inputs: send un or name. If both arrive, un wins and name is not read. name is a case-insensitive substring search over proper shipping names and common names and needs at least 3 characters, so a broad word such as \"acid\" return",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "un": {
+            "type": "string",
+            "description": "Four digits, with or without a \"UN\" prefix, e.g. \"1203\" or \"UN 1203\""
+          },
+          "name": {
+            "type": "string",
+            "description": "Substance name, e.g. \"acetone\""
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.dangerous_goods_un_number_packaging.get"
+    },
+    {
+      "name": "ibc_inspection_dates",
+      "title": "IBC test and inspection due dates",
+      "description": "Work out when an IBC (intermediate bulk container) is due for its leakproofness test and its 2.5-year and 5-year inspections, the last month it may be filled and, for plastic and composite IBCs, the end of its five-year life. Use when: the user asks whether an IBC is in date or may still be filled. Instead: decode_un_packaging_mark to read the rest of an IBC mark; bund_size to size spill containment under IBCs. Inputs: mark alone is enough, since the code and month of manufacture are read from it. Otherwise send made, plus code if known; without code a composite 31HA1 tote is assumed. leak and",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mark": {
+            "type": "string",
+            "description": "The IBC UN mark from the plate; the code and month of manufacture are read from it, e.g. \"31HA1/Y/03 22/D/BAM 12345/10800/1200\""
+          },
+          "code": {
+            "type": "string",
+            "description": "IBC code when no mark is given, e.g. 31HA1 (composite), 31H1 (rigid plastic), 31A (steel)"
+          },
+          "made": {
+            "type": "string",
+            "description": "Month of manufacture, e.g. \"03/2022\", \"2022-03\" or \"March 2022\""
+          },
+          "leak": {
+            "type": "string",
+            "description": "Month of the last leakproofness test, same formats"
+          },
+          "insp": {
+            "type": "string",
+            "description": "Month of the last inspection, same formats. Usually the same month as leak"
+          },
+          "repair": {
+            "type": "string",
+            "description": "Month of the last repair, if any"
+          },
+          "bottle": {
+            "type": "string",
+            "description": "Month the inner receptacle was replaced, for remanufactured composite IBCs"
+          },
+          "regime": {
+            "type": "string",
+            "enum": [
+              "un",
+              "us"
+            ],
+            "description": "un: UN Model Regulations and ADR (default). us: 49 CFR 180.352"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.dangerous_goods_ibc_inspection_dates.get"
+    },
+    {
+      "name": "bund_size",
+      "title": "Bund and spill pallet sizing",
+      "description": "Work out the minimum sump capacity for a bund or spill pallet under the containment rule where the containers are stored, and name the rule. Use when: sizing a spill pallet, bund or drip tray. Instead: ibc_inspection_dates for IBC tests; un_number_packaging for container approval. Inputs: count only the containers stored together over one bund; size separate stores in separate calls. Give at least one count: drums, ibcs, small and other add up, and small and other each need their size. liquid and mode=tray can change which rule applies. With no region the rule for England is used; a country wi",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "description": "A region code (gb-eng, gb-wls, gb-sct, gb-nir, ie, de, fr, nl, es, us, ca, au, nz, sg, jp, world), a country name or a US state such as \"Texas\""
+          },
+          "liquid": {
+            "type": "string",
+            "description": "oil (fuel, diesel, petrol; the default), flam (flammable liquids), other (chemicals), or waste (US only)"
+          },
+          "drums": {
+            "type": "integer",
+            "description": "Number of 205-litre drums"
+          },
+          "ibcs": {
+            "type": "integer",
+            "description": "Number of 1,000-litre IBCs"
+          },
+          "small": {
+            "type": "integer",
+            "description": "Number of smaller containers; needs smallSize"
+          },
+          "smallSize": {
+            "type": "number",
+            "description": "Litres in each smaller container, e.g. 25"
+          },
+          "other": {
+            "type": "integer",
+            "description": "Number of other containers; needs otherSize"
+          },
+          "otherSize": {
+            "type": "number",
+            "description": "Litres in each other container, e.g. 500"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "bund",
+              "tray"
+            ],
+            "description": "bund (default) for a bund or spill pallet, tray for a drip tray"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.dangerous_goods_bund_size.get"
+    },
+    {
+      "name": "jerry_can_quantity",
+      "title": "Water or fuel quantity in jerry cans",
+      "description": "Work out how much water or fuel to hold, with a margin, and how many jerry cans and 20 ft containers that takes. Use when: planning an emergency water store, or fuel for a trip, boat, generator or machinery. Instead: un_number_packaging for transport rules. Water (the default): people times days times the scenario's litres a person a day. Rates: relief 15 (Sphere minimum, the default); acute 7.5; protracted 50; survival 3; national advice nl, se and dk 3, no 2.86, fi and de 2; custom takes rate. National scenarios also supply a household of 4 and their own days when those are left out. Fuel (m",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "water",
+              "fuel"
+            ],
+            "description": "water (default) or fuel. Set to fuel when distance, hours, kva or consumption is given"
+          },
+          "scenario": {
+            "type": "string",
+            "description": "Water: relief (default), acute, protracted, survival, nl, se, no, fi, dk, de, custom. Fuel: road (default), overland, marine, generator, agri, direct"
+          },
+          "people": {
+            "type": "number",
+            "description": "Water: people to supply. Required unless a national scenario sets a household of 4"
+          },
+          "days": {
+            "type": "number",
+            "description": "Water: days to cover. Required unless the scenario sets it"
+          },
+          "weeks": {
+            "type": "number",
+            "description": "Weeks to cover, converted to days when days is not given"
+          },
+          "rate": {
+            "type": "number",
+            "description": "Water, custom scenario: litres a person a day"
+          },
+          "distance": {
+            "type": "number",
+            "description": "Fuel, road and overland: trip distance in km (miles with units=us). Required for those scenarios"
+          },
+          "consumption": {
+            "type": "number",
+            "description": "Fuel: L/100 km for road and overland, L/h for marine, agri and generator; with units=us, miles per US gallon or US gallons an hour. Defaults noted in assumed"
+          },
+          "hours": {
+            "type": "number",
+            "description": "Fuel, marine, agri and generator: running hours to cover. Required for those scenarios"
+          },
+          "kva": {
+            "type": "number",
+            "description": "Fuel, generator: rating in kVA, used with load instead of consumption"
+          },
+          "load": {
+            "type": "number",
+            "description": "Fuel, generator: load in per cent, with kva"
+          },
+          "units_n": {
+            "type": "number",
+            "description": "Fuel: number of vehicles, boats or machines (default 1)"
+          },
+          "volume": {
+            "type": "number",
+            "description": "Litres (US gallons with units=us) to hold. With no scenario it replaces the calculation in either mode"
+          },
+          "reserve": {
+            "type": "number",
+            "description": "Margin in per cent added to the base volume"
+          },
+          "units": {
+            "type": "string",
+            "enum": [
+              "metric",
+              "us"
+            ],
+            "description": "metric (default) or us for miles, mpg and US gallons"
+          },
+          "returnTrip": {
+            "type": "string",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "description": "Fuel, overland: 1 to count the return leg"
+          },
+          "can": {
+            "type": "string",
+            "description": "Optional product slug of the can to size in, e.g. product-20l-nato-steel-fuel-can. Default: the scenario's usual can"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.dangerous_goods_jerry_can_quantity.get"
+    },
+    {
+      "name": "cbam_cost",
+      "title": "EU CBAM certificates and cost",
+      "description": "Work out the EU CBAM certificates owed on imported goods after the free allocation adjustment, what they cost at the official certificate price, and where the importer stands against the 50-tonne annual threshold, on EU default values. Use when: the user asks what CBAM will cost on cement, fertiliser, iron and steel, aluminium or hydrogen imported into the EU. Instead: uk_cbam_cost for imports into the UK. Inputs: one line per goods and origin. cn is the CN code (4 to 10 digits); words such as \"steel tubes\" are matched against the official descriptions and return candidates when several fit. o",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "array",
+            "description": "One item per goods and origin. Or send cn, origin and tonnes for a single line",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cn": {
+                  "type": "string",
+                  "description": "CN code, e.g. \"7310\" or \"73102990\", or words describing the goods"
+                },
+                "origin": {
+                  "type": "string",
+                  "description": "Country of origin: ISO code such as \"CN\" or a name such as \"Viet Nam\""
+                },
+                "tonnes": {
+                  "type": "number",
+                  "description": "Net mass in tonnes"
+                }
+              },
+              "required": [
+                "cn",
+                "origin",
+                "tonnes"
+              ]
+            }
+          },
+          "cn": {
+            "type": "string",
+            "description": "Single line: CN code or words"
+          },
+          "origin": {
+            "type": "string",
+            "description": "Single line: country of origin"
+          },
+          "tonnes": {
+            "type": "number",
+            "description": "Single line: net mass in tonnes"
+          },
+          "period": {
+            "type": "string",
+            "description": "Quarter of import for 2026, e.g. \"2026-Q3\", or a year from 2027, e.g. \"2027\". Default: the current quarter"
+          },
+          "price": {
+            "type": "number",
+            "description": "Certificate price in EUR, to override the published price"
+          },
+          "other_tonnes": {
+            "type": "number",
+            "description": "Other CBAM goods (cement, fertiliser, iron and steel, aluminium) imported this year, tonnes, for the 50 t threshold"
+          },
+          "unit_kg": {
+            "type": "number",
+            "description": "Net mass of one item in kg, e.g. 3.1 for a 20 L steel jerry can, for the cost per item"
+          },
+          "path": {
+            "type": "string",
+            "enum": [
+              "law",
+              "proposal"
+            ],
+            "description": "law (default): the free allocation phase-out in force. proposal: COM(2026) 616, not law"
+          },
+          "compare_with": {
+            "type": "string",
+            "description": "Optional second country of origin: the same lines made there, returned as comparison and never added to the totals"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.dangerous_goods_cbam_cost.get"
+    },
+    {
+      "name": "uk_cbam_cost",
+      "title": "UK CBAM liability",
+      "description": "Work out the UK CBAM liability in pounds on goods imported from 1 January 2027: tonnes times the UK default embedded emissions for the commodity code times the CBAM rate for the sector, with the £50,000 threshold and, if an origin is sent, the EU CBAM cost of the same goods in 2027 for comparison. Use when: the user asks about UK CBAM on aluminium, cement, fertiliser, hydrogen, or iron and steel goods. Instead: cbam_cost for imports into the EU. Inputs: one line per commodity code: code (8 digits; a shorter code or words return candidates) and tonnes. value_gbp, the customs value of all CBAM g",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "array",
+            "description": "One item per commodity code. Or send code and tonnes for a single line",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "UK commodity code, e.g. \"73102990\", or words describing the goods"
+                },
+                "tonnes": {
+                  "type": "number",
+                  "description": "Net mass in tonnes"
+                }
+              },
+              "required": [
+                "code",
+                "tonnes"
+              ]
+            }
+          },
+          "code": {
+            "type": "string",
+            "description": "Single line: commodity code or words"
+          },
+          "tonnes": {
+            "type": "number",
+            "description": "Single line: net mass in tonnes"
+          },
+          "value_gbp": {
+            "type": "number",
+            "description": "Customs value of all CBAM goods imported over the last 12 months, GBP, for the £50,000 threshold"
+          },
+          "origin": {
+            "type": "string",
+            "description": "Optional country of origin, e.g. \"CN\", to add the EU CBAM cost of the same goods in 2027"
+          },
+          "unit_kg": {
+            "type": "number",
+            "description": "Net mass of one item in kg, for the liability per item"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.dangerous_goods_uk_cbam_cost.get"
+    }
+  ]
+}

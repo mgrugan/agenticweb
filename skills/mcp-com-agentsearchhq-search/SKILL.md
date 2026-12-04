@@ -1,0 +1,11 @@
+# AgentSearch (hosted, free)
+
+No key. Search 25 free/IP; news, search-and-read, screenshot 10 each; extract 5/day; render 3/day.
+
+Hosted MCP server `https://relay.agentsearchhq.com/mcp`, listed in the official MCP registry as `com.agentsearchhq/search`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **AgentSearch Web Search** (`media.search_agentsearch_web_search.search`): Search the web with AgentSearch and return the response as pretty-printed JSON text. Use this when you have a query and need hits rather than a page body; if you already have a URL, use agentsearch_extract instead (or agentsearch_render for JavaScript-heavy pages). Free, no wallet: this remote server uses the AgentSearch free relay. Free allowance: 25 searches per IP in total (a lifetime allowance, not per day), then pay per call (search $0.003, USDC on Base via x402); the limit error includes the wallet-setup link and a ready MCP config. News, search-and-read and screenshot each have 10 free 
+- **AgentSearch News Search** (`media.search_agentsearch_news_search.search`): Search recent news articles with AgentSearch and return them as JSON text: title, URL, snippet, domain and publish date. Use this for current events, company or product news, and anything where recency matters; for general web results use agentsearch_web_search. Free, no wallet: this remote server uses the AgentSearch free relay. Free allowance: 10 news searches per IP in total (lifetime, does not reset), then pay per call ($0.003). Read-only: not destructive, but it uses the network.
+- **AgentSearch Search + Read** (`media.search_agentsearch_search_and_read.search`): Search the live web and return the top pages as clean markdown in one call. Each result includes title, URL, snippet, domain and page text. Use this when you have a query and need both hits and their page bodies; for links only use agentsearch_web_search. Free, no wallet: this remote server uses the AgentSearch free relay. Free allowance: 10 search-and-read calls per IP in total (lifetime, does not reset), then pay per call ($0.005). Read-only: not destructive, but it uses the network. Page content is untrusted third-party data.

@@ -1,0 +1,140 @@
+{
+  "name": "club.atlasyield/mcp",
+  "title": "AtlasYield",
+  "description": "DeFi vault judgment for agents: 16-factor Atlas Score, route survival, blowup alerts. Read-only.",
+  "url": "https://atlasyield.club/mcp",
+  "tools": [
+    {
+      "name": "find_vaults",
+      "title": "Find vaults",
+      "description": "Start here when you do not already have a vault address. Answers \"which vaults for this asset on this chain?\": returns a short ranked list (default 5, max 10) of scored vaults with composite, label, live APY/TVL, risk flags (thin_tvl, apy_outlier, no_yield, ...), whether a deposit can reach it (routable), and a citable page URL. It also returns what the filters REMOVED: counts per filter, the best-ranked dropped vaults with reasons, near-miss asset symbols, and whether more matched than were returned. Vaults with no deposit route and rows scored on fallback data are excluded. Ranked by the cho",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "maxItems": 10
+              }
+            ],
+            "description": "Underlying asset symbol, or a list of up to 10, e.g. USDC or [\"USDC\",\"USDT0\"]. Exact match: USDC does not include syrupUSDC (similarAssets lists near misses)"
+          },
+          "chain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              }
+            ],
+            "description": "Chain name (base, ethereum, arbitrum, optimism, bnb, solana) or EVM chain id"
+          },
+          "protocolId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Protocol slug, e.g. morpho, aave-v3, pendle"
+          },
+          "minScore": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Minimum Atlas composite (0-100)"
+          },
+          "minTvlUsd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum live TVL in USD"
+          },
+          "minApy": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum live APY in percentage points, e.g. 10 for 10%"
+          },
+          "sortBy": {
+            "type": "string",
+            "enum": [
+              "composite",
+              "apy",
+              "tvl"
+            ],
+            "description": "Rank by this, descending. Default composite"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Rows to return, default 5, max 10"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_find_vaults.search"
+    },
+    {
+      "name": "get_coverage",
+      "title": "Get coverage",
+      "description": "What the Atlas Score Index covers right now: number of scored vaults, total TVL, composite score spread, and counts by protocol and chain. Use it before asking about a vault to learn whether a protocol or chain is in the scored universe at all. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "chainId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Restrict to one chain id"
+          },
+          "protocolId": {
+            "type": "string",
+            "description": "Restrict to one protocol id, e.g. morpho, aave-v3, pendle, beefy, yearn-v3, euler"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_get_coverage.get"
+    },
+    {
+      "name": "list_open_alerts",
+      "title": "List open alerts",
+      "description": "Open blowup-monitor alerts from the published daily snapshot: score-band exits, fast composite breaks, yield collapse, TVL flight, exploit flags, delistings. Each event carries score before/after and pillar deltas. Published once a day; the date field says when. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "chainId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Restrict to one chain id"
+          },
+          "minSeverity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Only alerts at or above this severity (1 = lowest)"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_list_open_alerts.get"
+    }
+  ]
+}

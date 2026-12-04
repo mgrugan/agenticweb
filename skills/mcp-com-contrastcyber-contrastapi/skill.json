@@ -1,0 +1,314 @@
+{
+  "slug": "mcp-com-contrastcyber-contrastapi",
+  "name": "ContrastAPI",
+  "description": "Monitor CVEs, packages, domains and IPs. CVE/EPSS/KEV, SBOM, DNS/TLS, IP lookups. No key, x402.",
+  "category": "tools",
+  "homepage": "https://api.contrastcyber.com",
+  "apiBase": "https://api.contrastcyber.com/mcp/",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.contrastcyber%2Fcontrastapi"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.contrastapi_health.get",
+      "name": "Health and Data Freshness",
+      "description": "Database freshness: CVE/KEV/CWE counts and latest entries, and the sync state of each upstream feed. last_synced is when a feed's state was last written; read it with last_status. Costs no credits.",
+      "method": "MCP",
+      "path": "/health",
+      "operationId": "health",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.contrastapi_cve_search.search",
+      "name": "CVE Search",
+      "description": "Search CVEs by severity, CWE, CVSS, EPSS, CISA KEV, ransomware use, Nuclei template, vendor, product and publish date, one page at a time. Call the cve_lookup tool for a full record, and the cpe_search tool to find the names. Which of the found CVEs to fix first? Call cve_triage_bulk (1 credit each, up to 50). A vendor's CVEs ranked by risk? Call cve_triage. Will a CVE that meets the search be added or change? Watch it: call watchlist_edit with endpoint cve_search (Pro key).",
+      "method": "MCP",
+      "path": "/cve_search",
+      "operationId": "cve_search",
+      "inputs": [
+        "severity",
+        "vendor",
+        "product",
+        "cwe_id",
+        "min_cvss",
+        "min_epss",
+        "in_kev",
+        "known_ransomware",
+        "has_nuclei_template",
+        "published_after",
+        "published_before",
+        "kev_added_after",
+        "include_rejected",
+        "sort",
+        "limit",
+        "offset"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.contrastapi_cve_leading.get",
+      "name": "Leading CVEs by EPSS",
+      "description": "List the CVEs most likely to be exploited, by EPSS score (the probability of exploitation in the next 30 days), with a verdict on the top score. To rank by composite risk score, call the cve_triage tool. Which scores are rising now? Call epss_risers. Is there public exploit code for one? Call cve_exploit.",
+      "method": "MCP",
+      "path": "/cve_leading",
+      "operationId": "cve_leading",
+      "inputs": [
+        "vendor",
+        "product",
+        "min_epss",
+        "in_kev",
+        "known_ransomware",
+        "has_nuclei_template",
+        "include_rejected",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.contrastapi_cve_triage.get",
+      "name": "CVE Triage",
+      "description": "Rank the CVEs of a vendor or product by composite risk score, at or above the optional min_risk_score argument, as lean rows (cve_id, risk_score, label). Call the cve_lookup tool for detail, and the cpe_search tool to find the names. Why does a CVE score this high? Call cve_risk_score. Is the product's version still supported? Call product_exposure.",
+      "method": "MCP",
+      "path": "/cve_triage",
+      "operationId": "cve_triage",
+      "inputs": [
+        "vendor",
+        "product",
+        "min_risk_score",
+        "include_rejected",
+        "limit",
+        "offset"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.contrastapi_epss_risers.get",
+      "name": "EPSS Risers",
+      "description": "List the CVEs whose EPSS score rose most over the last 7 or 30 days, with the old and the new score. Filter by vendor, product, KEV state or a minimum score. Call the cve_lookup tool for the details of a CVE. Is there public exploit code? Call cve_exploit. Which score highest now? Call cve_leading.",
+      "method": "MCP",
+      "path": "/epss_risers",
+      "operationId": "epss_risers",
+      "inputs": [
+        "window_days",
+        "vendor",
+        "product",
+        "in_kev",
+        "min_epss",
+        "limit",
+        "offset"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.contrastapi_cpe_search.search",
+      "name": "CPE Search",
+      "description": "Find the CPE vendor and product names that hold a text, ranked by vulnerable CVE count. Pass a name with no % as it is to the vendor and product arguments of the cve_search, cve_triage, cve_leading, product_exposure and epss_risers tools. A package from npm, PyPI or another registry? Call package_check.",
+      "method": "MCP",
+      "path": "/cpe_search",
+      "operationId": "cpe_search",
+      "inputs": [
+        "search",
+        "limit",
+        "offset"
+      ],
+      "testedWith": {
+        "search": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "cve_lookup",
+      "path": "/cve_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "cve_lookup_bulk",
+      "path": "/cve_lookup_bulk",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "cve_products",
+      "path": "/cve_products",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "kev_lookup",
+      "path": "/kev_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "cwe_lookup",
+      "path": "/cwe_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "cve_risk_score",
+      "path": "/cve_risk_score",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "cve_exploit",
+      "path": "/cve_exploit",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "cve_triage_bulk",
+      "path": "/cve_triage_bulk",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "product_exposure",
+      "path": "/product_exposure",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "cvss_calculator",
+      "path": "/cvss_calculator",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "privacy_my_data",
+      "path": "/privacy_my_data",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "password_check",
+      "path": "/password_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "dns_lookup",
+      "path": "/dns_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "dns_takeover_check",
+      "path": "/dns_takeover_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "email_auth_check",
+      "path": "/email_auth_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "email_address_check",
+      "path": "/email_address_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "ssl_check",
+      "path": "/ssl_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "headers_check",
+      "path": "/headers_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "well_known",
+      "path": "/well_known",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "redirect_chain",
+      "path": "/redirect_chain",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "whois_lookup",
+      "path": "/whois_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "wayback_lookup",
+      "path": "/wayback_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "cert_search",
+      "path": "/cert_search",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "subdomain_enum",
+      "path": "/subdomain_enum",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "ip_lookup",
+      "path": "/ip_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "asn_lookup",
+      "path": "/asn_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "d3fend_for_attack",
+      "path": "/d3fend_for_attack",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "driver_lookup",
+      "path": "/driver_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "driver_lookup_bulk",
+      "path": "/driver_lookup_bulk",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "package_check",
+      "path": "/package_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "package_check_bulk",
+      "path": "/package_check_bulk",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "3417716831ebf77d3bd0b3853a178a6d",
+    "screenedAt": "2026-12-04T08:20:46.897Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:20:46.897Z",
+  "agentVersion": "0.1.0"
+}

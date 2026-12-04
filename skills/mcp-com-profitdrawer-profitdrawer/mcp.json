@@ -1,0 +1,186 @@
+{
+  "name": "com.profitdrawer/profitdrawer",
+  "title": "ProfitDrawer",
+  "description": "Read-only small business Q&A, product prices, IRS datasets and calculators from ProfitDrawer.",
+  "url": "https://profitdrawer.com/mcp",
+  "tools": [
+    {
+      "name": "search_profitdrawer",
+      "title": "Search ProfitDrawer answers",
+      "description": "Searches the questions and answers published by ProfitDrawer on small business bookkeeping, taxes, pricing and money. Categories: Bookkeeping basics; Small business taxes; Start a business; Pricing and profit; Personal budgeting; Google Sheets and Excel how-tos; About ProfitDrawer files. Returns up to 10 matching answers, each with id, question, short answer, category, last-updated date and the URL of the answer page. Use get_answer with an id for the full text and source.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Search words or a question."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "Maximum number of answers (1-10). Default 5."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.profitdrawer_search_profitdrawer.search"
+    },
+    {
+      "name": "get_answer",
+      "title": "Get a ProfitDrawer answer",
+      "description": "Returns one answer published by ProfitDrawer by id: question, short answer, full detail, source with label, published and updated dates, answer page URL, Markdown URL, related questions, and the products and calculators the answer mentions. Ids come from search_profitdrawer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Answer id, as returned by search_profitdrawer."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "id": 1
+      },
+      "key": "shopping.profitdrawer_get_answer.get"
+    },
+    {
+      "name": "list_categories",
+      "title": "List answer categories",
+      "description": "Lists the categories of ProfitDrawer's published answers with description, number of answers and category page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.profitdrawer_list_categories.get"
+    },
+    {
+      "name": "get_company_info",
+      "title": "Get ProfitDrawer company facts",
+      "description": "Returns public facts about ProfitDrawer: description, website, founding year with its source, area served, currency, support channels, social profiles and other facts, each with a source. Includes the About page URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.profitdrawer_get_company_info.get"
+    },
+    {
+      "name": "list_products",
+      "title": "List ProfitDrawer products",
+      "description": "Lists ProfitDrawer products (spreadsheets, printables, templates, planners and printed goods) with name, price in USD, file formats, availability, product page URL and Etsy listing URL. Optional filters: words to match, collection, maximum price and file format.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Words to match in the product name, type or collection, for example \"cleaning bookkeeping\"."
+          },
+          "collection": {
+            "type": "string",
+            "enum": [
+              "money",
+              "business-templates",
+              "planners",
+              "kids",
+              "bookkeeping-spreadsheets",
+              "printed"
+            ],
+            "description": "Collection: money = Money & Budget; business-templates = Business Templates & Kits; planners = Planners; kids = Kids & Family; bookkeeping-spreadsheets = Bookkeeping Spreadsheets; printed = Printed Goods."
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Only products at or below this price in USD."
+          },
+          "format": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "File format to match, for example \"Google Sheets\", \"Excel\", \"PDF\", \"PowerPoint\". Matched as text, case-insensitive."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25,
+            "description": "Maximum number of products (1-100). Default 25."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.profitdrawer_list_products.get"
+    },
+    {
+      "name": "query_dataset",
+      "title": "Query a ProfitDrawer dataset",
+      "description": "Returns rows from the datasets published by ProfitDrawer: irs-small-business-tax-deadlines-2027 (IRS small business tax deadlines 2027); irs-standard-mileage-rates (IRS standard mileage rates for business use, 2020 to 2026). Each row includes its IRS source URL and the date it was checked. Optional: filter by column values. Includes the dataset page URL and license.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "enum": [
+              "irs-small-business-tax-deadlines-2027",
+              "irs-standard-mileage-rates"
+            ],
+            "description": "Dataset slug."
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "description": "Column key to value. Text matches case-insensitively as a substring; numbers match exactly. Example: {\"year\": 2025}."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 100,
+            "description": "Maximum number of rows (1-200). Default 100."
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "slug": "irs-small-business-tax-deadlines-2027",
+        "limit": 3
+      },
+      "key": "shopping.profitdrawer_query_dataset.search"
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "name": "ai.mappit/mappit",
+  "title": "Mappit",
+  "description": "The world's news on a live map: place briefings, storylines, statistics, live layers, businesses.",
+  "url": "https://mappit.ai/mcp",
+  "tools": [
+    {
+      "name": "whats_happening",
+      "title": "What's happening",
+      "description": "Use first for the news in a place or the world: \"What's happening in Seattle?\", \"Any news near Lagos?\", \"What's the biggest news today?\", \"What's going on in France this week?\". Returns Mappit's ranking of the top stories (as on the map, each placed where it happened; one per storyline, its thread named), the storylines running through the area, live conditions (earthquakes, air quality, weather) and a short profile of the place. Each story links to the publisher's article (source_url) and to Mappit (url). For what a place is rather than its news (its overview, publishers, radio and TV, compan",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "description": "Where: a place name (\"Seattle\", \"Portland, Maine\", \"Washington State\"), a country (\"France\", \"FR\"), or \"lat,lon\" (e.g. \"47.61,-122.33\"). Omit for the whole world.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "window": {
+            "description": "How far back: \"24h\", \"72h\", \"7d\" or \"30d\" (any number of hours or days up to 30 days). Default: 72h.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "topic": {
+            "description": "Only stories on these topics: a topic slug or name such as \"world-conflict\" or \"Science\"; several separated by commas. get_mappit_info lists them.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "language": {
+            "description": "Only stories in this language (ISO 639-1, e.g. \"en\"). Default: every language.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "detail": {
+            "description": "\"brief\" (default: 8 stories, 5 storylines) or \"full\" (15 stories and 10 storylines, with summaries).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "radius_km": {
+            "description": "Around a place or point, how far to look in km. Default 40 (a state: the whole state).",
+            "type": [
+              "number",
+              "null"
+            ],
+            "default": null
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.mappit_whats_happening.get"
+    },
+    {
+      "name": "list_stories",
+      "title": "List stories",
+      "description": "Page through Mappit's stories for a place, a country or the whole world, newest first (or sort \"trending\" for Mappit's ranking). Use for \"all the news from Kyiv this week\", \"more stories\" after whats_happening, or stories on one topic. Filters: time window, topic, language, and source \"crawler\" for stories Mappit's own crawler read from the publishers. Returns a cursor for the next page. To find stories by words or meaning, use search_mappit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "description": "Where: a place name, place id, country, US state or \"lat,lon\". Omit for the whole world.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "window": {
+            "description": "How far back: \"24h\", \"72h\", \"7d\" or \"30d\" (any number of hours or days up to 30 days). Default: 72h, as in whats_happening.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "topic": {
+            "description": "A topic slug or name (\"science\", \"World & Conflict\"); several separated by commas.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "language": {
+            "description": "ISO 639-1 language code, or omit for every language.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "source": {
+            "description": "\"any\" (default) or \"crawler\" (only stories Mappit's crawler read from the publishers themselves).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "sort": {
+            "description": "\"newest\" (default) or \"trending\" (Mappit's ranking; no cursor).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "cursor": {
+            "description": "The cursor from the previous page, exactly as returned.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "limit": {
+            "description": "Stories per page: default 20, at most 50.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.mappit_list_stories.get"
+    },
+    {
+      "name": "search_mappit",
+      "title": "Search Mappit",
+      "description": "Search Mappit by words or meaning. mode \"keyword\" (default) matches words in stories, storylines, places, businesses, public pins and public collections. mode \"semantic\" finds stories and storylines about an idea even when the words differ, e.g. \"tenants organizing against rent increases\". Reads the whole archive unless given a window; optionally limit to one place. For the latest news in a place, use whats_happening.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "description": "What to look for.",
+            "type": "string"
+          },
+          "types": {
+            "description": "Which kinds of result: any of \"stories\", \"threads\", \"locations\", \"places\" (businesses), \"pins\", \"collections\". Default: stories, threads and locations.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "mode": {
+            "description": "\"keyword\" (default) or \"semantic\" (by meaning; stories and storylines only).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "place": {
+            "description": "Only results at this place (a place name, id or \"lat,lon\").",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "window": {
+            "description": "How far back: \"24h\", \"72h\", \"7d\" or \"30d\" (any number of hours or days up to 30 days). Default: no limit (the whole archive).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "limit": {
+            "description": "Results per kind: default 10, at most 25.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee"
+      },
+      "key": "places.mappit_search_mappit.search"
+    },
+    {
+      "name": "get_location",
+      "title": "Place profile",
+      "description": "A place's profile on Mappit, for what a place is and who covers it: its written overview (geography, economy, recent history), its five latest stories, the storylines active here in the last 72 hours, the publishers that covered it in the last 30 days, live news radio and TV nearby, S&P 500 companies headquartered there, and current conditions. Use for \"tell me about Fort Sumner\" or \"who covers the news in Boise?\". For what's happening there now (the ranked news), use whats_happening.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "description": "The place: a name (\"Boise\", \"Portland, Maine\"), a place id, or \"lat,lon\" (the nearest Mappit place answers).",
+            "type": "string"
+          },
+          "include": {
+            "description": "Sections to include, any of: about, stories, threads, sources, radio_tv, stocks, conditions. Default: about, stories, threads, sources.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "detail": {
+            "description": "\"brief\" (default: the overview clipped) or \"full\" (the whole overview).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "place"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "place": "London"
+      },
+      "key": "places.mappit_get_location.get"
+    },
+    {
+      "name": "list_threads",
+      "title": "List storylines",
+      "description": "The storylines Mappit is following worldwide, ranked as on mappit.ai's Threads page. Each groups many stories about one developing event (\"Iran nuclear talks\", \"Hurricane season\"). Optionally one topic or a time window. Use get_thread for one storyline's stories and Mappit's analysis; whats_happening gives the storylines around one place.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "window": {
+            "description": "Only storylines with news in this window. How far back: \"24h\", \"72h\", \"7d\" or \"30d\" (any number of hours or days up to 30 days). Default: 72h.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "topic": {
+            "description": "A topic slug or name (\"world-conflict\", \"Science\"); several separated by commas.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "cursor": {
+            "description": "The cursor from the previous page, exactly as returned.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "limit": {
+            "description": "How many: default 10, at most 30.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.mappit_list_threads.get"
+    },
+    {
+      "name": "get_digest",
+      "title": "Daily Digest and Week in Review",
+      "description": "Mappit's editions: the Daily Digest (the day's top stories worldwide, as emailed to subscribers) and the weekly Week in Review (an analysis of the week's biggest storylines). Omit date and slug for the latest; set list to true for the archive.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "\"daily\" (default) or \"weekly\".",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "date": {
+            "description": "For a daily digest: its date, like \"2026-09-28\".",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "slug": {
+            "description": "For a Week in Review: its slug, exactly as the list returned it.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "list": {
+            "description": "true for the archive (newest first) instead of one edition.",
+            "type": "boolean",
+            "default": false
+          },
+          "detail": {
+            "description": "\"brief\" (default: long texts clipped) or \"full\".",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.mappit_get_digest.get"
+    }
+  ]
+}

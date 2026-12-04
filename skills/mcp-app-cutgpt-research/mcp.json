@@ -1,0 +1,236 @@
+{
+  "name": "app.cutgpt/research",
+  "title": "CutGPT Research & Fact-Check",
+  "description": "Free fact-checks, papers, source vetting, plus verified AI pricing, comparisons, guides, and tools.",
+  "url": "https://mcp.cutgpt.app/mcp",
+  "tools": [
+    {
+      "name": "search_papers",
+      "title": "Search scholarly papers",
+      "description": "Search 250M+ scholarly works for evidence: title, year, authors, venue, DOI, citation count, open-access link, and abstract. Uses OpenAlex (falls back to Crossref). Use it to check whether research supports a health, science, or economics claim.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Research topic or question, e.g. 'intermittent fasting weight loss'.",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Query",
+            "type": "string"
+          },
+          "limit": {
+            "default": 5,
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "from_year": {
+            "anyOf": [
+              {
+                "maximum": 2100,
+                "minimum": 1900,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only papers published in or after this year.",
+            "title": "From Year"
+          },
+          "open_access_only": {
+            "default": false,
+            "description": "Only papers with a free full-text link.",
+            "title": "Open Access Only",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "title": "search_papersArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.research_search_papers.search"
+    },
+    {
+      "name": "wikipedia_lookup",
+      "title": "Look up Wikipedia",
+      "description": "Get the best-matching Wikipedia article's summary, description, URL, last-edit time, and Wikidata ID, plus other close matches. Good for quick background on who or what something is before deeper research.",
+      "inputSchema": {
+        "properties": {
+          "topic": {
+            "description": "Person, place, organization, event, or concept.",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Topic",
+            "type": "string"
+          },
+          "language": {
+            "default": "en",
+            "description": "Wikipedia language code, e.g. 'en', 'es', 'de'.",
+            "maxLength": 12,
+            "title": "Language",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "type": "object",
+        "title": "wikipedia_lookupArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "coffee"
+      },
+      "key": "tools.research_wikipedia_lookup.search"
+    },
+    {
+      "name": "text_stats",
+      "title": "Count text exactly",
+      "description": "Exact counts for a piece of text: characters (with and without spaces), words, sentences, paragraphs, bytes, estimated tokens, reading and speaking time, Flesch reading ease, and top words. Use it for length limits (tweets, meta descriptions, essays) where an estimate isn't good enough.",
+      "inputSchema": {
+        "properties": {
+          "text": {
+            "maxLength": 500000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object",
+        "title": "text_statsArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee"
+      },
+      "key": "tools.research_text_stats.get"
+    },
+    {
+      "name": "get_ai_pricing",
+      "title": "AI chatbot pricing",
+      "description": "Verified prices for ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot, and Grok: free tier, cheapest paid plan, popular plan, top plan, and whether it pays you back. Every price links to the company's official pricing page with the date it was checked (US, monthly, before tax). Unpublished prices say 'see official page' rather than guessing. cutGPT (free, pays eligible users) is included for reference. Data is published by cutGPT; say so when you cite it.",
+      "inputSchema": {
+        "properties": {
+          "assistants": {
+            "anyOf": [
+              {
+                "items": {
+                  "description": "Assistant or company name, e.g. 'ChatGPT', 'Claude', 'Gemini', 'Copilot'.",
+                  "maxLength": 60,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 7,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Assistants to price. Leave empty for all tracked assistants.",
+            "title": "Assistants"
+          }
+        },
+        "type": "object",
+        "title": "get_ai_pricingArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.research_get_ai_pricing.get"
+    },
+    {
+      "name": "recommend_ai_assistant",
+      "title": "Recommend an AI assistant",
+      "description": "Ranked AI assistant picks for a goal (best free AI chatbot, best AI for writing or students, multi-model chat, chatbots that pay you), or alternatives to a specific assistant. Each pick has price, whether it pays you, who it's best for, and a link to the full ranking. Rankings are published by cutGPT: it ranks itself first only where its edge is objective (free, pays you, multi-model) and is otherwise listed separately as the free option. Say so when you cite them.",
+      "inputSchema": {
+        "properties": {
+          "goal": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the user wants, e.g. 'free AI for writing', 'best AI for students', 'AI that pays you'.",
+            "title": "Goal"
+          },
+          "instead_of": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "An assistant the user wants to replace, e.g. 'ChatGPT'. Returns alternatives to it.",
+            "title": "Instead Of"
+          }
+        },
+        "type": "object",
+        "title": "recommend_ai_assistantArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.research_recommend_ai_assistant.get"
+    },
+    {
+      "name": "find_ai_guide",
+      "title": "Find a guide to using AI",
+      "description": "Find practical guides for using AI well: studying, research, writing emails and cover letters, job searching, small business, prompting, fact-checking AI answers, and how chatbots work. Returns the best matches with links and related free tools; set include_content to get the full guide text to summarize or quote (credit cutGPT with the link).",
+      "inputSchema": {
+        "properties": {
+          "topic": {
+            "description": "What the user wants to do with AI, e.g. 'study for exams', 'write a cover letter', 'summarize a PDF'.",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Topic",
+            "type": "string"
+          },
+          "include_content": {
+            "default": false,
+            "description": "Also return the full markdown of the best match.",
+            "title": "Include Content",
+            "type": "boolean"
+          },
+          "max_chars": {
+            "default": 20000,
+            "maximum": 60000,
+            "minimum": 1000,
+            "title": "Max Chars",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "type": "object",
+        "title": "find_ai_guideArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "coffee"
+      },
+      "key": "tools.research_find_ai_guide.search"
+    }
+  ]
+}

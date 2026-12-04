@@ -1,0 +1,349 @@
+{
+  "name": "com.auracalcs/calculators",
+  "title": "AuraCalcs",
+  "description": "Read-only 2026 paycheck estimates for CA, NY, IL, TX, FL, plus hourly-to-salary. Not tax advice.",
+  "url": "https://mcp.auracalcs.com/mcp",
+  "tools": [
+    {
+      "name": "calculate_paycheck",
+      "title": "Estimate a 2026 paycheck",
+      "description": "Estimate 2026 take-home pay for one paycheck in California, New York, Illinois, Texas, Florida, Nevada, Tennessee, Wyoming, South Dakota, Alaska, New Hampshire, or Washington. Federal income tax, Social Security, Medicare, and that state's withholding use the same figures as auracalcs.com. Returns the paycheck lines, a link to the matching page, the publications and the date they were checked, and a disclaimer. Estimate only.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "payBasis": {
+            "type": "string",
+            "enum": [
+              "annual",
+              "paycheck",
+              "hourly"
+            ],
+            "description": "How amount is entered."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Pay amount in dollars, before tax. Annual salary, one gross paycheck, or an hourly wage."
+          },
+          "hoursPerWeek": {
+            "description": "Used when payBasis is hourly. Defaults to 40.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 168
+          },
+          "weeksPerYear": {
+            "description": "Used when payBasis is hourly. Defaults to 52.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 52
+          },
+          "payFrequency": {
+            "type": "string",
+            "enum": [
+              "weekly",
+              "biweekly",
+              "semimonthly",
+              "monthly",
+              "daily"
+            ],
+            "description": "How often this paycheck is paid."
+          },
+          "filingStatus": {
+            "type": "string",
+            "enum": [
+              "single",
+              "married",
+              "hoh"
+            ],
+            "description": "Form W-4 Step 1(c). New York estimates single and married filing jointly only."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "CA",
+              "NY",
+              "IL",
+              "TX",
+              "FL",
+              "NV",
+              "TN",
+              "WY",
+              "SD",
+              "AK",
+              "NH",
+              "WA"
+            ],
+            "description": "Work state. The page for that state is linked in the result."
+          },
+          "stateAllowances": {
+            "description": "California DE 4 allowances, New York IT-2104 exemptions (0 to 10), or Illinois IL-W-4 line 1. States without an income tax ignore this.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "ilLine2Allowances": {
+            "description": "Illinois IL-W-4 line 2 allowances.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "fedStep2Checkbox": {
+            "description": "Form W-4 Step 2 checkbox.",
+            "type": "boolean"
+          },
+          "fedStep3Credits": {
+            "description": "Form W-4 Step 3 credits for the year.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "fedStep4a": {
+            "description": "Form W-4 Step 4(a) other income for the year.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "fedStep4b": {
+            "description": "Form W-4 Step 4(b) deductions for the year.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "fedStep4cExtra": {
+            "description": "Form W-4 Step 4(c) extra withholding on this paycheck.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "nyLocality": {
+            "description": "New York local tax. Ignored for other states.",
+            "type": "string",
+            "enum": [
+              "none",
+              "nyc",
+              "yonkers_resident",
+              "yonkers_nonresident"
+            ]
+          },
+          "nySdiDeducted": {
+            "description": "Whether the New York employer deducts SDI. Paid Family Leave is still estimated.",
+            "type": "boolean"
+          },
+          "ytdGross": {
+            "description": "Gross pay already received this year. Used only for Social Security and Additional Medicare on this paycheck.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "payBasis",
+          "amount",
+          "payFrequency",
+          "filingStatus",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "payBasis": "annual",
+        "amount": 0,
+        "payFrequency": "weekly",
+        "filingStatus": "single",
+        "state": "CA"
+      },
+      "key": "tools.calculators_calculate_paycheck.get"
+    },
+    {
+      "name": "calculate_1099_tax",
+      "title": "Estimate 2026 1099 and self-employment tax",
+      "description": "Estimate 2026 tax on 1099 / self-employment income: self-employment tax (Social Security and Medicare, with its full breakdown), federal income tax, optional flat state tax, the percent of each payment to set aside, and the quarterly payment. Same math as the auracalcs.com 1099 tax and self-employment tax calculators. Returns a link to the page, sources, the date checked, and a disclaimer. Estimate only.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "grossIncome": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Total 1099 / self-employment income for 2026, before expenses."
+          },
+          "businessExpenses": {
+            "description": "Deductible business expenses for the year. Defaults to 0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "w2Wages": {
+            "description": "Other W-2 wages this year. They use up the Social Security wage base first. Defaults to 0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "filingStatus": {
+            "description": "single or married (filing jointly). Defaults to single.",
+            "type": "string",
+            "enum": [
+              "single",
+              "married"
+            ]
+          },
+          "retirementContributions": {
+            "description": "SEP IRA or solo 401(k) contributions. Defaults to 0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "healthInsurancePremiums": {
+            "description": "Self-employed health insurance premiums. Defaults to 0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "applyQbiDeduction": {
+            "description": "Apply the 20% qualified business income deduction. Defaults to true, like the website.",
+            "type": "boolean"
+          },
+          "stateTaxRate": {
+            "description": "Flat state income tax rate in percent, applied to AGI. Use 0 for no-income-tax states. Defaults to 0, so state tax is left out unless given.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "grossIncome"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "grossIncome": 0
+      },
+      "key": "tools.calculators_calculate_1099_tax.get"
+    },
+    {
+      "name": "calculate_quarterly_estimated_tax",
+      "title": "Plan 2026 quarterly estimated tax",
+      "description": "Work out 2026 federal quarterly estimated tax payments with the IRS safe harbor rules (90% of this year's tax or 100%/110% of last year's), minus withholding, with the four due dates. Same math as the auracalcs.com quarterly estimated tax calculator. Estimate only.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "expectedTax2026": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Expected total 2026 tax: federal income tax plus self-employment tax. calculate_1099_tax can estimate it."
+          },
+          "priorYearTax2025": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Total tax on the 2025 return (Form 1040 line 24). Use 0 only if 2025 had no tax liability and was a full 12-month year."
+          },
+          "priorYearAgiOver150k": {
+            "description": "Was 2025 AGI over $150,000 ($75,000 if married filing separately)? Then the prior-year safe harbor is 110%. Defaults to false.",
+            "type": "boolean"
+          },
+          "withholding": {
+            "description": "Federal tax withheld from W-2 jobs in 2026. Defaults to 0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "paymentsMade": {
+            "description": "Estimated payments already made for 2026. Defaults to 0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "expectedTax2026",
+          "priorYearTax2025"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "expectedTax2026": 0,
+        "priorYearTax2025": 0
+      },
+      "key": "tools.calculators_calculate_quarterly_estimate.get"
+    },
+    {
+      "name": "compare_1099_vs_w2",
+      "title": "Compare a 1099 contract with a W-2 salary",
+      "description": "Compare a 1099 hourly contract with a W-2 salary offer, counting the extra self-employment tax, 401(k) match, health insurance and business expenses. Returns which pays more, by how much, and the break-even 1099 hourly rate. Same math as the auracalcs.com 1099 vs W-2 calculator. Estimate only.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "w2Salary": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "W-2 annual salary offered."
+          },
+          "hourlyRate1099": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "1099 hourly contract rate offered."
+          },
+          "employer401kMatchPercent": {
+            "description": "Employer 401(k) match as a percent of salary. Defaults to 0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "employerHealthInsurance": {
+            "description": "Employer-paid health insurance per year. Defaults to 0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "paidDaysOff": {
+            "description": "Paid vacation and holiday days in the W-2 job. Defaults to 0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 260
+          },
+          "billableHoursPerWeek": {
+            "description": "Billable hours per week on the contract. Defaults to 40.",
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 168
+          },
+          "weeksWorkedPerYear": {
+            "description": "Weeks worked per year on the contract. Defaults to 48, like the website.",
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 52
+          },
+          "businessExpenses": {
+            "description": "Business expenses as a contractor per year. Defaults to 0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "w2Salary",
+          "hourlyRate1099"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "w2Salary": 0,
+        "hourlyRate1099": 0
+      },
+      "key": "tools.calculators_compare_1099_vs_w2.get"
+    }
+  ]
+}

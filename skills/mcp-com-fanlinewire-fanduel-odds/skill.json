@@ -1,0 +1,113 @@
+{
+  "slug": "mcp-com-fanlinewire-fanduel-odds",
+  "name": "FanLine Wire — Real-Time FanDuel Odds",
+  "description": "Live and prematch FanDuel odds, price drops and feed health. No key, no signup.",
+  "category": "shopping",
+  "homepage": "https://fanlinewire.com",
+  "apiBase": "https://fanlinewire.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.fanlinewire%2Ffanduel-odds"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "shopping.fanduel_odds_get_live_fixtures.get",
+      "name": "get_live_fixtures",
+      "description": "In-play (live) rows from the FanLine Wire tape: the markets that just ticked while a game is running, with their American prices. Use it for live odds displays, in-play modelling or feature engineering, cross-book middles and arbitrage checks on the live FanDuel prices, and any agent workflow that needs what is moving right now. Only rows with status \"OPEN\" carry a tradeable price — never present a SUSPENDED or CLOSED row as live, and never render an unpriced selection (american:null) as a number. The rows are the live slice of a rolling ~20-row tape window, not the full live board: read live_",
+      "method": "MCP",
+      "path": "/get_live_fixtures",
+      "operationId": "get_live_fixtures",
+      "inputs": [
+        "sport",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.fanduel_odds_get_prematch_fixtures.get",
+      "name": "get_prematch_fixtures",
+      "description": "Pre-match (pre-game) rows from the FanLine Wire tape: the upcoming markets that just ticked, with their American prices. Same shape as get_live_fixtures, with inplay false. Use it for pre-game prices, model inputs and no-vig-style work on the FanDuel card. These rows are the prematch slice of the same rolling ~20-row tape window, not the whole card — prematch_total carries the real coverage number (it counts markets, not rows), so never describe the row count as the size of the card. Only status \"OPEN\" is tradeable. Not a bet-placement service, not a multi-book comparison, not an opening/closi",
+      "method": "MCP",
+      "path": "/get_prematch_fixtures",
+      "operationId": "get_prematch_fixtures",
+      "inputs": [
+        "sport",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.fanduel_odds_get_market_summary.get",
+      "name": "get_market_summary",
+      "description": "What the collector is tracking right now: live and prematch market totals plus the per-sport breakdown (FanDuel's own sport names). Use it before a board fetch to see whether anything is live, to resolve a sport= filter to a name that actually has markets, and to describe coverage honestly — the totals are market counts, not rows in the tape window. Cheap and free: it is one read of the same cached document. With sport given it also reports that sport's own live/prematch counts. Carries no prices: it answers \"how much is covered\", not \"what are the odds\", and it is not a schedule, an uptime re",
+      "method": "MCP",
+      "path": "/get_market_summary",
+      "operationId": "get_market_summary",
+      "inputs": [
+        "sport"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.fanduel_odds_get_price_drops.get",
+      "name": "get_price_drops",
+      "description": "Recent price moves against the bettor: outcomes whose price just shortened on the FanLine Wire tape, newest first, with the American price before and after and the move in implied-probability terms. Use it for dropping-odds / steam-move signal, market-movement narratives and as a candidate list for value screening. The feed holds only the most recent few moves (up to 12) and states no cause — it never proves a move is informed money, and it is not a line-movement history, a multi-book comparison or a bet-placement service. Snapshot results yourself if you need history.",
+      "method": "MCP",
+      "path": "/get_price_drops",
+      "operationId": "get_price_drops",
+      "inputs": [
+        "min_pct",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.fanduel_odds_get_feed_health.get",
+      "name": "get_feed_health",
+      "description": "Feed liveness and freshness: whether the odds collector answered, how long it took to build the document (X-Server-Ms), generated_at, sequence, seconds since the last tick and the current board size. Call it before describing any price as current, and after an outage. This tool does NOT fail when the collector is down — reachable:false with ok:false IS the answer, so a data tool's isError can be told apart from a real outage. generated_at is the newest tick the collector recorded, so a settled board (no live games moving) shows a growing age without being broken; judge health by generated_at a",
+      "method": "MCP",
+      "path": "/get_feed_health",
+      "operationId": "get_feed_health",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_fixture_by_name",
+      "path": "/get_fixture_by_name",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "854fed6d18a0406591926926942c8818",
+    "screenedAt": "2026-12-04T08:24:19.507Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:24:19.507Z",
+  "agentVersion": "0.1.0"
+}

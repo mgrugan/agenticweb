@@ -1,0 +1,137 @@
+{
+  "slug": "mcp-com-foreclosure-radar-mcp",
+  "name": "AI法拍雷達",
+  "description": "台灣法院法拍案件唯讀查詢：搜尋案件、單案標的與風險字樣、縣市行政區概況、知識庫、降價階梯與逾期差額試算。免費免註冊。",
+  "category": "tools",
+  "homepage": "https://foreclosure-radar.com/f/developers/mcp/",
+  "apiBase": "https://foreclosure-radar.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.foreclosure-radar%2Fmcp"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.mcp_get_auction_overview.get",
+      "name": "法拍概況與資料新鮮度",
+      "description": "回傳 AI法拍雷達收錄的法拍案件概況：進行中與停拍件數、房屋／土地／動產件數、7 天與 30 天內開標件數、近期新上架，以及資料更新到什麼時候（司法院系統停機時會明講資料停更）。回答「現在有多少法拍」前先看這個。",
+      "method": "MCP",
+      "path": "/get_auction_overview",
+      "operationId": "get_auction_overview",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_search_auctions.search",
+      "name": "搜尋法拍案件",
+      "description": "依縣市、行政區、類型（房屋／土地／動產）、拍次、點交、開標日期範圍、法院、地址關鍵字、風險字樣排除、空屋、全部產權篩選進行中的法拍案件，最多 10 筆；每筆有地址、法院與案號、拍次、開標日、點交、公告風險字樣、使用分區與案件頁網址。不提供底價，也不能依價格篩選或排序（底價登入網站後查看）。",
+      "method": "MCP",
+      "path": "/search_auctions",
+      "operationId": "search_auctions",
+      "inputs": [
+        "county",
+        "district",
+        "kind",
+        "round",
+        "handover",
+        "sale_within_days",
+        "court",
+        "keyword",
+        "exclude_risks",
+        "vacant_only",
+        "whole_ownership_only",
+        "status",
+        "sort",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_calc_price_cut_floor.get",
+      "name": "降價階梯計算（法定下限）",
+      "description": "給第一拍的底價（你自己填的數字），算出二拍、三拍底價「依法不會低於」多少（強制執行法第 91、92 條：每次酌減不得逾 20%，所以二拍不低於 80%、三拍不低於 64%）；選填目前公告底價，可再算「下一次減價的最低可能」。這是法定下限不是預測，不查任何案件、不提供案件底價。",
+      "method": "MCP",
+      "path": "/calc_price_cut_floor",
+      "operationId": "calc_price_cut_floor",
+      "inputs": [
+        "first_round_price_twd",
+        "current_price_twd"
+      ],
+      "testedWith": {
+        "first_round_price_twd": 1
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_calc_payment_shortfall.get",
+      "name": "得標後尾款與逾期差額試算",
+      "description": "給得標價與已繳保證金（你自己填的數字），算尾款（得標價減保證金）；若逾期不繳，依強制執行法第 68-2 條試算「再拍賣價金低於原得標價加費用」的差額、保證金能不能抵、還欠多少。再拍賣價金與費用是你的假設（不給就回 100%／90%／80%／70% 對照），不是預測。",
+      "method": "MCP",
+      "path": "/calc_payment_shortfall",
+      "operationId": "calc_payment_shortfall",
+      "inputs": [
+        "bid_price_twd",
+        "deposit_twd",
+        "resale_price_twd",
+        "resale_cost_twd"
+      ],
+      "testedWith": {
+        "bid_price_twd": 1,
+        "deposit_twd": 0
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_search_guides.search",
+      "name": "檢索法拍知識庫",
+      "description": "用問題或關鍵字檢索 AI法拍雷達的法拍知識庫（強制執行法、土地法等法條逐條核對）：點交與不點交、優先承買權、繳款期限與逾期差額、農地與原住民保留地誰不能買、公告怎麼讀等，回傳摘要、簡短回答、法規出處（全國法規資料庫）與查證日。",
+      "method": "MCP",
+      "path": "/search_guides",
+      "operationId": "search_guides",
+      "inputs": [
+        "q",
+        "limit"
+      ],
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_auction_case",
+      "path": "/get_auction_case",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_district_overview",
+      "path": "/get_district_overview",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "91f0f7bb2551f6b7137871091e596910",
+    "screenedAt": "2026-12-04T08:25:07.922Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:25:07.922Z",
+  "agentVersion": "0.1.0"
+}

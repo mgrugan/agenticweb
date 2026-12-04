@@ -1,0 +1,105 @@
+{
+  "name": "ca.maplev/tesla-collision-parts",
+  "title": "MapleV Tesla Collision Parts",
+  "description": "Tesla Model 3 and Model Y collision parts by OE number. CAD prices, ships Canada-wide, read-only.",
+  "url": "https://maplev.ca/mcp",
+  "tools": [
+    {
+      "name": "search_parts",
+      "title": "Search parts",
+      "description": "Search MapleV's Tesla Model 3 / Model Y collision parts catalog by keyword, OE part number, vehicle model, or category. Returns matching parts with names, OE numbers, grade, category, and CAD list price.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Free-text search, any word order: part words, model name and/or OE part number, e.g. 'Model Y front bumper', 'Juniper tail lamp bracket', '1084168'. English, French (Québec shop terms) and Chinese are understood. A 7-digit OE base matches every revision we hold. A model year (e.g. '2021') is applied as a fitment-year filter. Parts matching every word are returned first; if none do, the closest matches are returned and the answer says so.",
+            "type": "string"
+          },
+          "model": {
+            "description": "Filter to parts that fit this Tesla model.",
+            "type": "string",
+            "enum": [
+              "Model 3",
+              "Model 3 Highland",
+              "Model Y",
+              "Model Y Juniper",
+              "Universal"
+            ]
+          },
+          "category": {
+            "description": "Filter by category name, e.g. 'Front Bumpers', 'Lighting'.",
+            "type": "string"
+          },
+          "grade": {
+            "description": "Filter by part grade.",
+            "type": "string",
+            "enum": [
+              "Aftermarket",
+              "CAPA",
+              "OEM",
+              "OEM-Reman"
+            ]
+          },
+          "limit": {
+            "description": "Max results (default 20).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.tesla_collision_part_search_parts.search"
+    },
+    {
+      "name": "list_categories",
+      "title": "List catalog categories",
+      "description": "List all part categories in the MapleV Tesla collision catalog with the number of SKUs in each.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.tesla_collision_part_list_categories.get"
+    },
+    {
+      "name": "get_delivery_options",
+      "title": "Get delivery options for a city",
+      "description": "Given a delivery city anywhere in Canada (province recommended), return MapleV's delivery options with ETA, cut-off time and CAD fee. Inside the local delivery area (Metro Vancouver and the Fraser Valley, BC): same-day and next-day delivery, plus 2-hour rush in the metro core. Everywhere else in Canada: ground courier with the typical transit time for the destination province, freight quoted at checkout. Answers questions like 'can MapleV get this part to my shop in Abbotsford today?' or 'how long does shipping to Calgary take?'. Fees are customer-facing CAD; local delivery is free on orders a",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Delivery city, e.g. 'Burnaby', 'Abbotsford', 'Calgary', 'Toronto'."
+          },
+          "province": {
+            "description": "Province or territory, as a code or name ('BC', 'Alberta', 'Québec'). Give it for any city outside Metro Vancouver: the transit estimate is per province, and without it a city outside the local BC delivery area gets only a generic ground-courier answer.",
+            "type": "string"
+          },
+          "orderSubtotalCAD": {
+            "description": "Order subtotal in CAD, used only to show whether the free-delivery threshold is met. Defaults to 0.",
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London"
+      },
+      "key": "tools.tesla_collision_part_get_delivery_options.get"
+    }
+  ]
+}

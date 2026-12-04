@@ -1,0 +1,199 @@
+{
+  "name": "app.jetopolis/game",
+  "title": "Jetopolis",
+  "description": "Airline strategy game 1950-2030: live worlds, leaders, historical airlines, aircraft prices",
+  "url": "https://jetopolis.app/mcp",
+  "tools": [
+    {
+      "name": "list_worlds",
+      "title": "Live worlds",
+      "description": "Public Jetopolis worlds open right now. There is one shared world for all players: a game day in it lasts 20 real minutes and it never pauses. Each row: name, server region, pace, start and end year, current game date and era, players and seats, players active in the last 24 hours, and a link to open the world. Personal worlds of players are private and never listed.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "RUNNING",
+              "FINALE",
+              "FINISHED"
+            ]
+          },
+          "type": {
+            "description": "STANDARD: 1 game day = 20 min, BLITZ: 5 min",
+            "type": "string",
+            "enum": [
+              "BLITZ",
+              "STANDARD",
+              "ENDLESS",
+              "PRIVATE"
+            ]
+          },
+          "region": {
+            "description": "Server region of the world",
+            "type": "string",
+            "enum": [
+              "wnam",
+              "enam",
+              "weur",
+              "eeur",
+              "apac-ne",
+              "apac-se",
+              "oc"
+            ]
+          },
+          "lang": {
+            "description": "Language for the human-readable labels next to keys, one of the 25 game locales (en, ru, de, fr, es, ja, zh-CN and others); unknown values fall back to English",
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.game_list_worlds.get"
+    },
+    {
+      "name": "historical_airlines",
+      "title": "Historical airlines of a year",
+      "description": "Real airlines that operated in a given year (1950-2030) as the game knows them: name, IATA code when reliably known, home country and region, type, years of operation, and the countries each one served that year. Network data has decade precision: a country listed for the 1960s may have been added mid-decade. servedCountries lists destinations from home; when networkKnown is false only the home country is known. Sorted by the airline size in the dataset.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 1950,
+            "maximum": 2030,
+            "description": "Calendar year, 1950-2030"
+          },
+          "country": {
+            "description": "Home country of the airline, ISO 3166-1 alpha-2 (GB, US, FR)",
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$"
+          },
+          "region": {
+            "description": "Game region of the airline base",
+            "type": "string",
+            "enum": [
+              "wnam",
+              "enam",
+              "weur",
+              "eeur",
+              "apac-ne",
+              "apac-se",
+              "oc"
+            ]
+          },
+          "kind": {
+            "description": "flag carrier, major, regional, low-cost or charter",
+            "type": "string",
+            "enum": [
+              "flag",
+              "major",
+              "regional",
+              "lowcost",
+              "charter"
+            ]
+          },
+          "limit": {
+            "default": 50,
+            "description": "At most this many airlines",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "year"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "year": 1950,
+        "limit": 3
+      },
+      "key": "tools.game_historical_airlines.get"
+    },
+    {
+      "name": "aircraft_catalog",
+      "title": "Aircraft catalog",
+      "description": "Aircraft types of the game catalog: seats in two classes, range, cruise speed, required runway, entry into service and end of production, and the list price in millions of US dollars of the entry-into-service year. With year, only types already flying that year are returned and availabilityInYear says whether they are sold new or only on the used market.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "year": {
+            "description": "Only aircraft already in service in this year; also fills availabilityInYear",
+            "type": "integer",
+            "minimum": 1950,
+            "maximum": 2030
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "PISTON",
+              "TURBOPROP",
+              "NARROWBODY",
+              "WIDEBODY",
+              "JUMBO",
+              "SST",
+              "REGIONAL_JET"
+            ]
+          },
+          "manufacturer": {
+            "description": "Substring, case-insensitive",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "query": {
+            "description": "Substring of the model name or id, case-insensitive (A320, 747, dc-3)",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "limit": {
+            "default": 50,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 150
+          },
+          "lang": {
+            "description": "Language for the human-readable labels next to keys, one of the 25 game locales (en, ru, de, fr, es, ja, zh-CN and others); unknown values fall back to English",
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.game_aircraft_catalog.get"
+    },
+    {
+      "name": "how_to_start",
+      "title": "How to start playing",
+      "description": "How to start playing Jetopolis: the steps from the first click to the first route, the world pace and links to the game and its guides. English or Russian.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "lang": {
+            "default": "en",
+            "type": "string",
+            "enum": [
+              "en",
+              "ru"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.game_how_to_start.get"
+    }
+  ]
+}

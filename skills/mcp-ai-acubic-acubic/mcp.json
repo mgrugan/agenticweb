@@ -1,0 +1,526 @@
+{
+  "name": "ai.acubic/acubic",
+  "title": "Acubic",
+  "description": "Explain, screen, build and backtest systematic portfolios from eToro and Trading 212 universes.",
+  "url": "https://mcp.acubic.ai/mcp",
+  "tools": [
+    {
+      "name": "acubic_search_knowledge",
+      "title": "Search Acubic knowledge",
+      "description": "Searches what Acubic publishes (blog, guides, methodology, FAQ, pricing) and returns passages with links to cite. Use it for how Acubic builds and backtests strategies, plan limits and the broker connections. It does not look up individual stocks (use acubic_lookup_instrument); for one term use acubic_explain.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "What to look for, in plain words.",
+            "maxLength": 200,
+            "minLength": 2,
+            "type": "string"
+          },
+          "kinds": {
+            "description": "Limit to some kinds of content.",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "article",
+                "guide",
+                "methodology",
+                "faq",
+                "pricing"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "limit": {
+            "default": 5,
+            "description": "Page size.",
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "cursor": {
+            "description": "A previous next_cursor.",
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          },
+          "response_format": {
+            "default": "concise",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "type": "string"
+          },
+          "locale": {
+            "description": "The language of this conversation.",
+            "enum": [
+              "en",
+              "de",
+              "it",
+              "fr",
+              "es",
+              "pt-PT"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.acubic_acubic_search_knowledge.search"
+    },
+    {
+      "name": "acubic_list_strategy_templates",
+      "title": "List agent templates",
+      "description": "Lists the ready preset strategies, one per experience level and risk level (largest accepted drawdown), plus Custom (advanced): the full engine. Each preset gives its universe rules, recommended pair and the arguments for acubic_create_strategy. Use it to explore or compare presets before choosing; single settings and their ids are in acubic_list_strategy_options.",
+      "inputSchema": {
+        "properties": {
+          "experience": {
+            "description": "Limit to one experience level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "type": "string"
+          },
+          "risk_level": {
+            "description": "One risk level only (largest accepted drawdown).",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "unconstrained"
+            ],
+            "type": "string"
+          },
+          "response_format": {
+            "default": "concise",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "type": "string"
+          },
+          "locale": {
+            "description": "The language of this conversation.",
+            "enum": [
+              "en",
+              "de",
+              "it",
+              "fr",
+              "es",
+              "pt-PT"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.acubic_acubic_list_strategy_templat.get"
+    },
+    {
+      "name": "acubic_lookup_instrument",
+      "title": "Look up an instrument",
+      "description": "Looks up a stock, ETF, crypto asset or currency pair by ticker, ISIN or name: its identity, whether it is in Acubic's tradable universe, whether eToro and Trading 212 list it, and any equivalent product Acubic substitutes (e.g. a UCITS ETF). Identity only: no price, return or rating. To filter many by metrics use acubic_screen_universe.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "A ticker (AAPL, BTCUSD), an ISIN (US0378331005) or part of a name.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "asset_class": {
+            "description": "Limit to one asset class.",
+            "enum": [
+              "equity",
+              "etf",
+              "crypto",
+              "fx"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 5,
+            "description": "Maximum matches.",
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "response_format": {
+            "default": "concise",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "type": "string"
+          },
+          "locale": {
+            "description": "The language of this conversation.",
+            "enum": [
+              "en",
+              "de",
+              "it",
+              "fr",
+              "es",
+              "pt-PT"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.acubic_acubic_lookup_instrument.search"
+    },
+    {
+      "name": "acubic_screen_universe",
+      "title": "Screen the tradable universe",
+      "description": "Applies filter rules (e.g. market cap at least $10 billion, P/E at most 25; AND, up to 20) to the universe eToro and Trading 212 both hold, after optional asset class, region, sector and include narrowing. Returns how many pass, per asset class, with up to 25 example rows, from the latest snapshot (as_of). A stock-only metric passes funds and crypto. To rank names for a strategy use acubic_rank_candidates.",
+      "inputSchema": {
+        "properties": {
+          "filter_rules": {
+            "default": [],
+            "description": "Rules combined with AND.",
+            "items": {
+              "$ref": "#/$defs/FilterRule",
+              "type": "object"
+            },
+            "maxItems": 20,
+            "type": "array"
+          },
+          "asset_classes": {
+            "description": "Narrow to these asset classes first.",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "equities",
+                "etfs",
+                "commodities",
+                "bonds",
+                "crypto"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "regions": {
+            "description": "Narrow to these regions first.",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "north_america",
+                "latin_america",
+                "europe",
+                "asia_pacific",
+                "middle_east_africa"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "sectors": {
+            "description": "Narrow to these sectors first.",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "technology",
+                "healthcare",
+                "financials",
+                "energy",
+                "consumer_discretionary",
+                "consumer_staples",
+                "industrials",
+                "materials",
+                "utilities",
+                "real_estate",
+                "communication_services"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "include": {
+            "additionalProperties": false,
+            "description": "Ids per acubic_list_strategy_options section (index: indices).",
+            "properties": {
+              "countries": {
+                "type": "array"
+              },
+              "country_groups": {
+                "type": "array"
+              },
+              "exchanges": {
+                "type": "array"
+              },
+              "currencies": {
+                "type": "array"
+              },
+              "industries": {
+                "type": "array"
+              },
+              "themes": {
+                "type": "array"
+              },
+              "instrument_types": {
+                "type": "array"
+              },
+              "etf_exposures": {
+                "type": "array"
+              },
+              "crypto": {
+                "type": "array"
+              },
+              "index": {
+                "type": "array"
+              },
+              "symbols_only": {
+                "type": "array"
+              },
+              "exclude_leveraged": {
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          },
+          "order_by": {
+            "default": "market_cap",
+            "description": "Order the example rows by this metric.",
+            "pattern": "^[a-z][a-z0-9_]{1,40}$",
+            "type": "string"
+          },
+          "order": {
+            "default": "desc",
+            "description": "Sort direction.",
+            "enum": [
+              "desc",
+              "asc"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Page size.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "cursor": {
+            "description": "A previous next_cursor.",
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          },
+          "response_format": {
+            "default": "concise",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "type": "string"
+          },
+          "locale": {
+            "description": "The language of this conversation.",
+            "enum": [
+              "en",
+              "de",
+              "it",
+              "fr",
+              "es",
+              "pt-PT"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "$defs": {
+          "FilterRule": {
+            "additionalProperties": false,
+            "description": "One rule: metric op value.",
+            "properties": {
+              "metric": {
+                "description": "A filter metric id (acubic_list_strategy_options, section filters).",
+                "pattern": "^[a-z][a-z0-9_]{1,40}$",
+                "type": "string"
+              },
+              "op": {
+                "enum": [
+                  ">=",
+                  "<=",
+                  ">",
+                  "<"
+                ],
+                "type": "string"
+              },
+              "value": {
+                "description": "The metric's unit: US dollars for market_cap, percent for pct metrics (40 = 40%).",
+                "type": "number"
+              }
+            },
+            "required": [
+              "metric",
+              "op",
+              "value"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.acubic_acubic_screen_universe.get"
+    },
+    {
+      "name": "acubic_explain",
+      "title": "Explain a term or setting",
+      "description": "Explains one investing term or Acubic setting in plain language (a metric such as P/E or maximum drawdown, a filter, ranking or weighting method, risk level, rebalance or backtest term): its meaning, how Acubic uses it, default, caveats and its page. Use it whenever the user asks what a term means, so the answer matches how Acubic computes it. It does not say what a person should choose. For articles, pricing or the FAQ use acubic_search_knowledge.",
+      "inputSchema": {
+        "properties": {
+          "topic": {
+            "description": "A term or option id, e.g. 'P/E ratio', 'pe', 'cap_rank_10', 'walk-forward'.",
+            "maxLength": 100,
+            "minLength": 2,
+            "type": "string"
+          },
+          "kind": {
+            "description": "Limit to one kind of term.",
+            "enum": [
+              "metric",
+              "filter",
+              "ranking_method",
+              "allocation_method",
+              "experience_level",
+              "risk_level",
+              "rebalance_frequency",
+              "backtest_term",
+              "other"
+            ],
+            "type": "string"
+          },
+          "response_format": {
+            "default": "concise",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "type": "string"
+          },
+          "locale": {
+            "description": "The language of this conversation.",
+            "enum": [
+              "en",
+              "de",
+              "it",
+              "fr",
+              "es",
+              "pt-PT"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "coffee"
+      },
+      "key": "tools.acubic_acubic_explain.get"
+    },
+    {
+      "name": "acubic_list_strategy_options",
+      "title": "List agent-builder options",
+      "description": "Lists every choice the strategy builder offers, with ids, trade-offs and defaults: universe, filter metrics, include lists, ranking methods, weighting methods, rebalance, backtest settings and recipes. Optionally one section. It describes options; the choice is the person's. For ready presets use acubic_list_strategy_templates.",
+      "inputSchema": {
+        "properties": {
+          "experience": {
+            "description": "Keep only the options available at this experience level.",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "type": "string"
+          },
+          "section": {
+            "default": "all",
+            "description": "One section, or all (always concise).",
+            "enum": [
+              "all",
+              "risk_levels",
+              "universe",
+              "filters",
+              "ranking",
+              "weighting",
+              "rebalance",
+              "backtest_settings",
+              "recipes",
+              "countries",
+              "country_groups",
+              "industries",
+              "themes",
+              "exchanges",
+              "currencies",
+              "instrument_types",
+              "etf_exposures",
+              "indices"
+            ],
+            "type": "string"
+          },
+          "response_format": {
+            "default": "concise",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "type": "string"
+          },
+          "locale": {
+            "description": "The language of this conversation.",
+            "enum": [
+              "en",
+              "de",
+              "it",
+              "fr",
+              "es",
+              "pt-PT"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.acubic_acubic_list_strategy_options.get"
+    }
+  ]
+}

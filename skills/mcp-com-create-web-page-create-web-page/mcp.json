@@ -1,0 +1,247 @@
+{
+  "name": "com.create-web-page/create-web-page",
+  "title": "Create Web Page",
+  "description": "Create, edit, preview, publish, and manage web pages from MCP-capable AI clients.",
+  "url": "https://create-web-page.com/mcp",
+  "tools": [
+    {
+      "name": "account_whoami",
+      "title": "Current Account",
+      "description": "Return the current Create Web Page account context. Use this to check whether the user is authenticated or using an anonymous expiring demo.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.create_web_page_account_whoami.get"
+    },
+    {
+      "name": "page_intake_start",
+      "title": "Start Landing Page Intake",
+      "description": "Optional first step for a vague page request (e.g. 'make me a website for my barbershop'). Returns at most one round of questions to ask together: the name, the main visitor action AND where it goes (WhatsApp number with country code, booking/order link, phone or address), and must-have facts. Skip it when the request already has a name and the main action's destination — call page_create_from_brief directly. Call at most once per request; if the user gave a public link, read it yourself or use source_import instead. Does not create a page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "originalRequest": {
+            "type": "string",
+            "maxLength": 12000,
+            "description": "The user's original page-creation request, copied verbatim when available."
+          },
+          "businessName": {
+            "type": "string",
+            "description": "Only include if the user already provided the business or project name."
+          },
+          "businessType": {
+            "type": "string",
+            "description": "Business category inferred from the user's words, such as hamburger restaurant or dental clinic."
+          },
+          "sourceUrl": {
+            "type": "string",
+            "description": "Public HTTP/HTTPS source URL provided by the user, such as a business website or link-in-bio page. Protected platforms (social networks, maps, paywalls) require client-side browsing or pasted details instead."
+          },
+          "sourceHandle": {
+            "type": "string",
+            "description": "Public social handle provided by the user."
+          },
+          "primaryGoal": {
+            "type": "string",
+            "description": "The main visitor action if known, such as book, call, WhatsApp, buy, or leave a lead."
+          },
+          "locale": {
+            "type": "string",
+            "description": "Preferred content locale if obvious from the conversation."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.create_web_page_page_intake_start.get"
+    },
+    {
+      "name": "page_onboarding_start",
+      "title": "Start Guided Page Onboarding",
+      "description": "Guided visual setup (category, layout, palette, primary action) that does NOT create a page. Use it ONLY when the user explicitly wants to choose the style/layout step by step; for normal requests call page_create_from_brief (asking at most one round of questions first). IMPORTANT: this flow is STATELESS — page_onboarding_update does not remember earlier calls, so each update must resend the FULL set of selections + knownFields gathered so far. As soon as you have a business name and a primary action, stop and call page_create_from_brief (you do not need to reach a 'ready' step).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "originalRequest": {
+            "type": "string",
+            "maxLength": 12000
+          },
+          "locale": {
+            "type": "string",
+            "description": "Preferred UI locale: en or es. If omitted, Spanish is used only when originalRequest is clearly Spanish; otherwise English. The result echoes the resolved locale — pass it on every page_onboarding_update call."
+          },
+          "suggestedSelection": {
+            "type": "object",
+            "properties": {
+              "mainCategory": {
+                "type": "string",
+                "description": "Normalized id from the AI client, for example physical-business or online-business. The app does not infer this from raw text."
+              },
+              "subCategory": {
+                "type": "string",
+                "description": "Normalized subcategory id valid for the selected mainCategory, for example health."
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "user_agent_inference",
+                  "user_selected",
+                  "imported_source"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.create_web_page_page_onboarding_start.get"
+    },
+    {
+      "name": "page_onboarding_update",
+      "title": "Update Guided Page Onboarding",
+      "description": "Validate onboarding selections and return the remaining checklist. STATELESS: it does not remember previous calls, so every call must include the FULL accumulated selection (mainCategory, subCategory, layout, palette, primaryAction) plus all knownFields (name, description, action destination, etc.) gathered so far — not just the latest answer, or earlier choices will look 'missing'. You do not need to loop to a 'ready' state: once you have a name and a primary action, call page_create_from_brief with those values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "stepId": {
+            "type": "string",
+            "enum": [
+              "category",
+              "layout",
+              "profile",
+              "primary-action",
+              "ready"
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "description": "en or es — resend the locale returned by page_onboarding_start (this tool is stateless). Defaults to English unless knownFields.description is clearly Spanish."
+          },
+          "selection": {
+            "type": "object",
+            "properties": {
+              "mainCategory": {
+                "type": "string"
+              },
+              "subCategory": {
+                "type": "string"
+              },
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "background_color",
+                  "full",
+                  "background_image"
+                ]
+              },
+              "palette": {
+                "type": "string",
+                "description": "Palette id returned by paletteChoices, for example atom_dark_plum or atom_black."
+              },
+              "primaryAction": {
+                "type": "string",
+                "enum": [
+                  "appointment",
+                  "whatsapp",
+                  "phone",
+                  "maps",
+                  "buy",
+                  "lead",
+                  "subscribe",
+                  "follow"
+                ]
+              },
+              "recommendedBlock": {
+                "type": "string",
+                "enum": [
+                  "image",
+                  "product",
+                  "contact_form",
+                  "text"
+                ]
+              },
+              "desiredPath": {
+                "type": "string",
+                "description": "User's desired URL path. The server normalizes to letters, numbers, and hyphens."
+              }
+            },
+            "additionalProperties": false
+          },
+          "knownFields": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "hasImage": {
+                "type": "boolean"
+              },
+              "primaryActionDestination": {
+                "type": "string",
+                "description": "A real destination explicitly supplied by the user or imported public source. Do not invent booking/order URLs."
+              },
+              "supportingLinks": {
+                "type": "boolean",
+                "description": "True when the user has provided the initial phone/WhatsApp/location/social/site links they want on the page."
+              },
+              "supportingContent": {
+                "type": "boolean",
+                "description": "True when the user has provided enough extra page content, such as services, products, location, hours, FAQs, reviews, or key notes."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.create_web_page_page_onboarding_update.get"
+    },
+    {
+      "name": "layouts_list",
+      "title": "List Available Layouts",
+      "description": "List supported page layouts. Currently ships link_in_bio only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.create_web_page_layouts_list.get"
+    },
+    {
+      "name": "presets_list",
+      "title": "List Style Presets",
+      "description": "List the 20 curated style presets (theme + starter blocks) for link-in-bio. Use to offer the user a choice or to confirm a preset:auto selection.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.create_web_page_presets_list.get"
+    }
+  ]
+}

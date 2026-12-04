@@ -1,0 +1,161 @@
+{
+  "name": "com.402rates/rates",
+  "title": "Rates by 402rates",
+  "description": "Source-backed treasury data, settlement costs. Free instrument records and history.",
+  "url": "https://api.402rates.com/mcp/rates",
+  "tools": [
+    {
+      "name": "read_rwa_access_evidence",
+      "title": "Read dated Treasury access and settlement documentation",
+      "description": "Free source-backed documentation of Treasury distribution and asset-settlement protocols. Distinguishes an announced access path from an identified fund and a protocol from a deployed fund integration. Unknown fund identity, investor access and liquidity remain explicit. No live quote, execution or eligibility determination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "enum": [
+              "1",
+              "2"
+            ],
+            "description": "Optional evidence contract version. Omitted keeps version 1."
+          },
+          "record_id": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Optional record identifier. Version 2 returns its available record index when no selection is supplied."
+          },
+          "ticker": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Version 2 only: select retained instrument and access evidence for one ticker."
+          }
+        },
+        "additionalProperties": true,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.rates_read_rwa_access_evidence.get"
+    },
+    {
+      "name": "list_rwa_updates",
+      "title": "Read observed Treasury changes since a saved cursor",
+      "description": "Free cursor-based Treasury change notices. Instrument scope retains version 1; market and access scopes use version 2 and independent cursors. Source dates and digests remain distinct from retrieval times. Up to 90-day retention subject to source permissions. No paid market values or reconstruction before the first baseline.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "instrument",
+              "market",
+              "access"
+            ],
+            "description": "instrument retains version 1. market and access select version 2 with independent cursors."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "next_cursor from an earlier response; an expired cursor requires a fresh baseline."
+          },
+          "limit": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.rates_list_rwa_updates.get"
+    },
+    {
+      "name": "compare_rwa_benchmark",
+      "title": "Compare a supplied USD Treasury return with a matching benchmark",
+      "description": "Free arithmetic comparison of a saved measured USD instrument response and caller-supplied US Treasury total-return index levels with identical dates. Simple actual/365; 28-32 days. Input provenance is not verified. Spot rates, unmatched windows, quoted yields and other currencies are not comparable. The spread does not establish fees or causality.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "snapshot": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "Saved single-instrument response, schema_version 0.5.0, with a measured USD return."
+          },
+          "benchmark": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "kind us_treasury_total_return_index, currency USD, start_date/end_date, positive start_value/end_value, HTTPS source_url and retrieved_at date. Caller declarations only."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.rates_compare_rwa_benchmark.get"
+    },
+    {
+      "name": "compare_rwa_snapshots",
+      "title": "Compare yield and divergence fields in two saved Treasury responses",
+      "description": "Free comparison of two supplied 402rates Treasury snapshots: yield, issuer divergence, source identifiers, calculation windows and data availability. Reports numeric threshold crossings without assigning economic significance. No new data access, authentication of snapshots, historical reconstruction or automatic monitoring. Examples are synthetic.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "Earlier saved yields, single instrument or complete instrument response; schema_version 0.5.0."
+          },
+          "after": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "Later saved response. Input origin is not independently authenticated."
+          },
+          "threshold_bps": {
+            "type": "number",
+            "description": "Absolute change in issuer_vs_basis_bps to flag, default 5; zero flags only nonzero changes."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.rates_compare_rwa_snapshots.get"
+    },
+    {
+      "name": "list_capabilities",
+      "title": "List capabilities for Rates by 402rates",
+      "description": "Free capability and MCP tool catalogue for Rates by 402rates. Contains this product and shared service information only.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.rates_list_capabilities.get"
+    },
+    {
+      "name": "get_manifest",
+      "title": "Get the manifest for Rates by 402rates",
+      "description": "Free OpenAPI manifest for Rates by 402rates. Contains this product and shared service information only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "base_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "absolute origin to render into the manifest's servers block. Defaults to the configured public base URL."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.rates_get_manifest.get"
+    }
+  ]
+}

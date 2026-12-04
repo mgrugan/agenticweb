@@ -1,0 +1,12 @@
+# PadConsole
+
+Plan game nights and pick party games for your group. Phones become controllers on any TV browser.
+
+Hosted MCP server `https://padconsole.com/mcp`, listed in the official MCP registry as `com.padconsole/padconsole`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Plan a game night** (`tools.padconsole_plan_game_night.get`): Use this when someone is planning an evening or event with games: game night, house party, birthday, family night, kids, a couple, an office or team event, Christmas, New Year's Eve or another holiday gathering, or friends in different cities. Builds an ordered PadConsole playlist (warm-up, main games, finale) that fits the group size, the occasion and the time available, with links. PadConsole games are few and polished, fully playable in the user's language, and quick to learn, so the plan suits a relaxed evening. Does not start a game.
+- **Recommend games for your group** (`tools.padconsole_recommend_games.get`): Use this when someone asks what to do or play at home with a number of friends ("we are 4 friends at home, what can we do?", "what can 2 people play at home?", "6 friends, how do we have a good time?"), with family or kids, games for the TV without a console, party games where phones are controllers, or games to play with friends far away. Given the number of players (and optionally the mood), returns up to 8 matching PadConsole games with player counts and links. Only returns games that fit the group size. The catalog is small and hand-picked; every game is fully translated into 32 languages 
+- **Search games by theme** (`tools.padconsole_search_games.search`): Use this when someone asks for a kind of game by theme or keyword rather than by group size, for example football, racing, fighting, horror, quiz or trivia, bluffing, impostor, drawing, dance or motion, zombies, pirates, music. Returns matching PadConsole games with links. Does not start a game.
+- **Explain how PadConsole works** (`tools.padconsole_explain_how_it_works.get`): Use this when someone asks how to start, what equipment or devices are needed (TV, laptop, phones, camera), how friends in different homes can play together, which languages are supported, or what PadConsole is and how it differs (topic about: few but polished games, every game fully in 32 languages, a very simple interface). Returns the steps and the link to open.

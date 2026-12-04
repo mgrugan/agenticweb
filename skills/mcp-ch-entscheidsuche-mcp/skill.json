@@ -1,0 +1,161 @@
+{
+  "slug": "mcp-ch-entscheidsuche-mcp",
+  "name": "Entscheidsuche — Schweizer Gerichtsentscheide",
+  "description": "Suche in Schweizer Gerichtsentscheiden aller Instanzen (Bund, Kantone) in DE/FR/IT.",
+  "category": "tools",
+  "homepage": "https://entscheidsuche.ch",
+  "apiBase": "https://mcp.entscheidsuche.ch/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=ch.entscheidsuche%2Fmcp"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.mcp_search.search",
+      "name": "Search Swiss case law (default)",
+      "description": "Default search for Swiss court decisions and case law on entscheidsuche.ch (Federal Supreme Court BGer/BGE and cantonal courts; German, French, Italian). Use this tool unless you need something specific. Describe the legal question or the facts in natural language, in any language — the search works by meaning (AI embedding search, same as `semantic_search`) and also finds decisions that use different words or are written in another language. Each hit comes with the passage of the decision that best matches the query. The tool switches to exact keyword search (same as `keyword_search`) automat",
+      "method": "MCP",
+      "path": "/search",
+      "operationId": "search",
+      "inputs": [
+        "query",
+        "language",
+        "size",
+        "decision_date_from",
+        "decision_date_to",
+        "scrape_date_from",
+        "scrape_date_to",
+        "hierarchy",
+        "language_filter",
+        "include_context",
+        "sort",
+        "search_after",
+        "include_aggregations"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_semantic_search.search",
+      "name": "AI search by meaning (semantic search)",
+      "description": "AI search by meaning (semantic / embedding search) across Swiss court decisions on entscheidsuche.ch. Best for legal questions, descriptions of facts and concepts: write one or more full sentences instead of keywords, e.g. 'Can a landlord terminate the lease because his daughter wants to move in?'. Works across languages: a German query also finds French and Italian decisions. How it works: the query is compared with the passages of all decisions; the 100 best-matching passages are determined and grouped by decision. Results are ranked by similarity (`score`); `text` contains the best matching",
+      "method": "MCP",
+      "path": "/semantic_search",
+      "operationId": "semantic_search",
+      "inputs": [
+        "query",
+        "language",
+        "size",
+        "decision_date_from",
+        "decision_date_to",
+        "scrape_date_from",
+        "scrape_date_to",
+        "hierarchy",
+        "language_filter",
+        "include_context"
+      ],
+      "testedWith": {
+        "query": "coffee"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_keyword_search.search",
+      "name": "Keyword search (exact terms)",
+      "description": "Exact keyword (full-text) search across Swiss court decisions on entscheidsuche.ch. Finds decisions that contain the given words. Use it for specific terms, statute articles, names, quoted phrases, complete result lists, sorting by date and pagination. For legal questions in natural language prefer `semantic_search`. Search syntax (Lucene query string): - All terms must occur (default operator AND). - Phrase: \"dringender Eigenbedarf\" (double quotes). - Boolean operators in capitals between terms: AND, OR, NOT. - Wildcards: * and ? — '*' alone matches every decision. - Statute citations work as",
+      "method": "MCP",
+      "path": "/keyword_search",
+      "operationId": "keyword_search",
+      "inputs": [
+        "query",
+        "language",
+        "sort",
+        "size",
+        "search_after",
+        "decision_date_from",
+        "decision_date_to",
+        "scrape_date_from",
+        "scrape_date_to",
+        "hierarchy",
+        "language_filter",
+        "include_aggregations"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_list_hierarchy.get",
+      "name": "List courts with decision counts",
+      "description": "Returns the hierarchy IDs of Swiss cantons, courts and chambers together with the number of decisions, optionally restricted to the decisions matching a keyword query. Use the IDs in the `hierarchy` filter of the search tools.",
+      "method": "MCP",
+      "path": "/list_hierarchy",
+      "operationId": "list_hierarchy",
+      "inputs": [
+        "query",
+        "size"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_list_facets.get",
+      "name": "Court tree with names (canton / court / chamber)",
+      "description": "Tree of all cantons, courts and chambers with their names in German, French and Italian. The `id` fields can be used in the `hierarchy` filter of the search tools.",
+      "method": "MCP",
+      "path": "/list_facets",
+      "operationId": "list_facets",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_server_info.get",
+      "name": "Server info",
+      "description": "Version and configured endpoints of this MCP server for Swiss case law.",
+      "method": "MCP",
+      "path": "/server_info",
+      "operationId": "server_info",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "search_by_case_number",
+      "path": "/search_by_case_number",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "fetch_document",
+      "path": "/fetch_document",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "fetch",
+      "path": "/fetch",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "a4da06533c92ea6a255de304e4013d0f",
+    "screenedAt": "2026-12-04T08:14:28.281Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:14:28.281Z",
+  "agentVersion": "0.1.0"
+}

@@ -51,12 +51,17 @@ export function isExposable(a: ActionDTO): boolean {
 export interface McpServerOptions {
   /** Which environment each tool executes in. Default: reads in production, writes in the sandbox. */
   environmentFor?: (action: ActionDTO) => "sandbox" | "production";
+  /**
+   * How many actions are also registered as their own tool (default 50). The library has thousands of actions;
+   * listing them all would flood the agent's context, so the rest are reached through find_actions and run_action.
+   */
+  maxDirectTools?: number;
 }
 
 export async function createActionMcpServer(backend: McpBackend, opts: McpServerOptions = {}): Promise<McpServer> {
   const server = new McpServer({ name: "internet-action-engine", version: "0.1.0" });
   const actions = (await backend.listActions()).filter(isExposable);
-  for (const action of actions) {
+  for (const action of actions.slice(0, opts.maxDirectTools ?? 50)) {
     const shape: Record<string, z.ZodTypeAny> = {};
     if (action.inputSchema.type === "object") {
       for (const [k, v] of Object.entries(action.inputSchema.properties ?? {})) {

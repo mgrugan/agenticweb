@@ -1,0 +1,224 @@
+{
+  "name": "com.apexcharts/mcp",
+  "title": "ApexCharts",
+  "description": "Generates and validates configs for ApexCharts charts, grid, gantt, tree, sankey, stock and maps.",
+  "url": "https://mcp.apexcharts.com/mcp",
+  "tools": [
+    {
+      "name": "apexcharts_list_products",
+      "title": "List ApexCharts products exposed by this server",
+      "description": "Return every product (charts, gantt, tree, sankey, grid, stock, maps) currently exposed by this MCP server, with a \"when to pick this\" hint and the tool names it registers. Use this once at the start of a session to decide which product matches the user's task; then call that product's tools directly. Each product also reports `compatibility`: the bundled skill version and the upstream library version its guidance was verified against; use it to tell the user which library version this server targets. Results respect the APEXCHARTS_MCP_PRODUCTS env-var gating.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_apexcharts_list_products.get"
+    },
+    {
+      "name": "apexcharts_generate_config",
+      "title": "Generate ApexCharts config",
+      "description": "Build a minimal valid ApexCharts options object for a given chart type. Picks the correct series data format (axis vs non-axis) and supplies placeholder data when none is given. Use this as the starting point for a chart. Since apexcharts 8.0 the Tier 2 types (waterfall, dumbbell, streamgraph, raincloud, violin, icicle, sunburst, unit, waffle) are outside the default bundle: the page also needs that type's add-on import next to 'apexcharts', or `import ApexCharts from 'apexcharts/full'`; apexcharts_list_types names the import per type.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "line",
+              "area",
+              "bar",
+              "column",
+              "scatter",
+              "bubble",
+              "rangeArea",
+              "rangeBar",
+              "funnel",
+              "pyramid",
+              "waterfall",
+              "dumbbell",
+              "streamgraph",
+              "raincloud",
+              "histogram",
+              "candlestick",
+              "boxPlot",
+              "violin",
+              "heatmap",
+              "treemap",
+              "icicle",
+              "radar",
+              "pie",
+              "donut",
+              "polarArea",
+              "radialBar",
+              "gauge",
+              "sunburst",
+              "unit",
+              "waffle"
+            ],
+            "description": "ApexCharts chart.type value (e.g. \"line\", \"bar\", \"pie\")."
+          },
+          "series": {
+            "description": "Optional series data in the format required by the chart type.",
+            "type": "array",
+            "items": {}
+          },
+          "categories": {
+            "description": "xaxis categories (axis charts) or labels (pie/donut/etc).",
+            "maxItems": 10000,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "title": {
+            "description": "Optional chart title.",
+            "type": "string"
+          },
+          "height": {
+            "description": "Chart height in px (default 350).",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "stacked": {
+            "description": "Stack series. Honored only for bar, column, area and line chart types.",
+            "type": "boolean"
+          },
+          "horizontal": {
+            "description": "Render bars horizontally. Honored only for bar and dumbbell (column is vertical by definition).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "type": "line"
+      },
+      "key": "finance.mcp_apexcharts_generate_config.get"
+    },
+    {
+      "name": "apexcharts_list_types",
+      "title": "List supported chart types",
+      "description": "Return every ApexCharts chart type this server supports, with name, description, family (cartesian/bar/financial/circular/grid/radar/unit), series format (axis vs non-axis), expected data shape, the reference doc filename for deeper detail, and `bundle`: { tier: 1 } for a type the default bundle has, or for a Tier 2 type { tier: 2, import, scripts, since, failure, note? } naming the add-on it needs. Optionally filter by family.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "family": {
+            "description": "Optional family filter. Omit to return all supported types.",
+            "type": "string",
+            "enum": [
+              "cartesian",
+              "bar",
+              "financial",
+              "circular",
+              "grid",
+              "radar",
+              "unit"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_apexcharts_list_types.get"
+    },
+    {
+      "name": "apexcharts_get_reference",
+      "title": "Get ApexCharts reference doc",
+      "description": "Read authoritative ApexCharts documentation from the bundled apexcharts-skill knowledge base. Call with no arguments to list all available files (SKILL.md plus per-family reference docs). Call with `file` to return that file as markdown. Use this when you need to look up an option, formatter signature, plotOptions detail, or a fully worked example for a specific chart family.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "file": {
+            "description": "Filename to read (e.g. \"SKILL.md\", \"circular-charts.md\"). Omit to list available files.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_apexcharts_get_reference.get"
+    },
+    {
+      "name": "apexgantt_generate_config",
+      "title": "Generate ApexGantt config",
+      "description": "Build a minimal valid ApexGantt options object. Generates a placeholder schedule (phases, dependencies, a milestone) when `tasks` is omitted, so the result can be rendered as-is. The placeholder dates are emitted in whatever `inputDateFormat` is chosen, so they parse without further work.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "description": "Task array (`series`). Each task: { id, name, startTime, endTime?, progress?, type?, parentId?, dependency? }. Give single-date markers `type: \"milestone\"` (3.19 and earlier throw on a missing endTime otherwise).",
+            "type": "array",
+            "items": {}
+          },
+          "height": {
+            "description": "Chart height in px, emitted as the top-level `height` option (default 600 here; the library default is 500px).",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "inputDateFormat": {
+            "description": "dayjs format for parsing date strings. Default is ApexGantt's own default \"MM-DD-YYYY\". Common alternatives: \"YYYY-MM-DD\", \"DD/MM/YYYY\".",
+            "type": "string"
+          },
+          "enableCriticalPath": {
+            "description": "Highlight the longest dependency chain on render.",
+            "type": "boolean"
+          },
+          "baseline": {
+            "description": "Enable planned-vs-actual baseline track. Tasks must supply a per-task `baseline: { start, end }`.",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "color": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": {}
+              }
+            ]
+          },
+          "enableSelection": {
+            "description": "Enable `getSelectedTasks()` / `setSelectedTasks()` / `selectionChange` event.",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_apexgantt_generate_config.get"
+    },
+    {
+      "name": "apexgantt_get_reference",
+      "title": "Get ApexGantt reference doc",
+      "description": "Read authoritative ApexGantt documentation from the bundled apexgantt-skill knowledge base. Call with no arguments to list all available files. Call with `file` to return that file as markdown. Use this to look up task data format, dependency types, zoom (`pixelsPerDay`), the update lifecycle, events and veto hooks, the editing API, or framework integration.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "file": {
+            "description": "Filename to read (e.g. \"SKILL.md\", \"data-format.md\"). Omit to list available files.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.mcp_apexgantt_get_reference.get"
+    }
+  ]
+}

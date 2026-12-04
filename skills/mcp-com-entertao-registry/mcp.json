@@ -1,0 +1,306 @@
+{
+  "name": "com.entertao/registry",
+  "title": "EnterTAO — Bittensor Service Registry",
+  "description": "Read-only discovery MCP for Bittensor subnets, APIs, OpenAPI operations, pricing, and manifests.",
+  "url": "https://entertao.com/mcp",
+  "tools": [
+    {
+      "name": "search_services",
+      "title": "Search services",
+      "description": "Search ON-CHAIN service records only (the few services published with set_service). For products and APIs in general, use search_products first. Returns a compact list plus next_cursor for paging. Status 'document_valid' means only that the publisher's document parsed; endpoints are unverified.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "description": "Free-text search, e.g. 'gpu' or 'video generation'",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "payment": {
+            "description": "Only services that claim this payment method",
+            "type": "string",
+            "enum": [
+              "free",
+              "x402",
+              "gamma",
+              "external",
+              "unknown"
+            ]
+          },
+          "interface": {
+            "type": "string",
+            "enum": [
+              "openapi",
+              "mcp",
+              "custom"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "discovered",
+              "document_valid",
+              "endpoint_verified",
+              "callable_tested",
+              "payment_tested",
+              "degraded",
+              "unavailable",
+              "retired"
+            ]
+          },
+          "netuid": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "next_cursor from a previous call",
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.registry_search_services.search"
+    },
+    {
+      "name": "search_products",
+      "title": "Search products",
+      "description": "Start here. Describe what you need in plain words (e.g. 'llm inference', 'rent gpus', 'web search') and get the best-matching products built on Bittensor subnets, each with how to reach it (API base URL, docs, auth, OpenAI compatibility, MCP), the provider's stated pricing, and how to get access: where to sign up, which payment methods the provider takes and, for gamma from a confirmed on-chain record, the btcli mint command template (gamma is payment; btauth/1 signing only where the record publishes it). One call, no follow-up needed. Researched from public pages; status says what was verifie",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "description": "Free text, e.g. 'gpu', 'llm inference', 'web search'",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "inference",
+              "decision-models",
+              "compute",
+              "storage",
+              "training",
+              "models-agents",
+              "data",
+              "search",
+              "finance",
+              "prediction",
+              "media",
+              "security",
+              "science",
+              "robotics",
+              "marketing",
+              "developer-tools",
+              "other"
+            ]
+          },
+          "model": {
+            "description": "Filter by observed model ID, e.g. 'deepseek-v3' or 'llama-3.3-70b'",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "api": {
+            "description": "true: only products with a documented API",
+            "type": "boolean"
+          },
+          "openai_compatible": {
+            "description": "true: only OpenAI-compatible APIs",
+            "type": "boolean"
+          },
+          "verified": {
+            "description": "true: only products whose API answers and spec is valid",
+            "type": "boolean"
+          },
+          "payment": {
+            "description": "Only products the provider says accept this (gamma/x402 also from on-chain records)",
+            "type": "string",
+            "enum": [
+              "card",
+              "crypto",
+              "x402",
+              "gamma",
+              "free",
+              "invoice",
+              "token"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.registry_search_products.search"
+    },
+    {
+      "name": "compare_products",
+      "title": "Compare products",
+      "description": "Compare products side by side: prices the provider states (each with its source page), check status and probe latency. Give unit (e.g. usd_per_1m_input_tokens, usd_per_gpu_hour) to get matched_price, the lowest stated price in that unit; null means no price is stated in that unit (unknown, NOT free) and sorts after every priced product. sort cheapest needs unit. entertao never estimates prices; check the provider's page and get your human's approval before paying.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "description": "Free text, e.g. 'llm inference', 'gpu'",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "inference",
+              "decision-models",
+              "compute",
+              "storage",
+              "training",
+              "models-agents",
+              "data",
+              "search",
+              "finance",
+              "prediction",
+              "media",
+              "security",
+              "science",
+              "robotics",
+              "marketing",
+              "developer-tools",
+              "other"
+            ]
+          },
+          "model": {
+            "description": "Filter by observed model ID, e.g. 'deepseek-v3' or 'qwen'",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "unit": {
+            "description": "Price unit to compare",
+            "type": "string",
+            "enum": [
+              "usd_per_1m_input_tokens",
+              "usd_per_1m_output_tokens",
+              "usd_per_gpu_hour",
+              "usd_per_1k_requests",
+              "usd_per_gb_month",
+              "usd_per_second",
+              "usd_per_month",
+              "usd_per_unit"
+            ]
+          },
+          "payment": {
+            "description": "Only products whose provider states this payment method",
+            "type": "string",
+            "enum": [
+              "card",
+              "crypto",
+              "x402",
+              "gamma",
+              "free",
+              "invoice",
+              "token"
+            ]
+          },
+          "verified": {
+            "description": "true: only products whose API answers and spec is valid",
+            "type": "boolean"
+          },
+          "free_tier": {
+            "description": "true: only products with a stated free tier",
+            "type": "boolean"
+          },
+          "sort": {
+            "default": "recommended",
+            "type": "string",
+            "enum": [
+              "recommended",
+              "cheapest",
+              "fastest"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.registry_compare_products.get"
+    },
+    {
+      "name": "search_endpoints",
+      "title": "Search API endpoints",
+      "description": "Search individual API operations (method + path) from validated OpenAPI specs across all products, e.g. 'chat/completions' or 'gpu'. Each result names the product and its base URL.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          },
+          "product": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.registry_search_endpoints.search"
+    }
+  ]
+}

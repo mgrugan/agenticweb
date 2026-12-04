@@ -1,0 +1,288 @@
+{
+  "name": "com.mofcloud/pricing",
+  "title": "MofCloud Pricing MCP",
+  "description": "Free daily list prices for servers, GPUs, disks, egress, IPs and databases across 15 clouds.",
+  "url": "https://mcp.mofcloud.com/",
+  "tools": [
+    {
+      "name": "compare_bandwidth",
+      "title": "Compare fixed bandwidth cost",
+      "description": "Compare fixed-bandwidth (按带宽) cost across clouds: the monthly USD cost of an N-Mbps public pipe from a region, tier-accumulated ($/Mbps is tiered, typically flat to 5 Mbps then steeper). charge_type 'subscription' (包月, default) or 'on_demand' (按量按小时, scaled ×730 to a month so both compare on one axis). This is the alternative to pay-by-traffic (compare_egress): a fixed pipe is cheaper for steady high-throughput, egress for bursty/low volume. Filter by provider/region/country/continent/near; cheapest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "cloud provider; omit for all"
+          },
+          "region": {
+            "type": "string",
+            "description": "exact region code, e.g. ap-southeast-1"
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO country code, e.g. US, SG"
+          },
+          "continent": {
+            "type": "string",
+            "description": "NA, SA, EU, AS, AF, or OC"
+          },
+          "near": {
+            "type": "string",
+            "description": "free-text place to find nearby regions, e.g. Singapore"
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "radius in km for 'near' (default 1000)"
+          },
+          "mbps": {
+            "type": "number",
+            "description": "fixed bandwidth in Mbps to price (default 100)"
+          },
+          "charge_type": {
+            "type": "string",
+            "description": "'subscription' (monthly, default) or 'on_demand' (hourly, scaled to a month)"
+          },
+          "sort_desc": {
+            "type": "boolean",
+            "description": "sort most-expensive first (default cheapest first)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "max rows (default 20, cap 50)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.pricing_compare_bandwidth.get"
+    },
+    {
+      "name": "compare_disk_providers",
+      "title": "Cheapest disk per cloud",
+      "description": "For a disk requirement (category and/or min_iops), return the single cheapest disk from EACH cloud provider, ordered cheapest-first. Best for 'which cloud has the cheapest SSD sustaining 50k IOPS'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "cloud provider; omit for all"
+          },
+          "region": {
+            "type": "string",
+            "description": "exact region code"
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO country code, e.g. US, CN, SG"
+          },
+          "continent": {
+            "type": "string",
+            "description": "NA, SA, EU, AS, AF, or OC"
+          },
+          "near": {
+            "type": "string",
+            "description": "free-text place to find nearby regions, e.g. Singapore"
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "radius in km for 'near' (default 1000)"
+          },
+          "category": {
+            "type": "string",
+            "description": "disk tier: hdd, standard_ssd, balanced_ssd, perf_ssd, or ultra"
+          },
+          "disk_type": {
+            "type": "string",
+            "description": "raw disk type substring, e.g. gp3, cloud_essd_pl1, ESSD"
+          },
+          "charge_type": {
+            "type": "string",
+            "description": "on_demand or subscription (包月)"
+          },
+          "min_iops": {
+            "type": "number",
+            "description": "only disk types whose max IOPS >= this (avoid DB/RDS bottleneck)"
+          },
+          "min_throughput_mbps": {
+            "type": "number",
+            "description": "only disk types whose max throughput (MBps) >= this"
+          },
+          "max_gib_month_usd": {
+            "type": "number",
+            "description": "max price in USD per GiB per month"
+          },
+          "sort_desc": {
+            "type": "boolean",
+            "description": "sort most-expensive first (default cheapest first)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "max rows (default 20, cap 50)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.pricing_compare_disk_providers.get"
+    },
+    {
+      "name": "compare_egress",
+      "title": "Compare internet egress cost",
+      "description": "Compare internet egress (出网流量/按流量) cost across clouds: the monthly USD cost of sending volume_gb/month to the public internet from a region, tier-accumulated (egress is tiered, so a single $/GB understates it). Egress is often the hidden #1 cost — a cheap server with pricey egress can lose to a pricier one. Filter by provider/region/country/continent/near; returns cheapest regions first. Add to a server's monthly cost for the true bill. Use this for pay-by-traffic; use compare_bandwidth for a fixed Mbps pipe.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "cloud provider; omit for all"
+          },
+          "region": {
+            "type": "string",
+            "description": "exact region code, e.g. ap-southeast-1"
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO country code, e.g. US, SG"
+          },
+          "continent": {
+            "type": "string",
+            "description": "NA, SA, EU, AS, AF, or OC"
+          },
+          "near": {
+            "type": "string",
+            "description": "free-text place to find nearby regions, e.g. Singapore"
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "radius in km for 'near' (default 1000)"
+          },
+          "volume_gb": {
+            "type": "number",
+            "description": "monthly egress to the internet in GB to price (default 1024 = 1 TB)"
+          },
+          "sort_desc": {
+            "type": "boolean",
+            "description": "sort most-expensive first (default cheapest first)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "max rows (default 20, cap 50)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.pricing_compare_egress.get"
+    },
+    {
+      "name": "compare_eip",
+      "title": "Compare public IP cost",
+      "description": "Compare the monthly USD cost of a public IP (EIP/弹性公网IP) across clouds, per region. Default scope 'eip_bound' = the IP cost while ATTACHED to a running instance: AWS/GCP/Azure charge ~$3.65/mo ($0.005/h) for every public IPv4, and Volcengine/UCloud charge a smaller fee; clouds ABSENT from the result give a bound IP for FREE (AlibabaCloud, TencentCloud, BaiduCloud, Huawei standard EIP) — absent means free, not missing data. Scope 'eip_idle' instead returns the penalty rate for an unbound/reserved IP. Pair with compare_egress + compare_bandwidth for a server's full public-network cost.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "cloud provider; omit for all"
+          },
+          "region": {
+            "type": "string",
+            "description": "exact region code, e.g. ap-southeast-1"
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO country code, e.g. US, SG"
+          },
+          "continent": {
+            "type": "string",
+            "description": "NA, SA, EU, AS, AF, or OC"
+          },
+          "near": {
+            "type": "string",
+            "description": "free-text place to find nearby regions, e.g. Singapore"
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "radius in km for 'near' (default 1000)"
+          },
+          "scope": {
+            "type": "string",
+            "description": "'eip_bound' (default, IP attached to a running instance) or 'eip_idle' (unbound/reserved penalty rate)"
+          },
+          "sort_desc": {
+            "type": "boolean",
+            "description": "sort most-expensive first (default cheapest first)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "max rows (default 20, cap 50)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.pricing_compare_eip.get"
+    },
+    {
+      "name": "compare_snapshots",
+      "title": "Compare snapshot storage cost",
+      "description": "Compare snapshot (快照) storage cost across clouds: the USD $/GiB·month to store snapshot data, per region (also given as the cost of a 100 GiB snapshot/month). Snapshots are billed flat per GiB — no type/IOPS dimension like disks. Filter by provider/region/country/continent/near; cheapest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "cloud provider; omit for all"
+          },
+          "region": {
+            "type": "string",
+            "description": "exact region code, e.g. ap-southeast-1"
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO country code, e.g. US, SG"
+          },
+          "continent": {
+            "type": "string",
+            "description": "NA, SA, EU, AS, AF, or OC"
+          },
+          "near": {
+            "type": "string",
+            "description": "free-text place to find nearby regions, e.g. Singapore"
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "radius in km for 'near' (default 1000)"
+          },
+          "sort_desc": {
+            "type": "boolean",
+            "description": "sort most-expensive first (default cheapest first)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "max rows (default 20, cap 50)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.pricing_compare_snapshots.get"
+    }
+  ]
+}

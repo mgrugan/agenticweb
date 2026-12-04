@@ -1,0 +1,143 @@
+{
+  "name": "app.quantcalc/retirement-engine",
+  "title": "QuantCalc Retirement Engine",
+  "description": "Retirement Monte Carlo, tax-aware withdrawals, 2026 tax calculators, RMD, IRMAA, every-state tax.",
+  "url": "https://mcp.quantcalc.app",
+  "tools": [
+    {
+      "name": "compare_return_assumptions",
+      "title": "Compare published return assumptions",
+      "description": "Runs the same plan against several published capital market assumption sets and returns the success rate and median outcome under each, showing how far the answer moves with the return forecast used. Every input is optional: omitted plan inputs use an illustrative plan, which the reply states in its first line.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "current_age": {
+            "type": "integer",
+            "description": "Current age of the primary person."
+          },
+          "retirement_age": {
+            "type": "integer",
+            "description": "Age work income stops. Defaults to current age."
+          },
+          "life_expectancy": {
+            "type": "integer",
+            "description": "Age the plan must last until. Default 92."
+          },
+          "current_savings": {
+            "type": "number",
+            "description": "Total invested portfolio today, in dollars."
+          },
+          "annual_spending": {
+            "type": "number",
+            "description": "Planned yearly spending in today's dollars, before income tax (this tool runs the standard engine, which does not model tax)."
+          },
+          "monthly_contribution": {
+            "type": "number",
+            "description": "Monthly savings until retirement. Default 0."
+          },
+          "social_security": {
+            "type": "number",
+            "description": "Yearly Social Security in today's dollars. Default 0 — and 0 is reported as an explicit assumption, not hidden."
+          },
+          "ss_start_age": {
+            "type": "integer",
+            "description": "Age Social Security starts. Default 67."
+          },
+          "pension": {
+            "type": "number",
+            "description": "Yearly pension income. Default 0."
+          },
+          "pension_start_age": {
+            "type": "integer",
+            "description": "Age the pension starts. Default 65."
+          },
+          "inflation_rate": {
+            "type": "number",
+            "description": "Annual inflation as a percent, e.g. 2.5. Default 2.5."
+          },
+          "allocations": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 5,
+            "description": "Percentages summing to 100: [US stocks, international stocks, bonds, real estate, cash]. Default [60,10,25,5,0]."
+          },
+          "return_model": {
+            "type": "string",
+            "enum": [
+              "parametric",
+              "bootstrap",
+              "historical"
+            ],
+            "description": "How returns are generated. parametric (default): the forward-looking published assumptions. bootstrap (stationary block bootstrap of historical months) and historical (real months from 1926 replayed in order) can be requested, but on this connection the engine runs parametric instead and the result says so."
+          },
+          "withdrawal_strategy": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "guyton-klinger",
+              "vpw",
+              "bucket"
+            ],
+            "description": "Spending rule. fixed (default): the planned amount, inflation-adjusted, every year. guyton-klinger: guardrails that cut or raise spending as the portfolio moves. vpw: variable percentage withdrawal. bucket: a cash reserve of bucket_years of spending."
+          },
+          "bucket_years": {
+            "type": "integer",
+            "description": "Only with withdrawal_strategy bucket: years of spending held in the cash bucket, 1-10."
+          },
+          "spending_confidence": {
+            "type": "integer",
+            "enum": [
+              75,
+              80,
+              85,
+              90,
+              95
+            ],
+            "description": "The success rate the 'sustainable spending' answer is solved at: the most this plan can spend each year and still succeed on at least this percentage of paths, with the same answer if every balance were 20% lower or higher today. One of 75, 80, 85, 90, 95. Default 90."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Source ids to compare. Defaults to all."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.retirement_engine_compare_return_assumptions.get"
+    },
+    {
+      "name": "list_return_assumption_sources",
+      "title": "List available return assumption sets",
+      "description": "Returns the published capital market assumption sets the engine carries, with each set's id, name, date and description.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.retirement_engine_list_return_assumption_sourc.get"
+    },
+    {
+      "name": "explain_methodology",
+      "title": "What the engine models, and what it does not",
+      "description": "Returns what the QuantCalc engine models and what it deliberately leaves out, including the tax provisions that are out of scope, and links to the published methodology.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.retirement_engine_explain_methodology.get"
+    }
+  ]
+}

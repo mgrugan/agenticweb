@@ -1,0 +1,150 @@
+{
+  "name": "cloud.nttzen.secdb/zen-secdb",
+  "title": "ZEN SecDB",
+  "description": "ZEN SecDB MCP server for CVE intelligence, CVSS/EPSS scoring, advisories, SSVC, and package audits.",
+  "url": "https://secdb.nttzen.cloud/mcp",
+  "tools": [
+    {
+      "name": "linux_os",
+      "title": "Supported Linux distributions",
+      "description": "List supported Linux operating systems and their corresponding versions for use with the `linux_audit` tool. ## What this tool does Returns the supported OS/version pairs in `supported`, each in the form: {\"os\":\"name\", \"versions\":[\"version or codename\"]} This allows the LLM and the user to know exactly which inputs are valid for the `linux_audit` tool. ## When to use this tool Use this tool when: - the user does not know which OS names or versions are supported - the user provides unclear or ambiguous OS information - you need to validate `os`/`version` before performing a Linux audit This too",
+      "inputSchema": {
+        "required": [],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.zen_secdb_linux_os.get"
+    },
+    {
+      "name": "vulnerability_search",
+      "title": "Search vulnerabilities",
+      "description": "Perform a full-text vulnerability search in SecDB. ## What this tool does Searches across: - CVE entries - Security advisories - Exploit references - Product and vendor vulnerability data ## Searchable fields (Lucene syntax supported): - type: result type - cve, cwe, attack (ATT&CK techniques), advisory, nasl, exploitdb - id: exact identifier, without wildcards (e.g. id:CVE-2021-44228) - title: resource title or name - summary: short summary - description: full description text - alias: known vulnerability names (e.g. alias:log4shell) - severity: critical, high, medium, low - kev: true/false —",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "Maximum results",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "page": {
+            "default": 1,
+            "description": "Page of results",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "CVE ID, vulnerability name, Advisory ID, Exploit, etc.",
+            "minLength": 3,
+            "type": "string"
+          },
+          "since": {
+            "description": "Only results modified since then: a period (P7D, P1W, P3M, P1Y) or a date (YYYY-MM-DD)",
+            "pattern": "^(P[0-9]+[DWMY]|[0-9]{4}-[0-9]{2}-[0-9]{2})$",
+            "type": "string"
+          },
+          "sort": {
+            "default": "relevance",
+            "description": "Sort order",
+            "enum": [
+              "relevance",
+              "date"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "description": "Result type",
+            "enum": [
+              "cve",
+              "cwe",
+              "attack",
+              "advisory",
+              "nasl",
+              "exploitdb"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.zen_secdb_vulnerability_search.search"
+    },
+    {
+      "name": "feed_report_catalog",
+      "title": "List feed reports",
+      "description": "List available public ZEN SecDB feed reports. ## What this tool does Returns the catalog of available ZEN SecDB public feed reports, including their identifiers, descriptions, and supported input parameters. This tool helps discover which reports can be executed through `feed_report`. ## When to use this tool Use this tool when: - the user asks what public reports are available - you need to discover the correct report ID before running a report - you need to inspect supported filters or input parameters - you are unsure which report best matches the user request ## Inputs This tool does not r",
+      "inputSchema": {
+        "required": [],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.zen_secdb_feed_report_catalog.get"
+    },
+    {
+      "name": "kev_list",
+      "title": "List KEV entries",
+      "description": "List the entries of the CISA KEV and EU KEV catalogs of known exploited vulnerabilities, most recent first. ## What this tool does Returns the CVEs in the catalogs, filtered by listing date, catalog, vendor, product, and known use in ransomware campaigns. ## When to use this tool Use this tool when the user asks: - \"What was added to KEV this week?\" - \"Which Fortinet vulnerabilities are known to be exploited?\" - \"Which KEV entries are used in ransomware campaigns?\" To check CVEs that you already know, use `kev_check`. ## Inputs - **since**: only return entries listed since then: a period (`P7D",
+      "inputSchema": {
+        "properties": {
+          "catalog": {
+            "description": "Catalog (default: both)",
+            "enum": [
+              "cisa",
+              "eu"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "description": "Maximum entries",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "page": {
+            "default": 1,
+            "description": "Page of results",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "product": {
+            "description": "Part of the product name",
+            "minLength": 1,
+            "type": "string"
+          },
+          "ransomware": {
+            "description": "Filter by known use in ransomware campaigns",
+            "type": "boolean"
+          },
+          "since": {
+            "description": "Only entries listed since then: a period (P7D, P1W, P3M, P1Y) or a date (YYYY-MM-DD)",
+            "pattern": "^(P[0-9]+[DWMY]|[0-9]{4}-[0-9]{2}-[0-9]{2})$",
+            "type": "string"
+          },
+          "vendor": {
+            "description": "Part of the vendor name",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.zen_secdb_kev_list.get"
+    }
+  ]
+}

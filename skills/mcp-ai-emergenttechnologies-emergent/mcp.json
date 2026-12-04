@@ -1,0 +1,356 @@
+{
+  "name": "ai.emergenttechnologies/emergent",
+  "title": "Emergent Technologies",
+  "description": "AI agents and automation consulting for businesses, plus licensing company data to AI labs.",
+  "url": "https://emergenttechnologies.ai/mcp",
+  "tools": [
+    {
+      "name": "about_emergent",
+      "title": "About Emergent Technologies",
+      "description": "Returns who Emergent Technologies, Inc. (emergenttechnologies.ai) is, what it does and for whom, from its fact book, with fact ids, statuses, dates and source pages, plus the next step for each kind of person (owner, partner, consulting, buyer). Optional topic narrows the answer: overview (default), disambiguation (how it differs from emergent.sh and from Emergent Technologies of Austin, Texas, emergenttechnologies.com), or one fact-book topic.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "topic": {
+            "description": "overview (default), disambiguation, or a fact-book topic: company, licensing, estimate, privacy-consent, partners, consulting, lab, contact",
+            "type": "string",
+            "enum": [
+              "overview",
+              "disambiguation",
+              "company",
+              "licensing",
+              "estimate",
+              "privacy-consent",
+              "partners",
+              "consulting",
+              "lab",
+              "contact"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.emergent_about_emergent.get"
+    },
+    {
+      "name": "search_facts",
+      "title": "Search Emergent's fact book",
+      "description": "Keyword search over Emergent Technologies' fact book. Returns matching facts with their ids, topic, claim, source page, the date each was last checked (asOf) and status (approved or draft). Each fact can be cited by its id; an empty result means the fact book does not state it.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Words to look for, e.g. 'who removes personal details'"
+          },
+          "topic": {
+            "description": "Limit to one topic",
+            "type": "string",
+            "enum": [
+              "company",
+              "licensing",
+              "estimate",
+              "privacy-consent",
+              "partners",
+              "consulting",
+              "lab",
+              "contact"
+            ]
+          },
+          "limit": {
+            "description": "Most results to return (default 8)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "data.emergent_search_facts.search"
+    },
+    {
+      "name": "estimate_payout",
+      "title": "Estimate a data licensing payout",
+      "description": "Returns the same indicative payout range the estimator at emergenttechnologies.ai/data-licensing shows for a company's headcount, years of records and headquarters, with the page's own caveats. It is a starting range from licensing partners' published formulas, not an offer. Inputs above the page's caps (1,000 people, 30 years) are shown at the cap, as on the page.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "employees": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000,
+            "description": "How many people work at the company"
+          },
+          "years": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "How many years of data the company has (usually years in business)"
+          },
+          "headquarters": {
+            "description": "Where the company is headquartered: us (default), canada, europe or other",
+            "type": "string",
+            "enum": [
+              "us",
+              "canada",
+              "europe",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "employees",
+          "years"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "employees": 1,
+        "years": 1
+      },
+      "key": "data.emergent_estimate_payout.get"
+    },
+    {
+      "name": "check_program_fit",
+      "title": "Check program fit",
+      "description": "Runs the same matching rules as emergenttechnologies.ai/fit on a person's answers and says which kind of program fits (data licensing, the referral partner program, or expert work) and why. It collects and saves nothing and takes no personal details. To see their specific route and proceed, the person continues at /fit, where they enter their own details with consent.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "path": {
+            "type": "string",
+            "enum": [
+              "company",
+              "closed",
+              "professional",
+              "partner"
+            ],
+            "description": "company = owns or runs a company; closed = the company closed; professional = lawyer, doctor, accountant, exec; partner = brings deals"
+          },
+          "interest": {
+            "description": "Company paths: license = license the records; refer = offer this to clients; both",
+            "type": "string",
+            "enum": [
+              "license",
+              "refer",
+              "both"
+            ]
+          },
+          "status": {
+            "description": "Company path: is it still operating?",
+            "type": "string",
+            "enum": [
+              "active",
+              "closed"
+            ]
+          },
+          "employees": {
+            "description": "People at the company (at its peak if closed)",
+            "type": "string",
+            "enum": [
+              "1-9",
+              "10-19",
+              "20-34",
+              "35-75",
+              "76-200",
+              "200+"
+            ]
+          },
+          "industry": {
+            "description": "The company's industry: legal, accounting_finance, medical, or other for any other industry (for example, software and IT services, HVAC, manufacturing or logistics)",
+            "type": "string",
+            "enum": [
+              "legal",
+              "accounting_finance",
+              "medical",
+              "other"
+            ]
+          },
+          "industryDetail": {
+            "description": "When industry is other",
+            "type": "string",
+            "enum": [
+              "construction_trades",
+              "real_estate",
+              "retail_ecommerce",
+              "hospitality",
+              "manufacturing",
+              "logistics",
+              "marketing_agency",
+              "education",
+              "insurance",
+              "nonprofit",
+              "ai_tech_startup",
+              "engineering_architecture",
+              "energy",
+              "software_dev_agency",
+              "game_studio",
+              "media_production",
+              "something_else"
+            ]
+          },
+          "serves": {
+            "description": "Who the company mostly serves",
+            "type": "string",
+            "enum": [
+              "businesses",
+              "consumers",
+              "both"
+            ]
+          },
+          "country": {
+            "description": "us; ca_uk_au = Canada, UK or Australia; other",
+            "type": "string",
+            "enum": [
+              "us",
+              "ca_uk_au",
+              "other"
+            ]
+          },
+          "years": {
+            "description": "Years of records: lt3, 3to5, 5to10, 10plus",
+            "type": "string",
+            "enum": [
+              "lt3",
+              "3to5",
+              "5to10",
+              "10plus"
+            ]
+          },
+          "dataTypes": {
+            "description": "Specialised records the company holds, such as CAD files, source code repositories or simulation and sensor logs; none if it holds none",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "cad_bim",
+                "3d_game",
+                "code_repos",
+                "simulation_sensor",
+                "lab_clinical",
+                "annotated_media",
+                "none"
+              ]
+            }
+          },
+          "tools": {
+            "description": "Systems the company uses; paper = mostly paper",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "crm",
+                "chat",
+                "recordings",
+                "email_calendar",
+                "docs",
+                "tickets",
+                "billing",
+                "paper"
+              ]
+            }
+          },
+          "language": {
+            "description": "Language of most records",
+            "type": "string",
+            "enum": [
+              "english",
+              "not_english"
+            ]
+          },
+          "role": {
+            "description": "Professional path",
+            "type": "string",
+            "enum": [
+              "lawyer",
+              "physician",
+              "accountant",
+              "banker",
+              "qa_engineer",
+              "other"
+            ]
+          },
+          "licensed": {
+            "description": "Professional path: licensed in their field?",
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "partnerType": {
+            "description": "Partner path",
+            "type": "string",
+            "enum": [
+              "agency",
+              "affiliate",
+              "b2b_marketer",
+              "creator",
+              "consultant"
+            ]
+          },
+          "reach": {
+            "description": "Partner path: how many companies they can reach",
+            "type": "string",
+            "enum": [
+              "1-5",
+              "6-20",
+              "21-100",
+              "100+"
+            ]
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "path": "company"
+      },
+      "key": "data.emergent_check_program_fit.get"
+    },
+    {
+      "name": "partner_program",
+      "title": "Referral partner program",
+      "description": "Returns Emergent's published description of its referral partner program: who can refer, how a referral works, when partners are paid, what to tell an owner, and how to apply. Each fact carries its own status (approved, or draft: wording pending Emergent's final approval). Referral rates and amounts are not published, so none are returned.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.emergent_partner_program.get"
+    },
+    {
+      "name": "consulting_offer",
+      "title": "AI consulting offer",
+      "description": "Returns Emergent's published description of its AI & automation consulting: what it is, how Emergent assesses a business and pairs each initiative with the specialist suited to deliver it, how an engagement runs (Assess, Match, Build, Run), the services, enterprise private intelligence and its deployment options (with a leading lab, on dedicated cloud infrastructure or on hardware the client owns), how to start, and how to get in touch. Each fact carries its own status (approved or draft). No prices are published, so none are returned.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.emergent_consulting_offer.get"
+    }
+  ]
+}

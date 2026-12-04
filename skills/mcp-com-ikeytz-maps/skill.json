@@ -1,0 +1,400 @@
+{
+  "slug": "mcp-com-ikeytz-maps",
+  "name": "ikeytz Einsatzgebiet-Karten",
+  "description": "Read/Link MCP for maps.ikeytz.com. Public read-only. No forms. ai-train=no.",
+  "category": "travel",
+  "homepage": "https://maps.ikeytz.com",
+  "apiBase": "https://maps.ikeytz.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.ikeytz%2Fmaps"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "travel.maps_list_service_areas.get",
+      "name": "List Service Areas",
+      "description": "WHAT: List all 52 ikeytz Einsatzgebiete on maps.ikeytz.com as point cards (slug, name, plz, lat/lng, embed_map, geo_api, grenze_api, punkt_api) — not polygons. Also public Sammel: /api/v1/embed/orte · /orte/grenzen · /orte/punkte. RETURNS items[], count, total, offset, limit. Optional fields= comma filter; limit/offset page the list. USE to enumerate the service area or build a picker. DOES NOT return OSM boundaries in the list (use get_grenze or GET grenze_api per slug) or prices. NEXT: get_service_area, get_embed_map, get_grenze, find_by_plz.",
+      "method": "MCP",
+      "path": "/list_service_areas",
+      "operationId": "list_service_areas",
+      "inputs": [
+        "locale",
+        "limit",
+        "offset",
+        "fields"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.maps_get_service_area.get",
+      "name": "Get Service Area",
+      "description": "WHAT: One Einsatzgebiet by slug → plz (first match) → name substring. RETURNS point card + maps_nav (hub/buero/mcp-hub) + neighbors (5 nearest by airline, MAPS-IL2) + optional Lage texts (h1, kicker, blurb, lage, geschichte) unless compact=true. fields= filters keys. USE when the user names a town/district in Landkreis Ludwigsburg. DOES NOT geocode free addresses outside the 52; unknown → ok=false unknown_place. NEXT: get_lage, get_geschichte, get_grenze, get_embed_map, distance_to_office.",
+      "method": "MCP",
+      "path": "/get_service_area",
+      "operationId": "get_service_area",
+      "inputs": [
+        "slug",
+        "plz",
+        "name",
+        "locale",
+        "compact",
+        "fields"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.maps_get_ort_datetime.get",
+      "name": "Get Ort Datetime",
+      "description": "WHAT: Europe/Berlin wall clock to the second (stand YYYY-MM-DD HH:MM:SS CEST|CET) for pricing whenKey context. Optional slug|plz|name like get_service_area; omit = all 52 places with the same clock. RETURNS timezone, stand, iso, unix, date, time, tz, and whenKey day|night for www invoicing. USE before quoting via www get_invoice_line_items. DOES NOT return euro amounts (no price matrix on maps). NEXT: www @ikeytz/mcp get_invoice_line_items({situationKey, whenKey}) or get_prices.",
+      "method": "MCP",
+      "path": "/get_ort_datetime",
+      "operationId": "get_ort_datetime",
+      "inputs": [
+        "slug",
+        "plz",
+        "name"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.maps_get_geo_office.get",
+      "name": "Get Geo Office",
+      "description": "WHO/WHAT: Gewerbesitz (registered office) pin on maps.ikeytz.com/buero. walkIn=false always — mobile locksmith, not a shop counter. RETURNS street, postal, city, lat, lng, google_maps/icbm (same 'lat, lng' string), embed_map, geo_api (/api/v1/embed/office), note, walkIn, and einsatzgebiete (the same 52 name/slug/url links as the HTML list on /buero). USE for NAP/schema or Footer iframe. DOES NOT accept walk-in customers or bookings. The office is not a 53rd place. NEXT: get_contact, distance_to_office, get_business_identity, list_service_areas.",
+      "method": "MCP",
+      "path": "/get_geo_office",
+      "operationId": "get_geo_office",
+      "inputs": [
+        "locale"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.maps_get_contact.get",
+      "name": "Get Contact",
+      "description": "WHAT: Public NAP — mobile, landline, fax, email, mapsEmail (info@maps.ikeytz.com), WhatsApp, address, office coords. walkIn=false. USE for call/WhatsApp/mail CTAs. DOES NOT open tickets or send messages. NEXT: compose_tel_mobile, compose_whatsapp, compose_mailto, list_whatsapp_options.",
+      "method": "MCP",
+      "path": "/get_contact",
+      "operationId": "get_contact",
+      "inputs": [
+        "locale"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.maps_get_llms_mcp_server.get",
+      "name": "Get Llms Mcp Server",
+      "description": "WHAT: Alias of get_discovery(which=llms-mcp-server) — machine/catalog text for the maps MCP server. Optional offset/limit. USE when an agent needs the server-side llms MCP catalog. NEXT: get_llms_mcp_web, get_links.",
+      "method": "MCP",
+      "path": "/get_llms_mcp_server",
+      "operationId": "get_llms_mcp_server",
+      "inputs": [
+        "offset",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_discovery",
+      "path": "/get_discovery",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_llms_mcp_web",
+      "path": "/get_llms_mcp_web",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_by_keyword",
+      "path": "/find_by_keyword",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_by_serp",
+      "path": "/find_by_serp",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_serp_snippet",
+      "path": "/get_serp_snippet",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_by_plz",
+      "path": "/find_by_plz",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_by_geo",
+      "path": "/find_by_geo",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_by_icbm",
+      "path": "/find_by_icbm",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_by_gebiet",
+      "path": "/find_by_gebiet",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_by_area",
+      "path": "/find_by_area",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_slugs",
+      "path": "/list_slugs",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_plz",
+      "path": "/list_plz",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_hub",
+      "path": "/get_hub",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_embed_map",
+      "path": "/get_embed_map",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_geo_api",
+      "path": "/get_geo_api",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_grenze",
+      "path": "/get_grenze",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_grenze_koordinaten",
+      "path": "/get_grenze_koordinaten",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_lage",
+      "path": "/get_lage",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_geschichte",
+      "path": "/get_geschichte",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "distance_to_office",
+      "path": "/distance_to_office",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "resolve_maps_url",
+      "path": "/resolve_maps_url",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_by_google_maps",
+      "path": "/find_by_google_maps",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_legal",
+      "path": "/get_legal",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_urheberrecht",
+      "path": "/get_urheberrecht",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_copyright",
+      "path": "/get_copyright",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_impressum",
+      "path": "/get_impressum",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_agb",
+      "path": "/get_agb",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_nutzungsbedingungen",
+      "path": "/get_nutzungsbedingungen",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_datenschutz",
+      "path": "/get_datenschutz",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_widerruf",
+      "path": "/get_widerruf",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "site_overview",
+      "path": "/site_overview",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_business_identity",
+      "path": "/get_business_identity",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_nav",
+      "path": "/list_nav",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_footer",
+      "path": "/list_footer",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_locales",
+      "path": "/list_locales",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "resolve_locale_url",
+      "path": "/resolve_locale_url",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_prices",
+      "path": "/get_prices",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_invoice_line_items",
+      "path": "/get_invoice_line_items",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_services",
+      "path": "/list_services",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_emergency",
+      "path": "/get_emergency",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_auswahl",
+      "path": "/list_auswahl",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_auswahl_item",
+      "path": "/get_auswahl_item",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_about",
+      "path": "/get_about",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_partner_info",
+      "path": "/get_partner_info",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_links",
+      "path": "/get_links",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_review_url",
+      "path": "/get_review_url",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_faq",
+      "path": "/list_faq",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_faq",
+      "path": "/get_faq",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_wissen",
+      "path": "/list_wissen",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_wissen_entry",
+      "path": "/get_wissen_entry",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_ratgeber",
+      "path": "/list_ratgeber",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_ratgeber",
+      "path": "/get_ratgeber",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_page_summary",
+      "path": "/get_page_summary",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_ai_page",
+      "path": "/get_ai_page",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "c66aa01e653d8a0c3d9e9a72fe35f958",
+    "screenedAt": "2026-12-04T08:27:54.948Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:27:54.948Z",
+  "agentVersion": "0.1.0"
+}

@@ -1,0 +1,211 @@
+{
+  "slug": "mcp-com-finerxfinder-finerx",
+  "name": "FineRx",
+  "description": "US Rx prices by pharmacy near you + free discount card; foreign-brand equivalents; 12 languages",
+  "category": "tools",
+  "homepage": "https://www.finerxfinder.com",
+  "apiBase": "https://www.finerxfinder.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.finerxfinder%2Ffinerx"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.finerx_compare_prices.get",
+      "name": "Card prices near a place",
+      "description": "Price of one medicine with the free FineRx card at US pharmacy chains, near a place. Use when the person asks what a medicine costs, where it costs less, or its price near them or in a ZIP code. ``drug`` is a name as typed or a slug from search_drugs; ``strength`` (\"10 mg\"), ``form`` (\"tablet\") and ``quantity`` are optional (the package people fill most is used). ``quantity`` is a count — 90 (tablets), \"4 pens\", \"2 vials\" — or what is dispensed by volume or weight: \"30 g\", \"10 mL\", 2.5 (mL); a part of a package (30 g of a 50 g tube) has its own price or none, never a share of the whole. ``zip`",
+      "method": "MCP",
+      "path": "/compare_prices",
+      "operationId": "compare_prices",
+      "inputs": [
+        "drug",
+        "strength",
+        "form",
+        "quantity",
+        "zip",
+        "ndc",
+        "locale",
+        "channel",
+        "compare_to"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.finerx_find_nearby_pharmacies.search",
+      "name": "Find nearby pharmacies",
+      "description": "Pharmacy stores within 30 miles, per chain — with the card price when a drug is given. Use when the person asks where the pharmacies are near a ZIP or near them. ``zip`` is a 5-digit US ZIP (leave it out to use the host's approximate location when there is one). ``family`` is a comma-separated list of chain codes: walmart, cvs, walgreens, kroger, albertsons, costco, publix, heb, hyvee, meijer, wegmans, shoprite, bigy, gianteagle, kinney (``chains`` is the older name of the same filter). With ``drug`` (+ optional strength, form, quantity — a count or \"30 g\" / \"10 mL\") each store carries its cha",
+      "method": "MCP",
+      "path": "/find_nearby_pharmacies",
+      "operationId": "find_nearby_pharmacies",
+      "inputs": [
+        "zip",
+        "family",
+        "drug",
+        "strength",
+        "form",
+        "quantity",
+        "chains",
+        "limit",
+        "locale"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.finerx_ui_nearby.get",
+      "name": "Refresh the pharmacies card",
+      "description": "Pharmacies near a place for the package on screen — called by the FineRx card itself. ``where`` is the place as typed in the card (a ZIP, a city or an address): used for this one request, never stored. Not for the model.",
+      "method": "MCP",
+      "path": "/ui_nearby",
+      "operationId": "ui_nearby",
+      "inputs": [
+        "zip",
+        "family",
+        "slug",
+        "form",
+        "strength",
+        "quantity",
+        "billing_quantity",
+        "where",
+        "locale"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.finerx_get_transfer_steps.get",
+      "name": "How to move a prescription to another pharmacy",
+      "description": "How to move a prescription from the pharmacy that has it to the one the person wants to use. Use when the person says their prescription is at another pharmacy, asks how to switch pharmacies, or picked a chain from the card prices and their prescription is elsewhere. ``chain`` is the chain they want to move TO, as a code: walmart, cvs, walgreens, kroger, albertsons, costco, publix, heb, hyvee, meijer, wegmans, shoprite, bigy, gianteagle, kinney. Optional ``drug`` (+ strength, form, quantity) adds that chain's card price with its date. ``zip`` is a 5-digit US ZIP — pass it only when the person ",
+      "method": "MCP",
+      "path": "/get_transfer_steps",
+      "operationId": "get_transfer_steps",
+      "inputs": [
+        "chain",
+        "drug",
+        "strength",
+        "form",
+        "quantity",
+        "zip",
+        "locale"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.finerx_open_price_finder.search",
+      "name": "Open the FineRx price finder",
+      "description": "Open the FineRx search inside the card, so the person can look a medicine up themselves. Use when the person asks to open FineRx, wants to search or browse on their own, or is not sure of the name. Optional ``query`` pre-fills the search (a medicine, a brand from another country, a misspelling). The card then suggests matches as they type, each with where its card prices start and the date, and a pick shows card prices by chain near a place they choose. Returns the matches for ``query`` (if any), foreign brands that matched, a few often-searched medicines, and the card. What the person picks i",
+      "method": "MCP",
+      "path": "/open_price_finder",
+      "operationId": "open_price_finder",
+      "inputs": [
+        "query",
+        "locale"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.finerx_ui_suggest.get",
+      "name": "Suggest medicines as you type",
+      "description": "Medicines matching what the person is typing in the FineRx search — called by the card itself. Up to eight matches with where their card prices start (dated), and foreign brands that matched. Not for the model.",
+      "method": "MCP",
+      "path": "/ui_suggest",
+      "operationId": "ui_suggest",
+      "inputs": [
+        "q",
+        "locale"
+      ],
+      "testedWith": {
+        "q": "coffee"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "ui_prices",
+      "path": "/ui_prices",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_basket",
+      "path": "/compare_basket",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "ui_basket",
+      "path": "/ui_basket",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_savings_card",
+      "path": "/get_savings_card",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_drugs",
+      "path": "/search_drugs",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_drug",
+      "path": "/get_drug",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_dataset_info",
+      "path": "/get_dataset_info",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_prescription_options",
+      "path": "/get_prescription_options",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_us_equivalent",
+      "path": "/find_us_equivalent",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_us_equivalents",
+      "path": "/find_us_equivalents",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "ui_equivalent",
+      "path": "/ui_equivalent",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "foreign_brands_for_drug",
+      "path": "/foreign_brands_for_drug",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "6130d395cc318a3d2c96c6fc97d20fa7",
+    "screenedAt": "2026-12-04T08:24:42.574Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-04T08:24:42.574Z",
+  "agentVersion": "0.1.0"
+}

@@ -1,0 +1,14 @@
+# OI AI Adoption
+
+Advice on bringing AI into work processes, with sourced effects, risks and rules for SI, HR, DE, AT
+
+Hosted MCP server `https://operative-intelligence.com/ai-adoption`, listed in the official MCP registry as `com.operative-intelligence/ai-adoption`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Get readiness questions** (`tools.ai_adoption_get_readiness_questions.get`): Returns the self-assessment questions on AI readiness in four areas (data, processes, people, compliance), each with its id, the reason it is asked and the allowed answer options. Answers are option ids, not free text.
+- **Estimate AI costs and payback** (`tools.ai_adoption_estimate_ai_costs.get`): Estimates the costs of introducing AI, shown separately as external costs (contractor, DPIA, legal review, AI literacy training), internal staff time, licences per month and operations per month (hosting, model usage, maintenance), and the payback period in three savings scenarios. Public data with source and retrieval date: Eurostat labour costs (for internal staff time only), published licence, hosting and model price lists, the ECB exchange rate, and savings effects from four published studies. Amounts without a reliable public source are inputs; when they are missing, the result lists them
+- **Plan AI rollout** (`tools.ai_adoption_plan_ai_rollout.get`): Returns a phased rollout plan (discovery, pilot, rollout, operations) with tasks, roles in RACI form, risks and indicators for the chosen implementation pattern. When readiness answers are given, preparation tasks for areas at level 0 or 1 are added to the discovery phase.
+- **List process types** (`tools.ai_adoption_adoption_list_process_types.get`): Returns the six process types of the knowledge base (data capture, communication, documents, planning, control, knowledge) with a definition and the ids of the adoption patterns of each type.
+- **Get adoption pattern details** (`tools.ai_adoption_adoption_get_pattern.get`): Returns the user-facing recommendation for one pattern (workflow, sourced effects, needs, risks, a first step) and, in an internal part, the full pattern with every claim resolved to its sources (title, publisher, URL, date read, location) and evidence level, or marked as having no source. The internal part answers questions such as what the advice is based on.
+- **Get regulations for a country and pattern** (`tools.ai_adoption_adoption_get_regulations.get`): Returns the EU and national provisions in the regulation register for the chosen country, optionally only those linked to one pattern, each with what it requires in plain words, the article, the date checked and a link to the official text.

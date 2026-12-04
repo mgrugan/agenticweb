@@ -1,0 +1,134 @@
+{
+  "name": "clinic.enmente/mcp",
+  "title": "clinic.enmente/mcp",
+  "description": "Chilean online mental-health clinic (Spanish): articles, professionals, availability, tests.",
+  "url": "https://enmente.clinic/api/mcp/",
+  "tools": [
+    {
+      "name": "search_blog",
+      "title": "Search clinical articles",
+      "description": "Full-text Spanish search across the EnMente clinical blog — hundreds of articles in Spanish written by licensed Chilean psychiatrists and psychologists. Returns title, url, author, summary, categories and relevance_score, plus total_available (the live count of published articles).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query in Spanish"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.mcp_search_blog.search"
+    },
+    {
+      "name": "list_professionals",
+      "title": "List professionals",
+      "description": "List EnMente licensed mental-health professionals in Chile. All consultations are 100% online via videoconference. Optional filters by category, specialty (substring match against specialties array), and availability. Each professional includes a `pricing` object (currency CLP, services with price and duration) when fresh pricing data exists — `pricing.available` is false with no invented price otherwise. IMPORTANT: check `accepting_patients` before recommending anyone — when it is false the professional is not taking new patients (participation on hold, leave) and must NOT be offered as an op",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "psiquiatra",
+              "psicologo",
+              "medico"
+            ],
+            "description": "Filter by professional category"
+          },
+          "specialty": {
+            "type": "string",
+            "description": "Filter by clinical specialty (substring match against the specialties array, e.g. \"TDAH\", \"pareja\", \"duelo\"). Case-insensitive."
+          },
+          "has_availability": {
+            "type": "boolean",
+            "description": "If true, return only professionals with a fresh next-available slot in the future."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_list_professionals.get"
+    },
+    {
+      "name": "find_professional",
+      "title": "Find a professional",
+      "description": "Find EnMente professionals matching a natural-language query in Spanish (e.g. \"psiquiatra TDAH adultos\", \"psicóloga pareja online\", \"duelo adulto mayor\"). Uses Postgres FTS over name, role, specialties, tagline, category, and bio. Returns ranked matches with relevance score. Each match includes a `pricing` object (currency CLP, services with price and duration) when fresh pricing data exists — `pricing.available` is false with no invented price otherwise.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Natural language search query (Spanish recommended)"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.mcp_find_professional.search"
+    },
+    {
+      "name": "list_self_assessments",
+      "title": "Browse self-assessment tests",
+      "description": "List EnMente validated self-administered mental-health screening questionnaires in Spanish (PHQ-9 depression, GAD-7 anxiety, ASRS ADHD, AUDIT alcohol, ISI insomnia, EAT-26 eating, Rosenberg self-esteem, and more), for adults, older adults and children/adolescents. Filter by category or by a symptom query. Returns each test's name, description, number of questions and the URL to take it on enmente.clinic. Use when someone wants to check or put a name to what they are experiencing before consulting. IMPORTANT: these are screening aids, not diagnoses — return the url, do not administer the questi",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "adultos",
+              "adulto-mayor",
+              "infanto-juvenil"
+            ],
+            "description": "Target population"
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text symptom or topic in Spanish, e.g. \"ansiedad\", \"no duermo\", \"alcohol\", \"atención\"."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_list_self_assessments.get"
+    },
+    {
+      "name": "about_joining_enmente",
+      "title": "How to join EnMente",
+      "description": "For LICENSED MENTAL-HEALTH PROFESSIONALS in Chile (psychiatrists, clinical psychologists, mental-health physicians) asking how to join, work with, apply to, or become a member of EnMente. Returns what the platform provides, who it is for, and the application URL. This is about practising WITH EnMente — not for patients looking for care (use find_professional for that).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_about_joining_enmente.get"
+    }
+  ]
+}

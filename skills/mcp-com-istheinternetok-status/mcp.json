@@ -1,0 +1,117 @@
+{
+  "name": "com.istheinternetok/status",
+  "title": "Is the internet OK?",
+  "description": "Live internet status, security incidents, and dependency and GitHub repo checks. No key.",
+  "url": "https://istheinternetok.com/mcp",
+  "tools": [
+    {
+      "name": "internet_status",
+      "title": "Is the internet OK?",
+      "description": "The live status of the whole internet: a one-sentence answer, every watched service (Cloudflare, AWS, Google Workspace, Discord, PlayStation Network, OpenAI, GitHub...) with its state and its group, and the open security incidents with what to do. Refreshed every 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.status_internet_status.get"
+    },
+    {
+      "name": "list_incidents",
+      "title": "Open incidents",
+      "description": "The open incidents (critical flaws, big outages, supply-chain attacks), worst first, each with its impact, what to do, the affected packages and products, and its page.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "severity": {
+            "description": "Only incidents of this severity.",
+            "type": "string",
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.status_list_incidents.get"
+    },
+    {
+      "name": "events_since",
+      "title": "What changed",
+      "description": "What changed since a date, oldest first: incidents created, updated or resolved, and big services going down or coming back. Keep `next` and pass it as `since` next time to watch.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "since": {
+            "description": "An ISO date; the last 7 days when left out.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.status_events_since.get"
+    },
+    {
+      "name": "check_stack",
+      "title": "Am I affected?",
+      "description": "Checks a project's dependencies and a person's apps. Every package with an exact version (as a lockfile pins it) is checked against every known flaw (OSV.dev, CISA's exploited list), and the incidents this site explains come first; a range, no version, or an app is only compared with those incidents. Says the answer on the site's scale (yes, mostly, kind-of, no; unknown when no exact version was sent), which packages to update and to which version. Give packages, product ids, or the text of a lockfile (package-lock.json, pnpm-lock.yaml, yarn.lock, requirements.txt, composer.lock; with filename",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ecosystem": {
+                  "type": "string",
+                  "description": "One of npm, PyPI, Packagist, Maven, Go, crates.io, RubyGems, NuGet, Docker, GitHub Actions, ConanCenter, Hackage, Pub, SwiftURL, Hex, CRAN, Julia (lowercase works, pip and composer too)."
+                },
+                "name": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ecosystem",
+                "name"
+              ]
+            }
+          },
+          "products": {
+            "description": "Product ids people install: chrome, firefox, safari, edge, windows, macos, ios, android, linux, office, whatsapp, zoom, plex, wordpress, drupal, joomla, vbulletin, typo3, movable-type, geoserver, php, nodejs, openjdk, ruby, python, openssl, nginx, apache-httpd, ivanti-connect-secure, pan-os, fortimail, fortios, cisco-asa, netscaler, check-point-gaia, sonicwall-sonicos, openssh, gitlab, teamcity, tidb-cloud, vmware-esxi, vmware-vcenter, cisco-expressway, mitel-micollab, xen-orchestra, acronis-backup-hosting, juniper-session-smart.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lockfile": {
+            "description": "The whole text of a lockfile or manifest.",
+            "type": "string",
+            "maxLength": 5000000
+          },
+          "filename": {
+            "description": "The lockfile's file name (Cargo.lock, go.mod, uv.lock...): reads it with the repo check's own readers, which also tell dev dependencies apart.",
+            "type": "string"
+          },
+          "full": {
+            "description": "Also every flaw of every package, minor ones included. Without it: the answer, what to update and why.",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.status_check_stack.get"
+    }
+  ]
+}

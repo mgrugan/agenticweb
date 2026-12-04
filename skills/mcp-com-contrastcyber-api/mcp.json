@@ -1,0 +1,337 @@
+{
+  "name": "com.contrastcyber/api",
+  "title": "ContrastAPI",
+  "description": "Monitor CVEs, packages, domains and IPs. CVE/EPSS/KEV, SBOM, DNS/TLS, IP lookups. No key, x402.",
+  "url": "https://api.contrastcyber.com/mcp/",
+  "tools": [
+    {
+      "name": "health",
+      "title": "Health and Data Freshness",
+      "description": "Database freshness: CVE/KEV/CWE counts and latest entries, and the sync state of each upstream feed. last_synced is when a feed's state was last written; read it with last_status. Costs no credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.api_health.get"
+    },
+    {
+      "name": "cve_search",
+      "title": "CVE Search",
+      "description": "Search CVEs by severity, CWE, CVSS, EPSS, CISA KEV, ransomware use, Nuclei template, vendor, product and publish date, one page at a time. Call the cve_lookup tool for a full record, and the cpe_search tool to find the names. Which of the found CVEs to fix first? Call cve_triage_bulk (1 credit each, up to 50). A vendor's CVEs ranked by risk? Call cve_triage. Will a CVE that meets the search be added or change? Watch it: call watchlist_edit with endpoint cve_search (Pro key).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW",
+              "NONE"
+            ],
+            "maxLength": 16,
+            "description": "CVSS severity: CRITICAL, HIGH, MEDIUM, LOW or NONE, from the v3 rating when the CVE has one"
+          },
+          "vendor": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Exact vendor name as cpe_search lists it, e.g. apache"
+          },
+          "product": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Exact product name as cpe_search lists it, e.g. log4j"
+          },
+          "cwe_id": {
+            "type": "string",
+            "maxLength": 16,
+            "description": "e.g. CWE-79"
+          },
+          "min_cvss": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10,
+            "description": "CVSS v3, or v4 when a CVE has no v3"
+          },
+          "min_epss": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Lowest EPSS score, a probability from 0 to 1, e.g. 0.1"
+          },
+          "in_kev": {
+            "type": "boolean",
+            "description": "true lists only CVEs in CISA KEV, false only CVEs not in it"
+          },
+          "known_ransomware": {
+            "type": "boolean",
+            "const": true,
+            "description": "Only CVEs whose CISA KEV entry notes known ransomware use"
+          },
+          "has_nuclei_template": {
+            "type": "boolean",
+            "const": true,
+            "description": "Only CVEs with a Nuclei detection template"
+          },
+          "published_after": {
+            "type": "string",
+            "maxLength": 31,
+            "description": "YYYY-MM-DD"
+          },
+          "published_before": {
+            "type": "string",
+            "maxLength": 31,
+            "description": "YYYY-MM-DD"
+          },
+          "kev_added_after": {
+            "type": "string",
+            "maxLength": 31,
+            "description": "YYYY-MM-DD; only CVEs added to CISA KEV on or after this date and still in it"
+          },
+          "include_rejected": {
+            "type": "boolean",
+            "description": "Also list the CVEs that NVD marks Rejected"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "published_time",
+              "epss",
+              "cvss",
+              "kev_date_added"
+            ],
+            "maxLength": 15,
+            "description": "Sort order, highest or newest first. Default published_time. kev_date_added needs in_kev=true or kev_added_after"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "CVEs per page"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 0,
+            "description": "CVEs to skip; pass next_offset of the previous page"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.api_cve_search.search"
+    },
+    {
+      "name": "cve_leading",
+      "title": "Leading CVEs by EPSS",
+      "description": "List the CVEs most likely to be exploited, by EPSS score (the probability of exploitation in the next 30 days), with a verdict on the top score. To rank by composite risk score, call the cve_triage tool. Which scores are rising now? Call epss_risers. Is there public exploit code for one? Call cve_exploit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vendor": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Exact vendor name as cpe_search lists it, e.g. apache"
+          },
+          "product": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Exact product name as cpe_search lists it, e.g. log4j"
+          },
+          "min_epss": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Lowest EPSS score, a probability from 0 to 1, e.g. 0.1"
+          },
+          "in_kev": {
+            "type": "boolean",
+            "description": "true lists only CVEs in CISA KEV, false only CVEs not in it"
+          },
+          "known_ransomware": {
+            "type": "boolean",
+            "const": true,
+            "description": "Only CVEs whose CISA KEV entry notes known ransomware use"
+          },
+          "has_nuclei_template": {
+            "type": "boolean",
+            "const": true,
+            "description": "Only CVEs with a Nuclei detection template"
+          },
+          "include_rejected": {
+            "type": "boolean",
+            "description": "Also list the CVEs that NVD marks Rejected"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "How many CVEs to list, highest EPSS first"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.api_cve_leading.get"
+    },
+    {
+      "name": "cve_triage",
+      "title": "CVE Triage",
+      "description": "Rank the CVEs of a vendor or product by composite risk score, at or above the optional min_risk_score argument, as lean rows (cve_id, risk_score, label). Call the cve_lookup tool for detail, and the cpe_search tool to find the names. Why does a CVE score this high? Call cve_risk_score. Is the product's version still supported? Call product_exposure.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vendor": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Exact vendor name as cpe_search lists it, e.g. apache"
+          },
+          "product": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Exact product name as cpe_search lists it, e.g. log4j"
+          },
+          "min_risk_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Composite risk-score threshold"
+          },
+          "include_rejected": {
+            "type": "boolean",
+            "description": "Also list the CVEs that NVD marks Rejected"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "CVEs per page"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 0,
+            "description": "CVEs to skip; pass next_offset of the previous page"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.api_cve_triage.get"
+    },
+    {
+      "name": "epss_risers",
+      "title": "EPSS Risers",
+      "description": "List the CVEs whose EPSS score rose most over the last 7 or 30 days, with the old and the new score. Filter by vendor, product, KEV state or a minimum score. Call the cve_lookup tool for the details of a CVE. Is there public exploit code? Call cve_exploit. Which score highest now? Call cve_leading.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "window_days": {
+            "type": "integer",
+            "minimum": 7,
+            "maximum": 30,
+            "default": 7,
+            "description": "Days to look back: 7 or 30. Default 7."
+          },
+          "vendor": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Exact vendor name as cpe_search lists it, e.g. apache"
+          },
+          "product": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Exact product name as cpe_search lists it, e.g. log4j"
+          },
+          "in_kev": {
+            "type": "boolean",
+            "description": "true lists only CVEs in CISA KEV, false only CVEs not in it"
+          },
+          "min_epss": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Lowest current EPSS score to list, 0.0 to 1.0."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "CVEs per page"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 0,
+            "description": "CVEs to skip; pass next_offset of the previous page"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.api_epss_risers.get"
+    },
+    {
+      "name": "cpe_search",
+      "title": "CPE Search",
+      "description": "Find the CPE vendor and product names that hold a text, ranked by vulnerable CVE count. Pass a name with no % as it is to the vendor and product arguments of the cve_search, cve_triage, cve_leading, product_exposure and epss_risers tools. A package from npm, PyPI or another registry? Call package_check.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Text in vendor or product names, at least 3 bytes; case does not matter, and _ matches a space"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Vendor and product pairs per page"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 0,
+            "description": "Pairs to skip; pass next_offset of the previous page"
+          }
+        },
+        "required": [
+          "search"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "search": "coffee",
+        "limit": 3
+      },
+      "key": "tools.api_cpe_search.search"
+    }
+  ]
+}

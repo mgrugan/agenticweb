@@ -1,0 +1,142 @@
+{
+  "name": "com.lebaneselegislation/mcp",
+  "title": "Lebanese Legislation",
+  "description": "Search and read Lebanese laws, articles, court rulings and Gazette issues. Verbatim texts only.",
+  "url": "https://lebaneselegislation.com/mcp",
+  "tools": [
+    {
+      "name": "search_legislation",
+      "title": "Search Lebanese legislation",
+      "description": "When calculated_current is present, use its text_ar for current monetary amounts and cite its authority.url. Identify this as calculated under the authority, never as verbatim published wording. The article text_ar and source fields remain published wording. Search Lebanese legislation (laws, decrees, decisions), their articles, court rulings, or Official Gazette issues, by keyword: Arabic words, French words (articles the Centre published in French, and the codes' French or English names), or a law's numeric id. Returns verbatim snippets from the Lebanese University's database, never an AI-wr",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "words to search for, Arabic, English or French, or a law's id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "laws",
+              "articles",
+              "rulings",
+              "gazette"
+            ],
+            "description": "narrow to one category; omit to search all four"
+          },
+          "year": {
+            "type": "integer",
+            "description": "only laws issued this year; for the gazette category, only issues published this year"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "results per category, at most 20"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.mcp_search_legislation.search"
+    },
+    {
+      "name": "list_legislation",
+      "title": "List legislation by date",
+      "description": "List laws, decrees and decisions by date, newest first: for \"everything published since January 2025\" call with since \"2025-01\". The date is the publication date: the Official Gazette date, else the issue date (each entry's date, with gazette_number, gazette_date and gazette_issue_id). Recent texts come from machine readings of Gazette scans (ids from 2000000000, unofficial) because the Lebanese University's Centre lags about a year, so a recent period lists mostly those. since and until accept YYYY, YYYY-MM or YYYY-MM-DD, inclusive. kind narrows to one kind, in Arabic (\"قانون\", \"مرسوم\") or En",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "description": "first date, inclusive: YYYY, YYYY-MM or YYYY-MM-DD (e.g. \"2025-01\")"
+          },
+          "until": {
+            "type": "string",
+            "description": "last date, inclusive: YYYY, YYYY-MM or YYYY-MM-DD"
+          },
+          "kind": {
+            "type": "string",
+            "description": "the kind of text, Arabic or English (e.g. \"قانون\" or \"Law\", \"Decree\")"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "oldest"
+            ],
+            "default": "newest",
+            "description": "by publication date"
+          },
+          "cursor": {
+            "type": "string",
+            "description": "next_cursor of the previous answer; omit for the first page"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50,
+            "description": "texts per page, at most 100"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.mcp_list_legislation.get"
+    },
+    {
+      "name": "list_gazette_issues",
+      "title": "List Official Gazette issues",
+      "description": "List Official Gazette issues by publication date, newest first, with the number of texts each carries (text_count) and where the issue comes from: source \"centre\" (the Lebanese University's Centre, whose issues stop about a year back) or \"scans\" (issues seen in Gazette scans, ids from 2000000000, which cover recent months). since and until accept YYYY, YYYY-MM or YYYY-MM-DD, inclusive; \"everything since January 2025\" is since \"2025-01\". For the next page pass next_cursor as cursor (it is absent on the last page). get_gazette_issue reads one issue's texts. Not legal advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "description": "first date, inclusive: YYYY, YYYY-MM or YYYY-MM-DD"
+          },
+          "until": {
+            "type": "string",
+            "description": "last date, inclusive: YYYY, YYYY-MM or YYYY-MM-DD"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "oldest"
+            ],
+            "default": "newest",
+            "description": "by publication date"
+          },
+          "cursor": {
+            "type": "string",
+            "description": "next_cursor of the previous answer; omit for the first page"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50,
+            "description": "issues per page, at most 100"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.mcp_list_gazette_issues.get"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "name": "com.jobiba/hiring",
+  "title": "Jobiba Hiring: Post Jobs, Screen Applicants & Source Talent",
+  "description": "Post jobs, screen applicants, move stages and source talent from your Jobiba employer account.",
+  "url": "https://jobiba.com/mcp/hiring",
+  "tools": [
+    {
+      "name": "search_jobs",
+      "title": "Search Jobiba jobs",
+      "description": "Search active Jobiba vacancies by role or skill keywords, location, work mode, employment type, experience level and salary range (a salary range needs a currency and pay period). Returns job cards with title, company, location, published pay, skills, a description excerpt and URLs, with paging.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Role, skill phrase or natural-language keywords; multiple terms are supported."
+          },
+          "location": {
+            "type": "string",
+            "description": "City, state, country or supported location query."
+          },
+          "remoteType": {
+            "type": "string",
+            "enum": [
+              "REMOTE",
+              "HYBRID",
+              "ONSITE"
+            ]
+          },
+          "jobType": {
+            "type": "string",
+            "enum": [
+              "FULL_TIME",
+              "PART_TIME",
+              "CONTRACT",
+              "INTERNSHIP",
+              "FREELANCE",
+              "TEMPORARY"
+            ]
+          },
+          "experienceLevel": {
+            "type": "string",
+            "enum": [
+              "ENTRY_LEVEL",
+              "MID_LEVEL",
+              "SENIOR_LEVEL",
+              "DIRECTOR",
+              "EXECUTIVE"
+            ]
+          },
+          "salaryMin": {
+            "type": "number",
+            "minimum": 0
+          },
+          "salaryMax": {
+            "type": "number",
+            "minimum": 0
+          },
+          "salaryCurrency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "Currency used with salaryMin or salaryMax."
+          },
+          "salaryPeriod": {
+            "type": "string",
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "WEEK",
+              "DAY",
+              "HOUR"
+            ],
+            "description": "Pay period used with salaryMin or salaryMax; required together with currency for an accurate range."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "newest"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.hiring_search_jobs.search"
+    },
+    {
+      "name": "get_job",
+      "title": "Get Jobiba job details",
+      "description": "Retrieve one active Jobiba vacancy by jobId or slug: sanitized full description, published salary, skills, location and canonical URL. Inactive or expired postings are not returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.hiring_get_job.get"
+    },
+    {
+      "name": "salary_analysis",
+      "title": "Analyze salary",
+      "description": "Basic salary range from matching active Jobiba jobs. salary_research returns a fuller view (percentiles, trend, experience curve, skill premiums, cities). Not financial advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.hiring_salary_analysis.get"
+    },
+    {
+      "name": "salary_calculator",
+      "title": "Salary calculator",
+      "description": "India pay calculators. mode 'ctc_to_in_hand' (needs annualCtc in INR) estimates monthly take-home with PF, gratuity and tax. mode 'hike' (needs currentSalary plus newSalary or hikePercent) shows the raise, real raise after inflation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "Calculator.",
+            "enum": [
+              "ctc_to_in_hand",
+              "hike"
+            ]
+          },
+          "annualCtc": {
+            "type": "number",
+            "description": "Annual CTC in INR.",
+            "minimum": 0
+          },
+          "basicPercent": {
+            "type": "number",
+            "description": "Basic pay as % of CTC (default 40).",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "variablePayPercent": {
+            "type": "number",
+            "description": "Variable pay % of CTC.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "currentSalary": {
+            "type": "number",
+            "description": "Current salary.",
+            "minimum": 0
+          },
+          "newSalary": {
+            "type": "number",
+            "description": "New salary.",
+            "minimum": 0
+          },
+          "hikePercent": {
+            "type": "number",
+            "description": "Hike %.",
+            "minimum": 0
+          },
+          "inflationPercent": {
+            "type": "number",
+            "description": "Inflation % for real-terms raise.",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "mode": "ctc_to_in_hand"
+      },
+      "key": "tools.hiring_salary_calculator.get"
+    },
+    {
+      "name": "get_membership_plans",
+      "title": "See Jobiba plans & pricing",
+      "description": "Public plan and pricing information. Jobiba has no paid candidate plan (candidate tools are free); employer plans (Free, Starter, Growth, Enterprise) list prices, limits and features. No payment is taken by this tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.hiring_get_membership_plans.get"
+    }
+  ]
+}

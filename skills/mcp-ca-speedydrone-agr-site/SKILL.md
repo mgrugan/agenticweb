@@ -1,0 +1,12 @@
+# SpeedyDrone Canadian Agricultural Drone Library
+
+Canadian ag drone guides, spray job and buy-vs-hire calculators, expert answers by email
+
+Hosted MCP server `https://agr.speedydrone.ca/mcp`, listed in the official MCP registry as `ca.speedydrone.agr/site`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **About this site** (`tools.site_about_site.get`): Start here: what SpeedyDrone's agricultural drone spraying, spreading and crop mapping in Canada database covers (Choosing a spray drone: Agras T50 vs T100, Drone spraying regulations, licences and SFOCs in Canada, Cover-crop, pasture and granular fertilizer spreading, Multispectral crop scouting and mapping with Mavic 3M, Drone spraying job costs and buy-vs-hire break-even, Research and government drone purchasing, Starting a drone spraying business and pilot training, Orchard, vineyard, potato and greenhouse applications), who it is for (Canadian growers, custom applicators, and research and
+- **Search the site** (`tools.site_search_site.search`): Search SpeedyDrone's agricultural drone spraying, spreading and crop mapping in Canada library: Choosing a spray drone: Agras T50 vs T100, Drone spraying regulations, licences and SFOCs in Canada, Cover-crop, pasture and granular fertilizer spreading, Multispectral crop scouting and mapping with Mavic 3M, Drone spraying job costs and buy-vs-hire break-even, Research and government drone purchasing, Starting a drone spraying business and pilot training, Orchard, vineyard, potato and greenhouse applications. Articles, guides and FAQs written for Canadian growers, custom applicators, and research
+- **Drone spraying or seeding job cost (Ontario, C$)** (`tools.site_drone_spraying_cost.get`): What a custom drone spraying or seeding job costs (southern Ontario hire rates, C$, before tax: spraying C$18–22/acre, seeding C$15–18/acre, C$500 minimum, C$1.5/km travel), plus the spray mix and tank loads for a T50 or T100. Interactive version: https://agr.speedydrone.ca/tools/drone-spraying-cost-calculator
+- **Fiscal-year order-by planner** (`tools.site_fiscal_year_order_planner.get`): For a research or public buyer who must receive goods by a date (often March 31): the last day to send the purchase order and the last day to request the quote and start approvals. Interactive version: https://agr.speedydrone.ca/tools/fiscal-year-drone-order-planner

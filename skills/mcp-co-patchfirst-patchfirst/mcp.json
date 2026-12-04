@@ -1,0 +1,110 @@
+{
+  "name": "co.patchfirst/patchfirst",
+  "title": "Patchfirst",
+  "description": "Exploited CVEs ranked by what to patch first, with CISA KEV, EPSS and ATT&CK evidence.",
+  "url": "https://patchfirst.co/mcp",
+  "tools": [
+    {
+      "name": "list_exploited",
+      "title": "List exploited CVEs",
+      "description": "Top known-exploited CVEs (CISA KEV) ranked by Patchfirst priority, optionally filtered to known ransomware use, an ATT&CK tactic (e.g. \"initial-access\", \"Privilege Escalation\", \"TA0004\") or a technique id. Each result lists its techniques with provenance badges.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "description": "Max results, default 10, max 25.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "ransomware_only": {
+            "description": "Only KEV entries with known ransomware campaign use.",
+            "type": "boolean"
+          },
+          "tactic": {
+            "description": "ATT&CK tactic id, name or TA id. One of: reconnaissance, resource-development, initial-access, execution, persistence, privilege-escalation, defense-evasion, stealth, defense-impairment, credential-access, discovery, lateral-movement, collection, command-and-control, exfiltration, impact",
+            "type": "string"
+          },
+          "technique": {
+            "description": "ATT&CK technique id, e.g. \"T1190\"; parent ids include sub-techniques.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.patchfirst_list_exploited.get"
+    },
+    {
+      "name": "list_feed",
+      "title": "Newest CVEs",
+      "description": "Newest CVEs by published date, with KEV/EPSS/CVSS (source data) and priority. Complete for the last 30 days (every CVE published in that window is core tier); older dates list core-tier CVEs only. Filter by a since-date and minimum CVSS severity.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "since": {
+            "description": "Only CVEs published on/after this date (YYYY-MM-DD).",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+          },
+          "limit": {
+            "description": "Max results, default 20, max 100.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "min_severity": {
+            "description": "Minimum CVSS base severity.",
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.patchfirst_list_feed.get"
+    },
+    {
+      "name": "search",
+      "title": "Search CVEs",
+      "description": "Search every published CVE (all tiers) by CVE id (full or partial, e.g. \"CVE-2024-3400\", \"2024-34\"), vendor, product or title words (e.g. \"fortinet fortios\", \"confluence\", \"sql injection\"). Ranked by match quality, then priority.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "CVE id, vendor, product or title words"
+          },
+          "limit": {
+            "description": "Max results, default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.patchfirst_search.search"
+    }
+  ]
+}

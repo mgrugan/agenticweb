@@ -1,0 +1,14 @@
+# PikaSim
+
+Buy eSIMs, phone numbers and SMS codes from any AI. Checkout link or prepaid wallet. No KYC.
+
+Hosted MCP server `https://pikasim.com/mcp`, listed in the official MCP registry as `com.pikasim/pikasim`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search eSIM plans** (`tools.pikasim_search_esim_packages.search`): Search PikaSim eSIM plans by country code, region, or keyword. Returns BOTH product lines in separate buckets: DATA eSIMs and PHONE-NUMBER eSIMs (real carrier number + voice + SMS). Each result shows its packageCode in [brackets] for purchasing. Use type to narrow to one line.
+- **Search phone-number plans** (`tools.pikasim_search_phone_plans.search`): Search PikaSim PHONE-NUMBER eSIMs — plans that include a REAL carrier phone number (not VoIP) with voice calls, SMS, and data. US plans give a real +1 number on AT&T and T-Mobile; local country plans cover the UK (UK number on EE), the Netherlands (Dutch number on KPN), Europe (French +33 number), Australia, Mongolia, Vietnam, and Maldives; global plans cover 160+ countries. Use this when a user wants to call or text, not just data. Each result shows its packageCode in [brackets] for purchase_phone_plan.
+- **Check country coverage** (`tools.pikasim_check_country_coverage.get`): Check what PikaSim plans cover a country. Returns TWO buckets: DATA eSIMs (count, price range, data amounts) and PHONE-NUMBER eSIMs (count, price range — a real carrier number with voice + SMS).
+- **Get eSIM privacy facts** (`tools.pikasim_get_esim_privacy_facts.get`): Privacy and network facts for a destination: whether a local SIM there needs ID, VPN legality, telecom data retention and the data protection law (each with its source link), the local networks PikaSim plans use, the countries where traffic reaches the internet, and the problems customers most reported to PikaSim support (only counts from 5+ customers). Also states PikaSim's network rule.
+- **Search eSIM catalog** (`tools.pikasim_search.search`): Search the PikaSim eSIM catalog (data eSIMs and phone-number eSIMs) by free-text query and/or ISO country code. Returns a list of matching plans, each with an id, a title (name + price), and a pikasim.com URL. Pass an id to the fetch tool for full details. Read-only.
+- **Check wallet balance** (`tools.pikasim_check_balance.get`): Returns the prepaid spending balance of the connected PikaSim agent wallet, in USD. Read-only; makes no changes. Call this before purchase_esim or purchase_phone_plan to confirm sufficient funds, or any time you need the current balance. Requires a connected agent wallet (OAuth or ak_live_ key). If no wallet is connected, the result explains how to connect one.

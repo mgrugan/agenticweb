@@ -1,0 +1,13 @@
+# Lianex — Australian price comparison
+
+Australian price comparison across every store on lianex.ai/stores. Free, read-only.
+
+Hosted MCP server `https://api.lianex.ai/api/public/mcp`, listed in the official MCP registry as `ai.lianex/lianex`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **List the published browse categories** (`shopping.lianex_lianex_browse.get`): List published browse categories with their slug, display name and updated_at freshness. Use a slug with /api/public/browse/{slug} to retrieve its cached products. updated_at is null when no listing is cached. Cache-only.
+- **The published product-permalink index** (`shopping.lianex_lianex_products.get`): List published product permalink IDs and their updated_at freshness. Use the IDs to request individual products. Over HTTP, omitting limit returns the full published index, while the MCP tool lianex_products returns one page of 50; otherwise offset, page_size and has_more describe the page. ignored lists unusable paging parameters. Results can change between requests. Cache-only.
+- **Search the cached catalogue by free text** (`shopping.lianex_lianex_search.search`): Search cached products using query words and, when recognized, their product category. Category matching can include titles that omit the category word; insufficient category evidence falls back to title matching. An explicit category filter replaces automatic category selection. Cache-only: no live marketplace fetch. Read result first: not_searched omits products and has_more; miss returns products: []; hit returns ranked products. An offset beyond the result set also returns miss. Check filters.applied and filters.ignored to see which inputs were used. Exact hits carry match: all_terms. If n
+- **Resolve permalink ids to comparable listings** (`shopping.lianex_lianex_resolve_compare.get`): Resolve up to 3 comma-separated product permalink IDs into cached listings for comparison. Each listing includes url, marketplace and item_id, plus title, price and condition when available. Unresolvable IDs and IDs beyond the limit are omitted; an empty set returns listings: []. Cache-only.
+- **The published product-comparison index** (`shopping.lianex_lianex_vs.get`): List published comparisons whose products remain cached, ordered by slug, with updated_at freshness. Omitting limit returns the full published index. Otherwise use offset, page_size and has_more; ignored lists unusable paging parameters. Results may change between requests. Cache-only.

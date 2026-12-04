@@ -1,0 +1,162 @@
+{
+  "name": "com.infodenconsultancy/infoden",
+  "title": "Infoden Consultancy",
+  "description": "Register companies in Zimbabwe, South Africa and Dubai, find open tenders, run your business tools.",
+  "url": "https://infodenconsultancy.com/mcp-public",
+  "tools": [
+    {
+      "name": "list_services_catalogue",
+      "title": "List Infoden's service catalogue",
+      "description": "Public, no sign-in required. List the services Infoden offers (company registration packages, tax services, IP filings, etc.), optionally filtered by jurisdiction or category.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Jurisdiction code or name, e.g. 'ZW', 'zimbabwe', 'ZA', 'AE'. Omit for all jurisdictions."
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Number of results to skip, for paging past the first `limit` results."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.infoden_list_services_catalogue.get"
+    },
+    {
+      "name": "list_jurisdictions",
+      "title": "List jurisdictions Infoden operates in",
+      "description": "Public, no sign-in required. List the jurisdictions (countries) Infoden serves, with an honest status per jurisdiction: 'live' (fully operational, e.g. Zimbabwe) or 'pilot' (intake is collected but delivered through a licensed local filing agent, with a human handling every step — never automated filing). Each entry also carries an `availability` of 'bookable' or 'enquiry_only'. 'enquiry_only' means Infoden's published requirements for that jurisdiction are an unconfirmed draft: you may take an enquiry, but must not present it as something the user can book or as settled fact. Call get_registr",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "activeOnly": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.infoden_list_jurisdictions.get"
+    },
+    {
+      "name": "search",
+      "title": "Search Infoden's public content",
+      "description": "Public, no sign-in required. Full-text-style search across jurisdictions, the service catalogue, published registration-requirement schemas, and published blog posts. Returns a short list of { id, title, url } results — call fetch with a result's id to get its full content. Also searches open tenders and grants (ids tender:<id>).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.infoden_search.search"
+    },
+    {
+      "name": "search_tenders",
+      "title": "Search open tenders and grants",
+      "description": "Public, no sign-in. Search the open tenders, RFQs, supplier registrations and grants Infoden's opportunity network lists (Zimbabwe first, plus the region), soonest closing first. Each result links to its page on infodenconsultancy.com, which shows the original listing after a free sign-in. Infoden takes NO applications and charges nothing for listings. Use get_tender for one listing in full.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Words to match, e.g. 'stationery', 'construction', 'ZESA'."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "all",
+              "tenders",
+              "grants"
+            ],
+            "default": "all"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "e.g. Zimbabwe"
+          },
+          "closing_within_days": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 365
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          },
+          "cursor": {
+            "type": "string",
+            "description": "next_cursor from a previous call."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.infoden_search_tenders.search"
+    },
+    {
+      "name": "search_help_articles",
+      "title": "Search Infoden's help guides",
+      "description": "Public, no sign-in. Search Infoden's Help Centre (how to register a company, invoice, invite a team, connect PayNow, use the portal) or open one guide by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "article_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Open this guide in full."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.infoden_search_help_articles.search"
+    }
+  ]
+}

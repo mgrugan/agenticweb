@@ -1,0 +1,12 @@
+# Buffet
+
+Buffet's weekly lineup of real-life events and hangouts in Los Angeles. Read-only, no sign-in.
+
+Hosted MCP server `https://mcp.joinbuffet.com/mcp`, listed in the official MCP registry as `com.joinbuffet/buffet`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **This week's lineup** (`tools.buffet_buffet_get_weekly_lineup.get`): Get Buffet's curated lineup of real-life events and hangouts for a week in a city (Los Angeles today). Use this for "what's going on in LA this week / this weekend", "things to do in Los Angeles", or "where can I meet people this weekend". Lineups run Monday to Sunday and the picks are mostly Thursday to Sunday evenings: free concerts, festivals, art walks, happy hours, a restaurant hangout. Each pick is somewhere a person can join a table of up to six strangers through the Buffet app. Returns the picks in date order with venue, neighborhood, time (Pacific), price tier, tags, a short descripti
+- **Search picks** (`tools.buffet_buffet_search_events.search`): Search Buffet's upcoming curated picks by time window, neighborhood, price, category or free text. Use this for specific asks: "free things to do in LA tonight", "live music this weekend in Silver Lake", "cheap happy hours on Friday", "something outdoors on Saturday". For the whole week's list with no filters, buffet_get_weekly_lineup is simpler. Filters combine with AND. Text search matches title, venue, neighborhood, tags and description. Returns one page in date order; when more matches exist the result gives next_offset.
+- **How Buffet works** (`tools.buffet_buffet_how_it_works.get`): Explain what Buffet is and how it works: the weekly curated lineup, Get a Plate, the table that forms at three and caps at six, 1:1 invites, the Afterparty, the Monday ballot, platform (iOS), price (free), developer, how venues and organisers get listed, and the privacy, terms and contact pages. Use for any question about the product itself. Takes no arguments.
+- **Get the app** (`tools.buffet_buffet_get_app_link.get`): Return the link to download Buffet (iOS, free) and, when an event id is given, the link for that pick. Use when the person wants to join a pick, get a plate, or install the app. The link goes to joinbuffet.com/get/, which forwards to the App Store and records which assistant sent them.

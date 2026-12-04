@@ -1,0 +1,130 @@
+{
+  "name": "app.footballfinder/football-finder",
+  "title": "Football Finder",
+  "description": "Find football matches worldwide, with grounds, transport, ticket prices and trips around matches.",
+  "url": "https://mcp.footballfinder.app/mcp",
+  "tools": [
+    {
+      "name": "resolve_entities",
+      "title": "Find teams, competitions, places and grounds",
+      "description": "Looks up teams, competitions, countries, cities and stadiums by English name and returns their Football Finder ids, which the other tools take. Use it first whenever the user names a team, competition or place. Names with no match are listed as unresolved, with the closest name held when there is one. Names that fit several entries, such as smaller clubs that share a name in different countries, are listed as ambiguous with each option and its country; well-known clubs and competitions resolve directly.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 5,
+            "description": "Club or national-team names in canonical English, e.g. \"Real Madrid\"."
+          },
+          "leagues": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 5,
+            "description": "Competition names in canonical English, e.g. \"Premier League\"."
+          },
+          "country": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "A country name in English."
+          },
+          "cities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 5,
+            "description": "City names in English."
+          },
+          "stadiums": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 3,
+            "description": "Stadium names as usually written, e.g. \"Signal Iduna Park\"."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.football_finder_resolve_entities.get"
+    },
+    {
+      "name": "find_trip_windows",
+      "title": "Plan a football trip",
+      "description": "Finds runs of days for seeing several matches, scored by the matches a visitor could attend. Use it for trip planning, such as a few days in a city or when to travel to see a team. Accepts a city slug, team or competition ids, a date range and a trip length; with no filters it returns the top trips anywhere.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "citySlug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 80,
+            "description": "City slug from resolve_entities, for \"a few days in <city>\"."
+          },
+          "teamIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "description": "For \"trips to see <team>\"."
+          },
+          "leagueIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "description": "For \"trips around <league>\"."
+          },
+          "from": {
+            "type": "string",
+            "description": "Earliest date, YYYY-MM-DD."
+          },
+          "to": {
+            "type": "string",
+            "description": "Latest date, YYYY-MM-DD."
+          },
+          "maxDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Longest trip, in days."
+          },
+          "minGames": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Fewest matches worth the trip."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "How many trips to return at most."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.football_finder_find_trip_windows.search"
+    }
+  ]
+}

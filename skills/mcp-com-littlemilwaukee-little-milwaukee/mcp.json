@@ -1,0 +1,364 @@
+{
+  "name": "com.littlemilwaukee/little-milwaukee",
+  "title": "Little Milwaukee",
+  "description": "Sourced facts on locally owned places, records, events and neighborhoods in Milwaukee County.",
+  "url": "https://littlemilwaukee.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "search",
+      "description": "Searches everything Little Milwaukee knows in one call: listed places, the City of Milwaukee business license records (every licensed business, unreviewed), neighborhoods, categories, collections and Neighborhood Mayor roles. Use it first for any lookup by name, street, phone fragment, license type or topic, for example \"tracks\", \"locust st\", \"414-562\", \"class b\", \"riverwest tavern\" or \"frozen custard open now\". Known words become filters: a category name or plural (fish fry, supper clubs, agencies), a neighborhood name (bay view, third ward), a tag (patio), \"open now\" and \"mayor\"; understood ",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "What to find, in plain words. May be empty when a filter is given."
+          },
+          "kinds": {
+            "description": "Only these kinds: place, record, neighborhood, category, collection, mayor.",
+            "anyOf": [
+              {
+                "minItems": 1,
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "place",
+                    "record",
+                    "neighborhood",
+                    "category",
+                    "collection",
+                    "mayor"
+                  ]
+                }
+              },
+              {
+                "type": "string",
+                "pattern": "^(place|record|neighborhood|category|collection|mayor)(,(place|record|neighborhood|category|collection|mayor))*$"
+              }
+            ]
+          },
+          "category": {
+            "description": "Only this category slug, for example fish-fry; list_categories returns the slugs.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "neighborhood": {
+            "description": "Only this neighborhood slug, for example bay-view; records count within 1500 m of its point.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "pattern": "^[a-z0-9][a-z0-9-]*$"
+                }
+              },
+              {
+                "type": "string",
+                "maxLength": 500,
+                "pattern": "^[a-z0-9][a-z0-9-]*(,[a-z0-9][a-z0-9-]*)*$"
+              }
+            ],
+            "description": "Only places that carry every one of these tag slugs, as a list or one comma-separated string, for example patio,live-music. list_tags returns the vocabulary."
+          },
+          "open_now": {
+            "description": "Only places open at this minute in Milwaukee, from their listed hours.",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "true",
+                  "false"
+                ]
+              }
+            ]
+          },
+          "parse": {
+            "description": "Default true: known words in the query become filters. false searches the words as typed.",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "true",
+                  "false"
+                ]
+              }
+            ]
+          },
+          "limit": {
+            "description": "Most results of each kind, default 10; values above 50 return 50.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.little_milwaukee_search.search"
+    },
+    {
+      "name": "suggest",
+      "title": "suggest",
+      "description": "Completes a partial name as the person types: places, neighborhoods, categories, collections, mayor roles for gathering spots and events, and business records whose names start with the text (or have a word that starts with it). Returns at most 8 suggestions, best first, each with its page URL (a record opens its record page) and a photo or logo when one exists. For a full ranked search with filters, call search.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The text typed so far, for example \"leo\" or \"bay v\"."
+          },
+          "limit": {
+            "description": "How many suggestions, default and most 8.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "tools.little_milwaukee_suggest.get"
+    },
+    {
+      "name": "search_places",
+      "title": "search_places",
+      "description": "Searches locally owned places in Milwaukee County by meaning, for example \"friday fish fry with perch\" or \"frozen custard on the south side\". Returns places ordered from closest to furthest match, each with its canonical page URL. Filters by category, neighborhood, tags (every tag must match) and kind. Deprecated and unlisted places are left out; drafts are included with status \"draft\". When the daily embedding budget is spent, the same filters run as a name and text search instead. A tag outside the vocabulary returns { \"error\": \"invalid_input\" }.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "What the person is looking for, in plain words."
+          },
+          "category": {
+            "description": "Only places in this category slug, for example fish-fry. list_categories returns the slugs.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "neighborhood": {
+            "description": "Only places in this neighborhood slug, for example bay-view.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "pattern": "^[a-z0-9][a-z0-9-]*$"
+                }
+              },
+              {
+                "type": "string",
+                "maxLength": 500,
+                "pattern": "^[a-z0-9][a-z0-9-]*(,[a-z0-9][a-z0-9-]*)*$"
+              }
+            ],
+            "description": "Only places that carry every one of these tag slugs, as a list or one comma-separated string, for example patio,live-music. list_tags returns the vocabulary."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "place",
+              "organization"
+            ],
+            "description": "Only places of this kind: place (a business or public place) or organization (a group or company)."
+          },
+          "limit": {
+            "description": "How many places to return, default 10; values above 50 return 50.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.little_milwaukee_search_places.search"
+    },
+    {
+      "name": "places_near",
+      "title": "places_near",
+      "description": "Lists locally owned places in Milwaukee County within a radius of a latitude and longitude, nearest first and at most 50, with the straight-line distance in meters and each place's canonical page URL, and the neighborhood the point is in (nearest_neighborhood). Filters by category, tags (every tag must match) and kind. Deprecated and unlisted places are left out; drafts are included with status \"draft\". nearest_stop is the MCTS bus stop nearest the point within 400 m with its routes, or null, and nearest_stop_source carries the MCTS feed dates and not-sponsored note to quote with it (getting_t",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees, for example 42.9908."
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees, for example -87.9010."
+          },
+          "radius_m": {
+            "description": "Search radius in meters, default 1500; values above 10000 search 10000.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "category": {
+            "description": "Only places in this category slug, for example kids.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "pattern": "^[a-z0-9][a-z0-9-]*$"
+                }
+              },
+              {
+                "type": "string",
+                "maxLength": 500,
+                "pattern": "^[a-z0-9][a-z0-9-]*(,[a-z0-9][a-z0-9-]*)*$"
+              }
+            ],
+            "description": "Only places that carry every one of these tag slugs, as a list or one comma-separated string, for example patio,live-music. list_tags returns the vocabulary."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "place",
+              "organization"
+            ],
+            "description": "Only places of this kind: place (a business or public place) or organization (a group or company)."
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": -90,
+        "lng": -180
+      },
+      "key": "tools.little_milwaukee_places_near.get"
+    },
+    {
+      "name": "getting_there",
+      "title": "getting_there",
+      "description": "How to reach a point in Milwaukee without a car, and where to park or charge: up to three MCTS bus stops within 400 m with the routes that serve them, Bublr bike share docks within 400 m with live bike and dock counts, public EV chargers within 400 m with connector types, the nearest parking meter with its zone and rate, and the nearest publicly owned parking structure within 800 m. Each list is nearest first with meters and walking minutes; sources lists each dataset and when it was last checked.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees, for example 43.0716."
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees, for example -87.8879."
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": -90,
+        "lng": -180
+      },
+      "key": "tools.little_milwaukee_getting_there.get"
+    },
+    {
+      "name": "get_answer",
+      "title": "get_answer",
+      "description": "Returns an answer to a question about Milwaukee neighborhoods, computed from public data: the answer sentence, the metric, period and source, how it was measured, what would change it, and the full ranked tables of City neighborhoods and suburbs. With no slug, returns the list of questions. Answers say what is measured, never where a kind of person should live. Cite the url.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "slug": {
+            "description": "Answer slug from the list, for example highest-voter-turnout-2024. Leave out for the list.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.little_milwaukee_get_answer.get"
+    }
+  ]
+}

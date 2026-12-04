@@ -1,0 +1,110 @@
+{
+  "name": "ai.agentblueprint/agent-blueprint",
+  "title": "Agent Blueprint",
+  "description": "Measured agent costs, a one-page agent summary check, and an offline access map. No sign-in.",
+  "url": "https://agentblueprint.ai/mcp",
+  "tools": [
+    {
+      "name": "list_benchmark_jobs",
+      "title": "List measured agent jobs",
+      "description": "Lists the ten everyday jobs in Agent Blueprint's measured agent cost benchmark (2 November 2026): what each job was, how big its input was, and the typical and worst-case tokens and dollar cost measured over five runs each on Claude Code and Codex. Use it to find the benchmark job closest to a task someone wants an agent to do, before estimating that task's cost.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "agent": {
+            "description": "Only show one agent's measurements. Leave out to show both.",
+            "type": "string",
+            "enum": [
+              "claude",
+              "codex"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.agent_blueprint_list_benchmark_jobs.get"
+    },
+    {
+      "name": "estimate_agent_cost",
+      "title": "Estimate an agent task's cost",
+      "description": "Estimates the tokens and dollar cost of an AI agent task from the measured benchmark job closest to it. For jobs where cost grows with how much the agent reads, give the size of the real input and it scales the reading part while keeping the agent's fixed overhead. Returns a typical and a budget (worst-case) figure per run and, if runs per month are given, per month. Uses the benchmark-day prices unless current prices are passed. The result is an estimate from small test jobs, not a quote.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "job": {
+            "type": "string",
+            "enum": [
+              "sql",
+              "refactor",
+              "bughunt",
+              "analysis",
+              "clean",
+              "feature",
+              "triage200",
+              "replies",
+              "corpus",
+              "longdoc"
+            ],
+            "description": "The closest benchmark job id, from list_benchmark_jobs."
+          },
+          "agent": {
+            "type": "string",
+            "enum": [
+              "claude",
+              "codex"
+            ],
+            "description": "Which measured agent to base the estimate on."
+          },
+          "your_size": {
+            "description": "Size of the real input in the job's unit (words, or rows for the clean job). Ignored for jobs that don't scale.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000
+          },
+          "runs_per_month": {
+            "description": "How many times a month the job runs.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000
+          },
+          "prices": {
+            "description": "Current model prices in US dollars per million tokens. Leave out to use the benchmark-day prices.",
+            "type": "object",
+            "properties": {
+              "input_per_million": {
+                "type": "number",
+                "minimum": 0
+              },
+              "cached_input_per_million": {
+                "type": "number",
+                "minimum": 0
+              },
+              "output_per_million": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "input_per_million",
+              "cached_input_per_million",
+              "output_per_million"
+            ]
+          }
+        },
+        "required": [
+          "job",
+          "agent"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "job": "sql",
+        "agent": "claude"
+      },
+      "key": "places.agent_blueprint_estimate_agent_cost.get"
+    }
+  ]
+}

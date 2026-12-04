@@ -1,0 +1,248 @@
+{
+  "name": "ai.jopp/jobs",
+  "title": "jopp",
+  "description": "Search open jobs in Switzerland and Liechtenstein and read jopp job briefs.",
+  "url": "https://jopp.ai/mcp",
+  "tools": [
+    {
+      "name": "search_jobs",
+      "title": "Search jobs in Switzerland",
+      "description": "Search open jobs in Switzerland and Liechtenstein by keywords and filters. Only jobs whose advert is still online are returned. Lehrstellen are listed only with segment apprenticeships. Returns up to 20 jobs per page, newest first for filter-only searches; keyword searches rank by relevance, favouring recent adverts and mixing companies. Use get_job for a job's full description.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "segment": {
+            "default": "jobs",
+            "description": "jobs (default): regular jobs and internships. apprenticeships: only Lehrstellen (Swiss vocational apprenticeships, Berufslehre). A search lists one of the two, never both.",
+            "type": "string",
+            "enum": [
+              "jobs",
+              "apprenticeships"
+            ]
+          },
+          "query": {
+            "description": "Keywords matched against job title, company and description, with German word forms (e.g. \"Pflegefachfrau\", \"Software Engineer Python\"). All words must match; use OR between alternatives, \"quotes\" for phrases and -word to exclude. Place names match only the text; use cantons to filter by location.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "cantons": {
+            "description": "Two-letter canton codes (ZH, BE, VD, GE, …) or LI for Liechtenstein.",
+            "maxItems": 27,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "AG",
+                "AI",
+                "AR",
+                "BE",
+                "BL",
+                "BS",
+                "FR",
+                "GE",
+                "GL",
+                "GR",
+                "JU",
+                "LU",
+                "NE",
+                "NW",
+                "OW",
+                "SG",
+                "SH",
+                "SO",
+                "SZ",
+                "TG",
+                "TI",
+                "UR",
+                "VD",
+                "VS",
+                "ZG",
+                "ZH",
+                "LI"
+              ]
+            }
+          },
+          "category": {
+            "description": "A category key from list_categories.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "role": {
+            "description": "A role key from list_categories; requires its category.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "workloadMin": {
+            "description": "Lowest workload in percent of full time (10–100).",
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 100
+          },
+          "workloadMax": {
+            "description": "Highest workload in percent of full time (10–100).",
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 100
+          },
+          "workModes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "onsite",
+                "hybrid",
+                "remote"
+              ]
+            }
+          },
+          "contractTypes": {
+            "description": "Not for segment apprenticeships.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "permanent",
+                "temporary",
+                "internship",
+                "freelance"
+              ]
+            }
+          },
+          "seniorities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "entry",
+                "professional",
+                "senior",
+                "lead",
+                "management"
+              ]
+            }
+          },
+          "advertLanguages": {
+            "description": "Language the advert is written in.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "de",
+                "fr",
+                "it",
+                "en",
+                "other"
+              ]
+            }
+          },
+          "requiredLanguages": {
+            "description": "Only jobs that require all of these languages.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "de",
+                "fr",
+                "it",
+                "en"
+              ]
+            }
+          },
+          "salaryStated": {
+            "description": "Only jobs whose advert states a salary.",
+            "type": "boolean"
+          },
+          "excludeAgencies": {
+            "description": "Leave out recruitment agencies.",
+            "type": "boolean"
+          },
+          "publishedWithinDays": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 3
+              },
+              {
+                "type": "number",
+                "const": 7
+              },
+              {
+                "type": "number",
+                "const": 14
+              },
+              {
+                "type": "number",
+                "const": 30
+              }
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "cursor": {
+            "description": "nextCursor of a previous search_jobs result; the other arguments are then ignored.",
+            "type": "string",
+            "maxLength": 4000
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.jobs_search_jobs.search"
+    },
+    {
+      "name": "list_categories",
+      "title": "List job categories",
+      "description": "jopp's occupation categories and their roles, for the category and role filters of search_jobs. Pass a category key to get its roles with typical job titles.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "category": {
+            "description": "A category key to list its roles in detail.",
+            "type": "string",
+            "maxLength": 60
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.jobs_list_categories.get"
+    },
+    {
+      "name": "search",
+      "title": "Search jobs (simple)",
+      "description": "Keyword search over open jobs in Switzerland; returns ids, titles and links. search_jobs offers filters and more fields.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Keywords, e.g. \"Pflegefachfrau Bern\"."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.jobs_search.search"
+    }
+  ]
+}

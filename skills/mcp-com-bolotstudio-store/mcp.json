@@ -1,0 +1,190 @@
+{
+  "name": "com.bolotstudio/store",
+  "title": "com.bolotstudio/store",
+  "description": "Custom metal-print storefront: catalog search, product details, shipping, reviews. Read-only.",
+  "url": "https://bolotstudio.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Search Products",
+      "description": "Search and browse the Bolot Studio catalogue: custom metal photo prints ('the-legacy-print', 'the-cinematic-print') and The Address Sign ('the-address-sign'), the personalised house number sign with an optional street name. Use it for house number, address sign and door or facade number questions as well as photo prints. Information signs, QR code signs, menus on metal and printed magnets are made to order from a quote and are not catalogue products; send those customers to the quote form on /{locale}/info-signs, /{locale}/qr-signs, /{locale}/menu-on-metal, /{locale}/advertising-magnets or /{l",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Search term (e.g. 'metal print', 'gift', 'cinematic')",
+            "type": "string",
+            "maxLength": 500
+          },
+          "handle": {
+            "description": "Product handle: 'the-legacy-print', 'the-cinematic-print', or 'the-address-sign'; any other catalogue product returned by a search can be fetched by its handle too",
+            "type": "string",
+            "maxLength": 500
+          },
+          "country": {
+            "description": "ISO 3166-1 alpha-2 or alpha-3 country code for geo-pricing (e.g. 'PL', 'DE', 'GB', 'DEU', 'GBR')",
+            "type": "string",
+            "maxLength": 3
+          },
+          "locale": {
+            "description": "Locale code for localized URLs (e.g. 'en', 'pl', 'de')",
+            "type": "string",
+            "maxLength": 5
+          },
+          "locale_contract": {
+            "description": "Language-resolution contract. Legacy discloses multilingual-country ambiguity; strict requires an explicit locale.",
+            "type": "string",
+            "enum": [
+              "legacy",
+              "strict"
+            ]
+          },
+          "detail": {
+            "description": "Only used together with `handle` (single-product lookup). When true, returns the full enriched product record — AI summary, use cases, FAQs, competitive positioning, social proof, gallery, shipping zones, guarantee/returns/quality-assurance detail — for that ONE product, still capped to the server's response size limit. Default false returns the compact card shape (handle, title, short description, price, variants, one image, product URL) that every search and every default single-product lookup uses.",
+            "type": "boolean"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.store_search_products.search"
+    },
+    {
+      "name": "search_policies_and_faqs",
+      "title": "Search Policies and FAQs",
+      "description": "Search Bolot Studio's public site: FAQs, store policies (shipping, returns, terms, privacy), installation and care guides, business/B2B and made-to-order pages, about, contact, projects and blog articles. Returns matching FAQ entries plus `pages`: the best page passages with their exact localized URL. Pass `locale` in the customer's language. Cite only URLs this tool returns.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Search query (e.g. 'returns', 'shipping to Germany', 'matte vs glossy', 'desk stand')"
+          },
+          "country": {
+            "description": "ISO 3166-1 alpha-2 or alpha-3 country code for locale-aware policy URLs (e.g. 'PL', 'DE', 'GB', 'DEU', 'GBR')",
+            "type": "string",
+            "maxLength": 3
+          },
+          "locale": {
+            "description": "Locale code for localized policy URLs (e.g. 'en', 'pl', 'de')",
+            "type": "string",
+            "maxLength": 5
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "shopping.store_search_policies_and_faqs.search"
+    },
+    {
+      "name": "compare_products",
+      "title": "Compare Products",
+      "description": "Compare Bolot Studio products — Legacy Print vs Cinematic Print, or a Bolot product vs typical alternatives. For photo prints, 'vs_competitors' compares against Displate, canvas and framed prints. For a house number or address sign question, use 'vs_competitors' with product_handle 'the-address-sign'.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "comparison_type": {
+            "type": "string",
+            "enum": [
+              "legacy_vs_cinematic",
+              "vs_competitors"
+            ],
+            "description": "Type of comparison"
+          },
+          "product_handle": {
+            "description": "Product handle for competitor comparison: 'the-legacy-print' (default), 'the-cinematic-print' or 'the-address-sign'",
+            "type": "string",
+            "maxLength": 500
+          },
+          "country": {
+            "description": "ISO 3166-1 alpha-2 or alpha-3 country code for localized URLs (e.g. 'PL', 'DE', 'GB', 'DEU', 'GBR')",
+            "type": "string",
+            "maxLength": 3
+          },
+          "locale": {
+            "description": "Locale code for localized URLs (e.g. 'en', 'pl', 'de')",
+            "type": "string",
+            "maxLength": 5
+          }
+        },
+        "required": [
+          "comparison_type"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "comparison_type": "legacy_vs_cinematic"
+      },
+      "key": "shopping.store_compare_products.get"
+    },
+    {
+      "name": "get_store_info",
+      "title": "Get Store Info",
+      "description": "Get Bolot Studio brand information, the market-visible catalogue (photo prints and The Address Sign house number sign), shipping zones, payment methods, and configurator URLs per product. Essential context for helping customers.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "country": {
+            "description": "ISO 3166-1 alpha-2 or alpha-3 country code for market-visible catalog sizes/prices (e.g. 'DE', 'DEU')",
+            "type": "string",
+            "maxLength": 3
+          },
+          "locale": {
+            "description": "Locale code used when country is not supplied",
+            "type": "string",
+            "maxLength": 5
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.store_get_store_info.get"
+    },
+    {
+      "name": "check_photo_compatibility",
+      "title": "Check Photo Compatibility",
+      "description": "Check whether supplied pixel dimensions meet the print-contract 120 DPI hard gate used by upload. Returns per-size required_px. Crop and artefacts are still reviewed in the configurator. With a delivery country, also lists market-visible wall formats. If width/height are omitted, reports that suitability cannot be verified without dimensions.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "width": {
+            "description": "Photo width in pixels",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 30000
+          },
+          "height": {
+            "description": "Photo height in pixels",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 30000
+          },
+          "format": {
+            "description": "Image format (e.g. 'jpeg', 'png', 'heic', 'webp')",
+            "type": "string",
+            "maxLength": 500
+          },
+          "country": {
+            "description": "Delivery country as ISO alpha-2 or alpha-3. Required before market-visible print formats can be shown.",
+            "type": "string",
+            "maxLength": 3
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.store_check_photo_compatibility.get"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "name": "com.pumpfyi/mcp",
+  "title": "PumpFYI",
+  "description": "pump.fun fee quotes, cheapest place to trade, coin checks, referral facts, site search. Read-only.",
+  "url": "https://pumpfyi.com/mcp",
+  "tools": [
+    {
+      "name": "fee_quote",
+      "title": "pump.fun trade fee quote",
+      "description": "The full fee stack for one trade of a pump.fun coin on one surface: the pump.fun pool fees (creator + protocol + LP) for the coin's stage and market-cap tier, the 0.45%/0.40% Platform Fee when trading in the pump.fun app, and the trading app's own fee. Returns each line in percent and USD, totals with and without a referral link, and optionally the buy-and-sell round trip. Excludes Solana network fees, priority fees and slippage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount_usd": {
+            "type": "number",
+            "description": "Trade size in USD (optional; default $1,000). Some apps (fomo) charge flat fees on small trades, so size can change the rate."
+          },
+          "quote": {
+            "type": "string",
+            "enum": [
+              "SOL",
+              "USDC"
+            ],
+            "description": "Asset the coin is paired with (default SOL)."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "curve",
+              "pumpswap",
+              "pumpswap-noncanonical"
+            ],
+            "description": "\"curve\" (bonding curve, before graduation; default), \"pumpswap\" (the coin's canonical PumpSwap pool after graduation) or \"pumpswap-noncanonical\"."
+          },
+          "market_cap": {
+            "type": "number",
+            "description": "Coin market cap in the quote asset (price x 1 billion tokens). Required for stage \"pumpswap\"."
+          },
+          "custom_pair": {
+            "type": "boolean",
+            "description": "True for a coin paired with an asset other than SOL or USDC (flat 1.25% curve / 0.30% PumpSwap)."
+          },
+          "new_token": {
+            "type": "boolean",
+            "description": "Coin under 24 hours old, counted from its creation, not its graduation (Jupiter Ultra on jup.ag charges 0.5% then, 0.1% after; checked against jup.ag quotes 11 Nov 2026). Pass it when you know the age: a graduated coin can be hours old and a curve coin can be days old. Default: true on the curve, false after graduation."
+          },
+          "surface": {
+            "type": "string",
+            "description": "Where you trade: \"pump-app\", \"terminal\", \"axiom\", \"gmgn\", \"fomo\", \"photon\", \"trojan\", \"bonkbot\", \"bloom\", \"maestro\", \"mevx\", \"banana-gun\", \"phantom\", \"jupiter-ultra\", \"jupiter-manual\" (default \"pump-app\"; \"pump-fun\", \"padre\" and \"jupiter\" also work)."
+          },
+          "round_trip": {
+            "type": "boolean",
+            "description": "Also price selling the same size at the same stage (buy + sell)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.mcp_fee_quote.get"
+    },
+    {
+      "name": "route_cost",
+      "title": "Cheapest surface for a pump.fun trade",
+      "description": "Prices one trade of a pump.fun coin on every surface PumpFYI tracks (pump.fun app, Terminal, Axiom, GMGN, fomo, Photon, Telegram bots, Phantom, Jupiter), sorted by total fee, with or without each surface's documented referral discount. Surfaces that don't publish their fee are listed separately with the part we can state. Ranking is by cost alone, never by referral payouts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount_usd": {
+            "type": "number",
+            "description": "Trade size in USD (optional; default $1,000). Some apps (fomo) charge flat fees on small trades, so size can change the rate."
+          },
+          "quote": {
+            "type": "string",
+            "enum": [
+              "SOL",
+              "USDC"
+            ],
+            "description": "Asset the coin is paired with (default SOL)."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "curve",
+              "pumpswap",
+              "pumpswap-noncanonical"
+            ],
+            "description": "\"curve\" (bonding curve, before graduation; default), \"pumpswap\" (the coin's canonical PumpSwap pool after graduation) or \"pumpswap-noncanonical\"."
+          },
+          "market_cap": {
+            "type": "number",
+            "description": "Coin market cap in the quote asset (price x 1 billion tokens). Required for stage \"pumpswap\"."
+          },
+          "custom_pair": {
+            "type": "boolean",
+            "description": "True for a coin paired with an asset other than SOL or USDC (flat 1.25% curve / 0.30% PumpSwap)."
+          },
+          "new_token": {
+            "type": "boolean",
+            "description": "Coin under 24 hours old, counted from its creation, not its graduation (Jupiter Ultra on jup.ag charges 0.5% then, 0.1% after; checked against jup.ag quotes 11 Nov 2026). Pass it when you know the age: a graduated coin can be hours old and a curve coin can be days old. Default: true on the curve, false after graduation."
+          },
+          "referral": {
+            "type": "boolean",
+            "description": "Apply each surface's documented referral discount (default true)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.mcp_route_cost.get"
+    },
+    {
+      "name": "get_referral_info",
+      "title": "pump.fun and trading-app referral facts",
+      "description": "What a referral link documents for the trader (e.g. pump.fun: 0.40% Platform Fee instead of 0.45%; Axiom: 10% off), what the program pays the referrer, the source of the benefit, and the PumpFYI link. Pass venue (default \"pump-fun\") or \"all\". Every valid pump.fun code gives the same 0.40%.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "venue": {
+            "type": "string",
+            "description": "\"pump-fun\" (default), \"axiom\", \"fomo\", \"gmgn\", \"terminal\", \"bloom\", \"trojan\", \"phantom\"… or \"all\"."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.mcp_get_referral_info.get"
+    },
+    {
+      "name": "search_site",
+      "title": "Search PumpFYI",
+      "description": "Find PumpFYI pages (fees, guides, explainers, where-to-trade pages, comparisons, datasets, news) for a question or keyword. Returns titles, one-line summaries and URLs; read the page for its dated short answer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "e.g. \"pumpswap fees\", \"is pump fun safe\", \"does pump fun require kyc\""
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results (default 8, max 20)."
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "places.mcp_search_site.search"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "name": "ch.blust/mental-model",
+  "title": "Robert Blust",
+  "description": "Robert Blust: One model, true everywhere",
+  "url": "https://mcp.blust.ch/mcp",
+  "tools": [
+    {
+      "name": "list_types",
+      "title": "list_types",
+      "description": "Every type the model's schemas declare. Use first, to learn which types exist before listing or describing one. No input. Returns `types`, each with `type`, `name`, `tagline`, `owner` (the type it nests under, or null) and `count`, the entities it holds.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mental_model_list_types.get"
+    },
+    {
+      "name": "describe_relations",
+      "title": "describe_relations",
+      "description": "What the schemas declare between types: references with form and cardinality, ownership, enums, joins, list kinds. Use for a diagram or audit; for one type's full schema use describe_schema. Optional `type` narrows every list, `direction` (declares, declared-to, both; needs `type`) one side of relations, `via` relations and enums. Returns those lists, with `forms` and `reading` explaining every term. Not paged.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "declares",
+              "declared-to",
+              "both"
+            ]
+          },
+          "via": {
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mental_model_describe_relations.get"
+    },
+    {
+      "name": "list_rules",
+      "title": "list_rules",
+      "description": "The vocabulary's conventions the model is held to, R0 onwards, from its core's CONVENTIONS.md. Use to resolve a number a schema or refusal cites, such as R9. A company's own rules are entities of type `rule`: list_entities and get_entity. No input. Returns `tagline`, the file's `url`, and `rules`, each with `rule`, `title` and `part`; describe_rule gives one rule's text.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mental_model_list_rules.get"
+    },
+    {
+      "name": "list_checks",
+      "title": "list_checks",
+      "description": "The checks the model's own gate runs, from the checker release this server was built with. Use to see which rules a script enforces and which are left to a reader. No input. Returns `checks`, each with `name`, `rule`, `title` and what it `reports`, a `failure` or a `note` that fails nothing, and `ranBy`. This server runs none of them.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mental_model_list_checks.get"
+    },
+    {
+      "name": "describe_errors",
+      "title": "describe_errors",
+      "description": "What a refused call looks like. A tool's output schema covers its answers only, so use this once, to branch on refusals or validate them. No input. Returns `errors`, every `code` with `when` it is raised and the JSON Schema of its `details`, and `schema`, the JSON Schema of a whole refusal: `error` with `code`, `message`, `rule`, `details`, beside `model`.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mental_model_describe_errors.get"
+    },
+    {
+      "name": "list_entities",
+      "title": "list_entities",
+      "description": "Entities with their frontmatter's short facts, in address order or newest first. Use to browse, or for what runs on a date, came last or has a value; to find by words use search. Input: optional `type`, `owner`, `order`, `on`, `by`, `where`, `fields`, `limit`, `cursor`. Returns `entities` with `fields`, and `page`; follow `page.nextCursor` while `page.hasMore`.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "type": {
+            "description": "A type, to keep its entities; leave it out to list every type",
+            "type": "string"
+          },
+          "owner": {
+            "description": "An owner's id or address, to keep its entities",
+            "type": "string"
+          },
+          "order": {
+            "description": "address, where the pages sit, by default; newest or oldest, by when each entity came into the model, or by the date `by` names",
+            "type": "string",
+            "enum": [
+              "address",
+              "newest",
+              "oldest"
+            ]
+          },
+          "on": {
+            "description": "A date, YYYY, YYYY-MM or YYYY-MM-DD: keep the entities whose period, start to end, holds it; an absent end is still running",
+            "type": "string"
+          },
+          "by": {
+            "description": "A date field, such as start or decided, to order by in the direction order names",
+            "type": "string"
+          },
+          "where": {
+            "description": "Field values to keep, ignoring case, by field name; a reference matches by the name its page writes",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "fields": {
+            "description": "Fields to add by name beside the short ones every entity carries, such as an array",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "description": "Entries per page: 50 by default, clamped to 1–200, so 0 returns one entry and 1000 returns 200.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "cursor": {
+            "description": "`page.nextCursor` from the previous answer, sent with the same arguments; omit it for the first page.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mental_model_list_entities.get"
+    }
+  ]
+}

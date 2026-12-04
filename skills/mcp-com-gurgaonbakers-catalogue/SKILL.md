@@ -1,0 +1,12 @@
+# Gurgaon Bakers Catalogue
+
+Gurgaon Bakers cakes, Gurgaon (India): live catalogue, delivery checks, exact quotes, checkout links
+
+Hosted MCP server `https://api.gurgaonbakers.com/mcp`, listed in the official MCP registry as `com.gurgaonbakers/catalogue`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search cakes** (`tools.catalogue_search_cakes.search`): Search Gurgaon Bakers' live cake catalogue. Use for any request to find, compare or price cakes. query: free text, e.g. "1 kg eggless chocolate truffle birthday" - weight, egg/eggless and budget words in the text are understood. Optional filters: category slug (e.g. "cakes-for-kids"), eggless (true = eggless, false = with egg), max_price (INR, incl. GST), weight (e.g. "1 Kg", "500 g"). Returns at most 10 cakes (no pagination). Each result has match.variant = the exact price and order link for the requested weight/egg option. Constraints are never relaxed silently: status "no_match" comes with 
+- **Delivery fees, hours and policies** (`tools.catalogue_get_delivery_info.get`): Delivery and ordering rules: same-day cutoffs, delivery hours, checkout time slots, fees (delivery fee by locality, small-order handling fee, 5% GST on fees), contact numbers and cancellation/complaint policy. Pass a locality (e.g. "Sector 56", "DLF Phase 2") to get only its delivery fee. For a yes/no on a specific date and time use check_delivery instead. Read-only.
+- **Business info** (`tools.catalogue_get_business_info.get`): Who Gurgaon Bakers is: verified contact (phone/WhatsApp/email), ordering channels and hours, delivery hours, eggless policy, cancellation/complaint policy, coverage summary and what this server can and cannot do. Use for "who are you / how do I contact / do you deliver in Gurgaon" questions. Read-only.
+- **Check delivery** (`tools.catalogue_check_delivery.get`): Can a cake be delivered to a Gurgaon locality on a date and time? date: YYYY-MM-DD, "today" or "tomorrow" (default today); time optional, e.g. "15:30" or "3 pm" (India time). Returns status (available_online, phone_only, special_request, check_by_phone, not_a_standard_slot, not_available), that day's slots with the latest time to order online, the locality's delivery fee and a message to show the customer. This applies the published rules; it does not reserve a slot. Read-only.

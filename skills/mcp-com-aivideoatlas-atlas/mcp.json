@@ -1,0 +1,209 @@
+{
+  "name": "com.aivideoatlas/atlas",
+  "title": "AI Video Atlas",
+  "description": "Plan AI video shots: model picks, sourced prompts, prompting guides and real $/s costs.",
+  "url": "https://mcp.aivideoatlas.com/mcp",
+  "tools": [
+    {
+      "name": "find_shot",
+      "title": "find shot",
+      "description": "Search AI Video Atlas's library of 106 sourced AI video shots (real prompts that creators posted, with the model used, an estimated cost and a link to the original). Use this FIRST when the user describes a shot, scene, style or job (\"product ad with a rotating can\", \"anime fight\", \"lip sync dialogue\", \"drone over mountains\"). Filters: shot_type (ads, music, shorts, characters, product, cinematic, lipsync, anime), model (e.g. kling, veo, seedance), max_cost_usd (estimated cost of the clip; when the prompt states no length we use a 5-second clip). Returns prompt excerpts; call best_prompt with ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the shot should look like or achieve, in plain words."
+          },
+          "shot_type": {
+            "type": "string",
+            "enum": [
+              "ads",
+              "music",
+              "shorts",
+              "characters",
+              "product",
+              "cinematic",
+              "lipsync",
+              "anime"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Only shots made with this model family (strict; comparisons that merely include it are excluded), e.g. kling, veo, seedance, hailuo, runway, luma, wan, ltx, sora"
+          },
+          "max_cost_usd": {
+            "type": "number",
+            "description": "Max estimated cost per clip in USD"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "media.atlas_find_shot.search"
+    },
+    {
+      "name": "get_prices",
+      "title": "get prices",
+      "description": "Vendor-stated AI video prices per second from AI Video Atlas's tracker, each with its source URL and the date we checked it. Filter by model family or host. Legacy, deprecated and discontinued rows are excluded unless include_legacy=true (then they are flagged by status). Use for \"how much does X cost\", \"cheapest model\", or before quoting any cost.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "include_legacy": {
+            "type": "boolean",
+            "default": false
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "cheapest",
+              "model"
+            ],
+            "default": "cheapest"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.atlas_get_prices.get"
+    },
+    {
+      "name": "get_workflow",
+      "title": "get workflow",
+      "description": "How-to workflows, tools and model guides for AI video, grouped by job: consistent-character (Keep a character consistent), lip-sync (Lip sync & talking heads), product-ad (Product ads & UGC), camera (Direct the camera), long (Longer & multi-shot videos), i2v (Animate a still image), edit (Edit or restyle footage), upscale (Upscale & smooth), local (Run it on your own GPU), models (Models & hosts). Pass job for a curated list, query for free text (e.g. \"comfyui lipsync\", \"upscale to 4k\"), or slug for one item in full. Returns sources, creators, license and price as stated.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job": {
+            "type": "string",
+            "enum": [
+              "consistent-character",
+              "lip-sync",
+              "product-ad",
+              "camera",
+              "long",
+              "i2v",
+              "edit",
+              "upscale",
+              "local",
+              "models"
+            ]
+          },
+          "query": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 8,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.atlas_get_workflow.get"
+    },
+    {
+      "name": "get_guide",
+      "title": "get guide",
+      "description": "Prompting guidance from AI Video Atlas, sourced from vendor prompting docs (Google, BytePlus, Runway, Luma, MiniMax, Alibaba, LTX, xAI, fal) plus proven Atlas examples. Pass model (kling, veo, seedance, runway, luma, hailuo, wan, ltx, grok-imagine…) for prompt structure, camera language, what the model responds to, things to avoid and known limits; or topic (shot-vocabulary, tagging, consistent-characters, i2v-vs-r2v, setup-playbooks). Every item carries its source URL; items marked atlas-editorial are our summary, not a vendor claim. Call with no arguments to list what exists. Use before writ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Model family, e.g. kling, veo, seedance, runway, luma, hailuo, wan, ltx, grok-imagine"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "consistent-characters",
+              "i2v-vs-r2v",
+              "setup-playbooks",
+              "shot-vocabulary",
+              "tagging"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "structure",
+              "camera",
+              "responds_to",
+              "mode",
+              "consistency",
+              "tagging",
+              "audio",
+              "avoid",
+              "limits",
+              "workflow",
+              "technique",
+              "pricing"
+            ],
+            "description": "Optional filter, e.g. camera or avoid"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.atlas_get_guide.get"
+    },
+    {
+      "name": "whats_new",
+      "title": "whats new",
+      "description": "What is new in AI Video Atlas: the newest sourced shots and guides added in the last N days (default 7), newest first, with X like counts where we have them (\"new\" otherwise). Use for \"what's new in AI video\", weekly roundups, or trend questions. For the full weekly digest (new models, price changes, new shots, legacy prices) read https://aivideoatlas.com/digest/latest.json.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "default": 7,
+            "maximum": 60
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "shots",
+              "guides",
+              "all"
+            ],
+            "default": "all"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 10,
+            "maximum": 30
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.atlas_whats_new.get"
+    }
+  ]
+}

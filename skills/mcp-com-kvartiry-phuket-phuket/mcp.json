@@ -1,0 +1,146 @@
+{
+  "name": "com.kvartiry-phuket/phuket",
+  "title": "Kvartiry-Phuket: Phuket real estate and travel data",
+  "description": "Phuket property guides, asking prices, weather, webcams, sea state today and calm beaches by month",
+  "url": "https://kvartiry-phuket.com/mcp",
+  "tools": [
+    {
+      "name": "search_guides",
+      "title": "Поиск гайдов",
+      "description": "Ищет по опубликованным гайдам Kvartiry-Phuket о покупке, аренде, налогах, визах и жизни на Пхукете (тексты на русском). Возвращает до 10 гайдов: заголовок, URL, описание и дату обновления. Search the published Russian-language Phuket guides; cite the returned URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Поисковый запрос на русском или английском, например «налог на аренду» или «freehold»."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "Сколько гайдов вернуть (1–10)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "travel.phuket_search_guides.search"
+    },
+    {
+      "name": "list_districts",
+      "title": "Районы Пхукета",
+      "description": "Список районов Пхукета, у которых есть обзорная страница Kvartiry-Phuket: slug, название, URL и наличие строки в датированном срезе цен предложения. Lists the Phuket districts covered by the site.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.phuket_list_districts.get"
+    },
+    {
+      "name": "get_asking_prices",
+      "title": "Цены предложения",
+      "description": "Датированный агрегированный срез цен предложения (asking prices) на квартиры и кондо Пхукета из /ceny/: медианы и диапазоны с размером выборки — по спальням, бюджетам и районам. Это цены объявлений, не цены сделок; лицензия CC BY 4.0. Dated asking-price aggregates, not transaction prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "district": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "Необязательно: slug или название района, например «choeng-thale», «Rawai» или «Раваи»."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.phuket_get_asking_prices.get"
+    },
+    {
+      "name": "get_condo_assessment",
+      "title": "Оценочные ставки кондоминиумов",
+      "description": "Официальные статутные оценочные ставки (THB/м²) Департамента казначейства Таиланда по кондоминиумам Пхукета: минимум, медиана и максимум по жилым категориям и число записей. Это не рыночная цена. Поиск по тайскому названию или condominium_id и по амфе (mueang-phuket, kathu, thalang). Official statutory assessment rates, not market prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Необязательно: часть тайского названия кондоминиума или его числовой condominium_id."
+          },
+          "district": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Необязательно: амфе — mueang-phuket, kathu или thalang (можно по-английски или по-тайски)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.phuket_get_condo_assessment.get"
+    },
+    {
+      "name": "get_weather_now",
+      "title": "Погода на Пхукете сейчас",
+      "description": "Текущая погода на Пхукете по модели MET Norway: температура, «ощущается как» (индекс жары), ветер, влажность, облачность, осадки ближайшего часа, восход и закат, плюс прогноз на 24 часа по часам и до 10 дней по дням. Current weather plus 24-hour and 10-day outlook; cite the returned URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": 7.5,
+            "maximum": 8.4,
+            "description": "Необязательно: широта точки на Пхукете (по умолчанию 7,9 — западное побережье)."
+          },
+          "lon": {
+            "type": "number",
+            "minimum": 98.1,
+            "maximum": 98.6,
+            "description": "Необязательно: долгота точки на Пхукете (по умолчанию 98,3)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.phuket_get_weather_now.get"
+    },
+    {
+      "name": "get_climate",
+      "title": "Климат Пхукета по месяцам",
+      "description": "Месячные нормы Пхукета за 2015–2025 (реанализ ERA5, температура моря Météo-France, станция аэропорта): осадки (медиана и среднее), дни с дождём, температура воздуха и моря, волны, облачность. Без параметра — обзор всех 12 месяцев, с month (1–12) — один месяц подробно. Monthly climate normals 2015–2025; cite the returned URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Необязательно: номер месяца (1 — январь, 10 — октябрь)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.phuket_get_climate.get"
+    }
+  ]
+}

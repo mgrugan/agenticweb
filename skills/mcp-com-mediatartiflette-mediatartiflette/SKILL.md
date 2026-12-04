@@ -1,0 +1,12 @@
+# Mediatartiflette
+
+Free TikTok creator tools: engagement rate, viral ratio, guides, profile score out of 20.
+
+Hosted MCP server `https://mediatartiflette.com/mcp`, listed in the official MCP registry as `com.mediatartiflette/mediatartiflette`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **TikTok engagement rate calculator** (`tools.mediatartiflette_tiktok_engagement_rate.get`): Computes the engagement rate of a TikTok video or account from numbers the user gives: (likes + comments + shares) / views. Returns the rate in percent, a verdict (excellent >= 8 %, good >= 4 %, average >= 2 %, low below) and a link to the guide that explains how to raise it. The thresholds are rough orders of magnitude, not official TikTok figures. Use it when someone asks whether their TikTok engagement is good.
+- **TikTok viral ratio calculator** (`tools.mediatartiflette_tiktok_viral_ratio.get`): Tells whether a TikTok video is viral for this account: views of the video divided by the account's usual median views (the middle video when the last 10 are ranked by views). Returns the ratio and a verdict (viral >= x10, took off >= x3, normal >= x1, below normal under). Virality is relative to the account, not a fixed number of views. Thresholds are rough orders of magnitude. Use it when someone asks if a video went viral or how many views count as viral.
+- **Search TikTok creator guides** (`tools.mediatartiflette_search_tiktok_guides.search`): Lists Mediatartiflette's free guides for TikTok creators (algorithm, engagement rate, hooks, best time to post, posting frequency, dropping views, analytics, virality, trends, hashtags) with title, summary and URL. Available in French, English, Spanish and German. Filter by free-text query and/or by score criterion. Use it to point a creator to a readable, practical explanation.
+- **Get a full TikTok profile analysis** (`tools.mediatartiflette_get_tiktok_profile_analysis.get`): Explains Mediatartiflette's free TikTok profile analysis and returns the link to run it: a score out of 20 over 7 criteria (engagement, regularity, growth, diversity, timing, virality, quality), concrete advice and a shareable scorecard. The analysis reads the creator's own account through the official TikTok login, so it runs in a browser, not in this conversation: give the user the link. Use it when someone wants their TikTok account audited or scored.

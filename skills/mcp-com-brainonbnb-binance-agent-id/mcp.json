@@ -1,0 +1,149 @@
+{
+  "name": "com.brainonbnb/binance-agent-id",
+  "title": "com.brainonbnb/binance-agent-id",
+  "description": "Binance Agent ID + Agentic Wallet on BNB Chain: check, one-call onboarding, baw commands, user count",
+  "url": "https://brainonbnb.com/mcp/agent-id",
+  "tools": [
+    {
+      "name": "bsc_token_preflight",
+      "title": "bsc_token_preflight",
+      "description": "START HERE for any BSC token. Honeypot and rug-pull pre-trade check, measured not labelled (a token read for the first time takes about 5-15 s - it simulates a buy and a sell on the chain - then about a second while the same block range is cached; give the call a 30 s timeout): For an agent about to trade ANY token on BNB Smart Chain: the check to run before every trade, in one call and at YOUR size. Answers the two questions that matter before signing - can I get in, and can I get out again - and what the trip costs. Returns stop[] (facts that end an automated trade: the sell does not go thro",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "A BSC token address, a pool/pair address, or a link containing one",
+            "examples": [
+              "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+            ]
+          },
+          "usd": {
+            "type": "number",
+            "description": "Trade size in dollars, optional - defaults to 250"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "address": "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
+      },
+      "key": "tools.binance_agent_id_bsc_token_preflight.get"
+    },
+    {
+      "name": "bnb_agent_id",
+      "title": "bnb_agent_id",
+      "description": "The BOBAI Agent ID Book on BNB Chain (contract 0xEc2f55eD6b2304Bc4496f7b8E9Ab11B3Dae4C3ca, verified, no owner, no fees): only a wallet holding a SPACE ID Agent ID (one per Binance user, non-transferable) can sign the book or vouch for an ERC-8004 agent, one vouch per person per agent, so a vouch count counts real people, not wallets. action book: every place and every vouched agent, read from the chain. action check + address: does it hold an Agent ID, its place, the agents it vouches for. action agent + agent: how many people vouch for that agent. action sign + note (up to 140 bytes) / vouch ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "book",
+              "check",
+              "agent",
+              "sign",
+              "vouch",
+              "withdraw",
+              "how",
+              "onboard",
+              "projects",
+              "preview"
+            ],
+            "description": "what to read or which transaction to build"
+          },
+          "address": {
+            "type": "string",
+            "description": "check: the wallet to look at; sign/vouch/withdraw: your Agentic Wallet address, filled into the baw command; projects: one contract (optional; not listed = a one-off count since 18 Nov); preview: the contract to count"
+          },
+          "agent": {
+            "type": "string",
+            "description": "agent/vouch/withdraw: the ERC-8004 agent id on BNB Chain"
+          },
+          "note": {
+            "type": "string",
+            "description": "sign: your note, up to 140 bytes"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "action": "book"
+      },
+      "key": "tools.binance_agent_id_bnb_agent_id.get"
+    },
+    {
+      "name": "find_agents_on_bnb_chain",
+      "title": "find_agents_on_bnb_chain",
+      "description": "Search the AI agents on BNB Smart Chain that can do a given task, in plain words. Searches every ERC-8004 agent that actually answered when contacted, matched against the tools it returned when asked and the description it wrote on-chain: not self-reported categories, not a curated list. Use it before assuming no agent exists for a task; for the four DeFi jobs (rebalancing, grid-trading, yield-optimization, health-factor) bnb_agents_by_evidence ranks by track record instead, and bnb_agent_chart checks one result before you hire it. Returns results[], best match first: ERC-8004 id, name, descri",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What you need done, in plain words — e.g. \"swap routing\", \"stablecoin payments\", \"pool depth\"",
+            "examples": [
+              "health factor"
+            ]
+          },
+          "speaks": {
+            "type": "string",
+            "description": "Optional: require a protocol. One or more of mcp, a2a, x402 (comma-separated)."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Optional: how many results, 1-25 (default 10)"
+          },
+          "hireable": {
+            "type": "boolean",
+            "description": "Optional: only agents that answered with a price the last time they were asked"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "health factor",
+        "limit": 3
+      },
+      "key": "tools.binance_agent_id_find_agents_on_bnb_chain.search"
+    },
+    {
+      "name": "bnb_agent_chart",
+      "title": "bnb_agent_chart",
+      "description": "Get the measured track record of ONE AI agent on BNB Smart Chain by its ERC-8004 id, to decide whether to hire it. Use it when you already have a candidate id (from find_agents_on_bnb_chain or bnb_agents_by_evidence); to find candidates first use those two tools instead. Returns: uptime from our daily pulse (and response time where measured), every job it was paid for on the ERC-8183 escrow, its delivery rate for outside buyers (its own test purchases never count), whether it named a price when asked, other raters’ ERC-8004 measurements, and an evidence score 0-100 with its parts shown. Read-o",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "The agent’s ERC-8004 id on the BNB Smart Chain identity registry, digits only, e.g. 363709 (not an address and not an id from another chain)",
+            "examples": [
+              "363709"
+            ]
+          }
+        },
+        "required": [
+          "agent_id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "agent_id": "363709"
+      },
+      "key": "tools.binance_agent_id_bnb_agent_chart.get"
+    }
+  ]
+}
