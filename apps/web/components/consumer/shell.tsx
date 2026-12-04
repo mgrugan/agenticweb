@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { NexaWordmark } from "@/components/nexa/logo";
+import { SpaceBackdrop } from "@/components/nexa/space-backdrop";
 import { LiquidMetal } from "@/components/nexa/liquid-metal";
 
 const LINKS = [
@@ -33,14 +34,14 @@ export function ConsumerShell({ children, wide = false }: { children: ReactNode;
   if (pathname === "/app")
     return (
       <div className="c c-bare">
-        <div className="c-sky" aria-hidden />
+        <SpaceBackdrop variant="chat" />
         {children}
       </div>
     );
 
   return (
     <div className="c">
-      <div className="c-sky" aria-hidden />
+      <SpaceBackdrop />
       <header className="c-bar">
         <div className="c-bar-inner">
           <button className="c-icon-btn c-menu-btn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
