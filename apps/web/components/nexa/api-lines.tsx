@@ -49,7 +49,7 @@ export function ApiLines() {
       <div className="n-gemini-sticky">
         <div className="n-gemini-stage">
           <Lines lengths={lengths} />
-          <Link href="/docs" className="n-gemini-pill">
+          <Link href="/app/docs" className="n-gemini-pill">
             webtesseract.com/v1
           </Link>
         </div>
