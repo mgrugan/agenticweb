@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { GlassLayer } from "@/components/nexa/glass";
 import { NexaMark } from "@/components/nexa/logo";
 import { ThinkingOrb } from "@/components/nexa/thinking-orb";
 import { type ActionRef, COMMANDS, type Conversation, type Message, loadChats, newId, respond, saveChats } from "./assistant";
@@ -243,6 +244,7 @@ export function ChatApp() {
               void send(draft);
             }}
           >
+            <GlassLayer radius={26} tint={0.1} bevelDepth={22} scale={36} />
             {slash.length || menu ? (
               <ul className="chat-cmds" role="listbox" aria-label="Commands">
                 {(slash.length ? slash : COMMANDS).map((c) => (
@@ -289,8 +291,9 @@ export function ChatApp() {
                 <LayoutGrid size={18} />
               </button>
               <span className="chat-meta chat-hint">/ for commands · tested websites only</span>
-              <button className="chat-send" aria-label="Send" disabled={!draft.trim() || thinking}>
-                <ArrowUp size={18} />
+              <button className="chat-send lg-btn" aria-label="Send" disabled={!draft.trim() || thinking}>
+                <GlassLayer tint={0.3} bevelDepth={10} scale={24} />
+                <ArrowUp size={18} className="lg-content" />
               </button>
             </div>
           </form>
@@ -298,7 +301,8 @@ export function ChatApp() {
           {messages.length === 0 ? (
             <div className="chat-cards">
               {STARTERS.map(({ icon: Icon, title, sub, send: s }) => (
-                <button key={title} className="chat-card" onClick={() => void send(s)}>
+                <button key={title} className="chat-card lg-box" onClick={() => void send(s)}>
+                  <GlassLayer radius={20} tint={0.09} bevelDepth={16} scale={32} />
                   <Icon size={20} aria-hidden />
                   <b>{title}</b>
                   <span>{sub}</span>

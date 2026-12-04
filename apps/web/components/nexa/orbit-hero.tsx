@@ -53,7 +53,7 @@ export function OrbitHero() {
 
       {/* Centre: the dotted globe */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 aspect-square pointer-events-none w-75 md:w-145 z-10">
-        <Globe dots={2200} speed={0.35} size={0.03} theme="dark" />
+        <Globe dots={2200} speed={0.35} size={0.03} theme="dark" scrollSpin={1} />
       </div>
 
       {/* Orbiting rings */}

@@ -22,13 +22,20 @@ function fibonacciSphere(count: number, radius: number) {
   return positions;
 }
 
-function GlobeMesh({ dots, speed, size, theme }: { dots: number; speed: number; size: number; theme: ThemeMode }) {
+function GlobeMesh({ dots, speed, size, theme, scrollSpin }: { dots: number; speed: number; size: number; theme: ThemeMode; scrollSpin: number }) {
   const groupRef = React.useRef<THREE.Group>(null);
+  const idle = React.useRef(0);
+  const spun = React.useRef(0);
   const { primaryColor, mutedColor } = useShadcnTheme(theme);
   const positions = React.useMemo(() => fibonacciSphere(dots, 2), [dots]);
 
   useFrame((_, delta) => {
-    if (groupRef.current) groupRef.current.rotation.y += delta * 0.25 * speed;
+    if (!groupRef.current) return;
+    idle.current += delta * 0.25 * speed;
+    // Scrolling turns the globe; ease toward the target so it glides rather than jumps.
+    const target = scrollSpin ? window.scrollY * 0.0035 * scrollSpin : 0;
+    spun.current += (target - spun.current) * Math.min(1, delta * 6);
+    groupRef.current.rotation.y = idle.current + spun.current;
   });
 
   return (
@@ -70,16 +77,18 @@ export type GlobeProps = {
   className?: string;
   theme?: ThemeMode;
   environment?: SceneContainerProps["environment"];
+  /** Extra rotation driven by page scroll (0 = off, 1 = normal). */
+  scrollSpin?: number;
 };
 
 /**
  * A dotted globe rotating slowly, with two orbit rings. Dots use `--primary`,
  * rings blend `--primary` and `--muted-foreground`. Theme-aware and offline.
  */
-export function Globe({ dots = 1800, speed = 0.3, size = 0.035, className, theme = "auto", environment = "night" }: GlobeProps) {
+export function Globe({ dots = 1800, speed = 0.3, size = 0.035, className, theme = "auto", environment = "night", scrollSpin = 0 }: GlobeProps) {
   return (
     <SceneContainer className={className} theme={theme} environment={environment} camera={[0, 0, 6]} fov={42}>
-      <GlobeMesh dots={dots} speed={speed} size={size} theme={theme} />
+      <GlobeMesh dots={dots} speed={speed} size={size} theme={theme} scrollSpin={scrollSpin} />
     </SceneContainer>
   );
 }

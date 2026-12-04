@@ -2,6 +2,7 @@
 
 import { ArrowRight, BadgeCheck, Bot, Gauge, ListChecks } from "lucide-react";
 import Link from "next/link";
+import { BlurText } from "@/components/nexa/blur-text";
 import { LiveTally, fmtUsd, useStats } from "./stats";
 
 export function BusinessLanding() {
@@ -9,10 +10,11 @@ export function BusinessLanding() {
   return (
     <>
       <section className="c-hero">
-        <h1>Give your AI agents the web, already tested</h1>
+        <BlurText as="h1" text="Give your agents the web," gradient="already tested." />
         <p className="c-muted">
-          Our agent maps websites and learns the actions you can take on them. Every action is tested live before it&rsquo;s listed. Your product calls them over
-          MCP or a REST API in milliseconds, without paying an AI model to click through pages.
+          Businesses are becoming discoverable capabilities that AI agents can work with. Our agent maps websites and learns the actions allowed on them. Every
+          action is tested live before it&rsquo;s listed. Your product or agent calls them over MCP or a REST API in milliseconds, without paying an AI model to
+          click through pages.
         </p>
         <LiveTally stats={stats} />
         {error && !stats ? <p className="c-note bad">Live numbers are unavailable right now.</p> : null}
@@ -26,7 +28,7 @@ export function BusinessLanding() {
         </div>
       </section>
 
-      <h2 className="c-h2">What you get</h2>
+      <h2 className="c-h2">What you get today</h2>
       <ul className="c-features">
         <li>
           <ListChecks size={20} />
@@ -64,6 +66,13 @@ export function BusinessLanding() {
           </span>
         </li>
       </ul>
+
+      <h2 className="c-h2">Where this is going</h2>
+      <p className="c-muted">
+        Next, we want to work with businesses to publish agent-accessible capabilities directly, and over time to support agents that collaborate and complete
+        transactions with permission, spending limits and receipts. This is our roadmap and is not available yet. Today, actions are mostly read-only on public
+        sites, and anything that changes something asks for confirmation.
+      </p>
     </>
   );
 }
