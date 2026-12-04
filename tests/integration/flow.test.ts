@@ -99,8 +99,14 @@ describe.skipIf(!available)("end-to-end: discover → publish → execute → re
   it("self-repairs after the service changes: disable → repair discovery → approval → new version", async () => {
     expect((await h.call("POST", "/v1/demo/service-change", { body: { version: 2 } })).status).toBe(200);
     const body = { action: "commerce.orders.track", inputs: { orderId: "ORD-123" }, constraints: { environment: "sandbox", strategy: "cached_workflow" } };
+    // An untrusted agent's failures can't disable an action for everyone; the platform's own checks can.
     for (let i = 0; i < 3; i++) {
       const r = await exec(body);
+      expect(r.body.execution.status).toBe("FAILED");
+    }
+    expect((await h.call<ActionDetailDTO>("GET", `/v1/actions/${trackActionId}`, { key: h.agentKey })).body.status).toBe("active");
+    for (let i = 0; i < 3; i++) {
+      const r = await exec(body, h.adminKey);
       expect(r.body.execution.status).toBe("FAILED");
       expect(r.body.execution.failureClass).toBe("structural");
     }
