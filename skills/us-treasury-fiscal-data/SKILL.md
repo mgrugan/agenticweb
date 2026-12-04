@@ -12,12 +12,11 @@ Official US Treasury figures: the national debt to the penny and Treasury exchan
 
 ### US national debt (latest day first)
 
-`finance.us_treasury_fiscal_d_debt.get` · `GET /services/api/fiscal_service/v2/accounting/od/debt_to_penny` · passed 3/3 live tests, ~233 ms
+`finance.us_treasury_fiscal_d_debt.get` · `GET /services/api/fiscal_service/v2/accounting/od/debt_to_penny` · passed 3/3 live tests, ~246 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
 | `sort` | no | string |  |
-| `page[size]` | no | integer |  |
 
 Example:
 
@@ -30,13 +29,12 @@ Example:
 
 ### Treasury reporting exchange rate for a currency
 
-`finance.us_treasury_fiscal_d_rates.get` · `GET /services/api/fiscal_service/v1/accounting/od/rates_of_exchange` · passed 3/3 live tests, ~226 ms
+`finance.us_treasury_fiscal_d_rates.get` · `GET /services/api/fiscal_service/v1/accounting/od/rates_of_exchange` · passed 3/3 live tests, ~230 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
 | `filter` | no | string |  |
 | `sort` | no | string |  |
-| `page[size]` | no | integer |  |
 
 Example:
 

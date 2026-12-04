@@ -90,6 +90,8 @@ export const PLACEHOLDER_HOST = /(your[-_]?(domain|company|instance|site|server|
 // Housekeeping endpoints at the top of an API (/status, /api/v1/health), not "…/Line/{id}/Status"-style data.
 export const LOW_VALUE_PATH = /\/(health|healthz|healthcheck|ping|heartbeat)\/?$|^(\/api)?(\/v\d+(\.\d+)?)?\/(version|status|about|meta|metadata)\/?$|^\/?$/i;
 
+export const INPUT_NAME = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
+
 export async function learnFromSpec(spec: ApiSpec, siteKey: string, category: string, opts: { maxTry?: number; maxActions?: number } = {}): Promise<LearnResult> {
   const rejected: RejectedOp[] = [];
   // Many descriptions still list http:// for sites that also serve HTTPS; try the secure address (live tests decide).
@@ -104,7 +106,14 @@ export async function learnFromSpec(spec: ApiSpec, siteKey: string, category: st
   const robots = await robotsFor(base.origin);
 
   const candidates: Array<{ op: ApiOp; inputs: Record<string, unknown> }> = [];
-  for (const op of spec.ops) {
+  for (let op of spec.ops) {
+    // The platform only accepts plain identifiers as input names (letters, digits, underscore).
+    const badRequired = op.params.find((x) => x.required && !INPUT_NAME.test(x.name));
+    if (badRequired) {
+      rejected.push({ operationId: op.operationId, path: op.path, reason: `input name "${badRequired.name}" is not a plain identifier` });
+      continue;
+    }
+    if (op.params.some((x) => !INPUT_NAME.test(x.name))) op = { ...op, params: op.params.filter((x) => INPUT_NAME.test(x.name)) };
     if (op.blocker) {
       rejected.push({ operationId: op.operationId, path: op.path, reason: op.blocker });
       continue;

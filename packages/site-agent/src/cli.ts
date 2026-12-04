@@ -80,11 +80,13 @@ async function main() {
   if (cmd === "curate") {
     // Re-learn and re-test the hand-picked useful sites (packages/site-agent/src/curated.ts).
     const index = readIndex(outDir);
-    for (const [i, site] of CURATED.entries()) {
+    const only = flag("match");
+    const sites = only ? CURATED.filter((s) => s.slug.includes(only)) : CURATED;
+    for (const [i, site] of sites.entries()) {
       const o = await learnSite({ slug: site.slug, specUrl: site.homepage, prebuilt: curatedSpec(site), categories: [], category: site.category, homepage: site.homepage, source: "curated" }, outDir).catch(
         (e: Error): Outcome => ({ status: "skipped", slug: site.slug, reason: `agent error: ${e.message.slice(0, 100)}` }),
       );
-      log(o, i, CURATED.length);
+      log(o, i, sites.length);
       if (o.status === "learned") index.push(o.entry);
     }
     writeIndex(outDir, index);

@@ -17,7 +17,6 @@ Open catalogue of the world's research: find papers and researchers with citatio
 | Input | Required | Type | Tested with |
 |---|---|---|---|
 | `search` | yes | string | `"climate change coffee"` |
-| `per-page` | no | integer |  |
 | `select` | no | string |  |
 
 Example:
@@ -33,12 +32,11 @@ Example:
 
 ### Find a researcher
 
-`science.openalex_research_authors.search` · `GET /authors` · passed 3/3 live tests, ~125 ms
+`science.openalex_research_authors.search` · `GET /authors` · passed 3/3 live tests, ~122 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
 | `search` | yes | string | `"jennifer doudna"` |
-| `per-page` | no | integer |  |
 | `select` | no | string |  |
 
 Example:

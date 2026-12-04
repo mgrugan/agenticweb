@@ -12,11 +12,11 @@ Look up scholarly articles and books by title or author and get their DOI and pu
 
 ### Find an article or book by its citation
 
-`books.crossref_works_works.list` · `GET /works` · passed 3/3 live tests, ~1696 ms
+`books.crossref_works_works.search` · `GET /works` · passed 3/3 live tests, ~3090 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
-| `query.bibliographic` | yes | string | `"attention is all you need"` |
+| `query` | yes | string | `"attention is all you need"` |
 | `rows` | no | integer | `2` |
 | `select` | no | string |  |
 
@@ -24,9 +24,9 @@ Example:
 
 ```json
 {
-  "action": "books.crossref_works_works.list",
+  "action": "books.crossref_works_works.search",
   "inputs": {
-    "query.bibliographic": "attention is all you need",
+    "query": "attention is all you need",
     "rows": 2
   }
 }

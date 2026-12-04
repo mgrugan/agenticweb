@@ -1045,7 +1045,7 @@ export const MORE_PUBLIC: CuratedSite[] = [
         summary: "Find an article or book by its citation",
         tags: ["works"],
         params: [
-          p("query.bibliographic", "string", "attention is all you need", { required: true, description: "Title, authors, year in free text" }),
+          p("query", "string", "attention is all you need", { required: true, description: "Title, authors, year in free text" }),
           p("rows", "integer", 2),
           p("select", "string", "DOI,title,author,published,container-title"),
         ],
