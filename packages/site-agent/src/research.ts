@@ -5,6 +5,7 @@ import { z } from "zod";
 import { learnSite, type Outcome } from "./agent.js";
 import { politeGet, mapLimit } from "./http.js";
 import { robotsFor } from "./robots.js";
+import { closeRenderer, renderText } from "./render.js";
 import type { ApiSpec } from "./spec.js";
 
 /**
@@ -274,8 +275,12 @@ export async function research(opts: {
           `docs page unreachable (${(e as Error).message.slice(0, 60)})`,
         );
       }
-      if (text.length < 300)
-        return mark("docs page has almost no text (probably needs JavaScript)");
+      // Pages built with JavaScript arrive nearly empty; render them in a headless browser (read-only, one load).
+      if (text.length < 1500 || /enable javascript|requires javascript|you need to enable/i.test(text)) {
+        const rendered = await renderText(c.docs).catch(() => "");
+        if (rendered.length > text.length) text = rendered.slice(0, 40_000);
+      }
+      if (text.length < 300) return mark("docs page has almost no text, even after rendering");
 
       // Haiku first; Sonnet only if Haiku's description didn't pass live tests or it couldn't tell from the docs.
       // A clear "needs a key / account" answer is final.
@@ -336,8 +341,7 @@ export async function research(opts: {
       release();
     }
   });
-  console.log(
-    `spent $${state.spentUsd.toFixed(2)} of $${opts.budgetUsd} in total`,
-  );
+  await closeRenderer();
+  console.log(`spent $${state.spentUsd.toFixed(2)} of $${opts.budgetUsd} in total`);
   return { spentUsd: state.spentUsd, learned };
 }
