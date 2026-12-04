@@ -239,7 +239,7 @@ export function ChatApp() {
           )}
 
           <form
-            className="chat-composer"
+            className="chat-composer chrome-rim"
             onSubmit={(e) => {
               e.preventDefault();
               void send(draft);
@@ -301,7 +301,7 @@ export function ChatApp() {
           {messages.length === 0 ? (
             <div className="chat-cards">
               {STARTERS.map(({ icon: Icon, title, sub, send: s }) => (
-                <button key={title} className="chat-card lg-box" onClick={() => void send(s)}>
+                <button key={title} className="chat-card lg-box chrome-rim" onClick={() => void send(s)}>
                   <GlassLayer radius={22} tint={0.05} bevelDepth={26} scale={90} />
                   <Icon size={20} aria-hidden />
                   <b>{title}</b>

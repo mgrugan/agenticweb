@@ -3,9 +3,9 @@
 import { ArrowRight, BookOpen } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useMemo } from "react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { useMemo, useRef, type ReactNode } from "react";
 import { BlurIn, BlurText } from "@/components/nexa/blur-text";
-import { GlassLayer } from "@/components/nexa/glass";
 import { LiquidMetal } from "@/components/nexa/liquid-metal";
 import { categoryName } from "./lib";
 import { SavingsCharts, fmtUsd, useStats } from "./stats";
@@ -53,11 +53,8 @@ export function Landing() {
     <div className="m-page">
       <MorphField />
 
-      {/* HERO · ring */}
-      <section className="m-sec m-hero" data-morph="ring" data-place="center">
-        <p className="n-eyebrow">
-          <span className="c-dot" aria-hidden /> {stats ? `Web4 · ${stats.siteCount} websites mapped and tested` : "Web4 · an internet that can act"}
-        </p>
+      {/* HERO · a globe of connected agents */}
+      <section className="m-sec m-hero" data-morph="globe" data-place="center" data-y="-0.38" data-scale="1.05">
         <BlurText as="h1" className="n-display" text="The web, turned into actions" gradient="AI agents can run." delay={0.1} />
         <BlurIn as="p" className="n-lede" delay={0.55}>
           Nexa maps websites, tests every action live and serves them to agents. The foundation works today.
@@ -66,10 +63,9 @@ export function Landing() {
           <LiquidMetal href="/app" size="lg">
             Try Nexa <ArrowRight size={18} />
           </LiquidMetal>
-          <Link href="/app/business" className="c-btn big ghost lg-btn">
-            <GlassLayer tint={0.04} bevelDepth={22} />
-            <span className="lg-content">For businesses</span>
-          </Link>
+          <LiquidMetal href="/app/business" size="lg">
+            For businesses
+          </LiquidMetal>
         </BlurIn>
       </section>
 
@@ -93,13 +89,21 @@ export function Landing() {
         </div>
         <div className="m-helix" aria-live="polite">
           <div className="m-helix-side">
-            <Metric value={stats ? stats.siteCount.toLocaleString() : "–"} label="websites usable right now" />
-            <Metric value={stats ? stats.actionCount.toLocaleString() : "–"} label="tested actions on them" />
+            <Float side={-1} depth={1}>
+              <Metric value={stats ? stats.siteCount.toLocaleString() : "–"} label="websites usable right now" />
+            </Float>
+            <Float side={-1} depth={0.55}>
+              <Metric value={stats ? stats.actionCount.toLocaleString() : "–"} label="tested actions on them" />
+            </Float>
           </div>
           <div className="m-helix-gap" aria-hidden />
           <div className="m-helix-side">
-            <Metric value={stats ? `${fmtX(stats.savings.timesCheaper)}×` : "–"} label="cheaper than the average frontier AI model" accent />
-            <Metric value={stats ? `${fmtX(stats.savings.timesFaster)}×` : "–"} label="faster per task" />
+            <Float side={1} depth={0.7}>
+              <Metric value={stats ? `${fmtX(stats.savings.timesCheaper)}×` : "–"} label="cheaper than the average frontier AI model" accent />
+            </Float>
+            <Float side={1} depth={1.15}>
+              <Metric value={stats ? `${fmtX(stats.savings.timesFaster)}×` : "–"} label="faster per task" />
+            </Float>
           </div>
         </div>
         {error && !stats ? <p className="c-note bad">Live numbers are unavailable right now.</p> : null}
@@ -122,7 +126,7 @@ export function Landing() {
           <p className="n-sub">
             Measured on live tasks against leading frontier models doing the same work alone. Running a tested action spends no model tokens.
           </p>
-          <div className="m-panel">{stats ? <SavingsCharts stats={stats} /> : !error ? <p className="c-muted">Loading…</p> : null}</div>
+          <div className="m-panel chrome-rim">{stats ? <SavingsCharts stats={stats} /> : !error ? <p className="c-muted">Loading…</p> : null}</div>
           {stats ? (
             <p className="n-footnote">
               Average frontier model: {fmtUsd(stats.savings.avgFrontierCostUsd)} per task. Nexa: {fmtUsd(stats.executions.avgCostUsd)}. That&rsquo;s{" "}
@@ -186,8 +190,8 @@ export function Landing() {
         <p className="m-bridge m-bridge-center">Back to where it started.</p>
       </section>
 
-      {/* CLOSING · the ring again */}
-      <section className="m-sec m-center m-closing" data-morph="ring" data-place="center">
+      {/* CLOSING · back to the globe */}
+      <section className="m-sec m-center m-closing" data-morph="globe" data-place="center">
         <div className="m-copy m-copy-center">
           <Head kicker="Start now" h2="Build an internet that can act." />
           <p className="n-sub">Start with the tested web today. Get a key and run your first action.</p>
@@ -195,10 +199,9 @@ export function Landing() {
             <LiquidMetal href="/app/business#connect" size="lg">
               Get an API key <ArrowRight size={18} />
             </LiquidMetal>
-            <Link href="/app/docs" className="c-btn big ghost lg-btn">
-              <GlassLayer tint={0.04} bevelDepth={22} />
-              <span className="lg-content">Read the docs</span>
-            </Link>
+            <LiquidMetal href="/app/docs" size="lg">
+              Read the docs
+            </LiquidMetal>
           </div>
         </div>
       </section>
@@ -236,10 +239,30 @@ function Items({ items }: { items: { title: string; text: string; href?: string 
   );
 }
 
+/**
+ * A card that floats in 3D beside the helix: angled towards the centre, drifting past at its own
+ * depth as you scroll (nearer cards move faster), then turning flat as it settles.
+ */
+function Float({ side, depth, children }: { side: -1 | 1; depth: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const p = useSpring(scrollYProgress, { stiffness: 60, damping: 22, mass: 0.6 });
+  const y = useTransform(p, [0, 1], [160 * depth, -160 * depth]);
+  const rotateY = useTransform(p, [0, 0.5, 1], [side * -38, side * -22, side * -6]);
+  const rotateX = useTransform(p, [0, 0.5, 1], [14, 4, -10]);
+  const rotateZ = useTransform(p, [0, 1], [side * -4, side * 3]);
+  const z = useTransform(p, [0, 0.5, 1], [-120 * depth, 40 * depth, -60 * depth]);
+  const opacity = useTransform(p, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+  return (
+    <motion.div ref={ref} className="m-float" style={{ y, rotateY, rotateX, rotateZ, z, opacity }}>
+      {children}
+    </motion.div>
+  );
+}
+
 function Metric({ value, label, accent }: { value: string; label: string; accent?: boolean }) {
   return (
-    <div className={`n-metric m-metric lg-box ${accent ? "accent" : ""}`}>
-      <GlassLayer radius={18} tint={accent ? 0.06 : 0.03} bevelDepth={24} scale={80} />
+    <div className={`n-metric m-metric chrome-rim ${accent ? "accent" : ""}`}>
       <span className="n-metric-value">{value}</span>
       <span className="n-metric-label">{label}</span>
     </div>

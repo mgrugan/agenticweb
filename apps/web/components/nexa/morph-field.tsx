@@ -13,7 +13,7 @@ import * as THREE from "three";
  * funnel (compute narrowing), galaxy (an orbiting ecosystem), wave (a horizon), blackhole (pull).
  */
 
-export type MorphShape = "ring" | "scatter" | "helix" | "funnel" | "galaxy" | "wave" | "blackhole";
+export type MorphShape = "globe" | "ring" | "scatter" | "helix" | "funnel" | "galaxy" | "wave" | "blackhole";
 
 type Shape = { pts: Float32Array; spin: number; tilt: number; wave?: boolean };
 
@@ -39,9 +39,58 @@ function build(name: MorphShape, n: number): Shape {
     p[i * 3 + 1] = y;
     p[i * 3 + 2] = z;
   };
+  // Globe of agents: nodes spread over a sphere, each linked to its nearest neighbours by arcs.
+  const G = 2.05;
+  const nodes: [number, number, number][] = [];
+  const edges: [number, number][] = [];
+  if (name === "globe") {
+    const M = 72;
+    for (let k = 0; k < M; k++) {
+      const y = 1 - (2 * (k + 0.5)) / M;
+      const r = Math.sqrt(1 - y * y);
+      const th = k * 2.39996 + (rand() - 0.5) * 0.5;
+      nodes.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+    }
+    for (let a = 0; a < M; a++) {
+      const near = nodes
+        .map((q, b) => [b, (q[0] - nodes[a]![0]) ** 2 + (q[1] - nodes[a]![1]) ** 2 + (q[2] - nodes[a]![2]) ** 2] as const)
+        .filter(([b]) => b !== a)
+        .sort((x, y) => x[1] - y[1])
+        .slice(0, 3);
+      for (const [b] of near) if (a < b) edges.push([a, b]);
+    }
+  }
   for (let i = 0; i < n; i++) {
     const r1 = rand();
     switch (name) {
+      case "globe": {
+        if (r1 < 0.4) {
+          // faint latitude / longitude grid
+          const th = rand() * Math.PI * 2;
+          if (i % 2) {
+            const lat = (Math.floor(rand() * 9) - 4) * (Math.PI / 10);
+            set(i, Math.cos(th) * Math.cos(lat) * G, Math.sin(lat) * G, Math.sin(th) * Math.cos(lat) * G);
+          } else {
+            const lon = Math.floor(rand() * 12) * (Math.PI / 12);
+            set(i, Math.cos(th) * Math.cos(lon) * G, Math.sin(th) * G, Math.cos(th) * Math.sin(lon) * G);
+          }
+        } else if (r1 < 0.55) {
+          // agents: bright knots at each node
+          const q = nodes[i % nodes.length]!;
+          const R = G * 1.02;
+          set(i, q[0] * R + gauss() * 0.028, q[1] * R + gauss() * 0.028, q[2] * R + gauss() * 0.028);
+        } else {
+          // connections: arcs lifted off the surface between neighbouring agents
+          const [a, b] = edges[i % edges.length]!;
+          const A = nodes[a]!, B = nodes[b]!;
+          const u = rand();
+          const x = A[0] + (B[0] - A[0]) * u, y = A[1] + (B[1] - A[1]) * u, z = A[2] + (B[2] - A[2]) * u;
+          const len = Math.hypot(x, y, z) || 1;
+          const R = G * (1.02 + 0.1 * Math.sin(Math.PI * u));
+          set(i, (x / len) * R + gauss() * 0.008, (y / len) * R + gauss() * 0.008, (z / len) * R + gauss() * 0.008);
+        }
+        break;
+      }
       case "ring": {
         // Many thin strands woven into a wavy ring, like a sound wave bent into a circle.
         const k = i % 28;
@@ -127,15 +176,15 @@ function build(name: MorphShape, n: number): Shape {
       }
     }
   }
-  const spins: Record<MorphShape, number> = { ring: 0.03, scatter: 0.05, helix: 0.35, funnel: 0.5, galaxy: 0.12, wave: 0, blackhole: 0.18 };
-  const tilts: Record<MorphShape, number> = { ring: 0, scatter: 0, helix: 0, funnel: 0, galaxy: 1.2, wave: 0, blackhole: 1.42 };
+  const spins: Record<MorphShape, number> = { globe: 0.07, ring: 0.02, scatter: 0.03, helix: 0.18, funnel: 0.25, galaxy: 0.06, wave: 0, blackhole: 0.09 };
+  const tilts: Record<MorphShape, number> = { globe: 0.38, ring: 0, scatter: 0, helix: 0, funnel: 0, galaxy: 1.2, wave: 0, blackhole: 1.42 };
   return { pts: p, spin: spins[name], tilt: tilts[name], wave: name === "wave" };
 }
 
-const SHAPES: MorphShape[] = ["ring", "scatter", "helix", "funnel", "galaxy", "wave", "blackhole"];
+const SHAPES: MorphShape[] = ["globe", "ring", "scatter", "helix", "funnel", "galaxy", "wave", "blackhole"];
 const PLACE: Record<string, number> = { center: 0, left: -1, right: 1 };
 
-type Sec = { shape: MorphShape; place: number; scale: number };
+type Sec = { shape: MorphShape; place: number; scale: number; y: number };
 
 const material = () =>
   new THREE.ShaderMaterial({
@@ -149,7 +198,7 @@ const material = () =>
       varying vec3 vCol; varying float vA;
       void main() {
         vec3 p = position;
-        p += 0.018 * vec3(sin(uTime * 1.3 + aSeed * 40.0), cos(uTime * 1.1 + aSeed * 31.0), sin(uTime * 0.9 + aSeed * 23.0));
+        p += 0.014 * vec3(sin(uTime * 0.6 + aSeed * 40.0), cos(uTime * 0.5 + aSeed * 31.0), sin(uTime * 0.45 + aSeed * 23.0));
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
         float s = mix(0.55, 1.45, fract(aSeed * 7.13));
@@ -171,7 +220,7 @@ const material = () =>
       }`,
   });
 
-function Field({ reduce }: { reduce: boolean }) {
+function Field({ reduce, fixed, dim = 1 }: { reduce: boolean; fixed?: Sec; dim?: number }) {
   const { viewport, camera, gl, size } = useThree();
   const mobile = size.width < 700;
   const N = mobile ? 9000 : 20000;
@@ -194,14 +243,16 @@ function Field({ reduce }: { reduce: boolean }) {
 
   useFrame((st, delta) => {
     // Re-read the sections when the page changes.
-    const found = Array.from(document.querySelectorAll<HTMLElement>("[data-morph]"));
-    if (found.length !== secs.current.els.length || found[0] !== secs.current.els[0]) {
+    const found = fixed ? [] : Array.from(document.querySelectorAll<HTMLElement>("[data-morph]"));
+    if (fixed) secs.current = { els: [document.body], data: [fixed] };
+    else if (found.length !== secs.current.els.length || found[0] !== secs.current.els[0]) {
       secs.current = {
         els: found,
         data: found.map((el) => ({
           shape: (SHAPES.includes(el.dataset.morph as MorphShape) ? el.dataset.morph : "ring") as MorphShape,
           place: PLACE[el.dataset.place ?? "center"] ?? 0,
           scale: Number(el.dataset.scale ?? 1) || 1,
+          y: Number(el.dataset.y ?? 0) || 0,
         })),
       };
     }
@@ -210,7 +261,7 @@ function Field({ reduce }: { reduce: boolean }) {
 
     // Where are we between section k and k+1? Hold each shape while its section is centred.
     const vc = window.innerHeight / 2;
-    const centers = els.map((el) => {
+    const centers = fixed ? [vc] : els.map((el) => {
       const r = el.getBoundingClientRect();
       return r.top + Math.min(r.height, window.innerHeight * 1.2) / 2;
     });
@@ -221,13 +272,13 @@ function Field({ reduce }: { reduce: boolean }) {
       for (let k = 0; k < centers.length - 1; k++) {
         if (vc >= centers[k]! && vc < centers[k + 1]!) {
           const t = (vc - centers[k]!) / (centers[k + 1]! - centers[k]!);
-          const h = Math.min(1, Math.max(0, (t - 0.2) / 0.6));
+          const h = Math.min(1, Math.max(0, (t - 0.1) / 0.8));
           target = k + h * h * (3 - 2 * h);
           break;
         }
       }
     const S = state.current;
-    const e = 1 - Math.pow(0.004, delta);
+    const e = 1 - Math.pow(0.3, delta); // slow, so each morph takes a second or two to settle
     S.pos += (target - S.pos) * e;
     const k = Math.min(data.length - 1, Math.floor(S.pos));
     const t = S.pos - k;
@@ -242,10 +293,11 @@ function Field({ reduce }: { reduce: boolean }) {
     // Placement and size, blended between the two sections.
     const vp = viewport.getCurrentViewport(camera, [0, 0, 0]);
     const placeX = (A.place + (B.place - A.place) * t) * (mobile ? 0 : vp.width * 0.24);
-    const scale = (A.scale + (B.scale - A.scale) * t) * Math.min(1, vp.width / 9.5) * (mobile ? 1.2 : 1);
+    const scale = (A.scale + (B.scale - A.scale) * t) * (mobile ? vp.width / 5.4 : Math.min(1, vp.width / 9.5));
     S.x = placeX;
     S.s = scale;
     group.current.position.x = S.x;
+    group.current.position.y = (A.y + (B.y - A.y) * t) * (vp.height / 2);
     group.current.scale.setScalar(S.s);
 
     // Write positions: each shape spins on its own axis, then particles travel between shapes
@@ -264,7 +316,7 @@ function Field({ reduce }: { reduce: boolean }) {
       // shape A
       let x = pa[j]!, y = pa[j + 1]!, z = pa[j + 2]!;
       let rx = x * ca - z * sna, rz = x * sna + z * ca;
-      if (sa.wave) y = -1.9 + 0.32 * Math.sin(x * 0.75 + z * 1.2 + time * 0.5) + 0.16 * Math.sin(x * 1.9 - z * 0.8 - time * 0.35);
+      if (sa.wave) y = -1.9 + 0.32 * Math.sin(x * 0.75 + z * 1.2 + time * 0.25) + 0.16 * Math.sin(x * 1.9 - z * 0.8 - time * 0.18);
       let ax = rx, ay = y * cta - rz * sta, az = y * sta + rz * cta;
       if (same || t <= 0.0001) {
         out[j] = ax;
@@ -278,10 +330,10 @@ function Field({ reduce }: { reduce: boolean }) {
       z = pb[j + 2]!;
       rx = x * cb - z * snb;
       rz = x * snb + z * cb;
-      if (sb.wave) y = -1.9 + 0.32 * Math.sin(x * 0.75 + z * 1.2 + time * 0.5) + 0.16 * Math.sin(x * 1.9 - z * 0.8 - time * 0.35);
+      if (sb.wave) y = -1.9 + 0.32 * Math.sin(x * 0.75 + z * 1.2 + time * 0.25) + 0.16 * Math.sin(x * 1.9 - z * 0.8 - time * 0.18);
       const bx = rx, by = y * ctb - rz * stb, bz = y * stb + rz * ctb;
-      const d = seeds[i]! * 0.35;
-      let u = Math.min(1, Math.max(0, (t - d) / 0.65));
+      const d = seeds[i]! * 0.4;
+      let u = Math.min(1, Math.max(0, (t - d) / 0.6));
       u = u * u * (3 - 2 * u);
       // A slight swirl mid-flight.
       const sw = Math.sin(u * Math.PI) * 0.35;
@@ -291,7 +343,7 @@ function Field({ reduce }: { reduce: boolean }) {
     }
     geom.attributes.position!.needsUpdate = true;
     // Fade in on first load.
-    mat.uniforms.uFade!.value = Math.min(1, (performance.now() - S.t0) / 1400) * (mobile ? 0.6 : 1);
+    mat.uniforms.uFade!.value = Math.min(1, (performance.now() - S.t0) / 1400) * (mobile ? 0.75 : 1) * dim;
   });
 
   return (
@@ -310,4 +362,26 @@ export function MorphField() {
       </Canvas>
     </div>
   );
+}
+
+/** A still frame of the agent network globe, used behind the chat. Renders once, then idles. */
+export function NetworkBackdrop() {
+  return (
+    <div className="m-field m-field-still" aria-hidden>
+      <Canvas frameloop="demand" dpr={[1, 2]} gl={{ alpha: true, antialias: false }} camera={{ position: [0, 0, 9], fov: 35 }}>
+        <Field reduce fixed={{ shape: "globe", place: 0, scale: 1.25, y: 0 }} dim={0.55} />
+        <Settle />
+      </Canvas>
+    </div>
+  );
+}
+
+/** With frameloop="demand", draw a few frames so the fade-in and positions settle, then stop. */
+function Settle() {
+  const { invalidate } = useThree();
+  const n = useRef(0);
+  useFrame(() => {
+    if (n.current++ < 120) invalidate();
+  });
+  return null;
 }
