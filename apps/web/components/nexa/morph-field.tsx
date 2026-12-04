@@ -9,7 +9,7 @@ import * as THREE from "three";
  * section as you scroll. Sections opt in with `data-morph="<shape>"`, and can set where the shape
  * sits with `data-place="center|left|right"` and how big with `data-scale`.
  *
- * Shapes: ring (hero frame), scatter (disconnected services), helix (the tested foundation),
+ * Shapes: tesseract (agents connected), scatter (disconnected services), helix (a network strand: the tested foundation),
  * funnel (compute narrowing), galaxy (an orbiting ecosystem), wave (a horizon), blackhole (pull).
  */
 
@@ -55,6 +55,37 @@ function build(name: MorphShape, n: number): Shape {
     p4![i * 4 + 2] = z;
     p4![i * 4 + 3] = w;
   };
+  // Network strand nodes: [x, y, z, isBackbone]
+  const sNodes: [number, number, number, number][] = [];
+  const sEdges: [number, number][] = [];
+  if (name === "helix") {
+    const SP = 15;
+    const sr = mulberry(31);
+    for (let k = 0; k < SP; k++) {
+      const y = -3.4 + (6.8 * k) / (SP - 1);
+      const a = y * 1.1;
+      sNodes.push([Math.cos(a) * 0.55, y, Math.sin(a) * 0.55, 1]);
+    }
+    for (let k = 1; k < SP; k++) sEdges.push([k - 1, k]);
+    for (let k = 0; k < SP; k++) {
+      const [bx, by, bz] = sNodes[k]!;
+      const m = 1 + Math.floor(sr() * 2);
+      for (let j = 0; j < m; j++) {
+        const th = sr() * Math.PI * 2;
+        const r = 0.75 + sr() * 0.55;
+        sNodes.push([bx + Math.cos(th) * r, by + (sr() - 0.5) * 0.5, bz + Math.sin(th) * r, 0]);
+        const idx = sNodes.length - 1;
+        sEdges.push([k, idx]);
+        if (k + 1 < SP && sr() < 0.5) sEdges.push([idx, k + 1]);
+      }
+    }
+    // a few cross links between neighbouring satellites
+    for (let a = SP; a < sNodes.length; a++)
+      for (let b2 = a + 1; b2 < sNodes.length; b2++) {
+        const A = sNodes[a]!, B = sNodes[b2]!;
+        if ((A[0] - B[0]) ** 2 + (A[1] - B[1]) ** 2 + (A[2] - B[2]) ** 2 < 0.55 && sr() < 0.6) sEdges.push([a, b2]);
+      }
+  }
   for (let i = 0; i < n; i++) {
     const r1 = rand();
     switch (name) {
@@ -99,18 +130,20 @@ function build(name: MorphShape, n: number): Shape {
         break;
       }
       case "helix": {
-        const y = (rand() - 0.5) * 7.2;
-        const a = y * 1.35;
-        if (r1 < 0.16) {
-          // rungs between the strands
-          const step = Math.round(y * 3) / 3;
-          const aa = step * 1.35;
-          const u = rand() * 2 - 1;
-          set(i, Math.cos(aa) * 0.75 * u, step + gauss() * 0.02, Math.sin(aa) * 0.75 * u);
+        // Network strand: a winding backbone of agent nodes, each with satellites, all linked.
+        if (r1 < 0.15) {
+          const q = sNodes[i % sNodes.length]!;
+          const g = q[3] ? 0.045 : 0.03;
+          set(i, q[0] + gauss() * g, q[1] + gauss() * g, q[2] + gauss() * g);
+        } else if (r1 < 0.95) {
+          const [ea, eb] = sEdges[i % sEdges.length]!;
+          const A = sNodes[ea]!, B = sNodes[eb]!;
+          const u = rand();
+          const g = 0.011;
+          set(i, A[0] + (B[0] - A[0]) * u + gauss() * g, A[1] + (B[1] - A[1]) * u + gauss() * g, A[2] + (B[2] - A[2]) * u + gauss() * g);
         } else {
-          const off = i % 2 ? Math.PI : 0;
-          const j = 0.09 + Math.abs(gauss()) * 0.05;
-          set(i, Math.cos(a + off) * 0.78 + gauss() * j, y + gauss() * 0.03, Math.sin(a + off) * 0.78 + gauss() * j);
+          const q = sNodes[Math.floor(rand() * sNodes.length)]!;
+          set(i, q[0] + gauss() * 0.35, q[1] + gauss() * 0.35, q[2] + gauss() * 0.35);
         }
         break;
       }
@@ -305,7 +338,7 @@ function Field({ reduce, fixed, dim = 1 }: { reduce: boolean; fixed?: Sec; dim?:
       const zr = z * c2 - w * s2;
       w = z * s2 + w * c2;
       z = zr;
-      const f = 0.74 * (3 / (3 - w));
+      const f = 0.9 * (3 / (3 - w));
       dst[0] = x * f;
       dst[1] = y * f;
       dst[2] = z * f;
