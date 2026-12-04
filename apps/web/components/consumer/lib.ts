@@ -15,8 +15,21 @@ async function call<T>(method: "GET" | "POST", path: string, body?: unknown): Pr
   return data as T;
 }
 
+let allCache: { at: number; data: { items: ActionDTO[] } } | null = null;
+
 export const consumerApi = {
-  all: () => call<{ items: ActionDTO[] }>("GET", "/v1/actions?status=active&limit=200"),
+  /** Every active action (the API returns at most 200 per page). Cached briefly: categories and the directory share it. */
+  all: async (): Promise<{ items: ActionDTO[] }> => {
+    if (allCache && Date.now() - allCache.at < 60_000) return allCache.data;
+    const items: ActionDTO[] = [];
+    for (let offset = 0; offset < 10_000; offset += 200) {
+      const page = await call<{ items: ActionDTO[] }>("GET", `/v1/actions?status=active&limit=200&offset=${offset}`);
+      items.push(...page.items);
+      if (page.items.length < 200) break;
+    }
+    allCache = { at: Date.now(), data: { items } };
+    return allCache.data;
+  },
   search: (query: string) => call<{ items: ActionDTO[] }>("POST", "/v1/actions/search", { query }),
   get: (key: string) => call<ActionDTO>("GET", `/v1/actions/${encodeURIComponent(key)}`),
   run: (action: string, inputs: Record<string, unknown>) => call<ExecutionResultDTO>("POST", "/v1/executions", { action, inputs }),

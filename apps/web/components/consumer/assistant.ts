@@ -144,6 +144,10 @@ async function find(query: string, ctx: Ctx, run = false): Promise<Message> {
   } catch {
     return reply("I couldn't reach the action index just now. Please try again in a moment.");
   }
+  if (!items.length && !run && /^[\p{L} &]+$/u.test(q)) {
+    const asCategory = await category(q, ctx);
+    if ("actions" in asCategory && asCategory.actions?.length) return asCategory;
+  }
   if (!items.length) {
     return reply(`I couldn't find a tested action for "${q}" yet. The site agent adds new websites every day.`, {
       kind: "results",
@@ -165,6 +169,34 @@ async function find(query: string, ctx: Ctx, run = false): Promise<Message> {
   return reply(text, { kind: "results", actions: top });
 }
 
+/** Actions in one category (by key, or by its display name), one or two per site so many sites show. */
+async function category(arg: string, ctx: Ctx): Promise<Message> {
+  let items: ActionDTO[] = [];
+  try {
+    items = visibleActions((await consumerApi.all()).items);
+  } catch {
+    return reply("I couldn't load that category just now. Please try again in a moment.");
+  }
+  const want = arg.trim().toLowerCase();
+  const key = [...new Set(items.map((a) => a.category))].find((c) => c.toLowerCase() === want || categoryName(c).toLowerCase() === want);
+  if (!key) return categories();
+  const perSite = new Map<string, number>();
+  const picked = items.filter((a) => {
+    if (a.category !== key) return false;
+    const n = perSite.get(a.serviceSlug) ?? 0;
+    perSite.set(a.serviceSlug, n + 1);
+    return n < 2;
+  });
+  const total = items.filter((a) => a.category === key).length;
+  const top = picked.slice(0, 8).map(toRef);
+  const site = (s: string) => ctx.siteNames?.[s] ?? siteName(s);
+  return reply(`${categoryName(key)}: ${total} tested action${total === 1 ? "" : "s"} across ${perSite.size} site${perSite.size === 1 ? "" : "s"}. Here are some from ${[...new Set(top.map((a) => site(a.serviceSlug)))].slice(0, 3).join(", ")}${perSite.size > 3 ? " and more" : ""}. Pick one and I'll run it here.`, {
+    kind: "results",
+    actions: top,
+    chips: [{ label: "Other categories", send: "/categories" }],
+  });
+}
+
 async function categories(): Promise<Message> {
   try {
     const items = visibleActions((await consumerApi.all()).items);
@@ -172,7 +204,7 @@ async function categories(): Promise<Message> {
     for (const a of items) counts.set(a.category, (counts.get(a.category) ?? 0) + 1);
     const chips = [...counts.entries()]
       .sort((a, b) => b[1] - a[1])
-      .map(([c, n]) => ({ label: `${categoryName(c)} · ${n}`, send: `/find ${categoryName(c)}` }));
+      .map(([c, n]) => ({ label: `${categoryName(c)} · ${n}`, send: `/category ${c}` }));
     return reply("Pick a category to see what I can do there:", { kind: "results", chips });
   } catch {
     return reply("I couldn't load the categories just now. Please try again in a moment.");
@@ -235,7 +267,9 @@ export async function respond(input: string, ctx: Ctx): Promise<Message | "clear
         return find(arg, ctx, true);
       case "/categories":
       case "/browse":
-        return categories();
+        return arg ? category(arg, ctx) : categories();
+      case "/category":
+        return category(arg, ctx);
       case "/sites":
         return reply(
           ctx.siteCount != null
