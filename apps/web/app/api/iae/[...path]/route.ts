@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { deriveKey } from "@/lib/server/derive-key";
+import { proxyHeaders } from "@/lib/server/upstream";
 
 /**
  * Server-side proxy to the IAE API. The dashboard API key lives only in the
@@ -31,7 +32,7 @@ async function proxy(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
   }
   const target = `${API_URL}/${segments.join("/")}${req.nextUrl.search}`;
 
-  const headers: Record<string, string> = { accept: "application/json" };
+  const headers: Record<string, string> = { ...proxyHeaders(), accept: "application/json" };
   const apiKey = dashboardKey();
   if (apiKey) headers.authorization = `Bearer ${apiKey}`;
   const contentType = req.headers.get("content-type");

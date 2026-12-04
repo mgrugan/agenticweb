@@ -7,6 +7,8 @@ import swaggerUi from "@fastify/swagger-ui";
 import { jsonSchemaTransform, serializerCompiler, validatorCompiler } from "fastify-type-provider-zod";
 import { Queue } from "bullmq";
 import { Redis } from "ioredis";
+import { ApiError } from "./errors.js";
+import { abuseGuard, clientIpOf } from "./abuse.js";
 import { createRuntime, type Database } from "@iae/database";
 import { QUEUES } from "@iae/shared-types";
 import type { ApiConfig } from "./config.js";
@@ -55,7 +57,8 @@ export async function buildApp(opts: BuildOptions): Promise<{ app: FastifyInstan
   const app = Fastify({
     logger: opts.logger ?? { level: process.env.LOG_LEVEL ?? "info", redact: ["req.headers.authorization", "req.headers[\"x-api-key\"]"] },
     bodyLimit: 1_000_000,
-    trustProxy: true,
+    // Exactly one proxy (Render's edge) sits in front: req.ip is the address it saw, never a caller-supplied header.
+    trustProxy: (_address: string, hop: number) => hop === 0,
   });
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
@@ -66,6 +69,8 @@ export async function buildApp(opts: BuildOptions): Promise<{ app: FastifyInstan
     max: config.RATE_LIMIT_PER_MINUTE,
     timeWindow: "1 minute",
     keyGenerator: rateLimitKey,
+    redis,
+    skipOnError: true,
     errorResponseBuilder: (_req, c) => ({ statusCode: 429, error: { code: "RATE_LIMITED", message: `rate limit exceeded, retry in ${Math.ceil(c.ttl / 1000)}s` } }),
   });
   await app.register(swagger, {
@@ -82,10 +87,23 @@ export async function buildApp(opts: BuildOptions): Promise<{ app: FastifyInstan
 
   app.decorateRequest("auth", null);
   const auth = authHook(db);
+  const guard = abuseGuard(redis, {
+    perIpPerMinute: config.RATE_LIMIT_PER_IP_PER_MINUTE,
+    keyDaily: config.KEY_DAILY_LIMIT,
+    failuresBeforeLockout: config.AUTH_FAILURES_BEFORE_LOCKOUT,
+    lockoutMinutes: config.AUTH_LOCKOUT_MINUTES,
+  });
   app.addHook("onRequest", async (req, reply) => {
     const path = req.url.split("?")[0]!;
     if (PUBLIC_PATHS.has(path) || path.startsWith("/docs") || req.method === "OPTIONS") return;
-    await auth(req, reply);
+    await guard.before(req, reply);
+    try {
+      await auth(req, reply);
+    } catch (err) {
+      if (err instanceof ApiError && err.statusCode === 401) await guard.failed(req);
+      throw err;
+    }
+    await guard.authed(req, reply);
   });
 
   for (const routes of [registryRoutes, discoveryRoutes, executionRoutes, workflowRoutes, adminRoutes, systemRoutes, mcpRoutes]) {
@@ -101,13 +119,12 @@ export async function buildApp(opts: BuildOptions): Promise<{ app: FastifyInstan
 
 /**
  * Rate-limit bucket: a hash of the whole presented key when there is one, otherwise the client IP.
- * Behind Cloudflare the real client is `cf-connecting-ip` (Cloudflare overwrites it; the first X-Forwarded-For entry is
- * whatever the caller sent), so that wins over req.ip.
+ * The IP comes from clientIpOf: the signed header from this deployment's web server, else the address Render's edge saw
+ * (never cf-connecting-ip or X-Forwarded-For as sent by the caller, which anyone calling the API directly could forge).
  */
 export function rateLimitKey(req: { headers: Record<string, string | string[] | undefined>; ip: string }): string {
   const auth = req.headers.authorization ?? req.headers["x-api-key"];
   const key = Array.isArray(auth) ? auth[0] : auth;
   if (key) return `k:${createHash("sha256").update(key).digest("hex").slice(0, 32)}`;
-  const cf = req.headers["cf-connecting-ip"];
-  return `ip:${(Array.isArray(cf) ? cf[0] : cf)?.trim() || req.ip}`;
+  return `ip:${clientIpOf(req)}`;
 }

@@ -12,6 +12,13 @@ const EnvZ = z.object({
   EXECUTION_PROVIDER: z.enum(["deterministic", "anthropic", "none"]).default("deterministic"),
   EXECUTION_MODEL: z.string().optional(),
   RATE_LIMIT_PER_MINUTE: z.coerce.number().int().default(600),
+  /** All requests from one client IP, across every key it uses. */
+  RATE_LIMIT_PER_IP_PER_MINUTE: z.coerce.number().int().default(900),
+  /** Requests per key per UTC day (admin keys exempt). */
+  KEY_DAILY_LIMIT: z.coerce.number().int().default(20_000),
+  /** Bad or unknown keys from one IP before it is locked out for AUTH_LOCKOUT_MINUTES. */
+  AUTH_FAILURES_BEFORE_LOCKOUT: z.coerce.number().int().default(10),
+  AUTH_LOCKOUT_MINUTES: z.coerce.number().int().default(15),
   GLOBAL_DAILY_BUDGET_USD: z.coerce.number().default(25),
   ENABLE_DEMO_ENDPOINTS: z
     .string()

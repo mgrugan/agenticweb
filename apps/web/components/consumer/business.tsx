@@ -64,11 +64,11 @@ export function BusinessView({ apiUrl }: { apiUrl: string }) {
             </label>
             <label className="c-field">
               <span>
-                Work email <span className="c-muted">(optional)</span>
+                Work email <span className="c-muted">(one key per person)</span>
               </span>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={120} />
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={120} />
             </label>
-            <LiquidMetal type="submit" disabled={busy || company.trim().length < 2}>
+            <LiquidMetal type="submit" disabled={busy || company.trim().length < 2 || !email.includes("@")}>
               {busy ? "Creating…" : "Create API key"}
             </LiquidMetal>
             {error ? <p className="c-note bad">{error}</p> : null}
