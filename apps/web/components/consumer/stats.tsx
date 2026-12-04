@@ -72,29 +72,99 @@ export function LiveTally({ stats }: { stats: PublicStats | null }) {
   );
 }
 
-/** One horizontal bar chart for one measure (cost or time). Single axis, starts at zero. */
-function BarChart({ title, rows, value, format }: { title: string; rows: ComparisonRow[]; value: (r: ComparisonRow) => number; format: (v: number) => string }) {
-  const [hover, setHover] = useState<string | null>(null);
-  const max = Math.max(...rows.map(value));
-  const ticks = [0, 0.5, 1].map((f) => f * max);
+/** Each provider's own brand colour; Nexa keeps the site's blue → violet. */
+const BRAND: Record<string, string> = {
+  OpenAI: "#10a37f",
+  Anthropic: "#d97757",
+  Google: "#4285f4",
+  xAI: "#d4d4d8",
+  Mistral: "#fa520f",
+  DeepSeek: "#4d6bfe",
+};
+const k = (n: number) => (n >= 1000 ? `${(n / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 })}k` : String(n));
+
+/** The working behind one bar, shown on hover. */
+function Working({ r, stats, measure }: { r: ComparisonRow; stats: PublicStats; measure: "cost" | "time" }) {
+  const f = stats.frontier;
+  const ex = stats.executions;
+  if (r.kind === "engine") {
+    const avg = measure === "cost" ? fmtUsd(ex.avgCostUsd) : fmtSec(ex.avgSeconds);
+    return ex.source === "measured" ? (
+      <>
+        <span>Average of the last {ex.measured} verified tasks</span>
+        <span>No model tokens: the action is called directly</span>
+        <span className="c-tip-sum">= {avg} per task</span>
+      </>
+    ) : (
+      <>
+        <span>Standard compute charge per task</span>
+        <span>No model tokens: the action is called directly</span>
+        <span className="c-tip-sum">= {avg} per task</span>
+      </>
+    );
+  }
+  if (measure === "time")
+    return (
+      <>
+        <span>Read the page, reason, click: {f.stepsPerTask} steps</span>
+        <span>
+          {f.stepsPerTask} steps × {f.secondsPerStep} s per step
+        </span>
+        <span className="c-tip-sum">= {fmtSec(r.seconds)} per task</span>
+      </>
+    );
+  const tin = f.stepsPerTask * f.inputTokensPerStep;
+  const tout = f.stepsPerTask * f.outputTokensPerStep;
+  const p = r.price!;
+  const cin = (tin * p.input) / 1_000_000;
+  const cout = (tout * p.output) / 1_000_000;
   return (
-    <figure className="c-chart">
+    <>
+      <span>
+        {f.stepsPerTask} steps × ({k(f.inputTokensPerStep)} in + {k(f.outputTokensPerStep)} out) tokens
+      </span>
+      <span>
+        {k(tin)} × ${p.input}/M + {k(tout)} × ${p.output}/M
+      </span>
+      <span>
+        {fmtUsd(cin)} + {fmtUsd(cout)}
+      </span>
+      <span className="c-tip-sum">= {fmtUsd(r.costUsd)} per task</span>
+    </>
+  );
+}
+
+/** One horizontal bar chart for one measure (cost or time). Single axis, starts at zero. Bars grow in when first seen. */
+function BarChart({ title, stats, measure }: { title: string; stats: PublicStats; measure: "cost" | "time" }) {
+  const rows = stats.comparison;
+  const value = (r: ComparisonRow) => (measure === "cost" ? r.costUsd : r.seconds);
+  const format = measure === "cost" ? fmtUsd : fmtSec;
+  const [hover, setHover] = useState<string | null>(null);
+  const [seen, setSeen] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e?.isIntersecting && (setSeen(true), io.disconnect()), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const max = Math.max(...rows.map(value));
+  return (
+    <figure ref={ref} className={`c-chart ${seen ? "seen" : ""} ${hover ? "hovering" : ""}`}>
       <figcaption className="c-chart-title">{title}</figcaption>
       <div className="c-chart-plot" role="list">
-        <div className="c-chart-grid" aria-hidden>
-          {ticks.map((t, i) => (
-            <span key={i} style={{ left: `${(t / max) * 100}%` }} />
-          ))}
-        </div>
-        {rows.map((r) => {
+        {rows.map((r, i) => {
           const v = value(r);
           const pct = (v / max) * 100;
           const active = hover === r.id;
+          const color = r.kind === "engine" ? undefined : BRAND[r.provider] ?? "#ffffff";
           return (
             <div
               key={r.id}
               role="listitem"
-              className={`c-bar-row ${active ? "active" : ""}`}
+              className={`c-bar-row ${r.kind} ${active ? "active" : ""}`}
+              style={{ "--bar": color, "--i": i } as React.CSSProperties}
               onMouseEnter={() => setHover(r.id)}
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(r.id)}
@@ -103,41 +173,26 @@ function BarChart({ title, rows, value, format }: { title: string; rows: Compari
               aria-label={`${r.label} (${r.provider}): ${format(v)}`}
             >
               <span className="c-bar-label">
-                <span className={r.kind === "engine" ? "c-bar-name engine" : "c-bar-name"}>{r.label}</span>
+                <span className="c-bar-name">{r.label}</span>
                 {r.kind === "frontier" ? <span className="c-bar-provider">{r.provider}</span> : null}
               </span>
               <span className="c-bar-track">
-                <span className={`c-bar-fill ${r.kind}`} style={{ width: `max(3px, ${pct}%)` }} />
+                <span className={`c-bar-fill ${r.kind}`} style={{ width: seen ? `max(3px, ${pct}%)` : "0%" }} />
                 <span className="c-bar-value">{format(v)}</span>
               </span>
               {active ? (
                 <span className="c-tip" role="tooltip">
                   <b>
+                    <i aria-hidden />
                     {r.label}
                     {r.kind === "frontier" ? ` · ${r.provider}` : ""}
                   </b>
-                  <span>
-                    {format(v)} per task · {r.tokens ? `${Math.round(r.tokens / 1000)}k model tokens` : "no model tokens"}
-                  </span>
-                  {r.price ? (
-                    <span>
-                      ${r.price.input} in / ${r.price.output} out per million tokens
-                    </span>
-                  ) : (
-                    <span>measured on real tasks</span>
-                  )}
+                  <Working r={r} stats={stats} measure={measure} />
                 </span>
               ) : null}
             </div>
           );
         })}
-      </div>
-      <div className="c-chart-axis" aria-hidden>
-        {ticks.map((t, i) => (
-          <span key={i} style={{ left: `${(t / max) * 100}%` }}>
-            {format(t)}
-          </span>
-        ))}
       </div>
     </figure>
   );
@@ -150,7 +205,7 @@ function Legend() {
         <i className="engine" /> Nexa (measured)
       </span>
       <span>
-        <i className="frontier" /> Frontier AI model doing the task itself (estimated)
+        <i className="frontier" /> Frontier AI model doing the task itself (estimated, in each provider&rsquo;s colour)
       </span>
     </div>
   );
@@ -178,7 +233,6 @@ export function SavingsTiles({ stats }: { stats: PublicStats }) {
 
 /** Tiles + both charts. Used on the landing page and the documentation page. */
 export function SavingsCharts({ stats }: { stats: PublicStats }) {
-  const rows = stats.comparison;
   const s = stats.savings;
   return (
     <>
@@ -189,8 +243,8 @@ export function SavingsCharts({ stats }: { stats: PublicStats }) {
       </p>
       <Legend />
       <div className="c-charts">
-        <BarChart title="Cost per task" rows={rows} value={(r) => r.costUsd} format={fmtUsd} />
-        <BarChart title="Time per task" rows={rows} value={(r) => r.seconds} format={fmtSec} />
+        <BarChart title="Cost per task" stats={stats} measure="cost" />
+        <BarChart title="Time per task" stats={stats} measure="time" />
       </div>
     </>
   );
