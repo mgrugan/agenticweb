@@ -86,6 +86,15 @@ const BRAND: Record<string, string> = {
   Mistral: "#fa520f",
   DeepSeek: "#4d6bfe",
 };
+/** Provider logos (public/brand/models), shown inside the round badge on each bar. */
+const LOGO: Record<string, string> = {
+  OpenAI: "/brand/models/openai.webp",
+  Anthropic: "/brand/models/anthropic.webp",
+  Google: "/brand/models/google.webp",
+  xAI: "/brand/models/xai.webp",
+  Mistral: "/brand/models/mistral.webp",
+  DeepSeek: "/brand/models/deepseek.webp",
+};
 const k = (n: number) => (n >= 1000 ? `${(n / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 })}k` : String(n));
 
 /** The working behind one bar, shown on hover. */
@@ -230,8 +239,8 @@ function CompareChart({ stats }: { stats: PublicStats }) {
                 tabIndex={0}
                 aria-label={`${r.label} (${r.provider}): ${format(v)}, ${ratio}% of the average`}
               >
-                <span className="cc-badge" aria-hidden>
-                  {r.kind === "engine" ? "T" : r.provider.slice(0, 1)}
+                <span className={`cc-badge ${r.kind !== "engine" && LOGO[r.provider] ? "logo" : ""}`} aria-hidden>
+                  {r.kind === "engine" ? "T" : LOGO[r.provider] ? <img src={LOGO[r.provider]} alt="" width={24} height={24} loading="lazy" decoding="async" /> : r.provider.slice(0, 1)}
                 </span>
                 <span className="cc-name">
                   {r.label}
