@@ -1,0 +1,735 @@
+{
+  "slug": "dev-to-openapi-json",
+  "name": "Forem API V1",
+  "description": "Access Forem articles, users and other resources via API. For a real-world example of Forem in action, check out [DEV](https://www.dev.to). All endpoints can be accessed with the 'api-key' header and a accept header, but some of them are accessible publicly without authentication. Instances that enable delegated access additionally accept an `Authorization: Bearer` token issued by their configured delegation service on every endpoint that accepts an api-key. Dates and date times, unless otherwise specified, must be in the [RFC 3339](https://tools.ietf.org/html/rfc3339) format.",
+  "category": "web",
+  "homepage": "https://dev.to",
+  "apiBase": "https://dev.to",
+  "source": {
+    "kind": "site",
+    "url": "https://dev.to/openapi.json"
+  },
+  "robots": "16 rules apply",
+  "map": {
+    "origin": "https://dev.to",
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "title": "DEV Community",
+        "links": 378
+      },
+      {
+        "path": "/enter",
+        "status": 200,
+        "title": "Welcome! - DEV Community",
+        "links": 33
+      },
+      {
+        "path": "/challenges",
+        "status": 200,
+        "title": "DEV Online Hackathons and Writing Challenges - DEV Community",
+        "links": 117
+      }
+    ],
+    "forms": [
+      {
+        "page": "/",
+        "method": "GET",
+        "action": "https://dev.to/search",
+        "inputs": [
+          {
+            "name": "q",
+            "type": "text"
+          }
+        ],
+        "looksLikeSearch": true
+      },
+      {
+        "page": "/enter",
+        "method": "GET",
+        "action": "https://dev.to/search",
+        "inputs": [
+          {
+            "name": "q",
+            "type": "text"
+          }
+        ],
+        "looksLikeSearch": true
+      },
+      {
+        "page": "/enter",
+        "method": "POST",
+        "action": "https://dev.to/users/auth/apple?callback_url=https%3A%2F%2Fdev.to%2Fusers%2Fauth%2Fapple%2Fcallback&state=navbar_basic",
+        "inputs": [],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/enter",
+        "method": "POST",
+        "action": "https://dev.to/users/auth/facebook?callback_url=https%3A%2F%2Fdev.to%2Fusers%2Fauth%2Ffacebook%2Fcallback&state=navbar_basic",
+        "inputs": [],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/enter",
+        "method": "POST",
+        "action": "https://dev.to/users/auth/github?callback_url=https%3A%2F%2Fdev.to%2Fusers%2Fauth%2Fgithub%2Fcallback&state=navbar_basic",
+        "inputs": [],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/enter",
+        "method": "POST",
+        "action": "https://dev.to/users/auth/google_oauth2?callback_url=https%3A%2F%2Fdev.to%2Fusers%2Fauth%2Fgoogle_oauth2%2Fcallback&state=navbar_basic",
+        "inputs": [],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/enter",
+        "method": "POST",
+        "action": "https://dev.to/users/auth/mlh?state=navbar_basic",
+        "inputs": [],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/enter",
+        "method": "POST",
+        "action": "https://dev.to/users/auth/twitter?callback_url=https%3A%2F%2Fdev.to%2Fusers%2Fauth%2Ftwitter%2Fcallback&secure_image_url=true&state=navbar_basic",
+        "inputs": [],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/enter",
+        "method": "POST",
+        "action": "https://dev.to/users/sign_in",
+        "inputs": [
+          {
+            "name": "user[email]",
+            "type": "email"
+          },
+          {
+            "name": "user[password]",
+            "type": "password"
+          },
+          {
+            "name": "user[remember_me]",
+            "type": "checkbox"
+          }
+        ],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/challenges",
+        "method": "GET",
+        "action": "https://dev.to/search",
+        "inputs": [
+          {
+            "name": "q",
+            "type": "text"
+          }
+        ],
+        "looksLikeSearch": true
+      }
+    ],
+    "openSearch": [
+      "https://dev.to/open-search.xml"
+    ],
+    "apiSpecs": [
+      "https://dev.to/openapi.json",
+      "https://dev.to/openapi.yml"
+    ],
+    "llmsTxt": true,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "web.dev_to_openapi_json_articles.list",
+      "name": "Published articles",
+      "description": "This endpoint allows the client to retrieve a list of articles. \"Articles\" are all the posts that users create on DEV/Forem that typically show up in the feed. They can be a blog post, a discussion question, a help thread etc. but are referred to as articles within the code. By default it will return featured, published articles ordered by descending popularity. It supports pagination, each page w",
+      "method": "GET",
+      "path": "/api/articles",
+      "operationId": "getArticles",
+      "inputs": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Pagination page"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page size (the number of items to return per page). The default maximum value can be overridden by \"API_PER_PAGE_MAX\" environment variable."
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Using this parameter will retrieve articles that contain the requested tag. Articles\nwill be ordered by descending popularity.This parameter can be used in conjuction with `top`."
+        },
+        {
+          "name": "tags",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Using this parameter will retrieve articles with any of the comma-separated tags.\nArticles will be ordered by descending popularity."
+        },
+        {
+          "name": "tags_exclude",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Using this parameter will retrieve articles that do _not_ contain _any_\nof comma-separated tags. Articles will be ordered by descending popularity."
+        },
+        {
+          "name": "username",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Using this parameter will retrieve articles belonging\n            to a User or Organization ordered by descending publication date.\n            If `state=all` the number of items returned will be `1000` instead of the default `30`.\n            This parameter can be used in conjuction with `state`."
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Using this parameter will allow the client to check which articles are fresh or rising.\n            If `state=fresh` the server will return fresh articles.\n            If `state=rising` the server will return rising articles.\n            This param can be used in conjuction with `username`, only if ",
+          "enum": [
+            "fresh",
+            "rising",
+            "all"
+          ]
+        },
+        {
+          "name": "top",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Using this parameter will allow the client to return the most popular articles\nin the last `N` days (clamped to a maximum of `730` days).\n`top` indicates the number of days since publication of the articles returned.\nThis param can be used in conjuction with `tag`."
+        },
+        {
+          "name": "collection_id",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Adding this will allow the client to return the list of articles\nbelonging to the requested collection, ordered by ascending publication date."
+        }
+      ],
+      "testedWith": {
+        "per_page": 30
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 40,
+          "bytes": 83279
+        },
+        {
+          "status": 200,
+          "latencyMs": 20,
+          "bytes": 83279
+        },
+        {
+          "status": 200,
+          "latencyMs": 19,
+          "bytes": 83279
+        }
+      ],
+      "responseShape": "[{ai_disclosure_label:string,ai_disclosure_level:string,canonical_url:string,collection_id:object,comments_count:number,cover_image:string,created_at:string,crossposted_at:object,description:string,edited_at:object,id:number,language:string}]"
+    },
+    {
+      "key": "web.dev_to_openapi_json_articles.search",
+      "name": "Search for articles",
+      "description": "This endpoint allows the client to search for articles. ### Search Guidance: - **q**: The search query term. Matches against article titles, tags, and body content. - **top**: Restricts search results to articles published within the last `N` days. - **page** & **per_page**: Standard pagination support. Unauthenticated requests are limited to `page <= 1000` and a maximum pagination offset (`(page ",
+      "method": "GET",
+      "path": "/api/articles/search",
+      "operationId": "searchArticles",
+      "inputs": [
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The search query term. Matches against article titles, tags, and body content."
+        },
+        {
+          "name": "top",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Restricts search results to articles published within the last `N` days (clamped to a maximum of `730` days)."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Pagination page index."
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to return per page."
+        }
+      ],
+      "testedWith": {
+        "per_page": 5
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 64,
+          "bytes": 13946
+        },
+        {
+          "status": 200,
+          "latencyMs": 20,
+          "bytes": 13946
+        },
+        {
+          "status": 200,
+          "latencyMs": 16,
+          "bytes": 13946
+        }
+      ],
+      "responseShape": "[{ai_disclosure_label:string,ai_disclosure_level:string,canonical_url:string,collection_id:object,comments_count:number,cover_image:string,created_at:string,crossposted_at:object,description:string,edited_at:object,id:number,language:string}]"
+    },
+    {
+      "key": "web.dev_to_openapi_json_articles.get",
+      "name": "Published articles sorted by published date",
+      "description": "This endpoint allows the client to retrieve a list of articles ordered strictly by descending publication date. ### Usage Tips: - Bypasses all Forem/DEV feed personalization and popularity algorithms. - Ideal for building RSS feeds, chronological timelines, or \"latest posts\" widgets. - Supports standard `page` and `per_page` query parameters. Unauthenticated requests are limited to `page <= 1000` ",
+      "method": "GET",
+      "path": "/api/articles/latest",
+      "operationId": "getLatestArticles",
+      "inputs": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Pagination page"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page size (the number of items to return per page). The default maximum value can be overridden by \"API_PER_PAGE_MAX\" environment variable."
+        }
+      ],
+      "testedWith": {
+        "per_page": 30
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 1406,
+          "bytes": 63562
+        },
+        {
+          "status": 200,
+          "latencyMs": 20,
+          "bytes": 63562
+        },
+        {
+          "status": 200,
+          "latencyMs": 17,
+          "bytes": 63562
+        }
+      ],
+      "responseShape": "[{ai_disclosure_label:string,ai_disclosure_level:string,canonical_url:string,collection_id:object,comments_count:number,cover_image:object,created_at:string,crossposted_at:object,description:string,edited_at:object,id:number,language:string}]"
+    },
+    {
+      "key": "web.dev_to_openapi_json_events.list",
+      "name": "Retrieve events",
+      "description": "Retrieve a list of events on the platform. ### Query Parameters: - **type_of**: Filter events by their type (`live_stream`, `takeover`, `other`, `challenge`, `meetup`, `conference`). - **scope**: Set to `top_level` to exclude sub-events that belong to a parent event. - **members**: Set to `true` to expand `parent_events`, `sub_events`, and `schedule` metadata inline. - **parent_event_id**: Filter ",
+      "method": "GET",
+      "path": "/api/events",
+      "operationId": "getEvents",
+      "inputs": [
+        {
+          "name": "type_of",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter events by type.",
+          "enum": [
+            "live_stream",
+            "takeover",
+            "other",
+            "challenge",
+            "meetup",
+            "conference"
+          ]
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Set to `top_level` to return only root events.",
+          "enum": [
+            "top_level"
+          ]
+        },
+        {
+          "name": "members",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Set to `true` to expand `sub_events`, `parent_events`, and `schedule`."
+        },
+        {
+          "name": "parent_event_id",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Filter to sub-events belonging to the given parent event ID."
+        },
+        {
+          "name": "child_event_id",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Filter to parent events containing the given sub-event ID."
+        }
+      ],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 180,
+          "bytes": 323185
+        },
+        {
+          "status": 200,
+          "latencyMs": 129,
+          "bytes": 323185
+        },
+        {
+          "status": 200,
+          "latencyMs": 212,
+          "bytes": 323185
+        }
+      ],
+      "responseShape": "[{allow_articles:boolean,banner_image:{…},banner_image_url:string,bg_color_hex:string,broadcast_config:string,broadcast_ended_at:object,cached_tag_list:string,cover_image:{…},created_at:string,data:{…},delegate_to_page:boolean,description:string}]"
+    },
+    {
+      "key": "web.dev_to_openapi_json_instance.get",
+      "name": "Retrieve instance configuration details",
+      "description": "Retrieve configuration details for the current Forem instance. ### Instance Metadata: - Bypasses authentication. - Returns public Forem version, branding parameters, community guidelines references, and supported features configurations.",
+      "method": "GET",
+      "path": "/api/instance",
+      "operationId": "get_api_instance",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 142,
+          "bytes": 524
+        },
+        {
+          "status": 200,
+          "latencyMs": 17,
+          "bytes": 524
+        },
+        {
+          "status": 200,
+          "latencyMs": 17,
+          "bytes": 524
+        }
+      ],
+      "responseShape": "{context:object,cover_image_url:string,description:string,display_in_directory:boolean,domain:string,logo_image_url:string,name:string,tagline:string,version:string,visibility:string}"
+    },
+    {
+      "key": "web.dev_to_openapi_json_openapi.get",
+      "name": "OpenAPI description",
+      "description": "Retrieve the machine-readable OpenAPI contract for this Forem instance. Automated clients should use this document instead of inferring endpoint schemas from responses or errors.",
+      "method": "GET",
+      "path": "/api/v1/openapi.json",
+      "operationId": "getOpenAPIDescription",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 669,
+          "bytes": 349232
+        },
+        {
+          "status": 200,
+          "latencyMs": 21,
+          "bytes": 349232
+        },
+        {
+          "status": 200,
+          "latencyMs": 21,
+          "bytes": 349232
+        }
+      ],
+      "responseShape": "{components:{parameters:{…},schemas:{…},securitySchemes:{…}},info:{description:string,title:string,version:string},openapi:string,paths:{/api/admin/concepts:{…},/api/admin/concepts/{id}:{…},/api/admin/concepts/{id}/trigger_lookback:{…},/api/admin/request_redirects:{…},/api/admin/request_redirects/{id}:{…},/api/admin/users:{…},/api/admin/users/identities/bulk:{…},/api/admin/users/{id}:{…},/api/admi"
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "getAgentSessions",
+      "path": "/api/agent_sessions",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getAgentSessionById",
+      "path": "/api/agent_sessions/{id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getAgentSessionRawUrl",
+      "path": "/api/agent_sessions/{id}/raw_url",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_analytics_totals",
+      "path": "/api/analytics/totals",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_analytics_historical",
+      "path": "/api/analytics/historical",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_analytics_past_day",
+      "path": "/api/analytics/past_day",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_analytics_referrers",
+      "path": "/api/analytics/referrers",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_analytics_top_contributors",
+      "path": "/api/analytics/top_contributors",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_analytics_follower_engagement",
+      "path": "/api/analytics/follower_engagement",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_analytics_dashboard",
+      "path": "/api/analytics/dashboard",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_analytics_heatmap",
+      "path": "/api/analytics/heatmap",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getArticleById",
+      "path": "/api/articles/{id}",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "getArticleByPath",
+      "path": "/api/articles/{username}/{slug}",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "getUserArticles",
+      "path": "/api/articles/me",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getUserPublishedArticles",
+      "path": "/api/articles/me/published",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getUserUnpublishedArticles",
+      "path": "/api/articles/me/unpublished",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getUserAllArticles",
+      "path": "/api/articles/me/all",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_articles_semantic_search",
+      "path": "/api/articles/semantic_search",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getSegments",
+      "path": "/api/segments",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getSegment",
+      "path": "/api/segments/{id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getUsersInSegment",
+      "path": "/api/segments/{id}/users",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_badge_achievements",
+      "path": "/api/badge_achievements",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_badge_achievements_id",
+      "path": "/api/badge_achievements/{id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_badges",
+      "path": "/api/badges",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_badges_id",
+      "path": "/api/badges/{id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_billboard_campaigns",
+      "path": "/api/billboard_campaigns",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_billboard_campaigns_id",
+      "path": "/api/billboard_campaigns/{id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_billboards",
+      "path": "/api/billboards",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_billboards_id",
+      "path": "/api/billboards/{id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_concepts",
+      "path": "/api/concepts",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_concepts_id",
+      "path": "/api/concepts/{id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_concepts_id_articles",
+      "path": "/api/concepts/{id}/articles",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_admin_concepts",
+      "path": "/api/admin/concepts",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_admin_concepts_id",
+      "path": "/api/admin/concepts/{id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_concepts_search",
+      "path": "/api/concepts/search",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getEventById",
+      "path": "/api/events/{id}",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "getEventMemberships",
+      "path": "/api/events/{event_id}/memberships",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "getFollowedTags",
+      "path": "/api/follows/tags",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getFollowers",
+      "path": "/api/followers/users",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getOrganizationArticleAnalytics",
+      "path": "/api/organizations/{organization_id}/article_analytics",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getOrganizationArticleReactions",
+      "path": "/api/organizations/{organization_id}/article_reactions",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getOrganization",
+      "path": "/api/organizations/{username}",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "getOrgUsers",
+      "path": "/api/organizations/{organization_id_or_username}/users",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "getOrgListings",
+      "path": "/api/organizations/{organization_id_or_username}/listings",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "getOrgArticles",
+      "path": "/api/organizations/{organization_id_or_username}/articles",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "getOrganizationById",
+      "path": "/api/organizations/{id}",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "getProfileImage",
+      "path": "/api/profile_images/{username}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "getReadinglist",
+      "path": "/api/readinglist",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_recommended_articles_lists",
+      "path": "/api/recommended_articles_lists",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_api_recommended_articles_lists_id",
+      "path": "/api/recommended_articles_lists/{id}",
+      "reason": "requires authentication"
+    }
+  ],
+  "generatedAt": "2026-12-04T07:15:09.024Z",
+  "agentVersion": "0.1.0"
+}

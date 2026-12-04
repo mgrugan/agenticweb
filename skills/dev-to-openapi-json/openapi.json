@@ -1,0 +1,263 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Forem API V1",
+    "description": "Access Forem articles, users and other resources via API. For a real-world example of Forem in action, check out [DEV](https://www.dev.to). All endpoints can be accessed with the 'api-key' header and a accept header, but some of them are accessible publicly without authentication. Instances that enable delegated access additionally accept an `Authorization: Bearer` token issued by their configured delegation service on every endpoint that accepts an api-key. Dates and date times, unless otherwise specified, must be in the [RFC 3339](https://tools.ietf.org/html/rfc3339) format.",
+    "version": "2026-12-04",
+    "x-generated-by": "site-agent 0.1.0",
+    "x-skill": "dev-to-openapi-json"
+  },
+  "servers": [
+    {
+      "url": "https://dev.to"
+    }
+  ],
+  "paths": {
+    "/api/articles": {
+      "get": {
+        "operationId": "getArticles",
+        "summary": "Published articles",
+        "description": "This endpoint allows the client to retrieve a list of articles. \"Articles\" are all the posts that users create on DEV/Forem that typically show up in the feed. They can be a blog post, a discussion question, a help thread etc. but are referred to as articles within the code. By default it will return featured, published articles ordered by descending popularity. It supports pagination, each page w",
+        "tags": [
+          "articles"
+        ],
+        "x-action-key": "web.dev_to_openapi_json_articles.list",
+        "parameters": [
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Page size (the number of items to return per page). The default maximum value can be overridden by \"API_PER_PAGE_MAX\" environment variable.",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 30
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/articles/search": {
+      "get": {
+        "operationId": "searchArticles",
+        "summary": "Search for articles",
+        "description": "This endpoint allows the client to search for articles. ### Search Guidance: - **q**: The search query term. Matches against article titles, tags, and body content. - **top**: Restricts search results to articles published within the last `N` days. - **page** & **per_page**: Standard pagination support. Unauthenticated requests are limited to `page <= 1000` and a maximum pagination offset (`(page ",
+        "tags": [
+          "articles"
+        ],
+        "x-action-key": "web.dev_to_openapi_json_articles.search",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "The search query term. Matches against article titles, tags, and body content.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "top",
+            "in": "query",
+            "required": false,
+            "description": "Restricts search results to articles published within the last `N` days (clamped to a maximum of `730` days).",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Pagination page index.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "The number of items to return per page.",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 5
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/articles/latest": {
+      "get": {
+        "operationId": "getLatestArticles",
+        "summary": "Published articles sorted by published date",
+        "description": "This endpoint allows the client to retrieve a list of articles ordered strictly by descending publication date. ### Usage Tips: - Bypasses all Forem/DEV feed personalization and popularity algorithms. - Ideal for building RSS feeds, chronological timelines, or \"latest posts\" widgets. - Supports standard `page` and `per_page` query parameters. Unauthenticated requests are limited to `page <= 1000` ",
+        "tags": [
+          "articles"
+        ],
+        "x-action-key": "web.dev_to_openapi_json_articles.get",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Pagination page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Page size (the number of items to return per page). The default maximum value can be overridden by \"API_PER_PAGE_MAX\" environment variable.",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 30
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/events": {
+      "get": {
+        "operationId": "getEvents",
+        "summary": "Retrieve events",
+        "description": "Retrieve a list of events on the platform. ### Query Parameters: - **type_of**: Filter events by their type (`live_stream`, `takeover`, `other`, `challenge`, `meetup`, `conference`). - **scope**: Set to `top_level` to exclude sub-events that belong to a parent event. - **members**: Set to `true` to expand `parent_events`, `sub_events`, and `schedule` metadata inline. - **parent_event_id**: Filter ",
+        "tags": [
+          "events"
+        ],
+        "x-action-key": "web.dev_to_openapi_json_events.list",
+        "parameters": [
+          {
+            "name": "type_of",
+            "in": "query",
+            "required": false,
+            "description": "Filter events by type.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "live_stream",
+                "takeover",
+                "other",
+                "challenge",
+                "meetup",
+                "conference"
+              ]
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "description": "Set to `top_level` to return only root events.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "top_level"
+              ]
+            }
+          },
+          {
+            "name": "members",
+            "in": "query",
+            "required": false,
+            "description": "Set to `true` to expand `sub_events`, `parent_events`, and `schedule`.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "parent_event_id",
+            "in": "query",
+            "required": false,
+            "description": "Filter to sub-events belonging to the given parent event ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "child_event_id",
+            "in": "query",
+            "required": false,
+            "description": "Filter to parent events containing the given sub-event ID.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/instance": {
+      "get": {
+        "operationId": "get_api_instance",
+        "summary": "Retrieve instance configuration details",
+        "description": "Retrieve configuration details for the current Forem instance. ### Instance Metadata: - Bypasses authentication. - Returns public Forem version, branding parameters, community guidelines references, and supported features configurations.",
+        "tags": [
+          "instance"
+        ],
+        "x-action-key": "web.dev_to_openapi_json_instance.get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/openapi.json": {
+      "get": {
+        "operationId": "getOpenAPIDescription",
+        "summary": "OpenAPI description",
+        "description": "Retrieve the machine-readable OpenAPI contract for this Forem instance. Automated clients should use this document instead of inferring endpoint schemas from responses or errors.",
+        "tags": [
+          "openapi"
+        ],
+        "x-action-key": "web.dev_to_openapi_json_openapi.get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}
