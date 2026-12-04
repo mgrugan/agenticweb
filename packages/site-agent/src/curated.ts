@@ -1,6 +1,9 @@
 import type { ApiOp, ApiSpec } from "./spec.js";
 import { p } from "./curated-p.js";
 import { MORE_PUBLIC, MORE_FOOD, MORE_TRAVEL } from "./curated-more.js";
+import { FIN_COMPLIANCE } from "./curated-fin-compliance.js";
+import { MKT_WEB } from "./curated-mkt-web.js";
+import { MKT_INTEL } from "./curated-mkt-intel.js";
 
 /**
  * Hand-picked, genuinely useful websites. Each one is free, needs no account or key, and its robots.txt
@@ -208,10 +211,47 @@ const BASE: CuratedSite[] = [
 ];
 
 /** Found by research agents, then robots-checked and live-tested by the site agent like every other site. */
-const DROP = new Set(["jolpica-f1", "world-universities", "open-notify-iss", "launch-library-rockets"]);
+const DROP = new Set([
+  "jolpica-f1",
+  "world-universities",
+  "open-notify-iss",
+  "launch-library-rockets",
+  // SEC's fair-access policy asks automated clients to put contact details in the User-Agent. This agent sends a
+  // generic one by design, so EDGAR stays out until the operator chooses to supply a contact address.
+  "sec-edgar-company-data",
+  "sec-edgar-full-text-search",
+]);
+
+/**
+ * Finance and marketing workflow sources (company registers, compliance checks, rates, SEO and email tools,
+ * market and competitor signals). Several researchers covered overlapping ground, so when two entries from
+ * different lists use the same host, the one with more actions is kept.
+ */
+const WORKFLOW_LISTS: CuratedSite[][] = [FIN_COMPLIANCE, MKT_WEB, MKT_INTEL];
+const WORKFLOW: CuratedSite[] = (() => {
+  const best = new Map<string, { site: CuratedSite; list: number }>();
+  const out: CuratedSite[] = [];
+  WORKFLOW_LISTS.forEach((list, li) => {
+    for (const site of list) {
+      const host = new URL(site.baseUrl).hostname;
+      const prev = best.get(host);
+      if (prev && prev.list !== li) {
+        if (site.ops.length > prev.site.ops.length) {
+          out[out.indexOf(prev.site)] = site;
+          best.set(host, { site, list: li });
+        }
+        continue;
+      }
+      if (!prev) best.set(host, { site, list: li });
+      out.push(site);
+    }
+  });
+  return out;
+})();
+
 export const CURATED: CuratedSite[] = (() => {
   const seen = new Set<string>();
-  return [...BASE, ...MORE_TRAVEL, ...MORE_FOOD, ...MORE_PUBLIC].filter((s) => !DROP.has(s.slug) && !seen.has(s.slug) && (seen.add(s.slug), true));
+  return [...BASE, ...MORE_TRAVEL, ...MORE_FOOD, ...MORE_PUBLIC, ...WORKFLOW].filter((s) => !DROP.has(s.slug) && !seen.has(s.slug) && (seen.add(s.slug), true));
 })();
 
 export function curatedSpec(site: CuratedSite): ApiSpec {

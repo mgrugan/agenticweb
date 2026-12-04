@@ -199,14 +199,22 @@ async function main() {
     // Re-learn and re-test the hand-picked useful sites (packages/site-agent/src/curated.ts).
     const index = readIndex(outDir);
     const only = flag("match");
-    const sites = only ? CURATED.filter((s) => s.slug.includes(only)) : CURATED;
-    for (const [i, site] of sites.entries()) {
+    // --new: only sites that are not in the library yet (used after adding entries).
+    const have = new Set(index.map((e) => e.slug));
+    const sites = (only ? CURATED.filter((s) => s.slug.includes(only)) : CURATED).filter((s) => !args.includes("--new") || !have.has(s.slug));
+    let done = 0;
+    // Different sites are different hosts, so a few can be tested side by side (each host is still paced on its own).
+    await mapLimit(sites, Number(flag("concurrency", "6")), async (site) => {
       const o = await learnSite({ slug: site.slug, specUrl: site.homepage, prebuilt: curatedSpec(site), categories: [], category: site.category, homepage: site.homepage, source: "curated" }, outDir).catch(
         (e: Error): Outcome => ({ status: "skipped", slug: site.slug, reason: `agent error: ${e.message.slice(0, 100)}` }),
       );
-      log(o, i, sites.length);
-      if (o.status === "learned") index.push(o.entry);
-    }
+      log(o, done++, sites.length);
+      if (o.status === "learned") {
+        const at = index.findIndex((e) => e.slug === o.entry.slug);
+        if (at >= 0) index[at] = o.entry;
+        else index.push(o.entry);
+      }
+    });
     writeIndex(outDir, index);
     return;
   }
