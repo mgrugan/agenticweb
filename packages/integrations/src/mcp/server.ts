@@ -11,6 +11,8 @@ import { z } from "zod";
 
 export interface McpBackend {
   listActions(): Promise<ActionDTO[]>;
+  /** Ranked search over the library. Falls back to filtering listActions() when absent. */
+  searchActions?(query: string, limit: number): Promise<ActionDTO[]>;
   execute(actionKey: string, inputs: Record<string, unknown>, environment: "sandbox" | "production"): Promise<ExecutionResultDTO>;
 }
 
@@ -84,5 +86,53 @@ export async function createActionMcpServer(backend: McpBackend, opts: McpServer
       },
     );
   }
+
+  // Two library-wide tools, so an agent can find and run any action without loading every tool up front.
+  const byKey = new Map(actions.map((a) => [a.key, a]));
+  const envFor = (a: ActionDTO) => (opts.environmentFor ? opts.environmentFor(a) : a.sideEffect === "read" ? "production" : "sandbox");
+  server.registerTool(
+    "find_actions",
+    {
+      title: "Find actions",
+      description: "Search every tested action on the web by what you want to do (e.g. 'weather forecast', 'train times', 'define a word'). Returns action keys with their inputs; run one with run_action.",
+      inputSchema: { query: z.string().describe("What you want to do, in plain words"), limit: z.number().int().min(1).max(25).optional() },
+    },
+    async ({ query, limit }: { query: string; limit?: number }) => {
+      const n = limit ?? 10;
+      const words = query.toLowerCase().split(/\W+/).filter((w) => w.length > 2);
+      const ranked = backend.searchActions ? (await backend.searchActions(query, n).catch(() => [])).filter(isExposable) : [];
+      const found = ranked.length
+        ? ranked
+        : actions
+            .map((a) => ({ a, score: words.filter((w) => `${a.key} ${a.name} ${a.description}`.toLowerCase().includes(w)).length }))
+            .filter((x) => x.score > 0)
+            .sort((x, y) => y.score - x.score)
+            .slice(0, n)
+            .map((x) => x.a);
+      const out = found.map((a) => ({ key: a.key, tool: toolNameFor(a.key), name: a.name, description: a.description.slice(0, 300), inputs: a.inputSchema }));
+      return { content: [{ type: "text" as const, text: out.length ? JSON.stringify(out, null, 2) : "No matching actions. Try other words." }] };
+    },
+  );
+  server.registerTool(
+    "run_action",
+    {
+      title: "Run an action",
+      description: "Run any action by its key (from find_actions) with its inputs. Returns the verified result and a receipt.",
+      inputSchema: { key: z.string().describe("Action key, e.g. travel.met_norway_weather_forecast.get"), inputs: z.record(z.unknown()).optional() },
+    },
+    async ({ key, inputs }: { key: string; inputs?: Record<string, unknown> }) => {
+      const action = byKey.get(key) ?? (backend.searchActions ? (await backend.searchActions(key, 5)).find((a) => a.key === key && isExposable(a)) : undefined);
+      if (!action) return { isError: true, content: [{ type: "text" as const, text: `unknown action "${key}". Use find_actions to look it up.` }] };
+      try {
+        const res = await backend.execute(action.key, inputs ?? {}, envFor(action));
+        return {
+          isError: res.execution.status !== "VERIFIED_SUCCESS",
+          content: [{ type: "text" as const, text: JSON.stringify({ status: res.execution.status, output: res.output, receipt: res.receipt }, null, 2) }],
+        };
+      } catch (err) {
+        return { isError: true, content: [{ type: "text" as const, text: `execution failed: ${(err as Error).message}` }] };
+      }
+    },
+  );
   return server;
 }

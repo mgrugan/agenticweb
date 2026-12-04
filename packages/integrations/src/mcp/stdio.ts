@@ -11,7 +11,15 @@ async function main() {
   if (!apiKey) throw new Error("IAE_API_KEY is required");
   const client = new IAEClient({ baseUrl: process.env.IAE_API_URL ?? "http://localhost:4000", apiKey });
   const server = await createActionMcpServer({
-    listActions: async () => (await client.listActions({ status: "active", limit: 200 })).items,
+    listActions: async () => {
+      const all = [];
+      for (let offset = 0; offset < 5000; offset += 200) {
+        const page = (await client.listActions({ status: "active", limit: 200, offset })).items;
+        all.push(...page);
+        if (page.length < 200) break;
+      }
+      return all;
+    },
     execute: (action, inputs, environment) => client.execute({ action, inputs, constraints: { environment } }),
   });
   await server.connect(new StdioServerTransport());

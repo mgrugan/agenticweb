@@ -20,7 +20,17 @@ export async function mcpRoutes(app: FastifyInstance, ctx: AppContext) {
     const caller = { orgId: auth.orgId, agentId: auth.agentId, actor: auth.actor, scopes: auth.scopes };
     const server = await createActionMcpServer(
       {
-        listActions: async () => (await searchActions(db, auth.orgId, { query: "", status: "active", limit: 200, offset: 0 })).items,
+        // Every active action (paged; the search endpoint returns at most 200 per page).
+        listActions: async () => {
+          const all = [];
+          for (let offset = 0; offset < 5000; offset += 200) {
+            const page = (await searchActions(db, auth.orgId, { query: "", status: "active", limit: 200, offset })).items;
+            all.push(...page);
+            if (page.length < 200) break;
+          }
+          return all;
+        },
+        searchActions: async (query, limit) => (await searchActions(db, auth.orgId, { query, status: "active", limit, offset: 0 })).items,
         execute: async (action, inputs, environment) => {
           requireScope(req, "actions:execute");
           return runtime.executionService.execute(caller, ExecutionRequestZ.parse({ action, inputs, constraints: { environment } }));
