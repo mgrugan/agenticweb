@@ -34,13 +34,13 @@ export function Landing() {
         </BlurIn>
         <BlurIn className="n-cta" delay={0.75}>
           <Link href="/app" className="c-btn primary big lg-btn">
-            <GlassLayer tint={0.26} />
+            <GlassLayer tint={0.1} bevelDepth={22} body="rgb(30 24 80 / 0.35)" />
             <span className="lg-content">
               Try Nexa <ArrowRight size={18} />
             </span>
           </Link>
           <Link href="/app/business" className="c-btn big ghost lg-btn">
-            <GlassLayer tint={0.1} />
+            <GlassLayer tint={0.04} bevelDepth={22} />
             <span className="lg-content">For businesses</span>
           </Link>
         </BlurIn>
@@ -257,7 +257,7 @@ export function Landing() {
 function Metric({ value, label, accent }: { value: string; label: string; accent?: boolean }) {
   return (
     <div className={`n-metric lg-box ${accent ? "accent" : ""}`}>
-      <GlassLayer radius={14} tint={accent ? 0.14 : 0.08} bevelDepth={12} scale={30} />
+      <GlassLayer radius={20} tint={accent ? 0.08 : 0.04} bevelDepth={28} scale={90} />
       <span className="n-metric-value">{value}</span>
       <span className="n-metric-label">{label}</span>
     </div>

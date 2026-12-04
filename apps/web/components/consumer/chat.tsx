@@ -244,7 +244,7 @@ export function ChatApp() {
               void send(draft);
             }}
           >
-            <GlassLayer radius={26} tint={0.1} bevelDepth={22} scale={36} />
+            <GlassLayer radius={28} tint={0.05} bevelDepth={30} scale={90} />
             {slash.length || menu ? (
               <ul className="chat-cmds" role="listbox" aria-label="Commands">
                 {(slash.length ? slash : COMMANDS).map((c) => (
@@ -292,7 +292,7 @@ export function ChatApp() {
               </button>
               <span className="chat-meta chat-hint">/ for commands · tested websites only</span>
               <button className="chat-send lg-btn" aria-label="Send" disabled={!draft.trim() || thinking}>
-                <GlassLayer tint={0.3} bevelDepth={10} scale={24} />
+                <GlassLayer tint={0.12} bevelDepth={14} scale={50} body="rgb(40 30 110 / 0.4)" />
                 <ArrowUp size={18} className="lg-content" />
               </button>
             </div>
@@ -302,7 +302,7 @@ export function ChatApp() {
             <div className="chat-cards">
               {STARTERS.map(({ icon: Icon, title, sub, send: s }) => (
                 <button key={title} className="chat-card lg-box" onClick={() => void send(s)}>
-                  <GlassLayer radius={20} tint={0.09} bevelDepth={16} scale={32} />
+                  <GlassLayer radius={22} tint={0.05} bevelDepth={26} scale={90} />
                   <Icon size={20} aria-hidden />
                   <b>{title}</b>
                   <span>{sub}</span>

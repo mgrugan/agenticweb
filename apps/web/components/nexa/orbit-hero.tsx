@@ -52,7 +52,7 @@ export function OrbitHero() {
       `}</style>
 
       {/* Centre: the dotted globe */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 aspect-square pointer-events-none w-75 md:w-145 z-10">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[30%] aspect-square pointer-events-none w-75 md:w-145 z-10">
         <Globe dots={2200} speed={0.35} size={0.03} theme="dark" scrollSpin={1} />
       </div>
 
@@ -63,7 +63,7 @@ export function OrbitHero() {
         const counterAnim = isCW ? "counter-cw" : "counter-ccw";
         const allIcons = [...orbit.icons, ...orbit.icons.map((ic) => ({ ...ic, angle: ic.angle + 180 }))];
         return (
-          <div key={index} className={`nexa-ring absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full ${orbit.size}`}>
+          <div key={index} className={`nexa-ring absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[30%] rounded-full ${orbit.size}`}>
             {allIcons.map((ic, i) => {
               const Icon = ic.icon;
               return (
