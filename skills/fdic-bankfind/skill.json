@@ -1,0 +1,350 @@
+{
+  "slug": "fdic-bankfind",
+  "name": "FDIC BankFind",
+  "description": "Official US bank data from the FDIC: find any insured bank, see its balance sheet history, branches, and the list of failed banks.",
+  "category": "finance",
+  "homepage": "https://api.fdic.gov/banks/docs/",
+  "apiBase": "https://api.fdic.gov",
+  "source": {
+    "kind": "curated",
+    "url": "https://api.fdic.gov/banks/docs/"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://api.fdic.gov",
+    "pages": [
+      {
+        "path": "/banks/docs/",
+        "status": 200,
+        "title": "FDIC: BankFind Suite - API Documentation",
+        "links": 19
+      },
+      {
+        "path": "/banks/docs/institution_properties.yaml",
+        "status": 200,
+        "title": "",
+        "links": 0
+      },
+      {
+        "path": "/banks/docs/location_properties.yaml",
+        "status": 200,
+        "title": "",
+        "links": 0
+      }
+    ],
+    "forms": [],
+    "openSearch": [],
+    "apiSpecs": [
+      "https://api.fdic.gov/banks/docs/swagger.yaml"
+    ],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "finance.fdic_bankfind_banks.search",
+      "name": "Find FDIC-insured banks by name",
+      "description": "Find FDIC-insured banks by name",
+      "method": "GET",
+      "path": "/banks/institutions",
+      "operationId": "searchBanks",
+      "inputs": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Search text in the form NAME:<bank name>"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated fields to return"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum number of banks"
+        }
+      ],
+      "testedWith": {
+        "search": "NAME:JPMorgan",
+        "fields": "NAME,CERT,CITY,STALP,ASSET,ACTIVE",
+        "limit": 5
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 159,
+          "bytes": 1074
+        },
+        {
+          "status": 200,
+          "latencyMs": 157,
+          "bytes": 1074
+        },
+        {
+          "status": 200,
+          "latencyMs": 168,
+          "bytes": 1074
+        }
+      ],
+      "responseShape": "{data:[{…}],meta:{index:{…},parameters:{…},total:number},totals:{count:number}}"
+    },
+    {
+      "key": "finance.fdic_bankfind_banks.list",
+      "name": "Get one bank by its FDIC certificate number",
+      "description": "Get one bank by its FDIC certificate number",
+      "method": "GET",
+      "path": "/banks/institutions",
+      "operationId": "getBankByCert",
+      "inputs": [
+        {
+          "name": "filters",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Filter in the form CERT:<number>, e.g. CERT:628 (JPMorgan Chase Bank)"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated fields to return"
+        }
+      ],
+      "testedWith": {
+        "filters": "CERT:628",
+        "fields": "NAME,CERT,CITY,STALP,ASSET,DEP,ESTYMD,REGAGNT,WEBADDR"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 81,
+          "bytes": 472
+        },
+        {
+          "status": 200,
+          "latencyMs": 75,
+          "bytes": 472
+        },
+        {
+          "status": 200,
+          "latencyMs": 78,
+          "bytes": 472
+        }
+      ],
+      "responseShape": "{data:[{…}],meta:{index:{…},parameters:{…},total:number},totals:{count:number}}"
+    },
+    {
+      "key": "finance.fdic_bankfind_banks2.list",
+      "name": "Most recent US bank failures",
+      "description": "Most recent US bank failures",
+      "method": "GET",
+      "path": "/banks/failures",
+      "operationId": "bankFailures",
+      "inputs": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated fields to return"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "DESC (newest first) or ASC"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum number of failures"
+        }
+      ],
+      "testedWith": {
+        "fields": "NAME,FAILDATE,CITYST,COST,RESTYPE",
+        "sort_by": "FAILDATE",
+        "sort_order": "DESC",
+        "limit": 5
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 78,
+          "bytes": 958
+        },
+        {
+          "status": 200,
+          "latencyMs": 76,
+          "bytes": 958
+        },
+        {
+          "status": 200,
+          "latencyMs": 115,
+          "bytes": 958
+        }
+      ],
+      "responseShape": "{data:[{…}],meta:{index:{…},parameters:{…},total:number},totals:{count:number}}"
+    },
+    {
+      "key": "finance.fdic_bankfind_banks3.list",
+      "name": "Quarterly financials (assets, deposits, net income) for a bank",
+      "description": "Quarterly financials (assets, deposits, net income) for a bank",
+      "method": "GET",
+      "path": "/banks/financials",
+      "operationId": "bankFinancials",
+      "inputs": [
+        {
+          "name": "filters",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Filter in the form CERT:<number>"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated fields; amounts are in thousands of dollars"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "DESC (newest first) or ASC"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of quarters"
+        }
+      ],
+      "testedWith": {
+        "filters": "CERT:628",
+        "fields": "REPDTE,ASSET,DEP,NETINC",
+        "sort_by": "REPDTE",
+        "sort_order": "DESC",
+        "limit": 4
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 91,
+          "bytes": 680
+        },
+        {
+          "status": 200,
+          "latencyMs": 85,
+          "bytes": 680
+        },
+        {
+          "status": 200,
+          "latencyMs": 87,
+          "bytes": 680
+        }
+      ],
+      "responseShape": "{data:[{…}],meta:{index:{…},parameters:{…},total:number},totals:{count:number}}"
+    },
+    {
+      "key": "finance.fdic_bankfind_banks.get",
+      "name": "Structure changes for a bank: mergers, name changes, branch openings and clos…",
+      "description": "Structure changes for a bank: mergers, name changes, branch openings and closings",
+      "method": "GET",
+      "path": "/banks/history",
+      "operationId": "bankHistory",
+      "inputs": [
+        {
+          "name": "filters",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Filter in the form CERT:<number>"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated fields to return"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "DESC (newest first) or ASC"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum number of events"
+        }
+      ],
+      "testedWith": {
+        "filters": "CERT:628",
+        "fields": "INSTNAME,EFFDATE,CHANGECODE_DESC",
+        "sort_by": "EFFDATE",
+        "sort_order": "DESC",
+        "limit": 5
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 84,
+          "bytes": 1148
+        },
+        {
+          "status": 200,
+          "latencyMs": 87,
+          "bytes": 1148
+        },
+        {
+          "status": 200,
+          "latencyMs": 86,
+          "bytes": 1148
+        }
+      ],
+      "responseShape": "{data:[{…}],meta:{index:{…},parameters:{…},total:number},totals:{count:number}}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-04T20:47:03.484Z",
+  "agentVersion": "0.1.0"
+}

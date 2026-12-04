@@ -1,0 +1,179 @@
+{
+  "slug": "gleif-lei-lookup",
+  "name": "GLEIF Legal Entity Identifiers",
+  "description": "Look up any company's Legal Entity Identifier (LEI), the global ID used in financial reporting: legal name, registered address, status, subsidiaries and the securities it has issued.",
+  "category": "finance",
+  "homepage": "https://www.gleif.org/en/lei-data/gleif-api",
+  "apiBase": "https://api.gleif.org",
+  "source": {
+    "kind": "curated",
+    "url": "https://www.gleif.org/en/lei-data/gleif-api"
+  },
+  "robots": "1 rules apply",
+  "map": {
+    "origin": "https://www.gleif.org",
+    "pages": [
+      {
+        "path": "/en/lei-data/gleif-api",
+        "status": 200,
+        "title": "GLEIF API - LEI Data – GLEIF",
+        "links": 454
+      },
+      {
+        "path": "/en/organizational-identity/get-an-lei-find-lei-issuing-organizations",
+        "status": 200,
+        "title": "Get an LEI - Get an LEI/vLEI - Organizational Identity – GLEIF",
+        "links": 427
+      },
+      {
+        "path": "/en/organizational-identity/get-a-vlei-list-of-qualified-vlei-issuing-organizations",
+        "status": 200,
+        "title": "Get a vLEI - Get an LEI/vLEI - Organizational Identity – GLEIF",
+        "links": 437
+      }
+    ],
+    "forms": [],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "finance.gleif_lei_lookup_lei.get",
+      "name": "Look up a company by its LEI",
+      "description": "Look up a company by its LEI",
+      "method": "GET",
+      "path": "/api/v1/lei-records/{lei}",
+      "operationId": "getLeiRecord",
+      "inputs": [
+        {
+          "name": "lei",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "20-character LEI code, e.g. HWUPKR0MPOU8FGXBT394 (Apple Inc.)"
+        }
+      ],
+      "testedWith": {
+        "lei": "HWUPKR0MPOU8FGXBT394"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 187,
+          "bytes": 3109
+        },
+        {
+          "status": 200,
+          "latencyMs": 206,
+          "bytes": 3109
+        },
+        {
+          "status": 200,
+          "latencyMs": 185,
+          "bytes": 3109
+        }
+      ],
+      "responseShape": "{data:{attributes:{…},id:string,links:{…},relationships:{…},type:string},meta:{goldenCopy:{…}}}"
+    },
+    {
+      "key": "finance.gleif_lei_lookup_lei2.get",
+      "name": "List the direct subsidiaries of a company",
+      "description": "List the direct subsidiaries of a company",
+      "method": "GET",
+      "path": "/api/v1/lei-records/{lei}/direct-children",
+      "operationId": "getDirectSubsidiaries",
+      "inputs": [
+        {
+          "name": "lei",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "LEI of the parent company"
+        }
+      ],
+      "testedWith": {
+        "lei": "HWUPKR0MPOU8FGXBT394"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 327,
+          "bytes": 23186
+        },
+        {
+          "status": 200,
+          "latencyMs": 329,
+          "bytes": 23186
+        },
+        {
+          "status": 200,
+          "latencyMs": 321,
+          "bytes": 23186
+        }
+      ],
+      "responseShape": "{data:[{…}],links:{first:string,last:string},meta:{goldenCopy:{…},pagination:{…}}}"
+    },
+    {
+      "key": "finance.gleif_lei_lookup_lei.search",
+      "name": "Suggest matching company names (tolerates typos)",
+      "description": "Suggest matching company names (tolerates typos)",
+      "method": "GET",
+      "path": "/api/v1/fuzzycompletions",
+      "operationId": "suggestLeiNames",
+      "inputs": [
+        {
+          "name": "field",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Field to match: entity.legalName or fulltext"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Text typed so far"
+        }
+      ],
+      "testedWith": {
+        "field": "entity.legalName",
+        "q": "Deutsche Bank"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 150,
+          "bytes": 2610
+        },
+        {
+          "status": 200,
+          "latencyMs": 152,
+          "bytes": 2610
+        },
+        {
+          "status": 200,
+          "latencyMs": 150,
+          "bytes": 2610
+        }
+      ],
+      "responseShape": "{data:[{…}]}"
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "searchLeiByName",
+      "path": "/api/v1/lei-records",
+      "reason": "input name \"filter[entity.legalName]\" is not a plain identifier"
+    },
+    {
+      "operationId": "findLeiByBic",
+      "path": "/api/v1/lei-records",
+      "reason": "input name \"filter[bic]\" is not a plain identifier"
+    }
+  ],
+  "generatedAt": "2026-12-04T20:47:10.797Z",
+  "agentVersion": "0.1.0"
+}

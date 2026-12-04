@@ -1,0 +1,153 @@
+{
+  "slug": "openiban",
+  "name": "OpenIBAN",
+  "description": "Check that an IBAN bank account number is valid and, for supported countries, find the bank's name and BIC code.",
+  "category": "finance",
+  "homepage": "https://openiban.com/",
+  "apiBase": "https://openiban.com",
+  "source": {
+    "kind": "curated",
+    "url": "https://openiban.com/"
+  },
+  "robots": "no rules for us (allowed)",
+  "map": {
+    "origin": "https://openiban.com",
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "title": "openiban - Free and Public IBAN Validation and Calculation Webservice",
+        "links": 20
+      },
+      {
+        "path": "/imprint.html",
+        "status": 200,
+        "title": "openiban - Free and Public IBAN Validation Webservice - Imprint",
+        "links": 4
+      },
+      {
+        "path": "/v2/calculate/DE/1/9",
+        "status": 200,
+        "title": "",
+        "links": 0
+      }
+    ],
+    "forms": [
+      {
+        "page": "/",
+        "method": "GET",
+        "action": "https://openiban.com/",
+        "inputs": [
+          {
+            "name": "iban",
+            "type": "text"
+          }
+        ],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/",
+        "method": "GET",
+        "action": "https://openiban.com/",
+        "inputs": [
+          {
+            "name": "country",
+            "type": "select"
+          }
+        ],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "finance.openiban_iban.list",
+      "name": "Countries for which bank details can be looked up",
+      "description": "Countries for which bank details can be looked up",
+      "method": "GET",
+      "path": "/countries",
+      "operationId": "supportedCountries",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 82,
+          "bytes": 1629
+        },
+        {
+          "status": 200,
+          "latencyMs": 92,
+          "bytes": 1629
+        },
+        {
+          "status": 200,
+          "latencyMs": 74,
+          "bytes": 1629
+        }
+      ],
+      "responseShape": "{Albania:string,Algeria:string,Andorra:string,Angola:string,Austria:string,Azerbaijan:string,Bahrain:string,Belgium:string,Benin:string,Bosnia and Herzegovina:string,Brazil:string,British Virgin Islands:string}"
+    },
+    {
+      "key": "finance.openiban_iban.get",
+      "name": "Validate an IBAN and look up its bank",
+      "description": "Validate an IBAN and look up its bank",
+      "method": "GET",
+      "path": "/validate/{iban}",
+      "operationId": "validateIban",
+      "inputs": [
+        {
+          "name": "iban",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "IBAN without spaces"
+        },
+        {
+          "name": "getBIC",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Also return the bank's name and BIC"
+        },
+        {
+          "name": "validateBankCode",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Also check the bank code inside the IBAN"
+        }
+      ],
+      "testedWith": {
+        "iban": "DE89370400440532013000",
+        "getBIC": true,
+        "validateBankCode": true
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 82,
+          "bytes": 295
+        },
+        {
+          "status": 200,
+          "latencyMs": 61,
+          "bytes": 295
+        },
+        {
+          "status": 200,
+          "latencyMs": 80,
+          "bytes": 295
+        }
+      ],
+      "responseShape": "{bankData:{bankCode:string,bic:string,city:string,name:string,zip:string},checkResults:{bankCode:boolean},iban:string,messages:[string],valid:boolean}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-04T20:47:22.163Z",
+  "agentVersion": "0.1.0"
+}
