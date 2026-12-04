@@ -9,6 +9,7 @@ import { FieldInput } from "@/components/consumer/field-input";
 import { Readable } from "@/components/consumer/readable";
 import { useStats } from "@/components/consumer/stats";
 import { ThinkingOrb } from "@/components/nexa/thinking-orb";
+import { LiquidMetal } from "@/components/nexa/liquid-metal";
 
 export default function DoAction({ params }: { params: Promise<{ key: string }> }) {
   const { key } = use(params);
@@ -82,18 +83,18 @@ export default function DoAction({ params }: { params: Promise<{ key: string }> 
               <b>Please confirm.</b> This will {action.name.charAt(0).toLowerCase() + action.name.slice(1)} on {site(action.serviceSlug)}.
             </p>
             <div className="c-row">
-              <button type="button" className="c-btn" onClick={() => setConfirming(false)}>
+              <LiquidMetal onClick={() => setConfirming(false)}>
                 Cancel
-              </button>
-              <button type="button" className="c-btn primary" onClick={() => void go()}>
+              </LiquidMetal>
+              <LiquidMetal onClick={() => void go()}>
                 Yes, do it
-              </button>
+              </LiquidMetal>
             </div>
           </div>
         ) : (
-          <button className="c-btn primary big" disabled={running || missing.length > 0}>
+          <LiquidMetal type="submit" size="lg" disabled={running || missing.length > 0}>
             {running ? "Working on it…" : "Do it"}
-          </button>
+          </LiquidMetal>
         )}
       </form>
 

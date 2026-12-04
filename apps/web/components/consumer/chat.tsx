@@ -23,7 +23,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GlassLayer } from "@/components/nexa/glass";
 import { LiquidMetal } from "@/components/nexa/liquid-metal";
 import { NexaMark } from "@/components/nexa/logo";
 import { ThinkingOrb } from "@/components/nexa/thinking-orb";
@@ -236,13 +235,12 @@ export function ChatApp() {
           )}
 
           <form
-            className="chat-composer chrome-rim"
+            className="chat-composer"
             onSubmit={(e) => {
               e.preventDefault();
               void send(draft);
             }}
           >
-            <GlassLayer radius={28} tint={0.05} bevelDepth={30} scale={90} />
             {slash.length || menu ? (
               <ul className="chat-cmds" role="listbox" aria-label="Commands">
                 {(slash.length ? slash : COMMANDS).map((c) => (
@@ -298,8 +296,7 @@ export function ChatApp() {
           {messages.length === 0 ? (
             <div className="chat-cards">
               {STARTERS.map(({ icon: Icon, title, sub, send: s }) => (
-                <button key={title} className="chat-card lg-box chrome-rim" onClick={() => void send(s)}>
-                  <GlassLayer radius={22} tint={0.05} bevelDepth={26} scale={90} />
+                <button key={title} className="chat-card" onClick={() => void send(s)}>
                   <Icon size={20} aria-hidden />
                   <b>{title}</b>
                   <span>{sub}</span>
@@ -384,22 +381,20 @@ function ActionCard({ a, site, open: startOpen }: { a: ActionRef; site: string; 
                     <b>Please confirm.</b> This will change something on {site}.
                   </p>
                   <div className="c-row">
-                    <button type="button" className="c-btn" onClick={() => setConfirming(false)}>
+                    <LiquidMetal onClick={() => setConfirming(false)}>
                       Cancel
-                    </button>
-                    <button type="button" className="c-btn primary" onClick={() => void go()}>
+                    </LiquidMetal>
+                    <LiquidMetal onClick={() => void go()}>
                       Yes, do it
-                    </button>
+                    </LiquidMetal>
                   </div>
                 </div>
               ) : (
                 <div className="c-row">
-                  <button className="c-btn primary" disabled={running || missing.length > 0}>
+                  <LiquidMetal type="submit" disabled={running || missing.length > 0}>
                     {running ? "Working…" : "Run it"}
-                  </button>
-                  <Link href={`/app/do/${encodeURIComponent(a.key)}`} className="c-btn ghost">
-                    Open full page
-                  </Link>
+                  </LiquidMetal>
+                  <LiquidMetal href={`/app/do/${encodeURIComponent(a.key)}`}>Open full page</LiquidMetal>
                 </div>
               )}
             </form>

@@ -23,9 +23,9 @@ export function BusinessLanding() {
           <LiquidMetal href="/app/business/directory" size="lg">
             See which websites <ArrowRight size={18} />
           </LiquidMetal>
-          <a href="#connect" className="c-btn big">
+          <LiquidMetal href="#connect" size="lg">
             Get an API key
-          </a>
+          </LiquidMetal>
         </div>
       </section>
 

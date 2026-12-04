@@ -2,6 +2,7 @@
 
 import { Check, Copy, KeyRound, Plug, Terminal } from "lucide-react";
 import { useState } from "react";
+import { LiquidMetal } from "@/components/nexa/liquid-metal";
 
 type Tab = "mcp" | "api";
 
@@ -67,9 +68,9 @@ export function BusinessView({ apiUrl }: { apiUrl: string }) {
               </span>
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={120} />
             </label>
-            <button className="c-btn primary" disabled={busy || company.trim().length < 2}>
+            <LiquidMetal type="submit" disabled={busy || company.trim().length < 2}>
               {busy ? "Creating…" : "Create API key"}
-            </button>
+            </LiquidMetal>
             {error ? <p className="c-note bad">{error}</p> : null}
           </form>
         )}

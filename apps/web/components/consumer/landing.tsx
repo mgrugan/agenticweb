@@ -126,7 +126,7 @@ export function Landing() {
           <p className="n-sub">
             Measured on live tasks against leading frontier models doing the same work alone. Running a tested action spends no model tokens.
           </p>
-          <div className="m-panel chrome-rim">{stats ? <SavingsCharts stats={stats} /> : !error ? <p className="c-muted">Loading…</p> : null}</div>
+          <div className="m-panel">{stats ? <SavingsCharts stats={stats} /> : !error ? <p className="c-muted">Loading…</p> : null}</div>
           {stats ? (
             <p className="n-footnote">
               Average frontier model: {fmtUsd(stats.savings.avgFrontierCostUsd)} per task. Nexa: {fmtUsd(stats.executions.avgCostUsd)}. That&rsquo;s{" "}
@@ -262,7 +262,7 @@ function Float({ side, depth, children }: { side: -1 | 1; depth: number; childre
 
 function Metric({ value, label, accent }: { value: string; label: string; accent?: boolean }) {
   return (
-    <div className={`n-metric m-metric chrome-rim ${accent ? "accent" : ""}`}>
+    <div className={`n-metric m-metric ${accent ? "accent" : ""}`}>
       <span className="n-metric-value">{value}</span>
       <span className="n-metric-label">{label}</span>
     </div>
