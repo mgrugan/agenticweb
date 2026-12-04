@@ -9,13 +9,16 @@ import * as THREE from "three";
  * section as you scroll. Sections opt in with `data-morph="<shape>"`, and can set where the shape
  * sits with `data-place="center|left|right"` and how big with `data-scale`.
  *
- * Shapes: tesseract (agents connected), scatter (disconnected services), helix (a network strand: the tested foundation),
+ * Shapes: tesseract (agents connected), scatter (disconnected services), helix (a layered neural network with signals
+ * passing forward through it: the tested foundation),
  * funnel (compute narrowing), galaxy (an orbiting ecosystem), wave (a horizon), blackhole (pull).
  */
 
 export type MorphShape = "tesseract" | "ring" | "scatter" | "helix" | "funnel" | "galaxy" | "wave" | "blackhole";
 
-type Shape = { pts: Float32Array; spin: number; tilt: number; wave?: boolean; yaw?: number; p4?: Float32Array };
+/** Particles that travel along a link: from → to, in the gap after layer `gap`, each with a small offset. */
+type Flow = { idx: Uint32Array; from: Float32Array; to: Float32Array; gap: Float32Array; off: Float32Array; gaps: number };
+type Shape = { pts: Float32Array; spin: number; tilt: number; wave?: boolean; yaw?: number; p4?: Float32Array; sway?: number; flow?: Flow };
 
 const rand = mulberry(7);
 function mulberry(a: number) {
@@ -32,7 +35,7 @@ const gauss = () => {
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand());
 };
 
-function build(name: MorphShape, n: number): Shape {
+function build(name: MorphShape, n: number, seeds: Float32Array, vertical: boolean): Shape {
   const p = new Float32Array(n * 3);
   const set = (i: number, x: number, y: number, z: number) => {
     p[i * 3] = x;
@@ -55,36 +58,46 @@ function build(name: MorphShape, n: number): Shape {
     p4![i * 4 + 2] = z;
     p4![i * 4 + 3] = w;
   };
-  // Network strand nodes: [x, y, z, isBackbone]
-  const sNodes: [number, number, number, number][] = [];
-  const sEdges: [number, number][] = [];
+  // Neural network: layers of nodes, every node linked to every node in the next layer.
+  // On wide screens the layers run left → right; on phones top → bottom.
+  const LAYERS = [4, 6, 8, 8, 6, 3];
+  const nNodes: [number, number, number][] = [];
+  const nEdges: [number, number, number][] = []; // [from, to, gap]
+  const fl = { idx: [] as number[], from: [] as number[], to: [] as number[], gap: [] as number[], off: [] as number[] };
   if (name === "helix") {
-    const SP = 15;
     const sr = mulberry(31);
-    for (let k = 0; k < SP; k++) {
-      const y = -3.4 + (6.8 * k) / (SP - 1);
-      const a = y * 1.1;
-      sNodes.push([Math.cos(a) * 0.55, y, Math.sin(a) * 0.55, 1]);
-    }
-    for (let k = 1; k < SP; k++) sEdges.push([k - 1, k]);
-    for (let k = 0; k < SP; k++) {
-      const [bx, by, bz] = sNodes[k]!;
-      const m = 1 + Math.floor(sr() * 2);
-      for (let j = 0; j < m; j++) {
-        const th = sr() * Math.PI * 2;
-        const r = 0.75 + sr() * 0.55;
-        sNodes.push([bx + Math.cos(th) * r, by + (sr() - 0.5) * 0.5, bz + Math.sin(th) * r, 0]);
-        const idx = sNodes.length - 1;
-        sEdges.push([k, idx]);
-        if (k + 1 < SP && sr() < 0.5) sEdges.push([idx, k + 1]);
+    const span = vertical ? 8.4 : 6.6; // along the direction signals travel
+    const across = vertical ? 4.0 : 4.0; // how tall/wide a layer is
+    const starts: number[] = [];
+    LAYERS.forEach((count, l) => {
+      starts.push(nNodes.length);
+      const along = -span / 2 + (span * l) / (LAYERS.length - 1);
+      const width = across * (0.45 + 0.55 * (count / 8));
+      for (let k = 0; k < count; k++) {
+        const side = count === 1 ? 0 : -width / 2 + (width * k) / (count - 1);
+        const depth = (k % 2 ? 0.42 : -0.42) + (sr() - 0.5) * 0.3;
+        nNodes.push(vertical ? [side, -along, depth] : [along, side, depth]);
       }
-    }
-    // a few cross links between neighbouring satellites
-    for (let a = SP; a < sNodes.length; a++)
-      for (let b2 = a + 1; b2 < sNodes.length; b2++) {
-        const A = sNodes[a]!, B = sNodes[b2]!;
-        if ((A[0] - B[0]) ** 2 + (A[1] - B[1]) ** 2 + (A[2] - B[2]) ** 2 < 0.55 && sr() < 0.6) sEdges.push([a, b2]);
+    });
+    // Each node links to the three nearest nodes in the next layer (plus the odd long link), and every node
+    // receives at least one link. Fewer, denser lines read as wiring; all-to-all turns into fog.
+    for (let l = 0; l < LAYERS.length - 1; l++) {
+      const ca = LAYERS[l]!, cb = LAYERS[l + 1]!;
+      const linked = new Set<number>();
+      const link = (a: number, b2: number) => {
+        if (b2 < 0 || b2 >= cb || nEdges.some((e) => e[0] === starts[l]! + a && e[1] === starts[l + 1]! + b2)) return;
+        nEdges.push([starts[l]! + a, starts[l + 1]! + b2, l]);
+        linked.add(b2);
+      };
+      for (let a = 0; a < ca; a++) {
+        const centre = Math.round((a / Math.max(1, ca - 1)) * (cb - 1));
+        link(a, centre);
+        link(a, centre - 1);
+        link(a, centre + 1);
+        if (sr() < 0.35) link(a, Math.floor(sr() * cb));
       }
+      for (let b2 = 0; b2 < cb; b2++) if (!linked.has(b2)) link(Math.round((b2 / Math.max(1, cb - 1)) * (ca - 1)), b2);
+    }
   }
   for (let i = 0; i < n; i++) {
     const r1 = rand();
@@ -130,20 +143,33 @@ function build(name: MorphShape, n: number): Shape {
         break;
       }
       case "helix": {
-        // Network strand: a winding backbone of agent nodes, each with satellites, all linked.
-        if (r1 < 0.15) {
-          const q = sNodes[i % sNodes.length]!;
-          const g = q[3] ? 0.045 : 0.03;
+        // The whitest particles (see the shader) are the signals: they ride the links forward, layer by layer.
+        const signal = seeds[i]! * 13.7 - Math.floor(seeds[i]! * 13.7) > 0.93;
+        if (signal) {
+          const e = nEdges[Math.floor(rand() * nEdges.length)]!;
+          const A = nNodes[e[0]]!, B = nNodes[e[1]]!;
+          fl.idx.push(i);
+          fl.from.push(A[0], A[1], A[2]);
+          fl.to.push(B[0], B[1], B[2]);
+          fl.gap.push(e[2]);
+          // a short comet per link: the link's own delay plus a little spread
+          fl.off.push(((e[0] * 7 + e[1] * 13) % 10) / 10 * 0.35 + rand() * 0.07);
+          set(i, A[0], A[1], A[2]);
+        } else if (r1 < 0.26) {
+          // nodes: dense glowing balls
+          const q = nNodes[i % nNodes.length]!;
+          const g = 0.07;
           set(i, q[0] + gauss() * g, q[1] + gauss() * g, q[2] + gauss() * g);
-        } else if (r1 < 0.95) {
-          const [ea, eb] = sEdges[i % sEdges.length]!;
-          const A = sNodes[ea]!, B = sNodes[eb]!;
+        } else if (r1 < 0.97) {
+          // links: fine lines of dots
+          const e = nEdges[i % nEdges.length]!;
+          const A = nNodes[e[0]]!, B = nNodes[e[1]]!;
           const u = rand();
-          const g = 0.011;
+          const g = 0.008;
           set(i, A[0] + (B[0] - A[0]) * u + gauss() * g, A[1] + (B[1] - A[1]) * u + gauss() * g, A[2] + (B[2] - A[2]) * u + gauss() * g);
         } else {
-          const q = sNodes[Math.floor(rand() * sNodes.length)]!;
-          set(i, q[0] + gauss() * 0.35, q[1] + gauss() * 0.35, q[2] + gauss() * 0.35);
+          const q = nNodes[Math.floor(rand() * nNodes.length)]!;
+          set(i, q[0] + gauss() * 0.3, q[1] + gauss() * 0.3, q[2] + gauss() * 0.3);
         }
         break;
       }
@@ -194,9 +220,13 @@ function build(name: MorphShape, n: number): Shape {
       }
     }
   }
-  const spins: Record<MorphShape, number> = { tesseract: 0.05, ring: 0.02, scatter: 0.03, helix: 0.18, funnel: 0.25, galaxy: 0.06, wave: 0, blackhole: 0.09 };
+  const spins: Record<MorphShape, number> = { tesseract: 0.05, ring: 0.02, scatter: 0.03, helix: 0, funnel: 0.25, galaxy: 0.06, wave: 0, blackhole: 0.09 };
   const tilts: Record<MorphShape, number> = { tesseract: 0.42, ring: 0, scatter: 0, helix: 0, funnel: 0, galaxy: 1.2, wave: 0, blackhole: 1.42 };
-  return { pts: p, spin: spins[name], tilt: tilts[name], wave: name === "wave", yaw: name === "tesseract" ? 0.62 : 0, p4 };
+  const flow: Flow | undefined = fl.idx.length
+    ? { idx: Uint32Array.from(fl.idx), from: Float32Array.from(fl.from), to: Float32Array.from(fl.to), gap: Float32Array.from(fl.gap), off: Float32Array.from(fl.off), gaps: LAYERS.length - 1 }
+    : undefined;
+  // The network sways from side to side instead of spinning, so it never turns edge-on.
+  return { pts: p, spin: spins[name], tilt: tilts[name], wave: name === "wave", yaw: name === "tesseract" ? 0.62 : 0, p4, flow, ...(name === "helix" ? { sway: 0.5 } : {}) };
 }
 
 const SHAPES: MorphShape[] = ["tesseract", "ring", "scatter", "helix", "funnel", "galaxy", "wave", "blackhole"];
@@ -242,12 +272,12 @@ function Field({ reduce, fixed, dim = 1 }: { reduce: boolean; fixed?: Sec; dim?:
   const { viewport, camera, gl, size } = useThree();
   const mobile = size.width < 700;
   const N = mobile ? 9000 : 20000;
-  const shapes = useMemo(() => Object.fromEntries(SHAPES.map((s) => [s, build(s, N)])) as Record<MorphShape, Shape>, [N]);
   const seeds = useMemo(() => {
     const a = new Float32Array(N);
     for (let i = 0; i < N; i++) a[i] = rand();
     return a;
   }, [N]);
+  const shapes = useMemo(() => Object.fromEntries(SHAPES.map((s) => [s, build(s, N, seeds, mobile)])) as Record<MorphShape, Shape>, [N, seeds, mobile]);
   const geom = useMemo(() => {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 3), 3));
@@ -323,8 +353,26 @@ function Field({ reduce, fixed, dim = 1 }: { reduce: boolean; fixed?: Sec; dim?:
     const sa = shapes[A.shape];
     const sb = shapes[B.shape];
     const out = geom.attributes.position!.array as Float32Array;
-    const aa = time * sa.spin + (sa.yaw ?? 0);
-    const ab = time * sb.spin + (sb.yaw ?? 0);
+    const aa = sa.sway ? Math.sin(time * 0.22) * sa.sway : time * sa.spin + (sa.yaw ?? 0);
+    const ab = sb.sway ? Math.sin(time * 0.22) * sb.sway : time * sb.spin + (sb.yaw ?? 0);
+    // Signals in the neural network: a wave sweeps through the layers; in each gap the signal particles
+    // run along their link, then wait on the far node for the next sweep.
+    const runFlow = (sh: Shape) => {
+      const f = sh.flow;
+      if (!f) return;
+      const sweep = time * 0.16;
+      for (let m = 0; m < f.idx.length; m++) {
+        const g = ((sweep - f.off[m]! / f.gaps) % 1 + 1) % 1 * (f.gaps + 1.2) - f.gap[m]!;
+        const u0 = Math.min(1, Math.max(0, g));
+        const u = u0 * u0 * (3 - 2 * u0);
+        const j = f.idx[m]! * 3, k = m * 3;
+        sh.pts[j] = f.from[k]! + (f.to[k]! - f.from[k]!) * u;
+        sh.pts[j + 1] = f.from[k + 1]! + (f.to[k + 1]! - f.from[k + 1]!) * u;
+        sh.pts[j + 2] = f.from[k + 2]! + (f.to[k + 2]! - f.from[k + 2]!) * u;
+      }
+    };
+    runFlow(sa);
+    if (sb !== sa) runFlow(sb);
     // 4D turn for the tesseract: rotate in the x–w and z–w planes, then project to 3D with perspective.
     const q = 0.35 + time * 0.22;
     const c1 = Math.cos(q), s1 = Math.sin(q), c2 = Math.cos(q * 0.6), s2 = Math.sin(q * 0.6);
