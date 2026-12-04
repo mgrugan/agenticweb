@@ -2,6 +2,7 @@
 
 import type { ActionDTO } from "@iae/shared-types";
 import { categoryName, consumerApi, siteName, visibleActions } from "./lib";
+import { EXAMPLE_GOALS, parseGoal, type Goal, type GoalResult } from "./goals";
 
 /**
  * Tesseract's consumer assistant. It is task-only by design: it answers questions about Tesseract,
@@ -18,7 +19,18 @@ export type LinkRef = { label: string; href: string };
 
 export type Message =
   | { id: string; role: "user"; text: string }
-  | { id: string; role: "nexa"; text: string; actions?: ActionRef[]; chips?: Chip[]; links?: LinkRef[]; kind?: "faq" | "blocked" | "help" | "results" };
+  | {
+      id: string;
+      role: "nexa";
+      text: string;
+      actions?: ActionRef[];
+      chips?: Chip[];
+      links?: LinkRef[];
+      kind?: "faq" | "blocked" | "help" | "results" | "goal";
+      /** A goal the agent runs as several tested actions; `result` is kept once it has run. */
+      goal?: Goal;
+      result?: GoalResult;
+    };
 
 export type Ctx = { siteNames?: Record<string, string>; siteCount?: number; actionCount?: number; history?: string[] };
 
@@ -105,13 +117,25 @@ const blockedReply = () =>
     { kind: "blocked", chips: [{ label: "What can you do?", send: "/help" }, { label: "Browse categories", send: "/categories" }] },
   );
 
+const GOAL_INTRO: Record<Goal["kind"], string> = {
+  trip: "On it. I'll find the place, then check the forecast, public holidays and exchange rate, each on a different site.",
+  weather: "On it. I'll find the place, then get its forecast.",
+  tube: "Checking every Tube line with Transport for London.",
+  tv: "Getting today's TV schedule and picking out the evening.",
+  news: "Reading the Hacker News front page.",
+  grid: "Getting the grid's carbon forecast for your area and finding the cleanest two hours.",
+  define: "Looking it up.",
+  convert: "Getting today's European Central Bank rate.",
+  postcode: "Looking up that postcode.",
+};
+
 async function find(query: string, ctx: Ctx, run = false): Promise<Message> {
   const q = query.trim();
   if (!q) {
     const cmd = run ? "/run" : "/find";
     return reply(`Tell me what you want to do after ${cmd}. For example:`, {
       kind: "help",
-      chips: ["postcode lookup", "public holidays", "weather forecast", "currency rates"].map((x) => ({ label: `${cmd} ${x}`, send: `${cmd} ${x}` })),
+      chips: ["weather forecast", "currency rates", "tv shows", "word definition"].map((x) => ({ label: `${cmd} ${x}`, send: `${cmd} ${x}` })),
     });
   }
   let items: ActionDTO[] = [];
@@ -156,7 +180,7 @@ async function categories(): Promise<Message> {
 }
 
 /** Free text → what the person wants. Rule-based today; the place a model plugs in later. */
-type Intent = { type: "greet" } | { type: "faq"; faq: Faq } | { type: "blocked" } | { type: "find"; query: string } | { type: "answer"; reply: string };
+type Intent = { type: "greet" } | { type: "faq"; faq: Faq } | { type: "blocked" } | { type: "find"; query: string } | { type: "answer"; reply: string } | { type: "goal"; goal: Goal };
 
 /**
  * Asks the server's AI route what the message means. Returns null whenever the route says to
@@ -174,6 +198,10 @@ async function askModel(message: string, history: string[]): Promise<Intent | nu
     const data = (await res.json()) as { intent?: { type: string; query?: string; reply?: string } };
     const i = data.intent;
     if (!i) return null;
+    if (i.type === "goal" && i.query) {
+      const goal = parseGoal(i.query);
+      return goal ? { type: "goal", goal } : { type: "find", query: i.query };
+    }
     if (i.type === "find" && i.query) return { type: "find", query: i.query };
     if (i.type === "answer" && i.reply) return { type: "answer", reply: i.reply };
     if (i.type === "greet") return { type: "greet" };
@@ -226,11 +254,13 @@ export async function respond(input: string, ctx: Ctx): Promise<Message | "clear
         return reply(`I don't know the command ${cmd}.`, { kind: "help", chips: [{ label: "/help", send: "/help" }] });
     }
   }
-  const intent = GREETING.test(text) ? understand(text) : ((await askModel(text, ctx.history ?? [])) ?? understand(text));
+  // Goals the free parser recognises run straight away; otherwise the model (if available) reads the message.
+  const direct = parseGoal(text);
+  const intent: Intent = direct ? { type: "goal", goal: direct } : GREETING.test(text) ? understand(text) : ((await askModel(text, ctx.history ?? [])) ?? understand(text));
   switch (intent.type) {
     case "greet":
-      return reply("Hi! Tell me something you want to get done online and I'll find a tested way to do it.", {
-        chips: [{ label: "What is Tesseract?", send: "What is Tesseract?" }, { label: "/categories", send: "/categories" }],
+      return reply("Hi! Give me a goal and I'll get it done with tested actions on real websites. Try one of these:", {
+        chips: EXAMPLE_GOALS.slice(0, 4),
       });
     case "faq":
       return reply(intent.faq.a, { kind: "faq", links: intent.faq.links });
@@ -240,6 +270,8 @@ export async function respond(input: string, ctx: Ctx): Promise<Message | "clear
       return blockedReply();
     case "find":
       return find(intent.query, ctx);
+    case "goal":
+      return reply(GOAL_INTRO[intent.goal.kind], { kind: "goal", goal: intent.goal });
   }
 }
 

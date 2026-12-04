@@ -5,6 +5,14 @@ import {
   ArrowUp,
   BookOpen,
   Building2,
+  ChevronDown,
+  CloudSun,
+  Cpu,
+  Leaf,
+  Loader2,
+  MinusCircle,
+  Plane,
+  TrainFront,
   CheckCircle2,
   Clock,
   Compass,
@@ -28,15 +36,17 @@ import { TesseractMark } from "@/components/nexa/logo";
 import { ThinkingOrb } from "@/components/nexa/thinking-orb";
 import { type ActionRef, COMMANDS, type Conversation, type Message, loadChats, newId, respond, saveChats } from "./assistant";
 import { FieldInput } from "./field-input";
+import { type GoalResult, type Step, mcpCalls, runGoal } from "./goals";
 import { coerce, consumerApi, fieldsOf, outcomeOf, siteName } from "./lib";
 import { Readable } from "./readable";
 import { useStats } from "./stats";
 
+/** Real goals, each done end to end by chaining tested actions on several websites. */
 const STARTERS = [
-  { icon: Search, title: "Find", sub: "Search tested actions", send: "/find " },
-  { icon: Zap, title: "Run", sub: "Do something on a website", send: "/run " },
-  { icon: LayoutGrid, title: "Browse", sub: "Explore by category", send: "/categories" },
-  { icon: HelpCircle, title: "Learn", sub: "What Tesseract is and does", send: "What is Tesseract?" },
+  { icon: Plane, title: "Plan a weekend in Lisbon", sub: "Weather, holidays and money, from 4 sites", send: "Plan a weekend in Lisbon" },
+  { icon: TrainFront, title: "Is the Tube running?", sub: "Every London line, live from TfL", send: "Is the London Tube running right now?" },
+  { icon: Leaf, title: "Cleanest time for the dishwasher", sub: "UK grid forecast for your postcode", send: "When is the best time to run my dishwasher in SW1A?" },
+  { icon: Cpu, title: "What's big in tech today", sub: "The Hacker News front page", send: "What's big in tech today?" },
 ];
 
 export function ChatApp() {
@@ -52,7 +62,20 @@ export function ChatApp() {
 
   useEffect(() => {
     setChats(loadChats());
+    const goal = new URLSearchParams(window.location.search).get("goal");
+    if (goal) {
+      window.history.replaceState(null, "", window.location.pathname);
+      setPendingGoal(goal.slice(0, 200));
+    }
   }, []);
+  const [pendingGoal, setPendingGoal] = useState<string | null>(null);
+  useEffect(() => {
+    if (pendingGoal) {
+      setPendingGoal(null);
+      void send(pendingGoal);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingGoal]);
   const active = chats.find((c) => c.id === activeId) ?? null;
   const messages = active?.messages ?? [];
 
@@ -181,7 +204,7 @@ export function ChatApp() {
             <div className="chat-hello">
               <TesseractMark size={92} className="chat-hello-mark" />
               <h1>What do you want to get done?</h1>
-              <p>Find, run and verify actions on real websites.</p>
+              <p>Give it a goal. It runs tested actions on real websites and hands you the answer, exactly as a connected AI agent would.</p>
             </div>
           ) : (
             <ol className="chat-thread" aria-live="polite">
@@ -197,6 +220,15 @@ export function ChatApp() {
                     </span>
                     <div className="chat-msg-body">
                       <p>{m.text}</p>
+                      {m.kind === "goal" && m.goal ? (
+                        <GoalCard
+                          goal={m.goal}
+                          saved={m.result}
+                          onDone={(result) =>
+                            update(activeId!, (c) => ({ ...c, messages: c.messages.map((x) => (x.id === m.id && x.role === "nexa" ? { ...x, result } : x)) }))
+                          }
+                        />
+                      ) : null}
                       {m.actions?.length ? (
                         <ul className="chat-acts">
                           {m.actions.map((a) => (
@@ -421,5 +453,94 @@ function ActionCard({ a, site, open: startOpen }: { a: ActionRef; site: string; 
         </div>
       ) : null}
     </li>
+  );
+}
+
+const STEP_ICON = { pending: Clock, running: Loader2, done: CheckCircle2, failed: XCircle, skipped: MinusCircle } as const;
+
+/** A goal being done live: each step is one tested action on one website, then a short plain answer. */
+function GoalCard({ goal, saved, onDone }: { goal: import("./goals").Goal; saved?: GoalResult; onDone: (r: GoalResult) => void }) {
+  const [steps, setSteps] = useState<Step[]>(saved?.steps ?? []);
+  const [result, setResult] = useState<GoalResult | null>(saved ?? null);
+  const [showAgent, setShowAgent] = useState(false);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (saved || started.current) return;
+    started.current = true;
+    void runGoal(goal, setSteps).then((r) => {
+      setResult(r);
+      setSteps(r.steps);
+      onDone(r);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const sites = new Set(steps.filter((s) => s.status === "done").map((s) => s.site)).size;
+  const ms = steps.reduce((a, s) => a + (s.ms ?? 0), 0);
+
+  return (
+    <div className="goal">
+      <ol className="goal-steps">
+        {steps.map((s, i) => {
+          const Icon = STEP_ICON[s.status];
+          return (
+            <li key={i} className={`goal-step ${s.status}`}>
+              <Icon size={16} className={s.status === "running" ? "spin" : ""} aria-hidden />
+              <span className="goal-step-label">{s.label}</span>
+              <span className="goal-step-site">{s.site}</span>
+              {s.ms !== undefined ? <span className="goal-step-ms">{(s.ms / 1000).toFixed(1)}s</span> : null}
+              {s.note && s.status !== "done" ? <span className="goal-step-note">{s.note}</span> : null}
+            </li>
+          );
+        })}
+        {!result && !steps.length ? (
+          <li className="goal-step running">
+            <Loader2 size={16} className="spin" aria-hidden />
+            <span className="goal-step-label">Starting…</span>
+          </li>
+        ) : null}
+      </ol>
+
+      {result ? (
+        result.brief.length ? (
+          <div className="goal-brief">
+            <b className="goal-title">{result.title}</b>
+            <dl>
+              {result.brief.map((l, i) => (
+                <div key={i} className="goal-line">
+                  <dt>{l.label}</dt>
+                  <dd>{l.href ? <a href={l.href} target="_blank" rel="noreferrer">{l.text}</a> : l.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="goal-foot">
+              <CloudSun size={14} aria-hidden /> {steps.filter((s) => s.status === "done").length} tested actions on {sites} {sites === 1 ? "site" : "sites"} · {(ms / 1000).toFixed(1)}s · every call checked and receipted
+            </p>
+          </div>
+        ) : (
+          <p className="goal-foot">Couldn&apos;t finish this one right now. The sites above said why; try again in a minute.</p>
+        )
+      ) : null}
+
+      {result && steps.some((s) => s.status !== "skipped") ? (
+        <div className="goal-agent">
+          <button type="button" className="goal-agent-toggle" aria-expanded={showAgent} onClick={() => setShowAgent(!showAgent)}>
+            <ChevronDown size={14} className={showAgent ? "open" : ""} aria-hidden /> What a connected AI agent sends to do this
+          </button>
+          {showAgent ? (
+            <div className="goal-agent-body">
+              <p>
+                Connect Tesseract to Claude, ChatGPT or any MCP agent once, and every tested action becomes a tool it can call. These are the exact calls made above:
+              </p>
+              <pre>{mcpCalls(steps)}</pre>
+              <Link href="/app/business#connect" className="c-link">
+                Connect your agent <ExternalLink size={14} />
+              </Link>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
   );
 }

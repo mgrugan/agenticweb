@@ -1,0 +1,206 @@
+import type { ApiOp, ApiParam, ApiSpec } from "./spec.js";
+
+/**
+ * Hand-picked, genuinely useful websites. Each one is free, needs no account or key, and its robots.txt
+ * allows automated agents on the paths used here (checked by the agent on every run, like any other site).
+ * Their API descriptions are written by hand because most of them don't publish one. The agent still tests
+ * every action live, again and again, before it is listed; these only decide *which* sites to try.
+ */
+export interface CuratedSite {
+  slug: string;
+  name: string;
+  description: string;
+  category: string;
+  homepage: string;
+  baseUrl: string;
+  ops: Array<Omit<ApiOp, "method" | "blocker" | "description"> & { description?: string }>;
+}
+
+const p = (name: string, type: ApiParam["type"], example: unknown, opts: { in?: "path" | "query"; required?: boolean; description?: string } = {}): ApiParam => ({
+  name,
+  in: opts.in ?? "query",
+  required: opts.in === "path" ? true : (opts.required ?? false),
+  type,
+  example,
+  ...(opts.description ? { description: opts.description } : {}),
+});
+
+export const CURATED: CuratedSite[] = [
+  {
+    slug: "open-meteo-places",
+    name: "Open-Meteo Places",
+    description: "Find any city, town or place in the world: its coordinates, country, timezone and population.",
+    category: "places",
+    homepage: "https://open-meteo.com/en/docs/geocoding-api",
+    baseUrl: "https://geocoding-api.open-meteo.com",
+    ops: [
+      {
+        path: "/v1/search",
+        operationId: "findPlace",
+        summary: "Find a place by name",
+        tags: ["place"],
+        params: [p("name", "string", "Lisbon", { required: true, description: "Place name, e.g. Lisbon" }), p("count", "integer", 1), p("language", "string", "en")],
+      },
+    ],
+  },
+  {
+    slug: "met-norway-weather",
+    name: "MET Norway Weather",
+    description: "Weather forecasts for anywhere on Earth from the Norwegian Meteorological Institute: temperature, rain, wind and conditions, hour by hour.",
+    category: "travel",
+    homepage: "https://api.met.no/weatherapi/locationforecast/2.0/documentation",
+    baseUrl: "https://api.met.no",
+    ops: [
+      {
+        path: "/weatherapi/locationforecast/2.0/compact",
+        operationId: "forecast",
+        summary: "Weather forecast for a location",
+        tags: ["forecast"],
+        params: [p("lat", "number", 38.72, { required: true, description: "Latitude" }), p("lon", "number", -9.14, { required: true, description: "Longitude" })],
+      },
+    ],
+  },
+  {
+    slug: "frankfurter-currency",
+    name: "Frankfurter",
+    description: "Live and historical currency exchange rates published by the European Central Bank.",
+    category: "finance",
+    homepage: "https://frankfurter.dev",
+    baseUrl: "https://api.frankfurter.dev",
+    ops: [
+      {
+        path: "/v1/latest",
+        operationId: "latestRates",
+        summary: "Latest exchange rate between currencies",
+        tags: ["rates"],
+        params: [p("from", "string", "USD", { description: "Currency to convert from (ISO code)" }), p("to", "string", "EUR", { description: "Currency or comma-separated currencies to convert to" })],
+      },
+      { path: "/v1/currencies", operationId: "currencies", summary: "List supported currencies", tags: ["currencies"], params: [] },
+    ],
+  },
+  {
+    slug: "openholidays",
+    name: "OpenHolidays",
+    description: "Public holidays for European countries, so you know when shops, offices and transport run differently.",
+    category: "travel",
+    homepage: "https://www.openholidaysapi.org",
+    baseUrl: "https://openholidaysapi.org",
+    ops: [
+      {
+        path: "/PublicHolidays",
+        operationId: "publicHolidays",
+        summary: "Public holidays in a country between two dates",
+        tags: ["holidays"],
+        params: [
+          p("countryIsoCode", "string", "PT", { required: true, description: "Two-letter country code" }),
+          p("validFrom", "string", "2026-12-01", { required: true, description: "First date (YYYY-MM-DD)" }),
+          p("validTo", "string", "2026-12-31", { required: true, description: "Last date (YYYY-MM-DD)" }),
+          p("languageIsoCode", "string", "EN"),
+        ],
+      },
+      { path: "/Countries", operationId: "countries", summary: "Countries with holiday data", tags: ["countries"], params: [p("languageIsoCode", "string", "EN")] },
+    ],
+  },
+  {
+    slug: "tfl-london",
+    name: "Transport for London",
+    description: "Live status of London's Tube, Overground, Elizabeth line, DLR and trams: delays, closures and planned works.",
+    category: "travel",
+    homepage: "https://api.tfl.gov.uk",
+    baseUrl: "https://api.tfl.gov.uk",
+    ops: [
+      {
+        path: "/Line/Mode/{modes}/Status",
+        operationId: "lineStatus",
+        summary: "Live line status by transport mode",
+        tags: ["status"],
+        params: [p("modes", "string", "tube", { in: "path", description: "tube, overground, elizabeth-line, dlr or tram" })],
+      },
+    ],
+  },
+  {
+    slug: "hacker-news",
+    name: "Hacker News",
+    description: "What the technology world is reading and discussing right now, and search across every Hacker News story.",
+    category: "media",
+    homepage: "https://hn.algolia.com/api",
+    baseUrl: "https://hn.algolia.com",
+    ops: [
+      {
+        path: "/api/v1/search",
+        operationId: "frontPage",
+        summary: "Front page stories, or search stories",
+        tags: ["stories"],
+        params: [p("tags", "string", "front_page", { description: "front_page, story, ask_hn or show_hn" }), p("query", "string", "", { description: "Words to search for" }), p("hitsPerPage", "integer", 8)],
+      },
+    ],
+  },
+  {
+    slug: "tvmaze",
+    name: "TVmaze",
+    description: "TV listings and shows: what's on today in your country, and details for any series.",
+    category: "entertainment",
+    homepage: "https://www.tvmaze.com/api",
+    baseUrl: "https://api.tvmaze.com",
+    ops: [
+      { path: "/schedule", operationId: "schedule", summary: "What's on TV today in a country", tags: ["schedule"], params: [p("country", "string", "GB", { description: "Two-letter country code" })] },
+      { path: "/search/shows", operationId: "searchShows", summary: "Find a TV show", tags: ["shows"], params: [p("q", "string", "severance", { required: true })] },
+    ],
+  },
+  {
+    slug: "free-dictionary",
+    name: "Free Dictionary",
+    description: "English definitions, pronunciations, synonyms and example sentences.",
+    category: "text",
+    homepage: "https://dictionaryapi.dev",
+    baseUrl: "https://api.dictionaryapi.dev",
+    ops: [{ path: "/api/v2/entries/en/{word}", operationId: "define", summary: "Define an English word", tags: ["definition"], params: [p("word", "string", "serendipity", { in: "path" })] }],
+  },
+  {
+    slug: "zippopotam",
+    name: "Zippopotam",
+    description: "Turn a postal code into a place name and coordinates, for 60 countries.",
+    category: "places",
+    homepage: "https://www.zippopotam.us",
+    baseUrl: "https://api.zippopotam.us",
+    ops: [
+      {
+        path: "/{country}/{postcode}",
+        operationId: "postcode",
+        summary: "Look up a postal code",
+        tags: ["postcode"],
+        params: [p("country", "string", "us", { in: "path", description: "Two-letter country code" }), p("postcode", "string", "90210", { in: "path" })],
+      },
+    ],
+  },
+  {
+    slug: "carbon-intensity-uk",
+    name: "Carbon Intensity (UK)",
+    description: "How clean Great Britain's electricity is now and over the next day, by postcode, from the National Energy System Operator.",
+    category: "data",
+    homepage: "https://carbonintensity.org.uk",
+    baseUrl: "https://api.carbonintensity.org.uk",
+    ops: [
+      { path: "/intensity", operationId: "now", summary: "Carbon intensity of GB electricity right now", tags: ["intensity"], params: [] },
+      {
+        path: "/regional/intensity/{from}/fw48h/postcode/{postcode}",
+        operationId: "forecast48h",
+        summary: "Grid carbon intensity forecast for a postcode, half-hour by half-hour, for two days",
+        tags: ["forecast"],
+        params: [
+          p("from", "string", "2026-12-04", { in: "path", description: "Start date (YYYY-MM-DD)" }),
+          p("postcode", "string", "RG10", { in: "path", description: "Outward part of a UK postcode, e.g. SW1A" }),
+        ],
+      },
+    ],
+  },
+];
+
+export function curatedSpec(site: CuratedSite): ApiSpec {
+  return {
+    title: site.name,
+    description: site.description,
+    baseUrl: site.baseUrl,
+    ops: site.ops.map((o) => ({ ...o, method: "GET", description: o.description ?? o.summary, blocker: null })),
+  };
+}

@@ -7,6 +7,7 @@ import { mapSite } from "./crawl.js";
 import { specFromOpenSearch } from "./opensearch.js";
 import { mapLimit } from "./http.js";
 import { apisGuruCandidates, slugFor } from "./scout.js";
+import { CURATED, curatedSpec } from "./curated.js";
 import { readIndex, writeIndex } from "./skill.js";
 
 /**
@@ -73,6 +74,20 @@ async function main() {
     const url = args[1];
     if (!url) throw new Error("usage: map <url>");
     console.log(JSON.stringify(await mapSite(url, { maxPages: Number(flag("pages", "10")) }), null, 2));
+    return;
+  }
+
+  if (cmd === "curate") {
+    // Re-learn and re-test the hand-picked useful sites (packages/site-agent/src/curated.ts).
+    const index = readIndex(outDir);
+    for (const [i, site] of CURATED.entries()) {
+      const o = await learnSite({ slug: site.slug, specUrl: site.homepage, prebuilt: curatedSpec(site), categories: [], category: site.category, homepage: site.homepage, source: "curated" }, outDir).catch(
+        (e: Error): Outcome => ({ status: "skipped", slug: site.slug, reason: `agent error: ${e.message.slice(0, 100)}` }),
+      );
+      log(o, i, CURATED.length);
+      if (o.status === "learned") index.push(o.entry);
+    }
+    writeIndex(outDir, index);
     return;
   }
 
@@ -262,7 +277,7 @@ async function main() {
         m.actions = keep;
         writeFileSync(p, `${JSON.stringify(m, null, 2)}\n`);
       }
-      entries.push({ slug: m.slug, name: m.name, category: m.category, homepage: m.homepage, apiBase: m.apiBase, actions: m.actions.length, generatedAt: m.generatedAt });
+      entries.push({ slug: m.slug, name: m.name, category: m.category, homepage: m.homepage, apiBase: m.apiBase, actions: m.actions.length, generatedAt: m.generatedAt, ...(m.source.kind === "curated" ? { featured: true } : {}) });
     }
     writeIndex(outDir, entries);
     if (pruned) console.log(`removed ${pruned} skills that no longer meet the quality rules`);

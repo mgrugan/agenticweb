@@ -16,7 +16,9 @@ export interface SiteJob {
   prebuilt?: ApiSpec;
   categories: string[];
   homepage: string | null;
-  source: "apis.guru" | "site";
+  source: "apis.guru" | "site" | "curated";
+  /** Category to use as is (curated sites), instead of mapping directory categories. */
+  category?: string;
 }
 
 /**
@@ -49,7 +51,7 @@ export async function learnSite(job: SiteJob, outDir: string, opts: { mapPages?:
   if (!spec.ops.length) return { status: "skipped", slug: job.slug, reason: "no read operations" };
   if (spec.ops.every((o) => o.blocker)) return { status: "skipped", slug: job.slug, reason: spec.ops[0]!.blocker! };
 
-  const category = categoryFor(job.categories);
+  const category = job.category ?? categoryFor(job.categories);
   const siteKey = job.slug.replace(/-(com|org|net|io|gov|edu|co|info|dev|app|me|uk|de|fr)(?=-|$)/g, "").replace(/-/g, "_").replace(/^(\d)/, "n$1").slice(0, 20).replace(/_+$/, "");
   const learn = await learnFromSpec(spec, siteKey, category);
   if (!learn.learned.length) {
@@ -72,6 +74,6 @@ export async function learnSite(job: SiteJob, outDir: string, opts: { mapPages?:
     status: "learned",
     slug: job.slug,
     actions: manifest.actions.length,
-    entry: { slug: manifest.slug, name: manifest.name, category, homepage: manifest.homepage, apiBase: manifest.apiBase, actions: manifest.actions.length, generatedAt: manifest.generatedAt },
+    entry: { slug: manifest.slug, name: manifest.name, category, homepage: manifest.homepage, apiBase: manifest.apiBase, actions: manifest.actions.length, generatedAt: manifest.generatedAt, ...(job.source === "curated" ? { featured: true } : {}) },
   };
 }

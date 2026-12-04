@@ -193,5 +193,17 @@ export function capOutput(output: unknown): object | null {
   const json = JSON.stringify(output);
   if (json === undefined) return null;
   if (Buffer.byteLength(json) <= MAX_OUTPUT_BYTES) return output as object;
+  // A long list keeps as many whole items as fit, so it stays usable (e.g. a full day's TV schedule).
+  if (Array.isArray(output)) {
+    const kept: unknown[] = [];
+    let size = 2;
+    for (const item of output) {
+      const n = Buffer.byteLength(JSON.stringify(item) ?? "null") + 1;
+      if (size + n > MAX_OUTPUT_BYTES) break;
+      kept.push(item);
+      size += n;
+    }
+    return kept;
+  }
   return { truncated: true, bytes: Buffer.byteLength(json), preview: json.slice(0, 2_000) };
 }

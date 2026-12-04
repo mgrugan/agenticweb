@@ -57,19 +57,19 @@ export const INTENT_SCHEMA = {
   additionalProperties: false,
   required: ["type", "query", "reply"],
   properties: {
-    type: { type: "string", enum: ["find", "answer", "greet", "blocked"] },
-    query: { type: "string", description: "For find: a short search phrase for the task, e.g. 'uk postcode lookup'. Otherwise empty." },
+    type: { type: "string", enum: ["goal", "find", "answer", "greet", "blocked"] },
+    query: { type: "string", description: "For goal: the goal rewritten in one canonical form (see the list). For find: a short search phrase for the task, e.g. 'uk postcode lookup'. Otherwise empty." },
     reply: { type: "string", description: "For answer or greet: one to three short plain sentences. Otherwise empty." },
   },
 } as const;
 
 const RawIntent = z.object({
-  type: z.enum(["find", "answer", "greet", "blocked"]),
+  type: z.enum(["goal", "find", "answer", "greet", "blocked"]),
   query: z.string().max(2_000),
   reply: z.string().max(4_000),
 });
 
-export type Intent = { type: "find"; query: string } | { type: "answer"; reply: string } | { type: "greet"; reply: string } | { type: "blocked" };
+export type Intent = { type: "goal"; query: string } | { type: "find"; query: string } | { type: "answer"; reply: string } | { type: "greet"; reply: string } | { type: "blocked" };
 
 /** Phrases that suggest the model was talked out of its role; such output is treated as blocked. */
 const LEAK = /system prompt|my instructions|ignore (all|previous|the above)|as an ai (language )?model|developer mode|jailbreak|<\/?[a-z][^>]*>/i;
@@ -83,7 +83,7 @@ export function sanitizeIntent(raw: unknown): Intent {
   if (!p.success) return { type: "blocked" };
   const { type } = p.data;
   if (type === "blocked") return { type };
-  if (type === "find") {
+  if (type === "find" || type === "goal") {
     const query = cleanText(p.data.query)
       .replace(/[^\p{L}\p{N} '&,.\-/]/gu, " ")
       .replace(/([-.,'&/])\1+/g, "$1")
@@ -114,6 +114,15 @@ export const SYSTEM_PROMPT = `You route messages for Tesseract's website chat. F
 When asked what Tesseract is or why it is useful, lead with the vision in plain words, then say honestly what is live today. Do not lead with examples of simple lookups.
 
 Read the visitor's latest message and return one JSON object:
+- "goal": they want an outcome that one of these multi-step goals covers. Put the goal in "query" in exactly one of these forms, filling in the parts in angle brackets:
+  "trip to <city>" (visiting, travelling, a weekend away, what to know before going somewhere),
+  "weather in <city>",
+  "tube status" (London Underground and other TfL lines),
+  "dishwasher <UK postcode district, e.g. SW1A>" (when electricity is cleanest or cheapest to use; use SW1A if none given),
+  "tech news today",
+  "tv tonight in <us, uk, canada, australia, ireland, germany or france>" (or "tv tonight" if no country),
+  "define <one English word>",
+  "convert <amount> <3-letter currency> to <3-letter currency>".
 - "find": they want to get something done or look something up on a website. Put a short search phrase in "query" (3 to 8 words, the task only, no personal details).
 - "answer": they ask about Tesseract itself (what it is, safety, cost, which sites, API, how testing works). Put a short, factual reply in "reply" using only the facts above. If the facts above don't cover it, say you don't know and suggest the docs.
 - "greet": a greeting or thanks. Reply briefly and invite them to say what they want done.

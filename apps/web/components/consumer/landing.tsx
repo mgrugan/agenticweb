@@ -22,6 +22,15 @@ const STEPS = [
   { title: "Serve", text: "Run tested actions over MCP and REST. Mostly read-only; changes ask first." },
 ];
 
+const DEMO = [
+  { site: "Open-Meteo", what: "Find Lisbon on the map", tool: "places.open_meteo_places_place.get" },
+  { site: "MET Norway", what: "Get the forecast there", tool: "travel.met_norway_weather_forecast.get" },
+  { site: "OpenHolidays", what: "Check Portugal's public holidays", tool: "travel.openholidays_holidays.list" },
+  { site: "Frankfurter", what: "Today's exchange rate to euros", tool: "finance.frankfurter_currency_rates.get" },
+];
+
+const GOALS = ["Plan a weekend in Lisbon", "Is the London Tube running right now?", "When is the best time to run my dishwasher in SW1A?", "What's on TV tonight?", "Convert 250 USD to JPY"];
+
 const ROADMAP = [
   { title: "Agent–agent", text: "Agents find each other, hand off tasks and show evidence, without sharing credentials or private history." },
   { title: "Agent–transaction", text: "Approved plans become actions like bookings and orders, within spending limits. Payments use existing providers." },
@@ -78,6 +87,43 @@ export function Landing() {
             unfamiliar services.
           </p>
           <p className="m-bridge">So we started with the web itself.</p>
+        </div>
+      </section>
+
+      {/* SEE IT WORK · one sentence, four websites, one answer */}
+      <section id="demo" className="m-sec m-left" data-morph="ring" data-place="right" data-scale="0.8">
+        <div className="m-copy m-copy-wide">
+          <Head kicker="See it work" h2="One sentence. Four websites. One answer." />
+          <p className="n-sub">
+            You give a goal. An agent connected to Tesseract picks tested actions on real websites, chains them together and hands back the answer. No forms,
+            no tabs, no copying between sites.
+          </p>
+          <div className="m-panel m-demo">
+            <p className="m-demo-ask">&ldquo;Plan a weekend in Lisbon&rdquo;</p>
+            <ol className="m-demo-steps">
+              {DEMO.map((d) => (
+                <li key={d.tool}>
+                  <span className="m-demo-site">{d.site}</span>
+                  <span>{d.what}</span>
+                  <code>{d.tool}</code>
+                </li>
+              ))}
+            </ol>
+            <p className="m-demo-out">→ Forecast for each day, any public holidays that close shops, and what your money is worth there.</p>
+          </div>
+          <div className="c-chips m-demo-chips">
+            {GOALS.map((g) => (
+              <Link key={g} href={`/app?goal=${encodeURIComponent(g)}`} className="c-chip">
+                {g}
+              </Link>
+            ))}
+          </div>
+          <p className="n-footnote">
+            Every step above is a tool your own agent gets when you connect it over MCP.{" "}
+            <Link href="/app/business#connect" className="c-link">
+              Connect Claude or any agent <ArrowRight size={15} />
+            </Link>
+          </p>
         </div>
       </section>
 

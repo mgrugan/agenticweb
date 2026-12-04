@@ -14,7 +14,7 @@ export interface SkillManifest {
   category: string;
   homepage: string | null;
   apiBase: string;
-  source: { kind: "apis.guru" | "site"; url: string };
+  source: { kind: "apis.guru" | "site" | "curated"; url: string };
   robots: string;
   map: Pick<SiteMap, "pages" | "forms" | "openSearch" | "apiSpecs" | "llmsTxt" | "skippedByRobots"> & { origin: string } | null;
   actions: Array<{
@@ -42,6 +42,8 @@ export interface SkillIndexEntry {
   apiBase: string;
   actions: number;
   generatedAt: string;
+  /** Hand-picked, everyday-useful site: shown first to people. */
+  featured?: boolean;
 }
 
 /** The OpenAPI document the engine executes from: only operations that passed live tests. */

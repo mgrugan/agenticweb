@@ -87,7 +87,8 @@ function cleanName(op: ApiOp): string {
 /** Hosts that are templates in the description, not a real shared service. */
 export const PLACEHOLDER_HOST = /(your[-_]?(domain|company|instance|site|server|org)|example\.(com|org|net)|localhost|\{|^127\.|\.local$|\.test$|\.invalid$)/i;
 /** Endpoints that only describe the API itself. */
-export const LOW_VALUE_PATH = /\/(health|healthz|healthcheck|version|ping|status|about|meta|metadata|heartbeat)\/?$|^\/?$/i;
+// Housekeeping endpoints at the top of an API (/status, /api/v1/health), not "…/Line/{id}/Status"-style data.
+export const LOW_VALUE_PATH = /\/(health|healthz|healthcheck|ping|heartbeat)\/?$|^(\/api)?(\/v\d+(\.\d+)?)?\/(version|status|about|meta|metadata)\/?$|^\/?$/i;
 
 export async function learnFromSpec(spec: ApiSpec, siteKey: string, category: string, opts: { maxTry?: number; maxActions?: number } = {}): Promise<LearnResult> {
   const rejected: RejectedOp[] = [];
