@@ -56,6 +56,8 @@ export async function systemRoutes(app: FastifyInstance, ctx: AppContext) {
     async (req, reply) => {
       const a = requireScope(req, "admin");
       if (req.body.provider === "anthropic" && !process.env.ANTHROPIC_API_KEY) throw new ApiError(400, "PROVIDER_NOT_CONFIGURED", "ANTHROPIC_API_KEY is not configured");
+      // Live-model benchmarks cost real money per task; keep any single run small.
+      if (req.body.provider === "anthropic" && req.body.tasks > 50) throw new ApiError(400, "TOO_MANY_TASKS", "live-model benchmark runs are limited to 50 tasks");
       const payload: BenchmarkJobPayload = { orgId: a.orgId, tasks: req.body.tasks, provider: req.body.provider };
       const job = await ctx.queues.benchmark.add(QUEUES.benchmark, payload, { attempts: 1, removeOnComplete: 100, removeOnFail: 100 });
       reply.status(202);

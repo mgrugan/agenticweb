@@ -1,3 +1,4 @@
+import { sameOrigin } from "@/lib/server/chat";
 import { adminKey, clientIp, jsonError, rateLimited, upstream } from "@/lib/server/upstream";
 
 /**
@@ -8,6 +9,8 @@ import { adminKey, clientIp, jsonError, rateLimited, upstream } from "@/lib/serv
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  // Only the signup form on this site may issue keys (blocks scripted cross-site requests).
+  if (!sameOrigin(req, [])) return jsonError(403, "Forbidden");
   const b = (await req.json().catch(() => ({}))) as { company?: unknown; email?: unknown };
   const company = typeof b.company === "string" ? b.company.trim().slice(0, 60) : "";
   const email = typeof b.email === "string" ? b.email.trim().slice(0, 120) : "";

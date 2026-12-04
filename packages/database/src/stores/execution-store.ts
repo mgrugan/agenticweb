@@ -126,7 +126,7 @@ export class DrizzleExecutionStore implements ExecutionStore {
         .update(executions)
         .set({
           status: done.status,
-          output: done.output === undefined ? null : (done.output as object),
+          output: capOutput(done.output),
           costUsd: done.costUsd,
           durationMs: done.durationMs,
           attempts: done.attempts,
@@ -184,4 +184,14 @@ export class DrizzleExecutionStore implements ExecutionStore {
 export async function latestWorkflowFor(db: Database, actionId: string) {
   const [w] = await db.select().from(workflowVersions).where(eq(workflowVersions.actionId, actionId)).orderBy(desc(workflowVersions.version)).limit(1);
   return w ?? null;
+}
+
+/** Stored outputs are capped so a site that returns a huge payload cannot bloat the database. */
+const MAX_OUTPUT_BYTES = 64_000;
+export function capOutput(output: unknown): object | null {
+  if (output === undefined || output === null) return null;
+  const json = JSON.stringify(output);
+  if (json === undefined) return null;
+  if (Buffer.byteLength(json) <= MAX_OUTPUT_BYTES) return output as object;
+  return { truncated: true, bytes: Buffer.byteLength(json), preview: json.slice(0, 2_000) };
 }

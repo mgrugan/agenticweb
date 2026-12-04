@@ -46,3 +46,9 @@ export function requireScope(req: FastifyRequest, ...scopes: ApiScope[]): AuthCo
   if (!scopes.some((s) => a.scopes.includes(s))) throw new ApiError(403, "INSUFFICIENT_SCOPE", `requires one of scopes: ${scopes.join(", ")}`);
   return a;
 }
+
+/** Admin keys see every execution in the org; any other key sees only its own agent's (none if it has no agent). */
+const NO_AGENT = "00000000-0000-0000-0000-000000000000";
+export function ownerScope(a: { scopes: string[]; agentId: string | null }): string | undefined {
+  return a.scopes.includes("admin") ? undefined : (a.agentId ?? NO_AGENT);
+}

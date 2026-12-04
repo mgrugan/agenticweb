@@ -1,4 +1,5 @@
 /** Server-side helpers shared by the consumer and business routes. Keys never reach the browser. */
+import { deriveKey } from "./derive-key";
 
 export const API_URL = (
   process.env.IAE_API_URL ?? (process.env.IAE_API_HOSTPORT ? `http://${process.env.IAE_API_HOSTPORT}` : "http://localhost:4000")
@@ -7,10 +8,7 @@ export const API_URL = (
 /** The API's public address, shown to companies for MCP and REST access. */
 export const PUBLIC_API_URL = (process.env.IAE_PUBLIC_API_URL ?? process.env.IAE_API_URL ?? "http://localhost:4000").replace(/\/$/, "");
 
-function derived(prefix: string): string | undefined {
-  const body = (process.env.DEMO_KEY_SECRET ?? "").replace(/[^A-Za-z0-9_-]/g, "");
-  return body.length >= 20 ? `iae_${prefix}_${body}` : undefined;
-}
+const derived = (prefix: string) => deriveKey(prefix);
 
 /** Admin key: used only by narrow server routes (issuing company keys). */
 export const adminKey = () => process.env.IAE_DASHBOARD_API_KEY ?? derived("00000000");
@@ -49,8 +47,16 @@ export function rateLimited(bucket: string, limit: number, windowMs: number): bo
   return h.count > limit;
 }
 
+/**
+ * The caller's IP for rate limiting. Production sits behind Cloudflare, which sets `cf-connecting-ip` itself
+ * (a forged one is rejected at the edge). The first X-Forwarded-For entry is whatever the caller sent, so it is
+ * never trusted; without Cloudflare the last entry (appended by the nearest proxy) is used.
+ */
 export function clientIp(req: Request): string {
-  return (req.headers.get("x-forwarded-for") ?? "").split(",")[0]!.trim() || "unknown";
+  const cf = req.headers.get("cf-connecting-ip")?.trim();
+  if (cf) return cf;
+  const hops = (req.headers.get("x-forwarded-for") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  return hops.at(-1) || "unknown";
 }
 
 /**

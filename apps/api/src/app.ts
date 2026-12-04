@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import Fastify, { type FastifyInstance } from "fastify";
 import cors from "@fastify/cors";
 import rateLimit from "@fastify/rate-limit";
@@ -64,7 +65,7 @@ export async function buildApp(opts: BuildOptions): Promise<{ app: FastifyInstan
   await app.register(rateLimit, {
     max: config.RATE_LIMIT_PER_MINUTE,
     timeWindow: "1 minute",
-    keyGenerator: (req) => (req.headers.authorization ? `k:${req.headers.authorization.slice(-16)}` : `ip:${req.ip}`),
+    keyGenerator: rateLimitKey,
     errorResponseBuilder: (_req, c) => ({ statusCode: 429, error: { code: "RATE_LIMITED", message: `rate limit exceeded, retry in ${Math.ceil(c.ttl / 1000)}s` } }),
   });
   await app.register(swagger, {
@@ -96,4 +97,17 @@ export async function buildApp(opts: BuildOptions): Promise<{ app: FastifyInstan
     if (!opts.redis) redis.disconnect();
   });
   return { app, ctx };
+}
+
+/**
+ * Rate-limit bucket: a hash of the whole presented key when there is one, otherwise the client IP.
+ * Behind Cloudflare the real client is `cf-connecting-ip` (Cloudflare overwrites it; the first X-Forwarded-For entry is
+ * whatever the caller sent), so that wins over req.ip.
+ */
+export function rateLimitKey(req: { headers: Record<string, string | string[] | undefined>; ip: string }): string {
+  const auth = req.headers.authorization ?? req.headers["x-api-key"];
+  const key = Array.isArray(auth) ? auth[0] : auth;
+  if (key) return `k:${createHash("sha256").update(key).digest("hex").slice(0, 32)}`;
+  const cf = req.headers["cf-connecting-ip"];
+  return `ip:${(Array.isArray(cf) ? cf[0] : cf)?.trim() || req.ip}`;
 }

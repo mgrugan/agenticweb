@@ -4,7 +4,7 @@ import { z } from "zod";
 import { categories, createService, findService, getActionDetail, listServices, searchActions, setServiceAuthorization } from "@iae/database";
 import { ActionSearchRequestZ, ActionStatus, TargetType } from "@iae/shared-types";
 import type { AppContext } from "../context.js";
-import { requireScope } from "../context.js";
+import { ownerScope, requireScope } from "../context.js";
 import { ApiError, notFound } from "../errors.js";
 import { checkUrl } from "@iae/policy-engine";
 
@@ -95,7 +95,7 @@ export async function registryRoutes(app: FastifyInstance, ctx: AppContext) {
 
   r.get("/v1/actions/:id", { schema: { tags: ["registry"], summary: "Action detail by id or key", params: z.object({ id: z.string().min(1).max(200) }) } }, async (req) => {
     const a = requireScope(req, "actions:read");
-    const d = await getActionDetail(db, a.orgId, req.params.id);
+    const d = await getActionDetail(db, a.orgId, req.params.id, ownerScope(a));
     if (!d) throw notFound("action");
     return d;
   });

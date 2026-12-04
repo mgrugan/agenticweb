@@ -1,9 +1,10 @@
-import { and, eq, sql } from "drizzle-orm";
-import { apiKeyFromSecret, resolveTestServicesUrl } from "./deploy-env.js";
+import { and, eq, inArray, isNull, sql } from "drizzle-orm";
+import { apiKeyFromSecret, legacyApiKeyFromSecret, resolveTestServicesUrl } from "./deploy-env.js";
+import { sha256 } from "@iae/policy-engine";
 import { createDb, type Database } from "./client.js";
 import { createApiKey } from "./queries/admin.js";
 import { syncSkills } from "./skills.js";
-import { actions, agents, organizations, permissions, services, users, workflowVersions, executions } from "./schema.js";
+import { actions, agents, apiKeys, organizations, permissions, services, users, workflowVersions, executions } from "./schema.js";
 import { CredentialVault } from "./vault.js";
 
 export const DEV_ADMIN_KEY = "iae_00000000_devAdminKeyForLocalDevelopmentOnly";
@@ -43,6 +44,12 @@ export async function seed(db: Database, opts: { testServicesUrl?: string; sandb
   const agentKey = opts.agentKey ?? process.env.SEED_AGENT_API_KEY ?? (secret ? apiKeyFromSecret("00000001", secret) : DEV_AGENT_KEY);
   await createApiKey(db, { orgId, userId: user!.id, name: "dashboard (admin)", scopes: ["admin"], rawKey: adminKey });
   await createApiKey(db, { orgId, agentId: agent!.id, name: "demo-agent", scopes: ["actions:read", "actions:execute", "discovery:read", "analytics:read"], rawKey: agentKey });
+  if (secret) {
+    // A real deployment: the development keys published in this repository and keys in the old (pre-HMAC)
+    // derived format must never authenticate.
+    const dead = [DEV_ADMIN_KEY, DEV_AGENT_KEY, legacyApiKeyFromSecret("00000000", secret), legacyApiKeyFromSecret("00000001", secret)].filter((k): k is string => Boolean(k) && k !== adminKey && k !== agentKey);
+    await db.update(apiKeys).set({ revokedAt: new Date() }).where(and(inArray(apiKeys.keyHash, dead.map(sha256)), isNull(apiKeys.revokedAt)));
+  }
 
   const vault = new CredentialVault(db);
   const serviceIds: Record<string, string> = {};

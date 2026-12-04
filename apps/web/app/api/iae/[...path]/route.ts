@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { deriveKey } from "@/lib/server/derive-key";
 
 /**
  * Server-side proxy to the IAE API. The dashboard API key lives only in the
@@ -12,8 +13,7 @@ const API_URL = (process.env.IAE_API_URL ?? (process.env.IAE_API_HOSTPORT ? `htt
 /** Dashboard key: explicit, or derived from the deployment's DEMO_KEY_SECRET (same rule as the seed). */
 function dashboardKey(): string | undefined {
   if (process.env.IAE_DASHBOARD_API_KEY) return process.env.IAE_DASHBOARD_API_KEY;
-  const body = (process.env.DEMO_KEY_SECRET ?? "").replace(/[^A-Za-z0-9_-]/g, "");
-  return body.length >= 20 ? `iae_00000000_${body}` : undefined;
+  return deriveKey("00000000");
 }
 const TIMEOUT_MS = 60_000;
 

@@ -197,7 +197,7 @@ export async function getWorkflow(db: Database, orgId: string, id: string): Prom
   return toWorkflowDTO(w, aggs.get(w.id));
 }
 
-export async function getActionDetail(db: Database, orgId: string, idOrKey: string): Promise<ActionDetailDTO | null> {
+export async function getActionDetail(db: Database, orgId: string, idOrKey: string, agentId?: string): Promise<ActionDetailDTO | null> {
   const row = await findAction(db, orgId, idOrKey);
   if (!row) return null;
   const a = row.a;
@@ -210,7 +210,7 @@ export async function getActionDetail(db: Database, orgId: string, idOrKey: stri
       coalesce(avg(duration_ms), 0) as lat, coalesce(avg(cost_usd), 0) as cost
     from executions where org_id = ${orgId} and action_id = ${a.id} and created_at > now() - interval '30 days'
     group by 1 order by 1`)) as unknown as Row[];
-  const recent = await listExecutions(db, orgId, { actionId: a.id, limit: 20, offset: 0 });
+  const recent = await listExecutions(db, orgId, { actionId: a.id, ...(agentId !== undefined ? { agentId } : {}), limit: 20, offset: 0 });
   return {
     ...toActionDTO(a, { slug: row.slug }, current, aggs.get(a.id)),
     workflows: wfs.map((w) => toWorkflowDTO(w, wfAggs.get(w.id))),

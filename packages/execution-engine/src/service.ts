@@ -232,7 +232,9 @@ export class ExecutionService {
     if (req.constraints.strategy) estimates = estimates.map((e) => (e.strategy === req.constraints.strategy ? e : { ...e, permitted: false }));
     // Human escalation is only selected explicitly or when it is the sole permitted option.
     const automated = estimates.filter((e) => e.permitted && e.strategy !== "human_escalation");
-    if (automated.length > 0 && req.constraints.strategy !== "human_escalation") {
+    // Escalating to a human puts work on an operator's desk, so only admin keys may ask for it.
+    const mayEscalate = principal.scopes.includes("admin");
+    if (!mayEscalate || (automated.length > 0 && req.constraints.strategy !== "human_escalation")) {
       estimates = estimates.map((e) => (e.strategy === "human_escalation" ? { ...e, permitted: false } : e));
     }
     const route = selectRoute(estimates, req.constraints.latencyWeight ?? this.cfg.latencyWeightPerSecond, req.constraints.maxCost);
@@ -417,7 +419,13 @@ export class ExecutionService {
       evidence: verification.evidence,
       usage,
     });
-    const outcome = await store.recordOutcome({
+    // Failures only move an action's health when they come from a trusted caller (an admin key or a system job).
+    // Anyone holding a public key can send inputs a site rejects (an unknown postcode, say), and that must not
+    // be able to degrade or disable an action for everyone. Verified successes always count.
+    const trustedCaller = principal.scopes.includes("admin") || principal.actor.startsWith("system:");
+    const outcome = !trustedCaller && status !== "VERIFIED_SUCCESS"
+      ? { disabled: false, reason: null }
+      : await store.recordOutcome({
       orgId: principal.orgId,
       actionId: action.id,
       workflowVersionId: strategy === "ai_exploration" ? null : workflowId,

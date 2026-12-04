@@ -102,10 +102,13 @@ export async function checkUrl(raw: string, policy: NetworkPolicy): Promise<UrlC
   if (url.username || url.password) return { allowed: false, reason: "credentials in URL are not allowed" };
   const host = url.hostname.replace(/^\[|\]$/g, "");
   const hostPort = `${host}:${url.port || (url.protocol === "https:" ? "443" : "80")}`;
-  const explicitPrivate = (policy.privateHostAllowlist ?? []).some((h) => h.toLowerCase() === hostPort.toLowerCase());
-  if (!explicitPrivate && !policy.allowedDomains.some((d) => hostMatchesDomain(host, d))) {
+  // Every request (and every redirect hop) must be on the service's own domain allowlist. The private-host
+  // allowlist only lifts the private-address block for a host the service itself declares; it never lets a
+  // request (or a redirect) reach a host the service did not name.
+  if (!policy.allowedDomains.some((d) => hostMatchesDomain(host, d))) {
     return { allowed: false, reason: `host ${host} is not on the service allowlist` };
   }
+  const explicitPrivate = (policy.privateHostAllowlist ?? []).some((h) => h.toLowerCase() === hostPort.toLowerCase());
   let addresses: string[];
   try {
     addresses = await (policy.resolver ?? defaultResolver)(host);

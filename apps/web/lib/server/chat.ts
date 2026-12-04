@@ -223,9 +223,8 @@ const json = (status: number, body: unknown, headers: Record<string, string> = {
 /** The browser falls back to the rule-based assistant whenever it gets this. */
 const fallback = (reason: string, status = 200, headers: Record<string, string> = {}) => json(status, { fallback: true, reason }, headers);
 
-export function clientIp(req: Request): string {
-  return (req.headers.get("x-forwarded-for") ?? "").split(",")[0]!.trim() || "unknown";
-}
+import { clientIp } from "./upstream";
+export { clientIp };
 
 /** Only this site's own pages may call the chat. Browsers always send Origin on POST. */
 export function sameOrigin(req: Request, allowed: string[]): boolean {

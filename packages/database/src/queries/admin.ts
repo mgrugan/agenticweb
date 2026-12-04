@@ -18,6 +18,8 @@ export interface AuthContext {
 
 export async function authenticateApiKey(db: Database, rawKey: string): Promise<AuthContext | null> {
   if (!/^iae_[a-f0-9]{8}_[A-Za-z0-9_-]{20,}$/.test(rawKey)) return null;
+  // The development keys are public (they are in the repository); a deployment with a real secret never accepts them.
+  if (process.env.DEMO_KEY_SECRET && rawKey.endsWith("ForLocalDevelopmentOnly")) return null;
   const hash = sha256(rawKey);
   const [row] = await db
     .select({ k: apiKeys, agentName: agents.name })
