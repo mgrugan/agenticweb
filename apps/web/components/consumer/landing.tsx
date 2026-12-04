@@ -70,7 +70,7 @@ export function Landing() {
         </BlurIn>
         <BlurIn className="n-cta" delay={0.75}>
           <LiquidMetal href="/app" size="lg">
-            Try Tesseract <ArrowRight size={18} />
+            Try the demo <ArrowRight size={18} />
           </LiquidMetal>
           <LiquidMetal href="/app/business" size="lg">
             For businesses

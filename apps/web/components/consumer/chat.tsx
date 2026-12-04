@@ -203,8 +203,12 @@ export function ChatApp() {
           {messages.length === 0 ? (
             <div className="chat-hello">
               <TesseractMark size={92} className="chat-hello-mark" />
+              <span className="chat-demo-tag">Demo</span>
               <h1>What do you want to get done?</h1>
-              <p>Give it a goal. It runs tested actions on real websites and hands you the answer, exactly as a connected AI agent would.</p>
+              <p>
+                This shows what an AI agent connected to Tesseract gets. Give it a goal: it runs tested actions on real websites and you see the
+                exact information the agent receives back.
+              </p>
             </div>
           ) : (
             <ol className="chat-thread" aria-live="polite">
@@ -505,6 +509,7 @@ function GoalCard({ goal, saved, onDone }: { goal: import("./goals").Goal; saved
       {result ? (
         result.brief.length ? (
           <div className="goal-brief">
+            <span className="goal-kicker">What a connected agent gets back</span>
             <b className="goal-title">{result.title}</b>
             <dl>
               {result.brief.map((l, i) => (
