@@ -51,11 +51,11 @@ export const fmtUsd = (v: number) => (v === 0 ? "$0" : v >= 1 ? `$${v.toFixed(2)
 export const fmtSec = (v: number) => (v === 0 ? "0" : v >= 10 ? `${Math.round(v)} s` : v >= 1 ? `${v.toFixed(1)} s` : `${Math.round(v * 1000)} ms`);
 const fmtX = (v: number) => (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(1));
 
-/** "Updated daily · 4 Dec 2026" from the snapshot's timestamp. */
+/** "Updated hourly · 4 Dec, 16:00 UTC" from the snapshot's timestamp. */
 export function asOfLabel(stats: PublicStats | null): string {
-  if (!stats) return "Updated daily";
+  if (!stats) return "Updated hourly";
   const d = new Date(stats.generatedAt);
-  return `Updated daily · ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}`;
+  return `Updated hourly · ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}, ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} UTC`;
 }
 
 export function LiveTally({ stats }: { stats: PublicStats | null }) {

@@ -81,9 +81,10 @@ const FRONTIER = { stepsPerTask: 8, inputTokensPerStep: 12_000, outputTokensPerS
 /** Used only until the engine has run enough real tasks to measure. */
 const DEFAULT_ENGINE = { costUsd: 0.0002, seconds: 0.25 };
 
-let cache: { day: string; value: PublicStats } | null = null;
-/** Public numbers are a daily snapshot, not live: computed once per UTC day and held until the next. */
-const utcDay = () => new Date().toISOString().slice(0, 10);
+let cache: { at: number; value: PublicStats } | null = null;
+let building: Promise<PublicStats> | null = null;
+/** The library grows during the day (new sites are re-tested and published continuously), so refresh hourly. */
+const REFRESH_MS = 60 * 60_000;
 
 function skillIndex(): Map<string, { name: string; homepage: string | null }> {
   const out = new Map<string, { name: string; homepage: string | null }>();
@@ -128,13 +129,14 @@ const titleCase = (slug: string) =>
     .join(" ") || slug;
 
 export async function publicStats(): Promise<PublicStats> {
-  if (cache && cache.day === utcDay()) return cache.value;
-  try {
-    return await buildStats();
-  } catch (e) {
-    if (cache) return cache.value; // keep yesterday's snapshot rather than show nothing
-    throw e;
+  if (cache && Date.now() - cache.at < REFRESH_MS) return cache.value;
+  // One rebuild at a time; visitors keep getting the previous snapshot while it runs.
+  building ??= buildStats().finally(() => (building = null));
+  if (cache) {
+    building.catch(() => undefined);
+    return cache.value;
   }
+  return building;
 }
 
 async function buildStats(): Promise<PublicStats> {
@@ -214,6 +216,6 @@ async function buildStats(): Promise<PublicStats> {
       priciest: { label: priciest.label, timesCheaper: priciest.costUsd / safeEngine },
     },
   };
-  cache = { day: utcDay(), value };
+  cache = { at: Date.now(), value };
   return value;
 }
