@@ -10,11 +10,13 @@ import { apisGuruCandidates, slugFor } from "./scout.js";
 import { CURATED, curatedSpec } from "./curated.js";
 import { research } from "./research.js";
 import { portalCandidates, portalSpec } from "./portals.js";
+import { screenRegistry, type ServerVerdict } from "./mcp-registry.js";
 import { readIndex, writeIndex } from "./skill.js";
 
 /**
  * Site agent CLI
  *   pnpm agent scout [--limit N] [--concurrency C] [--match text]   find open-API sites, test them, write skills
+ *   pnpm agent mcp [--limit N]                                     MCP servers from the official registry, screened for malware and injection
  *   pnpm agent portals [--limit N] [--match text]                  City and government open-data portals (OpenDataSoft, CKAN): one template, live-tested per portal
  *   pnpm agent research [--budget USD] [--limit N]                  Claude reads docs of free keyless APIs; live tests decide (spend capped across runs)
  *   pnpm agent map <url> [--pages N]                                 map one website (robots, pages, forms, API docs)
@@ -97,6 +99,52 @@ async function main() {
     });
     for (const o of r.learned) if (o.status === "learned") index.push(o.entry);
     writeIndex(outDir, index);
+    return;
+  }
+  if (cmd === "mcp") {
+    // Hosted MCP servers from the official registry, screened (see mcp-registry.ts). Nothing is downloaded or run.
+    const dir = join(outDir, "_mcp");
+    mkdirSync(dir, { recursive: true });
+    const prevPath = join(dir, "servers.json");
+    const prev = existsSync(prevPath) ? (JSON.parse(readFileSync(prevPath, "utf8")) as { servers: Array<Extract<ServerVerdict, { status: "accepted" }>> }).servers : [];
+    const prevHash = new Map(prev.map((s) => [s.name, s.toolsHash]));
+    const r = await screenRegistry({
+      ...(flag("limit") ? { limit: Number(flag("limit")) } : {}),
+      concurrency: Number(flag("concurrency", "16")),
+      ...(Number(flag("max-minutes", "0")) > 0 ? { stopAt: deadline } : {}),
+      onVerdict: (v, i, n) => {
+        if (v.status === "accepted") console.log(`[${i + 1}/${n}] ${v.name.padEnd(48)} accepted ${v.tools.filter((t) => t.verified).length}/${v.tools.length} tools verified`);
+        else if (v.danger) console.log(`[${i + 1}/${n}] ${v.name.padEnd(48)} DANGER   ${v.reason}`);
+      },
+    });
+    const accepted = r.verdicts.filter((v): v is Extract<ServerVerdict, { status: "accepted" }> => v.status === "accepted");
+    // Servers that dropped out of this run (unreachable today) keep their last good screening, unless flagged dangerous now.
+    const seen = new Set(r.verdicts.map((v) => v.name));
+    const kept = [...accepted, ...prev.filter((p) => !seen.has(p.name))].sort((a, b) => a.name.localeCompare(b.name));
+    const changed = accepted.filter((a) => prevHash.has(a.name) && prevHash.get(a.name) !== a.toolsHash).map((a) => a.name);
+    const rejected = r.verdicts.filter((v): v is Extract<ServerVerdict, { status: "rejected" }> => v.status === "rejected");
+    const reasons: Record<string, number> = {};
+    for (const v of rejected) reasons[v.reason.replace(/".*?"/g, "…").replace(/\(.*\)/, "").trim()] = (reasons[v.reason.replace(/".*?"/g, "…").replace(/\(.*\)/, "").trim()] ?? 0) + 1;
+    writeFileSync(prevPath, `${JSON.stringify({ generatedAt: new Date().toISOString(), servers: kept }, null, 1)}\n`);
+    writeFileSync(
+      join(dir, "report.json"),
+      `${JSON.stringify(
+        {
+          generatedAt: new Date().toISOString(),
+          registryServers: r.total,
+          screened: r.verdicts.length,
+          threatDomains: r.threatDomains,
+          accepted: accepted.length,
+          verifiedTools: accepted.reduce((n, s) => n + s.tools.filter((t) => t.verified).length, 0),
+          toolDefinitionsChanged: changed,
+          dangerous: rejected.filter((v) => v.danger).map((v) => ({ name: v.name, url: v.url, reason: v.reason })),
+          rejectedByReason: Object.fromEntries(Object.entries(reasons).sort((a, b) => b[1] - a[1]).slice(0, 25)),
+        },
+        null,
+        1,
+      )}\n`,
+    );
+    console.log(`${r.verdicts.length} screened, ${accepted.length} accepted, ${rejected.filter((v) => v.danger).length} flagged dangerous; ${kept.length} servers on file`);
     return;
   }
   if (cmd === "portals") {
