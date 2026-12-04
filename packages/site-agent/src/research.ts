@@ -17,9 +17,12 @@ import type { ApiSpec } from "./spec.js";
  * new call starts once the running total reaches the budget (across runs, not per run).
  */
 
-const CATALOG =
-  "https://raw.githubusercontent.com/public-apis/public-apis/master/README.md";
-const MODEL = "claude-sonnet-5-5";
+const CATALOGS = [
+  "https://raw.githubusercontent.com/public-apis/public-apis/master/README.md",
+  "https://raw.githubusercontent.com/marcelscruz/public-apis/main/README.md",
+];
+/** Haiku reads every page (cheap); Sonnet gets a second look only where Haiku's attempt didn't pass. */
+const MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5"] as const;
 const CATEGORIES = [
   "travel",
   "places",
@@ -112,37 +115,74 @@ function htmlToText(html: string): string {
     .trim();
 }
 
-/** Free, keyless, HTTPS entries from the public-apis catalog. */
+/** Free, keyless, HTTPS entries from the public API catalogs (tables in a README; column layout read from each header). */
 export async function loadCatalog(): Promise<Candidate[]> {
-  const res = await politeGet(CATALOG, {
-    accept: "text/plain",
-    maxBytes: 3_000_000,
-    timeoutMs: 30_000,
-  });
-  if (res.status !== 200)
-    throw new Error(`catalog unavailable (HTTP ${res.status})`);
   const out: Candidate[] = [];
-  let section = "";
-  for (const line of res.text.split("\n")) {
-    const h = /^###\s+(.+)/.exec(line);
-    if (h) section = h[1]!.trim();
-    const m =
-      /^\|\s*\[([^\]]+)\]\(([^)]+)\)\s*\|\s*([^|]*)\|\s*([^|]*)\|\s*([^|]*)\|/.exec(
-        line,
-      );
-    if (!m) continue;
-    const [, name, docs, description, auth, https] = m;
-    if (!/^\s*(No)?\s*$/i.test(auth!.replace(/`/g, ""))) continue;
-    if (!/yes/i.test(https!)) continue;
-    if (!docs!.startsWith("https://")) continue;
-    out.push({
-      name: name!.trim(),
-      docs: docs!.trim(),
-      description: description!.trim(),
-      section,
-    });
+  const seen = new Set<string>();
+  for (const url of CATALOGS) {
+    let res;
+    try {
+      res = await politeGet(url, { accept: "text/plain", maxBytes: 5_000_000, timeoutMs: 30_000 });
+    } catch {
+      continue;
+    }
+    if (res.status !== 200) continue;
+    let section = "";
+    let cols: string[] = [];
+    for (const line of res.text.split("\n")) {
+      const h = /^#{2,4}\s+(.+)/.exec(line);
+      if (h) section = h[1]!.trim();
+      if (!line.startsWith("|")) continue;
+      const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+      if (/^API$/i.test(cells[0] ?? "")) {
+        cols = cells.map((c) => c.toLowerCase());
+        continue;
+      }
+      const link = /^\[([^\]]+)\]\(([^)]+)\)/.exec(cells[0] ?? "");
+      if (!link || !cols.length) continue;
+      const auth = (cells[cols.indexOf("auth")] ?? "").replace(/`/g, "").trim();
+      const https = cols.includes("https") ? cells[cols.indexOf("https")] ?? "" : "yes";
+      const docs = link[2]!.trim();
+      if (auth && !/^no$/i.test(auth)) continue;
+      if (!/yes/i.test(https) || !docs.startsWith("https://")) continue;
+      const key = `${new URL(docs).hostname}|${link[1]!.trim().toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ name: link[1]!.trim(), docs, description: (cells[1] ?? "").trim(), section });
+    }
   }
   return out;
+}
+
+function toSpec(answer: Answer, c: Candidate): ApiSpec {
+  return {
+    title: (answer.name || c.name).slice(0, 80),
+    description: (answer.description || c.description).slice(0, 300),
+    baseUrl: answer.baseUrl.replace(/\/$/, ""),
+    ops: answer.ops
+      .slice(0, 4)
+      .filter((o) => o.params.every((p) => !p.required || IDENT.test(p.name)))
+      .map((o) => ({
+        path: o.path.startsWith("/") ? o.path : `/${o.path}`,
+        method: "GET" as const,
+        operationId: o.operationId.replace(/[^A-Za-z0-9_]/g, "_").slice(0, 40) || "op",
+        summary: o.summary.slice(0, 120),
+        description: o.summary.slice(0, 120),
+        tags: [o.resource.toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 24) || "items"],
+        blocker: null,
+        params: o.params
+          .filter((p) => IDENT.test(p.name))
+          .slice(0, 6)
+          .map((p) => ({
+            name: p.name,
+            in: p.in,
+            required: p.in === "path" ? true : p.required,
+            type: p.type,
+            example: p.type === "string" ? p.example : p.type === "boolean" ? p.example === "true" : Number(p.example),
+            description: p.description.slice(0, 200),
+          })),
+      })),
+  };
 }
 
 const slugOf = (name: string) =>
@@ -189,14 +229,10 @@ export async function research(opts: {
   );
 
   // effort low: this is extraction from a page, not open-ended reasoning, and it keeps the cost per site down.
-  const model = new AnthropicProvider({
-    model: MODEL,
-    effort: "low",
-    maxRetries: 3,
-  });
+  const models = MODELS.map((m) => new AnthropicProvider({ model: m, effort: "low", maxRetries: 3 }));
   const learned: Outcome[] = [];
   // Reserve a worst-case cost per call before starting it, so parallel calls can't overshoot the cap.
-  const WORST_CASE = (12_000 * 2 + 4_000 * 10) / 1_000_000;
+  const WORST_CASE = (12_000 * 2 + 4_000 * 10) / 1_000_000 + (14_000 * 0.1 + 4_000 * 0.5) / 1_000_000; // Sonnet + Haiku attempt
   let reserved = 0;
 
   await mapLimit(todo, opts.concurrency, async (c, i) => {
@@ -241,104 +277,61 @@ export async function research(opts: {
       if (text.length < 300)
         return mark("docs page has almost no text (probably needs JavaScript)");
 
-      let answer: Answer;
-      try {
-        const r = await model.generateStructured({
-          purpose: "site-agent.research",
-          task: { kind: "research_api", input: null },
-          system: SYSTEM,
-          prompt: `API: ${c.name}\nCatalog description: ${c.description}\nDocs URL: ${c.docs}\n\n<documentation untrusted="true">\n${text}\n</documentation>`,
-          schema: Answer,
-          maxTokens: 4000,
-        });
-        state.spentUsd += r.costUsd;
-        answer = r.data;
-      } catch (e) {
-        return mark(`model: ${(e as Error).message.slice(0, 100)}`);
-      } finally {
-        release();
-        save();
+      // Haiku first; Sonnet only if Haiku's description didn't pass live tests or it couldn't tell from the docs.
+      // A clear "needs a key / account" answer is final.
+      let last = "";
+      for (const [tier, model] of models.entries()) {
+        let answer: Answer;
+        try {
+          const r = await model.generateStructured({
+            purpose: "site-agent.research",
+            task: { kind: "research_api", input: null },
+            system: SYSTEM,
+            prompt: `API: ${c.name}\nCatalog description: ${c.description}\nDocs URL: ${c.docs}\n\n<documentation untrusted="true">\n${text}\n</documentation>`,
+            schema: Answer,
+            maxTokens: 4000,
+          });
+          state.spentUsd += r.costUsd;
+          answer = r.data;
+        } catch (e) {
+          last = `model: ${(e as Error).message.slice(0, 100)}`;
+          continue;
+        } finally {
+          save();
+        }
+        if (!answer.usable || !answer.ops.length) {
+          last = `not usable: ${answer.reason.slice(0, 140)}`;
+          if (/key|token|account|login|sign.?up|auth|paid|subscription|robots/i.test(answer.reason)) break;
+          continue;
+        }
+        let base: URL;
+        try {
+          base = new URL(answer.baseUrl);
+        } catch {
+          last = "model gave no valid base URL";
+          continue;
+        }
+        if (opts.knownHosts.has(base.hostname)) {
+          last = "already in the library";
+          break;
+        }
+        const out = await learnSite(
+          { slug: slugOf(c.name), specUrl: c.docs, prebuilt: toSpec(answer, c), categories: [], category: answer.category, homepage: c.docs, source: "researched" },
+          opts.outDir,
+        ).catch((e: Error): Outcome => ({ status: "skipped", slug: slugOf(c.name), reason: `agent error: ${e.message.slice(0, 100)}` }));
+        if (out.status === "learned") {
+          opts.onOutcome(out, i, todo.length);
+          opts.knownHosts.add(base.hostname);
+          learned.push(out);
+          last = `learned ${out.actions} (${MODELS[tier]})`;
+          break;
+        }
+        last = `skipped: ${out.reason}`;
+        // robots.txt or HTTPS problems won't change with a better description.
+        if (/robots|HTTPS|placeholder/i.test(out.reason)) break;
       }
-      if (!answer.usable || !answer.ops.length)
-        return mark(`not usable: ${answer.reason.slice(0, 140)}`);
-      let base: URL;
-      try {
-        base = new URL(answer.baseUrl);
-      } catch {
-        return mark("model gave no valid base URL");
-      }
-      if (opts.knownHosts.has(base.hostname))
-        return mark("already in the library");
-
-      const spec: ApiSpec = {
-        title: (answer.name || c.name).slice(0, 80),
-        description: (answer.description || c.description).slice(0, 300),
-        baseUrl: answer.baseUrl.replace(/\/$/, ""),
-        ops: answer.ops
-          .slice(0, 4)
-          .filter((o) =>
-            o.params.every((p) => !p.required || IDENT.test(p.name)),
-          )
-          .map((o) => ({
-            path: o.path.startsWith("/") ? o.path : `/${o.path}`,
-            method: "GET",
-            operationId:
-              o.operationId.replace(/[^A-Za-z0-9_]/g, "_").slice(0, 40) || "op",
-            summary: o.summary.slice(0, 120),
-            description: o.summary.slice(0, 120),
-            tags: [
-              o.resource
-                .toLowerCase()
-                .replace(/[^a-z0-9_]/g, "_")
-                .slice(0, 24) || "items",
-            ],
-            blocker: null,
-            params: o.params
-              .filter((p) => IDENT.test(p.name))
-              .slice(0, 6)
-              .map((p) => ({
-                name: p.name,
-                in: p.in,
-                required: p.in === "path" ? true : p.required,
-                type: p.type,
-                example:
-                  p.type === "string"
-                    ? p.example
-                    : p.type === "boolean"
-                      ? p.example === "true"
-                      : Number(p.example),
-                description: p.description.slice(0, 200),
-              })),
-          })),
-      };
-      const out = await learnSite(
-        {
-          slug: slugOf(c.name),
-          specUrl: c.docs,
-          prebuilt: spec,
-          categories: [],
-          category: answer.category,
-          homepage: c.docs,
-          source: "researched",
-        },
-        opts.outDir,
-      ).catch(
-        (e: Error): Outcome => ({
-          status: "skipped",
-          slug: slugOf(c.name),
-          reason: `agent error: ${e.message.slice(0, 100)}`,
-        }),
-      );
-      opts.onOutcome(out, i, todo.length);
-      if (out.status === "learned") {
-        opts.knownHosts.add(base.hostname);
-        learned.push(out);
-      }
-      mark(
-        out.status === "learned"
-          ? `learned ${out.actions}`
-          : `skipped: ${out.reason}`,
-      );
+      release();
+      mark(last || "no answer");
     } finally {
       release();
     }
