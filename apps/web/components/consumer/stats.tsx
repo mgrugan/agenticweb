@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { TesseractMark } from "@/components/nexa/logo";
 import type { ComparisonRow, PublicStats } from "@/lib/server/stats";
 
 /** Public stats: a daily snapshot, fetched once per page view (no live polling). */
@@ -240,7 +241,7 @@ function CompareChart({ stats }: { stats: PublicStats }) {
                 aria-label={`${r.label} (${r.provider}): ${format(v)}, ${ratio}% of the average`}
               >
                 <span className={`cc-badge ${r.kind !== "engine" && LOGO[r.provider] ? "logo" : ""}`} aria-hidden>
-                  {r.kind === "engine" ? "T" : LOGO[r.provider] ? <img src={LOGO[r.provider]} alt="" width={24} height={24} loading="lazy" decoding="async" /> : r.provider.slice(0, 1)}
+                  {r.kind === "engine" ? <TesseractMark size={16} weight={1.4} className="cc-mark" /> : LOGO[r.provider] ? <img src={LOGO[r.provider]} alt="" width={24} height={24} loading="lazy" decoding="async" /> : r.provider.slice(0, 1)}
                 </span>
                 <span className="cc-name">
                   {r.label}
