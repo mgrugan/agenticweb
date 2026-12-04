@@ -1,0 +1,164 @@
+{
+  "slug": "boj-time-series",
+  "name": "Bank of Japan Time Series",
+  "description": "Official Bank of Japan statistics, such as daily yen exchange rates and interest rates, looked up by database and series code.",
+  "category": "finance",
+  "homepage": "https://www.stat-search.boj.or.jp/info/api_manual_en.pdf",
+  "apiBase": "https://www.stat-search.boj.or.jp",
+  "source": {
+    "kind": "curated",
+    "url": "https://www.stat-search.boj.or.jp/info/api_manual_en.pdf"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://www.stat-search.boj.or.jp",
+    "pages": [
+      {
+        "path": "/info/api_manual_en.pdf",
+        "status": 200,
+        "title": "",
+        "links": 0
+      }
+    ],
+    "forms": [],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "finance.boj_time_series_metadata.get",
+      "name": "List of series in a database",
+      "description": "List of series in a database",
+      "method": "GET",
+      "path": "/api/v1/getMetadata",
+      "operationId": "databaseSeries",
+      "inputs": [
+        {
+          "name": "format",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Always json"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Language: en or jp"
+        },
+        {
+          "name": "db",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Database code"
+        }
+      ],
+      "testedWith": {
+        "format": "json",
+        "db": "FM08"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 188,
+          "bytes": 34008
+        },
+        {
+          "status": 200,
+          "latencyMs": 205,
+          "bytes": 34008
+        },
+        {
+          "status": 200,
+          "latencyMs": 194,
+          "bytes": 34008
+        }
+      ],
+      "responseShape": "{DATE:string,DB:string,MESSAGE:string,MESSAGEID:string,RESULTSET:[{…}],STATUS:number}"
+    },
+    {
+      "key": "finance.boj_time_series_series.get",
+      "name": "Values of a series over a period",
+      "description": "Values of a series over a period",
+      "method": "GET",
+      "path": "/api/v1/getDataCode",
+      "operationId": "seriesData",
+      "inputs": [
+        {
+          "name": "format",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Always json"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Language: en or jp"
+        },
+        {
+          "name": "db",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Database code, e.g. FM08 (foreign exchange rates)"
+        },
+        {
+          "name": "code",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Series code, e.g. FXERD01 (US dollar/yen spot rate at 9:00)"
+        },
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "First month, YYYYMM"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Last month, YYYYMM"
+        }
+      ],
+      "testedWith": {
+        "format": "json",
+        "db": "FM08",
+        "code": "FXERD01",
+        "startDate": "202401",
+        "endDate": "202401"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 776,
+          "bytes": 934
+        },
+        {
+          "status": 200,
+          "latencyMs": 784,
+          "bytes": 934
+        },
+        {
+          "status": 200,
+          "latencyMs": 686,
+          "bytes": 934
+        }
+      ],
+      "responseShape": "{DATE:string,MESSAGE:string,MESSAGEID:string,NEXTPOSITION:object,PARAMETER:{DB:string,ENDDATE:string,FORMAT:string,LANG:string,STARTDATE:string,STARTPOSITION:string},RESULTSET:[{…}],STATUS:number}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-04T21:14:03.360Z",
+  "agentVersion": "0.1.0"
+}
