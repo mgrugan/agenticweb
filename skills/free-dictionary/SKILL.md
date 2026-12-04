@@ -12,7 +12,7 @@ English definitions, pronunciations, synonyms and example sentences.
 
 ### Define an English word
 
-`text.free_dictionary_definition.get` · `GET /api/v2/entries/en/{word}` · passed 3/3 live tests, ~45 ms
+`text.free_dictionary_definition.get` · `GET /api/v2/entries/en/{word}` · passed 3/3 live tests, ~33 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

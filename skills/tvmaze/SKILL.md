@@ -12,7 +12,7 @@ TV listings and shows: what's on today in your country, and details for any seri
 
 ### What's on TV today in a country
 
-`entertainment.tvmaze_schedule.get` · `GET /schedule` · passed 3/3 live tests, ~356 ms
+`entertainment.tvmaze_schedule.get` · `GET /schedule` · passed 3/3 live tests, ~379 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Find a TV show
 
-`entertainment.tvmaze_shows.search` · `GET /search/shows` · passed 3/3 live tests, ~124 ms
+`entertainment.tvmaze_shows.search` · `GET /search/shows` · passed 3/3 live tests, ~132 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

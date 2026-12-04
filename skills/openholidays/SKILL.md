@@ -12,7 +12,7 @@ Public holidays for European countries, so you know when shops, offices and tran
 
 ### Countries with holiday data
 
-`travel.openholidays_countries.list` · `GET /Countries` · passed 3/3 live tests, ~122 ms
+`travel.openholidays_countries.list` · `GET /Countries` · passed 3/3 live tests, ~125 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Public holidays in a country between two dates
 
-`travel.openholidays_holidays.list` · `GET /PublicHolidays` · passed 3/3 live tests, ~122 ms
+`travel.openholidays_holidays.list` · `GET /PublicHolidays` · passed 3/3 live tests, ~125 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

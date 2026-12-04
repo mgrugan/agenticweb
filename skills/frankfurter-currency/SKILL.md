@@ -12,7 +12,7 @@ Live and historical currency exchange rates published by the European Central Ba
 
 ### Latest exchange rate between currencies
 
-`finance.frankfurter_currency_rates.get` · `GET /v1/latest` · passed 3/3 live tests, ~26 ms
+`finance.frankfurter_currency_rates.get` · `GET /v1/latest` · passed 3/3 live tests, ~25 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Example:
 
 ### List supported currencies
 
-`finance.frankfurter_currency_currencies.list` · `GET /v1/currencies` · passed 3/3 live tests, ~29 ms
+`finance.frankfurter_currency_currencies.list` · `GET /v1/currencies` · passed 3/3 live tests, ~30 ms
 
 Example:
 

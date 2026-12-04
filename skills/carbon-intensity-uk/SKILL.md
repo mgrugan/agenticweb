@@ -12,7 +12,7 @@ How clean Great Britain's electricity is now and over the next day, by postcode,
 
 ### Carbon intensity of GB electricity right now
 
-`data.carbon_intensity_intensity.get` · `GET /intensity` · passed 3/3 live tests, ~587 ms
+`data.carbon_intensity_intensity.get` · `GET /intensity` · passed 3/3 live tests, ~518 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Grid carbon intensity forecast for a postcode, half-hour by half-hour, for tw…
 
-`data.carbon_intensity_forecast.get` · `GET /regional/intensity/{from}/fw48h/postcode/{postcode}` · passed 3/3 live tests, ~2742 ms
+`data.carbon_intensity_forecast.get` · `GET /regional/intensity/{from}/fw48h/postcode/{postcode}` · passed 3/3 live tests, ~2361 ms
 
 Grid carbon intensity forecast for a postcode, half-hour by half-hour, for two days
 

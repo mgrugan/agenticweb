@@ -12,7 +12,7 @@ What the technology world is reading and discussing right now, and search across
 
 ### Front page stories, or search stories
 
-`media.hacker_news_stories.search` · `GET /api/v1/search` · passed 3/3 live tests, ~218 ms
+`media.hacker_news_stories.search` · `GET /api/v1/search` · passed 3/3 live tests, ~236 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

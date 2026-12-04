@@ -12,7 +12,7 @@ Weather forecasts for anywhere on Earth from the Norwegian Meteorological Instit
 
 ### Weather forecast for a location
 
-`travel.met_norway_weather_forecast.get` · `GET /weatherapi/locationforecast/2.0/compact` · passed 3/3 live tests, ~128 ms
+`travel.met_norway_weather_forecast.get` · `GET /weatherapi/locationforecast/2.0/compact` · passed 3/3 live tests, ~130 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

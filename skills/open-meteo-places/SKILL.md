@@ -12,7 +12,7 @@ Find any city, town or place in the world: its coordinates, country, timezone an
 
 ### Find a place by name
 
-`places.open_meteo_places_place.get` · `GET /v1/search` · passed 3/3 live tests, ~127 ms
+`places.open_meteo_places_place.get` · `GET /v1/search` · passed 3/3 live tests, ~134 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -12,7 +12,7 @@ Turn a postal code into a place name and coordinates, for 60 countries.
 
 ### Look up a postal code
 
-`places.zippopotam_postcode.get` · `GET /{country}/{postcode}` · passed 3/3 live tests, ~46 ms
+`places.zippopotam_postcode.get` · `GET /{country}/{postcode}` · passed 3/3 live tests, ~37 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
