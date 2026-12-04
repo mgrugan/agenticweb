@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { BlurIn, BlurText } from "@/components/nexa/blur-text";
 import { GlassLayer } from "@/components/nexa/glass";
+import { LiquidMetal } from "@/components/nexa/liquid-metal";
 import { OrbitHero } from "@/components/nexa/orbit-hero";
 import { categoryName } from "./lib";
 import { SavingsCharts, fmtUsd, useStats } from "./stats";
@@ -33,12 +34,9 @@ export function Landing() {
           today: Nexa maps websites, tests every action live and lets agents run them for a fraction of a frontier model&rsquo;s compute.
         </BlurIn>
         <BlurIn className="n-cta" delay={0.75}>
-          <Link href="/app" className="c-btn primary big lg-btn">
-            <GlassLayer tint={0.1} bevelDepth={22} body="rgb(30 24 80 / 0.35)" />
-            <span className="lg-content">
-              Try Nexa <ArrowRight size={18} />
-            </span>
-          </Link>
+          <LiquidMetal href="/app" size="lg">
+            Try Nexa <ArrowRight size={18} />
+          </LiquidMetal>
           <Link href="/app/business" className="c-btn big ghost lg-btn">
             <GlassLayer tint={0.04} bevelDepth={22} />
             <span className="lg-content">For businesses</span>
@@ -242,9 +240,9 @@ export function Landing() {
           Start with the tested web today.
         </p>
         <div className="n-cta center">
-          <Link href="/app/business#connect" className="c-btn primary big">
+          <LiquidMetal href="/app/business#connect" size="lg">
             Get an API key <ArrowRight size={18} />
-          </Link>
+          </LiquidMetal>
           <Link href="/app/docs" className="c-btn big ghost">
             Read the docs
           </Link>

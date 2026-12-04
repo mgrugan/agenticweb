@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { NexaWordmark } from "@/components/nexa/logo";
+import { LiquidMetal } from "@/components/nexa/liquid-metal";
 
 const LINKS = [
   { href: "/", label: "Home", icon: Home, top: false },
@@ -55,9 +56,9 @@ export function ConsumerShell({ children, wide = false }: { children: ReactNode;
               </Link>
             ))}
           </nav>
-          <Link href="/app/business#connect" className="c-btn primary c-bar-cta">
+          <LiquidMetal href="/app/business#connect" size="sm" className="c-bar-cta">
             Get API key
-          </Link>
+          </LiquidMetal>
         </div>
       </header>
 

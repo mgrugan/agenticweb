@@ -24,6 +24,7 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GlassLayer } from "@/components/nexa/glass";
+import { LiquidMetal } from "@/components/nexa/liquid-metal";
 import { NexaMark } from "@/components/nexa/logo";
 import { ThinkingOrb } from "@/components/nexa/thinking-orb";
 import { type ActionRef, COMMANDS, type Conversation, type Message, loadChats, newId, respond, saveChats } from "./assistant";
@@ -173,9 +174,9 @@ export function ChatApp() {
           <button className="chat-icon-btn chat-menu" onClick={() => setDrawer(true)} aria-label="Open menu">
             <Menu size={18} />
           </button>
-          <Link href="/app/business#connect" className="c-btn primary chat-cta">
+          <LiquidMetal href="/app/business#connect" size="sm">
             Get API key
-          </Link>
+          </LiquidMetal>
         </header>
 
         <div className={`chat-body ${messages.length ? "" : "empty"}`}>
@@ -291,10 +292,9 @@ export function ChatApp() {
                 <LayoutGrid size={18} />
               </button>
               <span className="chat-meta chat-hint">/ for commands · tested websites only</span>
-              <button className="chat-send lg-btn" aria-label="Send" disabled={!draft.trim() || thinking}>
-                <GlassLayer tint={0.12} bevelDepth={14} scale={50} body="rgb(40 30 110 / 0.4)" />
-                <ArrowUp size={18} className="lg-content" />
-              </button>
+              <LiquidMetal type="submit" icon className="chat-send-lm" aria-label="Send" disabled={!draft.trim() || thinking}>
+                <ArrowUp size={18} />
+              </LiquidMetal>
             </div>
           </form>
 

@@ -3,6 +3,7 @@
 import { ArrowRight, BadgeCheck, Bot, Gauge, ListChecks } from "lucide-react";
 import Link from "next/link";
 import { BlurText } from "@/components/nexa/blur-text";
+import { LiquidMetal } from "@/components/nexa/liquid-metal";
 import { LiveTally, fmtUsd, useStats } from "./stats";
 
 export function BusinessLanding() {
@@ -19,9 +20,9 @@ export function BusinessLanding() {
         <LiveTally stats={stats} />
         {error && !stats ? <p className="c-note bad">Live numbers are unavailable right now.</p> : null}
         <div className="c-cta">
-          <Link href="/app/business/directory" className="c-btn primary big">
+          <LiquidMetal href="/app/business/directory" size="lg">
             See which websites <ArrowRight size={18} />
-          </Link>
+          </LiquidMetal>
           <a href="#connect" className="c-btn big">
             Get an API key
           </a>

@@ -22,7 +22,7 @@ function fibonacciSphere(count: number, radius: number) {
   return positions;
 }
 
-function GlobeMesh({ dots, speed, size, theme, scrollSpin }: { dots: number; speed: number; size: number; theme: ThemeMode; scrollSpin: number }) {
+function GlobeMesh({ dots, speed, size, theme, scrollSpin, rings, color }: { dots: number; speed: number; size: number; theme: ThemeMode; scrollSpin: number; rings: boolean; color?: string }) {
   const groupRef = React.useRef<THREE.Group>(null);
   const idle = React.useRef(0);
   const spun = React.useRef(0);
@@ -45,7 +45,7 @@ function GlobeMesh({ dots, speed, size, theme, scrollSpin }: { dots: number; spe
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[positions, 3]} />
         </bufferGeometry>
-        <pointsMaterial color={primaryColor} size={size} sizeAttenuation transparent opacity={0.9} />
+        <pointsMaterial color={color ?? primaryColor} size={size} sizeAttenuation transparent opacity={color ? 1 : 0.9} depthWrite={false} />
       </points>
 
       {/* faint inner sphere for depth */}
@@ -55,6 +55,8 @@ function GlobeMesh({ dots, speed, size, theme, scrollSpin }: { dots: number; spe
       </mesh>
 
       {/* orbit rings */}
+      {rings ? (
+        <>
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[2.35, 0.006, 12, 120]} />
         <meshBasicMaterial color={primaryColor} transparent opacity={0.4} />
@@ -63,6 +65,8 @@ function GlobeMesh({ dots, speed, size, theme, scrollSpin }: { dots: number; spe
         <torusGeometry args={[2.6, 0.005, 12, 120]} />
         <meshBasicMaterial color={mutedColor} transparent opacity={0.3} />
       </mesh>
+        </>
+      ) : null}
     </group>
   );
 }
@@ -79,16 +83,20 @@ export type GlobeProps = {
   environment?: SceneContainerProps["environment"];
   /** Extra rotation driven by page scroll (0 = off, 1 = normal). */
   scrollSpin?: number;
+  /** Show the two orbit rings around the globe. */
+  rings?: boolean;
+  /** Override the dot colour (e.g. pure white for a brighter globe). */
+  color?: string;
 };
 
 /**
  * A dotted globe rotating slowly, with two orbit rings. Dots use `--primary`,
  * rings blend `--primary` and `--muted-foreground`. Theme-aware and offline.
  */
-export function Globe({ dots = 1800, speed = 0.3, size = 0.035, className, theme = "auto", environment = "night", scrollSpin = 0 }: GlobeProps) {
+export function Globe({ dots = 1800, speed = 0.3, size = 0.035, className, theme = "auto", environment = "night", scrollSpin = 0, rings = true, color }: GlobeProps) {
   return (
     <SceneContainer className={className} theme={theme} environment={environment} camera={[0, 0, 6]} fov={42}>
-      <GlobeMesh dots={dots} speed={speed} size={size} theme={theme} scrollSpin={scrollSpin} />
+      <GlobeMesh dots={dots} speed={speed} size={size} theme={theme} scrollSpin={scrollSpin} rings={rings} color={color} />
     </SceneContainer>
   );
 }
