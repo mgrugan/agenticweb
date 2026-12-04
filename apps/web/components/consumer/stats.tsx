@@ -258,7 +258,7 @@ function CompareChart({ stats }: { stats: PublicStats }) {
             <span className="cc-axis-track">
               <span className="cc-axis-0">0</span>
               <span className="cc-axis-avg">Average</span>
-              <span className="cc-axis-max">{format(top)}</span>
+              {avgPct < 82 ? <span className="cc-axis-max">{format(top)}</span> : null}
             </span>
             <span />
           </div>
