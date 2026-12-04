@@ -41,7 +41,7 @@ export function ConsumerShell({ children, wide = false }: { children: ReactNode;
 
   return (
     <div className="c">
-      <SpaceBackdrop />
+      <div className="c-sky c-plain" aria-hidden />
       <header className="c-bar">
         <div className="c-bar-inner">
           <button className="c-icon-btn c-menu-btn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>

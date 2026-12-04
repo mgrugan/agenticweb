@@ -1,14 +1,16 @@
 "use client";
 
 import { ArrowRight, BadgeCheck, Bot, BookOpen, Clock, Coins, Compass, Handshake, Map as MapIcon, MousePointerClick, Network, PlugZap, Receipt, ShieldCheck, UserCheck, Zap } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo } from "react";
 import { BlurIn, BlurText } from "@/components/nexa/blur-text";
 import { GlassLayer } from "@/components/nexa/glass";
 import { LiquidMetal } from "@/components/nexa/liquid-metal";
-import { OrbitHero } from "@/components/nexa/orbit-hero";
 import { categoryName } from "./lib";
 import { SavingsCharts, fmtUsd, useStats } from "./stats";
+
+const StarScene = dynamic(() => import("@/components/nexa/star-scene").then((m) => m.StarScene), { ssr: false });
 
 const fmtX = (v: number) => (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(1));
 
@@ -44,9 +46,9 @@ export function Landing() {
         </BlurIn>
       </section>
 
-      <div className="n-orbit-wrap">
-        <OrbitHero />
-      </div>
+      {/* The 3D star is pinned behind the page; this stage leaves room for it under the hero. */}
+      <StarScene />
+      <div className="n-star-stage" aria-hidden />
 
       {/* METRICS */}
       <section className="n-metrics" aria-label="Nexa in numbers" aria-live="polite">
