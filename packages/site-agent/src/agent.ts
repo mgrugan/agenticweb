@@ -16,7 +16,7 @@ export interface SiteJob {
   prebuilt?: ApiSpec;
   categories: string[];
   homepage: string | null;
-  source: "apis.guru" | "site" | "curated" | "researched";
+  source: "apis.guru" | "site" | "curated" | "researched" | "portal";
   /** Category to use as is (curated sites), instead of mapping directory categories. */
   category?: string;
 }

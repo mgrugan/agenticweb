@@ -9,11 +9,13 @@ import { mapLimit } from "./http.js";
 import { apisGuruCandidates, slugFor } from "./scout.js";
 import { CURATED, curatedSpec } from "./curated.js";
 import { research } from "./research.js";
+import { portalCandidates, portalSpec } from "./portals.js";
 import { readIndex, writeIndex } from "./skill.js";
 
 /**
  * Site agent CLI
  *   pnpm agent scout [--limit N] [--concurrency C] [--match text]   find open-API sites, test them, write skills
+ *   pnpm agent portals [--limit N] [--match text]                  City and government open-data portals (OpenDataSoft, CKAN): one template, live-tested per portal
  *   pnpm agent research [--budget USD] [--limit N]                  Claude reads docs of free keyless APIs; live tests decide (spend capped across runs)
  *   pnpm agent map <url> [--pages N]                                 map one website (robots, pages, forms, API docs)
  *   pnpm agent learn <spec-url> [--slug s] [--homepage url]          learn one site from its API description
@@ -94,6 +96,34 @@ async function main() {
       onOutcome: log,
     });
     for (const o of r.learned) if (o.status === "learned") index.push(o.entry);
+    writeIndex(outDir, index);
+    return;
+  }
+  if (cmd === "portals") {
+    // Open-data portals: every portal on a platform shares one API, so one template covers them all.
+    const index = readIndex(outDir);
+    const knownHosts = new Set(index.flatMap((e) => [e.apiBase, e.homepage].filter((u): u is string => !!u).map((u) => new URL(u).hostname)));
+    const match = flag("match");
+    let candidates = (await portalCandidates()).filter((c) => !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug));
+    if (match) candidates = candidates.filter((c) => c.origin.includes(match));
+    candidates = candidates.slice(0, Number(flag("limit", "2000")));
+    console.log(`${candidates.length} open-data portals to check`);
+    let done = 0;
+    await mapLimit(candidates, Number(flag("concurrency", "12")), async (c) => {
+      if (outOfTime()) return;
+      let o: Outcome;
+      const built = await portalSpec(c).catch((e: Error) => `agent error: ${e.message.slice(0, 100)}`);
+      if (typeof built === "string") o = { status: "skipped", slug: c.slug, reason: built };
+      else
+        o = await learnSite({ slug: c.slug, specUrl: c.apiBase, prebuilt: built.spec, categories: [], category: "government", homepage: c.origin, source: "portal" }, outDir, { mapPages: 1 }).catch(
+          (e: Error): Outcome => ({ status: "skipped", slug: c.slug, reason: `agent error: ${e.message.slice(0, 100)}` }),
+        );
+      log(o, done++, candidates.length);
+      if (o.status === "learned") {
+        index.push(o.entry);
+        if (done % 20 === 0) writeIndex(outDir, index);
+      }
+    });
     writeIndex(outDir, index);
     return;
   }

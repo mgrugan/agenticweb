@@ -14,7 +14,7 @@ export interface SkillManifest {
   category: string;
   homepage: string | null;
   apiBase: string;
-  source: { kind: "apis.guru" | "site" | "curated" | "researched"; url: string };
+  source: { kind: "apis.guru" | "site" | "curated" | "researched" | "portal"; url: string };
   robots: string;
   map: Pick<SiteMap, "pages" | "forms" | "openSearch" | "apiSpecs" | "llmsTxt" | "skippedByRobots"> & { origin: string } | null;
   actions: Array<{
