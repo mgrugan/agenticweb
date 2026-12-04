@@ -84,13 +84,13 @@ export function Landing() {
       {/* LIVE TODAY · helix with floating stats */}
       <section className="m-sec m-center m-tall" data-morph="helix" data-place="center">
         <div className="m-copy m-copy-center">
-          <Head kicker="Live today" h2="Map and test the web once." />
+          <Head kicker="Working today" h2="Map and test the web once." />
           <p className="n-sub">Tesseract does the slow work in advance, so agents don&rsquo;t have to read and guess page by page.</p>
         </div>
         <div className="m-helix" aria-live="polite">
           <div className="m-helix-side">
             <Float side={-1} depth={1}>
-              <Metric value={stats ? stats.siteCount.toLocaleString() : "–"} label="websites usable right now" />
+              <Metric value={stats ? stats.siteCount.toLocaleString() : "–"} label="websites usable · updated daily" />
             </Float>
             <Float side={-1} depth={0.55}>
               <Metric value={stats ? stats.actionCount.toLocaleString() : "–"} label="tested actions on them" />
@@ -106,7 +106,7 @@ export function Landing() {
             </Float>
           </div>
         </div>
-        {error && !stats ? <p className="c-note bad">Live numbers are unavailable right now.</p> : null}
+        {error && !stats ? <p className="c-note bad">The numbers are unavailable right now.</p> : null}
         <ol className="m-steps">
           {STEPS.map((s, i) => (
             <li key={s.title}>

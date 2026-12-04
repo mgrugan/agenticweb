@@ -18,7 +18,7 @@ export function BusinessLanding() {
           click through pages.
         </p>
         <LiveTally stats={stats} />
-        {error && !stats ? <p className="c-note bad">Live numbers are unavailable right now.</p> : null}
+        {error && !stats ? <p className="c-note bad">The numbers are unavailable right now.</p> : null}
         <div className="c-cta">
           <LiquidMetal href="/app/business/directory" size="lg">
             See which websites <ArrowRight size={18} />

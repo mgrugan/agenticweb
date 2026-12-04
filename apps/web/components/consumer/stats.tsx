@@ -3,24 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import type { ComparisonRow, PublicStats } from "@/lib/server/stats";
 
-/** Live public stats, refreshed every 30 seconds while the page is open. */
+/** Public stats: a daily snapshot, fetched once per page view (no live polling). */
 export function useStats(): { stats: PublicStats | null; error: boolean } {
   const [stats, setStats] = useState<PublicStats | null>(null);
   const [error, setError] = useState(false);
   useEffect(() => {
     let alive = true;
     const load = () =>
-      fetch("/api/public/stats", { cache: "no-store" })
+      fetch("/api/public/stats")
         .then((r) => (r.ok ? (r.json() as Promise<PublicStats>) : Promise.reject(new Error(String(r.status)))))
         .then(
           (s) => alive && (setStats(s), setError(false)),
           () => alive && setError(true),
         );
     void load();
-    const t = setInterval(load, 30_000);
     return () => {
       alive = false;
-      clearInterval(t);
     };
   }, []);
   return { stats, error };
@@ -52,6 +50,13 @@ export const fmtUsd = (v: number) => (v === 0 ? "$0" : v >= 1 ? `$${v.toFixed(2)
 export const fmtSec = (v: number) => (v === 0 ? "0" : v >= 10 ? `${Math.round(v)} s` : v >= 1 ? `${v.toFixed(1)} s` : `${Math.round(v * 1000)} ms`);
 const fmtX = (v: number) => (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(1));
 
+/** "Updated daily · 4 Dec 2026" from the snapshot's timestamp. */
+export function asOfLabel(stats: PublicStats | null): string {
+  if (!stats) return "Updated daily";
+  const d = new Date(stats.generatedAt);
+  return `Updated daily · ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}`;
+}
+
 export function LiveTally({ stats }: { stats: PublicStats | null }) {
   const sites = useCountUp(stats?.siteCount ?? null);
   const actions = useCountUp(stats?.actionCount ?? null);
@@ -59,14 +64,14 @@ export function LiveTally({ stats }: { stats: PublicStats | null }) {
     <div className="c-tally" aria-live="polite">
       <div>
         <span className="c-tally-num">{stats ? sites.toLocaleString() : "–"}</span>
-        <span className="c-tally-label">websites usable right now</span>
+        <span className="c-tally-label">websites usable</span>
       </div>
       <div>
         <span className="c-tally-num">{stats ? actions.toLocaleString() : "–"}</span>
         <span className="c-tally-label">tested actions on them</span>
       </div>
       <p className="c-tally-live">
-        <span className="c-dot" aria-hidden /> Live. Updates as our agent learns new sites.
+        {asOfLabel(stats)}
       </p>
     </div>
   );

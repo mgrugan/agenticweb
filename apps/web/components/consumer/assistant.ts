@@ -211,7 +211,7 @@ export async function respond(input: string, ctx: Ctx): Promise<Message | "clear
       case "/sites":
         return reply(
           ctx.siteCount != null
-            ? `Tesseract can use ${ctx.siteCount} websites right now, with ${ctx.actionCount} tested actions between them. More are added every day.`
+            ? `As of today's update, Tesseract can use ${ctx.siteCount} websites, with ${ctx.actionCount} tested actions between them. The numbers refresh once a day.`
             : "Tesseract adds new websites every day. Browse them all in the directory.",
           { links: [{ label: "Open the directory", href: "/app/business/directory" }] },
         );

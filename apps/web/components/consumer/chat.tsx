@@ -161,7 +161,7 @@ export function ChatApp() {
         </div>
         {stats ? (
           <p className="chat-meta chat-side-foot">
-            <span className="c-dot" aria-hidden /> {stats.siteCount} sites · {stats.actionCount} actions live
+            {stats.siteCount} sites · {stats.actionCount} actions · updated daily
           </p>
         ) : null}
       </aside>
