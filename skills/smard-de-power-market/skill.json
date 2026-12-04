@@ -1,0 +1,227 @@
+{
+  "slug": "smard-de-power-market",
+  "name": "SMARD German Electricity Market Data",
+  "description": "Hourly German electricity consumption from the Federal Network Agency: list the available weekly time blocks, then fetch the hourly values for one of them.",
+  "category": "data",
+  "homepage": "https://www.smard.de/en/user-guide",
+  "apiBase": "https://www.smard.de",
+  "source": {
+    "kind": "curated",
+    "url": "https://www.smard.de/en/user-guide"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://www.smard.de",
+    "pages": [
+      {
+        "path": "/en/user-guide",
+        "status": 200,
+        "title": "SMARD | User guide",
+        "links": 27
+      },
+      {
+        "path": "/en",
+        "status": 200,
+        "title": "SMARD | SMARD - Market data",
+        "links": 40
+      },
+      {
+        "path": "/en/about",
+        "status": 0,
+        "title": "",
+        "links": 0
+      }
+    ],
+    "forms": [
+      {
+        "page": "/en/user-guide",
+        "method": "GET",
+        "action": "https://www.smard.de/dynamic/action/en/6242/fuzzysearch",
+        "inputs": [
+          {
+            "name": "query",
+            "type": "text"
+          }
+        ],
+        "looksLikeSearch": true
+      },
+      {
+        "page": "/en/user-guide",
+        "method": "POST",
+        "action": "https://www.smard.de/postFeedback",
+        "inputs": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "topic",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "text",
+            "type": "textarea"
+          }
+        ],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/en/user-guide",
+        "method": "GET",
+        "action": "https://www.smard.de/en/user-guide",
+        "inputs": [
+          {
+            "name": "live",
+            "type": "radio"
+          },
+          {
+            "name": "live",
+            "type": "radio"
+          }
+        ],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/en",
+        "method": "GET",
+        "action": "https://www.smard.de/dynamic/action/en/6242/fuzzysearch",
+        "inputs": [
+          {
+            "name": "query",
+            "type": "text"
+          }
+        ],
+        "looksLikeSearch": true
+      },
+      {
+        "page": "/en",
+        "method": "POST",
+        "action": "https://www.smard.de/postFeedback",
+        "inputs": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "topic",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "text",
+            "type": "textarea"
+          }
+        ],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/en",
+        "method": "GET",
+        "action": "https://www.smard.de/en",
+        "inputs": [
+          {
+            "name": "live",
+            "type": "radio"
+          },
+          {
+            "name": "live",
+            "type": "radio"
+          }
+        ],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "data.smard_power_market_energy.get",
+      "name": "List the start timestamps of available weekly data blocks",
+      "description": "List the start timestamps of available weekly data blocks",
+      "method": "GET",
+      "path": "/app/chart_data/{filter}/DE/index_hour.json",
+      "operationId": "listTimeBlocks",
+      "inputs": [
+        {
+          "name": "filter",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Series ID: 410 (electricity consumption), 4169 (day-ahead price), 4068 (solar), 4067 (onshore wind)"
+        }
+      ],
+      "testedWith": {
+        "filter": 410
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 119,
+          "bytes": 8738
+        },
+        {
+          "status": 200,
+          "latencyMs": 118,
+          "bytes": 8738
+        },
+        {
+          "status": 200,
+          "latencyMs": 121,
+          "bytes": 8738
+        }
+      ],
+      "responseShape": "{timestamps:[number]}"
+    },
+    {
+      "key": "data.smard_power_market_energy2.get",
+      "name": "Get hourly electricity consumption for one weekly block",
+      "description": "Get hourly electricity consumption for one weekly block",
+      "method": "GET",
+      "path": "/app/chart_data/410/DE/410_DE_hour_{timestamp}.json",
+      "operationId": "getHourlyConsumption",
+      "inputs": [
+        {
+          "name": "timestamp",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Block start timestamp in milliseconds, taken from the time block list for series 410"
+        }
+      ],
+      "testedWith": {
+        "timestamp": "1764543600000"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 120,
+          "bytes": 4244
+        },
+        {
+          "status": 200,
+          "latencyMs": 118,
+          "bytes": 4244
+        },
+        {
+          "status": 200,
+          "latencyMs": 119,
+          "bytes": 4244
+        }
+      ],
+      "responseShape": "{meta_data:{created:number,version:number},series:[[number]]}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-04T22:15:56.807Z",
+  "agentVersion": "0.1.0"
+}

@@ -1,0 +1,245 @@
+{
+  "slug": "ohid-fingertips",
+  "name": "Fingertips Public Health Data (England)",
+  "description": "Public health indicators for English areas: list area types and areas, read what an indicator means, and get the latest values for every area in a profile.",
+  "category": "health",
+  "homepage": "https://fingertips.phe.org.uk/api",
+  "apiBase": "https://fingertips.phe.org.uk",
+  "source": {
+    "kind": "curated",
+    "url": "https://fingertips.phe.org.uk/api"
+  },
+  "robots": "2 rules apply",
+  "map": {
+    "origin": "https://fingertips.phe.org.uk",
+    "pages": [
+      {
+        "path": "/api",
+        "status": 200,
+        "title": "Public Health Data API",
+        "links": 2
+      }
+    ],
+    "forms": [
+      {
+        "page": "/api",
+        "method": "GET",
+        "action": "https://fingertips.phe.org.uk/api",
+        "inputs": [
+          {
+            "name": "baseUrl",
+            "type": "text"
+          },
+          {
+            "name": "apiKey",
+            "type": "text"
+          }
+        ],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "health.ohid_fingertips_areas.list",
+      "name": "List area types",
+      "description": "List area types",
+      "method": "GET",
+      "path": "/api/area_types",
+      "operationId": "listAreaTypes",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 464,
+          "bytes": 5642
+        },
+        {
+          "status": 200,
+          "latencyMs": 113,
+          "bytes": 5642
+        },
+        {
+          "status": 200,
+          "latencyMs": 113,
+          "bytes": 5642
+        }
+      ],
+      "responseShape": "[{CanBeDisplayedOnMap:boolean,Class:object,Id:number,Name:string,Sequence:number,Short:string}]"
+    },
+    {
+      "key": "health.ohid_fingertips_indicators.list",
+      "name": "List health profiles and their indicator groups",
+      "description": "List health profiles and their indicator groups",
+      "method": "GET",
+      "path": "/api/profiles",
+      "operationId": "listProfiles",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 330,
+          "bytes": 84146
+        },
+        {
+          "status": 200,
+          "latencyMs": 325,
+          "bytes": 84146
+        },
+        {
+          "status": 200,
+          "latencyMs": 322,
+          "bytes": 84146
+        }
+      ],
+      "responseShape": "[{DefaultAreaTypeId:number,DefaultTabId:number,GroupIds:[number],GroupMetadata:[{…}],HasAnyData:boolean,HasOwnFrontPage:boolean,HasRecentTrends:boolean,Id:number,IgnoredSpineChartAreas:[string],IsChangeFromPreviousPeriodShown:boolean,Key:string,Name:string}]"
+    },
+    {
+      "key": "health.ohid_fingertips_indicators.get",
+      "name": "Get the definition and source of indicators",
+      "description": "Get the definition and source of indicators",
+      "method": "GET",
+      "path": "/api/indicator_metadata/by_indicator_id",
+      "operationId": "getIndicatorMetadata",
+      "inputs": [
+        {
+          "name": "indicator_ids",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated indicator IDs, e.g. 90366 (life expectancy at birth)"
+        }
+      ],
+      "testedWith": {
+        "indicator_ids": "90366"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 114,
+          "bytes": 756
+        },
+        {
+          "status": 200,
+          "latencyMs": 114,
+          "bytes": 756
+        },
+        {
+          "status": 200,
+          "latencyMs": 115,
+          "bytes": 756
+        }
+      ],
+      "responseShape": "{90366:{AlwaysShowAgeWithIndicatorName:boolean,AlwaysShowSexWithIndicatorName:boolean,AlwaysShowYearRangeWithIndicatorName:boolean,ConfidenceIntervalMethod:{…},DataChange:{…},DataQualityNote:{…},Descriptive:{…},IID:number,InequalitiesExcludedCategoryTypeIds:[],LatestChangeTimestampOverride:string,ShouldCountBeDisplayed:boolean,SpecialCases:object}}"
+    },
+    {
+      "key": "health.ohid_fingertips_areas.get",
+      "name": "List the areas of an area type",
+      "description": "List the areas of an area type",
+      "method": "GET",
+      "path": "/api/areas/by_area_type",
+      "operationId": "listAreas",
+      "inputs": [
+        {
+          "name": "area_type_id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Area type ID"
+        }
+      ],
+      "testedWith": {
+        "area_type_id": 6
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 116,
+          "bytes": 925
+        },
+        {
+          "status": 200,
+          "latencyMs": 112,
+          "bytes": 925
+        },
+        {
+          "status": 200,
+          "latencyMs": 113,
+          "bytes": 925
+        }
+      ],
+      "responseShape": "[{AreaTypeId:number,Code:string,Name:string,Short:string}]"
+    },
+    {
+      "key": "health.ohid_fingertips_indicators2.list",
+      "name": "Get the latest values of a profile's indicators for all areas",
+      "description": "Get the latest values of a profile's indicators for all areas",
+      "method": "GET",
+      "path": "/api/latest_data/all_indicators_in_profile_group_for_child_areas",
+      "operationId": "getLatestProfileData",
+      "inputs": [
+        {
+          "name": "profile_id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Profile ID, e.g. 19 (Public Health Outcomes Framework)"
+        },
+        {
+          "name": "group_id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Indicator group (domain) ID within the profile"
+        },
+        {
+          "name": "area_type_id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Area type ID, e.g. 6 (regions)"
+        },
+        {
+          "name": "parent_area_code",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Parent area code, e.g. E92000001 (England)"
+        }
+      ],
+      "testedWith": {
+        "profile_id": 19,
+        "group_id": 1938132696,
+        "area_type_id": 6,
+        "parent_area_code": "E92000001"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 323,
+          "bytes": 54396
+        },
+        {
+          "status": 200,
+          "latencyMs": 323,
+          "bytes": 54396
+        },
+        {
+          "status": 200,
+          "latencyMs": 324,
+          "bytes": 54396
+        }
+      ],
+      "responseShape": "[{Age:{…},Category:{…},ComparatorMethodId:number,Data:[{…}],DateChanges:{…},GroupId:number,Grouping:[{…}],IID:number,PolarityId:number,RecentTrends:{…},Sequence:number,Sex:{…}}]"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-04T22:15:57.839Z",
+  "agentVersion": "0.1.0"
+}

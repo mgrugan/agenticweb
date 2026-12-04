@@ -1,0 +1,151 @@
+{
+  "slug": "doi-handle-resolver",
+  "name": "DOI Resolver",
+  "description": "Check that a DOI exists, see the web address it points to, and find which registration agency (Crossref, DataCite and others) issued it.",
+  "category": "data",
+  "homepage": "https://www.doi.org/the-identifier/resources/factsheets/doi-resolution-documentation",
+  "apiBase": "https://doi.org",
+  "source": {
+    "kind": "curated",
+    "url": "https://www.doi.org/the-identifier/resources/factsheets/doi-resolution-documentation"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://www.doi.org",
+    "pages": [
+      {
+        "path": "/the-identifier/resources/factsheets/doi-resolution-documentation",
+        "status": 200,
+        "title": "DOI® Resolution Documentation",
+        "links": 39
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "title": "Home Page",
+        "links": 29
+      },
+      {
+        "path": "/the-foundation/about-us/",
+        "status": 200,
+        "title": "About Us",
+        "links": 26
+      }
+    ],
+    "forms": [
+      {
+        "page": "/",
+        "method": "POST",
+        "action": "https://doi.org/",
+        "inputs": [
+          {
+            "name": "hdl",
+            "type": "text"
+          }
+        ],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "data.doi_handle_resolver_doi.get",
+      "name": "Resolve a DOI to its target URL",
+      "description": "Resolve a DOI to its target URL",
+      "method": "GET",
+      "path": "/api/handles/{prefix}/{suffix}",
+      "operationId": "resolveDoi",
+      "inputs": [
+        {
+          "name": "prefix",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Part of the DOI before the slash"
+        },
+        {
+          "name": "suffix",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Part of the DOI after the slash"
+        }
+      ],
+      "testedWith": {
+        "prefix": "10.1038",
+        "suffix": "nature12373"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 48,
+          "bytes": 528
+        },
+        {
+          "status": 200,
+          "latencyMs": 52,
+          "bytes": 528
+        },
+        {
+          "status": 200,
+          "latencyMs": 78,
+          "bytes": 528
+        }
+      ],
+      "responseShape": "{handle:string,responseCode:number,values:[{…}]}"
+    },
+    {
+      "key": "data.doi_handle_resolver_doi2.get",
+      "name": "Find which agency registered a DOI",
+      "description": "Find which agency registered a DOI",
+      "method": "GET",
+      "path": "/doiRA/{prefix}/{suffix}",
+      "operationId": "getDoiRegistrationAgency",
+      "inputs": [
+        {
+          "name": "prefix",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Part of the DOI before the slash"
+        },
+        {
+          "name": "suffix",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Part of the DOI after the slash"
+        }
+      ],
+      "testedWith": {
+        "prefix": "10.1038",
+        "suffix": "nature12373"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 47,
+          "bytes": 66
+        },
+        {
+          "status": 200,
+          "latencyMs": 51,
+          "bytes": 66
+        },
+        {
+          "status": 200,
+          "latencyMs": 48,
+          "bytes": 66
+        }
+      ],
+      "responseShape": "[{DOI:string,RA:string}]"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-04T22:16:15.506Z",
+  "agentVersion": "0.1.0"
+}

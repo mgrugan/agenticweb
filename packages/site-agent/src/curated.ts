@@ -5,6 +5,9 @@ import { FIN_COMPLIANCE } from "./curated-fin-compliance.js";
 import { MKT_WEB } from "./curated-mkt-web.js";
 import { MKT_INTEL } from "./curated-mkt-intel.js";
 import { FIN_MARKETS } from "./curated-fin-markets.js";
+import { ACCOUNTING } from "./curated-accounting.js";
+import { TEACHING } from "./curated-teaching.js";
+import { DATA_AGENCY } from "./curated-data-agency.js";
 
 /**
  * Hand-picked, genuinely useful websites. Each one is free, needs no account or key, and its robots.txt
@@ -228,7 +231,7 @@ const DROP = new Set([
  * market and competitor signals). Several researchers covered overlapping ground, so when two entries from
  * different lists use the same host, the one with more actions is kept.
  */
-const WORKFLOW_LISTS: CuratedSite[][] = [FIN_COMPLIANCE, MKT_WEB, MKT_INTEL, FIN_MARKETS];
+const WORKFLOW_LISTS: CuratedSite[][] = [FIN_COMPLIANCE, MKT_WEB, MKT_INTEL, FIN_MARKETS, ACCOUNTING, TEACHING, DATA_AGENCY];
 const WORKFLOW: CuratedSite[] = (() => {
   const best = new Map<string, { site: CuratedSite; list: number }>();
   const out: CuratedSite[] = [];

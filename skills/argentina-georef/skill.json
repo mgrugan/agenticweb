@@ -1,0 +1,225 @@
+{
+  "slug": "argentina-georef",
+  "name": "Argentina Georef (address normalisation)",
+  "description": "Normalise and geocode Argentine addresses and look up official provinces and municipalities with their codes.",
+  "category": "places",
+  "homepage": "https://datosgobar.github.io/georef-ar-api/",
+  "apiBase": "https://apis.datos.gob.ar",
+  "source": {
+    "kind": "curated",
+    "url": "https://datosgobar.github.io/georef-ar-api/"
+  },
+  "robots": "no rules for us (allowed)",
+  "map": {
+    "origin": "https://datosgobar.github.io",
+    "pages": [
+      {
+        "path": "/georef-ar-api/",
+        "status": 200,
+        "title": "API del Servicio de Normalización de Datos Geográficos de Argentina | API Georef",
+        "links": 70
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "title": "Datos Abiertos Hub",
+        "links": 32
+      },
+      {
+        "path": "/georef-ar-api/quick-start/",
+        "status": 200,
+        "title": "Ejemplos de uso | API Georef",
+        "links": 82
+      }
+    ],
+    "forms": [],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "places.argentina_georef_reference.list",
+      "name": "List Argentine provinces with their official codes",
+      "description": "List Argentine provinces with their official codes",
+      "method": "GET",
+      "path": "/georef/api/provincias",
+      "operationId": "listProvinces",
+      "inputs": [
+        {
+          "name": "max",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum results"
+        }
+      ],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 204,
+          "bytes": 2395
+        },
+        {
+          "status": 200,
+          "latencyMs": 213,
+          "bytes": 2395
+        },
+        {
+          "status": 200,
+          "latencyMs": 215,
+          "bytes": 2395
+        }
+      ],
+      "responseShape": "{cantidad:number,inicio:number,parametros:{},provincias:[{…}],total:number}"
+    },
+    {
+      "key": "places.argentina_georef_geocoding.list",
+      "name": "Normalise and geocode an Argentine address",
+      "description": "Normalise and geocode an Argentine address",
+      "method": "GET",
+      "path": "/georef/api/direcciones",
+      "operationId": "normalizeAddress",
+      "inputs": [
+        {
+          "name": "direccion",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Street and number"
+        },
+        {
+          "name": "provincia",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Province name or code to narrow the match"
+        },
+        {
+          "name": "max",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum results"
+        }
+      ],
+      "testedWith": {
+        "direccion": "Av Corrientes 1000"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 226,
+          "bytes": 1266
+        },
+        {
+          "status": 200,
+          "latencyMs": 211,
+          "bytes": 1266
+        },
+        {
+          "status": 200,
+          "latencyMs": 198,
+          "bytes": 1266
+        }
+      ],
+      "responseShape": "{cantidad:number,direcciones:[{…}],inicio:number,parametros:{direccion:{…}},total:number}"
+    },
+    {
+      "key": "places.argentina_georef_reference2.list",
+      "name": "Find municipalities by name",
+      "description": "Find municipalities by name",
+      "method": "GET",
+      "path": "/georef/api/municipios",
+      "operationId": "searchMunicipalities",
+      "inputs": [
+        {
+          "name": "nombre",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Municipality name"
+        },
+        {
+          "name": "max",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum results"
+        }
+      ],
+      "testedWith": {
+        "nombre": "rosario"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 199,
+          "bytes": 1440
+        },
+        {
+          "status": 200,
+          "latencyMs": 198,
+          "bytes": 1440
+        },
+        {
+          "status": 200,
+          "latencyMs": 218,
+          "bytes": 1440
+        }
+      ],
+      "responseShape": "{cantidad:number,inicio:number,municipios:[{…}],parametros:{nombre:string},total:number}"
+    },
+    {
+      "key": "places.argentina_georef_geocoding.get",
+      "name": "Find the province, department and municipality at a point",
+      "description": "Find the province, department and municipality at a point",
+      "method": "GET",
+      "path": "/georef/api/ubicacion",
+      "operationId": "locatePoint",
+      "inputs": [
+        {
+          "name": "lat",
+          "in": "query",
+          "required": true,
+          "type": "number",
+          "description": "Latitude"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "required": true,
+          "type": "number",
+          "description": "Longitude"
+        }
+      ],
+      "testedWith": {
+        "lat": -34.6037,
+        "lon": -58.3816
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 209,
+          "bytes": 256
+        },
+        {
+          "status": 200,
+          "latencyMs": 208,
+          "bytes": 256
+        },
+        {
+          "status": 200,
+          "latencyMs": 210,
+          "bytes": 256
+        }
+      ],
+      "responseShape": "{parametros:{lat:number,lon:number},ubicacion:{departamento:{…},lat:number,lon:number,municipio:{…},provincia:{…}}}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-04T22:09:04.833Z",
+  "agentVersion": "0.1.0"
+}

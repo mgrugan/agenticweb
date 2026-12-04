@@ -1,0 +1,220 @@
+{
+  "slug": "israel-cbs-price-indices",
+  "name": "Israel CBS Price Indices",
+  "description": "Israel's Central Bureau of Statistics price indices: read the consumer price index and uplift an amount between two dates for indexation clauses.",
+  "category": "government",
+  "homepage": "https://www.cbs.gov.il/en/Pages/Api-interface.aspx",
+  "apiBase": "https://api.cbs.gov.il",
+  "source": {
+    "kind": "curated",
+    "url": "https://www.cbs.gov.il/en/Pages/Api-interface.aspx"
+  },
+  "robots": "no rules for us (allowed)",
+  "map": {
+    "origin": "https://www.cbs.gov.il",
+    "pages": [
+      {
+        "path": "/en/Pages/Api-interface.aspx",
+        "status": 200,
+        "title": "CBS Site - API interface",
+        "links": 24
+      },
+      {
+        "path": "/en",
+        "status": 200,
+        "title": "Central Bureau of Statistics Home",
+        "links": 2
+      },
+      {
+        "path": "/en/Pages/%7B%7B%20topLevel.URL%20||%20topLevel.ListItemUrl%20||%20'",
+        "status": 200,
+        "title": "",
+        "links": 0
+      }
+    ],
+    "forms": [
+      {
+        "page": "/en/Pages/Api-interface.aspx",
+        "method": "POST",
+        "action": "https://www.cbs.gov.il/en/Pages/Api-interface.aspx",
+        "inputs": [
+          {
+            "name": "search",
+            "type": "text"
+          },
+          {
+            "name": "searchGoogle",
+            "type": "text"
+          },
+          {
+            "name": "searchSdarut",
+            "type": "text"
+          }
+        ],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/en/cbsNewBrand/Pages/default.aspx",
+        "method": "POST",
+        "action": "https://www.cbs.gov.il/en/cbsNewBrand/Pages/default.aspx",
+        "inputs": [],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "government.israel_cbs_price_ind_inflation.get",
+      "name": "Recent values of a price index",
+      "description": "Recent values of a price index",
+      "method": "GET",
+      "path": "/index/data/price",
+      "operationId": "getPriceIndex",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Index code; 120010 is the general consumer price index"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format"
+        },
+        {
+          "name": "download",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Keep false to get JSON in the response"
+        },
+        {
+          "name": "last",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of latest months"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "en or he"
+        }
+      ],
+      "testedWith": {
+        "id": 120010,
+        "format": "json",
+        "download": false
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 892,
+          "bytes": 15015
+        },
+        {
+          "status": 200,
+          "latencyMs": 272,
+          "bytes": 15015
+        },
+        {
+          "status": 200,
+          "latencyMs": 275,
+          "bytes": 15015
+        }
+      ],
+      "responseShape": "{month:[{…}],paging:{base_url:object,current_page:number,current_url:string,first_url:string,last_page:number,last_url:string,next_url:string,page_size:number,previous_url:object,total_items:number},quarter:object}"
+    },
+    {
+      "key": "government.israel_cbs_price_ind_inflation2.get",
+      "name": "Uplift an amount by a price index between two dates",
+      "description": "Uplift an amount by a price index between two dates",
+      "method": "GET",
+      "path": "/index/data/calculator/{id}",
+      "operationId": "calculateIndexation",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Index code"
+        },
+        {
+          "name": "value",
+          "in": "query",
+          "required": true,
+          "type": "number",
+          "description": "Amount to uplift"
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Start date DD-MM-YYYY"
+        },
+        {
+          "name": "toDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "End date DD-MM-YYYY"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format"
+        },
+        {
+          "name": "download",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Keep false"
+        }
+      ],
+      "testedWith": {
+        "id": 120010,
+        "value": 100,
+        "date": "01-01-2020",
+        "toDate": "01-01-2024",
+        "format": "json",
+        "download": false
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 208,
+          "bytes": 393
+        },
+        {
+          "status": 200,
+          "latencyMs": 213,
+          "bytes": 393
+        },
+        {
+          "status": 200,
+          "latencyMs": 213,
+          "bytes": 393
+        }
+      ],
+      "responseShape": "{answer:{Koeff:number,base_year:string,chaining_coefficient:number,change_percent:number,from_index_date:string,from_index_value:number,from_value:number,mult_max:number,mult_min:number,to_index_date:string,to_index_value:number,to_value:number},request:{code:number,currency:string,from_date:string,sum:number,to_date:string}}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-04T22:09:11.377Z",
+  "agentVersion": "0.1.0"
+}

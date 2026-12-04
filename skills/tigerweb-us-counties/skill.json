@@ -1,0 +1,202 @@
+{
+  "slug": "tigerweb-us-counties",
+  "name": "US Census TIGERweb Counties",
+  "description": "Find the official US county name and FIPS/GEOID code by name, by state, or for a latitude/longitude point.",
+  "category": "places",
+  "homepage": "https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_restmapservice.html",
+  "apiBase": "https://tigerweb.geo.census.gov",
+  "source": {
+    "kind": "curated",
+    "url": "https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_restmapservice.html"
+  },
+  "robots": "no rules for us (allowed)",
+  "map": {
+    "origin": "https://tigerweb.geo.census.gov",
+    "pages": [
+      {
+        "path": "/tigerwebmain/TIGERweb_restmapservice.html",
+        "status": 200,
+        "title": "TIGERweb REST Services",
+        "links": 216
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "title": "TIGERweb Redirect",
+        "links": 0
+      },
+      {
+        "path": "/tigerwebmain/TIGERweb_template_040202012.html",
+        "status": 404,
+        "title": "TigerWeb Error Page",
+        "links": 0
+      }
+    ],
+    "forms": [],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "places.tigerweb_us_counties_fips.get",
+      "name": "Find US counties by name or state FIPS code",
+      "description": "Find US counties by name or state FIPS code",
+      "method": "GET",
+      "path": "/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+      "operationId": "queryCounties",
+      "inputs": [
+        {
+          "name": "where",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "SQL-style filter, e.g. NAME='Travis County' or STATE='06'"
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated fields to return"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Keep false to leave out the boundary shapes"
+        },
+        {
+          "name": "resultRecordCount",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Maximum rows to return"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format, always json"
+        }
+      ],
+      "testedWith": {
+        "where": "NAME='Travis County'",
+        "outFields": "NAME,GEOID,STATE,COUNTY",
+        "returnGeometry": false,
+        "resultRecordCount": 5,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 179,
+          "bytes": 510
+        },
+        {
+          "status": 200,
+          "latencyMs": 83,
+          "bytes": 510
+        },
+        {
+          "status": 200,
+          "latencyMs": 74,
+          "bytes": 510
+        }
+      ],
+      "responseShape": "{displayFieldName:string,features:[{…}],fieldAliases:{COUNTY:string,GEOID:string,NAME:string,STATE:string},fields:[{…}]}"
+    },
+    {
+      "key": "places.tigerweb_us_counties_fips2.get",
+      "name": "Find the US county that contains a longitude/latitude point",
+      "description": "Find the US county that contains a longitude/latitude point",
+      "method": "GET",
+      "path": "/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+      "operationId": "findCountyAtPoint",
+      "inputs": [
+        {
+          "name": "geometry",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Point as longitude,latitude"
+        },
+        {
+          "name": "geometryType",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Always esriGeometryPoint"
+        },
+        {
+          "name": "inSR",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Coordinate system of the point, 4326 for GPS coordinates"
+        },
+        {
+          "name": "spatialRel",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Always esriSpatialRelIntersects"
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated fields to return"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Keep false to leave out the boundary shapes"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format, always json"
+        }
+      ],
+      "testedWith": {
+        "geometry": "-97.74,30.27",
+        "geometryType": "esriGeometryPoint",
+        "inSR": 4326,
+        "spatialRel": "esriSpatialRelIntersects",
+        "outFields": "NAME,GEOID,STATE,COUNTY",
+        "returnGeometry": false,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 64,
+          "bytes": 510
+        },
+        {
+          "status": 200,
+          "latencyMs": 55,
+          "bytes": 510
+        },
+        {
+          "status": 200,
+          "latencyMs": 61,
+          "bytes": 510
+        }
+      ],
+      "responseShape": "{displayFieldName:string,features:[{…}],fieldAliases:{COUNTY:string,GEOID:string,NAME:string,STATE:string},fields:[{…}]}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-04T22:14:00.157Z",
+  "agentVersion": "0.1.0"
+}
