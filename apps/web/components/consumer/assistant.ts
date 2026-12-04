@@ -20,7 +20,7 @@ export type Message =
   | { id: string; role: "user"; text: string }
   | { id: string; role: "nexa"; text: string; actions?: ActionRef[]; chips?: Chip[]; links?: LinkRef[]; kind?: "faq" | "blocked" | "help" | "results" };
 
-export type Ctx = { siteNames?: Record<string, string>; siteCount?: number; actionCount?: number };
+export type Ctx = { siteNames?: Record<string, string>; siteCount?: number; actionCount?: number; history?: string[] };
 
 export const COMMANDS: { cmd: string; args?: string; desc: string }[] = [
   { cmd: "/find", args: "<what you want to do>", desc: "Search tested actions" },
@@ -155,7 +155,33 @@ async function categories(): Promise<Message> {
 }
 
 /** Free text → what the person wants. Rule-based today; the place a model plugs in later. */
-type Intent = { type: "greet" } | { type: "faq"; faq: Faq } | { type: "blocked" } | { type: "find"; query: string };
+type Intent = { type: "greet" } | { type: "faq"; faq: Faq } | { type: "blocked" } | { type: "find"; query: string } | { type: "answer"; reply: string };
+
+/**
+ * Asks the server's AI route what the message means. Returns null whenever the route says to
+ * fall back (no key, limits, errors), so the rule-based understanding takes over.
+ * The model only ever returns an intent; searching and running stay in this file.
+ */
+async function askModel(message: string, history: string[]): Promise<Intent | null> {
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ message: message.slice(0, 500), history: history.slice(-3).map((h) => h.slice(0, 500)) }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    const data = (await res.json()) as { intent?: { type: string; query?: string; reply?: string } };
+    const i = data.intent;
+    if (!i) return null;
+    if (i.type === "find" && i.query) return { type: "find", query: i.query };
+    if (i.type === "answer" && i.reply) return { type: "answer", reply: i.reply };
+    if (i.type === "greet") return { type: "greet" };
+    if (i.type === "blocked") return { type: "blocked" };
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 function understand(text: string): Intent {
   const t = text.trim().toLowerCase();
@@ -199,7 +225,7 @@ export async function respond(input: string, ctx: Ctx): Promise<Message | "clear
         return reply(`I don't know the command ${cmd}.`, { kind: "help", chips: [{ label: "/help", send: "/help" }] });
     }
   }
-  const intent = understand(text);
+  const intent = GREETING.test(text) ? understand(text) : ((await askModel(text, ctx.history ?? [])) ?? understand(text));
   switch (intent.type) {
     case "greet":
       return reply("Hi! Tell me something you want to get done online and I'll find a tested way to do it.", {
@@ -207,6 +233,8 @@ export async function respond(input: string, ctx: Ctx): Promise<Message | "clear
       });
     case "faq":
       return reply(intent.faq.a, { kind: "faq", links: intent.faq.links });
+    case "answer":
+      return reply(intent.reply, { kind: "faq", links: FAQS.find((f) => f.keys.test(text.toLowerCase()))?.links });
     case "blocked":
       return blockedReply();
     case "find":

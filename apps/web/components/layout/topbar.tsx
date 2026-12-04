@@ -123,13 +123,13 @@ export function AccountMenu() {
           aria-label="Account"
           className="flex size-7 items-center justify-center rounded-full border border-border-strong bg-surface-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
         >
-          AL
+          OP
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>
           <span className="block text-[13px] text-foreground">Dashboard operator</span>
-          <span className="block font-normal">admin · Acme Labs</span>
+          <span className="block font-normal">Nexa admin</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
@@ -145,16 +145,21 @@ export function AccountMenu() {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem disabled>
+        <DropdownMenuItem
+          onSelect={async () => {
+            await fetch("/api/admin/logout", { method: "POST" }).catch(() => undefined);
+            window.location.assign("/admin/login");
+          }}
+        >
           <LogOut />
-          Sign out (SSO not configured)
+          Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
 }
 
-const ORGS: Org[] = [{ id: "acme-labs", name: "Acme Labs", plan: "dev" }];
+const ORGS: Org[] = [{ id: "nexa", name: "Nexa", plan: "preview" }];
 
 export function Topbar({ onOpenMobileNav }: { onOpenMobileNav: () => void }) {
   return (
@@ -165,7 +170,7 @@ export function Topbar({ onOpenMobileNav }: { onOpenMobileNav: () => void }) {
       <GlobalSearch />
       <div className="ml-auto flex items-center gap-1">
         <SystemStatus />
-        <OrgSelector orgs={ORGS} currentId="acme-labs" />
+        <OrgSelector orgs={ORGS} currentId="nexa" />
         <ThemeToggle />
         <AccountMenu />
       </div>

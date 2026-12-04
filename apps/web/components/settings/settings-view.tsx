@@ -153,7 +153,7 @@ export function SettingsView() {
           <CardContent>
             <KeyValueList
               items={[
-                { label: "Organization", value: "Acme Labs" },
+                { label: "Organization", value: "Nexa" },
                 { label: "Node environment", value: config.data?.nodeEnv ?? "—", mono: true },
                 { label: "Dashboard version", value: config.data?.version ?? "—", mono: true },
                 { label: "API version", value: "v1", mono: true },

@@ -134,8 +134,14 @@ function Working({ r, stats, measure }: { r: ComparisonRow; stats: PublicStats; 
   );
 }
 
-/** One horizontal bar chart for one measure (cost or time). Single axis, starts at zero. Bars grow in when first seen. */
-function BarChart({ title, stats, measure }: { title: string; stats: PublicStats; measure: "cost" | "time" }) {
+/**
+ * Per-task comparison, one measure at a time (cost or time) with a toggle.
+ * Each row: provider badge, a thin bar in the provider's colour ending in a dot, and the value.
+ * The dotted line is the average frontier model; the part of any bar past it is hatched.
+ * Bars grow in when first seen; hovering a row shows how its number was worked out.
+ */
+function CompareChart({ stats }: { stats: PublicStats }) {
+  const [measure, setMeasure] = useState<"cost" | "time">("cost");
   const rows = stats.comparison;
   const value = (r: ComparisonRow) => (measure === "cost" ? r.costUsd : r.seconds);
   const format = measure === "cost" ? fmtUsd : fmtSec;
@@ -149,65 +155,127 @@ function BarChart({ title, stats, measure }: { title: string; stats: PublicStats
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const max = Math.max(...rows.map(value));
+
+  const frontier = rows.filter((r) => r.kind === "frontier");
+  const avg = frontier.reduce((t, r) => t + value(r), 0) / Math.max(1, frontier.length);
+  const engine = rows.find((r) => r.kind === "engine");
+  const top = Math.max(...rows.map(value)) * 1.06;
+  const avgPct = (avg / top) * 100;
+  const priciest = [...frontier].sort((x, y) => value(y) - value(x))[0];
+  const times = engine && value(engine) > 0 ? avg / value(engine) : 0;
+
   return (
-    <figure ref={ref} className={`c-chart ${seen ? "seen" : ""} ${hover ? "hovering" : ""}`}>
-      <figcaption className="c-chart-title">{title}</figcaption>
-      <div className="c-chart-plot" role="list">
-        {rows.map((r, i) => {
-          const v = value(r);
-          const pct = (v / max) * 100;
-          const active = hover === r.id;
-          const color = r.kind === "engine" ? undefined : BRAND[r.provider] ?? "#ffffff";
-          return (
-            <div
-              key={r.id}
-              role="listitem"
-              className={`c-bar-row ${r.kind} ${active ? "active" : ""}`}
-              style={{ "--bar": color, "--i": i } as React.CSSProperties}
-              onMouseEnter={() => setHover(r.id)}
-              onMouseLeave={() => setHover(null)}
-              onFocus={() => setHover(r.id)}
-              onBlur={() => setHover(null)}
-              tabIndex={0}
-              aria-label={`${r.label} (${r.provider}): ${format(v)}`}
-            >
-              <span className="c-bar-label">
-                <span className="c-bar-name">{r.label}</span>
-                {r.kind === "frontier" ? <span className="c-bar-provider">{r.provider}</span> : null}
-              </span>
-              <span className="c-bar-track">
-                <span className={`c-bar-fill ${r.kind}`} style={{ width: seen ? `max(3px, ${pct}%)` : "0%" }} />
-                <span className="c-bar-value">{format(v)}</span>
-              </span>
-              {active ? (
-                <span className="c-tip" role="tooltip">
-                  <b>
-                    <i aria-hidden />
-                    {r.label}
-                    {r.kind === "frontier" ? ` · ${r.provider}` : ""}
-                  </b>
-                  <Working r={r} stats={stats} measure={measure} />
+    <figure ref={ref} className={`cc ${seen ? "seen" : ""} ${hover ? "hovering" : ""}`} style={{ "--avg": `${avgPct}%` } as React.CSSProperties}>
+      <header className="cc-head">
+        <span className="cc-icon" aria-hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <path d="M4 18h16M7 14v4M12 9v9M17 5v13" />
+          </svg>
+        </span>
+        <span className="cc-titles">
+          <figcaption className="cc-title">{measure === "cost" ? "Cost per task" : "Time per task"}</figcaption>
+          <span className="cc-sub">
+            Nexa {engine ? format(value(engine)) : "–"} · average frontier model {format(avg)}
+          </span>
+        </span>
+        <span className="cc-toggle" role="tablist" aria-label="Measure">
+          {(["cost", "time"] as const).map((m) => (
+            <button key={m} type="button" role="tab" aria-selected={measure === m} className={measure === m ? "on" : ""} onClick={() => setMeasure(m)}>
+              {m === "cost" ? "Cost" : "Time"}
+            </button>
+          ))}
+        </span>
+      </header>
+
+      <div className="cc-body">
+        <div className="cc-legend" aria-hidden>
+          <span>
+            <i className="sw-nexa" /> Nexa, measured
+          </span>
+          <span>
+            <i className="sw-model" /> Frontier model, estimated
+          </span>
+          <span>
+            <i className="sw-avg" /> Average
+          </span>
+          <span>
+            <i className="sw-over" /> Above average
+          </span>
+        </div>
+
+        <div className="cc-rows" role="list">
+          {rows.map((r, i) => {
+            const v = value(r);
+            const pct = Math.max(0.6, (v / top) * 100);
+            const base = Math.min(pct, avgPct);
+            const over = Math.max(0, pct - avgPct);
+            const active = hover === r.id;
+            const color = r.kind === "engine" ? "#ffffff" : BRAND[r.provider] ?? "#ffffff";
+            const ratio = avg > 0 ? Math.round((v / avg) * 100) : 0;
+            return (
+              <div
+                key={`${measure}-${r.id}`}
+                role="listitem"
+                className={`cc-row ${r.kind} ${active ? "active" : ""}`}
+                style={{ "--bar": color, "--i": i } as React.CSSProperties}
+                onMouseEnter={() => setHover(r.id)}
+                onMouseLeave={() => setHover(null)}
+                onFocus={() => setHover(r.id)}
+                onBlur={() => setHover(null)}
+                tabIndex={0}
+                aria-label={`${r.label} (${r.provider}): ${format(v)}, ${ratio}% of the average`}
+              >
+                <span className="cc-badge" aria-hidden>
+                  {r.kind === "engine" ? "N" : r.provider.slice(0, 1)}
                 </span>
-              ) : null}
-            </div>
-          );
-        })}
+                <span className="cc-name">
+                  {r.label}
+                  {r.kind === "frontier" ? <small>{r.provider}</small> : null}
+                </span>
+                <span className="cc-track">
+                  <span className="cc-fill" style={{ width: seen ? `${base}%` : "0%" }} />
+                  {over > 0 ? <span className="cc-over" style={{ width: seen ? `${over}%` : "0%" }} /> : null}
+                  <span className="cc-dot" style={{ left: seen ? `${pct}%` : "0%" }} />
+                </span>
+                <span className={`cc-val ${r.kind === "frontier" && v > avg ? "hot" : ""}`}>{format(v)}</span>
+                {active ? (
+                  <span className="c-tip" role="tooltip">
+                    <b>
+                      <i aria-hidden />
+                      {r.label}
+                      {r.kind === "frontier" ? ` · ${r.provider}` : ""}
+                    </b>
+                    <Working r={r} stats={stats} measure={measure} />
+                    <span>{ratio}% of the average frontier model</span>
+                  </span>
+                ) : null}
+              </div>
+            );
+          })}
+          <div className="cc-axis" aria-hidden>
+            <span />
+            <span />
+            <span className="cc-axis-track">
+              <span className="cc-axis-0">0</span>
+              <span className="cc-axis-avg">Average</span>
+              <span className="cc-axis-max">{format(top)}</span>
+            </span>
+            <span />
+          </div>
+        </div>
+
+        <p className="cc-note">
+          <span aria-hidden>✦</span> Nexa is <b>{fmtX(times)}× {measure === "cost" ? "cheaper" : "faster"}</b> than the average frontier model
+          {priciest ? (
+            <>
+              . <b style={{ color: BRAND[priciest.provider] }}>{priciest.label}</b> {measure === "cost" ? "costs" : "takes"} the most at {format(value(priciest))}.
+            </>
+          ) : (
+            "."
+          )}
+        </p>
       </div>
     </figure>
-  );
-}
-
-function Legend() {
-  return (
-    <div className="c-legend" aria-hidden>
-      <span>
-        <i className="engine" /> Nexa (measured)
-      </span>
-      <span>
-        <i className="frontier" /> Frontier AI model doing the task itself (estimated, in each provider&rsquo;s colour)
-      </span>
-    </div>
   );
 }
 
@@ -241,11 +309,7 @@ export function SavingsCharts({ stats }: { stats: PublicStats }) {
         Even against the cheapest model here ({s.cheapest.label}), a task costs {fmtX(s.cheapest.timesCheaper)}× less. Against the most expensive (
         {s.priciest.label}), {fmtX(s.priciest.timesCheaper)}× less.
       </p>
-      <Legend />
-      <div className="c-charts">
-        <BarChart title="Cost per task" stats={stats} measure="cost" />
-        <BarChart title="Time per task" stats={stats} measure="time" />
-      </div>
+      <CompareChart stats={stats} />
     </>
   );
 }

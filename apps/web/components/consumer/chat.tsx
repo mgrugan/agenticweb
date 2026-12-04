@@ -92,7 +92,8 @@ export function ChatApp() {
     setActiveId(id);
     update(id, (c) => ({ ...c, updated: Date.now(), messages: [...c.messages, user] }), seed);
     setThinking(true);
-    const res = await respond(text, { siteNames: stats?.siteNames, siteCount: stats?.siteCount, actionCount: stats?.actionCount });
+    const history = (chats.find((c) => c.id === id)?.messages ?? []).flatMap((m) => (m.role === "user" && !m.text.startsWith("/") ? [m.text] : [])).slice(-3);
+    const res = await respond(text, { siteNames: stats?.siteNames, siteCount: stats?.siteCount, actionCount: stats?.actionCount, history });
     setThinking(false);
     if (res === "clear") {
       setChats((prev) => {
