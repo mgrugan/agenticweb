@@ -186,7 +186,7 @@ async function findPlace(r: Runner, name: string): Promise<Place | null> {
 const RECIPES: Record<GoalKind, (g: Goal, r: Runner, b: BriefLine[]) => Promise<void>> = {
   async trip(g, r, b) {
     const place = await findPlace(r, g.place ?? "");
-    if (!place) return void b.push({ label: "Place", text: `I couldn't find "${g.place}" on the map.` });
+    if (!place) return void (r.steps.at(-1)?.status === "done" && b.push({ label: "Place", text: `I couldn't find "${g.place}" on the map.` }));
     const where = [place.name, place.country].filter(Boolean).join(", ");
     b.push({ label: "Where", text: `${where}${place.timezone ? ` · local time ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: place.timezone })}` : ""}` });
 
@@ -221,7 +221,7 @@ const RECIPES: Record<GoalKind, (g: Goal, r: Runner, b: BriefLine[]) => Promise<
 
   async weather(g, r, b) {
     const place = await findPlace(r, g.place ?? "");
-    if (!place) return void b.push({ label: "Place", text: `I couldn't find "${g.place}" on the map.` });
+    if (!place) return void (r.steps.at(-1)?.status === "done" && b.push({ label: "Place", text: `I couldn't find "${g.place}" on the map.` }));
     const wx = await step<MetForecast>(r, "Get the forecast", A.weather, { lat: round(place.latitude), lon: round(place.longitude) });
     b.push({ label: "Where", text: [place.name, place.admin1, place.country].filter(Boolean).join(", ") });
     if (wx) {
