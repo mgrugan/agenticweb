@@ -93,6 +93,12 @@ export async function buildApp(opts: BuildOptions): Promise<{ app: FastifyInstan
     failuresBeforeLockout: config.AUTH_FAILURES_BEFORE_LOCKOUT,
     lockoutMinutes: config.AUTH_LOCKOUT_MINUTES,
   });
+  app.addHook("onSend", async (_req, reply) => {
+    reply.header("x-content-type-options", "nosniff");
+    reply.header("x-frame-options", "DENY");
+    reply.header("strict-transport-security", "max-age=31536000; includeSubDomains");
+    reply.header("referrer-policy", "no-referrer");
+  });
   app.addHook("onRequest", async (req, reply) => {
     const path = req.url.split("?")[0]!;
     if (PUBLIC_PATHS.has(path) || path.startsWith("/docs") || req.method === "OPTIONS") return;
