@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { politeGet } from "./http.js";
@@ -18,10 +18,12 @@ import type { ApiOp, ApiSpec } from "./spec.js";
  */
 export interface PortalCandidate {
   slug: string;
-  platform: "opendatasoft" | "ckan" | "socrata";
+  platform: "opendatasoft" | "ckan" | "socrata" | "arcgis";
   origin: string; // https://data.example.org
   apiBase: string; // e.g. https://data.example.org/api/3/action
   title: string | null;
+  /** ArcGIS only: the organisation's most viewed public services, e.g. "Parcels/FeatureServer". */
+  services?: Array<{ path: string; title: string; snippet: string }>;
 }
 
 const DATAPORTALS = "https://dataportals.org/api/data.json";
@@ -102,7 +104,19 @@ export async function portalCandidates(): Promise<PortalCandidate[]> {
     if (!d || d.startsWith("#")) continue;
     add({ platform: "socrata", origin: `https://${d}`, apiBase: `https://${d}`, title: null });
   }
-  return [...out.values()];
+  // 4. ArcGIS servers run by US cities, counties, states and agencies (seeds/arcgis.json, taken from the public
+  //    ArcGIS Online search). Many organisations share one host, so these are keyed by their own address.
+  const arcgis = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "arcgis.json");
+  const list = [...out.values()];
+  if (existsSync(arcgis)) {
+    const seen = new Set(list.map((c) => c.slug));
+    for (const e of JSON.parse(readFileSync(arcgis, "utf8")) as Array<{ base: string; slug: string; name: string; services: NonNullable<PortalCandidate["services"]> }>) {
+      if (seen.has(e.slug)) continue;
+      seen.add(e.slug);
+      list.push({ slug: e.slug, platform: "arcgis", origin: e.base, apiBase: e.base.replace(/\/services$/, ""), title: e.name, services: e.services });
+    }
+  }
+  return list;
 }
 
 /* ---------------------------------------------------------------- descriptions */
@@ -277,6 +291,67 @@ async function socrataSpec(c: PortalCandidate): Promise<Built | string> {
   return { name: portal, spec: { title: portal, description: `Open data published by ${portal}: search its datasets and read their rows.`, baseUrl: c.apiBase, ops } };
 }
 
+async function arcgisSpec(c: PortalCandidate): Promise<Built | string> {
+  const portal = c.title ?? host(c.apiBase);
+  const picked: Array<{ path: string; layer: number; title: string; about: string }> = [];
+  for (const s of (c.services ?? []).slice(0, 6)) {
+    if (picked.length >= 3) break;
+    const res = await politeGet(`${c.apiBase}/services/${s.path}?f=json`, { timeoutMs: 15_000, maxBytes: 2_000_000 }).catch(() => null);
+    const body = res?.body as { error?: unknown; layers?: Array<{ id: number; name?: string; type?: string }>; tables?: Array<{ id: number; name?: string }> } | null;
+    if (!res || res.status !== 200 || !body || body.error) continue;
+    const layer = (body.layers ?? []).find((l) => !l.type || l.type === "Feature Layer") ?? body.tables?.[0];
+    if (!layer || !Number.isInteger(layer.id)) continue;
+    picked.push({ path: s.path, layer: layer.id, title: plain(s.title) || plain(layer.name), about: plain(s.snippet) });
+  }
+  if (!picked.length) return "no public layers answered";
+  const query = (whereHint: string) => [
+    p("where", "string", "1=1", { required: true, description: `Filter rows with SQL, e.g. ${whereHint}. Use 1=1 for all rows` }),
+    p("outFields", "string", "*", { description: "Columns to return, comma separated, or * for all" }),
+    p("orderByFields", "string", undefined, { description: "Sort, e.g. NAME ASC" }),
+    p("returnGeometry", "boolean", false, { required: true, description: "Set true to include map shapes (can be large)" }),
+    p("resultRecordCount", "integer", 5, { required: true, description: "How many rows (max 1000)" }),
+    p("resultOffset", "integer", undefined, { description: "Rows to skip, for paging" }),
+    p("f", "string", "json", { required: true, description: "Keep json" }),
+  ];
+  const hosted = picked.find((s) => /^[^/]+\/FeatureServer$/.test(s.path));
+  const ops: ApiOp[] = [
+    op({
+      path: "/services",
+      operationId: "listServices",
+      summary: `List the map data services published by ${portal}`,
+      tags: ["services"],
+      params: [p("f", "string", "json", { required: true, description: "Keep json" })],
+    }),
+    ...(hosted
+      ? [
+          op({
+            path: "/services/{service}/FeatureServer/{layer}/query",
+            operationId: "layerRows",
+            summary: `Get rows from any data layer published by ${portal}`,
+            tags: ["rows"],
+            params: [
+              p("service", "string", hosted.path.split("/")[0], { in: "path", required: true, description: "Service name, from List services" }),
+              p("layer", "integer", hosted.layer, { in: "path", required: true, description: "Layer number inside the service, usually 0" }),
+              ...query("STATUS = 'Open'"),
+            ],
+          }),
+        ]
+      : []),
+    ...picked.map((s, i) =>
+      op({
+        path: `/services/${s.path}/${s.layer}/query`,
+        operationId: `top${i + 1}`,
+        summary: clip(`${s.title} (${portal})`, 90),
+        description: clip(s.about || `${s.title}, published by ${portal}`, 380),
+        tags: [`top${i + 1}`],
+        params: query("NAME LIKE 'A%'"),
+      }),
+    ),
+  ];
+  return { name: portal, spec: { title: portal, description: `Public records and map data published by ${portal} in the United States: ${clip(picked.map((s) => s.title).join(", "), 160)}.`, baseUrl: c.apiBase, ops } };
+}
+
 export async function portalSpec(c: PortalCandidate): Promise<Built | string> {
+  if (c.platform === "arcgis") return arcgisSpec(c);
   return c.platform === "opendatasoft" ? odsSpec(c) : c.platform === "socrata" ? socrataSpec(c) : ckanSpec(c);
 }

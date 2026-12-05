@@ -170,7 +170,7 @@ async function main() {
     const index = readIndex(outDir);
     const knownHosts = new Set(index.flatMap((e) => [e.apiBase, e.homepage].filter((u): u is string => !!u).map((u) => new URL(u).hostname)));
     const match = flag("match");
-    let candidates = (await portalCandidates()).filter((c) => !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug));
+    let candidates = (await portalCandidates()).filter((c) => (c.platform === "arcgis" ? !args.includes("--new") || !index.some((e) => e.slug === c.slug) : !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug)));
     if (match) candidates = candidates.filter((c) => c.origin.includes(match));
     const platform = flag("platform");
     if (platform) candidates = candidates.filter((c) => c.platform === platform);
@@ -188,7 +188,9 @@ async function main() {
         );
       log(o, done++, candidates.length);
       if (o.status === "learned") {
-        index.push(o.entry);
+        const at = index.findIndex((e) => e.slug === o.entry.slug);
+        if (at >= 0) index[at] = o.entry;
+        else index.push(o.entry);
         if (done % 20 === 0) writeIndex(outDir, index);
       }
     });
