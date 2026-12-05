@@ -1,0 +1,185 @@
+{
+  "slug": "us-cms-data",
+  "name": "CMS Data (Medicare data and Provider Data Catalog)",
+  "description": "Pull rows from Centers for Medicare & Medicaid Services datasets: Medicare enrolment and provider files, plus the Provider Data Catalog behind Care Compare (hospitals, clinicians, nursing homes).",
+  "category": "health",
+  "homepage": "https://data.cms.gov/",
+  "apiBase": "https://data.cms.gov",
+  "source": {
+    "kind": "curated",
+    "url": "https://data.cms.gov/"
+  },
+  "robots": "44 rules apply, crawl delay 10s",
+  "map": {
+    "origin": "https://data.cms.gov",
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "title": "Centers for Medicare & Medicaid Services Data",
+        "links": 0
+      }
+    ],
+    "forms": [],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "health.us_cms_data_providers.get",
+      "name": "Get a Provider Data Catalog dataset's title, description, update date and dow…",
+      "description": "Get a Provider Data Catalog dataset's title, description, update date and download links",
+      "method": "GET",
+      "path": "/provider-data/api/1/metastore/schemas/dataset/items/{datasetId}",
+      "operationId": "getProviderDataset",
+      "inputs": [
+        {
+          "name": "datasetId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Provider Data Catalog dataset id"
+        }
+      ],
+      "testedWith": {
+        "datasetId": "xubh-q36u"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 53,
+          "bytes": 1271
+        },
+        {
+          "status": 200,
+          "latencyMs": 115,
+          "bytes": 1271
+        },
+        {
+          "status": 200,
+          "latencyMs": 253,
+          "bytes": 1271
+        }
+      ],
+      "responseShape": "{@type:string,accessLevel:string,bureauCode:[string],contactPoint:{@type:string,fn:string,hasEmail:string,hasURL:string},description:string,distribution:[{…}],identifier:string,issued:string,keyword:[string],landingPage:string,modified:string,programCode:[string]}"
+    },
+    {
+      "key": "health.us_cms_data_medicare.search",
+      "name": "Get rows from a data.cms.gov dataset, optionally filtered by keyword",
+      "description": "Get rows from a data.cms.gov dataset, optionally filtered by keyword",
+      "method": "GET",
+      "path": "/data-api/v1/dataset/{datasetId}/data",
+      "operationId": "getDatasetRows",
+      "inputs": [
+        {
+          "name": "datasetId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Dataset UUID from data.cms.gov"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Rows to return"
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Free-text filter across all columns"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Rows to skip"
+        }
+      ],
+      "testedWith": {
+        "datasetId": "9552739e-3d05-4c1b-8eff-ecabf391e2e5",
+        "size": 3
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 131,
+          "bytes": 1766
+        },
+        {
+          "status": 200,
+          "latencyMs": 128,
+          "bytes": 1766
+        },
+        {
+          "status": 200,
+          "latencyMs": 101,
+          "bytes": 1766
+        }
+      ],
+      "responseShape": "[{Brnd_Name:string,GE65_Bene_Sprsn_Flag:string,GE65_Sprsn_Flag:string,GE65_Tot_30day_Fills:string,GE65_Tot_Benes:string,GE65_Tot_Clms:string,GE65_Tot_Day_Suply:string,GE65_Tot_Drug_Cst:string,Gnrc_Name:string,Prscrbr_City:string,Prscrbr_First_Name:string,Prscrbr_Last_Org_Name:string}]"
+    },
+    {
+      "key": "health.us_cms_data_providers2.get",
+      "name": "Get rows from a Provider Data Catalog dataset (e.g. xubh-q36u = Hospital Gene…",
+      "description": "Get rows from a Provider Data Catalog dataset (e.g. xubh-q36u = Hospital General Information)",
+      "method": "GET",
+      "path": "/provider-data/api/1/datastore/query/{datasetId}/0",
+      "operationId": "queryProviderData",
+      "inputs": [
+        {
+          "name": "datasetId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Provider Data Catalog dataset id, e.g. xubh-q36u (hospitals) or mj5m-pzi6 (clinicians)"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Rows to return"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Rows to skip"
+        }
+      ],
+      "testedWith": {
+        "datasetId": "xubh-q36u",
+        "limit": 3
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 247,
+          "bytes": 9168
+        },
+        {
+          "status": 200,
+          "latencyMs": 155,
+          "bytes": 9168
+        },
+        {
+          "status": 200,
+          "latencyMs": 161,
+          "bytes": 9168
+        }
+      ],
+      "responseShape": "{count:number,query:{count:boolean,format:string,keys:boolean,limit:number,offset:number,properties:[string],resources:[{…}],results:boolean,rowIds:boolean,schema:boolean},results:[{…}],schema:{af9369a8-f9c7-53d6-8d77-dbd4bdfef5ab:{…}}}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-05T07:54:07.545Z",
+  "agentVersion": "0.1.0"
+}
