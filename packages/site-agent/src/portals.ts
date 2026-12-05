@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { politeGet } from "./http.js";
+import { politeGet, setHostDelay } from "./http.js";
 import { p } from "./curated-p.js";
 import { slugFor } from "./scout.js";
 import type { ApiOp, ApiSpec } from "./spec.js";
@@ -113,6 +113,10 @@ export async function portalCandidates(): Promise<PortalCandidate[]> {
     for (const e of JSON.parse(readFileSync(arcgis, "utf8")) as Array<{ base: string; slug: string; name: string; services: NonNullable<PortalCandidate["services"]> }>) {
       if (seen.has(e.slug)) continue;
       seen.add(e.slug);
+      // Esri's shared hosting serves thousands of separate organisations from a handful of hosts; still one
+      // request at a time per host, with a shorter pause than for a single organisation's own server.
+      const h = new URL(e.base).hostname;
+      if (/^services\d*\.arcgis\.com$/.test(h)) setHostDelay(h, 250, 250);
       list.push({ slug: e.slug, platform: "arcgis", origin: e.base, apiBase: e.base.replace(/\/services$/, ""), title: e.name, services: e.services });
     }
   }

@@ -183,7 +183,7 @@ async function main() {
       const built = await portalSpec(c).catch((e: Error) => `agent error: ${e.message.slice(0, 100)}`);
       if (typeof built === "string") o = { status: "skipped", slug: c.slug, reason: built };
       else
-        o = await learnSite({ slug: c.slug, specUrl: c.apiBase, prebuilt: built.spec, categories: [], category: "government", homepage: c.origin, source: "portal" }, outDir, { mapPages: 1 }).catch(
+        o = await learnSite({ slug: c.slug, specUrl: c.apiBase, prebuilt: built.spec, categories: [], category: "government", homepage: c.origin, source: "portal" }, outDir, { mapPages: c.platform === "arcgis" ? 0 : 1 }).catch(
           (e: Error): Outcome => ({ status: "skipped", slug: c.slug, reason: `agent error: ${e.message.slice(0, 100)}` }),
         );
       log(o, done++, candidates.length);
