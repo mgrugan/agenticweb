@@ -1926,27 +1926,6 @@ export const CONSULTING_2: CuratedSite[] = [
     ],
   },
   {
-    slug: "uk-find-a-tender",
-    name: "UK Find a Tender",
-    description: "High-value UK public procurement notices and awards as Open Contracting release packages.",
-    category: "government",
-    homepage: "https://www.find-tender.service.gov.uk/Developer/Documentation",
-    baseUrl: "https://www.find-tender.service.gov.uk",
-    ops: [
-      {
-        path: "/api/1.0/ocdsReleasePackages",
-        operationId: "listReleasePackages",
-        summary: "List recent notices",
-        tags: ["procurement", "tenders"],
-        params: [
-          p("limit", "integer", 5, { required: true, description: "Notices to return" }),
-          p("stages", "string", "award", { description: "planning, tender or award" }),
-          p("updatedFrom", "string", "2026-11-01T00:00:00", { description: "Earliest update time" }),
-        ],
-      },
-    ],
-  },
-  {
     slug: "nl-tenderned",
     name: "TenderNed (Netherlands public tenders)",
     description: "Latest Dutch public procurement notices with buyer, deadline and description.",
@@ -2405,49 +2384,6 @@ export const CONSULTING_2: CuratedSite[] = [
     ],
   },
   {
-    slug: "es-red-electrica",
-    name: "Red Electrica de Espana (REData)",
-    description: "Spanish electricity demand, generation mix and wholesale prices from the grid operator.",
-    category: "data",
-    homepage: "https://www.ree.es/en/datos/apidata",
-    baseUrl: "https://apidatos.ree.es",
-    ops: [
-      {
-        path: "/es/datos/demanda/evolucion",
-        operationId: "getDemandEvolution",
-        summary: "Electricity demand over a period",
-        tags: ["electricity", "demand"],
-        params: [
-          p("start_date", "string", "2026-01-01T00:00", { required: true, description: "Start" }),
-          p("end_date", "string", "2026-01-03T00:00", { required: true, description: "End" }),
-          p("time_trunc", "string", "day", { required: true, description: "hour, day, month or year" }),
-        ],
-      },
-      {
-        path: "/es/datos/generacion/estructura-generacion",
-        operationId: "getGenerationStructure",
-        summary: "Generation by technology over a period",
-        tags: ["electricity", "generation"],
-        params: [
-          p("start_date", "string", "2026-01-01T00:00", { required: true, description: "Start" }),
-          p("end_date", "string", "2026-01-03T00:00", { required: true, description: "End" }),
-          p("time_trunc", "string", "day", { required: true, description: "day, month or year" }),
-        ],
-      },
-      {
-        path: "/es/datos/mercados/precios-mercados-tiempo-real",
-        operationId: "getMarketPrices",
-        summary: "Hourly wholesale and regulated prices",
-        tags: ["electricity", "prices"],
-        params: [
-          p("start_date", "string", "2026-01-01T00:00", { required: true, description: "Start" }),
-          p("end_date", "string", "2026-01-01T23:59", { required: true, description: "End" }),
-          p("time_trunc", "string", "hour", { required: true, description: "hour" }),
-        ],
-      },
-    ],
-  },
-  {
     slug: "no-statnett-grid",
     name: "Statnett Nordic Power Flow",
     description: "Live Nordic electricity production, consumption and exchange by country from Norway's grid operator.",
@@ -2688,36 +2624,6 @@ export const CONSULTING_2: CuratedSite[] = [
         tags: ["health", "norway"],
         params: [
           p("sourceId", "string", "nokkel", { in: "path", description: "Source id from listSources" }),
-        ],
-      },
-    ],
-  },
-  {
-    slug: "es-datos-gob",
-    name: "datos.gob.es (Spain open data catalogue)",
-    description: "Browse and search Spain's national open-data catalogue by title.",
-    category: "data",
-    homepage: "https://datos.gob.es/en/apidata",
-    baseUrl: "https://datos.gob.es",
-    ops: [
-      {
-        path: "/apidata/catalog/dataset",
-        operationId: "listDatasets",
-        summary: "List datasets",
-        tags: ["catalog", "spain"],
-        params: [
-          p("_pageSize", "integer", 3, { required: true, description: "Datasets per page" }),
-          p("_page", "integer", 0, { description: "Page number from 0" }),
-        ],
-      },
-      {
-        path: "/apidata/catalog/dataset/title/{title}",
-        operationId: "searchDatasetsByTitle",
-        summary: "Find datasets by a word in the title",
-        tags: ["catalog", "spain"],
-        params: [
-          p("title", "string", "empleo", { in: "path", description: "Word in the dataset title" }),
-          p("_pageSize", "integer", 3, { required: true, description: "Datasets per page" }),
         ],
       },
     ],

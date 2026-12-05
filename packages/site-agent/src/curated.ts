@@ -9,6 +9,10 @@ import { ACCOUNTING } from "./curated-accounting.js";
 import { TEACHING } from "./curated-teaching.js";
 import { DATA_AGENCY } from "./curated-data-agency.js";
 import { CONSULTING } from "./curated-consulting.js";
+import { ACCOUNTING_2 } from "./curated-accounting-2.js";
+import { TEACHING_2 } from "./curated-teaching-2.js";
+import { DATA_AGENCY_2 } from "./curated-data-agency-2.js";
+import { CONSULTING_2 } from "./curated-consulting-2.js";
 
 /**
  * Hand-picked, genuinely useful websites. Each one is free, needs no account or key, and its robots.txt
@@ -232,13 +236,15 @@ const DROP = new Set([
  * market and competitor signals). Several researchers covered overlapping ground, so when two entries from
  * different lists use the same host, the one with more actions is kept.
  */
-const WORKFLOW_LISTS: CuratedSite[][] = [FIN_COMPLIANCE, MKT_WEB, MKT_INTEL, FIN_MARKETS, ACCOUNTING, TEACHING, DATA_AGENCY, CONSULTING];
+const WORKFLOW_LISTS: CuratedSite[][] = [FIN_COMPLIANCE, MKT_WEB, MKT_INTEL, FIN_MARKETS, ACCOUNTING, TEACHING, DATA_AGENCY, CONSULTING, ACCOUNTING_2, TEACHING_2, DATA_AGENCY_2, CONSULTING_2];
 const WORKFLOW: CuratedSite[] = (() => {
   const best = new Map<string, { site: CuratedSite; list: number }>();
   const out: CuratedSite[] = [];
   WORKFLOW_LISTS.forEach((list, li) => {
     for (const site of list) {
-      const host = new URL(site.baseUrl).hostname;
+      // Esri's shared hosting puts many separate organisations on one host, so there the whole address is the key.
+      const u = new URL(site.baseUrl);
+      const host = /(^|\.)arcgis\.com$/.test(u.hostname) ? `${u.hostname}${u.pathname}`.toLowerCase() : u.hostname;
       const prev = best.get(host);
       if (prev && prev.list !== li) {
         if (site.ops.length > prev.site.ops.length) {

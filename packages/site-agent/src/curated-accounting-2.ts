@@ -1559,7 +1559,7 @@ export const ACCOUNTING_2: CuratedSite[] = [
         summary: "Find Travis County properties",
         tags: ["property-tax"],
         params: [
-          p("where", "string", "PROP_ID=100000", { required: true, description: "SQL-style filter. Useful fields: PROP_ID (number), geo_id, situs_address, situs_zip, py_owner_name, market_value, appraised_val, assessed_val, entities, deed_date" }),
+          p("where", "string", "PROP_ID=442453", { required: true, description: "SQL-style filter. Useful fields: PROP_ID (number), geo_id, situs_address, situs_zip, py_owner_name, market_value, appraised_val, assessed_val, entities, deed_date" }),
           p("outFields", "string", "*", { required: true, description: "Comma-separated field names, or * for all" }),
           p("returnGeometry", "string", "false", { required: true, description: "Keep false to leave out map shapes" }),
           p("resultRecordCount", "integer", 5, { required: true, description: "Maximum rows to return" }),
@@ -1582,7 +1582,7 @@ export const ACCOUNTING_2: CuratedSite[] = [
         summary: "Find city liens",
         tags: ["liens"],
         params: [
-          p("where", "string", "Lien_Status='Open'", { required: true, description: "SQL-style filter. Useful fields: LienNo, Lien_Status, Customer_Name, Property_Address, InvoiceNo, Invoice_Date, ParcelID" }),
+          p("where", "string", "ParcelID LIKE '03302604%'", { required: true, description: "SQL-style filter. Useful fields: ParcelID (8-digit parcel ID, stored padded so use LIKE), LienNo, Lien_Status, Customer_Name, Property_Address, InvoiceNo, Invoice_Date" }),
           p("outFields", "string", "*", { required: true, description: "Comma-separated field names, or * for all" }),
           p("returnGeometry", "string", "false", { required: true, description: "Keep false to leave out map shapes" }),
           p("resultRecordCount", "integer", 5, { required: true, description: "Maximum rows to return" }),
@@ -1628,7 +1628,7 @@ export const ACCOUNTING_2: CuratedSite[] = [
         summary: "Find Portland-area taxlots",
         tags: ["property-tax"],
         params: [
-          p("where", "string", "SITEZIP='97201' AND YEARBUILT=1925", { required: true, description: "SQL-style filter. Useful fields: STATE_ID, RNO, OWNER1, SITEADDR, SITECITY, SITEZIP, TAXCODE, PRPCD_DESC, LANDVAL1, BLDGVAL1, TOTALVAL1, SALEDATE, SALEPRICE, COUNTY" }),
+          p("where", "string", "RNO='R957280110'", { required: true, description: "SQL-style filter. Useful fields: STATE_ID, RNO, OWNER1, SITEADDR, SITECITY, SITEZIP, TAXCODE, PRPCD_DESC, LANDVAL1, BLDGVAL1, TOTALVAL1, SALEDATE, SALEPRICE, COUNTY" }),
           p("outFields", "string", "*", { required: true, description: "Comma-separated field names, or * for all" }),
           p("returnGeometry", "string", "false", { required: true, description: "Keep false to leave out map shapes" }),
           p("resultRecordCount", "integer", 5, { required: true, description: "Maximum rows to return" }),
@@ -1651,7 +1651,7 @@ export const ACCOUNTING_2: CuratedSite[] = [
         summary: "Find St. Louis County parcels",
         tags: ["property-tax"],
         params: [
-          p("where", "string", "PROP_ZIP='63105' AND PROP_ADRNUM=7700", { required: true, description: "SQL-style filter. Useful fields: LOCATOR, OWNER_NAME, PROP_ADRNUM, PROP_ADD, PROP_ZIP, TAXCODE, APPLANDVAL, APPIMPVAL, TOTAPVAL, TOTASSMT, PROPCLASS, TAXYR" }),
+          p("where", "string", "LOCATOR='10D530140'", { required: true, description: "SQL-style filter. Useful fields: LOCATOR, OWNER_NAME, PROP_ADRNUM, PROP_ADD, PROP_ZIP, TAXCODE, APPLANDVAL, APPIMPVAL, TOTAPVAL, TOTASSMT, PROPCLASS, TAXYR" }),
           p("outFields", "string", "*", { required: true, description: "Comma-separated field names, or * for all" }),
           p("returnGeometry", "string", "false", { required: true, description: "Keep false to leave out map shapes" }),
           p("resultRecordCount", "integer", 5, { required: true, description: "Maximum rows to return" }),
@@ -1838,7 +1838,7 @@ export const ACCOUNTING_2: CuratedSite[] = [
         summary: "Find Marion County parcels",
         tags: ["property-tax"],
         params: [
-          p("where", "string", "TAXCODE='15610' AND YEARBUILT=1990", { required: true, description: "SQL-style filter. Useful fields: TAXLOT, TAXACCT, SITUS, OWNERNAME, PROPCLASS, RMVLND, RMVIMP, RMVTOTAL, ASSDVAL, TAXCODE, SALEPRICE, INSTDATE" }),
+          p("where", "string", "TAXLOT='031W32A000100'", { required: true, description: "SQL-style filter. Useful fields: TAXLOT, TAXACCT, SITUS, OWNERNAME, PROPCLASS, RMVLND, RMVIMP, RMVTOTAL, ASSDVAL, TAXCODE, SALEPRICE, INSTDATE" }),
           p("outFields", "string", "*", { required: true, description: "Comma-separated field names, or * for all" }),
           p("returnGeometry", "string", "false", { required: true, description: "Keep false to leave out map shapes" }),
           p("resultRecordCount", "integer", 5, { required: true, description: "Maximum rows to return" }),
@@ -1874,7 +1874,7 @@ export const ACCOUNTING_2: CuratedSite[] = [
         summary: "Find Pueblo County parcels",
         tags: ["property-tax"],
         params: [
-          p("where", "string", "OwnerZip='81069' AND TaxExempt='Y'", { required: true, description: "SQL-style filter. Useful fields: ParcelNumb, OwnerName, OwnerCity, OwnerZip, TaxDistric, TaxExempt, LandAssess, LandActual, Improvemen" }),
+          p("where", "string", "ParcelNumb=1501227002", { required: true, description: "SQL-style filter. Useful fields: ParcelNumb (number), OwnerName, OwnerCity, OwnerZip, TaxDistric, TaxExempt, LandAssess, LandActual, Improvemen" }),
           p("outFields", "string", "*", { required: true, description: "Comma-separated field names, or * for all" }),
           p("returnGeometry", "string", "false", { required: true, description: "Keep false to leave out map shapes" }),
           p("resultRecordCount", "integer", 5, { required: true, description: "Maximum rows to return" }),
@@ -2010,71 +2010,6 @@ export const ACCOUNTING_2: CuratedSite[] = [
         tags: ["taxpayers"],
         params: [
           p("ruc", "string", "1790016919001", { required: true, description: "13-digit RUC" }),
-        ],
-      },
-    ],
-  },
-  {
-    slug: "uk-contracts-finder-ocds",
-    name: "UK Contracts Finder",
-    description: "UK public sector contract notices and awards in open contracting format: buyer, supplier, value and dates.",
-    category: "government",
-    homepage: "https://www.contractsfinder.service.gov.uk/apidocumentation",
-    baseUrl: "https://www.contractsfinder.service.gov.uk",
-    ops: [
-      {
-        path: "/Published/Notices/OCDS/Search",
-        operationId: "searchNotices",
-        summary: "Latest contract notices and awards",
-        tags: ["procurement"],
-        params: [
-          p("limit", "integer", 2, { required: true, description: "Number of releases" }),
-          p("publishedFrom", "string", undefined, { description: "From date-time, e.g. 2024-01-01T00:00:00" }),
-          p("publishedTo", "string", undefined, { description: "To date-time" }),
-          p("stages", "string", undefined, { description: "planning, tender, award or implementation" }),
-        ],
-      },
-    ],
-  },
-  {
-    slug: "uk-find-a-tender-ocds",
-    name: "UK Find a Tender",
-    description: "High-value UK public procurement notices and contract awards in open contracting format.",
-    category: "government",
-    homepage: "https://www.find-tender.service.gov.uk/Developer/Documentation",
-    baseUrl: "https://www.find-tender.service.gov.uk",
-    ops: [
-      {
-        path: "/api/1.0/ocdsReleasePackages",
-        operationId: "listReleases",
-        summary: "Latest procurement releases",
-        tags: ["procurement"],
-        params: [
-          p("limit", "integer", 2, { required: true, description: "Number of releases (max 100)" }),
-          p("updatedFrom", "string", undefined, { description: "From date-time, e.g. 2024-01-01T00:00:00" }),
-          p("updatedTo", "string", undefined, { description: "To date-time" }),
-          p("stages", "string", undefined, { description: "planning, tender or award" }),
-        ],
-      },
-    ],
-  },
-  {
-    slug: "netherlands-tenderned",
-    name: "TenderNed Publications",
-    description: "Dutch public procurement announcements from TenderNed: buyer, title, type, publication date and closing date.",
-    category: "government",
-    homepage: "https://www.tenderned.nl/cms/nl/aanbesteden-in-cijfers/open-data",
-    baseUrl: "https://www.tenderned.nl",
-    ops: [
-      {
-        path: "/papi/tenderned-rs-tns/v2/publicaties",
-        operationId: "listPublications",
-        summary: "Latest procurement publications",
-        tags: ["procurement"],
-        params: [
-          p("size", "integer", 3, { required: true, description: "Results per page" }),
-          p("page", "integer", undefined, { description: "Page number from 0" }),
-          p("search", "string", undefined, { description: "Search text" }),
         ],
       },
     ],

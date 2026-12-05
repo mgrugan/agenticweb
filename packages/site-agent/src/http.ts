@@ -37,13 +37,21 @@ export interface GetOptions {
 
 export function politeGet(url: string, opts: GetOptions = {}): Promise<GuardedResponse> {
   const host = new URL(url).hostname;
+  // Hard deadline: a response body that stalls must not hold up every later request to the same host.
+  const deadline = (opts.timeoutMs ?? 12_000) + 8_000;
   return withHostTurn(host, () =>
-    guardedFetch(
+    withDeadline(deadline, guardedFetch(
       url,
       { allowedDomains: [host], maxResponseBytes: opts.maxBytes ?? 2_000_000, allowedProtocols: ["https:", "http:"] },
       { method: "GET", headers: { "user-agent": USER_AGENT, accept: opts.accept ?? "application/json, text/html;q=0.9, */*;q=0.5" }, timeoutMs: opts.timeoutMs ?? 12_000 },
-    ),
+    )),
   );
+}
+
+function withDeadline<T>(ms: number, work: Promise<T>): Promise<T> {
+  let timer!: NodeJS.Timeout;
+  const late = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new Error(`no answer within ${Math.round(ms / 1000)}s`)), ms)));
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
 }
 
 /** Run tasks with a concurrency limit. */

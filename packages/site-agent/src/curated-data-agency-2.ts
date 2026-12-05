@@ -562,18 +562,6 @@ export const DATA_AGENCY_2: CuratedSite[] = [
     ],
   },
   {
-    slug: "us-cdc-tracking-network",
-    name: "CDC Environmental Public Health Tracking Network",
-    description: "List the indicators and measures the CDC tracking network publishes for a topic such as air quality.",
-    category: "health",
-    homepage: "https://ephtracking.cdc.gov/apihelp",
-    baseUrl: "https://ephtracking.cdc.gov",
-    ops: [
-      { path: "/apigateway/api/v1/indicators/{contentAreaId}", operationId: "listIndicators", summary: "Indicators in a topic area", tags: ["health", "environment"], params: [p("contentAreaId", "integer", 11, { in: "path", description: "Topic area ID, e.g. 11 (Air Quality)" })] },
-      { path: "/apigateway/api/v1/measures/{indicatorId}", operationId: "listMeasures", summary: "Measures for an indicator", tags: ["health", "environment"], params: [p("indicatorId", "integer", 81, { in: "path", description: "Indicator ID from listIndicators, e.g. 81 (Air Toxics)" })] },
-    ],
-  },
-  {
     slug: "us-cdc-svi-gis",
     name: "CDC Social Vulnerability Index (GIS service)",
     description: "Get CDC/ATSDR Social Vulnerability Index figures for US counties: population, poverty, housing and vulnerability rankings.",
@@ -1025,12 +1013,11 @@ export const DATA_AGENCY_2: CuratedSite[] = [
   {
     slug: "us-nc-onemap",
     name: "NC OneMap (North Carolina)",
-    description: "Geocode North Carolina addresses and look up the state's voting precincts by county.",
+    description: "Look up North Carolina voting precincts by county from the state's GIS service.",
     category: "places",
     homepage: "https://www.nconemap.gov/",
     baseUrl: "https://services.nconemap.gov",
     ops: [
-      { path: "/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates", operationId: "geocodeAddress", summary: "Geocode a North Carolina address", tags: ["geocoding", "north-carolina"], params: agsGeocode("1 E Edenton St Raleigh") },
       {
         path: "/secure/rest/services/NC1Map_Boundaries/MapServer/0/query",
         operationId: "queryVotingPrecincts",
@@ -1560,23 +1547,6 @@ export const DATA_AGENCY_2: CuratedSite[] = [
     ops: [
       { path: "/v1/courses", operationId: "listCourses", summary: "List courses", tags: ["university", "courses"], params: [p("per_page", "integer", 3, { description: "Results per page" }), p("dept_id", "string", "CMSC", { description: "Department code" })] },
       { path: "/v1/courses/{courseId}", operationId: "getCourse", summary: "One course", tags: ["university", "courses"], params: [p("courseId", "string", "CMSC131", { in: "path", description: "Course ID, e.g. CMSC131" })] },
-    ],
-  },
-  {
-    slug: "us-sdss-skyserver",
-    name: "SDSS SkyServer SQL (Johns Hopkins)",
-    description: "Run SQL against the Sloan Digital Sky Survey catalogue of stars and galaxies.",
-    category: "science",
-    homepage: "https://skyserver.sdss.org/dr18/",
-    baseUrl: "https://skyserver.sdss.org",
-    ops: [
-      {
-        path: "/dr18/SkyServerWS/SearchTools/SqlSearch",
-        operationId: "runSql",
-        summary: "Run a SQL query on the sky survey",
-        tags: ["astronomy", "sql"],
-        params: [p("cmd", "string", "select top 3 objid, ra, dec, r from star", { required: true, description: "SQL SELECT; always use TOP n" }), p("format", "string", "json", { required: true, description: "Response format; use json" })],
-      },
     ],
   },
   {
