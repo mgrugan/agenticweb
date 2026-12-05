@@ -67,6 +67,8 @@ services:
         - skills/_last-run.json
         - skills/_last-crawl.json
         - .github/**
+        # The site agent runs in GitHub Actions and locally, never on Render.
+        - packages/site-agent/**
     buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 --filter @iae/api build
     preDeployCommand: cd packages/database && ../../node_modules/.bin/tsx src/migrate.ts && ../../node_modules/.bin/tsx src/seed.ts
     startCommand: node apps/api/dist/server.js
@@ -112,6 +114,9 @@ services:
         - skills/_last-run.json
         - skills/_last-crawl.json
         - .github/**
+        # The website reads the library through the API, so new skills and agent code need no website rebuild.
+        - skills/**
+        - packages/site-agent/**
     buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 --filter @iae/web build
     startCommand: cd apps/web && ./node_modules/.bin/next start -p $PORT
     envVars:
