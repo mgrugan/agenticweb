@@ -1,0 +1,225 @@
+{
+  "slug": "us-fairfax-county-assessments-sales",
+  "name": "Fairfax County, Virginia Assessments and Sales",
+  "description": "Fairfax County real estate records: appraised land, building and total value by tax year, and recorded sales with date, price and deed book and page.",
+  "category": "government",
+  "homepage": "https://www.fairfaxcounty.gov/maps/open-geospatial-data",
+  "apiBase": "https://www.fairfaxcounty.gov",
+  "source": {
+    "kind": "curated",
+    "url": "https://www.fairfaxcounty.gov/maps/open-geospatial-data"
+  },
+  "robots": "42 rules apply",
+  "map": {
+    "origin": "https://www.fairfaxcounty.gov",
+    "pages": [
+      {
+        "path": "/maps/open-geospatial-data",
+        "status": 200,
+        "title": "Open Geospatial Data | GIS and Mapping Services",
+        "links": 346
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "title": "Fairfax County Homepage | Fairfax County",
+        "links": 391
+      },
+      {
+        "path": "/maps/gis-data",
+        "status": 200,
+        "title": "GIS Data | GIS and Mapping Services",
+        "links": 348
+      }
+    ],
+    "forms": [
+      {
+        "page": "/maps/open-geospatial-data",
+        "method": "GET",
+        "action": "https://www.fairfaxcounty.gov/maps/open-geospatial-data#",
+        "inputs": [],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/",
+        "method": "GET",
+        "action": "https://www.fairfaxcounty.gov/results",
+        "inputs": [
+          {
+            "name": "q",
+            "type": "text"
+          }
+        ],
+        "looksLikeSearch": true
+      },
+      {
+        "page": "/",
+        "method": "POST",
+        "action": "https://public.govdelivery.com/accounts/VAFAIRFAXCOUNTY/subscribers/qualify",
+        "inputs": [
+          {
+            "name": "email",
+            "type": "email"
+          }
+        ],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/maps/gis-data",
+        "method": "GET",
+        "action": "https://www.fairfaxcounty.gov/maps/gis-data#",
+        "inputs": [],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "government.us_fairfax_county_as_property_tax.get",
+      "name": "Assessed values for a parcel",
+      "description": "Assessed values for a parcel",
+      "method": "GET",
+      "path": "/mercator/rest/services/GIS/ParcelPlusAssessedValues/MapServer/0/query",
+      "operationId": "findAssessedValues",
+      "inputs": [
+        {
+          "name": "where",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "SQL-style filter. Useful fields: PIN, PARID, TAXYR, APRLAND, APRBLDG, APRTOT, PRITOT (prior year)"
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated field names, or * for all"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Keep false to leave out map shapes"
+        },
+        {
+          "name": "resultRecordCount",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Maximum rows to return"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format; keep json"
+        }
+      ],
+      "testedWith": {
+        "where": "PIN='0492 45020104'",
+        "outFields": "*",
+        "returnGeometry": "false",
+        "resultRecordCount": 5,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 7153,
+          "bytes": 2303
+        },
+        {
+          "status": 200,
+          "latencyMs": 8778,
+          "bytes": 2303
+        },
+        {
+          "status": 200,
+          "latencyMs": 107,
+          "bytes": 2303
+        }
+      ],
+      "responseShape": "{displayFieldName:string,features:[{…}],fieldAliases:{APRBLDG:string,APRLAND:string,APRTOT:string,FLAG4:string,FLAG4_DESC:string,LUC:string,OBJECTID:string,PARID:string,PIN:string,PRIBLDG:string,PRILAND:string,PRITOT:string},fields:[{…}]}"
+    },
+    {
+      "key": "government.us_fairfax_county_as_property_sales.get",
+      "name": "Recorded sales for a parcel",
+      "description": "Recorded sales for a parcel",
+      "method": "GET",
+      "path": "/mercator/rest/services/GIS/ParcelPlusSales/MapServer/0/query",
+      "operationId": "findSales",
+      "inputs": [
+        {
+          "name": "where",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "SQL-style filter. Useful fields: PIN, PARID, SALEDT, PRICE, SALETYPE_DESC, SALEVAL_DESC, BOOK, PAGE"
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated field names, or * for all"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Keep false to leave out map shapes"
+        },
+        {
+          "name": "resultRecordCount",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Maximum rows to return"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format; keep json"
+        }
+      ],
+      "testedWith": {
+        "where": "PIN='0062 09  0010'",
+        "outFields": "*",
+        "returnGeometry": "false",
+        "resultRecordCount": 5,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 181,
+          "bytes": 3900
+        },
+        {
+          "status": 200,
+          "latencyMs": 163,
+          "bytes": 3900
+        },
+        {
+          "status": 200,
+          "latencyMs": 118,
+          "bytes": 3900
+        }
+      ],
+      "responseShape": "{displayFieldName:string,features:[{…}],fieldAliases:{BOOK:string,CPAN_URL:string,ELEMENT:string,NOPAR:string,OBJECTID:string,PAGE:string,PARID:string,PIN:string,PRICE:string,SALEDT:string,SALETYPE:string,SALETYPE_DESC:string},fields:[{…}]}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-05T07:46:34.368Z",
+  "agentVersion": "0.1.0"
+}

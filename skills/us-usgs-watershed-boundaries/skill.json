@@ -1,0 +1,133 @@
+{
+  "slug": "us-usgs-watershed-boundaries",
+  "name": "USGS Watershed Boundary Dataset",
+  "description": "Look up US hydrologic units (watershed regions and their HUC codes) by state or code.",
+  "category": "science",
+  "homepage": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer",
+  "apiBase": "https://hydro.nationalmap.gov",
+  "source": {
+    "kind": "curated",
+    "url": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://hydro.nationalmap.gov",
+    "pages": [
+      {
+        "path": "/arcgis/rest/services/wbd/MapServer",
+        "status": 200,
+        "title": "wbd (MapServer)",
+        "links": 40
+      },
+      {
+        "path": "/arcgis/rest/login",
+        "status": 404,
+        "title": "404 Not Found",
+        "links": 0
+      },
+      {
+        "path": "/arcgis/tokens/",
+        "status": 200,
+        "title": "Generate Token",
+        "links": 1
+      }
+    ],
+    "forms": [
+      {
+        "page": "/arcgis/tokens/",
+        "method": "POST",
+        "action": "https://hydro.nationalmap.gov/arcgis/tokens/generateToken",
+        "inputs": [
+          {
+            "name": "password",
+            "type": "password"
+          },
+          {
+            "name": "f",
+            "type": "select"
+          }
+        ],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "science.us_usgs_watershed_bo_watersheds.get",
+      "name": "Query 2-digit hydrologic regions",
+      "description": "Query 2-digit hydrologic regions",
+      "method": "GET",
+      "path": "/arcgis/rest/services/wbd/MapServer/1/query",
+      "operationId": "queryHuc2Regions",
+      "inputs": [
+        {
+          "name": "where",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "SQL-style filter. Fields: huc2, name, states (comma list of state codes)."
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated field names to return, or * for all"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Set true to also return shapes (much larger response)"
+        },
+        {
+          "name": "resultRecordCount",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Maximum number of rows to return"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format; use json"
+        }
+      ],
+      "testedWith": {
+        "where": "states LIKE '%DE%'",
+        "outFields": "huc2,name,areasqkm,states",
+        "returnGeometry": false,
+        "resultRecordCount": 3,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 112,
+          "bytes": 559
+        },
+        {
+          "status": 200,
+          "latencyMs": 149,
+          "bytes": 559
+        },
+        {
+          "status": 200,
+          "latencyMs": 62,
+          "bytes": 559
+        }
+      ],
+      "responseShape": "{displayFieldName:string,features:[{…}],fieldAliases:{areasqkm:string,huc2:string,name:string,states:string},fields:[{…}]}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-05T07:50:58.934Z",
+  "agentVersion": "0.1.0"
+}

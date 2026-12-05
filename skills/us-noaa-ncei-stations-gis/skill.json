@@ -1,0 +1,149 @@
+{
+  "slug": "us-noaa-ncei-stations-gis",
+  "name": "NOAA NCEI Climate Station Finder",
+  "description": "Find US and global climate observation stations (GHCN daily and others) by state, with their record start and end dates.",
+  "category": "weather",
+  "homepage": "https://gis.ncdc.noaa.gov/arcgis/rest/services/cdo/stations/MapServer",
+  "apiBase": "https://gis.ncdc.noaa.gov",
+  "source": {
+    "kind": "curated",
+    "url": "https://gis.ncdc.noaa.gov/arcgis/rest/services/cdo/stations/MapServer"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://gis.ncdc.noaa.gov",
+    "pages": [
+      {
+        "path": "/arcgis/rest/services/cdo/stations/MapServer",
+        "status": 200,
+        "title": "cdo/stations (MapServer)",
+        "links": 53
+      },
+      {
+        "path": "/arcgis/rest/login",
+        "status": 200,
+        "title": "ArcGIS Server REST API Login",
+        "links": 4
+      },
+      {
+        "path": "/arcgis/tokens/",
+        "status": 200,
+        "title": "Generate Token",
+        "links": 1
+      }
+    ],
+    "forms": [
+      {
+        "page": "/arcgis/rest/login",
+        "method": "POST",
+        "action": "https://gis.ncdc.noaa.gov/arcgis/rest/login",
+        "inputs": [
+          {
+            "name": "username",
+            "type": "text"
+          },
+          {
+            "name": "password",
+            "type": "password"
+          }
+        ],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/arcgis/tokens/",
+        "method": "POST",
+        "action": "https://gis.ncdc.noaa.gov/arcgis/tokens/generateToken",
+        "inputs": [
+          {
+            "name": "password",
+            "type": "password"
+          },
+          {
+            "name": "f",
+            "type": "select"
+          }
+        ],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "weather.us_noaa_ncei_station_climate.get",
+      "name": "Find GHCN daily stations",
+      "description": "Find GHCN daily stations",
+      "method": "GET",
+      "path": "/arcgis/rest/services/cdo/stations/MapServer/1/query",
+      "operationId": "queryGhcnDailyStations",
+      "inputs": [
+        {
+          "name": "where",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "SQL-style filter. Fields: STATE (full state name), COUNTRY, STATION_NAME (capitals)."
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated field names to return, or * for all"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Set true to also return shapes (much larger response)"
+        },
+        {
+          "name": "resultRecordCount",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Maximum number of rows to return"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format; use json"
+        }
+      ],
+      "testedWith": {
+        "where": "STATE='Delaware'",
+        "outFields": "STATION_ID,STATION_NAME,STATE,DATA_BEGIN_DATE,DATA_END_DATE,LATITUDE,LONGITUDE,ELEVATION",
+        "returnGeometry": false,
+        "resultRecordCount": 3,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 182,
+          "bytes": 1588
+        },
+        {
+          "status": 200,
+          "latencyMs": 134,
+          "bytes": 1588
+        },
+        {
+          "status": 200,
+          "latencyMs": 141,
+          "bytes": 1588
+        }
+      ],
+      "responseShape": "{displayFieldName:string,exceededTransferLimit:boolean,features:[{…}],fieldAliases:{DATA_BEGIN_DATE:string,DATA_END_DATE:string,ELEVATION:string,LATITUDE:string,LONGITUDE:string,STATE:string,STATION_ID:string,STATION_NAME:string},fields:[{…}]}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-05T07:51:06.104Z",
+  "agentVersion": "0.1.0"
+}

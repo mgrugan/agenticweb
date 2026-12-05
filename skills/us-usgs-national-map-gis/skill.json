@@ -1,0 +1,273 @@
+{
+  "slug": "us-usgs-national-map-gis",
+  "name": "USGS National Map: Place Names and Government Units",
+  "description": "Look up official US place names (GNIS) and county, state and congressional district records from the National Map GIS server.",
+  "category": "places",
+  "homepage": "https://carto.nationalmap.gov/arcgis/rest/services",
+  "apiBase": "https://carto.nationalmap.gov",
+  "source": {
+    "kind": "curated",
+    "url": "https://carto.nationalmap.gov/arcgis/rest/services"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://carto.nationalmap.gov",
+    "pages": [
+      {
+        "path": "/arcgis/rest/services",
+        "status": 200,
+        "title": "Folder: /",
+        "links": 34
+      },
+      {
+        "path": "/arcgis/rest/login",
+        "status": 404,
+        "title": "404 Not Found",
+        "links": 0
+      },
+      {
+        "path": "/arcgis/tokens/",
+        "status": 200,
+        "title": "Generate Token",
+        "links": 1
+      }
+    ],
+    "forms": [
+      {
+        "page": "/arcgis/tokens/",
+        "method": "POST",
+        "action": "https://carto.nationalmap.gov/arcgis/tokens/generateToken",
+        "inputs": [
+          {
+            "name": "password",
+            "type": "password"
+          },
+          {
+            "name": "f",
+            "type": "select"
+          }
+        ],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "places.us_usgs_national_map_gnis.get",
+      "name": "Find populated places by name or state (GNIS)",
+      "description": "Find populated places by name or state (GNIS)",
+      "method": "GET",
+      "path": "/arcgis/rest/services/geonames/MapServer/3/query",
+      "operationId": "queryPopulatedPlaces",
+      "inputs": [
+        {
+          "name": "where",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "SQL-style filter. Fields: gaz_name, state_alpha (2-letter state), county_name."
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated field names to return, or * for all"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Set true to also return shapes (much larger response)"
+        },
+        {
+          "name": "resultRecordCount",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Maximum number of rows to return"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format; use json"
+        }
+      ],
+      "testedWith": {
+        "where": "gaz_name='Dover' AND state_alpha='DE'",
+        "outFields": "gaz_id,gaz_name,gaz_featureclass,state_alpha,county_name",
+        "returnGeometry": false,
+        "resultRecordCount": 3,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 978,
+          "bytes": 758
+        },
+        {
+          "status": 200,
+          "latencyMs": 583,
+          "bytes": 758
+        },
+        {
+          "status": 200,
+          "latencyMs": 781,
+          "bytes": 758
+        }
+      ],
+      "responseShape": "{displayFieldName:string,features:[{…}],fieldAliases:{county_name:string,gaz_featureclass:string,gaz_id:string,gaz_name:string,state_alpha:string},fields:[{…}]}"
+    },
+    {
+      "key": "places.us_usgs_national_map_counties.get",
+      "name": "List counties or county equivalents",
+      "description": "List counties or county equivalents",
+      "method": "GET",
+      "path": "/arcgis/rest/services/govunits/MapServer/23/query",
+      "operationId": "queryCounties",
+      "inputs": [
+        {
+          "name": "where",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "SQL-style filter. Field state_name holds the full state name."
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated field names to return, or * for all"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Set true to also return shapes (much larger response)"
+        },
+        {
+          "name": "resultRecordCount",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Maximum number of rows to return"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format; use json"
+        }
+      ],
+      "testedWith": {
+        "where": "state_name='Delaware'",
+        "outFields": "*",
+        "returnGeometry": false,
+        "resultRecordCount": 3,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 317,
+          "bytes": 395348
+        },
+        {
+          "status": 200,
+          "latencyMs": 761,
+          "bytes": 395348
+        },
+        {
+          "status": 200,
+          "latencyMs": 726,
+          "bytes": 395348
+        }
+      ],
+      "responseShape": "{displayFieldName:string,features:[{…}],fieldAliases:{areasqkm:string,county_fipscode:string,county_name:string,data_security:string,distribution_policy:string,fcode:string,globalid:string,gnis_id:string,gnis_name:string,loaddate:string,objectid:string,permanent_identifier:string},fields:[{…}],geometryType:string,spatialReference:{latestVcsWkid:number,latestWkid:number,vcsWkid:number,wkid:number}}"
+    },
+    {
+      "key": "places.us_usgs_national_map_congress.get",
+      "name": "List congressional districts",
+      "description": "List congressional districts",
+      "method": "GET",
+      "path": "/arcgis/rest/services/govunits/MapServer/41/query",
+      "operationId": "queryCongressionalDistricts",
+      "inputs": [
+        {
+          "name": "where",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "SQL-style filter. Field state_name holds the full state name."
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated field names to return, or * for all"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Set true to also return shapes (much larger response)"
+        },
+        {
+          "name": "resultRecordCount",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Maximum number of rows to return"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format; use json"
+        }
+      ],
+      "testedWith": {
+        "where": "state_name='Delaware'",
+        "outFields": "*",
+        "returnGeometry": false,
+        "resultRecordCount": 3,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 434,
+          "bytes": 219884
+        },
+        {
+          "status": 200,
+          "latencyMs": 186,
+          "bytes": 219884
+        },
+        {
+          "status": 200,
+          "latencyMs": 752,
+          "bytes": 219884
+        }
+      ],
+      "responseShape": "{displayFieldName:string,features:[{…}],fieldAliases:{admintype:string,areasqkm:string,data_security:string,designation:string,distribution_policy:string,fcode:string,ftype:string,globalid:string,gnis_id:string,gnis_name:string,loaddate:string,name:string},fields:[{…}],geometryType:string,spatialReference:{latestVcsWkid:number,latestWkid:number,vcsWkid:number,wkid:number}}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-05T07:51:18.361Z",
+  "agentVersion": "0.1.0"
+}

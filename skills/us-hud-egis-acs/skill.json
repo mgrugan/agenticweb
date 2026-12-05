@@ -1,0 +1,149 @@
+{
+  "slug": "us-hud-egis-acs",
+  "name": "HUD eGIS: Census ACS by County",
+  "description": "Get HUD's county-level tables of American Community Survey figures (demographics, housing, income).",
+  "category": "data",
+  "homepage": "https://egis.hud.gov/arcgis/rest/services/opendata/AcsThematicCounty/MapServer",
+  "apiBase": "https://egis.hud.gov",
+  "source": {
+    "kind": "curated",
+    "url": "https://egis.hud.gov/arcgis/rest/services/opendata/AcsThematicCounty/MapServer"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://egis.hud.gov",
+    "pages": [
+      {
+        "path": "/arcgis/rest/services/opendata/AcsThematicCounty/MapServer",
+        "status": 200,
+        "title": "opendata/AcsThematicCounty (MapServer)",
+        "links": 33
+      },
+      {
+        "path": "/arcgis/rest/login",
+        "status": 200,
+        "title": "ArcGIS Server REST API Login",
+        "links": 5
+      },
+      {
+        "path": "/arcgis/tokens/",
+        "status": 200,
+        "title": "Generate Token",
+        "links": 1
+      }
+    ],
+    "forms": [
+      {
+        "page": "/arcgis/rest/login",
+        "method": "POST",
+        "action": "https://egis.hud.gov/arcgis/rest/login",
+        "inputs": [
+          {
+            "name": "username",
+            "type": "text"
+          },
+          {
+            "name": "password",
+            "type": "password"
+          }
+        ],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/arcgis/tokens/",
+        "method": "POST",
+        "action": "https://egis.hud.gov/arcgis/tokens/generateToken",
+        "inputs": [
+          {
+            "name": "password",
+            "type": "password"
+          },
+          {
+            "name": "f",
+            "type": "select"
+          }
+        ],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "data.us_hud_egis_acs_acs.get",
+      "name": "County demographic figures from the ACS",
+      "description": "County demographic figures from the ACS",
+      "method": "GET",
+      "path": "/arcgis/rest/services/opendata/AcsThematicCounty/MapServer/0/query",
+      "operationId": "queryCountyDemographics",
+      "inputs": [
+        {
+          "name": "where",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "SQL-style filter. Fields: STATE (2-digit FIPS), COUNTY (3-digit FIPS). B03002EST1 is total population."
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated field names to return, or * for all"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Set true to also return shapes (much larger response)"
+        },
+        {
+          "name": "resultRecordCount",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Maximum number of rows to return"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format; use json"
+        }
+      ],
+      "testedWith": {
+        "where": "STATE='10'",
+        "outFields": "STATE,COUNTY,B03002EST1,B01001_UNDER17_PCT,B01001_ABOVE64_PCT",
+        "returnGeometry": false,
+        "resultRecordCount": 3,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 78,
+          "bytes": 1005
+        },
+        {
+          "status": 200,
+          "latencyMs": 77,
+          "bytes": 1005
+        },
+        {
+          "status": 200,
+          "latencyMs": 75,
+          "bytes": 1005
+        }
+      ],
+      "responseShape": "{displayFieldName:string,features:[{…}],fieldAliases:{B01001_ABOVE64_PCT:string,B01001_UNDER17_PCT:string,B03002EST1:string,COUNTY:string,STATE:string},fields:[{…}]}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-05T07:51:39.769Z",
+  "agentVersion": "0.1.0"
+}

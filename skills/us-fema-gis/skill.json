@@ -1,0 +1,149 @@
+{
+  "slug": "us-fema-gis",
+  "name": "FEMA GIS: Disaster Recovery Centers",
+  "description": "Look up FEMA Disaster Recovery Center locations, the disaster they served and their opening dates.",
+  "category": "government",
+  "homepage": "https://gis.fema.gov/arcgis/rest/services/FEMA/DRC/MapServer",
+  "apiBase": "https://gis.fema.gov",
+  "source": {
+    "kind": "curated",
+    "url": "https://gis.fema.gov/arcgis/rest/services/FEMA/DRC/MapServer"
+  },
+  "robots": "1 rules apply",
+  "map": {
+    "origin": "https://gis.fema.gov",
+    "pages": [
+      {
+        "path": "/arcgis/rest/services/FEMA/DRC/MapServer",
+        "status": 200,
+        "title": "FEMA/DRC (MapServer)",
+        "links": 31
+      },
+      {
+        "path": "/arcgis/rest/login",
+        "status": 200,
+        "title": "ArcGIS Server REST API Login",
+        "links": 4
+      },
+      {
+        "path": "/arcgis/tokens/",
+        "status": 200,
+        "title": "Generate Token",
+        "links": 1
+      }
+    ],
+    "forms": [
+      {
+        "page": "/arcgis/rest/login",
+        "method": "POST",
+        "action": "https://gis.fema.gov/arcgis/rest/login",
+        "inputs": [
+          {
+            "name": "username",
+            "type": "text"
+          },
+          {
+            "name": "password",
+            "type": "password"
+          }
+        ],
+        "looksLikeSearch": false
+      },
+      {
+        "page": "/arcgis/tokens/",
+        "method": "POST",
+        "action": "https://gis.fema.gov/arcgis/tokens/generateToken",
+        "inputs": [
+          {
+            "name": "password",
+            "type": "password"
+          },
+          {
+            "name": "f",
+            "type": "select"
+          }
+        ],
+        "looksLikeSearch": false
+      }
+    ],
+    "openSearch": [],
+    "apiSpecs": [],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "government.us_fema_gis_fema.get",
+      "name": "Past Disaster Recovery Center locations",
+      "description": "Past Disaster Recovery Center locations",
+      "method": "GET",
+      "path": "/arcgis/rest/services/FEMA/DRC/MapServer/1/query",
+      "operationId": "queryClosedRecoveryCenters",
+      "inputs": [
+        {
+          "name": "where",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "SQL-style filter. Fields: state (2-letter), primary_disaster (e.g. 'DR-4828'), city."
+        },
+        {
+          "name": "outFields",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma-separated field names to return, or * for all"
+        },
+        {
+          "name": "returnGeometry",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Set true to also return shapes (much larger response)"
+        },
+        {
+          "name": "resultRecordCount",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Maximum number of rows to return"
+        },
+        {
+          "name": "f",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Response format; use json"
+        }
+      ],
+      "testedWith": {
+        "where": "state='FL'",
+        "outFields": "drc_name,primary_disaster,city,county_parish,state,zip,actual_open_date,close_date",
+        "returnGeometry": false,
+        "resultRecordCount": 3,
+        "f": "json"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 160,
+          "bytes": 1572
+        },
+        {
+          "status": 200,
+          "latencyMs": 181,
+          "bytes": 1572
+        },
+        {
+          "status": 200,
+          "latencyMs": 168,
+          "bytes": 1572
+        }
+      ],
+      "responseShape": "{displayFieldName:string,exceededTransferLimit:boolean,features:[{…}],fieldAliases:{actual_open_date:string,city:string,close_date:string,county_parish:string,drc_name:string,primary_disaster:string,state:string,zip:string},fields:[{…}]}"
+    }
+  ],
+  "rejected": [],
+  "generatedAt": "2026-12-05T07:51:55.668Z",
+  "agentVersion": "0.1.0"
+}

@@ -12,7 +12,7 @@ Public records and map data published by Pan American Health Organization - Worl
 
 ### List the map data services published by Pan American Health Organization - Wo…
 
-`government.usgis_pan_american_h_services.list` · `GET /services` · passed 3/3 live tests, ~3991 ms
+`government.usgis_pan_american_h_services.list` · `GET /services` · passed 3/3 live tests, ~4400 ms
 
 List the map data services published by Pan American Health Organization - World Health Organization
 

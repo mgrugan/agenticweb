@@ -12,7 +12,7 @@ Public records and map data published by Manitoba Government in the United State
 
 ### List the map data services published by Manitoba Government
 
-`government.usgis_manitoba_gover_services.list` · `GET /services` · passed 3/3 live tests, ~579 ms
+`government.usgis_manitoba_gover_services.list` · `GET /services` · passed 3/3 live tests, ~616 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
