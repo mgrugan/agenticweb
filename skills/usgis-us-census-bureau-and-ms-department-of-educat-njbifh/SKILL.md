@@ -12,7 +12,7 @@ Public records and map data published by US Census Bureau and MS Department of E
 
 ### List the map data services published by US Census Bureau and MS Department of…
 
-`government.usgis_us_census_bure_services.list` · `GET /services` · passed 3/3 live tests, ~287 ms
+`government.usgis_us_census_bure_services.list` · `GET /services` · passed 3/3 live tests, ~238 ms
 
 List the map data services published by US Census Bureau and MS Department of Education.
 
@@ -33,7 +33,7 @@ Example:
 
 ### Chowan Feature Service (US Census Bureau and MS Department of Education.)
 
-`government.usgis_us_census_bure_top1.get` · `GET /services/Chowan_Feature_Service/FeatureServer/0/query` · passed 3/3 live tests, ~92 ms
+`government.usgis_us_census_bure_top1.get` · `GET /services/Chowan_Feature_Service/FeatureServer/0/query` · passed 3/3 live tests, ~56 ms
 
 Chowan_Feature_Service
 
@@ -63,7 +63,7 @@ Example:
 
 ### GreeneStatic (US Census Bureau and MS Department of Education.)
 
-`government.usgis_us_census_bure_top2.get` · `GET /services/GreeneStatic/FeatureServer/0/query` · passed 3/3 live tests, ~77 ms
+`government.usgis_us_census_bure_top2.get` · `GET /services/GreeneStatic/FeatureServer/0/query` · passed 3/3 live tests, ~142 ms
 
 GreeneStatic
 
@@ -93,7 +93,7 @@ Example:
 
 ### Pamlico Static (US Census Bureau and MS Department of Education.)
 
-`government.usgis_us_census_bure_top3.get` · `GET /services/Pamlico_Static/FeatureServer/0/query` · passed 3/3 live tests, ~54 ms
+`government.usgis_us_census_bure_top3.get` · `GET /services/Pamlico_Static/FeatureServer/0/query` · passed 3/3 live tests, ~57 ms
 
 Pamlico_Static
 
@@ -123,7 +123,7 @@ Example:
 
 ### Get rows from any data layer published by US Census Bureau and MS Department …
 
-`government.usgis_us_census_bure_rows.get` · `GET /services/{service}/FeatureServer/{layer}/query` · passed 3/3 live tests, ~47 ms
+`government.usgis_us_census_bure_rows.get` · `GET /services/{service}/FeatureServer/{layer}/query` · passed 3/3 live tests, ~29 ms
 
 Get rows from any data layer published by US Census Bureau and MS Department of Education.
 
@@ -157,5 +157,5 @@ Example:
 
 ## Site map
 
-Crawled 1 page(s) on https://services3.arcgis.com.
+Crawled 0 page(s) on https://services3.arcgis.com.
 

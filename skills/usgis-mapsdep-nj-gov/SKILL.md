@@ -12,7 +12,7 @@ Public records and map data published by NJDEP in the United States: NAACC Road-
 
 ### List the map data services published by NJDEP
 
-`government.usgis_mapsdep_nj_services.list` · `GET /services` · passed 3/3 live tests, ~71 ms
+`government.usgis_mapsdep_nj_services.list` · `GET /services` · passed 3/3 live tests, ~73 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### NAACC Road-Stream Crossing Assessments (Terrestrial Organism Passage) in New …
 
-`government.usgis_mapsdep_nj_top1.get` · `GET /services/Applications/DEP_CHANJ/MapServer/0/query` · passed 3/3 live tests, ~1571 ms
+`government.usgis_mapsdep_nj_top1.get` · `GET /services/Applications/DEP_CHANJ/MapServer/0/query` · passed 3/3 live tests, ~106 ms
 
 The goal of the NAACC collaborative, is to develop common protocols and training for assessing road-stream crossings across the thirteen-state region, and to house the field data collecting using those protocols, in a regional database that is accessible to the public. The purpose for creating a fil
 
@@ -91,7 +91,7 @@ Example:
 
 ### Alternative Fueled Vehicle Fueling Stations for New Jersey (NJDEP)
 
-`government.usgis_mapsdep_nj_top3.get` · `GET /services/Features/Structures/MapServer/0/query` · passed 3/3 live tests, ~74 ms
+`government.usgis_mapsdep_nj_top3.get` · `GET /services/Features/Structures/MapServer/0/query` · passed 3/3 live tests, ~203 ms
 
 The purpose of this data is to identify the locations of publicly accessible Alternative Fueled Vehicle (AFV) Fueling Stations. The data can be used by Alternative Fueled Vehicle owners, government entities and other stakeholders to identify existing fueling locations and plan for future infrastruct
 
@@ -121,5 +121,5 @@ Example:
 
 ## Site map
 
-Crawled 1 page(s) on https://mapsdep.nj.gov.
+Crawled 0 page(s) on https://mapsdep.nj.gov.
 

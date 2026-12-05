@@ -12,7 +12,7 @@ Public records and map data published by Illinois Department of Transportation i
 
 ### List the map data services published by Illinois Department of Transportation
 
-`government.usgis_illinois_depar_services.list` · `GET /services` · passed 3/3 live tests, ~721 ms
+`government.usgis_illinois_depar_services.list` · `GET /services` · passed 3/3 live tests, ~937 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Illinois Gateway Traffic Cameras (Illinois Department of Transportation)
 
-`government.usgis_illinois_depar_top1.get` · `GET /services/TrafficCamerasTM_Public/FeatureServer/0/query` · passed 3/3 live tests, ~66 ms
+`government.usgis_illinois_depar_top1.get` · `GET /services/TrafficCamerasTM_Public/FeatureServer/0/query` · passed 3/3 live tests, ~55 ms
 
 Gateway Traveler Information provides camera snapshot images throughout its coverage area in the form of camera icons on its maps and images in its camera report.
 
@@ -61,7 +61,7 @@ Example:
 
 ### IDOT Waterway Ferries (Illinois Department of Transportation)
 
-`government.usgis_illinois_depar_top2.get` · `GET /services/Waterway_Ferries/FeatureServer/0/query` · passed 3/3 live tests, ~63 ms
+`government.usgis_illinois_depar_top2.get` · `GET /services/Waterway_Ferries/FeatureServer/0/query` · passed 3/3 live tests, ~75 ms
 
 Ferry services are offered to Illinois residents and visitors in order to improve access across bordering Illinois. IDOT owns and operates two free ferries that travel across the Illinois River.
 
@@ -91,7 +91,7 @@ Example:
 
 ### Regularly Flooded Roads For Public Use (Illinois Department of Transportation)
 
-`government.usgis_illinois_depar_top3.get` · `GET /services/RegularlyFloodedRoadsForPublicUse/FeatureServer/0/query` · passed 3/3 live tests, ~114 ms
+`government.usgis_illinois_depar_top3.get` · `GET /services/RegularlyFloodedRoadsForPublicUse/FeatureServer/0/query` · passed 3/3 live tests, ~63 ms
 
 Regularly flooded roads
 
@@ -121,7 +121,7 @@ Example:
 
 ### Get rows from any data layer published by Illinois Department of Transportation
 
-`government.usgis_illinois_depar_rows.get` · `GET /services/{service}/FeatureServer/{layer}/query` · passed 3/3 live tests, ~46 ms
+`government.usgis_illinois_depar_rows.get` · `GET /services/{service}/FeatureServer/{layer}/query` · passed 3/3 live tests, ~73 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -153,5 +153,5 @@ Example:
 
 ## Site map
 
-Crawled 1 page(s) on https://services2.arcgis.com.
+Crawled 0 page(s) on https://services2.arcgis.com.
 

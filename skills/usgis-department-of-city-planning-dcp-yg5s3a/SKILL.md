@@ -12,7 +12,7 @@ Public records and map data published by Department of City Planning (DCP) in th
 
 ### List the map data services published by Department of City Planning (DCP)
 
-`government.usgis_department_of_services.list` · `GET /services` · passed 3/3 live tests, ~585 ms
+`government.usgis_department_of_services.list` · `GET /services` · passed 3/3 live tests, ~603 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ## Site map
 
-Crawled 1 page(s) on https://services6.arcgis.com.
+Crawled 0 page(s) on https://services6.arcgis.com.
 
 ## Not used
 
