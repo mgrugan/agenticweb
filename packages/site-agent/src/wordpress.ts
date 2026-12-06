@@ -100,7 +100,7 @@ async function probe(i: Institution): Promise<WordpressSeed | null> {
     const origin = `https://${host}`;
     const robots = await robotsFor(origin).catch(() => null);
     if (!robots || !robots.allows("/wp-json/wp/v2/posts")) continue;
-    const res = await politeGet(`${origin}${PROBE}`, { timeoutMs: 10_000, maxBytes: 200_000 }).catch(() => null);
+    const res = await politeGet(`${origin}${PROBE}`, { timeoutMs: 10_000, maxBytes: 600_000 }).catch(() => null);
     const first = Array.isArray(res?.body) ? (res!.body as Array<{ id?: number; title?: { rendered?: string } }>)[0] : null;
     if (!res || res.status !== 200 || !first?.id || typeof first.title?.rendered !== "string") continue;
     const word = keyword(first.title.rendered);
@@ -120,6 +120,7 @@ export async function discoverWordpress(opts: { slice: number; offset?: number; 
   const todo = Array.from({ length: n }, (_, k) => all[(start + k) % all.length]!);
   let checked = 0;
   let added = 0;
+  const save = () => writeFileSync(WORDPRESS_SEEDS, `${JSON.stringify([...seeds].sort((a, b) => a.slug.localeCompare(b.slug))).replace(/\},\{"origin"/g, '},\n{"origin"')}\n`);
   await mapLimit(todo, opts.concurrency, async (i) => {
     if (opts.stopAt && Date.now() > opts.stopAt) return;
     checked++;
@@ -128,10 +129,12 @@ export async function discoverWordpress(opts: { slice: number; offset?: number; 
       known.add(seed.slug);
       seeds.push(seed);
       added++;
-      if (added % 50 === 0) console.log(`  ${checked}/${todo.length} checked, ${added} found`);
+      if (added % 50 === 0) {
+        console.log(`  ${checked}/${todo.length} checked, ${added} found`);
+        save();
+      }
     }
   });
-  seeds.sort((a, b) => a.slug.localeCompare(b.slug));
-  if (added) writeFileSync(WORDPRESS_SEEDS, `${JSON.stringify(seeds).replace(/\},\{"origin"/g, '},\n{"origin"')}\n`);
+  if (added) save();
   return { checked, added, total: seeds.length };
 }
