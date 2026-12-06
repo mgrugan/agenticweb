@@ -403,6 +403,14 @@ async function main() {
     return;
   }
 
+  if (cmd === "screen") {
+    // Check every site's hosts against open malware and phishing blocklists and remove any that are listed.
+    const { screenLibrary } = await import("./screen.js");
+    const r = await screenLibrary(outDir, { dryRun: args.includes("--dry-run") });
+    for (const x of r.removed) console.log(`  ${args.includes("--dry-run") ? "listed" : "removed"} ${x.slug} (${x.host} on ${x.list})`);
+    console.log(`checked against ${r.lists} lists (${r.entries} entries): ${r.removed.length} sites ${args.includes("--dry-run") ? "listed" : "removed"}`);
+    return;
+  }
   if (cmd === "reindex") {
     const { readdirSync, rmSync } = await import("node:fs");
     const { PLACEHOLDER_HOST, LOW_VALUE_PATH } = await import("./learn.js");
@@ -436,7 +444,7 @@ async function main() {
     return;
   }
 
-  console.log("usage: scout | crawl | map <url> | learn <spec-url> | reindex");
+  console.log("usage: scout | crawl | map <url> | learn <spec-url> | screen | reindex");
 }
 
 main().catch((e: unknown) => {
