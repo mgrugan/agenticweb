@@ -2,7 +2,7 @@
 
 Checked facts about agent skills, MCP servers, AI coding tools and apps, with sources and dates.
 
-Hosted MCP server `https://cookiesforai.app/api/mcp`, listed in the official MCP registry as `app.cookiesforai/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://cookiesforai.app/api/mcp`, listed in the official MCP registry as `app.cookiesforai/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

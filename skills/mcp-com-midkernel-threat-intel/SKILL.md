@@ -2,7 +2,7 @@
 
 Free CVE lookup and CISA KEV known exploited vulnerabilities over MCP. Read-only, no login or key.
 
-Hosted MCP server `https://www.midkernel.com/security/app/mcp/threat-intel`, listed in the official MCP registry as `com.midkernel/threat-intel`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.midkernel.com/security/app/mcp/threat-intel`, listed in the official MCP registry as `com.midkernel/threat-intel`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

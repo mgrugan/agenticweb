@@ -2,7 +2,7 @@
 
 ORS Clean exterior-cleaning quotes + availability: gutters, pressure wash, roof & more. CA.
 
-Hosted MCP server `https://mcp.orsclean.com/mcp`, listed in the official MCP registry as `com.orsclean/ors-clean`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.orsclean.com/mcp`, listed in the official MCP registry as `com.orsclean/ors-clean`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

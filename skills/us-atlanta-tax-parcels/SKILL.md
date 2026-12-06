@@ -6,13 +6,13 @@ City of Atlanta tax parcels: owner, site address, tax district, class, land valu
 - **Website:** https://dpcd-coaplangis.opendata.arcgis.com/
 - **API:** https://gis.atlantaga.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Atlanta tax parcels
 
-`government.us_atlanta_tax_parce_property_tax.get` · `GET /dpcd/rest/services/AdministrativeArea/TaxParcel/MapServer/0/query` · passed 3/3 live tests, ~87 ms
+`government.us_atlanta_tax_parce_property_tax.get` · `GET /dpcd/rest/services/AdministrativeArea/TaxParcel/MapServer/0/query` · passed 3/3 live tests, ~112 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

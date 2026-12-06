@@ -2,7 +2,7 @@
 
 Turn photos of a person, couple, or pet across the years into an AI growing-up morph video.
 
-Hosted MCP server `https://growingupvideo.com/mcp`, listed in the official MCP registry as `com.growingupvideo/growingupvideo`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://growingupvideo.com/mcp`, listed in the official MCP registry as `com.growingupvideo/growingupvideo`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

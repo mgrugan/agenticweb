@@ -6,13 +6,13 @@ Convert between PubMed ids, PubMed Central ids and DOIs for a paper.
 - **Website:** https://pmc.ncbi.nlm.nih.gov/tools/id-converter-api/
 - **API:** https://pmc.ncbi.nlm.nih.gov
 - **robots.txt:** 9 rules apply, crawl delay 1s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Convert article ids
 
-`science.us_pmc_id_converter_literature.list` · `GET /tools/idconv/api/v1/articles/` · passed 3/3 live tests, ~57 ms
+`science.us_pmc_id_converter_literature.list` · `GET /tools/idconv/api/v1/articles/` · passed 3/3 live tests, ~61 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

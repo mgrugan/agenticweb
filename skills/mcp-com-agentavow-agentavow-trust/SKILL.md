@@ -1,8 +1,8 @@
 # AgentAvow Trust
 
-Signed, offline-verifiable safety scores for the MCP servers, packages & tools an agent connects to
+Is this MCP server, package or skill safe to connect? Signed 0-100 trust score, verify offline.
 
-Hosted MCP server `https://agentavow.com/mcp`, listed in the official MCP registry as `com.agentavow/agentavow-trust`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agentavow.com/mcp`, listed in the official MCP registry as `com.agentavow/agentavow-trust`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Open data published by data.nsw.gov.au: search its datasets, see their details a
 - **Website:** https://data.nsw.gov.au
 - **API:** https://data.nsw.gov.au/data/api/3/action
 - **robots.txt:** 58 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the datasets published on data.nsw.gov.au
 
-`government.data_nsw_au_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~559 ms
+`government.data_nsw_au_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~471 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get a dataset's details and download links on data.nsw.gov.au
 
-`government.data_nsw_au_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~284 ms
+`government.data_nsw_au_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~390 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Example:
 
 ### Get rows from any data table on data.nsw.gov.au
 
-`government.data_nsw_au_data_rows.search` · `GET /datastore_search` · passed 3/3 live tests, ~244 ms
+`government.data_nsw_au_data_rows.search` · `GET /datastore_search` · passed 3/3 live tests, ~242 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

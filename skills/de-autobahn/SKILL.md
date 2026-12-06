@@ -6,13 +6,13 @@ Roadworks, closures and traffic warnings on German motorways, for freight and lo
 - **Website:** https://autobahn.api.bund.dev/
 - **API:** https://verkehr.autobahn.de
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List motorway ids
 
-`travel.de_autobahn_roads.get` · `GET /o/autobahn/` · passed 3/3 live tests, ~130 ms
+`travel.de_autobahn_roads.get` · `GET /o/autobahn/` · passed 3/3 live tests, ~262 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Roadworks on a motorway
 
-`travel.de_autobahn_roads2.get` · `GET /o/autobahn/{roadId}/services/roadworks` · passed 3/3 live tests, ~661 ms
+`travel.de_autobahn_roads2.get` · `GET /o/autobahn/{roadId}/services/roadworks` · passed 3/3 live tests, ~642 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Closures on a motorway
 
-`travel.de_autobahn_roads3.get` · `GET /o/autobahn/{roadId}/services/closure` · passed 3/3 live tests, ~201 ms
+`travel.de_autobahn_roads3.get` · `GET /o/autobahn/{roadId}/services/closure` · passed 3/3 live tests, ~365 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Example:
 
 ### Current traffic warnings on a motorway
 
-`travel.de_autobahn_roads4.get` · `GET /o/autobahn/{roadId}/services/warning` · passed 3/3 live tests, ~122 ms
+`travel.de_autobahn_roads4.get` · `GET /o/autobahn/{roadId}/services/warning` · passed 3/3 live tests, ~205 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

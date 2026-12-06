@@ -5,6 +5,113 @@
   "url": "https://mcp.getcheapgames.com",
   "tools": [
     {
+      "name": "search_games",
+      "title": "Search games",
+      "description": "Search games by title and return each match's lowest listed price per platform, plus the franchises and publishers whose names match. Use it when the reader names a game, series or publisher, or to get the `slug` that get_game_offers needs; for open requests by genre, platform or budget use find_games, and for what is on sale use list_deals. `query` is matched against titles, typo-tolerant: titles starting with it first, then titles containing it, then the closest. Only priced games are returned, and no match gives empty lists, not an error. Links go through getcheapgames.com and carry the sto",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A game title or part of one, e.g. \"Elden Ring\" or \"cod\"; also matched against franchise and publisher names."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Games to return, 1-50. Defaults to 10."
+          },
+          "country": {
+            "type": "string",
+            "description": "Two-letter market code, any case, e.g. de, gb, us, br or pl (50 markets). It decides the currency prices come back in, which keys count as region-locked, and the market every link opens in. Omitted or unsupported codes fall back to ie (Ireland, euro)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.getcheapgames_search_games.search"
+    },
+    {
+      "name": "list_deals",
+      "title": "List the biggest savings",
+      "description": "Return today's biggest savings across the catalogue: paid games whose lowest listed in-stock key price is furthest below the regular price (the official store's, where it sells the game), largest percentage first, as on the site's Deals page. Use it for what is on sale right now; for a named game use search_games, and to filter by genre, platform or budget use find_games. `country` sets the currency, and so which offers count. Each game includes its saving and its 30-day low. Links go through getcheapgames.com and carry the stores' partner tracking; listed prices exclude the service fee market",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Games to return, 1-50. Defaults to 10."
+          },
+          "country": {
+            "type": "string",
+            "description": "Two-letter market code, any case, e.g. de, gb, us, br or pl (50 markets). It decides the currency prices come back in, which keys count as region-locked, and the market every link opens in. Omitted or unsupported codes fall back to ie (Ireland, euro)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.getcheapgames_list_deals.get"
+    },
+    {
+      "name": "find_games",
+      "title": "Find games by genre, platform and price",
+      "description": "Find paid games by genre, platform and highest price, most popular and best rated first. Use it for open requests such as \"a strategy game under 20 on PC\"; to look up a named game use search_games, for free games list_free_to_play, and for the biggest discounts list_deals. Every filter is optional and they combine: `genre` is a Steam genre, `platform` pc, xbox, playstation or switch, and `max_price` is in the currency `country` sets (20 means 20 GBP for gb), met by an in-stock key's listed price. The ranking weights Steam's share of positive reviews by review count, games with 500 reviews or m",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "A Steam genre, spelled as Steam spells it: Action, Adventure, Casual, Indie, Massively Multiplayer, Racing, RPG, Simulation, Sports or Strategy. Any other value matches nothing."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "pc",
+              "xbox",
+              "playstation",
+              "switch"
+            ],
+            "description": "Only keys for this platform: pc, xbox, playstation or switch. Omit for all."
+          },
+          "max_price": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "The highest listed price, in the currency of `country` (e.g. 20 means 20 EUR for ie, 20 GBP for gb)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Games to return, 1-20. Defaults to 5."
+          },
+          "country": {
+            "type": "string",
+            "description": "Two-letter market code, any case, e.g. de, gb, us, br or pl (50 markets). It decides the currency prices come back in, which keys count as region-locked, and the market every link opens in. Omitted or unsupported codes fall back to ie (Ireland, euro)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.getcheapgames_find_games.search"
+    },
+    {
       "name": "list_free_to_play",
       "title": "Suggest free-to-play games",
       "description": "Return free-to-play games, which cost nothing to play, most reviewed on Steam first. Use it when the reader wants something free; for paid games within a budget use find_games, and for discounts list_deals. `genre` (a Steam genre) and `platform` (pc, xbox, playstation or switch) narrow the list and combine; `total` is the full count, which can exceed `limit`. There are no prices and no promoted placements. The result also says where signed-in members claim the time-limited free-to-keep giveaways, which are not listed here. Each game links to its page on getcheapgames.com.",

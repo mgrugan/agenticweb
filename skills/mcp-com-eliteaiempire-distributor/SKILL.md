@@ -2,7 +2,7 @@
 
 Social post distribution: preview, read plans and pricing, get a checkout link.
 
-Hosted MCP server `https://distributor.eliteaiempire.com/mcp`, listed in the official MCP registry as `com.eliteaiempire/distributor`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://distributor.eliteaiempire.com/mcp`, listed in the official MCP registry as `com.eliteaiempire/distributor`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

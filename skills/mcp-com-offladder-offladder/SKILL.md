@@ -2,7 +2,7 @@
 
 Career coach: test a career, look up or compare jobs and what AI changes, plan your runway.
 
-Hosted MCP server `https://offladder.com/claude/mcp`, listed in the official MCP registry as `com.offladder/offladder`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://offladder.com/claude/mcp`, listed in the official MCP registry as `com.offladder/offladder`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

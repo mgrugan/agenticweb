@@ -6,13 +6,13 @@ Prices, liquidity and volume of tokens trading on decentralised exchanges across
 - **Website:** https://docs.dexscreener.com/api/reference
 - **API:** https://api.dexscreener.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search trading pairs by token name, symbol or address
 
-`finance.dexscreener_dex.search` · `GET /latest/dex/search` · passed 3/3 live tests, ~24 ms
+`finance.dexscreener_dex.search` · `GET /latest/dex/search` · passed 3/3 live tests, ~27 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

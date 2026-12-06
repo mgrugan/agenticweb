@@ -6,13 +6,13 @@ Open data published by data.permits.performance.gov: search its datasets and rea
 - **Website:** https://data.permits.performance.gov
 - **API:** https://data.permits.performance.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### FAA Categorical Exclusions
 
-`government.data_permits_perform_top2.get` · `GET /resource/mmij-mm9x.json` · passed 3/3 live tests, ~513 ms
+`government.data_permits_perform_top2.get` · `GET /resource/mmij-mm9x.json` · passed 3/3 live tests, ~1348 ms
 
 The Department of Transportation is expanding functionality on the Permitting Dashboard by providing information on Operating Administration projects advanced through Categorical Exclusions (CEs). Providing this further transparency into the decision-making process will allow stakeholders to better understand which projects already qualify for CEs, and provide practitioners wi…
 
@@ -27,7 +27,7 @@ Example:
 
 ### MARAD Categorical Exclusions
 
-`government.data_permits_perform_top3.get` · `GET /resource/yqhn-gasu.json` · passed 3/3 live tests, ~1272 ms
+`government.data_permits_perform_top3.get` · `GET /resource/yqhn-gasu.json` · passed 3/3 live tests, ~1654 ms
 
 The Department of Transportation is expanding functionality on the Permitting Dashboard by providing information on Operating Administration projects advanced through Categorical Exclusions (CEs). Providing this further transparency into the decision-making process will allow stakeholders to better understand which projects already qualify for CEs, and provide practitioners wi…
 
@@ -42,7 +42,7 @@ Example:
 
 ### FHWA Categorical Exclusions
 
-`government.data_permits_perform_top4.get` · `GET /resource/962b-fy5p.json` · passed 3/3 live tests, ~985 ms
+`government.data_permits_perform_top4.get` · `GET /resource/962b-fy5p.json` · passed 3/3 live tests, ~481 ms
 
 The Department of Transportation is expanding functionality on the Permitting Dashboard by providing information on Operating Administration projects advanced through Categorical Exclusions (CEs). Providing this further transparency into the decision-making process will allow stakeholders to better understand which projects already qualify for CEs, and provide practitioners wi…
 
@@ -57,7 +57,7 @@ Example:
 
 ### Search the datasets published on data.permits.performance.gov
 
-`government.data_permits_perform_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~1618 ms
+`government.data_permits_perform_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~101 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

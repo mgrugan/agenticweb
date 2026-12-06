@@ -2,7 +2,7 @@
 
 Zero-auth A2A-MCP Bridge: ES256+Macaroon attenuation, rug-pull schema gate, Merkle-DAG & W3C VC.
 
-Hosted MCP server `https://homouniversalis.ai/mcp/diamond?pillar=a2a-mcp-symbiotic-bridge`, listed in the official MCP registry as `ai.homouniversalis/a2a-agent2agent-mcp-symbiotic-bridge-macaroons-capability-attenuation-tool-poisoning-rug-pull-schema-drift-merkle-dag-provenance-confused-deputy-swarm-security`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://homouniversalis.ai/mcp/diamond?pillar=a2a-mcp-symbiotic-bridge`, listed in the official MCP registry as `ai.homouniversalis/a2a-agent2agent-mcp-symbiotic-bridge-macaroons-capability-attenuation-tool-poisoning-rug-pull-schema-drift-merkle-dag-provenance-confused-deputy-swarm-security`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

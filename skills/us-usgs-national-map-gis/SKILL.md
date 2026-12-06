@@ -6,13 +6,13 @@ Look up official US place names (GNIS) and county, state and congressional distr
 - **Website:** https://carto.nationalmap.gov/arcgis/rest/services
 - **API:** https://carto.nationalmap.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find populated places by name or state (GNIS)
 
-`places.us_usgs_national_map_gnis.get` · `GET /arcgis/rest/services/geonames/MapServer/3/query` · passed 3/3 live tests, ~781 ms
+`places.us_usgs_national_map_gnis.get` · `GET /arcgis/rest/services/geonames/MapServer/3/query` · passed 3/3 live tests, ~817 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### List counties or county equivalents
 
-`places.us_usgs_national_map_counties.get` · `GET /arcgis/rest/services/govunits/MapServer/23/query` · passed 3/3 live tests, ~601 ms
+`places.us_usgs_national_map_counties.get` · `GET /arcgis/rest/services/govunits/MapServer/23/query` · passed 3/3 live tests, ~674 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -66,7 +66,7 @@ Example:
 
 ### List congressional districts
 
-`places.us_usgs_national_map_congress.get` · `GET /arcgis/rest/services/govunits/MapServer/41/query` · passed 3/3 live tests, ~457 ms
+`places.us_usgs_national_map_congress.get` · `GET /arcgis/rest/services/govunits/MapServer/41/query` · passed 3/3 live tests, ~539 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

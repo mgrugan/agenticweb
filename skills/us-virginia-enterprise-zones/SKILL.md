@@ -6,13 +6,13 @@ Virginia Economic Development Partnership list of enterprise zones by locality, 
 - **Website:** https://www.vedp.org/
 - **API:** https://maps.vedp.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Enterprise zones in a Virginia locality
 
-`government.us_virginia_enterpri_tax_incentives.get` · `GET /arcgis/rest/services/OpenData/OpenDataLayers/MapServer/3/query` · passed 3/3 live tests, ~90 ms
+`government.us_virginia_enterpri_tax_incentives.get` · `GET /arcgis/rest/services/OpenData/OpenDataLayers/MapServer/3/query` · passed 3/3 live tests, ~113 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,6 +39,5 @@ Example:
 
 ## Site map
 
-Crawled 3 page(s) on https://www.vedp.org.
-Forms found: 10 (6 search).
+Crawled 1 page(s) on https://www.vedp.org.
 

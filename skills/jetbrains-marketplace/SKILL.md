@@ -6,13 +6,13 @@ Research plugins for JetBrains developer tools (IntelliJ, PyCharm and others): s
 - **Website:** https://plugins.jetbrains.com/docs/marketplace/api-reference.html
 - **API:** https://plugins.jetbrains.com
 - **robots.txt:** 10 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search plugins with download counts and ratings
 
-`developer.jetbrains_marketplac_plugins.search` · `GET /api/searchPlugins` · passed 3/3 live tests, ~63 ms
+`developer.jetbrains_marketplac_plugins.search` · `GET /api/searchPlugins` · passed 3/3 live tests, ~123 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### One plugin: downloads, vendor, description, tags
 
-`developer.jetbrains_marketplac_plugins.get` · `GET /api/plugins/{id}` · passed 3/3 live tests, ~120 ms
+`developer.jetbrains_marketplac_plugins.get` · `GET /api/plugins/{id}` · passed 3/3 live tests, ~193 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

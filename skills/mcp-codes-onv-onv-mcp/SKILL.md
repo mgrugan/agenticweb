@@ -2,7 +2,7 @@
 
 量化策略回测、组合配置与多交易所执行（14 家通道）
 
-Hosted MCP server `https://onv.codes/mcp`, listed in the official MCP registry as `codes.onv/onv-mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://onv.codes/mcp`, listed in the official MCP registry as `codes.onv/onv-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,26 +6,13 @@ Browse the National Bureau of Statistics of Moldova's databases and their subjec
 - **Website:** https://statbank.statistica.md/
 - **API:** https://statbank.statistica.md
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
-### List databases
-
-`data.md_moldova_statbank_pxweb.get` · `GET /PxWeb/api/v1/en/` · passed 3/3 live tests, ~155 ms
-
-Example:
-
-```json
-{
-  "action": "data.md_moldova_statbank_pxweb.get",
-  "inputs": {}
-}
-```
-
 ### Folders in a database
 
-`data.md_moldova_statbank_pxweb2.get` · `GET /PxWeb/api/v1/en/{database}` · passed 3/3 live tests, ~155 ms
+`data.md_moldova_statbank_pxweb.get` · `GET /PxWeb/api/v1/en/{database}` · passed 3/3 live tests, ~524 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +22,7 @@ Example:
 
 ```json
 {
-  "action": "data.md_moldova_statbank_pxweb2.get",
+  "action": "data.md_moldova_statbank_pxweb.get",
   "inputs": {
     "database": "20 Populatia si procesele demografice"
   }
@@ -46,4 +33,8 @@ Example:
 
 Crawled 3 page(s) on https://statbank.statistica.md.
 Forms found: 3 (0 search).
+
+## Not used
+
+- `/PxWeb/api/v1/en/`: failed live test: HTTP 429
 

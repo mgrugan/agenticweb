@@ -2,7 +2,7 @@
 
 84M GTINs on gtinfetch. Agentic commerce hub for the media on the shelf. Was A2A Retailmedia.
 
-Hosted MCP server `https://mcp.retailmediafetch.ai/mcp`, listed in the official MCP registry as `ai.retailmediafetch/retailmediafetch`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.retailmediafetch.ai/mcp`, listed in the official MCP registry as `ai.retailmediafetch/retailmediafetch`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

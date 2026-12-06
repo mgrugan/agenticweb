@@ -6,13 +6,13 @@ New Jersey's statewide parcel and MOD-IV tax list: owner, property class, land a
 - **Website:** https://njogis-newjersey.opendata.arcgis.com/
 - **API:** https://maps.nj.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find New Jersey parcels on the tax list
 
-`government.us_new_jersey_parcel_property_tax.get` · `GET /arcgis/rest/services/Framework/Cadastral/MapServer/0/query` · passed 3/3 live tests, ~733 ms
+`government.us_new_jersey_parcel_property_tax.get` · `GET /arcgis/rest/services/Framework/Cadastral/MapServer/0/query` · passed 3/3 live tests, ~156 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### New Jersey Urban Enterprise Zones
 
-`government.us_new_jersey_parcel_tax_incentives.get` · `GET /arcgis/rest/services/Applications/DCA_UEZ/MapServer/0/query` · passed 3/3 live tests, ~789 ms
+`government.us_new_jersey_parcel_tax_incentives.get` · `GET /arcgis/rest/services/Applications/DCA_UEZ/MapServer/0/query` · passed 3/3 live tests, ~106 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

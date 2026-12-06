@@ -2,7 +2,7 @@
 
 Lawn care guides with state- and city-specific timing. Search, read full guides, and cite sources.
 
-Hosted MCP server `https://lawncare.center/mcp`, listed in the official MCP registry as `center.lawncare/lawncare-center`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://lawncare.center/mcp`, listed in the official MCP registry as `center.lawncare/lawncare-center`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

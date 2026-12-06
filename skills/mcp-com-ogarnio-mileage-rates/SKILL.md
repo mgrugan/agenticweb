@@ -2,7 +2,7 @@
 
 Free IRS mileage rates by date, mileage deduction math and IRS mileage log rules. No login.
 
-Hosted MCP server `https://ogarnio.com/api/rates/mcp`, listed in the official MCP registry as `com.ogarnio/mileage-rates`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ogarnio.com/api/rates/mcp`, listed in the official MCP registry as `com.ogarnio/mileage-rates`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

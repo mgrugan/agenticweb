@@ -6,13 +6,13 @@ Geocode European place names, reverse-geocode coordinates, and find which EU sta
 - **Website:** https://gisco-services.ec.europa.eu/
 - **API:** https://gisco-services.ec.europa.eu
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find coordinates for a place name or address
 
-`places.gisco_eu_geocoder_geocoding.search` · `GET /api` · passed 3/3 live tests, ~109 ms
+`places.gisco_eu_geocoder_geocoding.search` · `GET /api` · passed 3/3 live tests, ~247 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Find the nearest address for coordinates
 
-`places.gisco_eu_geocoder_geocoding.get` · `GET /reverse` · passed 3/3 live tests, ~107 ms
+`places.gisco_eu_geocoder_geocoding.get` · `GET /reverse` · passed 3/3 live tests, ~217 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### Get the NUTS statistical region codes for a point
 
-`places.gisco_eu_geocoder_nuts.list` · `GET /id/nuts` · passed 3/3 live tests, ~107 ms
+`places.gisco_eu_geocoder_nuts.list` · `GET /id/nuts` · passed 3/3 live tests, ~251 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

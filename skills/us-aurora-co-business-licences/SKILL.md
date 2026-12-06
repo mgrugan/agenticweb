@@ -6,7 +6,7 @@ City of Aurora licensed businesses and liquor licences: business name, owner, ad
 - **Website:** https://data-auroraco.opendata.arcgis.com/
 - **API:** https://ags.auroragov.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -39,7 +39,7 @@ Example:
 
 ### Find liquor licences
 
-`government.us_aurora_business_l_licences2.get` · `GET /aurora/rest/services/OpenData/MapServer/34/query` · passed 3/3 live tests, ~102 ms
+`government.us_aurora_business_l_licences2.get` · `GET /aurora/rest/services/OpenData/MapServer/34/query` · passed 3/3 live tests, ~110 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

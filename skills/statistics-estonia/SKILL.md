@@ -6,13 +6,13 @@ Search Estonia's official statistics database for tables on population, economy,
 - **Website:** https://andmed.stat.ee/en/stat
 - **API:** https://andmed.stat.ee
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Estonian statistics tables by keyword
 
-`government.statistics_estonia_statistics.search` · `GET /api/v1/en/stat` · passed 3/3 live tests, ~256 ms
+`government.statistics_estonia_statistics.search` · `GET /api/v1/en/stat` · passed 3/3 live tests, ~504 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

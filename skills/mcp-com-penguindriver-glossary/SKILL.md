@@ -2,7 +2,7 @@
 
 AI 與科技名詞白話解釋：MCP、RAG、AI 代理人等名詞的白話定義。台灣繁體中文 MCP 工具。
 
-Hosted MCP server `https://glossary.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/glossary`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://glossary.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/glossary`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

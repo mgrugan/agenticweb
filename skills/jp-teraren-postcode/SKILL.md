@@ -6,13 +6,13 @@ Turn a Japanese 7-digit postcode into prefecture, city and area names in kanji, 
 - **Website:** https://postcode.teraren.com/
 - **API:** https://postcode.teraren.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Address for a postcode
 
-`places.jp_teraren_postcode_japan.get` · `GET /postcodes/{postcode}.json` · passed 3/3 live tests, ~34 ms
+`places.jp_teraren_postcode_japan.get` · `GET /postcodes/{postcode}.json` · passed 3/3 live tests, ~58 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

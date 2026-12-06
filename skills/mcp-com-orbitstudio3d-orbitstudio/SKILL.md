@@ -2,7 +2,7 @@
 
 Find craters, mountains and landing sites on the Moon, Mars and more to 3D print in OrbitStudio.
 
-Hosted MCP server `https://orbitstudio-api-597899603925.europe-west1.run.app/mcp?via=mcp`, listed in the official MCP registry as `com.orbitstudio3d/orbitstudio`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://orbitstudio-api-597899603925.europe-west1.run.app/mcp?via=mcp`, listed in the official MCP registry as `com.orbitstudio3d/orbitstudio`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -40,13 +40,14 @@
     {
       "name": "find_gift_ideas",
       "title": "Find and compare personalized gifts",
-      "description": "Find and compare thoughtful, personalized gift ideas for any recipient — including difficult-to-shop-for recipients, people who have everything, hobby gifts, practical upgrades, consumables, and experiences — filtered by interests, recipient traits, gift types, occasion, budget range, retailers, and exclusions, with optional live US retailer search. Results include estimated prices, shopping links and a link to save each idea on GiftBack. Some shopping links open a retailer search. GiftBack finishes the save on its website. For exchange themes, use https://joingiftback.com/secret-santa-theme-g",
+      "description": "Find gift ideas that match the recipient, shopping country, budget and exclusions. Returns suitable shopping links and actions to save selected ideas to a wishlist. Live retailer search is available only for the US.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "description": "Keywords, recipient, or interest (e.g. \"coffee lover\", \"for dad\", \"coworker\")."
+            "maxLength": 8192,
+            "description": "Keywords, recipient, or interest (e.g. \"coffee lover\", \"for dad\", \"coworker\"). Supports up to 8,192 raw characters across the request and 2,048 normalized characters combined."
           },
           "recipient": {
             "type": "string",
@@ -56,24 +57,57 @@
             "type": "string",
             "description": "Optional gifting occasion (e.g. \"christmas\", \"birthday\", \"anniversary\", \"housewarming\")."
           },
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "FR",
+              "DE",
+              "ES",
+              "CA",
+              "UK",
+              "CH",
+              "AT",
+              "MX"
+            ],
+            "description": "Country where the recipient or shopper will buy the gift."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "CAD",
+              "GBP",
+              "CHF",
+              "MXN"
+            ],
+            "description": "Currency of the stated budget; must match the shopping country."
+          },
           "interests": {
             "type": "array",
+            "maxItems": 12,
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 8192
             },
-            "description": "Optional recipient hobbies or interests (e.g. [\"coffee\", \"hiking\", \"cooking\"])."
+            "description": "Optional recipient hobbies or interests (up to 12 items; e.g. [\"coffee\", \"hiking\", \"cooking\"]). Supports up to 8,192 raw characters across the request, 512 normalized characters per item, and 2,048 normalized characters combined."
           },
           "recipient_traits": {
             "type": "array",
+            "maxItems": 12,
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 8192
             },
-            "description": "Optional traits or shopping context (e.g. [\"hard to shop for\", \"has everything\", \"minimalist\"])."
+            "description": "Optional traits or shopping context (up to 12 items; e.g. [\"hard to shop for\", \"has everything\", \"minimalist\"]; up to 512 normalized characters per item)."
           },
           "gift_types": {
             "type": "array",
+            "maxItems": 12,
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 8192
             },
             "description": "Optional preferred gift styles (e.g. [\"experiences\", \"consumables\", \"practical\", \"hobby\"])."
           },
@@ -82,19 +116,27 @@
             "items": {
               "type": "string"
             },
-            "description": "Optional preferred retailers to prioritize (e.g. [\"Amazon\", \"Target\", \"Etsy\"])."
+            "description": "Preferred retailers. Use retailer_mode=only when the user requires these retailers."
+          },
+          "retailer_mode": {
+            "type": "string",
+            "enum": [
+              "prefer",
+              "only"
+            ],
+            "description": "prefer ranks matching retailers first; only excludes other retailers."
           },
           "budget_min": {
             "type": "number",
-            "description": "Optional minimum gift price in USD."
+            "description": "Optional minimum gift price in the selected shopping currency."
           },
           "budget_max": {
             "type": "number",
-            "description": "Optional maximum gift price in USD (alias for maxPrice)."
+            "description": "Optional maximum gift price in the selected shopping currency (alias for maxPrice)."
           },
           "maxPrice": {
             "type": "number",
-            "description": "Maximum price in USD (e.g. 25, 50, 100)."
+            "description": "Maximum price in the selected shopping currency (e.g. 25, 50, 100)."
           },
           "category": {
             "type": "string",
@@ -127,7 +169,8 @@
           },
           "avoid": {
             "type": "string",
-            "description": "Words/items to exclude (e.g. \"candles mug\")."
+            "maxLength": 8192,
+            "description": "Words/items to exclude (e.g. \"candles mug\"). Supports up to 8,192 raw characters across the request and 2,048 normalized characters."
           },
           "limit": {
             "type": "integer",
@@ -137,7 +180,7 @@
           },
           "includeLive": {
             "type": "boolean",
-            "description": "Set true to also search live US retail stores."
+            "description": "Set true to also search live US retail stores (US only)."
           }
         }
       },
@@ -150,7 +193,7 @@
     {
       "name": "discover_my_gift_interests",
       "title": "Discover gifts you would love",
-      "description": "Use when someone needs help deciding what gifts to ask for, discovering their own gift preferences, or brainstorming items for a personal wishlist (such as \"I don't know what I want for Christmas\" or \"what should I ask for my birthday\"). Provides structured preference questions and personalized gift suggestions across practical items, hobby upgrades, experiences, and treats, with links to build a free shareable wishlist. Do not use for shopping for another person.",
+      "description": "Suggest wishlist ideas from the user’s interests, preferences and budget, including products and unpriced personal experiences. Do not use for shopping for another person.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -168,10 +211,12 @@
           },
           "interests": {
             "type": "array",
+            "maxItems": 15,
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 8192
             },
-            "description": "Optional list of hobbies, routines, or interests (e.g. [\"coffee\", \"hiking\", \"reading\"])."
+            "description": "Optional list of up to 15 hobbies, routines, or interests (e.g. [\"coffee\", \"hiking\", \"reading\"]). Supports up to 8,192 raw characters across the request, 512 normalized characters per interest, and 2,048 normalized characters combined."
           },
           "budget_min": {
             "type": "number",
@@ -191,17 +236,21 @@
           },
           "gift_preferences": {
             "type": "array",
+            "maxItems": 12,
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 8192
             },
-            "description": "Optional style preferences such as \"practical\", \"hobby upgrades\", \"experiences\", or \"treats\"."
+            "description": "Optional style preferences such as \"practical\", \"hobby upgrades\", \"experiences\", or \"treats\" (up to 12 items; 512 normalized characters per item)."
           },
           "exclusions": {
             "type": "array",
+            "maxItems": 20,
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 8192
             },
-            "description": "Optional items, categories, or allergens to avoid (e.g. [\"candles\", \"mugs\"])."
+            "description": "Optional items, categories, or allergens to avoid (up to 20 items, e.g. [\"candles\", \"mugs\"]; 512 normalized characters per item)."
           }
         }
       },

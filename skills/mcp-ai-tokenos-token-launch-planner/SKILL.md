@@ -2,7 +2,7 @@
 
 Plan a Solana token launch
 
-Hosted MCP server `https://tokenos.ai/api/mcp/apps/token-launch-planner`, listed in the official MCP registry as `ai.tokenos/token-launch-planner`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://tokenos.ai/api/mcp/apps/token-launch-planner`, listed in the official MCP registry as `ai.tokenos/token-launch-planner`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

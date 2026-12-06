@@ -2,7 +2,7 @@
 
 An export sales team for consumer brands, inside your AI: markets, buyers, emails and pricing.
 
-Hosted MCP server `https://tradegraph.rinda.ai/mcp`, listed in the official MCP registry as `ai.rinda.tradegraph/tradegraph`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://tradegraph.rinda.ai/mcp`, listed in the official MCP registry as `ai.rinda.tradegraph/tradegraph`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

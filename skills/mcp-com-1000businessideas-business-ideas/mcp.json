@@ -7,13 +7,13 @@
     {
       "name": "search_business_ideas",
       "title": "Search business ideas",
-      "description": "Search and filter the catalogue. Free-text query matches names, aliases, categories and descriptions (all words must match). An idea matches a filter if it has any of the listed values, and must match every filter given. Returns summaries; set include_overview for full write-ups.",
+      "description": "Find small business types by keyword and filters, e.g. home-based businesses under $50k to start, or businesses that often come up for sale. Each result has a summary, its classification, the facts object (startup cost, owner earnings, sale price and multiple, payback years, whether a bank loan is realistic) and a url. Words in query must all match a name, alias, category or description. Within one filter any listed value matches; every filter given must match. Results are paged: total and has_more say whether to fetch more with offset.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "description": "Free-text search, e.g. 'coffee', 'pressure washing', 'subscription box'."
+            "description": "Keywords, e.g. 'coffee', 'pressure washing', 'subscription box'. Leave out to browse by filters alone."
           },
           "category": {
             "type": "array",
@@ -47,7 +47,7 @@
                 "niche-specialty-emerging"
               ]
             },
-            "description": "Category slugs (OR'd)."
+            "description": "Industry category slugs. Matches any of them. list_categories gives names and counts."
           },
           "model_family": {
             "type": "array",
@@ -60,7 +60,7 @@
                 "hybrid"
               ]
             },
-            "description": "How the business creates value (OR'd)."
+            "description": "How the business creates value, e.g. service (does work for customers), goods_channel (sells products), asset_operator (earns from machines, property or equipment). Matches any."
           },
           "value_chain_role": {
             "type": "array",
@@ -76,7 +76,7 @@
                 "asset_operator"
               ]
             },
-            "description": "Primary supply chain position (OR'd)."
+            "description": "Where it sits in the supply chain, e.g. producer, distributor, reseller. Matches any."
           },
           "customer_type": {
             "type": "array",
@@ -89,7 +89,7 @@
                 "B2G"
               ]
             },
-            "description": "Who it sells to (OR'd)."
+            "description": "Who pays: B2C (consumers), B2B (businesses), B2B2C (businesses, for their customers), B2G (government). Matches any."
           },
           "revenue_model": {
             "type": "array",
@@ -103,7 +103,7 @@
                 "rental_leasing"
               ]
             },
-            "description": "How it charges (OR'd)."
+            "description": "How it charges, e.g. transactional (per sale or job), subscription, usage_based. Matches any."
           },
           "capital": {
             "type": "array",
@@ -116,7 +116,7 @@
                 "varies"
               ]
             },
-            "description": "Startup capital band (OR'd): low < $50k, medium $50k to $250k, high > $250k."
+            "description": "Cost to start, from the typical startup cost: low under $50k, medium $50k to $250k, high over $250k. Use for budgets. Matches any."
           },
           "footprint": {
             "type": "array",
@@ -130,7 +130,7 @@
                 "online"
               ]
             },
-            "description": "Where it operates (OR'd)."
+            "description": "Where the work happens: home_based, mobile (from a vehicle), premises (own shop or site), field_onsite (at the customer's site) or online. Matches any."
           },
           "involvement": {
             "type": "array",
@@ -142,7 +142,7 @@
                 "semi_absentee"
               ]
             },
-            "description": "How hands-on the owner is: hands_on, manager_run or semi_absentee (estimate)."
+            "description": "How much of the owner's time it takes: hands_on (the owner does the work), manager_run (the owner manages staff), semi_absentee (a few hours a week once set up). Matches any."
           },
           "for_sale": {
             "type": "array",
@@ -154,7 +154,7 @@
                 "rarely"
               ]
             },
-            "description": "How often this kind of business comes up for sale: often, sometimes or rarely (estimate)."
+            "description": "How often businesses like this come up for sale: often (buying one is a real option), sometimes, rarely (most people start one). Matches any."
           },
           "preset": {
             "type": "string",
@@ -168,7 +168,7 @@
               "recurring-revenue",
               "sell-to-businesses"
             ],
-            "description": "Saved filter combination. buy-an-income: Earn from things you own, like vending machines, laundromats or storage units. often-for-sale: Businesses like these come up for sale regularly, so you could buy one instead of starting it. semi-absentee: Can run on a few hours a week once it is set up, with staff or machines doing the work. trades-and-services: Plumbing, cleaning, landscaping and other work people always need done. on-the-road: Do the work at your customers' homes and sites, with no shop to rent. lean-start: Under $50k to start, and run from home, a vehicle or online. recurring-revenue: Customers pay you regularly, through a subscription or rental. sell-to-businesses: Your customers are other businesses."
+            "description": "A ready-made filter combination, applied on top of any other filters. buy-an-income: Earn from things you own, like vending machines, laundromats or storage units. often-for-sale: Businesses like these come up for sale regularly, so you could buy one instead of starting it. semi-absentee: Can run on a few hours a week once it is set up, with staff or machines doing the work. trades-and-services: Plumbing, cleaning, landscaping and other work people always need done. on-the-road: Do the work at your customers' homes and sites, with no shop to rent. lean-start: Under $50k to start, and run from home, a vehicle or online. recurring-revenue: Customers pay you regularly, through a subscription or rental. sell-to-businesses: Your customers are other businesses."
           },
           "sort": {
             "type": "string",
@@ -177,23 +177,26 @@
               "name",
               "capital"
             ],
-            "default": "relevance"
+            "default": "relevance",
+            "description": "relevance (best keyword match first), name (A to Z) or capital (cheapest to start first)."
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 10
+            "default": 10,
+            "description": "Results per page."
           },
           "offset": {
             "type": "integer",
             "minimum": 0,
-            "default": 0
+            "default": 0,
+            "description": "Results to skip, for the next page."
           },
           "include_overview": {
             "type": "boolean",
             "default": false,
-            "description": "Include the two-paragraph overview for each result."
+            "description": "Add each business's two-paragraph overview. Costs more tokens; get_business_idea is better for a few."
           }
         },
         "additionalProperties": false
@@ -207,7 +210,7 @@
     {
       "name": "random_business_ideas",
       "title": "Random business ideas",
-      "description": "Draw random business types, optionally within filters. Pass a seed for a reproducible draw.",
+      "description": "Draw random business types, optionally within the same filters as search_business_ideas. Good for 'surprise me' or brainstorming. Each result includes its facts and url. Pass the same seed to repeat a draw.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -243,7 +246,7 @@
                 "niche-specialty-emerging"
               ]
             },
-            "description": "Category slugs (OR'd)."
+            "description": "Industry category slugs. Matches any of them. list_categories gives names and counts."
           },
           "model_family": {
             "type": "array",
@@ -256,7 +259,7 @@
                 "hybrid"
               ]
             },
-            "description": "How the business creates value (OR'd)."
+            "description": "How the business creates value, e.g. service (does work for customers), goods_channel (sells products), asset_operator (earns from machines, property or equipment). Matches any."
           },
           "value_chain_role": {
             "type": "array",
@@ -272,7 +275,7 @@
                 "asset_operator"
               ]
             },
-            "description": "Primary supply chain position (OR'd)."
+            "description": "Where it sits in the supply chain, e.g. producer, distributor, reseller. Matches any."
           },
           "customer_type": {
             "type": "array",
@@ -285,7 +288,7 @@
                 "B2G"
               ]
             },
-            "description": "Who it sells to (OR'd)."
+            "description": "Who pays: B2C (consumers), B2B (businesses), B2B2C (businesses, for their customers), B2G (government). Matches any."
           },
           "revenue_model": {
             "type": "array",
@@ -299,7 +302,7 @@
                 "rental_leasing"
               ]
             },
-            "description": "How it charges (OR'd)."
+            "description": "How it charges, e.g. transactional (per sale or job), subscription, usage_based. Matches any."
           },
           "capital": {
             "type": "array",
@@ -312,7 +315,7 @@
                 "varies"
               ]
             },
-            "description": "Startup capital band (OR'd): low < $50k, medium $50k to $250k, high > $250k."
+            "description": "Cost to start, from the typical startup cost: low under $50k, medium $50k to $250k, high over $250k. Use for budgets. Matches any."
           },
           "footprint": {
             "type": "array",
@@ -326,7 +329,7 @@
                 "online"
               ]
             },
-            "description": "Where it operates (OR'd)."
+            "description": "Where the work happens: home_based, mobile (from a vehicle), premises (own shop or site), field_onsite (at the customer's site) or online. Matches any."
           },
           "involvement": {
             "type": "array",
@@ -338,7 +341,7 @@
                 "semi_absentee"
               ]
             },
-            "description": "How hands-on the owner is: hands_on, manager_run or semi_absentee (estimate)."
+            "description": "How much of the owner's time it takes: hands_on (the owner does the work), manager_run (the owner manages staff), semi_absentee (a few hours a week once set up). Matches any."
           },
           "for_sale": {
             "type": "array",
@@ -350,7 +353,7 @@
                 "rarely"
               ]
             },
-            "description": "How often this kind of business comes up for sale: often, sometimes or rarely (estimate)."
+            "description": "How often businesses like this come up for sale: often (buying one is a real option), sometimes, rarely (most people start one). Matches any."
           },
           "preset": {
             "type": "string",
@@ -364,16 +367,18 @@
               "recurring-revenue",
               "sell-to-businesses"
             ],
-            "description": "Saved filter combination. buy-an-income: Earn from things you own, like vending machines, laundromats or storage units. often-for-sale: Businesses like these come up for sale regularly, so you could buy one instead of starting it. semi-absentee: Can run on a few hours a week once it is set up, with staff or machines doing the work. trades-and-services: Plumbing, cleaning, landscaping and other work people always need done. on-the-road: Do the work at your customers' homes and sites, with no shop to rent. lean-start: Under $50k to start, and run from home, a vehicle or online. recurring-revenue: Customers pay you regularly, through a subscription or rental. sell-to-businesses: Your customers are other businesses."
+            "description": "A ready-made filter combination, applied on top of any other filters. buy-an-income: Earn from things you own, like vending machines, laundromats or storage units. often-for-sale: Businesses like these come up for sale regularly, so you could buy one instead of starting it. semi-absentee: Can run on a few hours a week once it is set up, with staff or machines doing the work. trades-and-services: Plumbing, cleaning, landscaping and other work people always need done. on-the-road: Do the work at your customers' homes and sites, with no shop to rent. lean-start: Under $50k to start, and run from home, a vehicle or online. recurring-revenue: Customers pay you regularly, through a subscription or rental. sell-to-businesses: Your customers are other businesses."
           },
           "count": {
             "type": "integer",
             "minimum": 1,
             "maximum": 25,
-            "default": 3
+            "default": 3,
+            "description": "How many to draw."
           },
           "seed": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Any number. The same seed and filters give the same draw."
           }
         },
         "additionalProperties": false
@@ -387,7 +392,7 @@
     {
       "name": "list_categories",
       "title": "List categories",
-      "description": "The 25 industry categories with slugs, descriptions and counts.",
+      "description": "The 25 industry categories, each with its slug (for the category filter), a description and how many businesses it has.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -400,7 +405,7 @@
     {
       "name": "describe_taxonomy",
       "title": "Describe the taxonomy",
-      "description": "Every filter dimension with its allowed values, what each one means, and counts, plus the available presets. Call this before filtering if unsure what a value means.",
+      "description": "Every filter with its allowed values, a plain description of each value and how many businesses have it, plus the ready-made presets. Call it once before filtering if you are unsure which value fits what the user asked for.",
       "inputSchema": {
         "type": "object",
         "properties": {},

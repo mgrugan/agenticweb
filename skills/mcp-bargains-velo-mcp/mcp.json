@@ -7,7 +7,7 @@
     {
       "name": "get_buy_or_wait_verdict",
       "title": "Buy or wait?",
-      "description": "Is now a good time to buy this product on this site? Returns the site's own verdict from its recorded prices, the best current offer and every offer on this site. Pass product (the id from search_products or get_product, or a product slug such as search_deals' product_slug) or a query. Each offer's url is an affiliate link: show its disclosure next to it. If there isn't enough history the answer says so.",
+      "description": "Is now a good time to buy this product on this site? Returns the site's own verdict from its recorded prices, the best current offer and every offer on this site, each with its merchant's live coupons (up to 3 per offer, as coupons). Pass product (the id from search_products or get_product, or a product slug such as search_deals' product_slug) or a query. Each offer's url and each coupon's url is an affiliate link: show its disclosure next to it. If there isn't enough history the answer says so.",
       "inputSchema": {
         "$defs": {
           "ProductArg": {
@@ -51,6 +51,81 @@
       "verified": true,
       "testedWith": {},
       "key": "shopping.mcp_get_buy_or_wait_verdict.get"
+    },
+    {
+      "name": "get_coupons",
+      "title": "Get coupons",
+      "description": "Get this site's live coupon codes and promos for a merchant (by name or id) or for the merchants that sell a product (by `id` or slug from search_products). Results come only from the site this endpoint is hosted on, and only coupons that work right now. `limit` is the number of coupons per merchant (1-10, default 5). Each coupon's `url` is an affiliate link: show its `disclosure` next to it.",
+      "inputSchema": {
+        "$defs": {
+          "MerchantArg": {
+            "anyOf": [
+              {
+                "description": "A merchant id.",
+                "format": "int64",
+                "type": "integer"
+              },
+              {
+                "description": "A merchant name, or its id as text.",
+                "type": "string"
+              }
+            ],
+            "description": "A `get_coupons` merchant argument: a name or id as text, or an id as a number."
+          },
+          "ProductArg": {
+            "anyOf": [
+              {
+                "description": "A product id.",
+                "format": "int64",
+                "type": "integer"
+              },
+              {
+                "description": "A product id as text, or a product slug.",
+                "type": "string"
+              }
+            ],
+            "description": "A `get_product` argument: search_products returns `id` as a number, and\nclients may pass it as a number or as text."
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "description": "How many coupons to show per merchant (1-10, default 5).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "merchant": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/MerchantArg"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A merchant on this site, by name or id (text or number). Give this or\n`product`."
+          },
+          "product": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProductArg"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A product on this site (its `id` from search_products, or its slug): the\ncoupons of the merchants that sell it. Give this or `merchant`."
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_get_coupons.get"
     },
     {
       "name": "get_price_history",
@@ -111,10 +186,83 @@
     {
       "name": "search_deals",
       "title": "Search deals",
-      "description": "Search this site's current deals by keyword. Results come only from the site this MCP endpoint is hosted on. Each result's `url` is an affiliate link: show the result's `disclosure` text next to any link you share.",
+      "description": "Search this site's current deals by keyword. Pass `audience` whenever the shopper says who it is for (men, women, kids, boys, girls, toddler, unisex). For my son pass `boys` and for my daughter `girls`; both also include gender-neutral kids' items. A deal listed in several sizes or colours is one result with the variants seen (`variants_seen`), which may be incomplete: other sizes or colours may exist. `sort` (relevance, price_low, best_discount) and these variants apply to the results returned, not every deal. Results come only from the site this MCP endpoint is hosted on. Each result's `url`",
       "inputSchema": {
+        "$defs": {
+          "Audience": {
+            "description": "Who a product is for, as far as its name or category says.",
+            "oneOf": [
+              {
+                "const": "men",
+                "description": "Men's and unisex products, plus products that name nobody.",
+                "type": "string"
+              },
+              {
+                "const": "women",
+                "description": "Women's and unisex products, plus products that name nobody.",
+                "type": "string"
+              },
+              {
+                "const": "kids",
+                "description": "Every kids' and toddler product, whoever it is for.",
+                "type": "string"
+              },
+              {
+                "const": "boys",
+                "description": "For \"my son\": boys' products and gender-neutral kids' and toddler\nproducts (Kids', Youth, Toddler); girls' products are left out.",
+                "type": "string"
+              },
+              {
+                "const": "girls",
+                "description": "For \"my daughter\": girls' products and gender-neutral kids' and toddler\nproducts; boys' products are left out.",
+                "type": "string"
+              },
+              {
+                "const": "toddler",
+                "description": "Toddler and infant products of any gender.",
+                "type": "string"
+              },
+              {
+                "const": "unisex",
+                "description": "Unisex products, plus adult products that name nobody.",
+                "type": "string"
+              }
+            ]
+          },
+          "Sort": {
+            "description": "The order of a per-site search's results. It sorts the results returned,\nnot the whole catalogue.",
+            "oneOf": [
+              {
+                "const": "relevance",
+                "description": "The search's own order (default).",
+                "type": "string"
+              },
+              {
+                "const": "price_low",
+                "description": "Lowest price first.",
+                "type": "string"
+              },
+              {
+                "const": "best_discount",
+                "description": "Biggest discount off the regular price first.",
+                "type": "string"
+              }
+            ]
+          }
+        },
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
+          "audience": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Audience"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who the deal is for. Pass it whenever the shopper says who it is for:\n\"my son\" is `boys`, \"my daughter\" is `girls` (both also include\ngender-neutral kids' items), \"kids\" is `kids`. It is read from deal\ntitles only (the deals query returns no category), so it can miss a deal\nwhose title does not say."
+          },
           "limit": {
             "description": "How many deals to return (1-20, default 10).",
             "format": "uint32",
@@ -143,6 +291,17 @@
           "query": {
             "description": "Keywords to look for in deal titles, for example \"rain jacket\". Every\nword of 2 or more characters must match.",
             "type": "string"
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Sort"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The order of the results returned: `relevance` (default, biggest\ndiscount first), `price_low` (by each result's shown price) or\n`best_discount`. It sorts the results\nreturned, not every deal."
           }
         },
         "required": [
@@ -189,10 +348,83 @@
     {
       "name": "search_products",
       "title": "Search products",
-      "description": "Search everything this site sells (its whole catalogue, not only current deals) by keyword, with optional brand, category, price range and on-sale filters. Results come only from the site this endpoint is hosted on. Each result's `url` is an affiliate link: show the result's `disclosure` next to any link you share. If `status` is `searching`, call again with the same arguments in a few seconds.",
+      "description": "Search everything this site sells (its whole catalogue, not only current deals) by keyword, with optional brand, category, price range, on-sale and audience filters. Pass `audience` whenever the shopper says who it is for (men, women, kids, boys, girls, toddler, unisex). For my son pass `boys` and for my daughter `girls`; both also include gender-neutral kids' items. A product listed in several sizes or colours is one result with the variants seen (`variants_seen`), which may be incomplete: other sizes or colours may exist, so open the product for the full list. `sort` (relevance, price_low, b",
       "inputSchema": {
+        "$defs": {
+          "Audience": {
+            "description": "Who a product is for, as far as its name or category says.",
+            "oneOf": [
+              {
+                "const": "men",
+                "description": "Men's and unisex products, plus products that name nobody.",
+                "type": "string"
+              },
+              {
+                "const": "women",
+                "description": "Women's and unisex products, plus products that name nobody.",
+                "type": "string"
+              },
+              {
+                "const": "kids",
+                "description": "Every kids' and toddler product, whoever it is for.",
+                "type": "string"
+              },
+              {
+                "const": "boys",
+                "description": "For \"my son\": boys' products and gender-neutral kids' and toddler\nproducts (Kids', Youth, Toddler); girls' products are left out.",
+                "type": "string"
+              },
+              {
+                "const": "girls",
+                "description": "For \"my daughter\": girls' products and gender-neutral kids' and toddler\nproducts; boys' products are left out.",
+                "type": "string"
+              },
+              {
+                "const": "toddler",
+                "description": "Toddler and infant products of any gender.",
+                "type": "string"
+              },
+              {
+                "const": "unisex",
+                "description": "Unisex products, plus adult products that name nobody.",
+                "type": "string"
+              }
+            ]
+          },
+          "Sort": {
+            "description": "The order of a per-site search's results. It sorts the results returned,\nnot the whole catalogue.",
+            "oneOf": [
+              {
+                "const": "relevance",
+                "description": "The search's own order (default).",
+                "type": "string"
+              },
+              {
+                "const": "price_low",
+                "description": "Lowest price first.",
+                "type": "string"
+              },
+              {
+                "const": "best_discount",
+                "description": "Biggest discount off the regular price first.",
+                "type": "string"
+              }
+            ]
+          }
+        },
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
+          "audience": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Audience"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who the product is for. Pass it whenever the shopper says who it is for:\n\"my son\" is `boys`, \"my daughter\" is `girls` (both also include\ngender-neutral kids' items), \"kids\" is `kids`. It is read from product\nnames and categories, so it can miss a product that does not say."
+          },
           "brand": {
             "description": "Only this brand, for example \"Patagonia\".",
             "type": [
@@ -242,6 +474,17 @@
           "query": {
             "description": "Keywords to look for, for example \"2 person tent\". Every word of 2 or\nmore characters must match.",
             "type": "string"
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Sort"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The order of the results returned: `relevance` (default), `price_low`\n(by each result's shown price) or `best_discount`. It sorts the results\nreturned, not the whole catalogue."
           }
         },
         "required": [

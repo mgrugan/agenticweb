@@ -2,7 +2,7 @@
 
 Gay and LGBTQ+ travel safety, laws, Pride events, bars and welcoming hotels for 227 countries.
 
-Hosted MCP server `https://mcp.pridepilot.app/mcp`, listed in the official MCP registry as `app.pridepilot/pride-pilot`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.pridepilot.app/mcp`, listed in the official MCP registry as `app.pridepilot/pride-pilot`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

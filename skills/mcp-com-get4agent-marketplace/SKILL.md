@@ -2,7 +2,7 @@
 
 Catalog of services and data APIs for AI agents, plus free KZ IIN/IBAN, LEI, FX and weather tools.
 
-Hosted MCP server `https://get4agent.com/mcp`, listed in the official MCP registry as `com.get4agent/marketplace`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://get4agent.com/mcp`, listed in the official MCP registry as `com.get4agent/marketplace`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

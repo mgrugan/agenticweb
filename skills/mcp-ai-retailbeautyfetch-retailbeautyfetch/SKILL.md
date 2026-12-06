@@ -2,7 +2,7 @@
 
 84M GTINs on gtinfetch. Agentic commerce hub for the beauty aisle. Trade only. Was A2A Cosmetics.
 
-Hosted MCP server `https://mcp.retailbeautyfetch.ai/mcp`, listed in the official MCP registry as `ai.retailbeautyfetch/retailbeautyfetch`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.retailbeautyfetch.ai/mcp`, listed in the official MCP registry as `ai.retailbeautyfetch/retailbeautyfetch`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

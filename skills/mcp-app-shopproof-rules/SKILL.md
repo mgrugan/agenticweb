@@ -2,7 +2,7 @@
 
 EU online shop rules: what applies, deadlines, withdrawal button wording and a free shop check.
 
-Hosted MCP server `https://shopproof.app/mcp`, listed in the official MCP registry as `app.shopproof/rules`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://shopproof.app/mcp`, listed in the official MCP registry as `app.shopproof/rules`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

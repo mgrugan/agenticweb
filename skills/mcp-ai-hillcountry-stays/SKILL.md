@@ -2,7 +2,7 @@
 
 Search, price and book Backroads Hill Country rentals and plan a Texas Hill Country trip.
 
-Hosted MCP server `https://hillcountry.ai/mcp`, listed in the official MCP registry as `ai.hillcountry/stays`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://hillcountry.ai/mcp`, listed in the official MCP registry as `ai.hillcountry/stays`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

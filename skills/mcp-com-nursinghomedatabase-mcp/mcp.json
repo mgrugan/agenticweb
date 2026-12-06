@@ -1,0 +1,195 @@
+{
+  "name": "com.nursinghomedatabase/mcp",
+  "title": "Nursing Home Database",
+  "description": "MCP server for US nursing facility search and ownership lookup (NursingHomeDatabase).",
+  "url": "https://mcp.nursinghomedatabase.com/mcp",
+  "tools": [
+    {
+      "name": "search_facilities",
+      "title": "Search facilities",
+      "description": "Find certified US skilled nursing facilities near an address or in a city. Filter by ownership type, star rating, abuse flag, high-performing icon, or Special Focus status. Returns ownership, ratings, nurse hours (HPRD), nurse/RN turnover, weighted inspection score, beds, fines, straight-line distance_miles, and map links. distance_miles is straight-line miles, not drive time. An address is geocoded on the server.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string",
+            "description": "Street address with city and state, or a street and ZIP. Geocoded by the Census Bureau as the distance origin. A city, place name, or ZIP alone will not match."
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "zip": {
+            "type": "string"
+          },
+          "radius_miles": {
+            "type": "number"
+          },
+          "min_overall_rating": {
+            "type": "integer",
+            "description": "Minimum CMS overall star rating (1-5)."
+          },
+          "max_overall_rating": {
+            "type": "integer",
+            "description": "Maximum CMS overall star rating (1-5)."
+          },
+          "abuse_icon": {
+            "type": "string",
+            "description": "CMS abuse icon filter. Y/yes/true/1 keeps only flagged homes; other values keep homes without the flag."
+          },
+          "icon_hi_perf": {
+            "type": "string",
+            "description": "CMS high-performing icon (Risk-Based Survey eligibility). Y/yes/true/1 keeps only homes with the icon; other values keep homes without it. Point-in-time, not a permanent award."
+          },
+          "sffstatus": {
+            "type": "string",
+            "description": "When truthy, keep only Special Focus Facility or candidate homes (non-empty sffstatus)."
+          },
+          "ownership": {
+            "type": "string",
+            "description": "Ownership type from ProviderInfo.ownership. Case-insensitive. Prefixes For profit, Non profit, and Government match that kind. Exact labels look like \"For profit - Limited Liability company\"."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "overall_rating",
+              "survey_rating",
+              "quality_rating",
+              "staffing_rating",
+              "distance",
+              "tothrd",
+              "total_nurse_hours",
+              "totalnursingstaffturnover",
+              "nurse_turnover",
+              "weighted_all_cycles_score",
+              "survey_score"
+            ],
+            "description": "Sort key: overall_rating (default, desc), survey_rating, quality_rating, staffing_rating, distance (asc, straight-line miles), tothrd or total_nurse_hours (desc), totalnursingstaffturnover or nurse_turnover (asc), weighted_all_cycles_score or survey_score (asc). Unknown values fall back to overall_rating."
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "filedate": {
+            "type": "string",
+            "description": "Optional monthly snapshot (YYYY-MM-DD or YYYY-MM). Defaults to the latest loaded file."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.mcp_search_facilities.search"
+    },
+    {
+      "name": "search_owners",
+      "title": "Search nursing home owners",
+      "description": "Search nursing-home owners by name. Defaults to the latest CMS monthly snapshot; pass filedate from list_file_dates to query a prior month.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "q"
+        ],
+        "properties": {
+          "q": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "filedate": {
+            "type": "string",
+            "description": "Optional monthly snapshot (YYYY-MM-DD or YYYY-MM). Defaults to the latest loaded file."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "search.mcp_search_owners.search"
+    },
+    {
+      "name": "list_file_dates",
+      "title": "List snapshot dates",
+      "description": "List CMS monthly snapshot dates available in the database (newest first), plus the current filedate and known unpublished months. Use a returned date as filedate on other tools to retrieve a prior month instead of the latest data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.mcp_list_file_dates.get"
+    },
+    {
+      "name": "list_distinct_values",
+      "title": "List filter values",
+      "description": "List distinct ProviderInfo values and counts for a field. Omit field to see the catalog. ownership returns the ownership labels. city requires state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "ownership",
+              "state",
+              "city",
+              "sffstatus",
+              "abuse_icon",
+              "icon_hi_perf",
+              "certification",
+              "inhosp",
+              "ccrc_facil",
+              "overall_rating",
+              "survey_rating",
+              "quality_rating",
+              "staffing_rating",
+              "oldsurvey",
+              "chow_last_12mos",
+              "chainname",
+              "chain_name",
+              "chainid",
+              "chain_id"
+            ],
+            "description": "ProviderInfo field. Omit to list allowed fields. ownership returns the ownership labels."
+          },
+          "state": {
+            "type": "string",
+            "description": "Optional two-letter state. Required when field=city."
+          },
+          "filedate": {
+            "type": "string",
+            "description": "Optional monthly snapshot (YYYY-MM-DD or YYYY-MM). Defaults to the latest loaded file."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.mcp_list_distinct_values.get"
+    },
+    {
+      "name": "get_data_freshness",
+      "title": "Check data freshness",
+      "description": "Latest source dataset dates and row counts for the nursing-home files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.mcp_get_data_freshness.get"
+    }
+  ]
+}

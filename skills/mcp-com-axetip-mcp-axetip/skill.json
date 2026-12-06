@@ -1,0 +1,124 @@
+{
+  "slug": "mcp-com-axetip-mcp-axetip",
+  "name": "AxeTip",
+  "description": "Credit card terms, Fed Prime/SOFR rates, ISO 18245 MCCs, merchant routing, and spend optimization.",
+  "category": "tools",
+  "homepage": "https://www.axetip.com/api/",
+  "apiBase": "https://www.axetip.com/api/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.axetip%2Fmcp-axetip"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.mcp_axetip_axetip_catalog.get",
+      "name": "Credit Card Catalog Browser",
+      "description": "Browse and filter the full 229-card U.S. consumer credit card catalog with pagination. Behavior: - All filters are optional and combinable (logical AND); omitting all filters returns the full catalog sorted alphabetically. - Category matching checks bonus reward tiers (>1x/1%) and normalizes common aliases (e.g. 'dining' matches Restaurants). Routing: - Use axetip_catalog to discover cards by issuer, network, annual fee cap, or reward category. - Pass discovered card IDs to axetip_card for full CFPB terms, APRs, and side-by-side comparison. - Use axetip_optimize to rank cards for a specific tr",
+      "method": "MCP",
+      "path": "/axetip_catalog",
+      "operationId": "axetip_catalog",
+      "inputs": [
+        "issuer",
+        "network",
+        "max_annual_fee",
+        "category",
+        "limit",
+        "offset"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_axetip_axetip_mcc.get",
+      "name": "ISO 18245 MCC Lookup",
+      "description": "Look up ISO 18245:2023 Merchant Category Codes (MCC), network descriptions (Visa, Mastercard, Amex), and top reward-earning cards. Behavior: - Supply 'code' for known 4-digit MCCs, 'category' for a spending category slug, or both to filter. - Omitting both parameters returns the full 1,067-code reference set. Routing: - Use axetip_mcc when starting from a 4-digit MCC or spending category. - Use axetip_merchant when starting from a store or brand name. - Use axetip_card for full terms on a recommended card, or axetip_catalog to browse all cards. Access: No authentication required; 60 req/min pe",
+      "method": "MCP",
+      "path": "/axetip_mcc",
+      "operationId": "axetip_mcc",
+      "inputs": [
+        "code",
+        "category"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_axetip_axetip_merchant.get",
+      "name": "Merchant & Acceptance Lookup",
+      "description": "Resolve a merchant name or slug to its MCC classification, network acceptance rules, and co-brand cards across 2,417 merchants and 4,939 aliases. Behavior: - Supply 'q' for fuzzy name/alias search (e.g. 'door dash' -> DoorDash) or 'id' for an exact canonical slug. - If both are supplied, 'id' takes precedence. Routing: - Use axetip_merchant when starting from a store or brand name. - Use axetip_mcc when starting from a 4-digit MCC or spending category. - Use axetip_optimize to rank multiple cards for a purchase at this merchant. Access: No authentication required; 60 req/min per IP.",
+      "method": "MCP",
+      "path": "/axetip_merchant",
+      "operationId": "axetip_merchant",
+      "inputs": [
+        "q",
+        "id"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_axetip_axetip_benchmark.get",
+      "name": "Federal Reserve Rate Benchmarks",
+      "description": "Retrieve Federal Reserve benchmark interest rates and credit card yield spreads (sourced from Fed H.15 and NY Fed; updated within 24 hours of publication). Series Behavior: - Omit 'series' for a current-day overview (Prime Rate, SOFR, EFFR in bps, next FOMC date, average APR spread). - 'history': chronological dated rate-change records (paired with 'limit'). - 'fomc': FOMC meeting calendar and policy target ranges. - 'nim': net interest margin and credit card yield spreads. Routing: - Use axetip_benchmark for macro interest rates, Prime Rate, SOFR, or Fed policy. - Use axetip_card to see how t",
+      "method": "MCP",
+      "path": "/axetip_benchmark",
+      "operationId": "axetip_benchmark",
+      "inputs": [
+        "series",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.mcp_axetip_axetip_optimize.get",
+      "name": "Credit Card Spend Optimizer",
+      "description": "Rank credit cards by reward return for a single purchase or a monthly spending budget. Modes & Interactions: - Transaction mode: supply 'merchant' or 'mcc' (never both; 'merchant' resolves MCC and register network rules automatically, e.g. flagging Mastercard ineligible at Costco POS) plus 'amount'. - Basket mode: supply 'spending' map by category slug to compute annual return, blended yield, and best unheld card net alpha. - If 'held_cards' is omitted, all 229 cards are ranked; 'point_valuation_cents' (default 1.0 cpp) scales non-cashback points. Routing: - Use axetip_optimize to choose the b",
+      "method": "MCP",
+      "path": "/axetip_optimize",
+      "operationId": "axetip_optimize",
+      "inputs": [
+        "mode",
+        "merchant",
+        "mcc",
+        "amount",
+        "held_cards",
+        "point_valuation_cents",
+        "spending"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "axetip_card",
+      "path": "/axetip_card",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "79575661324509715252576c4c82ca2e",
+    "screenedAt": "2026-12-06T18:52:15.555Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-06T18:52:15.555Z",
+  "agentVersion": "0.1.0"
+}

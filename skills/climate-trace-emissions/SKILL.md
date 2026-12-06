@@ -6,13 +6,13 @@ Independent greenhouse-gas emissions estimates from satellites and other data: t
 - **Website:** https://api.climatetrace.org/v6/swagger/index.html
 - **API:** https://api.climatetrace.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Sector names that can be used as filters
 
-`business.climate_trace_emissi_reference.list` · `GET /v6/definitions/sectors` · passed 3/3 live tests, ~24 ms
+`business.climate_trace_emissi_reference.list` · `GET /v6/definitions/sectors` · passed 3/3 live tests, ~121 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Total emissions for one or more countries
 
-`business.climate_trace_emissi_emissions.list` · `GET /v6/country/emissions` · passed 3/3 live tests, ~57 ms
+`business.climate_trace_emissi_emissions.list` · `GET /v6/country/emissions` · passed 3/3 live tests, ~127 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Example:
 
 ### Biggest emitting sites in a country and sector
 
-`business.climate_trace_emissi_emissions2.list` · `GET /v6/assets` · passed 3/3 live tests, ~160 ms
+`business.climate_trace_emissi_emissions2.list` · `GET /v6/assets` · passed 3/3 live tests, ~181 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

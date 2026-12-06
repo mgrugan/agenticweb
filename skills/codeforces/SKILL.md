@@ -6,13 +6,13 @@ See upcoming and past programming contests and look up a competitor's rating, fo
 - **Website:** https://codeforces.com/apiHelp
 - **API:** https://codeforces.com
 - **robots.txt:** 62 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List programming contests, newest first
 
-`developer.codeforces_coding.get` · `GET /api/contest.list` · passed 3/3 live tests, ~201 ms
+`developer.codeforces_coding.get` · `GET /api/contest.list` · passed 3/3 live tests, ~233 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Get a competitor's rating and rank
 
-`developer.codeforces_coding2.get` · `GET /api/user.info` · passed 3/3 live tests, ~188 ms
+`developer.codeforces_coding2.get` · `GET /api/user.info` · passed 3/3 live tests, ~243 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -48,6 +48,5 @@ Example:
 
 ## Site map
 
-Crawled 3 page(s) on https://codeforces.com.
-Forms found: 5 (0 search).
+Crawled 1 page(s) on https://codeforces.com.
 

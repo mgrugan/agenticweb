@@ -2,7 +2,7 @@
 
 Free anonymous DPP readiness, GS1 checks, data mapping and textile impact estimates.
 
-Hosted MCP server `https://edge.cycle-platform.com/v1/mcp`, listed in the official MCP registry as `com.cycle-platform/cycle-verify`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://edge.cycle-platform.com/v1/mcp`, listed in the official MCP registry as `com.cycle-platform/cycle-verify`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

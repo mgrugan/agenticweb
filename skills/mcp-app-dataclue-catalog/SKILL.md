@@ -2,7 +2,7 @@
 
 Search and license real-world AI training data: egocentric video, UMI gripper demos, custom EEG.
 
-Hosted MCP server `https://dataclue.app/mcp`, listed in the official MCP registry as `app.dataclue/catalog`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://dataclue.app/mcp`, listed in the official MCP registry as `app.dataclue/catalog`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

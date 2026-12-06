@@ -2,7 +2,7 @@
 
 나만을 위한 AI 쇼핑 MCP — 상품을 자연어로 검색·비교·추천해 사용자의 효과적인 쇼핑을 돕습니다.
 
-Hosted MCP server `https://supershopping-mcp.atdev.ai/mcp`, listed in the official MCP registry as `ai.atdev/supershopping`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://supershopping-mcp.atdev.ai/mcp`, listed in the official MCP registry as `ai.atdev/supershopping`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

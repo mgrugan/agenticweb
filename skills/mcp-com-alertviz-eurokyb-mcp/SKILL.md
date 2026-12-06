@@ -2,7 +2,7 @@
 
 Czech company and VAT checks, EU VAT validation, IBAN checksums and Czech National Bank rates.
 
-Hosted MCP server `https://alertviz.com/api/eurokyb/mcp`, listed in the official MCP registry as `com.alertviz/eurokyb-mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://alertviz.com/api/eurokyb/mcp`, listed in the official MCP registry as `com.alertviz/eurokyb-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

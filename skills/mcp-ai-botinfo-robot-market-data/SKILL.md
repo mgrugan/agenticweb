@@ -2,7 +2,7 @@
 
 Checkout-verified prices, stock, US FCC status and buy routes for humanoid and quadruped robots
 
-Hosted MCP server `https://mcp.botinfo.ai/mcp`, listed in the official MCP registry as `ai.botinfo/robot-market-data`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.botinfo.ai/mcp`, listed in the official MCP registry as `ai.botinfo/robot-market-data`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

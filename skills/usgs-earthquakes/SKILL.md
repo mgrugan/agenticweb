@@ -6,13 +6,13 @@ Recent earthquakes worldwide from the US Geological Survey: find quakes near any
 - **Website:** https://earthquake.usgs.gov/fdsnws/event/1/
 - **API:** https://earthquake.usgs.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Significant earthquakes worldwide in the past week
 
-`science.usgs_earthquakes_earthquakes.get` · `GET /earthquakes/feed/v1.0/summary/significant_week.geojson` · passed 3/3 live tests, ~19 ms
+`science.usgs_earthquakes_earthquakes.get` · `GET /earthquakes/feed/v1.0/summary/significant_week.geojson` · passed 3/3 live tests, ~69 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Magnitude 4.5+ earthquakes worldwide in the past day
 
-`science.usgs_earthquakes_earthquakes2.get` · `GET /earthquakes/feed/v1.0/summary/4.5_day.geojson` · passed 3/3 live tests, ~27 ms
+`science.usgs_earthquakes_earthquakes2.get` · `GET /earthquakes/feed/v1.0/summary/4.5_day.geojson` · passed 3/3 live tests, ~80 ms
 
 Example:
 

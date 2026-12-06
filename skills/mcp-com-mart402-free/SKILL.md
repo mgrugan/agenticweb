@@ -2,7 +2,7 @@
 
 Free read-only tools: Market402 x402 index search, operator track records, PDF price quotes.
 
-Hosted MCP server `https://mart402.com/mcp/free`, listed in the official MCP registry as `com.mart402/free`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mart402.com/mcp/free`, listed in the official MCP registry as `com.mart402/free`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

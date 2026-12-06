@@ -2,7 +2,7 @@
 
 Free youth sports drills, practice plans and age-group answers for parents and coaches.
 
-Hosted MCP server `https://us-east1-sstracker-launch.cloudfunctions.net/mcpServer`, listed in the official MCP registry as `app.sstracker/sstracker`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://us-east1-sstracker-launch.cloudfunctions.net/mcpServer`, listed in the official MCP registry as `app.sstracker/sstracker`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

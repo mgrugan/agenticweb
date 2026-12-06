@@ -2,7 +2,7 @@
 
 Gemology & gemmology: 215 FGAA terms, 25 handbooks, live gem stock, signed passport verification.
 
-Hosted MCP server `https://mog-concierge.33guruge.workers.dev/mcp`, listed in the official MCP registry as `au.com.ministryofgems/gemmology`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mog-concierge.33guruge.workers.dev/mcp`, listed in the official MCP registry as `au.com.ministryofgems/gemmology`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

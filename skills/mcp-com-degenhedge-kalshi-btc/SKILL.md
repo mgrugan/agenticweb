@@ -2,7 +2,7 @@
 
 Read-only Kalshi BTC 15-minute data: live window, graded alert record, fee calculator.
 
-Hosted MCP server `https://degenhedge.com/mcp`, listed in the official MCP registry as `com.degenhedge/kalshi-btc`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://degenhedge.com/mcp`, listed in the official MCP registry as `com.degenhedge/kalshi-btc`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

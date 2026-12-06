@@ -6,13 +6,13 @@ See the open jobs at a company that hires through Lever, with team, location and
 - **Website:** https://github.com/lever/postings-api
 - **API:** https://api.lever.co
 - **robots.txt:** 1 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Open jobs at a company
 
-`business.lever_job_postings_jobs.get` · `GET /v0/postings/{company}` · passed 3/3 live tests, ~336 ms
+`business.lever_job_postings_jobs.get` · `GET /v0/postings/{company}` · passed 3/3 live tests, ~2507 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

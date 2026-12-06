@@ -6,13 +6,13 @@ Open data published by bythenumbers.sco.ca.gov: search its datasets and read the
 - **Website:** https://bythenumbers.sco.ca.gov
 - **API:** https://bythenumbers.sco.ca.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### CalPERS Supplement - Contracting Agencies' Benefits for Fiscal Years 2002-03 …
 
-`government.bythenumbers_sco_ca_top1.get` · `GET /resource/ew9v-kudu.json` · passed 3/3 live tests, ~430 ms
+`government.bythenumbers_sco_ca_top1.get` · `GET /resource/ew9v-kudu.json` · passed 3/3 live tests, ~512 ms
 
 This dataset compares selected benefits of all the local public agencies that contracted with CalPERS. Agencies are listed alphabetically and include the plan types (miscellaneous or safety) and a five-digit code used for identification by CalPERS of the various benefit formulas.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Funding Positions of CalPERS Contracting Agencies for Fiscal Years 2002-03 to…
 
-`government.bythenumbers_sco_ca_top2.get` · `GET /resource/4mw7-e9iu.json` · passed 3/3 live tests, ~567 ms
+`government.bythenumbers_sco_ca_top2.get` · `GET /resource/4mw7-e9iu.json` · passed 3/3 live tests, ~298 ms
 
 This dataset contains the Actuarial Liabilities, Actuarial Value of Assets, Unfunded Liabilities, and Funding Ratios for each Local Contracting Agency.
 
@@ -42,7 +42,7 @@ Example:
 
 ### City Expenditures Per Capita
 
-`government.bythenumbers_sco_ca_top3.get` · `GET /resource/ykhf-vfsr.json` · passed 3/3 live tests, ~232 ms
+`government.bythenumbers_sco_ca_top3.get` · `GET /resource/ykhf-vfsr.json` · passed 3/3 live tests, ~174 ms
 
 Per capita values are calculated by dividing the estimated population into total expenditures per city, per fiscal year.
 
@@ -57,7 +57,7 @@ Example:
 
 ### Cities that filed late or failed to file FY 2019-20 FTRs
 
-`government.bythenumbers_sco_ca_top4.get` · `GET /resource/pnjy-ffxq.json` · passed 3/3 live tests, ~136 ms
+`government.bythenumbers_sco_ca_top4.get` · `GET /resource/pnjy-ffxq.json` · passed 3/3 live tests, ~115 ms
 
 Cities that filed late or failed to file their Financial Transactions Report with the State Controller's Office for fiscal year 2019-20.
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on bythenumbers.sco.ca.gov
 
-`government.bythenumbers_sco_ca_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~68 ms
+`government.bythenumbers_sco_ca_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~55 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on bythenumbers.sco.ca.gov
 
-`government.bythenumbers_sco_ca_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~512 ms
+`government.bythenumbers_sco_ca_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~310 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

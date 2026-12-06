@@ -2,7 +2,7 @@
 
 The law of nearly every country on earth, any date: read it, see what changed it, check citations.
 
-Hosted MCP server `https://global-law.lexifina.com/mcp`, listed in the official MCP registry as `com.lexifina/global-law`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://global-law.lexifina.com/mcp`, listed in the official MCP registry as `com.lexifina/global-law`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

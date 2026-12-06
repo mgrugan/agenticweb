@@ -6,13 +6,13 @@ Official Norwegian krone exchange rates, the Norges Bank policy rate and the NOW
 - **Website:** https://www.norges-bank.no/en/topics/Statistics/open-data/
 - **API:** https://data.norges-bank.no
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### NOWA overnight rate, most recent days
 
-`finance.norges_bank_data_rates.get` · `GET /api/data/SHORT_RATES/B.NOWA.ON.R` · passed 3/3 live tests, ~297 ms
+`finance.norges_bank_data_rates.get` · `GET /api/data/SHORT_RATES/B.NOWA.ON.R` · passed 3/3 live tests, ~690 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

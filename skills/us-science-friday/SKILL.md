@@ -6,13 +6,13 @@ Search Science Friday's radio segments, articles and free classroom STEM activit
 - **Website:** https://www.sciencefriday.com
 - **API:** https://www.sciencefriday.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search articles by keyword (titles and links)
 
-`media.us_science_friday_news.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~401 ms
+`media.us_science_friday_news.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~424 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

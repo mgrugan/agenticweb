@@ -1,8 +1,8 @@
-# VIA - OpenAI-compatible AI inference
+# VIA Router - API comparison and text extraction
 
-Prepaid per-token chat on open-weight models (DeepSeek, GLM, Kimi, Llama 4), plus API comparison.
+API comparison and text extraction for agents. Pay via x402 or eligible prepaid VIA credit.
 
-Hosted MCP server `https://via-router.floot.app/_api/mcp`, listed in the official MCP registry as `app.floot.via-router/via-gateway`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://via-router.floot.app/_api/mcp`, listed in the official MCP registry as `app.floot.via-router/via-gateway`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

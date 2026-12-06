@@ -6,13 +6,13 @@ Official daily buying and selling rates of the Nepalese rupee against the US dol
 - **Website:** https://www.nrb.org.np/forex/
 - **API:** https://www.nrb.org.np
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Official exchange rates for a date range
 
-`finance.nepal_rastra_bank_fo_fx.list` · `GET /api/forex/v1/rates` · passed 3/3 live tests, ~975 ms
+`finance.nepal_rastra_bank_fo_fx.list` · `GET /api/forex/v1/rates` · passed 3/3 live tests, ~1234 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

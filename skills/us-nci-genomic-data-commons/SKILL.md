@@ -6,13 +6,13 @@ List US National Cancer Institute research projects and anonymised cancer cases 
 - **Website:** https://docs.gdc.cancer.gov/API/Users_Guide/Getting_Started/
 - **API:** https://api.gdc.cancer.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List cancer research projects
 
-`health.us_nci_genomic_data_cancer.list` · `GET /projects` · passed 3/3 live tests, ~66 ms
+`health.us_nci_genomic_data_cancer.list` · `GET /projects` · passed 3/3 live tests, ~67 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get one project by id
 
-`health.us_nci_genomic_data_cancer.get` · `GET /projects/{projectId}` · passed 3/3 live tests, ~60 ms
+`health.us_nci_genomic_data_cancer.get` · `GET /projects/{projectId}` · passed 3/3 live tests, ~63 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Example:
 
 ### List cases
 
-`health.us_nci_genomic_data_cancer2.list` · `GET /cases` · passed 3/3 live tests, ~134 ms
+`health.us_nci_genomic_data_cancer2.list` · `GET /cases` · passed 3/3 live tests, ~125 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

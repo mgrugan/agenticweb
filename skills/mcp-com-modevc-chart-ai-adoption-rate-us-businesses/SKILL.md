@@ -2,7 +2,7 @@
 
 23.8% of US firms used AI in the latest two-week survey, up from 17.3% 10 months earlier..
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-ai-adoption-rate-us-businesses`, listed in the official MCP registry as `com.modevc/chart-ai-adoption-rate-us-businesses`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-ai-adoption-rate-us-businesses`, listed in the official MCP registry as `com.modevc/chart-ai-adoption-rate-us-businesses`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

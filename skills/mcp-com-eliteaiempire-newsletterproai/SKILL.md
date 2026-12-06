@@ -2,7 +2,7 @@
 
 NewsletterProAI drafts a real newsletter issue from your own notes and sends a real test delivery th
 
-Hosted MCP server `https://newsletterproai.eliteaiempire.com/mcp`, listed in the official MCP registry as `com.eliteaiempire/newsletterproai`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://newsletterproai.eliteaiempire.com/mcp`, listed in the official MCP registry as `com.eliteaiempire/newsletterproai`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

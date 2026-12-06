@@ -2,7 +2,7 @@
 
 Dutch family B2B wholesaler since 1992: toys, gifts, party and seasonal items from own stock
 
-Hosted MCP server `https://mcp.afhaalgroothandel.be/`, listed in the official MCP registry as `be.afhaalgroothandel/shop`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.afhaalgroothandel.be/`, listed in the official MCP registry as `be.afhaalgroothandel/shop`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

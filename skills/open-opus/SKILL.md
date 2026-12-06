@@ -6,13 +6,13 @@ Find classical composers by name or period and list their works by genre.
 - **Website:** https://openopus.org
 - **API:** https://api.openopus.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search composers by name
 
-`media.open_opus_music.get` · `GET /composer/list/search/{nameFile}` · passed 3/3 live tests, ~56 ms
+`media.open_opus_music.get` · `GET /composer/list/search/{nameFile}` · passed 3/3 live tests, ~50 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### List a composer's works in a genre
 
-`media.open_opus_music2.get` · `GET /work/list/composer/{composerId}/genre/{genreFile}` · passed 3/3 live tests, ~67 ms
+`media.open_opus_music2.get` · `GET /work/list/composer/{composerId}/genre/{genreFile}` · passed 3/3 live tests, ~197 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

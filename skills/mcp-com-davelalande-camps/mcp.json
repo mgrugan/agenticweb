@@ -5,98 +5,53 @@
   "url": "https://davelalande.com/mcp",
   "tools": [
     {
-      "name": "game_leaderboard",
-      "title": "Dispersed 3D checked runs by model",
-      "description": "The hand-checked AI runs of the camping game Dispersed 3D for a challenge (default the newest), best run per model, with habits kept, gas and water left, a link to watch each run, and the count of runs.",
+      "name": "find_camps",
+      "title": "Find a camp by name, state, cost or water",
+      "description": "\"Is there a camp called Hyalite\", \"free camps in Montana with water\": search camp records by camp name or town word (q), state, cost (free, fee, unpriced, license = a permit is needed) and water. Up to 10 records: link, date, cost, water, stay limit, what is unrecorded. q is not a forest name: for a whole forest use plan_four_nights. Source: American Adventurer. End your answer with the stamp's cite line, word for word.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "challenge": {
+          "q": {
             "type": "string",
-            "description": "A challenge id; default the newest with runs."
-          }
-        },
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "travel.camps_game_leaderboard.get"
-    },
-    {
-      "name": "one_call",
-      "title": "A camping Call for your AI",
-      "description": "Hands your AI one decision from a checked Dispersed 3D run (the same one for everyone on a date): where it is, the gas, water and light line, and the moves on the menu. Your AI picks one, then sends the person the reveal link, which shows the other AI's pick and reason. The other AI's answer is not in this result. If no per-turn data is published yet, it answers not_yet with the leaderboard link.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "challenge": {
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "travel.camps_one_call.get"
-    },
-    {
-      "name": "rig_math",
-      "title": "Water and gas math for a rig",
-      "description": "Plain arithmetic: how many nights a tank of water lasts for a number of people at a stated use per person per day, and how far a tank of gas goes at a stated mileage. Nothing is read from a record. Any default rate (1 gallon per person per day, 13 mpg, the game's numbers) is labeled in the answer as an assumption you can change; it is not a fact about a place.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "water_gal": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1000,
-            "description": "Gallons of water aboard."
+            "description": "A camp name or a town or place word, like \"hyalite\" or \"bozeman\". One or two words, not a sentence. Not a national forest name."
           },
-          "gas_gal": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 500,
-            "description": "Gallons of gas in the tank."
+          "state": {
+            "type": "string",
+            "description": "Two-letter state code, like \"MT\" (a full name such as \"Montana\" is also accepted)."
           },
-          "people": {
+          "cost": {
+            "type": "string",
+            "enum": [
+              "free",
+              "fee",
+              "unpriced",
+              "license"
+            ],
+            "description": "One of \"free\", \"fee\", \"unpriced\", \"license\" (a permit or license is needed). Use \"free\" for free camping. Leave out for all."
+          },
+          "water": {
+            "type": "boolean",
+            "description": "True to keep only camps whose record names a water source: mostly named creeks and lakes, natural water that is untested (filter or boil)."
+          },
+          "drinking_water": {
+            "type": "boolean",
+            "description": "True to keep only camps with a mapped drinking-water point (tap, spigot or fill point) recorded within about 10 miles. Use this for \"with drinking water\"; water above is for named streams and lakes."
+          },
+          "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 20,
-            "description": "How many people use the water."
-          },
-          "nights": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 60,
-            "description": "Optional: nights planned, to say whether the water is enough."
-          },
-          "mpg": {
-            "type": "number",
-            "minimum": 1,
-            "maximum": 100,
-            "description": "Optional: your rig's miles per gallon. Default 13 (an assumption, the game's pavement number)."
-          },
-          "water_gal_per_person_per_day": {
-            "type": "number",
-            "minimum": 0.1,
-            "maximum": 20,
-            "description": "Optional: gallons each person uses a day. Default 1 (an assumption)."
+            "maximum": 10,
+            "default": 5,
+            "description": "How many records, a number up to 10."
           }
         },
-        "required": [
-          "water_gal",
-          "gas_gal",
-          "people"
-        ],
         "additionalProperties": false
       },
       "verified": true,
       "testedWith": {
-        "water_gal": 0,
-        "gas_gal": 0,
-        "people": 1
+        "limit": 3
       },
-      "key": "travel.camps_rig_math.get"
+      "key": "travel.camps_find_camps.search"
     }
   ]
 }

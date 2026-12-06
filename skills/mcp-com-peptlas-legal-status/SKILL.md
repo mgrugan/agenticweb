@@ -2,7 +2,7 @@
 
 Legal status of peptides and GLP-1 drugs in the US, UK, EU, Australia, Canada, Brazil and sport.
 
-Hosted MCP server `https://peptlas.com/mcp`, listed in the official MCP registry as `com.peptlas/legal-status`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://peptlas.com/mcp`, listed in the official MCP registry as `com.peptlas/legal-status`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 遊戲發售日與預告片資料庫：新作發售日、延期消息與官方預告。台灣繁體中文 MCP 工具。
 
-Hosted MCP server `https://game.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/game`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://game.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/game`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

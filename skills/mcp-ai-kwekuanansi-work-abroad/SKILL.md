@@ -2,7 +2,7 @@
 
 Warning signs in a job or visa offer abroad, UK sponsor check, route rules, where to report.
 
-Hosted MCP server `https://kwekuanansi.ai/mcp/work-abroad`, listed in the official MCP registry as `ai.kwekuanansi/work-abroad`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://kwekuanansi.ai/mcp/work-abroad`, listed in the official MCP registry as `ai.kwekuanansi/work-abroad`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

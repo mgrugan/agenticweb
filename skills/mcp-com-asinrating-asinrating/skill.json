@@ -15,7 +15,7 @@
     {
       "key": "shopping.asinrating_list_categories.get",
       "name": "List Categories",
-      "description": "List the fixed leaf-category registry grouped by parent category. Each leaf carries the product count, complete-profile count and last update time. Use the returned category_id or subcategory_id with the other tools.",
+      "description": "List top-level Amazon US product categories and their subcategories covered by this service (US market only).",
       "method": "MCP",
       "path": "/list_categories",
       "operationId": "list_categories",
@@ -25,9 +25,44 @@
       "responseShape": ""
     },
     {
+      "key": "shopping.asinrating_get_top100.get",
+      "name": "Get Top-100 BSR",
+      "description": "Get the Amazon US Top-100 Best Sellers Rank list for a product category (US market only). Pass exactly one of: category_id (a top-level category slug from list_categories, e.g. \"pet-supplies\") or subcategory_id (a numeric subcategory node id from list_categories, e.g. \"3742171\"). Omitting both returns an error. limit (1-100, default 100) and offset paginate the merged leaderboard; include_rating_distribution (default false) adds the rating_breakdown histogram.",
+      "method": "MCP",
+      "path": "/get_top100",
+      "operationId": "get_top100",
+      "inputs": [
+        "category_id",
+        "subcategory_id",
+        "limit",
+        "offset",
+        "include_rating_distribution"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.asinrating_get_sub_category_brief.get",
+      "name": "Get Sub-Category Brief",
+      "description": "Get a structured brief for a category: market overview, considering factors, gotchas, common questions, needs, and keywords. Pass exactly one of: category_id (a top-level category slug from list_categories, e.g. \"pet-supplies\") to aggregate all sub-categories under it, or subcategory_id (a numeric node id from list_categories) to get a single node's own brief. Omitting both returns an error.",
+      "method": "MCP",
+      "path": "/get_sub_category_brief",
+      "operationId": "get_sub_category_brief",
+      "inputs": [
+        "category_id",
+        "subcategory_id"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
       "key": "shopping.asinrating_search_products.search",
       "name": "Search Products",
-      "description": "Literal substring search over product title, brand name and model number. Optional category, price and rating filters and explicit sort orders are supported. Natural-language and similarity search are not supported.",
+      "description": "Search for candidate products matching a query, each with a data-maturity tier. query: 1-8 space-separated plain words (no SQL/special chars). category_id: optional top-level category slug from list_categories (e.g. \"pet-supplies\"). sort (enum): price_asc | price_desc | rating_desc | review_count_desc. Omit for relevance order. Relevance (default order) weights title match (3) > brand match (2) > feature-bullet match (1) per term; every term must match at least one field. matched reports the total hit count (matched=0 means no product matched every term). limit (1-100, default 20) / offset pag",
       "method": "MCP",
       "path": "/search_products",
       "operationId": "search_products",
@@ -39,7 +74,8 @@
         "max_price",
         "min_rating",
         "limit",
-        "offset"
+        "offset",
+        "include_rating_distribution"
       ],
       "testedWith": {
         "query": "coffee",
@@ -47,17 +83,49 @@
       },
       "tests": [],
       "responseShape": ""
+    },
+    {
+      "key": "shopping.asinrating_request.get",
+      "name": "Request Data",
+      "description": "Fetch structured data by URL or ASIN with optional field filters. Pass either url (an Amazon product page URL) or asin (10-char alphanumeric). fields (optional enum): profile | price | trend | ratings | competitiveness | seller | facts_check | product_features | red_flags | sentiment | compatibility | customer_say | data_limitations. red_flags carries no confidence field: the production model (c_v4) is a pure rule-based judge with no confidence output, so an absent confidence does not mean the verdict is certain; weigh the verdict against data_limitations. red_flags verdict is one of normal_gr",
+      "method": "MCP",
+      "path": "/request",
+      "operationId": "request",
+      "inputs": [
+        "url",
+        "asin",
+        "fields",
+        "live"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.asinrating_scrap_page.get",
+      "name": "Scrape Page Live",
+      "description": "Scrape a product page in real time for the latest price, stock, Buy Box seller, rating, and review count. Typically returns in 15-30 seconds, excluding first-time cold start and queueing. The response carries data_as_of (when the platform observed the data) and an is_stale flag for freshness judgment.",
+      "method": "MCP",
+      "path": "/scrap_page",
+      "operationId": "scrap_page",
+      "inputs": [
+        "asin",
+        "url"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
     }
   ],
   "rejected": [
     {
-      "operationId": "compare_products",
-      "path": "/compare_products",
+      "operationId": "get_product",
+      "path": "/get_product",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "get_brand",
-      "path": "/get_brand",
+      "operationId": "compare_products",
+      "path": "/compare_products",
       "reason": "no harmless sample inputs to test with"
     },
     {
@@ -71,34 +139,14 @@
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "get_product",
-      "path": "/get_product",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "get_sub_category_brief",
-      "path": "/get_sub_category_brief",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "get_top100",
-      "path": "/get_top100",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "request",
-      "path": "/request",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "scrap_page",
-      "path": "/scrap_page",
+      "operationId": "get_brand",
+      "path": "/get_brand",
       "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "f9042ac311521edc304ee07413723c9d",
-    "screenedAt": "2026-12-04T08:17:40.190Z",
+    "toolsHash": "196c57e9ee62e1a347fb6afbfd17a447",
+    "screenedAt": "2026-12-06T18:51:52.940Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -107,6 +155,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-04T08:17:40.190Z",
+  "generatedAt": "2026-12-06T18:51:52.940Z",
   "agentVersion": "0.1.0"
 }

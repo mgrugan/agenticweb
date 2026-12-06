@@ -6,13 +6,13 @@ Official Brazilian statistics from IBGE: the IPCA inflation index and other publ
 - **Website:** https://servicodados.ibge.gov.br/api/docs/agregados?versao=3
 - **API:** https://servicodados.ibge.gov.br
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### What a table contains
 
-`finance.ibge_brazil_statisti_metadata.get` · `GET /api/v3/agregados/{table}/metadados` · passed 3/3 live tests, ~341 ms
+`finance.ibge_brazil_statisti_metadata.get` · `GET /api/v3/agregados/{table}/metadados` · passed 3/3 live tests, ~602 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

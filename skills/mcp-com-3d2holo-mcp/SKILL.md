@@ -2,7 +2,7 @@
 
 Lenticular toolkit for AI: pitch test charts, print quotes, workflow guides, share previews
 
-Hosted MCP server `https://backend.3d2holo.com/mcp`, listed in the official MCP registry as `com.3d2holo/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://backend.3d2holo.com/mcp`, listed in the official MCP registry as `com.3d2holo/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

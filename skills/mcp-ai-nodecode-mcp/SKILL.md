@@ -2,7 +2,7 @@
 
 Get a Nodecode API key with crypto, check balance, top up and list models for Cyber v1.
 
-Hosted MCP server `https://nodecode.ai/mcp`, listed in the official MCP registry as `ai.nodecode/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://nodecode.ai/mcp`, listed in the official MCP registry as `ai.nodecode/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

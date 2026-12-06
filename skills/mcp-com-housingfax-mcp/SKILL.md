@@ -2,7 +2,7 @@
 
 Immediate home report for a building or flat in Spain: 22 checks from official public sources.
 
-Hosted MCP server `https://housingfax.com/mcp`, listed in the official MCP registry as `com.housingfax/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://housingfax.com/mcp`, listed in the official MCP registry as `com.housingfax/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

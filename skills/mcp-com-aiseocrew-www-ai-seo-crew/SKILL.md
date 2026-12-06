@@ -2,7 +2,7 @@
 
 AI agents that research, write and publish SEO articles on your website, from your AI assistant.
 
-Hosted MCP server `https://www.aiseocrew.com/mcp`, listed in the official MCP registry as `com.aiseocrew.www/ai-seo-crew`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.aiseocrew.com/mcp`, listed in the official MCP registry as `com.aiseocrew.www/ai-seo-crew`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

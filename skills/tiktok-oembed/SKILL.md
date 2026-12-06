@@ -6,13 +6,13 @@ Get the caption, creator name, thumbnail and embed code for a public TikTok vide
 - **Website:** https://developers.tiktok.com/doc/embed-videos/
 - **API:** https://www.tiktok.com
 - **robots.txt:** 28 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Caption, creator, thumbnail and embed code for a TikTok video
 
-`media.tiktok_oembed_embed.get` · `GET /oembed` · passed 3/3 live tests, ~69 ms
+`media.tiktok_oembed_embed.get` · `GET /oembed` · passed 3/3 live tests, ~123 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

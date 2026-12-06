@@ -6,13 +6,13 @@ Bexar County (San Antonio) appraisal parcels: owner, situs, land, improvement an
 - **Website:** https://www.bexar.org/
 - **API:** https://maps.bexar.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Bexar County parcels
 
-`government.us_bexar_county_parc_property_tax.get` · `GET /arcgis/rest/services/Parcels/MapServer/0/query` · passed 3/3 live tests, ~142 ms
+`government.us_bexar_county_parc_property_tax.get` · `GET /arcgis/rest/services/Parcels/MapServer/0/query` · passed 3/3 live tests, ~147 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

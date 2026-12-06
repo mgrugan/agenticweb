@@ -6,13 +6,13 @@ Find charts and long-run data on literacy, schooling, population, health, energy
 - **Website:** https://ourworldindata.org/
 - **API:** https://ourworldindata.org
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Our World in Data charts and articles
 
-`data.our_world_in_data_search.search` · `GET /api/search` · passed 3/3 live tests, ~184 ms
+`data.our_world_in_data_search.search` · `GET /api/search` · passed 3/3 live tests, ~217 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

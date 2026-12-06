@@ -6,13 +6,13 @@ Clark County (Las Vegas) assessor land valuation by parcel: acres, unit price, l
 - **Website:** https://www.clarkcountynv.gov/government/assessor/
 - **API:** https://maps.clarkcountynv.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Assessor land value lines for a parcel
 
-`government.us_clark_county_nv_l_property_tax.get` · `GET /arcgis/rest/services/Assessor/LandApp/MapServer/0/query` · passed 3/3 live tests, ~595 ms
+`government.us_clark_county_nv_l_property_tax.get` · `GET /arcgis/rest/services/Assessor/LandApp/MapServer/0/query` · passed 3/3 live tests, ~241 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

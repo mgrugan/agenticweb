@@ -6,13 +6,13 @@ French tax and social security rules as data: the minimum wage (SMIC), social se
 - **Website:** https://api.fr.openfisca.org/latest/swagger
 - **API:** https://api.fr.openfisca.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Value history of a French tax or payroll parameter
 
-`government.openfisca_france_tax.get` · `GET /latest/parameter/{id}` · passed 3/3 live tests, ~236 ms
+`government.openfisca_france_tax.get` · `GET /latest/parameter/{id}` · passed 3/3 live tests, ~356 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Definition of a French tax-benefit variable
 
-`government.openfisca_france_tax2.get` · `GET /latest/variable/{id}` · passed 3/3 live tests, ~120 ms
+`government.openfisca_france_tax2.get` · `GET /latest/variable/{id}` · passed 3/3 live tests, ~225 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

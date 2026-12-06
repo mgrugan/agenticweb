@@ -1,8 +1,8 @@
 # Create Web Page
 
-Create, edit, preview, publish, and manage web pages from MCP-capable AI clients.
+Build and publish one-page websites (business pages, link-in-bio, digital cards) from any AI chat.
 
-Hosted MCP server `https://create-web-page.com/mcp`, listed in the official MCP registry as `com.create-web-page/create-web-page`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://create-web-page.com/mcp`, listed in the official MCP registry as `com.create-web-page/create-web-page`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

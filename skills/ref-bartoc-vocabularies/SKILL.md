@@ -6,13 +6,13 @@ Search the registry of classifications, thesauri and code lists to find a vocabu
 - **Website:** https://bartoc.org/api
 - **API:** https://bartoc.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search vocabularies
 
-`data.ref_bartoc_vocabular_classifications.search` · `GET /api/voc` · passed 3/3 live tests, ~123 ms
+`data.ref_bartoc_vocabular_classifications.search` · `GET /api/voc` · passed 3/3 live tests, ~236 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

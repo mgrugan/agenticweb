@@ -2,7 +2,7 @@
 
 AI website & landing page builder: animated site in an 8B design, preview, edits, HTML download
 
-Hosted MCP server `https://mcp.8b.com/mcp`, listed in the official MCP registry as `com.8b/ai-website-builder`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.8b.com/mcp`, listed in the official MCP registry as `com.8b/ai-website-builder`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

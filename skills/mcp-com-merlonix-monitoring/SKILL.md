@@ -2,7 +2,7 @@
 
 Agency monitoring: uptime, SSL, DNS, blocklists, AI visibility, MCP health. 16 tools, 8 no-auth.
 
-Hosted MCP server `https://api.merlonix.com/mcp`, listed in the official MCP registry as `com.merlonix/monitoring`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.merlonix.com/mcp`, listed in the official MCP registry as `com.merlonix/monitoring`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

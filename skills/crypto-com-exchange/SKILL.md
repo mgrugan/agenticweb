@@ -6,13 +6,13 @@ Live cryptocurrency market data from the Crypto.com Exchange: tickers, candles a
 - **Website:** https://exchange-docs.crypto.com/exchange/v1/rest-ws/index.html
 - **API:** https://api.crypto.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Last price and 24-hour statistics for an instrument
 
-`finance.crypto_exchange_market.list` · `GET /exchange/v1/public/get-tickers` · passed 3/3 live tests, ~176 ms
+`finance.crypto_exchange_market.list` · `GET /exchange/v1/public/get-tickers` · passed 3/3 live tests, ~187 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Price candles for an instrument
 
-`finance.crypto_exchange_market.get` · `GET /exchange/v1/public/get-candlestick` · passed 3/3 live tests, ~175 ms
+`finance.crypto_exchange_market.get` · `GET /exchange/v1/public/get-candlestick` · passed 3/3 live tests, ~201 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Example:
 
 ### Order book for an instrument
 
-`finance.crypto_exchange_market2.get` · `GET /exchange/v1/public/get-book` · passed 3/3 live tests, ~175 ms
+`finance.crypto_exchange_market2.get` · `GET /exchange/v1/public/get-book` · passed 3/3 live tests, ~191 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

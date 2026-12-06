@@ -6,13 +6,13 @@ Find US and global climate observation stations (GHCN daily and others) by state
 - **Website:** https://gis.ncdc.noaa.gov/arcgis/rest/services/cdo/stations/MapServer
 - **API:** https://gis.ncdc.noaa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find GHCN daily stations
 
-`weather.us_noaa_ncei_station_climate.get` · `GET /arcgis/rest/services/cdo/stations/MapServer/1/query` · passed 3/3 live tests, ~152 ms
+`weather.us_noaa_ncei_station_climate.get` · `GET /arcgis/rest/services/cdo/stations/MapServer/1/query` · passed 3/3 live tests, ~244 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

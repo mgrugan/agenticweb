@@ -6,13 +6,13 @@ The daily journal of the US government: search new rules, proposed rules and not
 - **Website:** https://www.federalregister.gov/developers/documentation/api/v1
 - **API:** https://www.federalregister.gov
 - **robots.txt:** 8 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Documents on public inspection today, before they are published
 
-`finance.federal_register_regulation.get` · `GET /api/v1/public-inspection-documents/current.json` · passed 3/3 live tests, ~39 ms
+`finance.federal_register_regulation.get` · `GET /api/v1/public-inspection-documents/current.json` · passed 3/3 live tests, ~47 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get one Federal Register document
 
-`finance.federal_register_regulation2.get` · `GET /api/v1/documents/{documentNumber}.json` · passed 3/3 live tests, ~42 ms
+`finance.federal_register_regulation2.get` · `GET /api/v1/documents/{documentNumber}.json` · passed 3/3 live tests, ~66 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Details of a federal agency
 
-`finance.federal_register_agencies.get` · `GET /api/v1/agencies/{slug}` · passed 3/3 live tests, ~49 ms
+`finance.federal_register_agencies.get` · `GET /api/v1/agencies/{slug}` · passed 3/3 live tests, ~60 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

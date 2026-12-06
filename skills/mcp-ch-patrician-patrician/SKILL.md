@@ -2,7 +2,7 @@
 
 Where to live: income tax, exit tax, wealth tax, residence routes and second passports, 100 places
 
-Hosted MCP server `https://patrician.ch/mcp`, listed in the official MCP registry as `ch.patrician/patrician`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://patrician.ch/mcp`, listed in the official MCP registry as `ch.patrician/patrician`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

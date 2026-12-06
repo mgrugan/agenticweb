@@ -2,7 +2,7 @@
 
 Padel USA shopping assistant: find the right padel racket and gear, build a cart, check out.
 
-Hosted MCP server `https://mcp.padelusa.com/mcp`, listed in the official MCP registry as `com.padelusa/shopping-assistant`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.padelusa.com/mcp`, listed in the official MCP registry as `com.padelusa/shopping-assistant`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

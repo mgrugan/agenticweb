@@ -6,13 +6,13 @@ Get California highway chain-control status, message-sign text and roadside weat
 - **Website:** https://cwwp2.dot.ca.gov/documentation/
 - **API:** https://cwwp2.dot.ca.gov
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Chain control status, District 3 (Sacramento and Sierra)
 
-`travel.us_caltrans_cwwp2_traffic.get` · `GET /data/d3/cc/ccStatusD03.json` · passed 3/3 live tests, ~415 ms
+`travel.us_caltrans_cwwp2_traffic.get` · `GET /data/d3/cc/ccStatusD03.json` · passed 3/3 live tests, ~390 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Changeable message signs, District 7 (Los Angeles)
 
-`travel.us_caltrans_cwwp2_traffic2.get` · `GET /data/d7/cms/cmsStatusD07.json` · passed 3/3 live tests, ~193 ms
+`travel.us_caltrans_cwwp2_traffic2.get` · `GET /data/d7/cms/cmsStatusD07.json` · passed 3/3 live tests, ~194 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Roadside weather stations, District 3
 
-`travel.us_caltrans_cwwp2_traffic3.get` · `GET /data/d3/rwis/rwisStatusD03.json` · passed 3/3 live tests, ~103 ms
+`travel.us_caltrans_cwwp2_traffic3.get` · `GET /data/d3/rwis/rwisStatusD03.json` · passed 3/3 live tests, ~112 ms
 
 Example:
 

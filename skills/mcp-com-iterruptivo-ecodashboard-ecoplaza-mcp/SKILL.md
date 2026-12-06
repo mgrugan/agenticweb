@@ -2,7 +2,7 @@
 
 Read-only MCP for EcoPlaza, Peruvian commercial real estate: projects, units, advisor contact.
 
-Hosted MCP server `https://ecodashboard.iterruptivo.com/api/mcp`, listed in the official MCP registry as `com.iterruptivo.ecodashboard/ecoplaza-mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ecodashboard.iterruptivo.com/api/mcp`, listed in the official MCP registry as `com.iterruptivo.ecodashboard/ecoplaza-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

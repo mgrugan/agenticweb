@@ -2,7 +2,7 @@
 
 Public Bimba e-bike and scooter prices, parking and ride instructions for Santa Teresa, Costa Rica.
 
-Hosted MCP server `https://gobimba.com/mcp/`, listed in the official MCP registry as `com.gobimba/ride-information`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://gobimba.com/mcp/`, listed in the official MCP registry as `com.gobimba/ride-information`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

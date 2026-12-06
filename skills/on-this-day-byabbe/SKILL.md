@@ -6,13 +6,13 @@ See what happened on any day of the year: historical events, famous births and d
 - **Website:** https://byabbe.se/on-this-day/
 - **API:** https://byabbe.se
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List historical events on a day of the year
 
-`education.on_this_day_byabbe_history.get` · `GET /on-this-day/{month}/{day}/events.json` · passed 3/3 live tests, ~99 ms
+`education.on_this_day_byabbe_history.get` · `GET /on-this-day/{month}/{day}/events.json` · passed 3/3 live tests, ~197 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### List famous people born on a day of the year
 
-`education.on_this_day_byabbe_history2.get` · `GET /on-this-day/{month}/{day}/births.json` · passed 3/3 live tests, ~90 ms
+`education.on_this_day_byabbe_history2.get` · `GET /on-this-day/{month}/{day}/births.json` · passed 3/3 live tests, ~81 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### List famous people who died on a day of the year
 
-`education.on_this_day_byabbe_history3.get` · `GET /on-this-day/{month}/{day}/deaths.json` · passed 3/3 live tests, ~73 ms
+`education.on_this_day_byabbe_history3.get` · `GET /on-this-day/{month}/{day}/deaths.json` · passed 3/3 live tests, ~72 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

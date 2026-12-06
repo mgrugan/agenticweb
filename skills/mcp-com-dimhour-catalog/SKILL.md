@@ -2,7 +2,7 @@
 
 Search 19,000+ verified places to eat and drink across 24 cities, each with a 0-100 quality score.
 
-Hosted MCP server `https://mcp.dimhour.com/mcp`, listed in the official MCP registry as `com.dimhour/catalog`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.dimhour.com/mcp`, listed in the official MCP registry as `com.dimhour/catalog`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

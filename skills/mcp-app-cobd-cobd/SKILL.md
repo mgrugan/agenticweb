@@ -2,7 +2,7 @@
 
 Your car's drives, fuel use and engine health from its OBD-II port. Explains any fault code.
 
-Hosted MCP server `https://cobd.app/mcp`, listed in the official MCP registry as `app.cobd/cobd`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://cobd.app/mcp`, listed in the official MCP registry as `app.cobd/cobd`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

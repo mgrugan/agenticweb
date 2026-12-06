@@ -6,13 +6,13 @@ Find rhymes and invent blended words (portmanteaus) from any word - useful for s
 - **Website:** https://rhymebrain.com/api.html
 - **API:** https://rhymebrain.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Words that rhyme with a word
 
-`text.rhymebrain_words.get` · `GET /talk` · passed 3/3 live tests, ~485 ms
+`text.rhymebrain_words.get` · `GET /talk` · passed 3/3 live tests, ~572 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### Invented blended words (portmanteaus) based on a word
 
-`text.rhymebrain_naming.get` · `GET /talk` · passed 3/3 live tests, ~48 ms
+`text.rhymebrain_naming.get` · `GET /talk` · passed 3/3 live tests, ~188 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 台灣公司與商號登記唯讀查詢：統編查公司、名稱搜尋、新成立與解散、全台統計、上市櫃行情。免費免註冊。
 
-Hosted MCP server `https://www.enterprise-radar.com/mcp`, listed in the official MCP registry as `com.enterprise-radar/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.enterprise-radar.com/mcp`, listed in the official MCP registry as `com.enterprise-radar/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

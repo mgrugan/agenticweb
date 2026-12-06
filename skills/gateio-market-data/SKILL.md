@@ -6,13 +6,13 @@ Live cryptocurrency market data from the Gate.io exchange: spot tickers, candles
 - **Website:** https://www.gate.io/docs/developers/apiv4/en/
 - **API:** https://api.gateio.ws
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Last price and 24-hour statistics for a pair
 
-`finance.gateio_market_data_market.list` · `GET /api/v4/spot/tickers` · passed 3/3 live tests, ~158 ms
+`finance.gateio_market_data_market.list` · `GET /api/v4/spot/tickers` · passed 3/3 live tests, ~277 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Price candles for a pair
 
-`finance.gateio_market_data_market2.list` · `GET /api/v4/spot/candlesticks` · passed 3/3 live tests, ~171 ms
+`finance.gateio_market_data_market2.list` · `GET /api/v4/spot/candlesticks` · passed 3/3 live tests, ~178 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Example:
 
 ### Order book for a pair
 
-`finance.gateio_market_data_market.get` · `GET /api/v4/spot/order_book` · passed 3/3 live tests, ~159 ms
+`finance.gateio_market_data_market.get` · `GET /api/v4/spot/order_book` · passed 3/3 live tests, ~239 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Example:
 
 ### Mark price, funding rate and rules of a USDT perpetual contract
 
-`finance.gateio_market_data_derivatives.get` · `GET /api/v4/futures/usdt/contracts/{contract}` · passed 3/3 live tests, ~154 ms
+`finance.gateio_market_data_derivatives.get` · `GET /api/v4/futures/usdt/contracts/{contract}` · passed 3/3 live tests, ~161 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Premium Lock provides useful tools for insurance tracking, budgeting, and predictions.
 
-Hosted MCP server `https://prod.api.eventualclimate.com/mcp/premium-lock`, listed in the official MCP registry as `com.eventualclimate/premium-lock`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://prod.api.eventualclimate.com/mcp/premium-lock`, listed in the official MCP registry as `com.eventualclimate/premium-lock`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Search over 200,000 open-source icons from 150+ icon sets (Material, Font Awesom
 - **Website:** https://iconify.design/docs/api/
 - **API:** https://api.iconify.design
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search icons by keyword
 
-`media.iconify_icons.search` · `GET /search` · passed 3/3 live tests, ~39 ms
+`media.iconify_icons.search` · `GET /search` · passed 3/3 live tests, ~18 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Name, author, licence and size of an icon set
 
-`media.iconify_icons.list` · `GET /collections` · passed 3/3 live tests, ~38 ms
+`media.iconify_icons.list` · `GET /collections` · passed 3/3 live tests, ~17 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### SVG drawing data for chosen icons from a set
 
-`media.iconify_icons.get` · `GET /{prefix}.json` · passed 3/3 live tests, ~39 ms
+`media.iconify_icons.get` · `GET /{prefix}.json` · passed 3/3 live tests, ~23 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

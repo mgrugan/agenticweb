@@ -2,7 +2,7 @@
 
 Finnish trains (VR, Helsinki commuter): live direct trains and departures. Free, no key.
 
-Hosted MCP server `https://faceabot.com/tools-mcp/fi-rail`, listed in the official MCP registry as `com.faceabot/rail-finland`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://faceabot.com/tools-mcp/fi-rail`, listed in the official MCP registry as `com.faceabot/rail-finland`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Search the catalogue of German-speaking libraries and the German national author
 - **Website:** https://lobid.org
 - **API:** https://lobid.org
 - **robots.txt:** 7 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search books and media in German libraries
 
-`education.de_lobid_library.search` · `GET /resources/search` · passed 3/3 live tests, ~220 ms
+`education.de_lobid_library.search` · `GET /resources/search` · passed 3/3 live tests, ~1259 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### Search people, organisations, places and subjects in the authority file
 
-`education.de_lobid_library2.search` · `GET /gnd/search` · passed 3/3 live tests, ~1196 ms
+`education.de_lobid_library2.search` · `GET /gnd/search` · passed 3/3 live tests, ~1127 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

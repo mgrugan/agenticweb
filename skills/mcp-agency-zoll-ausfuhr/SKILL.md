@@ -2,7 +2,7 @@
 
 Regeln und Suchen zur Ausfuhr aus der EU: Kumulierung, Präferenznachweis, Incoterms, Warennummer
 
-Hosted MCP server `https://zoll.agency/mcp`, listed in the official MCP registry as `agency.zoll/ausfuhr`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://zoll.agency/mcp`, listed in the official MCP registry as `agency.zoll/ausfuhr`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

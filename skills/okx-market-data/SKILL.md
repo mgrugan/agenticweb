@@ -6,13 +6,13 @@ Live cryptocurrency market data from the OKX exchange: prices, candles, order bo
 - **Website:** https://www.okx.com/docs-v5/en/#public-data-rest-api
 - **API:** https://www.okx.com
 - **robots.txt:** 232 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Last price, bid, ask and 24-hour statistics for an instrument
 
-`finance.okx_market_data_market.get` · `GET /api/v5/market/ticker` · passed 3/3 live tests, ~182 ms
+`finance.okx_market_data_market.get` · `GET /api/v5/market/ticker` · passed 3/3 live tests, ~246 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Price candles for an instrument
 
-`finance.okx_market_data_market.list` · `GET /api/v5/market/candles` · passed 3/3 live tests, ~182 ms
+`finance.okx_market_data_market.list` · `GET /api/v5/market/candles` · passed 3/3 live tests, ~178 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Example:
 
 ### Order book for an instrument
 
-`finance.okx_market_data_market2.list` · `GET /api/v5/market/books` · passed 3/3 live tests, ~206 ms
+`finance.okx_market_data_market2.list` · `GET /api/v5/market/books` · passed 3/3 live tests, ~204 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Example:
 
 ### Index price for a pair
 
-`finance.okx_market_data_market3.list` · `GET /api/v5/market/index-tickers` · passed 3/3 live tests, ~184 ms
+`finance.okx_market_data_market3.list` · `GET /api/v5/market/index-tickers` · passed 3/3 live tests, ~187 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -92,7 +92,7 @@ Example:
 
 ### Current funding rate of a perpetual swap
 
-`finance.okx_market_data_derivatives.get` · `GET /api/v5/public/funding-rate` · passed 3/3 live tests, ~191 ms
+`finance.okx_market_data_derivatives.get` · `GET /api/v5/public/funding-rate` · passed 3/3 live tests, ~184 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

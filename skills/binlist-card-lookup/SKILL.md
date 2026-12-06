@@ -6,13 +6,13 @@ Find out which bank and country issued a payment card, and whether it is debit o
 - **Website:** https://binlist.net/
 - **API:** https://lookup.binlist.net
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up the issuer of a card number prefix
 
-`finance.binlist_card_lookup_cards.get` · `GET /{bin}` · passed 3/3 live tests, ~250 ms
+`finance.binlist_card_lookup_cards.get` · `GET /{bin}` · passed 3/3 live tests, ~180 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

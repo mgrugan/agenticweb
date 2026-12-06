@@ -2,7 +2,7 @@
 
 Every business of a kind in a city, from Google Maps, read from its website, with verified emails.
 
-Hosted MCP server `https://lyreleads.com/mcp`, listed in the official MCP registry as `com.lyreleads/lyre-leads`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://lyreleads.com/mcp`, listed in the official MCP registry as `com.lyreleads/lyre-leads`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

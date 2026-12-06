@@ -2,7 +2,7 @@
 
 Find ERC-8004 agents on Ethereum and Base whose MCP or A2A endpoints actually answer.
 
-Hosted MCP server `https://lcas.cloud/mcp`, listed in the official MCP registry as `cloud.lcas/directory`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://lcas.cloud/mcp`, listed in the official MCP registry as `cloud.lcas/directory`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

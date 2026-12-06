@@ -6,13 +6,13 @@ See where Philadelphia regional rail trains are right now and find stations near
 - **Website:** https://www3.septa.org/
 - **API:** https://www3.septa.org
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Live positions and lateness of regional rail trains
 
-`travel.us_septa_realtime_transit.get` · `GET /api/TrainView/index.php` · passed 3/3 live tests, ~68 ms
+`travel.us_septa_realtime_transit.get` · `GET /api/TrainView/index.php` · passed 3/3 live tests, ~113 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Stations or stops near a point
 
-`travel.us_septa_realtime_transit2.get` · `GET /api/locations/get_locations.php` · passed 3/3 live tests, ~106 ms
+`travel.us_septa_realtime_transit2.get` · `GET /api/locations/get_locations.php` · passed 3/3 live tests, ~142 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

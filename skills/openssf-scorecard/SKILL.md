@@ -6,13 +6,13 @@ Automated security health score for an open-source project on GitHub: code revie
 - **Website:** https://api.securityscorecards.dev/
 - **API:** https://api.securityscorecards.dev
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get the security scorecard for a GitHub repository
 
-`security.openssf_scorecard_open_source.get` · `GET /projects/github.com/{org}/{repo}` · passed 3/3 live tests, ~21 ms
+`security.openssf_scorecard_open_source.get` · `GET /projects/github.com/{org}/{repo}` · passed 3/3 live tests, ~19 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

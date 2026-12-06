@@ -2,7 +2,7 @@
 
 Public read-only demo of Netmon's network monitoring tools over a recorded snapshot.
 
-Hosted MCP server `https://netmon.com/mcp-demo/mcp`, listed in the official MCP registry as `com.netmon/netmon-demo`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://netmon.com/mcp-demo/mcp`, listed in the official MCP registry as `com.netmon/netmon-demo`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

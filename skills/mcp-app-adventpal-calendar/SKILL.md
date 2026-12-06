@@ -2,7 +2,7 @@
 
 Find short Advent notes for friends and count the days until Christmas in a chosen time zone.
 
-Hosted MCP server `https://adventpal.app/mcp`, listed in the official MCP registry as `app.adventpal/calendar`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://adventpal.app/mcp`, listed in the official MCP registry as `app.adventpal/calendar`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

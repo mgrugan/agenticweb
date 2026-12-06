@@ -6,13 +6,13 @@ Search Statistics Sweden's official tables (population, labour market, business,
 - **Website:** https://www.scb.se/en/services/open-data-api/pxwebapi/
 - **API:** https://api.scb.se
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Swedish official statistics tables by keyword
 
-`data.scb_statistics_swede_statistics.search` · `GET /ov0104/v2beta/api/v2/tables` · passed 3/3 live tests, ~133 ms
+`data.scb_statistics_swede_statistics.search` · `GET /ov0104/v2beta/api/v2/tables` · passed 3/3 live tests, ~171 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Example:
 
 ### Get a table's title, time coverage and last update
 
-`data.scb_statistics_swede_statistics.get` · `GET /ov0104/v2beta/api/v2/tables/{tableId}` · passed 3/3 live tests, ~133 ms
+`data.scb_statistics_swede_statistics.get` · `GET /ov0104/v2beta/api/v2/tables/{tableId}` · passed 3/3 live tests, ~136 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### Get a table's default selection of figures as JSON-stat
 
-`data.scb_statistics_swede_statistics2.get` · `GET /ov0104/v2beta/api/v2/tables/{tableId}/data` · passed 3/3 live tests, ~1399 ms
+`data.scb_statistics_swede_statistics2.get` · `GET /ov0104/v2beta/api/v2/tables/{tableId}/data` · passed 3/3 live tests, ~1796 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

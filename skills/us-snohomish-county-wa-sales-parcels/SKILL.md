@@ -6,13 +6,13 @@ Snohomish County assessor data: recent sales with price and transfer date, and p
 - **Website:** https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/
 - **API:** https://gis.snoco.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Recent sales for a parcel
 
-`government.us_snohomish_county_property_sales.get` · `GET /host/rest/services/Hosted/CADASTRAL__recent_sales/FeatureServer/0/query` · passed 3/3 live tests, ~123 ms
+`government.us_snohomish_county_property_sales.get` · `GET /host/rest/services/Hosted/CADASTRAL__recent_sales/FeatureServer/0/query` · passed 3/3 live tests, ~126 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Find Snohomish County parcels
 
-`government.us_snohomish_county_property_tax.get` · `GET /host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query` · passed 3/3 live tests, ~186 ms
+`government.us_snohomish_county_property_tax.get` · `GET /host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query` · passed 3/3 live tests, ~329 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

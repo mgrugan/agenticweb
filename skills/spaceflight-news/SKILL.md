@@ -6,13 +6,13 @@ Get the latest space news articles and mission reports from many outlets, for cu
 - **Website:** https://api.spaceflightnewsapi.net/v4/docs/
 - **API:** https://api.spaceflightnewsapi.net
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List recent space news articles
 
-`science.spaceflight_news_space.search` · `GET /v4/articles/` · passed 3/3 live tests, ~75 ms
+`science.spaceflight_news_space.search` · `GET /v4/articles/` · passed 3/3 live tests, ~95 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### List recent mission reports
 
-`science.spaceflight_news_space.list` · `GET /v4/reports/` · passed 3/3 live tests, ~159 ms
+`science.spaceflight_news_space.list` · `GET /v4/reports/` · passed 3/3 live tests, ~161 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

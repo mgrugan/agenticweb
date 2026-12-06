@@ -6,13 +6,13 @@ Headline climate indicators as simple time series: atmospheric CO2 and methane c
 - **Website:** https://global-warming.org/
 - **API:** https://global-warming.org
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get daily atmospheric CO2 concentration
 
-`science.global_warming_climate.get` · `GET /api/co2-api` · passed 3/3 live tests, ~48 ms
+`science.global_warming_climate.get` · `GET /api/co2-api` · passed 3/3 live tests, ~123 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get the monthly global temperature anomaly since 1880
 
-`science.global_warming_climate2.get` · `GET /api/temperature-api` · passed 3/3 live tests, ~43 ms
+`science.global_warming_climate2.get` · `GET /api/temperature-api` · passed 3/3 live tests, ~86 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Get monthly atmospheric methane concentration
 
-`science.global_warming_climate3.get` · `GET /api/methane-api` · passed 3/3 live tests, ~39 ms
+`science.global_warming_climate3.get` · `GET /api/methane-api` · passed 3/3 live tests, ~56 ms
 
 Example:
 

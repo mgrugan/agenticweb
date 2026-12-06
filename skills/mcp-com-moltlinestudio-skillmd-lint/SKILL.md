@@ -2,7 +2,7 @@
 
 Lint a SKILL.md for frontmatter, structure, secrets and size. All 6 tools free.
 
-Hosted MCP server `https://mcp.moltlinestudio.com/skillmd-lint`, listed in the official MCP registry as `com.moltlinestudio/skillmd-lint`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.moltlinestudio.com/skillmd-lint`, listed in the official MCP registry as `com.moltlinestudio/skillmd-lint`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

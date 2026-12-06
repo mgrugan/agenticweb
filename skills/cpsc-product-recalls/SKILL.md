@@ -6,13 +6,13 @@ Search official US consumer product recalls by product name or company to check 
 - **Website:** https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information
 - **API:** https://www.saferproducts.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Recalls matching a product name since a date
 
-`shopping.cpsc_product_recalls_recalls.get` · `GET /RestWebServices/Recall` · passed 3/3 live tests, ~32 ms
+`shopping.cpsc_product_recalls_recalls.get` · `GET /RestWebServices/Recall` · passed 3/3 live tests, ~227 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Get official national results for a Norwegian parliamentary election, with votes
 - **Website:** https://valgresultat.no/
 - **API:** https://valgresultat.no
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### National parliamentary election results
 
-`government.no_valgresultat_norway.get` · `GET /api/{year}/st` · passed 3/3 live tests, ~341 ms
+`government.no_valgresultat_norway.get` · `GET /api/{year}/st` · passed 3/3 live tests, ~189 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

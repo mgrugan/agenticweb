@@ -2,7 +2,7 @@
 
 Search 3,650+ institutional venture capital firms and 13,000+ partners by stage, sector, and HQ.
 
-Hosted MCP server `https://modevc.com/api/mcp/investors`, listed in the official MCP registry as `com.modevc/investor-atlas`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/investors`, listed in the official MCP registry as `com.modevc/investor-atlas`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

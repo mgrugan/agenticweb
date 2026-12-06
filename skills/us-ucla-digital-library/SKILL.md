@@ -6,13 +6,13 @@ Search UCLA Library's digitised photographs, manuscripts, maps and posters, incl
 - **Website:** https://digital.library.ucla.edu
 - **API:** https://digital.library.ucla.edu
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the catalogue by keyword
 
-`education.us_ucla_digital_libr_library.search` · `GET /catalog.json` · passed 3/3 live tests, ~781 ms
+`education.us_ucla_digital_libr_library.search` · `GET /catalog.json` · passed 3/3 live tests, ~804 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

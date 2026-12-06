@@ -1,0 +1,13 @@
+# Griffin Brief
+
+A daily world brief and the graph behind it: stories, paths between things, what touches you.
+
+Hosted MCP server `https://griffinbrief.com/api/mcp/http`, listed in the official MCP registry as `com.griffinbrief/griffin`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Latest edition** (`tools.griffin_griffin_latest.get`): The latest published Griffin Brief edition, or the edition of a given date: its theme headline and dek, and every story in it as slug, rank, section, place, headline, dek and plate image. Public, read-only.
+- **Search stories** (`tools.griffin_griffin_search.search`): Free-text search over published Griffin Brief stories by headline and dek: the query as a phrase and, for several words, stories holding every word (all but one, for three or more). Returns up to 25 stories (default 10), newest edition first, each with slug, section, headline, dek and plate. Covers published editions only. Shown as story cards where the host renders MCP Apps. Public, read-only.
+- **The Griffin Brain** (`tools.griffin_griffin_brain.get`): A census of the Griffin Brain, the graph built from the Griffin Brief's published stories and public layers: stories, the names and topics on them, the countries they touch (at CIA World Factbook centroids, with borders and top trade partners), the feeds they cite, and the reading library behind the Brief's lenses. Returns counts by kind, the countries with the most stories and the latest edition, with an id for every dot named. Optional filters: `country` (ISO 3166 alpha-3) with `depth` 1 or 2 keeps that country's neighbourhood; `shells` keeps dots on those shells (0 countries, 1 stories and 
+- **Open the Brain globe** (`tools.griffin_griffin_explore.get`): Opens the Griffin Brain as an interactive globe: the Griffin Brief's published stories, names, countries and works around it, which the reader can spin, tap for a dot's dossier and switch to a flat graph. Optional `country` (ISO 3166 alpha-3) or `focus` (a dot id such as story:<slug>) opens it there. Returns one line of text; the globe is for the reader to explore, where the host renders MCP Apps. Public, read-only.
+- **Brain graph (for the app)** (`tools.griffin_griffin_brain_graph.get`): The whole drawable Griffin Brain graph (about 2,600 dots and 7,400 links, ~450 KB) as index arrays, for the Brain globe's own use. Takes the same `country`, `depth` and `shells` filters as the census. Public, read-only.

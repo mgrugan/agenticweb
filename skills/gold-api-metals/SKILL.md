@@ -6,13 +6,13 @@ Live prices of gold, silver, platinum, palladium and copper in US dollars.
 - **Website:** https://gold-api.com/docs
 - **API:** https://api.gold-api.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List of supported symbols
 
-`finance.gold_api_metals_metals.list` · `GET /symbols` · passed 3/3 live tests, ~53 ms
+`finance.gold_api_metals_metals.list` · `GET /symbols` · passed 3/3 live tests, ~149 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Live price of a metal
 
-`finance.gold_api_metals_metals.get` · `GET /price/{symbol}` · passed 3/3 live tests, ~54 ms
+`finance.gold_api_metals_metals.get` · `GET /price/{symbol}` · passed 3/3 live tests, ~139 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

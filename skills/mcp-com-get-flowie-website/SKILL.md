@@ -2,7 +2,7 @@
 
 Ask about Flowie: invoicing in 150 countries via Sovos, order-to-cash, procure-to-pay, SRM.
 
-Hosted MCP server `https://get-flowie.com/mcp`, listed in the official MCP registry as `com.get-flowie/website`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://get-flowie.com/mcp`, listed in the official MCP registry as `com.get-flowie/website`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

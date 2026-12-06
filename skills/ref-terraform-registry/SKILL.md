@@ -6,13 +6,13 @@ List and search public Terraform modules for building cloud infrastructure.
 - **Website:** https://developer.hashicorp.com/terraform/registry/api-docs
 - **API:** https://registry.terraform.io
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List modules
 
-`developer.ref_terraform_regist_terraform.list` · `GET /v1/modules` · passed 3/3 live tests, ~104 ms
+`developer.ref_terraform_regist_terraform.list` · `GET /v1/modules` · passed 3/3 live tests, ~65 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Search modules
 
-`developer.ref_terraform_regist_terraform.search` · `GET /v1/modules/search` · passed 3/3 live tests, ~671 ms
+`developer.ref_terraform_regist_terraform.search` · `GET /v1/modules/search` · passed 3/3 live tests, ~75 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

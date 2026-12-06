@@ -6,13 +6,13 @@ Vermont census tracts with New Markets Tax Credit eligibility, poverty rate, med
 - **Website:** https://accd.vermont.gov/
 - **API:** https://anrmaps.vermont.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### New Markets Tax Credit status of a Vermont tract
 
-`government.us_vermont_new_marke_tax_incentives.get` · `GET /arcgis/rest/services/map_services/ACCD_OpenData/MapServer/23/query` · passed 3/3 live tests, ~838 ms
+`government.us_vermont_new_marke_tax_incentives.get` · `GET /arcgis/rest/services/map_services/ACCD_OpenData/MapServer/23/query` · passed 3/3 live tests, ~239 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

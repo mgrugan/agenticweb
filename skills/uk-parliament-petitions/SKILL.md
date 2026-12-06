@@ -6,13 +6,13 @@ Petitions to the UK Parliament with signature counts, government responses and d
 - **Website:** https://petition.parliament.uk/help
 - **API:** https://petition.parliament.uk
 - **robots.txt:** 15 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List petitions by state
 
-`government.uk_parliament_petiti_petitions.get` · `GET /petitions.json` · passed 3/3 live tests, ~564 ms
+`government.uk_parliament_petiti_petitions.get` · `GET /petitions.json` · passed 3/3 live tests, ~453 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

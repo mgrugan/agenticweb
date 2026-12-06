@@ -1,0 +1,432 @@
+{
+  "name": "com.nursingmastery/jobs",
+  "title": "Nursing Mastery",
+  "description": "Live US nursing jobs, posted hospital pay, 13 career tools, and free Career Locker.",
+  "url": "https://www.nursingmastery.com/mcp",
+  "tools": [
+    {
+      "name": "search_nursing_jobs",
+      "title": "Search nursing jobs",
+      "description": "Search current US nursing job postings on Nursing Mastery: RN, NP, LPN/LVN and CNA roles with the pay, shift and new-grad stance each posting states. Use it when a nurse or nursing student asks for jobs in a place or specialty, night or day shifts, or roles that take new graduates. Returns a page of short postings (id, title, employer, place, pay, shift, new-grad line, job page and apply page) and the same search on the board. Call get_nursing_job with an id for the full posting.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "location": {
+            "description": "Where the jobs are (not where the nurse lives unless they say so). A US city with its state code (\"Des Moines, IA\"; nearby towns are included and the nearest come first), a state (\"Iowa\" or \"IA\"), or several states (\"Iowa, Nebraska\"). Leave out for the whole US.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "query": {
+            "description": "Words to find in the title or posting, such as an employer (\"Mayo Clinic\") or a unit (\"cardiac stepdown\"). Use specialty for a specialty; every word must match, so keep it short.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "specialty": {
+            "description": "One specialty lane: icu (ICU / Critical Care), emergency-room (Emergency), operating-room (Operating Room), labor-and-delivery (Labor & Delivery), pediatrics (Pediatrics), nicu (NICU / Neonatal), oncology (Oncology), cardiac (Cardiac), telemetry (Telemetry), psychiatric (Psychiatric), home-health (Home Health), hospice (Hospice), nurse-practitioner (Nurse Practitioner), travel (Travel Nursing), medical-surgical (Med surg), dialysis (Dialysis), case-management (Case Management), telehealth (Telehealth / Virtual Care), psychiatric-nurse-practitioner (Psychiatric NP (PMHNP)), aesthetics (Aesthetics / Med-Spa), school-nurse (School & Camp), public-health (Public Health), occupational-health (Occupational Health), corrections (Corrections), utilization-review (Utilization Review), nursing-informatics (Nursing Informatics), weight-loss (Weight Loss & GLP-1), hormone-longevity (Hormone & Longevity), infusion (Infusion & IV Therapy), clinical-research (Clinical Research), plasma-donation (Plasma & Donor Centers), health-assessments (In-Home Assessments), remote-monitoring (Remote Patient Monitoring), ai-training (AI Training & Review).",
+            "type": "string",
+            "enum": [
+              "icu",
+              "emergency-room",
+              "operating-room",
+              "labor-and-delivery",
+              "pediatrics",
+              "nicu",
+              "oncology",
+              "cardiac",
+              "telemetry",
+              "psychiatric",
+              "home-health",
+              "hospice",
+              "nurse-practitioner",
+              "travel",
+              "medical-surgical",
+              "dialysis",
+              "case-management",
+              "telehealth",
+              "psychiatric-nurse-practitioner",
+              "aesthetics",
+              "school-nurse",
+              "public-health",
+              "occupational-health",
+              "corrections",
+              "utilization-review",
+              "nursing-informatics",
+              "weight-loss",
+              "hormone-longevity",
+              "infusion",
+              "clinical-research",
+              "plasma-donation",
+              "health-assessments",
+              "remote-monitoring",
+              "ai-training"
+            ]
+          },
+          "credential": {
+            "description": "The license the role is for: RN (RN), NP (Nurse Practitioner (NP)), CRNA (CRNA), CNM (Midwife (CNM)), LPN (LPN / LVN), CNA (CNA). Common aliases like LVN, PN, FNP, PMHNP, and APRN normalize automatically. Most of the board is RN.",
+            "type": "string",
+            "enum": [
+              "RN",
+              "NP",
+              "CRNA",
+              "CNM",
+              "LPN",
+              "CNA"
+            ]
+          },
+          "new_grad": {
+            "description": "For a student or new graduate: not-excluded leaves out only postings that ask for experience a new grad won't have (wide); welcomed keeps only postings that say new grads are welcome (narrow). Values: not-excluded (Open to new grads), welcomed (Says new grads welcome).",
+            "type": "string",
+            "enum": [
+              "not-excluded",
+              "welcomed"
+            ]
+          },
+          "experience": {
+            "description": "The experience the posting itself states, matched exactly: new-grad (New grad), 1-3years (1–3 years), 3-5years (3–5 years), 5-10years (5–10 years), 10plus (10+ years). Only when the nurse asks for roles at that bar, never for the years they have: a nurse with five years also qualifies for roles that ask for less.",
+            "type": "string",
+            "enum": [
+              "new-grad",
+              "1-3years",
+              "3-5years",
+              "5-10years",
+              "10plus"
+            ]
+          },
+          "shift": {
+            "description": "When the shift runs: day (Day), night (Night), per-diem (Per diem), rotating (Rotating), weekend (Weekend), evening (Evening). Only postings that state a shift match.",
+            "type": "string",
+            "enum": [
+              "day",
+              "night",
+              "per-diem",
+              "rotating",
+              "weekend",
+              "evening"
+            ]
+          },
+          "shift_length": {
+            "description": "How long one shift runs: 12-hour (12-hour shifts), 8-hour (8-hour shifts), 10-hour (10-hour shifts). Few postings state it.",
+            "type": "string",
+            "enum": [
+              "12-hour",
+              "8-hour",
+              "10-hour"
+            ]
+          },
+          "employment_type": {
+            "description": "permanent (Permanent / staff), travel (Travel), per-diem (Per diem / PRN), agency (Agency).",
+            "type": "string",
+            "enum": [
+              "permanent",
+              "travel",
+              "per-diem",
+              "agency"
+            ]
+          },
+          "setting": {
+            "description": "Where the work happens: hospital (Hospital), long-term-care (Long-term care), home-health (Home health), clinic (Clinic), outpatient (Outpatient), ambulatory-surgery (Ambulatory surgery), military (Military), telehealth (Telehealth), school (School), urgent-care (Urgent care), behavioral-health (Behavioral health), hospice (Hospice), dialysis (Dialysis), rehab (Rehab), correctional (Correctional).",
+            "type": "string",
+            "enum": [
+              "hospital",
+              "long-term-care",
+              "home-health",
+              "clinic",
+              "outpatient",
+              "ambulatory-surgery",
+              "military",
+              "telehealth",
+              "school",
+              "urgent-care",
+              "behavioral-health",
+              "hospice",
+              "dialysis",
+              "rehab",
+              "correctional"
+            ]
+          },
+          "pay_listed": {
+            "description": "true keeps only postings that state their pay.",
+            "type": "boolean"
+          },
+          "sort": {
+            "description": "default is the board's own order (nearest first for a city); newest puts the latest postings first.",
+            "type": "string",
+            "enum": [
+              "default",
+              "newest"
+            ]
+          },
+          "page": {
+            "description": "Which page of results, from 1 (up to 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "page_size": {
+            "description": "How many postings per page, 10 unless set (at most 20).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "tools.jobs_search_nursing_jobs.search"
+    },
+    {
+      "name": "get_nursing_pay",
+      "title": "Nursing pay from current postings",
+      "description": "What US nursing jobs offer right now: the posted annual pay range (the middle half and the median), with the hourly median and sign-on bonus where known, for the whole US, a state, a specialty in a state, or a license (RN, LPN/LVN, NP). Use it when a nurse asks what a role pays, whether an offer is fair, or which state pays more. Say the figures come from current postings (basis); page_url is the pay page to share.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "state": {
+            "description": "A US state, by name or two-letter code (\"Iowa\" or \"IA\"). Leave out for the whole US.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "specialty": {
+            "description": "A specialty as nurses say it (\"ICU\", \"Labor & Delivery\", \"Med Surg\"). Leave out for every specialty.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "license": {
+            "description": "rn, lpn (LPN and LVN), np (NP, FNP, PMHNP, APRN), crna (nurse anesthetist), or cnm (nurse midwife). The index splits pay by license or by specialty, not both at once.",
+            "type": "string",
+            "enum": [
+              "rn",
+              "lpn",
+              "np",
+              "crna",
+              "cnm"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.jobs_get_nursing_pay.get"
+    },
+    {
+      "name": "search_nursing_residencies",
+      "title": "Search nurse residencies and NP fellowships",
+      "description": "Search US RN nurse residency programs, NP/APP fellowships, and LPN/LVN residency programs listed on Nursing Mastery by state, city, track, and upcoming closing or cohort start dates. Use it when a nursing student, new graduate, or NP asks for residency or fellowship programs, open application windows, or cohort dates. Returns each program's employer, direct program_url, locations, track, application status, window, closes_on date, closing_soon flag (within 21 days), source_checked_at timestamp, accreditation, and a direct Residency Reality Check link (review_url) to evaluate orientation and co",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "state": {
+            "description": "US state name or two-letter code (\"Iowa\" or \"IA\"). Leave out for all US states.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "track": {
+            "description": "Program track: rn_residency (RN new-grad residencies), np_fellowship (NP/APP fellowships), or pn_residency (LPN/LVN residencies).",
+            "type": "string",
+            "enum": [
+              "rn_residency",
+              "np_fellowship",
+              "pn_residency"
+            ]
+          },
+          "city": {
+            "description": "City name to filter within a state or nationwide (e.g. \"Des Moines\"). Pass state too if the city name exists in multiple states.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "sort": {
+            "description": "closing puts programs whose application windows close soonest first; starting puts the soonest cohort start dates first.",
+            "type": "string",
+            "enum": [
+              "closing",
+              "starting"
+            ]
+          },
+          "closing_soon": {
+            "description": "When true, return only programs with an active application window closing within 21 days.",
+            "type": "boolean"
+          },
+          "page": {
+            "description": "Page of results from 1 (up to 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "page_size": {
+            "description": "Programs per page, 10 unless set (at most 20).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "tools.jobs_search_nursing_residencies.search"
+    },
+    {
+      "name": "describe_resume_builder",
+      "title": "How the nursing resume builder works",
+      "description": "Describe Nursing Mastery's nursing resume builder: its address, the three ways in, the section order it uses for a new grad, an experienced nurse and a new nurse practitioner, the questions it asks, example pages, and how to open it on a job found with search_nursing_jobs. Use it when a nurse or nursing student asks for help with a resume. It takes nothing about the nurse and returns nothing about them: send them to the url and tell them what to bring. They write the resume on Nursing Mastery.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.jobs_describe_resume_builder.get"
+    },
+    {
+      "name": "search_nursing_employers",
+      "title": "Search hospitals and nursing employers",
+      "description": "Search hospitals and health systems hiring nurses on Nursing Mastery by name. Use it when a nurse asks about working at a specific hospital or health system, wants open job counts by employer, or needs the employer slug before calling get_nursing_employer.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "Hospital or health system name to search (e.g. 'Mayo Clinic', 'UnityPoint', 'HCA').",
+            "type": "string",
+            "maxLength": 120
+          },
+          "limit": {
+            "description": "Maximum employers to return (1–25, default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.jobs_search_nursing_employers.search"
+    },
+    {
+      "name": "make_nursing_interview_questions",
+      "title": "Questions for a nursing job interview",
+      "description": "Writes the questions a nurse should ask in a job interview or shadow shift for one unit: three to lead with, three backups, what to listen for and a follow-up for each, citing the posting or the employer where it can. Use when the nurse has an interview coming (\"what should I ask in a med-surg interview?\", \"questions for a new grad ICU panel at Mercy\"). Send the nurse's role and setting; add the job_id from search_nursing_jobs, the posting text, the employer and their worries when known. It returns the card.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "rn",
+              "pn",
+              "np"
+            ],
+            "description": "rn, pn (LPN or LVN) or np."
+          },
+          "setting": {
+            "default": "general",
+            "description": "The unit or setting; general when unknown.",
+            "type": "string",
+            "enum": [
+              "general",
+              "med-surg",
+              "icu",
+              "emergency",
+              "periop",
+              "oncology",
+              "behavioral",
+              "outpatient",
+              "primary-care",
+              "long-term-care",
+              "rehab",
+              "home-health"
+            ]
+          },
+          "stage": {
+            "default": "not-specified",
+            "description": "first-role for a new grad or first nursing job, experienced otherwise.",
+            "type": "string",
+            "enum": [
+              "not-specified",
+              "first-role",
+              "experienced"
+            ]
+          },
+          "moment": {
+            "default": "interview",
+            "description": "Which conversation: recruiter call, interview, shadow shift or offer talk.",
+            "type": "string",
+            "enum": [
+              "not-specified",
+              "recruiter",
+              "interview",
+              "shadow",
+              "offer"
+            ]
+          },
+          "concerns": {
+            "default": [],
+            "description": "Up to two things the nurse most wants to know about.",
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "support",
+                "workload",
+                "schedule",
+                "safety",
+                "growth",
+                "money"
+              ]
+            }
+          },
+          "context": {
+            "description": "The nurse's situation or question in their own words.",
+            "type": "string",
+            "maxLength": 3000
+          },
+          "shift": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "employer": {
+            "description": "The employer's name, so the card can cite what it publishes.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "job_id": {
+            "description": "A Nursing Mastery job id (from search_nursing_jobs) to read the posting from.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "posting_text": {
+            "description": "The posting's text, pasted, when there is no job_id.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "role"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "role": "rn"
+      },
+      "key": "tools.jobs_make_nursing_interview_quest.get"
+    }
+  ]
+}

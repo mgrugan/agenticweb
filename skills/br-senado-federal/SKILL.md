@@ -6,13 +6,13 @@ Sitting Brazilian senators and bills before the Senate.
 - **Website:** https://legis.senado.leg.br/dadosabertos/api-docs/swagger-ui/index.html
 - **API:** https://legis.senado.leg.br
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List sitting senators
 
-`government.br_senado_federal_parliament.get` · `GET /dadosabertos/senador/lista/atual.json` · passed 3/3 live tests, ~173 ms
+`government.br_senado_federal_parliament.get` · `GET /dadosabertos/senador/lista/atual.json` · passed 3/3 live tests, ~538 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Search Senate bills by type, year and keyword
 
-`government.br_senado_federal_parliament2.get` · `GET /dadosabertos/materia/pesquisa/lista.json` · passed 3/3 live tests, ~166 ms
+`government.br_senado_federal_parliament2.get` · `GET /dadosabertos/materia/pesquisa/lista.json` · passed 3/3 live tests, ~3012 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Aviation accident narratives from 128 official authorities, plus FAA wildlife, laser and drone data
 
-Hosted MCP server `https://himaxym.com/mcp`, listed in the official MCP registry as `com.himaxym/flightfinder-aviation-safety`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://himaxym.com/mcp`, listed in the official MCP registry as `com.himaxym/flightfinder-aviation-safety`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

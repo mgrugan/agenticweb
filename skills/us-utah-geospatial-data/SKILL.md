@@ -6,13 +6,13 @@ Search Utah statewide map datasets: parcels, addresses, roads, land ownership.
 - **Website:** https://opendata.gis.utah.gov/
 - **API:** https://opendata.gis.utah.gov
 - **robots.txt:** 6 rules apply, crawl delay 60s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Utah datasets
 
-`places.us_utah_geospatial_d_utah.search` · `GET /api/search/v1/collections/dataset/items` · passed 3/3 live tests, ~262 ms
+`places.us_utah_geospatial_d_utah.search` · `GET /api/search/v1/collections/dataset/items` · passed 3/3 live tests, ~242 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

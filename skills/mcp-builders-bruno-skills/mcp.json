@@ -1,19 +1,19 @@
 {
   "name": "builders.bruno/skills",
   "title": "Bruno Builders Skills",
-  "description": "Free Spanish skills for architecture and engineering: electrical, plumbing, HVAC, BIM, drawings.",
+  "description": "Spanish work guides for architecture and engineering: electrical, plumbing, BIM, AutoCAD.",
   "url": "https://mcp.bruno.builders/mcp",
   "tools": [
     {
       "name": "listar_skills",
       "title": "Listar skills",
-      "description": "Lista las skills gratis de Bruno Builders: slug, nombre, una línea, versión y fecha de actualización. Filtros opcionales por especialidad (p. ej. eléctrico, hidrosanitario, ductos, BIM) o por tipo: 'profesion' (el rol completo) o 'tarea' (un trabajo acotado).",
+      "description": "Catálogo de las guías de trabajo para arquitectura e ingeniería: slug, nombre, cuándo sirve cada una, versión y fecha. Sirve para ver qué hay o elegir por especialidad; para una tarea concreta, buscar_skills devuelve menos texto. Solo resúmenes: el método está en obtener_skill.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "especialidad": {
-            "description": "Texto de la especialidad o grupo, p. ej. 'electrico'",
+            "description": "Especialidad o grupo (arquitectura, coordinacion, electrico, estructural, herramientas, hidrosanitario, mecanico), p. ej. 'electrico'",
             "type": "string"
           },
           "tipo": {
@@ -33,7 +33,7 @@
     {
       "name": "obtener_guia_kit_autocad",
       "title": "Guía del Kit Copiloto AutoCAD",
-      "description": "Devuelve texto con la guía de instalación del Kit Copiloto AutoCAD v0.3.1-beta (gratuito): requisitos, URL de descarga, sha256, tamaño y pasos. Solo lee: no descarga ni instala nada ni controla AutoCAD; los pasos los ejecuta el usuario o su agente por su cuenta. Parámetro opcional: el sistema del usuario, para indicar si el kit está probado en él.",
+      "description": "Para cuando preguntan cómo conectar o instalar un agente de código con AutoCAD; las demás skills no la necesitan. Devuelve texto con la guía de instalación del Kit Copiloto AutoCAD v0.4-beta (probado con Claude Code; con Codex no está probado): requisitos, URL de descarga, sha256, tamaño y pasos. Solo lee: no descarga ni instala nada ni controla AutoCAD; los pasos los ejecuta el usuario o su agente por su cuenta. Parámetro opcional: el sistema del usuario, para indicar si el kit está probado en él.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -48,6 +48,54 @@
       "verified": true,
       "testedWith": {},
       "key": "tools.skills_obtener_guia_kit_autocad.get"
+    },
+    {
+      "name": "recomendar_ruta_autocad",
+      "title": "Ruta recomendada para AutoCAD",
+      "description": "Para elegir cómo trabajar con AutoCAD según el caso (sistema, tipo de AutoCAD, dónde corre el agente y qué se quiere lograr). Devuelve texto con una sola ruta (solo guías, kit en solo lectura, kit con modo dibujo, archivos DXF o sin ruta para dibujar) con requisitos, pasos, tiempos medidos y límites; si faltan datos, dice cuáles. La guía general del kit la entrega obtener_guia_kit_autocad. Solo lee: no instala, no descarga ni controla AutoCAD.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "sistema": {
+            "description": "Sistema del computador del usuario, p. ej. 'Windows 11' o 'Mac'.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "autocad": {
+            "description": "completo, lt, ninguno o no_se. El comando PROGRAM de AutoCAD responde acad (completo) o acadlt (LT).",
+            "type": "string",
+            "enum": [
+              "completo",
+              "lt",
+              "ninguno",
+              "no_se"
+            ]
+          },
+          "cliente": {
+            "description": "Dónde corre el agente que llama: claude_web_o_celular, claude_escritorio, claude_code u otro.",
+            "type": "string",
+            "enum": [
+              "claude_web_o_celular",
+              "claude_escritorio",
+              "claude_code",
+              "otro"
+            ]
+          },
+          "objetivo": {
+            "description": "guias (consultar guías), leer_plano (que la IA lea el plano) o dibujar (que dibuje en AutoCAD).",
+            "type": "string",
+            "enum": [
+              "guias",
+              "leer_plano",
+              "dibujar"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.skills_recomendar_ruta_autocad.get"
     }
   ]
 }

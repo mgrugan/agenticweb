@@ -2,7 +2,7 @@
 
 2027 連假與訂票指南：2027 連假請假攻略與訂票時程。台灣繁體中文 MCP 工具。
 
-Hosted MCP server `https://travel.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/travel`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://travel.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/travel`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

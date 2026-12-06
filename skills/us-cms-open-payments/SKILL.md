@@ -6,13 +6,13 @@ Find the Open Payments datasets that record payments from drug and medical-devic
 - **Website:** https://openpaymentsdata.cms.gov/
 - **API:** https://openpaymentsdata.cms.gov
 - **robots.txt:** 1 rules apply, crawl delay 5s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Open Payments datasets by keyword
 
-`health.us_cms_open_payments_open_payments.get` · `GET /api/1/search` · passed 3/3 live tests, ~118 ms
+`health.us_cms_open_payments_open_payments.get` · `GET /api/1/search` · passed 3/3 live tests, ~142 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get one Open Payments dataset's description and download links
 
-`health.us_cms_open_payments_open_payments2.get` · `GET /api/1/metastore/schemas/dataset/items/{datasetId}` · passed 3/3 live tests, ~128 ms
+`health.us_cms_open_payments_open_payments2.get` · `GET /api/1/metastore/schemas/dataset/items/{datasetId}` · passed 3/3 live tests, ~140 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

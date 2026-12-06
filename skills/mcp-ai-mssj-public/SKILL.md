@@ -2,7 +2,7 @@
 
 명성심재AX연구소(경북 영양): 회사·AI 교육 성과·연구보고서·책·운영 신뢰성·문의 공개 정보
 
-Hosted MCP server `https://mssj.ai/mcp`, listed in the official MCP registry as `ai.mssj/public`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mssj.ai/mcp`, listed in the official MCP registry as `ai.mssj/public`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Look up Finnish companies in the official trade register: business ID, names, ad
 - **Website:** https://avoindata.prh.fi/en/ytj/swagger-ui
 - **API:** https://avoindata.prh.fi
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a Finnish company by business ID
 
-`business.finland_prh_companie_companies.list` · `GET /opendata-ytj-api/v3/companies` · passed 3/3 live tests, ~137 ms
+`business.finland_prh_companie_companies.list` · `GET /opendata-ytj-api/v3/companies` · passed 3/3 live tests, ~979 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Find Finnish companies by name
 
-`business.finland_prh_companie_companies2.list` · `GET /opendata-ytj-api/v3/companies` · passed 3/3 live tests, ~1218 ms
+`business.finland_prh_companie_companies2.list` · `GET /opendata-ytj-api/v3/companies` · passed 3/3 live tests, ~1925 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

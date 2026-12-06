@@ -6,13 +6,13 @@ Look up Los Angeles County property parcels by address and get assessed values, 
 - **Website:** https://portal.assessor.lacounty.gov/
 - **API:** https://portal.assessor.lacounty.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search parcels by address or parcel number
 
-`places.us_la_county_assesso_property.search` · `GET /api/search` · passed 3/3 live tests, ~432 ms
+`places.us_la_county_assesso_property.search` · `GET /api/search` · passed 3/3 live tests, ~457 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Parcel detail by assessor id number
 
-`places.us_la_county_assesso_property.get` · `GET /api/parceldetail` · passed 3/3 live tests, ~573 ms
+`places.us_la_county_assesso_property.get` · `GET /api/parceldetail` · passed 3/3 live tests, ~209 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

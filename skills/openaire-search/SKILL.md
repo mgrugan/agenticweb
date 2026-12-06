@@ -6,13 +6,13 @@ Search European and global research datasets and publications with their DOIs, a
 - **Website:** https://graph.openaire.eu/docs/apis/search-api/
 - **API:** https://api.openaire.eu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search research datasets
 
-`science.openaire_search_catalogue.search` · `GET /search/datasets` · passed 3/3 live tests, ~399 ms
+`science.openaire_search_catalogue.search` · `GET /search/datasets` · passed 3/3 live tests, ~699 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### Search research publications
 
-`science.openaire_search_catalogue2.search` · `GET /search/publications` · passed 3/3 live tests, ~1330 ms
+`science.openaire_search_catalogue2.search` · `GET /search/publications` · passed 3/3 live tests, ~740 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

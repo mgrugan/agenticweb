@@ -6,13 +6,13 @@ Official Australian statistics from the ABS: consumer price inflation and the un
 - **Website:** https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis/data-api-user-guide
 - **API:** https://data.api.abs.gov.au
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Monthly unemployment rate, seasonally adjusted
 
-`finance.abs_australia_labour.get` · `GET /rest/data/LF/M13.3.1599.20.AUS.M` · passed 3/3 live tests, ~666 ms
+`finance.abs_australia_labour.get` · `GET /rest/data/LF/M13.3.1599.20.AUS.M` · passed 3/3 live tests, ~1054 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Quarterly consumer price index (all groups)
 
-`finance.abs_australia_inflation.get` · `GET /rest/data/CPI/1.10001.10.{region}.Q` · passed 3/3 live tests, ~597 ms
+`finance.abs_australia_inflation.get` · `GET /rest/data/CPI/1.10001.10.{region}.Q` · passed 3/3 live tests, ~702 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

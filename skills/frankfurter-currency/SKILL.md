@@ -6,13 +6,13 @@ Live and historical currency exchange rates published by the European Central Ba
 - **Website:** https://frankfurter.dev
 - **API:** https://api.frankfurter.dev
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest exchange rate between currencies
 
-`finance.frankfurter_currency_rates.get` · `GET /v1/latest` · passed 3/3 live tests, ~25 ms
+`finance.frankfurter_currency_rates.get` · `GET /v1/latest` · passed 3/3 live tests, ~19 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Example:
 
 ### List supported currencies
 
-`finance.frankfurter_currency_currencies.list` · `GET /v1/currencies` · passed 3/3 live tests, ~30 ms
+`finance.frankfurter_currency_currencies.list` · `GET /v1/currencies` · passed 3/3 live tests, ~96 ms
 
 Example:
 

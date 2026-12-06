@@ -2,7 +2,7 @@
 
 Ranked iPhone app lists by use case (S to F) from public App Store data. Read-only, no key.
 
-Hosted MCP server `https://apptierlist.com/mcp`, listed in the official MCP registry as `com.apptierlist/apptierlist`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://apptierlist.com/mcp`, listed in the official MCP registry as `com.apptierlist/apptierlist`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Search physics research papers with titles, authors and citation counts, useful 
 - **Website:** https://github.com/inspirehep/rest-api-doc
 - **API:** https://inspirehep.net
 - **robots.txt:** 11 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search physics papers
 
-`science.inspire_hep_physics_papers.search` · `GET /api/literature` · passed 3/3 live tests, ~225 ms
+`science.inspire_hep_physics_papers.search` · `GET /api/literature` · passed 3/3 live tests, ~2263 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

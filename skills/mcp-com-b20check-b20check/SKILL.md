@@ -2,7 +2,7 @@
 
 Verify B20 tokens on Base: issuer powers, imposter detection, signed EIP-712 verdicts.
 
-Hosted MCP server `https://b20check.com/mcp`, listed in the official MCP registry as `com.b20check/b20check`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://b20check.com/mcp`, listed in the official MCP registry as `com.b20check/b20check`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

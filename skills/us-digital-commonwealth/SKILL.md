@@ -6,13 +6,13 @@ Search photographs, maps, manuscripts, newspapers and other historical items fro
 - **Website:** https://www.digitalcommonwealth.org
 - **API:** https://www.digitalcommonwealth.org
 - **robots.txt:** 21 rules apply, crawl delay 5s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Massachusetts historical collections
 
-`education.us_digital_commonwea_archives.search` · `GET /search.json` · passed 3/3 live tests, ~336 ms
+`education.us_digital_commonwea_archives.search` · `GET /search.json` · passed 3/3 live tests, ~299 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

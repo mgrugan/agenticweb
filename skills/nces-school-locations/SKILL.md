@@ -6,13 +6,13 @@ Official US National Center for Education Statistics lists of public schools, pr
 - **Website:** https://nces.ed.gov/programs/edge/Geographic/SchoolLocations
 - **API:** https://services1.arcgis.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find US public schools by state, city or name
 
-`government.nces_school_location_schools.get` · `GET /Ua5sjt3LWTPigjyD/arcgis/rest/services/Public_School_Locations_Current/FeatureServer/0/query` · passed 3/3 live tests, ~120 ms
+`government.nces_school_location_schools.get` · `GET /Ua5sjt3LWTPigjyD/arcgis/rest/services/Public_School_Locations_Current/FeatureServer/0/query` · passed 3/3 live tests, ~57 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Find US private schools by state, city or name
 
-`government.nces_school_location_schools2.get` · `GET /Ua5sjt3LWTPigjyD/arcgis/rest/services/Private_School_Locations_Current/FeatureServer/0/query` · passed 3/3 live tests, ~75 ms
+`government.nces_school_location_schools2.get` · `GET /Ua5sjt3LWTPigjyD/arcgis/rest/services/Private_School_Locations_Current/FeatureServer/0/query` · passed 3/3 live tests, ~30 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -66,7 +66,7 @@ Example:
 
 ### Find US colleges and universities by state, city or name
 
-`government.nces_school_location_colleges.get` · `GET /Ua5sjt3LWTPigjyD/arcgis/rest/services/Postsecondary_School_Locations_Current/FeatureServer/0/query` · passed 3/3 live tests, ~79 ms
+`government.nces_school_location_colleges.get` · `GET /Ua5sjt3LWTPigjyD/arcgis/rest/services/Postsecondary_School_Locations_Current/FeatureServer/0/query` · passed 3/3 live tests, ~112 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

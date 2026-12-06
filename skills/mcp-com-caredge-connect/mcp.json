@@ -1,0 +1,913 @@
+{
+  "name": "com.caredge/connect",
+  "title": "CarEdge",
+  "description": "Find cars for sale near a US ZIP, get out-the-door prices, and contact dealers.",
+  "url": "https://mcp.caredge.com/mcp",
+  "tools": [
+    {
+      "name": "stores_list",
+      "title": "List dealerships near a ZIP with their price grade",
+      "description": "Use this when the shopper asks which dealerships are near them, where a dealer is, which store holds a car, which store is closest to them, for a store's address, phone or website, or how transparent a dealer is on price, e.g. `near: {\"zip\": \"74133\"}`. Each store carries `dti_grade` (A to F) and `dti_score` (0 to 100) from CarEdge's Dealer Transparency Index, which grades dealers on their fees, their add-ons and how closely the final price matches the listing, from real out-the-door quotes. A dealer that would not give a written out-the-door price is graded F for that reason. Both are null whe",
+      "inputSchema": {
+        "properties": {
+          "near": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/NearIn"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "make": {
+            "type": "string",
+            "description": "Only dealers with this make in stock."
+          }
+        },
+        "type": "object",
+        "$defs": {
+          "NearIn": {
+            "description": "Where the shopper is.",
+            "properties": {
+              "zip": {
+                "description": "The shopper's 5-digit US ZIP code.",
+                "maxLength": 5,
+                "minLength": 5,
+                "pattern": "^\\d{5}$",
+                "type": "string"
+              },
+              "radius_miles": {
+                "default": 50,
+                "description": "Miles the shopper will travel: 50 if left out, at most 250.",
+                "maximum": 250,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "offset": {
+                "type": "integer",
+                "description": "`next_offset` of the last answer."
+              }
+            },
+            "required": [
+              "zip"
+            ],
+            "title": "NearIn",
+            "type": "object"
+          }
+        },
+        "title": "stores_listArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.connect_stores_list.get"
+    },
+    {
+      "name": "inventory_search",
+      "title": "Search cars for sale near a ZIP",
+      "description": "Use this when the shopper wants to find or browse new or used cars for sale near them, at every dealership in CarEdge's marketplace listings: by make, model, year, price, body style, color, miles or stock number, e.g. `make: \"Toyota\", model: \"RAV4\", price_max: \"35000.00\"`. Do not use it for one car the shopper already picked (that is `vehicle_get`), for a price with tax and fees (that is `quote_out_the_door`), for what the shopper's own car is worth, or for general car advice. `hero_photo_url` is a link to the car's main photo that opens in any browser, so it works as a plain link where no car",
+      "inputSchema": {
+        "properties": {
+          "condition": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "used",
+                    "certified"
+                  ]
+                },
+                "maxItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "new, used or certified (certified pre-owned); several are allowed. Leave it out for new and used together. `used` includes certified."
+          },
+          "query": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A few words, e.g. 'red' or 'electric'."
+          },
+          "make": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Makes, exactly, e.g. ['Chevrolet', 'Ford']. Any one matches."
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Model names, e.g. ['Wrangler'] or ['F-150', 'Silverado 1500']. A name also finds the index's longer names for it ('Wrangler' finds 'Wrangler 4-Door')."
+          },
+          "year_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Oldest model year to show."
+          },
+          "year_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Newest model year to show."
+          },
+          "price_min": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dollars, e.g. '25000.00'."
+          },
+          "price_max": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dollars, e.g. '45000.00'."
+          },
+          "body_type": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Truck",
+                    "Van",
+                    "SUV",
+                    "Sedan",
+                    "Minivan",
+                    "Wagon",
+                    "Coupe",
+                    "Convertible",
+                    "Hatchback"
+                  ]
+                },
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Body styles. Truck means a pickup."
+          },
+          "rooftop_slug": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "One store, from `stores_list`."
+          },
+          "near": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/NearIn"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "price_asc",
+              "price_desc",
+              "newest",
+              "mileage_asc",
+              "year_desc",
+              "year_asc",
+              "mileage_desc",
+              "msrp_asc",
+              "msrp_desc",
+              "days_on_market_asc",
+              "days_on_market_desc"
+            ],
+            "default": "relevance",
+            "description": "relevance; price_asc or price_desc; msrp_asc or msrp_desc (sticker price on new cars, asking price on used); year_desc or year_asc (model year); mileage_asc or mileage_desc; newest (newest model year first, as year_desc); days_on_market_asc or days_on_market_desc (days listed for sale). A car with no mileage or no days figure sorts last."
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Cars per page, 1 to 20; a larger number is read as 20. Use `next_cursor` for more."
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "maxLength": 512,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "`next_cursor` from the last page."
+          },
+          "stock_no": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The dealer's stock number, exactly, e.g. 'DT14462'. Any case."
+          },
+          "trim": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Trim words, e.g. ['Big Horn'] or ['LT', 'RS']."
+          },
+          "body_subtype": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "maxItems": 5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A pickup's cab: Crew (crew cab, CrewMax, SuperCrew), Extended (extended, double, quad, King or SuperCab), Regular (regular or standard cab) or Extended Crew. A cargo van is `body_type` Van, not a cab."
+          },
+          "engine": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Engine words, e.g. ['V8'] or ['2.0L']."
+          },
+          "drivetrain": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "e.g. ['AWD', '4WD'], 'FWD', 'RWD'."
+          },
+          "transmission": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "e.g. ['automatic'], ['manual'], ['CVT']."
+          },
+          "fuel": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Gasoline",
+                    "Diesel",
+                    "Electric",
+                    "Hybrid"
+                  ]
+                },
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Fuel types. Gasoline covers every gas grade and flex fuel."
+          },
+          "powertrain": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Gas",
+                    "EV",
+                    "Hybrid",
+                    "PHEV"
+                  ]
+                },
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Gas (combustion only), EV (battery, extended-range or fuel-cell electric), Hybrid (full or mild) or PHEV (plug-in hybrid)."
+          },
+          "exterior_color": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "White",
+                    "Gray",
+                    "Black",
+                    "Blue",
+                    "Red",
+                    "Silver",
+                    "Green",
+                    "Beige",
+                    "Brown",
+                    "Orange",
+                    "Gold",
+                    "Yellow",
+                    "Purple",
+                    "Pink"
+                  ]
+                },
+                "maxItems": 5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Base paint colours."
+          },
+          "interior_color": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "White",
+                    "Gray",
+                    "Black",
+                    "Blue",
+                    "Red",
+                    "Silver",
+                    "Green",
+                    "Beige",
+                    "Brown",
+                    "Orange",
+                    "Gold",
+                    "Yellow",
+                    "Purple",
+                    "Pink"
+                  ]
+                },
+                "maxItems": 5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Base interior colours."
+          },
+          "miles_min": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Fewest miles. A car with no mileage on file never matches a bound."
+          },
+          "miles_max": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Most miles, e.g. 30000."
+          },
+          "one_owner": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "true keeps only cars the history report shows as one owner."
+          },
+          "clean_title": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "true keeps only cars the history report shows with a clean title."
+          },
+          "features": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "heated-seats",
+                    "cooled-seats",
+                    "carplay-android-auto",
+                    "leather-seats",
+                    "sunroof",
+                    "adaptive-cruise",
+                    "blind-spot",
+                    "remote-start",
+                    "third-row",
+                    "navigation",
+                    "camera",
+                    "lane-keep",
+                    "wireless-charging",
+                    "towing",
+                    "head-up-display",
+                    "premium-audio"
+                  ]
+                },
+                "maxItems": 16
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Features the car must have, all of them: heated-seats (Heated Seats), cooled-seats (Cooled / Ventilated Seats), carplay-android-auto (Apple CarPlay / Android Auto), leather-seats (Leather Seats), sunroof (Sunroof / Moonroof), adaptive-cruise (Adaptive Cruise Control), blind-spot (Blind Spot Monitor), remote-start (Remote Start), third-row (Third Row Seats), navigation (Navigation), camera (Backup / 360 Camera), lane-keep (Lane Keep Assist), wireless-charging (Wireless Charging), towing (Towing Package), head-up-display (Head-Up Display), premium-audio (Premium Audio)."
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A US state, as its two-letter code or its name, e.g. 'TX' or 'Texas'. Keeps only stores in that state. With `near`, a store must be in the state and within the radius."
+          },
+          "exclude_colors": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "White",
+                    "Gray",
+                    "Black",
+                    "Blue",
+                    "Red",
+                    "Silver",
+                    "Green",
+                    "Beige",
+                    "Brown",
+                    "Orange",
+                    "Gold",
+                    "Yellow",
+                    "Purple",
+                    "Pink"
+                  ]
+                },
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Base paint colours to leave out."
+          },
+          "bed_length": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Short Bed",
+                    "Regular Bed",
+                    "Long Bed"
+                  ]
+                },
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Pickup bed lengths."
+          },
+          "dti_grade": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "F"
+                  ]
+                },
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The selling store's Dealer Transparency Index grade, A (best) to F, from how openly it prices. Any one listed grade matches."
+          },
+          "stores": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Store slugs from `stores_list` or a car's `rooftop_slug`. Any one matches."
+          },
+          "in_transit": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "true keeps only cars on their way to the store; false only cars on the lot. Leave it out for both."
+          },
+          "days_on_market_min": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Fewest days the car has been listed for sale."
+          },
+          "days_on_market_max": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Most days the car has been listed for sale."
+          }
+        },
+        "type": "object",
+        "$defs": {
+          "Condition": {
+            "enum": [
+              "new",
+              "used",
+              "certified"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "NearIn": {
+            "description": "Where the shopper is.",
+            "properties": {
+              "zip": {
+                "description": "The shopper's 5-digit US ZIP code.",
+                "maxLength": 5,
+                "minLength": 5,
+                "pattern": "^\\d{5}$",
+                "type": "string"
+              },
+              "radius_miles": {
+                "default": 50,
+                "description": "Miles the shopper will travel: 50 if left out, at most 250.",
+                "maximum": 250,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "zip"
+            ],
+            "title": "NearIn",
+            "type": "object"
+          }
+        },
+        "title": "inventory_searchArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.connect_inventory_search.search"
+    },
+    {
+      "name": "inventory_facets",
+      "title": "Count cars for sale by make, model and price",
+      "description": "Use this when the shopper asks what the dealer has rather than for one car: which makes, models or trims are in stock, which colors, how many trucks, or the cheapest and dearest price, e.g. `body_type: \"pickup\"`. It counts every matching car, so answer from it instead of counting search results. Do not use it to show cars (that is `inventory_search`). It counts every car that matches, not one page: how many in all, and how many of each make, model, trim, body type, drivetrain, fuel and color, plus the lowest and highest year, listed price before fees, and miles. Use it for whole-lot questions ",
+      "inputSchema": {
+        "properties": {
+          "condition": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Condition"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "new, used or certified; leave out for new and used."
+          },
+          "query": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A few words, e.g. 'red' or 'electric'."
+          },
+          "make": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Exact make, e.g. 'Chevrolet'."
+          },
+          "model": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Model words, e.g. 'Wrangler'."
+          },
+          "body_type": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "e.g. 'suv', 'pickup'."
+          },
+          "rooftop_slug": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "One store, from `stores_list`."
+          },
+          "near": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/NearIn"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object",
+        "$defs": {
+          "Condition": {
+            "enum": [
+              "new",
+              "used",
+              "certified"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "NearIn": {
+            "description": "Where the shopper is.",
+            "properties": {
+              "zip": {
+                "description": "The shopper's 5-digit US ZIP code.",
+                "maxLength": 5,
+                "minLength": 5,
+                "pattern": "^\\d{5}$",
+                "type": "string"
+              },
+              "radius_miles": {
+                "default": 50,
+                "description": "Miles the shopper will travel: 50 if left out, at most 250.",
+                "maximum": 250,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "zip"
+            ],
+            "title": "NearIn",
+            "type": "object"
+          }
+        },
+        "title": "inventory_facetsArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.connect_inventory_facets.get"
+    }
+  ]
+}

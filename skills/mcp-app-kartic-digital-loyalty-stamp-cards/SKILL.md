@@ -2,7 +2,7 @@
 
 Digital loyalty stamp cards in Apple and Google Wallet for local businesses.
 
-Hosted MCP server `https://app.kartic.app/mcp`, listed in the official MCP registry as `app.kartic/digital-loyalty-stamp-cards`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://app.kartic.app/mcp`, listed in the official MCP registry as `app.kartic/digital-loyalty-stamp-cards`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

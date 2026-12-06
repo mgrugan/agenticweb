@@ -2,7 +2,7 @@
 
 Building the factory so you don't have to build the robots
 
-Hosted MCP server `https://agent.agenturo.app/mcp`, listed in the official MCP registry as `app.agenturo/agent`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agent.agenturo.app/mcp`, listed in the official MCP registry as `app.agenturo/agent`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

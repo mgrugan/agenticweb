@@ -6,13 +6,13 @@ Fairfax County real estate records: appraised land, building and total value by 
 - **Website:** https://www.fairfaxcounty.gov/maps/open-geospatial-data
 - **API:** https://www.fairfaxcounty.gov
 - **robots.txt:** 42 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Assessed values for a parcel
 
-`government.us_fairfax_county_as_property_tax.get` · `GET /mercator/rest/services/GIS/ParcelPlusAssessedValues/MapServer/0/query` · passed 3/3 live tests, ~5346 ms
+`government.us_fairfax_county_as_property_tax.get` · `GET /mercator/rest/services/GIS/ParcelPlusAssessedValues/MapServer/0/query` · passed 3/3 live tests, ~155 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Recorded sales for a parcel
 
-`government.us_fairfax_county_as_property_sales.get` · `GET /mercator/rest/services/GIS/ParcelPlusSales/MapServer/0/query` · passed 3/3 live tests, ~154 ms
+`government.us_fairfax_county_as_property_sales.get` · `GET /mercator/rest/services/GIS/ParcelPlusSales/MapServer/0/query` · passed 3/3 live tests, ~188 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Look up a scientific identifier prefix (such as taxonomy or doi) to get its ID p
 - **Website:** https://docs.identifiers.org/
 - **API:** https://registry.api.identifiers.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Namespace details for a prefix
 
-`science.ref_identifiers_identifiers.get` · `GET /restApi/namespaces/search/findByPrefix` · passed 3/3 live tests, ~136 ms
+`science.ref_identifiers_identifiers.get` · `GET /restApi/namespaces/search/findByPrefix` · passed 3/3 live tests, ~262 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

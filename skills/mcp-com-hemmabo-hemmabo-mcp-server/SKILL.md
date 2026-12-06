@@ -2,7 +2,7 @@
 
 6 runtime tools: 2 HemmaBo tools, 2 host onboarding tools, and 2 VRP verification tools. Not an OTA.
 
-Hosted MCP server `https://www.hemmabo.com/mcp`, listed in the official MCP registry as `com.hemmabo/hemmabo-mcp-server`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.hemmabo.com/mcp`, listed in the official MCP registry as `com.hemmabo/hemmabo-mcp-server`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

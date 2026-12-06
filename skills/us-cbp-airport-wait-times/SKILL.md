@@ -6,13 +6,13 @@ List the US international airports and terminals for which Customs and Border Pr
 - **Website:** https://awt.cbp.gov/
 - **API:** https://awt.cbp.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Airports and terminals covered
 
-`travel.us_cbp_airport_wait_airports.list` · `GET /api/airports` · passed 3/3 live tests, ~512 ms
+`travel.us_cbp_airport_wait_airports.list` · `GET /api/airports` · passed 3/3 live tests, ~114 ms
 
 Example:
 

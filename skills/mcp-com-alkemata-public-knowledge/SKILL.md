@@ -2,7 +2,7 @@
 
 Read Alkemata articles and maps; submit reviewed proposals; create map content with authorization.
 
-Hosted MCP server `https://alkemata.com/wp-json/mcp/alkemata-public`, listed in the official MCP registry as `com.alkemata/public-knowledge`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://alkemata.com/wp-json/mcp/alkemata-public`, listed in the official MCP registry as `com.alkemata/public-knowledge`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

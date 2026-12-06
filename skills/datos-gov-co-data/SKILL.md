@@ -6,13 +6,13 @@ Open data published by datos.gov.co: search its datasets and read their rows.
 - **Website:** https://www.datos.gov.co
 - **API:** https://www.datos.gov.co
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Casos positivos de COVID-19 en Colombia
 
-`government.datos_data_top2.get` · `GET /resource/gt2j-8ykr.json` · passed 3/3 live tests, ~693 ms
+`government.datos_data_top2.get` · `GET /resource/gt2j-8ykr.json` · passed 3/3 live tests, ~627 ms
 
 Información importante: En este momento respecto a la transmisión de SARS- CoV2, el país está en zona de seguridad de acuerdo con los umbrales que se construyeron para este análisis, pero todavía lleva muy poco tiempo allí para poder asegurar si está en una fase endémica o no. Debemos continuar observando por un período que supere mínimo 20 semanas. De mantenerse ahí, durante…
 
@@ -27,7 +27,7 @@ Example:
 
 ### CÓDIGO ÚNICO DE MEDICAMENTOS VIGENTES
 
-`government.datos_data_top4.get` · `GET /resource/i7cb-raxc.json` · passed 3/3 live tests, ~697 ms
+`government.datos_data_top4.get` · `GET /resource/i7cb-raxc.json` · passed 3/3 live tests, ~585 ms
 
 INFORMACIÓN DE LOS CÓDIGOS ÚNICOS DE MEDICAMENTOS PARA LOS REGISTROS SANITARIOS VIGENTES.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Search the datasets published on datos.gov.co
 
-`government.datos_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~225 ms
+`government.datos_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~106 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -66,8 +66,6 @@ Example:
 ## Site map
 
 Crawled 1 page(s) on https://www.datos.gov.co.
-Forms found: 2 (2 search).
-OpenSearch: https://www.datos.gov.co/opensearch.xml
 
 ## Not used
 

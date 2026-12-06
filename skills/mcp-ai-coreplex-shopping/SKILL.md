@@ -2,7 +2,7 @@
 
 Search, compare prices and find official stores across brands that sell on Shopify.
 
-Hosted MCP server `https://coreplex.ai/api/apps/6a9567482e969b1ab43e0c49/functions/coreplexMcp`, listed in the official MCP registry as `ai.coreplex/shopping`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://coreplex.ai/api/apps/6a9567482e969b1ab43e0c49/functions/coreplexMcp`, listed in the official MCP registry as `ai.coreplex/shopping`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

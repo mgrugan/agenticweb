@@ -2,7 +2,7 @@
 
 Prix de gros de la fripe, correspondances de tailles et calcul de marge Vinted, par Bee Wholesale.
 
-Hosted MCP server `https://eckiwsdwbueqrlsymjqh.supabase.co/functions/v1/outils-revendeur`, listed in the official MCP registry as `com.bee-wholesale/outils-revendeur`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://eckiwsdwbueqrlsymjqh.supabase.co/functions/v1/outils-revendeur`, listed in the official MCP registry as `com.bee-wholesale/outils-revendeur`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

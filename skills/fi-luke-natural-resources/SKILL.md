@@ -6,13 +6,13 @@ Browse and search Finland's official agriculture, forestry and fishery statistic
 - **Website:** https://statdb.luke.fi/PxWeb/pxweb/en/LUKE/
 - **API:** https://statdb.luke.fi
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List subject areas
 
-`data.fi_luke_natural_reso_pxweb.get` · `GET /PxWeb/api/v1/en/LUKE/` · passed 3/3 live tests, ~147 ms
+`data.fi_luke_natural_reso_pxweb.get` · `GET /PxWeb/api/v1/en/LUKE/` · passed 3/3 live tests, ~555 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Search tables by word
 
-`data.fi_luke_natural_reso_pxweb.search` · `GET /PxWeb/api/v1/en/LUKE` · passed 3/3 live tests, ~133 ms
+`data.fi_luke_natural_reso_pxweb.search` · `GET /PxWeb/api/v1/en/LUKE` · passed 3/3 live tests, ~180 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

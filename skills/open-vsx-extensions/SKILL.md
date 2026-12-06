@@ -6,13 +6,13 @@ Research code editor extensions (for VS Code compatible editors): search by keyw
 - **Website:** https://open-vsx.org/swagger-ui/index.html
 - **API:** https://open-vsx.org
 - **robots.txt:** 1 rules apply, crawl delay 2s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search extensions with download counts and ratings
 
-`developer.open_vsx_extensions_extensions.search` · `GET /api/-/search` · passed 3/3 live tests, ~180 ms
+`developer.open_vsx_extensions_extensions.search` · `GET /api/-/search` · passed 3/3 live tests, ~320 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### One extension: downloads, rating, version, description
 
-`developer.open_vsx_extensions_extensions.get` · `GET /api/{namespace}/{extension}` · passed 3/3 live tests, ~179 ms
+`developer.open_vsx_extensions_extensions.get` · `GET /api/{namespace}/{extension}` · passed 3/3 live tests, ~251 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

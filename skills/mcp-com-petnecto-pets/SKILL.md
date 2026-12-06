@@ -2,7 +2,7 @@
 
 Paw to paw. Shelter pets, one question away: adoptable pets near you, and how to reach the rescue.
 
-Hosted MCP server `https://petnecto.com/mcp`, listed in the official MCP registry as `com.petnecto/pets`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://petnecto.com/mcp`, listed in the official MCP registry as `com.petnecto/pets`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Test fax numbers for AI agents. Send a test fax or scan-to-email, then read what Faxbeep received.
 
-Hosted MCP server `https://faxbeep.com/mcp`, listed in the official MCP registry as `com.faxbeep/faxbeep`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://faxbeep.com/mcp`, listed in the official MCP registry as `com.faxbeep/faxbeep`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

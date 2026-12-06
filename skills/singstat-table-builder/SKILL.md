@@ -6,13 +6,13 @@ Official Singapore statistics: GDP, prices and other tables from the SingStat Ta
 - **Website:** https://tablebuilder.singstat.gov.sg/view-api/for-developers
 - **API:** https://tablebuilder.singstat.gov.sg
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Values of a statistics table
 
-`finance.singstat_table_build_data.get` · `GET /api/table/tabledata/{table}` · passed 3/3 live tests, ~353 ms
+`finance.singstat_table_build_data.get` · `GET /api/table/tabledata/{table}` · passed 3/3 live tests, ~466 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

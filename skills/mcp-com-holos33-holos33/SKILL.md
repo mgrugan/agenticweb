@@ -2,7 +2,7 @@
 
 Read-only facts on Holos33, an EU privacy-first wellbeing platform: modules, Early Access, privacy.
 
-Hosted MCP server `https://mcp.holos33.com/mcp`, listed in the official MCP registry as `com.holos33/holos33`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.holos33.com/mcp`, listed in the official MCP registry as `com.holos33/holos33`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

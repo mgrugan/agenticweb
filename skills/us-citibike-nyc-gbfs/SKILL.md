@@ -6,13 +6,13 @@ Get the Citi Bike feed list, system details and service regions for New York Cit
 - **Website:** https://citibikenyc.com/system-data
 - **API:** https://gbfs.citibikenyc.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List of available feeds
 
-`travel.us_citibike_nyc_gbfs_gbfs.get` · `GET /gbfs/gbfs.json` · passed 3/3 live tests, ~22 ms
+`travel.us_citibike_nyc_gbfs_gbfs.get` · `GET /gbfs/gbfs.json` · passed 3/3 live tests, ~15 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### System details
 
-`travel.us_citibike_nyc_gbfs_gbfs2.get` · `GET /gbfs/en/system_information.json` · passed 3/3 live tests, ~117 ms
+`travel.us_citibike_nyc_gbfs_gbfs2.get` · `GET /gbfs/en/system_information.json` · passed 3/3 live tests, ~55 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Service regions
 
-`travel.us_citibike_nyc_gbfs_gbfs3.get` · `GET /gbfs/en/system_regions.json` · passed 3/3 live tests, ~110 ms
+`travel.us_citibike_nyc_gbfs_gbfs3.get` · `GET /gbfs/en/system_regions.json` · passed 3/3 live tests, ~46 ms
 
 Example:
 

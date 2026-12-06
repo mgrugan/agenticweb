@@ -6,13 +6,13 @@ Find Japanese laws and regulations by title or by words in the text.
 - **Website:** https://laws.e-gov.go.jp/api/2/swagger-ui
 - **API:** https://laws.e-gov.go.jp
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find laws by title
 
-`government.jp_egov_laws_law.list` · `GET /api/2/laws` · passed 3/3 live tests, ~889 ms
+`government.jp_egov_laws_law.list` · `GET /api/2/laws` · passed 3/3 live tests, ~1239 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Find laws containing a keyword
 
-`government.jp_egov_laws_law.search` · `GET /api/2/keyword` · passed 3/3 live tests, ~1403 ms
+`government.jp_egov_laws_law.search` · `GET /api/2/keyword` · passed 3/3 live tests, ~1768 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

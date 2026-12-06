@@ -6,13 +6,13 @@ Brazilian federal company register: full record for a CNPJ including legal natur
 - **Website:** https://www.cnpj.ws/docs/api-publica/consultando-cnpj
 - **API:** https://publica.cnpj.ws
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a Brazilian company by CNPJ
 
-`business.cnpj_ws_publica_companies.get` · `GET /cnpj/{cnpj}` · passed 3/3 live tests, ~74 ms
+`business.cnpj_ws_publica_companies.get` · `GET /cnpj/{cnpj}` · passed 3/3 live tests, ~73 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Live rental prices and real availability for 70+ GPUs (H100, B200, RTX 5090) across 50+ clouds.
 
-Hosted MCP server `https://unitedcompute.ai/mcp?src=registry`, listed in the official MCP registry as `ai.unitedcompute/gpu-prices`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://unitedcompute.ai/mcp?src=registry`, listed in the official MCP registry as `ai.unitedcompute/gpu-prices`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

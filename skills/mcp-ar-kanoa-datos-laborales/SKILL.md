@@ -2,7 +2,7 @@
 
 Convenios colectivos, escalas salariales y vencimientos de Argentina. Sólo lectura, sin cuenta.
 
-Hosted MCP server `https://kanoa.ar/mcp`, listed in the official MCP registry as `ar.kanoa/datos-laborales`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://kanoa.ar/mcp`, listed in the official MCP registry as `ar.kanoa/datos-laborales`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

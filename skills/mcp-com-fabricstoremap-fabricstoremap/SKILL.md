@@ -2,7 +2,7 @@
 
 Find fabric stores by location, with top-rated independent shops ranked from Google ratings.
 
-Hosted MCP server `https://fabricstoremap.com/mcp`, listed in the official MCP registry as `com.fabricstoremap/fabricstoremap`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://fabricstoremap.com/mcp`, listed in the official MCP registry as `com.fabricstoremap/fabricstoremap`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

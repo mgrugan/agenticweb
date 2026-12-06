@@ -2,7 +2,7 @@
 
 Corporate gift ideas by budget and recipient, USPS holiday ship-by dates and a gift budget tool.
 
-Hosted MCP server `https://corporategiftpicks.com/mcp`, listed in the official MCP registry as `com.corporategiftpicks/gift-picks`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://corporategiftpicks.com/mcp`, listed in the official MCP registry as `com.corporategiftpicks/gift-picks`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

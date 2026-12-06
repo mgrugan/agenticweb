@@ -2,7 +2,7 @@
 
 Of 13 model launches from 23 Sept 2026 to 3 Oct 2026, 9 opened an API on day one, 7 of them.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-ai-model-launch-strategy`, listed in the official MCP registry as `com.modevc/chart-ai-model-launch-strategy`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-ai-model-launch-strategy`, listed in the official MCP registry as `com.modevc/chart-ai-model-launch-strategy`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

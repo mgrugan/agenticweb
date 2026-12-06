@@ -2,7 +2,7 @@
 
 Anthropic's SDK went from 34% to 97% of the OpenAI SDK's weekly npm downloads in 46 weeks. It.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-anthropic-sdk-vs-openai-sdk-npm-downloads`, listed in the official MCP registry as `com.modevc/chart-anthropic-sdk-vs-openai-sdk-npm-downloads`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-anthropic-sdk-vs-openai-sdk-npm-downloads`, listed in the official MCP registry as `com.modevc/chart-anthropic-sdk-vs-openai-sdk-npm-downloads`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

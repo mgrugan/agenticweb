@@ -2,7 +2,7 @@
 
 The top 10% of pre-seed AI startups command 3.4x higher valuations ($28.0M vs $8.2M) than.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-pre-seed-valuation-dispersion`, listed in the official MCP registry as `com.modevc/chart-pre-seed-valuation-dispersion`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-pre-seed-valuation-dispersion`, listed in the official MCP registry as `com.modevc/chart-pre-seed-valuation-dispersion`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 SF salon prices, add-ons and source-backed comparisons. No live slots or in-tool booking.
 
-Hosted MCP server `https://agentsalonsf.com/mcp`, listed in the official MCP registry as `com.agentsalonsf/salon-decisions`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agentsalonsf.com/mcp`, listed in the official MCP registry as `com.agentsalonsf/salon-decisions`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

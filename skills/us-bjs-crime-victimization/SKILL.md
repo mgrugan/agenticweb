@@ -6,13 +6,13 @@ Read person-level records from the Bureau of Justice Statistics' National Crime 
 - **Website:** https://bjs.ojp.gov/national-crime-victimization-survey-ncvs-api
 - **API:** https://api.ojp.gov
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Personal victimization records
 
-`data.us_bjs_crime_victimi_crime.get` · `GET /bjsdataset/v1/gcuy-rt5g.json` · passed 3/3 live tests, ~402 ms
+`data.us_bjs_crime_victimi_crime.get` · `GET /bjsdataset/v1/gcuy-rt5g.json` · passed 3/3 live tests, ~612 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Today's hourly weather observations at Irish weather stations: temperature, wind
 - **Website:** https://data.gov.ie/organization/meteireann
 - **API:** https://prodapi.metweb.ie
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Today's hourly observations at a station
 
-`weather.ie_met_eireann_weather.get` · `GET /observations/{station}/today` · passed 3/3 live tests, ~129 ms
+`weather.ie_met_eireann_weather.get` · `GET /observations/{station}/today` · passed 3/3 live tests, ~103 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

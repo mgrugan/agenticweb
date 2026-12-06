@@ -2,7 +2,7 @@
 
 Printed greeting cards: find designs with your message inside, then order on our site.
 
-Hosted MCP server `https://www.pandagreetings.com/mcp/designs`, listed in the official MCP registry as `com.pandagreetings/cards`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.pandagreetings.com/mcp/designs`, listed in the official MCP registry as `com.pandagreetings/cards`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Find the image of the Sun taken closest to any date and time by NASA and ESA sol
 - **Website:** https://api.helioviewer.org/docs/v2/
 - **API:** https://api.helioviewer.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find the Sun image closest to a date and time
 
-`science.helioviewer_sun.get` · `GET /v2/getClosestImage/` · passed 3/3 live tests, ~68 ms
+`science.helioviewer_sun.get` · `GET /v2/getClosestImage/` · passed 3/3 live tests, ~101 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Explore a cosmetic simulation on your own photo. Not medical advice. Provider directory opening soon
 
-Hosted MCP server `https://cosmeticpreview-app.eliteaiempire.com/mcp`, listed in the official MCP registry as `com.eliteaiempire/cosmeticpreview-app`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://cosmeticpreview-app.eliteaiempire.com/mcp`, listed in the official MCP registry as `com.eliteaiempire/cosmeticpreview-app`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

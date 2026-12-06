@@ -2,7 +2,7 @@
 
 German company address shop: search industries, count target groups, get prices. Aggregated data.
 
-Hosted MCP server `https://www.dieanalysten.com/mcp`, listed in the official MCP registry as `com.dieanalysten/adressshop`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.dieanalysten.com/mcp`, listed in the official MCP registry as `com.dieanalysten/adressshop`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

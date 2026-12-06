@@ -6,13 +6,13 @@ Get a single headline number for an open-source project in one call: GitHub star
 - **Website:** https://shields.io/badges
 - **API:** https://img.shields.io
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Weekly downloads of a JavaScript package
 
-`developer.shields_badge_metric_metrics.get` · `GET /npm/dw/{package}.json` · passed 3/3 live tests, ~50 ms
+`developer.shields_badge_metric_metrics.get` · `GET /npm/dw/{package}.json` · passed 3/3 live tests, ~69 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Monthly downloads of a Python package
 
-`developer.shields_badge_metric_metrics2.get` · `GET /pypi/dm/{package}.json` · passed 3/3 live tests, ~52 ms
+`developer.shields_badge_metric_metrics2.get` · `GET /pypi/dm/{package}.json` · passed 3/3 live tests, ~194 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Number of GitHub stars of a project
 
-`developer.shields_badge_metric_metrics3.get` · `GET /github/stars/{owner}/{repo}.json` · passed 3/3 live tests, ~48 ms
+`developer.shields_badge_metric_metrics3.get` · `GET /github/stars/{owner}/{repo}.json` · passed 3/3 live tests, ~134 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Example:
 
 ### Total pulls of a Docker image
 
-`developer.shields_badge_metric_metrics4.get` · `GET /docker/pulls/{namespace}/{image}.json` · passed 3/3 live tests, ~54 ms
+`developer.shields_badge_metric_metrics4.get` · `GET /docker/pulls/{namespace}/{image}.json` · passed 3/3 live tests, ~62 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

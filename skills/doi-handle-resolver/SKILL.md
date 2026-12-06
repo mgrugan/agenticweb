@@ -6,13 +6,13 @@ Check that a DOI exists, see the web address it points to, and find which regist
 - **Website:** https://www.doi.org/the-identifier/resources/factsheets/doi-resolution-documentation
 - **API:** https://doi.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Resolve a DOI to its target URL
 
-`data.doi_handle_resolver_doi.get` · `GET /api/handles/{prefix}/{suffix}` · passed 3/3 live tests, ~59 ms
+`data.doi_handle_resolver_doi.get` · `GET /api/handles/{prefix}/{suffix}` · passed 3/3 live tests, ~90 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Find which agency registered a DOI
 
-`data.doi_handle_resolver_doi2.get` · `GET /doiRA/{prefix}/{suffix}` · passed 3/3 live tests, ~49 ms
+`data.doi_handle_resolver_doi2.get` · `GET /doiRA/{prefix}/{suffix}` · passed 3/3 live tests, ~47 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

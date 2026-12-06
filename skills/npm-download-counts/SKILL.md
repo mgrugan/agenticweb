@@ -6,13 +6,13 @@ See how many times a JavaScript package was downloaded last day, week or month, 
 - **Website:** https://github.com/npm/registry/blob/main/docs/download-counts.md
 - **API:** https://api.npmjs.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Last week's downloads of a package split by version
 
-`developer.npm_download_counts_downloads.get` · `GET /versions/{package}/last-week` · passed 3/3 live tests, ~68 ms
+`developer.npm_download_counts_downloads.get` · `GET /versions/{package}/last-week` · passed 3/3 live tests, ~71 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Total downloads of a package over a period
 
-`developer.npm_download_counts_downloads2.get` · `GET /downloads/point/{period}/{package}` · passed 3/3 live tests, ~60 ms
+`developer.npm_download_counts_downloads2.get` · `GET /downloads/point/{period}/{package}` · passed 3/3 live tests, ~42 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Downloads of a package day by day
 
-`developer.npm_download_counts_downloads3.get` · `GET /downloads/range/{period}/{package}` · passed 3/3 live tests, ~43 ms
+`developer.npm_download_counts_downloads3.get` · `GET /downloads/range/{period}/{package}` · passed 3/3 live tests, ~37 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

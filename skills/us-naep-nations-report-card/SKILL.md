@@ -6,13 +6,13 @@ Get official US National Assessment of Educational Progress results: average sco
 - **Website:** https://www.nationsreportcard.gov/api_documentation.aspx
 - **API:** https://www.nationsreportcard.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Average NAEP scores for a subject, grade, year and jurisdiction
 
-`education.us_naep_nations_repo_test_results.get` · `GET /Dataservice/GetAdhocData.aspx` · passed 3/3 live tests, ~137 ms
+`education.us_naep_nations_repo_test_results.get` · `GET /Dataservice/GetAdhocData.aspx` · passed 3/3 live tests, ~154 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

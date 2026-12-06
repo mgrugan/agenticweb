@@ -1,0 +1,98 @@
+{
+  "name": "com.ozonwbhelper/hs-code",
+  "title": "Ozon WB Helper - HS Code",
+  "description": "Read-only HS/CN10 customs codes: exact search, official names, hierarchy, CN10/INT6 relations.",
+  "url": "https://ozonwbhelper.com/mcp/hs-code",
+  "tools": [
+    {
+      "name": "get_hs_code_dataset_info",
+      "title": "HS Code 数据版本 / Dataset information",
+      "description": "Get active INT and CN dataset versions, official sources, effective dates, chapter metadata, supported scopes and result limits.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.hs_code_get_hs_code_dataset_info.get"
+    },
+    {
+      "name": "search_hs_code",
+      "title": "搜索 HS Code / Search HS codes",
+      "description": "Search active HS records by exact digits, code prefix, or official Chinese/English commodity name. Numeric queries prioritize exact then prefix matches; longer, more specific codes rank first within the same match class.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Digits or an official Chinese/English commodity name; arbitrary product descriptions may return no match."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "all",
+              "int",
+              "cn"
+            ],
+            "default": "all",
+            "description": "all=both datasets; int=international HS2022; cn=China 2026 records."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50,
+            "description": "Maximum records to return. The total field reports all matches."
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "search.hs_code_search_hs_code.search"
+    },
+    {
+      "name": "list_hs_code_children",
+      "title": "浏览 HS Code 层级 / List child codes",
+      "description": "List direct children for an INT or CN node. Omit parentCode for top-level two-digit chapters. Use detail/search when a parent code is unknown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "INT",
+              "CN"
+            ],
+            "description": "INT=international HS2022; CN=China dataset."
+          },
+          "parentCode": {
+            "type": "string",
+            "pattern": "^\\d{2,10}$",
+            "description": "Existing 2–10 digit parent code; omit for top-level chapters."
+          }
+        },
+        "required": [
+          "region"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "region": "INT"
+      },
+      "key": "search.hs_code_list_hs_code_children.get"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 AI receptionist that answers missed calls for local businesses: facts, pricing, loss estimate.
 
-Hosted MCP server `https://0miss.ai/mcp`, listed in the official MCP registry as `ai.0miss/receptionist`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://0miss.ai/mcp`, listed in the official MCP registry as `ai.0miss/receptionist`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

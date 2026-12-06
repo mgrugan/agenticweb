@@ -2,7 +2,7 @@
 
 Share and compare AI agent setups with operators you trust, with consent on every exchange.
 
-Hosted MCP server `https://operatorcommons.ai/api/mcp/messages`, listed in the official MCP registry as `ai.operatorcommons/operator-commons`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://operatorcommons.ai/api/mcp/messages`, listed in the official MCP registry as `ai.operatorcommons/operator-commons`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Custom printing from 4OVER4: business cards, flyers, banners, live prices, order on 4over4.com.
 
-Hosted MCP server `https://www.4over4.com/appsapi/mcp`, listed in the official MCP registry as `com.4over4/custom-printing`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.4over4.com/appsapi/mcp`, listed in the official MCP registry as `com.4over4/custom-printing`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

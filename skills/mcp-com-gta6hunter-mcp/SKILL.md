@@ -2,7 +2,7 @@
 
 Read-only GTA 6 data: news from 22 outlets, guides, Leonida map places, release facts, streamers.
 
-Hosted MCP server `https://gta6hunter.com/mcp`, listed in the official MCP registry as `com.gta6hunter/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://gta6hunter.com/mcp`, listed in the official MCP registry as `com.gta6hunter/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

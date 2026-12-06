@@ -6,13 +6,13 @@ Key figures for every Swedish municipality and region, including local tax rates
 - **Website:** https://www.kolada.se/
 - **API:** https://api.kolada.se
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find key figures by title
 
-`government.sweden_kolada_munici_kpis.get` · `GET /v3/kpi` · passed 3/3 live tests, ~166 ms
+`government.sweden_kolada_munici_kpis.get` · `GET /v3/kpi` · passed 3/3 live tests, ~684 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Yearly values of a key figure for a municipality
 
-`government.sweden_kolada_munici_kpis2.get` · `GET /v3/data/kpi/{kpi}/municipality/{municipality}` · passed 3/3 live tests, ~156 ms
+`government.sweden_kolada_munici_kpis2.get` · `GET /v3/data/kpi/{kpi}/municipality/{municipality}` · passed 3/3 live tests, ~543 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

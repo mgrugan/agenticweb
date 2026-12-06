@@ -6,13 +6,13 @@ Official US bank data from the FDIC: find any insured bank, see its balance shee
 - **Website:** https://api.fdic.gov/banks/docs/
 - **API:** https://api.fdic.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find FDIC-insured banks by name
 
-`finance.fdic_bankfind_banks.search` · `GET /banks/institutions` · passed 3/3 live tests, ~161 ms
+`finance.fdic_bankfind_banks.search` · `GET /banks/institutions` · passed 3/3 live tests, ~254 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### Get one bank by its FDIC certificate number
 
-`finance.fdic_bankfind_banks.list` · `GET /banks/institutions` · passed 3/3 live tests, ~78 ms
+`finance.fdic_bankfind_banks.list` · `GET /banks/institutions` · passed 3/3 live tests, ~141 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Example:
 
 ### Most recent US bank failures
 
-`finance.fdic_bankfind_banks2.list` · `GET /banks/failures` · passed 3/3 live tests, ~90 ms
+`finance.fdic_bankfind_banks2.list` · `GET /banks/failures` · passed 3/3 live tests, ~142 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Example:
 
 ### Quarterly financials (assets, deposits, net income) for a bank
 
-`finance.fdic_bankfind_banks3.list` · `GET /banks/financials` · passed 3/3 live tests, ~88 ms
+`finance.fdic_bankfind_banks3.list` · `GET /banks/financials` · passed 3/3 live tests, ~159 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -108,7 +108,7 @@ Example:
 
 ### Structure changes for a bank: mergers, name changes, branch openings and clos…
 
-`finance.fdic_bankfind_banks.get` · `GET /banks/history` · passed 3/3 live tests, ~86 ms
+`finance.fdic_bankfind_banks.get` · `GET /banks/history` · passed 3/3 live tests, ~96 ms
 
 Structure changes for a bank: mergers, name changes, branch openings and closings
 

@@ -2,7 +2,7 @@
 
 Look up AI agents, MCP servers and x402 APIs: whether they answer, how they ask to be paid.
 
-Hosted MCP server `https://api.addrbook.com/v1/mcp`, listed in the official MCP registry as `com.addrbook/directory`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.addrbook.com/v1/mcp`, listed in the official MCP registry as `com.addrbook/directory`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

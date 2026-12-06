@@ -2,7 +2,7 @@
 
 SEC filings, XBRL earnings, Form 4 insiders for ~2,800 US SEC filers. x402 pay-per-call, no signup.
 
-Hosted MCP server `https://api.agentfilings.com/mcp`, listed in the official MCP registry as `com.agentfilings/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.agentfilings.com/mcp`, listed in the official MCP registry as `com.agentfilings/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

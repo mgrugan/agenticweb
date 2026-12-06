@@ -2,7 +2,7 @@
 
 FX macro context: CPI, NFP, PCE, ISM PMIs, Fed, ECB, BoE, BoJ, historical analogs, FX reactions.
 
-Hosted MCP server `https://fx.coco-pier.com/mcp`, listed in the official MCP registry as `com.coco-pier/fx-context`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://fx.coco-pier.com/mcp`, listed in the official MCP registry as `com.coco-pier/fx-context`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

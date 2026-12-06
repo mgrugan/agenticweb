@@ -2,7 +2,7 @@
 
 Find and redact leaked secrets, wallet keys and PII before an AI agent sends text.
 
-Hosted MCP server `https://api.youraitools.co/leakguard/mcp`, listed in the official MCP registry as `co.youraitools/leakguard`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.youraitools.co/leakguard/mcp`, listed in the official MCP registry as `co.youraitools/leakguard`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

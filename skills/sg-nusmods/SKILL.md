@@ -6,13 +6,13 @@ Get the details of any National University of Singapore module: description, cre
 - **Website:** https://api.nusmods.com/v2/
 - **API:** https://api.nusmods.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one module for an academic year
 
-`education.sg_nusmods_courses.get` · `GET /v2/{acadYear}/modules/{moduleFile}` · passed 3/3 live tests, ~243 ms
+`education.sg_nusmods_courses.get` · `GET /v2/{acadYear}/modules/{moduleFile}` · passed 3/3 live tests, ~301 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

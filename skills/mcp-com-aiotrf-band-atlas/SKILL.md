@@ -2,7 +2,7 @@
 
 Will a cellular module or IoT device work in a country? Band verdicts with sources.
 
-Hosted MCP server `https://www.aiotrf.com/ai/band-atlas/mcp`, listed in the official MCP registry as `com.aiotrf/band-atlas`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.aiotrf.com/ai/band-atlas/mcp`, listed in the official MCP registry as `com.aiotrf/band-atlas`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

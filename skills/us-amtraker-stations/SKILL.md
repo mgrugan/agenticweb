@@ -6,13 +6,13 @@ Look up an Amtrak station and the trains currently scheduled through it, from Am
 - **Website:** https://github.com/piemadd/amtrak
 - **API:** https://api-v3.amtraker.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Station facts and trains serving it now
 
-`travel.us_amtraker_stations_rail.get` · `GET /v3/stations/{stationCode}` · passed 3/3 live tests, ~396 ms
+`travel.us_amtraker_stations_rail.get` · `GET /v3/stations/{stationCode}` · passed 3/3 live tests, ~38 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

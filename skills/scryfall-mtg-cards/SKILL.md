@@ -6,7 +6,7 @@ Magic: The Gathering card search: card text, type, set, artwork and current mark
 - **Website:** https://scryfall.com/docs/api
 - **API:** https://api.scryfall.com
 - **robots.txt:** 9 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 

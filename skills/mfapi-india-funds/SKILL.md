@@ -6,13 +6,13 @@ Net asset values (NAV) of Indian mutual fund schemes, latest and historical, wit
 - **Website:** https://www.mfapi.in/
 - **API:** https://api.mfapi.in
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search mutual fund schemes by name
 
-`finance.mfapi_india_funds_funds.search` · `GET /mf/search` · passed 3/3 live tests, ~258 ms
+`finance.mfapi_india_funds_funds.search` · `GET /mf/search` · passed 3/3 live tests, ~302 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Latest NAV of a scheme
 
-`finance.mfapi_india_funds_funds.get` · `GET /mf/{code}/latest` · passed 3/3 live tests, ~253 ms
+`finance.mfapi_india_funds_funds.get` · `GET /mf/{code}/latest` · passed 3/3 live tests, ~332 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Full NAV history of a scheme
 
-`finance.mfapi_india_funds_funds2.get` · `GET /mf/{code}` · passed 3/3 live tests, ~507 ms
+`finance.mfapi_india_funds_funds2.get` · `GET /mf/{code}` · passed 3/3 live tests, ~457 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

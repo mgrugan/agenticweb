@@ -6,13 +6,13 @@ Open data on University of Maryland courses: search the catalogue by department 
 - **Website:** https://beta.umd.io
 - **API:** https://api.umd.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List University of Maryland courses, optionally for one department
 
-`education.us_umd_courses.list` · `GET /v1/courses` · passed 3/3 live tests, ~500 ms
+`education.us_umd_courses.list` · `GET /v1/courses` · passed 3/3 live tests, ~661 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Get one University of Maryland course
 
-`education.us_umd_courses.get` · `GET /v1/courses/{courseId}` · passed 3/3 live tests, ~301 ms
+`education.us_umd_courses.get` · `GET /v1/courses/{courseId}` · passed 3/3 live tests, ~398 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

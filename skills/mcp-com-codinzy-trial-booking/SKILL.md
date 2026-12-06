@@ -2,7 +2,7 @@
 
 Find free times and book a free trial of Codinzy's live online AI and coding classes for kids 5-17.
 
-Hosted MCP server `https://codinzy.com/mcp`, listed in the official MCP registry as `com.codinzy/trial-booking`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://codinzy.com/mcp`, listed in the official MCP registry as `com.codinzy/trial-booking`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Find free public-domain audiobooks read by volunteers, by title or author, with 
 - **Website:** https://librivox.org/api/info
 - **API:** https://librivox.org
 - **robots.txt:** 5 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search audiobooks by title or author
 
-`media.us_librivox_audiobooks.list` · `GET /api/feed/audiobooks` · passed 3/3 live tests, ~168 ms
+`media.us_librivox_audiobooks.list` · `GET /api/feed/audiobooks` · passed 3/3 live tests, ~116 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

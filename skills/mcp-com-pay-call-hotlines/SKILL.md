@@ -2,7 +2,7 @@
 
 Official hotline numbers and hours with sources, tested phone-menu routes to a person, hold times.
 
-Hosted MCP server `https://pay-call.com/mcp`, listed in the official MCP registry as `com.pay-call/hotlines`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://pay-call.com/mcp`, listed in the official MCP registry as `com.pay-call/hotlines`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

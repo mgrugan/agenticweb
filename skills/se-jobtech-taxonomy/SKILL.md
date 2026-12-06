@@ -6,13 +6,13 @@ Sweden's public labour-market taxonomy of occupations, skills and industries, us
 - **Website:** https://jobtechdev.se/en/components/jobtech-taxonomy
 - **API:** https://taxonomy.api.jobtechdev.se
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List concept types
 
-`business.se_jobtech_taxonomy_skills.list` · `GET /v1/taxonomy/main/concept/types` · passed 3/3 live tests, ~126 ms
+`business.se_jobtech_taxonomy_skills.list` · `GET /v1/taxonomy/main/concept/types` · passed 3/3 live tests, ~231 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List concepts of a type (occupations, skills, etc.)
 
-`business.se_jobtech_taxonomy_skills2.list` · `GET /v1/taxonomy/main/concepts` · passed 3/3 live tests, ~126 ms
+`business.se_jobtech_taxonomy_skills2.list` · `GET /v1/taxonomy/main/concepts` · passed 3/3 live tests, ~234 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

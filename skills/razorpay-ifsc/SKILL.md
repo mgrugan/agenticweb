@@ -6,13 +6,13 @@ Look up any Indian bank branch from its IFSC code: bank, branch, address and whi
 - **Website:** https://ifsc.razorpay.com/
 - **API:** https://ifsc.razorpay.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up an Indian bank branch by IFSC code
 
-`finance.razorpay_ifsc_bank_codes.get` · `GET /{ifsc}` · passed 3/3 live tests, ~233 ms
+`finance.razorpay_ifsc_bank_codes.get` · `GET /{ifsc}` · passed 3/3 live tests, ~306 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

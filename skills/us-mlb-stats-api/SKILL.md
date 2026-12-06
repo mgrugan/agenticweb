@@ -6,13 +6,13 @@ Get Major League Baseball teams and league standings for a season.
 - **Website:** https://statsapi.mlb.com/
 - **API:** https://statsapi.mlb.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### MLB teams
 
-`media.us_mlb_stats_api_baseball.list` · `GET /api/v1/teams` · passed 3/3 live tests, ~416 ms
+`media.us_mlb_stats_api_baseball.list` · `GET /api/v1/teams` · passed 3/3 live tests, ~33 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### League standings for a season
 
-`media.us_mlb_stats_api_baseball2.list` · `GET /api/v1/standings` · passed 3/3 live tests, ~35 ms
+`media.us_mlb_stats_api_baseball2.list` · `GET /api/v1/standings` · passed 3/3 live tests, ~51 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

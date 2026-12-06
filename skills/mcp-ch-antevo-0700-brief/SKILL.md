@@ -2,7 +2,7 @@
 
 Your agent knows the markets by 07:00, every day. We read them so you don't have to.
 
-Hosted MCP server `https://api.antevo.ch/mcp/0700/mcp`, listed in the official MCP registry as `ch.antevo/0700-brief`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.antevo.ch/mcp/0700/mcp`, listed in the official MCP registry as `ch.antevo/0700-brief`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

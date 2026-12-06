@@ -2,7 +2,7 @@
 
 Find the newest viral AI video trend templates and make them from your photos or a prompt.
 
-Hosted MCP server `https://www.makeviral.ai/mcp`, listed in the official MCP registry as `ai.makeviral/makeviral`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.makeviral.ai/mcp`, listed in the official MCP registry as `ai.makeviral/makeviral`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -1,0 +1,11 @@
+# Fizvizz planner
+
+Free tools for meetup organisers: run of show, networking rounds, bingo, name tags and more.
+
+Hosted MCP server `https://fizvizz.com/mcp`, listed in the official MCP registry as `com.fizvizz/planner`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Plan a run of show** (`tools.planner_plan_run_of_show.get`): Use this when someone is planning the running order of a meetup, talk night, panel or networking evening and wants exact start and end times for each part. Give the start time and each part's length in minutes; every time, the end time and the share of networking are worked out exactly. With no parts, it starts from a template (a talks, networking or panel night). Returns the schedule, the CSV, and links that open the plan in the free Fizvizz run of show maker, where it prints as a run sheet on A4 or Letter and runs as a full-screen room screen with Now, Next and a countdown. Nothing is stored
+- **Make networking bingo cards** (`tools.planner_make_networking_bingo.get`): Use this when someone wants "find someone who" networking bingo or icebreaker bingo cards for a meetup, mixer, conference or team event. It deals cards that differ from each other, from 36 ready prompts and the organiser's own. Given guests' names and a fact about each, every guest gets a named card built from the other guests' facts, never their own. Returns the first card and a link that opens all the cards in the free Fizvizz bingo maker, ready to print two to a page on A4 or Letter. Names and facts are used only to make the cards and the link; nothing is stored.
+- **Size the check-in desk** (`tools.planner_size_check_in_desk.get`): Use this when someone asks how many check-in desks, scanners, staff or lanes an event door needs so guests do not queue. Give the expected guests, the share who arrive in the rush, how long the rush lasts and the seconds each check-in takes (time a few at a dry run; a QR scan is often 5 to 10 seconds, a name search longer). Returns the number of check-in points with the working shown, and a link to the free Fizvizz check-in calculator with the numbers filled in.

@@ -6,13 +6,13 @@ Live Nordic electricity production, consumption and exchange by country from Nor
 - **Website:** https://driftsdata.statnett.no/
 - **API:** https://driftsdata.statnett.no
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current production, consumption and flows by country
 
-`data.no_statnett_grid_electricity.get` · `GET /restapi/ProductionConsumption/GetLatestDetailedOverview` · passed 3/3 live tests, ~214 ms
+`data.no_statnett_grid_electricity.get` · `GET /restapi/ProductionConsumption/GetLatestDetailedOverview` · passed 3/3 live tests, ~383 ms
 
 Example:
 

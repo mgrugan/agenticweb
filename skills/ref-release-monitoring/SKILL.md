@@ -6,13 +6,13 @@ Find the latest upstream versions of an open-source project across package ecosy
 - **Website:** https://release-monitoring.org/static/docs/api.html
 - **API:** https://release-monitoring.org
 - **robots.txt:** 0 rules apply, crawl delay 1s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Projects by name with their versions
 
-`developer.ref_release_monitori_versions.list` · `GET /api/v2/projects/` · passed 3/3 live tests, ~561 ms
+`developer.ref_release_monitori_versions.list` · `GET /api/v2/projects/` · passed 3/3 live tests, ~650 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

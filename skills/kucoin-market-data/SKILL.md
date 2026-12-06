@@ -6,13 +6,13 @@ Live cryptocurrency market data from the KuCoin exchange: best bid and ask, 24-h
 - **Website:** https://www.kucoin.com/docs-new/rest/spot-trading/market-data/get-ticker
 - **API:** https://api.kucoin.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Prices of coins in a fiat currency
 
-`finance.kucoin_market_data_prices.list` · `GET /api/v1/prices` · passed 3/3 live tests, ~180 ms
+`finance.kucoin_market_data_prices.list` · `GET /api/v1/prices` · passed 3/3 live tests, ~186 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Example:
 
 ### Last price and best bid and ask for a pair
 
-`finance.kucoin_market_data_market.get` · `GET /api/v1/market/orderbook/level1` · passed 3/3 live tests, ~172 ms
+`finance.kucoin_market_data_market.get` · `GET /api/v1/market/orderbook/level1` · passed 3/3 live tests, ~174 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Example:
 
 ### 24-hour statistics for a pair
 
-`finance.kucoin_market_data_market.list` · `GET /api/v1/market/stats` · passed 3/3 live tests, ~166 ms
+`finance.kucoin_market_data_market.list` · `GET /api/v1/market/stats` · passed 3/3 live tests, ~176 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Example:
 
 ### Price candles for a pair
 
-`finance.kucoin_market_data_market2.list` · `GET /api/v1/market/candles` · passed 3/3 live tests, ~174 ms
+`finance.kucoin_market_data_market2.list` · `GET /api/v1/market/candles` · passed 3/3 live tests, ~182 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

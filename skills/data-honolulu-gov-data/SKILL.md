@@ -6,13 +6,13 @@ Open data published by data.honolulu.gov: search its datasets and read their row
 - **Website:** https://data.honolulu.gov
 - **API:** https://data.honolulu.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Traffic Incidents
 
-`government.data_honolulu_data_top1.get` · `GET /resource/ykb6-n5th.json` · passed 3/3 live tests, ~206 ms
+`government.data_honolulu_data_top1.get` · `GET /resource/ykb6-n5th.json` · passed 3/3 live tests, ~122 ms
 
 Traffic Incidents in the last 24 hours updated every 5 minutes.
 
@@ -27,7 +27,7 @@ Example:
 
 ### HPD Crime Incidents
 
-`government.data_honolulu_data_top3.get` · `GET /resource/vg88-5rn5.json` · passed 3/3 live tests, ~382 ms
+`government.data_honolulu_data_top3.get` · `GET /resource/vg88-5rn5.json` · passed 3/3 live tests, ~1748 ms
 
 Crime incidents based on calls for service.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Honolulu 311 Reports
 
-`government.data_honolulu_data_top4.get` · `GET /resource/6hui-dvrh.json` · passed 3/3 live tests, ~617 ms
+`government.data_honolulu_data_top4.get` · `GET /resource/6hui-dvrh.json` · passed 3/3 live tests, ~194 ms
 
 Updated daily with reports from the past month.
 
@@ -57,7 +57,7 @@ Example:
 
 ### Search the datasets published on data.honolulu.gov
 
-`government.data_honolulu_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~121 ms
+`government.data_honolulu_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~112 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Example:
 
 ### Get rows from any dataset on data.honolulu.gov
 
-`government.data_honolulu_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~160 ms
+`government.data_honolulu_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~152 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

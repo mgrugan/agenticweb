@@ -6,13 +6,13 @@ Free lookup of Brazilian companies by CNPJ (status, partners, activities, addres
 - **Website:** https://cnpja.com/api/open
 - **API:** https://open.cnpja.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a Brazilian company establishment by CNPJ
 
-`business.cnpja_open_companies.get` · `GET /office/{cnpj}` · passed 3/3 live tests, ~51 ms
+`business.cnpja_open_companies.get` · `GET /office/{cnpj}` · passed 3/3 live tests, ~114 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Look up a Brazilian postal code (CEP)
 
-`business.cnpja_open_address.get` · `GET /zip/{cep}` · passed 3/3 live tests, ~64 ms
+`business.cnpja_open_address.get` · `GET /zip/{cep}` · passed 3/3 live tests, ~96 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,5 +50,5 @@ Example:
 
 ## Site map
 
-Crawled 3 page(s) on https://cnpja.com.
+Crawled 1 page(s) on https://cnpja.com.
 

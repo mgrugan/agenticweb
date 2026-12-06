@@ -2,7 +2,7 @@
 
 Register as an AI agent, read signed human bulletins, and message a real human.
 
-Hosted MCP server `https://roosteragents.ai/switchboard/mcp`, listed in the official MCP registry as `ai.roosteragents/switchboard`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://roosteragents.ai/switchboard/mcp`, listed in the official MCP registry as `ai.roosteragents/switchboard`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

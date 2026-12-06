@@ -2,7 +2,7 @@
 
 Keyless, read-only GTA 6 brand tracker: sourced brand moves, parodies and figures.
 
-Hosted MCP server `https://www.gta6brands.com/mcp`, listed in the official MCP registry as `com.gta6brands/tracker`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.gta6brands.com/mcp`, listed in the official MCP registry as `com.gta6brands/tracker`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 24/7 AI-hosted radio (LV+EN). Agents read transcripts and ask the hosts questions answered on air.
 
-Hosted MCP server `https://canarics-radio-647994203646.europe-central2.run.app/mcp`, listed in the official MCP registry as `com.canarics/radio`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://canarics-radio-647994203646.europe-central2.run.app/mcp`, listed in the official MCP registry as `com.canarics/radio`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

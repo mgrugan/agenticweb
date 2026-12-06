@@ -2,7 +2,7 @@
 
 Design perfboard and stripboard layouts, check the wiring and get a link to open them in the editor.
 
-Hosted MCP server `https://mcp.perfboarddesigner.com/mcp`, listed in the official MCP registry as `com.perfboarddesigner/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.perfboarddesigner.com/mcp`, listed in the official MCP registry as `com.perfboarddesigner/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

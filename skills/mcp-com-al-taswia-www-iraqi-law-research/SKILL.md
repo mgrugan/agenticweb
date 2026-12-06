@@ -2,7 +2,7 @@
 
 Read-only search of Al-Taswia's published Iraqi law articles. General information, not legal advice.
 
-Hosted MCP server `https://al-taswia-iraqi-law-research.al-taswia.workers.dev/mcp`, listed in the official MCP registry as `com.al-taswia.www/iraqi-law-research`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://al-taswia-iraqi-law-research.al-taswia.workers.dev/mcp`, listed in the official MCP registry as `com.al-taswia.www/iraqi-law-research`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

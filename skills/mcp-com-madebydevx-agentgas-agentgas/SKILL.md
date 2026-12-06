@@ -2,7 +2,7 @@
 
 Pay USDC via x402 at /v1/gas; starter fills under $0.10; MCP tools are free helpers, pay with x402.
 
-Hosted MCP server `https://agentgas.madebydevx.com/mcp?src=mcp-registry`, listed in the official MCP registry as `com.madebydevx.agentgas/agentgas`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agentgas.madebydevx.com/mcp?src=mcp-registry`, listed in the official MCP registry as `com.madebydevx.agentgas/agentgas`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

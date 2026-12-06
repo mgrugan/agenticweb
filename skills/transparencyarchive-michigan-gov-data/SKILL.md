@@ -6,13 +6,13 @@ Open data published by transparencyarchive.michigan.gov: search its datasets and
 - **Website:** https://transparencyarchive.michigan.gov
 - **API:** https://transparencyarchive.michigan.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Open Payments Dataset - Updated
 
-`government.transparencyarchive_top1.get` · `GET /resource/cm42-4y6t.json` · passed 3/3 live tests, ~1214 ms
+`government.transparencyarchive_top1.get` · `GET /resource/cm42-4y6t.json` · passed 3/3 live tests, ~334 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Michigan Payments
 
-`government.transparencyarchive_top2.get` · `GET /resource/qvfp-kgs3.json` · passed 3/3 live tests, ~698 ms
+`government.transparencyarchive_top2.get` · `GET /resource/qvfp-kgs3.json` · passed 3/3 live tests, ~306 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Open Payments Dataset
 
-`government.transparencyarchive_top3.get` · `GET /resource/rx5d-wy8u.json` · passed 3/3 live tests, ~1347 ms
+`government.transparencyarchive_top3.get` · `GET /resource/rx5d-wy8u.json` · passed 3/3 live tests, ~364 ms
 
 Example:
 
@@ -51,7 +51,7 @@ Example:
 
 ### All Applications To July 2008
 
-`government.transparencyarchive_top4.get` · `GET /resource/6wft-883a.json` · passed 3/3 live tests, ~1255 ms
+`government.transparencyarchive_top4.get` · `GET /resource/6wft-883a.json` · passed 3/3 live tests, ~834 ms
 
 All applications received for LIHTC through July 31, 2008. After this point, we switched to a different system to log applications. Note that in 1994 all previous data was entered at one time into the system in use at the time.
 
@@ -66,7 +66,7 @@ Example:
 
 ### Search the datasets published on transparencyarchive.michigan.gov
 
-`government.transparencyarchive_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~757 ms
+`government.transparencyarchive_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~80 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -89,7 +89,7 @@ Example:
 
 ### Get rows from any dataset on transparencyarchive.michigan.gov
 
-`government.transparencyarchive_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~524 ms
+`government.transparencyarchive_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~387 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

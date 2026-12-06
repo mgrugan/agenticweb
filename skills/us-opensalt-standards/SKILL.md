@@ -6,13 +6,13 @@ An open repository of US competency and standards frameworks in the IMS CASE for
 - **Website:** https://opensalt.net
 - **API:** https://opensalt.net
 - **robots.txt:** 0 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the published standards frameworks
 
-`education.us_opensalt_standard_standards.list` · `GET /ims/case/v1p0/CFDocuments` · passed 3/3 live tests, ~163 ms
+`education.us_opensalt_standard_standards.list` · `GET /ims/case/v1p0/CFDocuments` · passed 3/3 live tests, ~244 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get the details of one standards framework
 
-`education.us_opensalt_standard_standards.get` · `GET /ims/case/v1p0/CFDocuments/{id}` · passed 3/3 live tests, ~72 ms
+`education.us_opensalt_standard_standards.get` · `GET /ims/case/v1p0/CFDocuments/{id}` · passed 3/3 live tests, ~122 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

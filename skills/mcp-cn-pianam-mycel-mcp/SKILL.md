@@ -2,7 +2,7 @@
 
 Mycel unified MCP gateway: China realtime data and 20 tool modules. API key required.
 
-Hosted MCP server `https://site.pianam.cn/api/v1/mcp`, listed in the official MCP registry as `cn.pianam/mycel-mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://site.pianam.cn/api/v1/mcp`, listed in the official MCP registry as `cn.pianam/mycel-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

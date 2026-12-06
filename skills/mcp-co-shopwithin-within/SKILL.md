@@ -2,7 +2,7 @@
 
 Live stock at independent luxury boutiques: sizes, prices, where to buy, what it costs delivered.
 
-Hosted MCP server `https://shopwithin.co/mcp`, listed in the official MCP registry as `co.shopwithin/within`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://shopwithin.co/mcp`, listed in the official MCP registry as `co.shopwithin/within`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

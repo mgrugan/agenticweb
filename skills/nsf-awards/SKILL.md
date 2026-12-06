@@ -6,13 +6,13 @@ NSF grant awards: search by keyword or recipient and read an award's amount, dat
 - **Website:** https://resources.research.gov/common/webapi/awardapisearch-v1.htm
 - **API:** https://api.nsf.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search NSF grant awards
 
-`government.nsf_awards_grants.search` · `GET /services/v1/awards.json` · passed 3/3 live tests, ~43 ms
+`government.nsf_awards_grants.search` · `GET /services/v1/awards.json` · passed 3/3 live tests, ~68 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get one NSF award
 
-`government.nsf_awards_grants.get` · `GET /services/v1/awards/{id}.json` · passed 3/3 live tests, ~50 ms
+`government.nsf_awards_grants.get` · `GET /services/v1/awards/{id}.json` · passed 3/3 live tests, ~58 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

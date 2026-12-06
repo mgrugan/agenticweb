@@ -2,7 +2,7 @@
 
 Commercial Garage Doorman, Hamilton area commercial door service: business facts and site search.
 
-Hosted MCP server `https://www.commercialgaragedoorman.ca/mcp`, listed in the official MCP registry as `ca.commercialgaragedoorman/business-card`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.commercialgaragedoorman.ca/mcp`, listed in the official MCP registry as `ca.commercialgaragedoorman/business-card`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

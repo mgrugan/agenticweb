@@ -2,7 +2,7 @@
 
 Make a receipt from a template and download it as PDF, PNG or JPEG.
 
-Hosted MCP server `https://byondr.co/receipt-maker/mcp`, listed in the official MCP registry as `co.byondr/receipt-maker`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://byondr.co/receipt-maker/mcp`, listed in the official MCP registry as `co.byondr/receipt-maker`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

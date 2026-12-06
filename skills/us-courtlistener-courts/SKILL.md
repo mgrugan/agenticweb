@@ -6,13 +6,13 @@ List US federal and state courts with their names, jurisdictions and citation ab
 - **Website:** https://www.courtlistener.com/help/api/rest/
 - **API:** https://www.courtlistener.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List courts
 
-`government.us_courtlistener_cou_courts.list` · `GET /api/rest/v4/courts/` · passed 3/3 live tests, ~155 ms
+`government.us_courtlistener_cou_courts.list` · `GET /api/rest/v4/courts/` · passed 3/3 live tests, ~308 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,5 +35,5 @@ Crawled 1 page(s) on https://www.courtlistener.com.
 
 ## Not used
 
-- `/api/rest/v4/courts/{courtId}/`: failed live test: HTTP 429
+- `/api/rest/v4/courts/{courtId}/`: failed live test: timeout
 

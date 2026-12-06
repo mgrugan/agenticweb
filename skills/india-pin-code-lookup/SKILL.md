@@ -6,13 +6,13 @@ Look up Indian post offices by PIN code or by name, with district and state, to 
 - **Website:** http://www.postalpincode.in/Api-Details
 - **API:** https://api.postalpincode.in
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Post offices for an Indian PIN code
 
-`places.india_pin_code_looku_address.get` · `GET /pincode/{pincode}` · passed 3/3 live tests, ~126 ms
+`places.india_pin_code_looku_address.get` · `GET /pincode/{pincode}` · passed 3/3 live tests, ~252 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Find Indian post offices by name
 
-`places.india_pin_code_looku_address2.get` · `GET /postoffice/{name}` · passed 3/3 live tests, ~103 ms
+`places.india_pin_code_looku_address2.get` · `GET /postoffice/{name}` · passed 3/3 live tests, ~136 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

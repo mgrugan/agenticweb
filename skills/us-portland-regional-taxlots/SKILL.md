@@ -6,13 +6,13 @@ Tax lots for the Portland, Oregon region: owner, site address, tax code, propert
 - **Website:** https://www.portlandmaps.com/development/
 - **API:** https://www.portlandmaps.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Portland-area taxlots
 
-`government.us_portland_regional_property_tax.get` · `GET /arcgis/rest/services/Public/Taxlots/MapServer/0/query` · passed 3/3 live tests, ~125 ms
+`government.us_portland_regional_property_tax.get` · `GET /arcgis/rest/services/Public/Taxlots/MapServer/0/query` · passed 3/3 live tests, ~304 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

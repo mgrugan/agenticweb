@@ -2,7 +2,7 @@
 
 qwen3.8-max trails claude-fable-5.1-max by 27 points. Over the past year the gap has stayed.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-chinese-ai-models-vs-us-models`, listed in the official MCP registry as `com.modevc/chart-chinese-ai-models-vs-us-models`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-chinese-ai-models-vs-us-models`, listed in the official MCP registry as `com.modevc/chart-chinese-ai-models-vs-us-models`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

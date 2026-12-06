@@ -5,14 +5,14 @@ Look up Scratch projects, studios and users, and search shared projects by topic
 - **Category:** education
 - **Website:** https://en.scratch-wiki.info/wiki/Scratch_API
 - **API:** https://api.scratch.mit.edu
-- **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **robots.txt:** no robots.txt (allowed)
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a project's title, instructions, author and statistics
 
-`education.scratch_projects_coding.get` · `GET /projects/{projectId}` · passed 3/3 live tests, ~17 ms
+`education.scratch_projects_coding.get` · `GET /projects/{projectId}` · passed 3/3 live tests, ~70 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get a Scratch user's profile
 
-`education.scratch_projects_coding2.get` · `GET /users/{username}` · passed 3/3 live tests, ~18 ms
+`education.scratch_projects_coding2.get` · `GET /users/{username}` · passed 3/3 live tests, ~46 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Get a studio (a shared collection of projects)
 
-`education.scratch_projects_coding3.get` · `GET /studios/{studioId}` · passed 3/3 live tests, ~19 ms
+`education.scratch_projects_coding3.get` · `GET /studios/{studioId}` · passed 3/3 live tests, ~282 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -67,9 +67,30 @@ Example:
 }
 ```
 
+### Search shared Scratch projects
+
+`education.scratch_projects_coding.search` · `GET /search/projects` · passed 3/3 live tests, ~79 ms
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `q` | yes | string | `"fractions"` |
+| `limit` | yes | integer | `3` |
+
+Example:
+
+```json
+{
+  "action": "education.scratch_projects_coding.search",
+  "inputs": {
+    "q": "fractions",
+    "limit": 3
+  }
+}
+```
+
 ### List the projects a user has shared
 
-`education.scratch_projects_coding4.get` · `GET /users/{username}/projects` · passed 3/3 live tests, ~18 ms
+`education.scratch_projects_coding4.get` · `GET /users/{username}/projects` · passed 3/3 live tests, ~29 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -91,10 +112,6 @@ Example:
 ## Site map
 
 Crawled 3 page(s) on https://en.scratch-wiki.info.
-Forms found: 2 (1 search).
+Forms found: 9 (4 search).
 OpenSearch: https://en.scratch-wiki.info/w/rest.php/v1/search
-
-## Not used
-
-- `/search/projects`: failed live test: empty object
 

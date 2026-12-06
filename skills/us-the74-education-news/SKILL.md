@@ -6,13 +6,13 @@ Search and read news and analysis about US schools, teachers, policy and educati
 - **Website:** https://www.the74million.org
 - **API:** https://www.the74million.org
 - **robots.txt:** 3 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest articles with full text
 
-`media.us_the74_education_n_news.search` · `GET /wp-json/wp/v2/posts` · passed 3/3 live tests, ~253 ms
+`media.us_the74_education_n_news.search` · `GET /wp-json/wp/v2/posts` · passed 3/3 live tests, ~488 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Search articles by keyword (titles and links)
 
-`media.us_the74_education_n_news2.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~2159 ms
+`media.us_the74_education_n_news2.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~1906 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -55,5 +55,5 @@ Example:
 ## Site map
 
 Crawled 3 page(s) on https://www.the74million.org.
-Forms found: 5 (3 search).
+Forms found: 3 (2 search).
 

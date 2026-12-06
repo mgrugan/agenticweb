@@ -6,13 +6,13 @@ Research packages for Flutter and Dart apps: search by keyword and see likes, 30
 - **Website:** https://pub.dev/help/api
 - **API:** https://pub.dev
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search packages by keyword (names only, best match first)
 
-`developer.pub_packages_packages.search` · `GET /api/search` · passed 3/3 live tests, ~84 ms
+`developer.pub_packages_packages.search` · `GET /api/search` · passed 3/3 live tests, ~75 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Likes, 30-day downloads and quality points for a package
 
-`developer.pub_packages_stats.get` · `GET /api/packages/{name}/score` · passed 3/3 live tests, ~26 ms
+`developer.pub_packages_stats.get` · `GET /api/packages/{name}/score` · passed 3/3 live tests, ~28 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Latest version, description and release history of a package
 
-`developer.pub_packages_packages.get` · `GET /api/packages/{name}` · passed 3/3 live tests, ~34 ms
+`developer.pub_packages_packages.get` · `GET /api/packages/{name}` · passed 3/3 live tests, ~33 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

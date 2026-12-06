@@ -6,13 +6,13 @@ Track which AI models, datasets and demo apps are trending or most downloaded on
 - **Website:** https://huggingface.co/docs/hub/api
 - **API:** https://huggingface.co
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search AI models, most downloaded first
 
-`developer.hugging_face_hub_models.search` · `GET /api/models` · passed 3/3 live tests, ~56 ms
+`developer.hugging_face_hub_models.search` · `GET /api/models` · passed 3/3 live tests, ~86 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### AI models trending right now
 
-`developer.hugging_face_hub_trends.list` · `GET /api/models` · passed 3/3 live tests, ~48 ms
+`developer.hugging_face_hub_trends.list` · `GET /api/models` · passed 3/3 live tests, ~68 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Example:
 
 ### Search datasets, most downloaded first
 
-`developer.hugging_face_hub_datasets.search` · `GET /api/datasets` · passed 3/3 live tests, ~61 ms
+`developer.hugging_face_hub_datasets.search` · `GET /api/datasets` · passed 3/3 live tests, ~83 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -79,7 +79,7 @@ Example:
 
 ### Search demo apps (Spaces), most liked first
 
-`developer.hugging_face_hub_spaces.search` · `GET /api/spaces` · passed 3/3 live tests, ~211 ms
+`developer.hugging_face_hub_spaces.search` · `GET /api/spaces` · passed 3/3 live tests, ~277 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -102,7 +102,7 @@ Example:
 
 ### One model: downloads, likes, task, tags
 
-`developer.hugging_face_hub_models.get` · `GET /api/models/{org}/{model}` · passed 3/3 live tests, ~50 ms
+`developer.hugging_face_hub_models.get` · `GET /api/models/{org}/{model}` · passed 3/3 live tests, ~70 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

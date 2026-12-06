@@ -2,7 +2,7 @@
 
 30 finance, bookkeeping, legal-ops and SMB operations skill products. 6 of 8 tools free.
 
-Hosted MCP server `https://mcp.moltlinestudio.com/business`, listed in the official MCP registry as `com.moltlinestudio/business`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.moltlinestudio.com/business`, listed in the official MCP registry as `com.moltlinestudio/business`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

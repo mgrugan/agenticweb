@@ -6,13 +6,13 @@ Search the Penn State University Libraries catalogue of books, journals, media a
 - **Website:** https://catalog.libraries.psu.edu
 - **API:** https://catalog.libraries.psu.edu
 - **robots.txt:** 5 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the catalogue by keyword
 
-`education.us_penn_state_librar_library.search` · `GET /catalog.json` · passed 3/3 live tests, ~445 ms
+`education.us_penn_state_librar_library.search` · `GET /catalog.json` · passed 3/3 live tests, ~734 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

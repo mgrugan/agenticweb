@@ -6,13 +6,13 @@ Public consultations run by the Scottish Government: title, department, opening 
 - **Website:** https://consult.gov.scot/
 - **API:** https://consult.gov.scot
 - **robots.txt:** 2 rules apply, crawl delay 5s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Scottish Government consultations by keyword and status
 
-`government.scottish_government_consultations.list` · `GET /api/2.4/json_search_results` · passed 3/3 live tests, ~778 ms
+`government.scottish_government_consultations.list` · `GET /api/2.4/json_search_results` · passed 3/3 live tests, ~1277 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

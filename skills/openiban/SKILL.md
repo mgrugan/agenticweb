@@ -6,13 +6,13 @@ Check that an IBAN bank account number is valid and, for supported countries, fi
 - **Website:** https://openiban.com/
 - **API:** https://openiban.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Countries for which bank details can be looked up
 
-`finance.openiban_iban.list` · `GET /countries` · passed 3/3 live tests, ~83 ms
+`finance.openiban_iban.list` · `GET /countries` · passed 3/3 live tests, ~85 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Validate an IBAN and look up its bank
 
-`finance.openiban_iban.get` · `GET /validate/{iban}` · passed 3/3 live tests, ~74 ms
+`finance.openiban_iban.get` · `GET /validate/{iban}` · passed 3/3 live tests, ~133 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

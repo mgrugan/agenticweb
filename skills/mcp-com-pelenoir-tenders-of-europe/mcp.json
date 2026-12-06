@@ -1,13 +1,13 @@
 {
   "name": "com.pelenoir/tenders-of-europe",
   "title": "Pelenoir – Tenders of Europe",
-  "description": "Search open public architecture, engineering and construction tenders across Europe.",
+  "description": "Search open public architecture, engineering and construction tenders across Europe, updated daily.",
   "url": "https://pelenoir.com/api/mcp",
   "tools": [
     {
       "name": "search_tenders",
       "title": "Search European AEC tenders",
-      "description": "Search and filter public architecture, engineering and construction tenders across Europe from Pelenoir Tenders of Europe (updated daily). All parameters are optional; discipline and typology accept the listed values. Results are paged: the response gives total_count, has_more and next_offset; pass next_offset as offset to get the next page. Use get_tender_detail for the full record of one result, and get_tenders_overview for counts per country or the deadline range. Every result links to its pelenoir.com page; the original notice is binding. Each result also states its coverage (which portals",
+      "description": "Search and filter public architecture, engineering and construction tenders across Europe from Pelenoir Tenders of Europe (updated daily). All parameters are optional; discipline and typology accept the listed values. Results are paged: the response gives total_count, has_more and next_offset; pass next_offset as offset to get the next page. Use get_tender_detail for the full record of one result, and get_tenders_overview for counts per country or the deadline range. Every result links to its pelenoir.com page and, where they exist, to the pages of its city, region and contracting authority an",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -34,7 +34,77 @@
           "city": {
             "type": "string",
             "maxLength": 80,
-            "description": "City or region name (partial match)."
+            "description": "Town or region (partial match), in English or the local name: \"Vienna\", \"Tyrol\", \"Mazovia\", \"Kraków\". get_tenders_overview lists the busiest cities and regions."
+          },
+          "contracting_authority": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Public buyer (municipality, agency, university, utility…), e.g. \"Stadt Wien\", \"ASFINAG\", \"Gmina Wrocław\"; all words must match its name, spelling variants and acronyms included. get_tenders_overview lists the busiest buyers."
+          },
+          "near": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Tenders around a place: a European town (\"Brno\", \"Graz, AT\", \"Lyon, France\") or \"latitude,longitude\". Results get distance_km and are sorted nearest first unless sort_by says otherwise. Works across borders."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50,
+            "description": "Radius around near, in km (straight line)."
+          },
+          "opportunity_type": {
+            "description": "Kind of opportunity; one or several.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Works contract",
+                  "Service contract",
+                  "Design contest",
+                  "Design and build",
+                  "Supply contract",
+                  "Study",
+                  "Framework agreement"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Works contract",
+                    "Service contract",
+                    "Design contest",
+                    "Design and build",
+                    "Supply contract",
+                    "Study",
+                    "Framework agreement"
+                  ]
+                },
+                "maxItems": 20
+              }
+            ]
+          },
+          "cpv": {
+            "description": "CPV codes or their first digits; one or several (any matches): \"71\" architecture and engineering services, \"7122\" architectural design, \"45\" construction works, \"4523\" roads and civil engineering.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            ]
+          },
+          "published_from": {
+            "type": "string",
+            "format": "date",
+            "description": "Only tenders published on or after this date, YYYY-MM-DD (e.g. what is new this week)."
           },
           "discipline": {
             "description": "Discipline; one or several (any of them matches).",
@@ -160,10 +230,11 @@
             "enum": [
               "deadline_asc",
               "newest",
-              "value_desc"
+              "value_desc",
+              "distance"
             ],
             "default": "deadline_asc",
-            "description": "deadline_asc: nearest deadline first (no deadline last); newest: most recently published first; value_desc: highest estimated value first (no declared value last)."
+            "description": "deadline_asc: nearest deadline first (no deadline last); newest: most recently published first; value_desc: highest estimated value first (no declared value last); distance: closest to near first (the default when near is given)."
           },
           "limit": {
             "type": "integer",
@@ -190,7 +261,7 @@
     {
       "name": "get_tenders_overview",
       "title": "Overview of available tenders",
-      "description": "Counts of tenders per country, the exact discipline and typology values present in the data, the deadline range and the time of the last data update. only_active applies to every figure. Use it for questions like \"how many tenders are open in Poland\" or to see which filters return results; to list the tenders themselves, call search_tenders.",
+      "description": "Counts of tenders per country, the exact discipline and typology values present in the data, the busiest cities, regions and contracting authorities (each with its pelenoir.com page), declared contract values in EUR (total, median, largest; overall and per country), the deadline range and the time of the last data update. only_active applies to every figure. Use it for questions like \"how many tenders are open in Poland\" or to see which filters return results; to list the tenders themselves, call search_tenders.",
       "inputSchema": {
         "type": "object",
         "properties": {

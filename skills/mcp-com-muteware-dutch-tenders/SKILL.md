@@ -2,7 +2,7 @@
 
 Search and read public tenders in the Netherlands (TenderNed): open calls, awards, deadlines.
 
-Hosted MCP server `https://muteware.com/mcp/tenders`, listed in the official MCP registry as `com.muteware/dutch-tenders`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://muteware.com/mcp/tenders`, listed in the official MCP registry as `com.muteware/dutch-tenders`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

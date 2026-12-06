@@ -2,7 +2,7 @@
 
 OpenAI was the #1 lab on Arena for 95% of 2024. On 25 Sept 2026 it ranks 8th among labs, and.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-openai-leaderboard-ranking`, listed in the official MCP registry as `com.modevc/chart-openai-leaderboard-ranking`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-openai-leaderboard-ranking`, listed in the official MCP registry as `com.modevc/chart-openai-leaderboard-ranking`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

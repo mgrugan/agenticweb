@@ -6,13 +6,13 @@ Official Bank of Japan statistics, such as daily yen exchange rates and interest
 - **Website:** https://www.stat-search.boj.or.jp/info/api_manual_en.pdf
 - **API:** https://www.stat-search.boj.or.jp
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List of series in a database
 
-`finance.boj_time_series_metadata.get` · `GET /api/v1/getMetadata` · passed 3/3 live tests, ~196 ms
+`finance.boj_time_series_metadata.get` · `GET /api/v1/getMetadata` · passed 3/3 live tests, ~496 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Example:
 
 ### Values of a series over a period
 
-`finance.boj_time_series_series.get` · `GET /api/v1/getDataCode` · passed 3/3 live tests, ~749 ms
+`finance.boj_time_series_series.get` · `GET /api/v1/getDataCode` · passed 3/3 live tests, ~1562 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

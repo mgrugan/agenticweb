@@ -2,7 +2,7 @@
 
 Take-home pay, PAYE and payroll contributions in Ghana, Kenya, Nigeria and South Africa.
 
-Hosted MCP server `https://kwekuanansi.ai/mcp/africa-pay`, listed in the official MCP registry as `ai.kwekuanansi/africa-pay`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://kwekuanansi.ai/mcp/africa-pay`, listed in the official MCP registry as `ai.kwekuanansi/africa-pay`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Search 30,000+ meme templates and make shareable memes on memebo.at. Free, no sign-in, no key.
 
-Hosted MCP server `https://memebo.at/mcp`, listed in the official MCP registry as `at.memebo/memeboat-mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://memebo.at/mcp`, listed in the official MCP registry as `at.memebo/memeboat-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

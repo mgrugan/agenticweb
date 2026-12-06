@@ -6,13 +6,13 @@ Live air temperature readings from weather stations across Singapore.
 - **Website:** https://data.gov.sg/datasets?topics=environment
 - **API:** https://api-open.data.gov.sg
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest air temperature at every station
 
-`weather.sg_nea_realtime_weat_weather.get` · `GET /v2/real-time/api/air-temperature` · passed 3/3 live tests, ~267 ms
+`weather.sg_nea_realtime_weat_weather.get` · `GET /v2/real-time/api/air-temperature` · passed 3/3 live tests, ~345 ms
 
 Example:
 

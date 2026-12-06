@@ -2,7 +2,7 @@
 
 Trend News Agency: search and read 2.6M articles on Azerbaijan, the Caspian and Central Asia.
 
-Hosted MCP server `https://api.trend.az/mcp`, listed in the official MCP registry as `az.trend/news`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.trend.az/mcp`, listed in the official MCP registry as `az.trend/news`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Tennis game plans, scouting reports and match breakdowns from shot-by-shot charted matches.
 
-Hosted MCP server `https://bigballi.com/RallyIQ/mcp`, listed in the official MCP registry as `com.bigballi/rallyiq`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://bigballi.com/RallyIQ/mcp`, listed in the official MCP registry as `com.bigballi/rallyiq`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

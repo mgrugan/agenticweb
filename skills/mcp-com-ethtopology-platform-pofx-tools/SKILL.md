@@ -2,7 +2,7 @@
 
 Deterministic rule verdicts and time stamps, free. By I. A. E. Hani, Novalith Holdings OÜ.
 
-Hosted MCP server `https://platform.ethtopology.com/mcp`, listed in the official MCP registry as `com.ethtopology.platform/pofx-tools`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://platform.ethtopology.com/mcp`, listed in the official MCP registry as `com.ethtopology.platform/pofx-tools`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

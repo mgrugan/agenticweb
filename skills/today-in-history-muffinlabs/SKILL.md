@@ -6,13 +6,13 @@ Get the events, births and deaths for any day of the year in one call, each with
 - **Website:** https://history.muffinlabs.com/
 - **API:** https://history.muffinlabs.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get events, births and deaths for a day of the year
 
-`education.today_in_history_muf_history.get` · `GET /date/{month}/{day}` · passed 3/3 live tests, ~124 ms
+`education.today_in_history_muf_history.get` · `GET /date/{month}/{day}` · passed 3/3 live tests, ~152 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

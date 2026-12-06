@@ -2,7 +2,7 @@
 
 8 graded AGI-2027 predictions, the 0-100 Thesis Tracker, and a public market-call ledger. Free.
 
-Hosted MCP server `https://agiscorecard.com/mcp`, listed in the official MCP registry as `com.agiscorecard/agi-scorecard`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agiscorecard.com/mcp`, listed in the official MCP registry as `com.agiscorecard/agi-scorecard`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

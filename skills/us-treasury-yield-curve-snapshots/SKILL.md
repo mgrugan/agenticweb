@@ -6,13 +6,13 @@ Daily US Treasury par yield curve for a date (1 month to 30 years), republished 
 - **Website:** https://www.ustreasuryyieldcurve.com/
 - **API:** https://www.ustreasuryyieldcurve.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Treasury yield curve for a date
 
-`finance.us_treasury_yield_cu_rates.get` · `GET /api/v1/yield_curve_snapshot` · passed 3/3 live tests, ~35 ms
+`finance.us_treasury_yield_cu_rates.get` · `GET /api/v1/yield_curve_snapshot` · passed 3/3 live tests, ~91 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

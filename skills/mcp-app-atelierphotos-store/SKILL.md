@@ -2,7 +2,7 @@
 
 Search and license original photographs for personal or commercial use, as screen and print files.
 
-Hosted MCP server `https://store.atelierphotos.app/api/mcp`, listed in the official MCP registry as `app.atelierphotos/store`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://store.atelierphotos.app/api/mcp`, listed in the official MCP registry as `app.atelierphotos/store`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

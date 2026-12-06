@@ -6,13 +6,13 @@ Chilean daily economic indicators used in accounting and contracts: UF, UTM, dol
 - **Website:** https://mindicador.cl/
 - **API:** https://mindicador.cl
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Today's values of all Chilean indicators
 
-`finance.mindicador_chile_indicators.get` · `GET /api` · passed 3/3 live tests, ~752 ms
+`finance.mindicador_chile_indicators.get` · `GET /api` · passed 3/3 live tests, ~507 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Last month of values for one indicator
 
-`finance.mindicador_chile_indicators2.get` · `GET /api/{indicator}` · passed 3/3 live tests, ~2928 ms
+`finance.mindicador_chile_indicators2.get` · `GET /api/{indicator}` · passed 3/3 live tests, ~282 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Value of an indicator on a date, or all values in a year
 
-`finance.mindicador_chile_indicators3.get` · `GET /api/{indicator}/{date}` · passed 3/3 live tests, ~937 ms
+`finance.mindicador_chile_indicators3.get` · `GET /api/{indicator}/{date}` · passed 3/3 live tests, ~465 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

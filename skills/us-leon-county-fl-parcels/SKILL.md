@@ -6,13 +6,13 @@ Leon County (Tallahassee) property appraiser parcels: owner, tax district, prior
 - **Website:** https://www.leoncountyfl.gov/
 - **API:** https://intervector.leoncountyfl.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Leon County parcels
 
-`government.us_leon_county_fl_pa_property_tax.get` · `GET /intervector/rest/services/MapServices/TLC_OverlayParnal_D_WM/MapServer/0/query` · passed 3/3 live tests, ~129 ms
+`government.us_leon_county_fl_pa_property_tax.get` · `GET /intervector/rest/services/MapServices/TLC_OverlayParnal_D_WM/MapServer/0/query` · passed 3/3 live tests, ~210 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

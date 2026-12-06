@@ -2,7 +2,7 @@
 
 Check if an LLM model ID is current and find newer models (Anthropic, OpenAI, Google and more).
 
-Hosted MCP server `https://opencurrent.ai/mcp/models`, listed in the official MCP registry as `ai.opencurrent/model-ids`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://opencurrent.ai/mcp/models`, listed in the official MCP registry as `ai.opencurrent/model-ids`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

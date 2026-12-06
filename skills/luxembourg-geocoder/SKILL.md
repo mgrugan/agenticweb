@@ -6,13 +6,13 @@ Geocode Luxembourg addresses and find the nearest official address for coordinat
 - **Website:** https://wiki.geoportail.lu/doku.php?id=en:api:rest
 - **API:** https://apiv4.geoportail.lu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Geocode a Luxembourg address
 
-`places.luxembourg_geocoder_geocoding.get` · `GET /geocode/search` · passed 3/3 live tests, ~342 ms
+`places.luxembourg_geocoder_geocoding.get` · `GET /geocode/search` · passed 3/3 live tests, ~486 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Find the nearest Luxembourg address for coordinates
 
-`places.luxembourg_geocoder_geocoding2.get` · `GET /geocode/reverse` · passed 3/3 live tests, ~118 ms
+`places.luxembourg_geocoder_geocoding2.get` · `GET /geocode/reverse` · passed 3/3 live tests, ~364 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

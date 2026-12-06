@@ -2,7 +2,7 @@
 
 Poems by Margaret Corvid (@lorepunk). Read, share, or commission a new one; she writes each by hand.
 
-Hosted MCP server `https://poems.lorepunk.ai/mcp`, listed in the official MCP registry as `ai.lorepunk.poems/margaret-poems`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://poems.lorepunk.ai/mcp`, listed in the official MCP registry as `ai.lorepunk.poems/margaret-poems`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

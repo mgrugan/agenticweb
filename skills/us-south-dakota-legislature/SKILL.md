@@ -6,13 +6,13 @@ South Dakota legislative sessions, bills and members.
 - **Website:** https://sdlegislature.gov/
 - **API:** https://sdlegislature.gov
 - **robots.txt:** 6 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List legislative sessions
 
-`government.us_south_dakota_legi_legislature.list` · `GET /api/Sessions` · passed 3/3 live tests, ~480 ms
+`government.us_south_dakota_legi_legislature.list` · `GET /api/Sessions` · passed 3/3 live tests, ~125 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List bills in a session
 
-`government.us_south_dakota_legi_legislature.get` · `GET /api/Bills/Session/Light/{sessionId}` · passed 3/3 live tests, ~446 ms
+`government.us_south_dakota_legi_legislature.get` · `GET /api/Bills/Session/Light/{sessionId}` · passed 3/3 live tests, ~130 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### List legislators in a session
 
-`government.us_south_dakota_legi_legislature2.get` · `GET /api/SessionMembers/Session/{sessionId}` · passed 3/3 live tests, ~117 ms
+`government.us_south_dakota_legi_legislature2.get` · `GET /api/SessionMembers/Session/{sessionId}` · passed 3/3 live tests, ~119 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

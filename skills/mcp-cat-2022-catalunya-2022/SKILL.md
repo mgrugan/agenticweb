@@ -2,7 +2,7 @@
 
 Cerca de text complet al pla Catalunya 2022 - RESET: 3 àmbits, 12 objectius, 91 accions. CA/EN/ES.
 
-Hosted MCP server `https://mcp.2022.cat`, listed in the official MCP registry as `cat.2022/catalunya-2022`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.2022.cat`, listed in the official MCP registry as `cat.2022/catalunya-2022`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

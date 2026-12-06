@@ -2,7 +2,7 @@
 
 Wellness and angel-number articles in 24 languages, plus Nema products with prices and page links.
 
-Hosted MCP server `https://www.anahana.com/mcp`, listed in the official MCP registry as `com.anahana/content-mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.anahana.com/mcp`, listed in the official MCP registry as `com.anahana/content-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

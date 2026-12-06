@@ -2,7 +2,7 @@
 
 Evidence-first peptide research: dossier summaries, comparisons and paper search, linked to courses.
 
-Hosted MCP server `https://peptidesacademy.co/mcp`, listed in the official MCP registry as `co.peptidesacademy/peptides-academy`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://peptidesacademy.co/mcp`, listed in the official MCP registry as `co.peptidesacademy/peptides-academy`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

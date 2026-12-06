@@ -6,13 +6,13 @@ Get station locations and live availability for Honolulu's Biki bike share.
 - **Website:** https://gobiki.org/
 - **API:** https://hon.publicbikesystem.net
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Station names and locations
 
-`travel.us_biki_honolulu_gbf_gbfs.get` · `GET /customer/gbfs/v2/en/station_information` · passed 3/3 live tests, ~502 ms
+`travel.us_biki_honolulu_gbf_gbfs.get` · `GET /customer/gbfs/v2/en/station_information` · passed 3/3 live tests, ~62 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Live bikes and docks per station
 
-`travel.us_biki_honolulu_gbf_gbfs.list` · `GET /customer/gbfs/v2/en/station_status` · passed 3/3 live tests, ~410 ms
+`travel.us_biki_honolulu_gbf_gbfs.list` · `GET /customer/gbfs/v2/en/station_status` · passed 3/3 live tests, ~82 ms
 
 Example:
 

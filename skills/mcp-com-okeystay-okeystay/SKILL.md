@@ -2,7 +2,7 @@
 
 Search holiday rentals by town and dates, with total prices, and get a ready-made booking link.
 
-Hosted MCP server `https://okeystay.com/mcp`, listed in the official MCP registry as `com.okeystay/okeystay`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://okeystay.com/mcp`, listed in the official MCP registry as `com.okeystay/okeystay`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

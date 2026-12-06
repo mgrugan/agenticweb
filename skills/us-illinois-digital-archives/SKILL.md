@@ -6,13 +6,13 @@ Search historical photographs, documents and newspapers from the Illinois State 
 - **Website:** https://www.idaillinois.org
 - **API:** https://www.idaillinois.org
 - **robots.txt:** 280 rules apply, crawl delay 1s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the digital collections by keyword
 
-`education.us_illinois_digital_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~1402 ms
+`education.us_illinois_digital_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~985 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

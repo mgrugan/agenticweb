@@ -6,13 +6,13 @@ Type a company or brand name and get back the matching companies with their webs
 - **Website:** https://clearbit.com/docs#autocomplete-api
 - **API:** https://autocomplete.clearbit.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Companies matching a name, with their website domain
 
-`business.clearbit_company_aut_companies.search` · `GET /v1/companies/suggest` · passed 3/3 live tests, ~18 ms
+`business.clearbit_company_aut_companies.search` · `GET /v1/companies/suggest` · passed 3/3 live tests, ~17 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 한국 비영리 가상자산 기부 연구자료, 기부 안내, 행사, 소식을 출처와 함께 제공하는 읽기 전용 MCP
 
-Hosted MCP server `https://www.dadaforum.com/mcp`, listed in the official MCP registry as `com.dadaforum/dada-knowledge`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.dadaforum.com/mcp`, listed in the official MCP registry as `com.dadaforum/dada-knowledge`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

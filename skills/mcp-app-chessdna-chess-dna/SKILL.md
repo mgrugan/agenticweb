@@ -2,7 +2,7 @@
 
 Chess ratings explained, an Elo calculator, and any Chess.com or Lichess player's recent games.
 
-Hosted MCP server `https://mhmwmgesyguaphniiedp.supabase.co/functions/v1/chess-dna-mcp`, listed in the official MCP registry as `app.chessdna/chess-dna`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mhmwmgesyguaphniiedp.supabase.co/functions/v1/chess-dna-mcp`, listed in the official MCP registry as `app.chessdna/chess-dna`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

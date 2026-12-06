@@ -2,7 +2,7 @@
 
 Check EU/UK GDPR Art. 27 and GPSR Art. 16 obligations, see plans, start a free trial
 
-Hosted MCP server `https://gdprrepresentative.com/mcp-claude`, listed in the official MCP registry as `com.gdprrepresentative/rep27`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://gdprrepresentative.com/mcp-claude`, listed in the official MCP registry as `com.gdprrepresentative/rep27`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Google leads the Arena again; Anthropic trails by 22 points and OpenAI by 62. Query full.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-arena-rating-gap-google-anthropic-openai`, listed in the official MCP registry as `com.modevc/chart-arena-rating-gap-google-anthropic-openai`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-arena-rating-gap-google-anthropic-openai`, listed in the official MCP registry as `com.modevc/chart-arena-rating-gap-google-anthropic-openai`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

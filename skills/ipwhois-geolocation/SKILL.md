@@ -6,13 +6,13 @@ Find where an IP address is located: country, region, city, timezone, currency a
 - **Website:** https://ipwhois.io/documentation
 - **API:** https://ipwho.is
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Location, timezone and provider of an IP address
 
-`places.ipwhois_geolocation_geolocation.get` · `GET /{ip}` · passed 3/3 live tests, ~34 ms
+`places.ipwhois_geolocation_geolocation.get` · `GET /{ip}` · passed 3/3 live tests, ~36 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

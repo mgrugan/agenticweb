@@ -6,13 +6,13 @@ Official Dutch education data from DUO: addresses of every primary school, pupil
 - **Website:** https://onderwijsdata.duo.nl/
 - **API:** https://onderwijsdata.duo.nl
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Dutch education data sets
 
-`government.duo_netherlands_educ_datasets.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~411 ms
+`government.duo_netherlands_educ_datasets.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~379 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Read rows from a data set, e.g. find Dutch primary schools by town
 
-`government.duo_netherlands_educ_datasets2.search` · `GET /api/3/action/datastore_search` · passed 3/3 live tests, ~190 ms
+`government.duo_netherlands_educ_datasets2.search` · `GET /api/3/action/datastore_search` · passed 3/3 live tests, ~259 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Free medical evidence tools: graded CliniAtlas answers, PubMed metadata and EU SmPC links.
 
-Hosted MCP server `https://ydjbww4h7sfqc3sf2wcf26mfbq0bwvfu.lambda-url.eu-central-1.on.aws/public/mcp`, listed in the official MCP registry as `com.cliniatlas/evidence`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ydjbww4h7sfqc3sf2wcf26mfbq0bwvfu.lambda-url.eu-central-1.on.aws/public/mcp`, listed in the official MCP registry as `com.cliniatlas/evidence`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

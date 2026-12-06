@@ -6,13 +6,13 @@ Look up Texas city records with population estimates and official address points
 - **Website:** https://feature.geographic.texas.gov/arcgis/rest/services
 - **API:** https://feature.geographic.texas.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Texas cities with population estimates
 
-`places.us_texas_geographic_cities.get` · `GET /arcgis/rest/services/City_Boundaries/Texas_City_Boundaries/MapServer/0/query` · passed 3/3 live tests, ~99 ms
+`places.us_texas_geographic_cities.get` · `GET /arcgis/rest/services/City_Boundaries/Texas_City_Boundaries/MapServer/0/query` · passed 3/3 live tests, ~203 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Texas address points
 
-`places.us_texas_geographic_addresses.get` · `GET /arcgis/rest/services/Address_Points/stratmap_address_points_48_most_recent/MapServer/0/query` · passed 3/3 live tests, ~4042 ms
+`places.us_texas_geographic_addresses.get` · `GET /arcgis/rest/services/Address_Points/stratmap_address_points_48_most_recent/MapServer/0/query` · passed 3/3 live tests, ~5443 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

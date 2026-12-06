@@ -2,7 +2,7 @@
 
 Live Surplus market prices and what unused Claude, OpenAI or OpenRouter API credit could return.
 
-Hosted MCP server `https://tokensto.cash/mcp`, listed in the official MCP registry as `cash.tokensto/sell`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://tokensto.cash/mcp`, listed in the official MCP registry as `cash.tokensto/sell`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

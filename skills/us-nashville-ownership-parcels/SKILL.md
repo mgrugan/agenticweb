@@ -6,13 +6,13 @@ Metro Nashville parcels: owner, property address, tax district, land use, last s
 - **Website:** https://data.nashville.gov/
 - **API:** https://maps.nashville.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Nashville parcels
 
-`government.us_nashville_ownersh_property_tax.get` · `GET /arcgis/rest/services/Cadastral/Parcels/MapServer/0/query` · passed 3/3 live tests, ~92 ms
+`government.us_nashville_ownersh_property_tax.get` · `GET /arcgis/rest/services/Cadastral/Parcels/MapServer/0/query` · passed 3/3 live tests, ~132 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

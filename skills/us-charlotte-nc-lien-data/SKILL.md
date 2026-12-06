@@ -6,13 +6,13 @@ City of Charlotte liens recorded against parcels: lien number and status, custom
 - **Website:** https://data.charlottenc.gov/
 - **API:** https://gis.charlottenc.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find city liens
 
-`government.us_charlotte_nc_lien_liens.get` · `GET /arcgis/rest/services/ODP/FMSLienData/MapServer/0/query` · passed 3/3 live tests, ~222 ms
+`government.us_charlotte_nc_lien_liens.get` · `GET /arcgis/rest/services/ODP/FMSLienData/MapServer/0/query` · passed 3/3 live tests, ~179 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

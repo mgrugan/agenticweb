@@ -6,13 +6,13 @@ Search millions of objects, photographs and historic sites from Swedish museums 
 - **Website:** https://www.raa.se/hitta-information/k-samsok/
 - **API:** https://kulturarvsdata.se
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search heritage objects
 
-`media.se_kulturarvsdata_heritage.search` · `GET /ksamsok/api` · passed 3/3 live tests, ~238 ms
+`media.se_kulturarvsdata_heritage.search` · `GET /ksamsok/api` · passed 3/3 live tests, ~424 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

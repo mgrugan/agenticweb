@@ -6,13 +6,13 @@ Search the Art Institute of Chicago's collection of paintings and artworks: titl
 - **Website:** https://api.artic.edu/docs/
 - **API:** https://api.artic.edu
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search artworks by keyword
 
-`entertainment.art_institute_chicag_artworks.search` · `GET /api/v1/artworks/search` · passed 3/3 live tests, ~80 ms
+`entertainment.art_institute_chicag_artworks.search` · `GET /api/v1/artworks/search` · passed 3/3 live tests, ~82 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Example:
 
 ### Details of one artwork
 
-`entertainment.art_institute_chicag_artworks.get` · `GET /api/v1/artworks/{id}` · passed 3/3 live tests, ~36 ms
+`entertainment.art_institute_chicag_artworks.get` · `GET /api/v1/artworks/{id}` · passed 3/3 live tests, ~77 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -1,0 +1,224 @@
+{
+  "name": "ai.pureglobal/market-access",
+  "title": "Pure Global AI: Medical Device Market Access",
+  "description": "Medical device registration requirements, timelines, registries, laws, news, classifier and costs.",
+  "url": "https://pureglobal.ai/api/mcp",
+  "tools": [
+    {
+      "name": "search_registered_devices",
+      "title": "Is this device registered? (official registries)",
+      "description": "Is a product registered in a country, and who holds the registration? Searches Pure Global AI's copies of official medical-device registries in about 40 markets (for example US FDA 510(k), EU EUDAMED, China NMPA, Brazil ANVISA, Japan PMDA, Korea MFDS, India CDSCO) by product name, brand, manufacturer, generic device name or registration number. Returns up to 10 records with registration number, holder, class, status and dates as published, plus a link to the same search on pureglobal.ai.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "argentina",
+              "brazil",
+              "canada",
+              "colombia",
+              "costa-rica",
+              "cuba",
+              "ecuador",
+              "mexico",
+              "peru",
+              "usa",
+              "australia",
+              "bangladesh",
+              "china",
+              "hong-kong",
+              "india",
+              "indonesia",
+              "japan",
+              "chile",
+              "jordan",
+              "macau",
+              "malaysia",
+              "myanmar",
+              "pakistan",
+              "philippines",
+              "singapore",
+              "south-korea",
+              "taiwan",
+              "thailand",
+              "vietnam",
+              "egypt",
+              "south-africa",
+              "switzerland",
+              "tanzania",
+              "albania",
+              "belarus",
+              "eu",
+              "israel",
+              "russia",
+              "saudi-arabia",
+              "serbia",
+              "uk",
+              "uae"
+            ],
+            "description": "Registry market slug."
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "description": "Product, brand, manufacturer, generic device name or registration number."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "offset": {
+            "description": "Use nextOffset from a previous result to see more.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "country",
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "argentina",
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "media.market_access_search_registered_devices.search"
+    },
+    {
+      "name": "search_regulations",
+      "title": "Medical device laws and regulations",
+      "description": "What does the law actually say? Lists, searches and reads medical-device laws, regulations and official guidance that Pure Global AI keeps as readable text for 100+ countries. Use action=list with a jurisdiction (e.g. \"brazil\", \"eu\", \"usa\") to see the documents, action=search with a query to find passages, and action=read with a regulationId and anchor to read one passage. Each passage links to the exact highlighted text on pureglobal.ai and to the issuing authority's publication.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "search",
+              "read"
+            ],
+            "description": "List available regulation texts, search their passages, or read an exact passage."
+          },
+          "jurisdiction": {
+            "description": "Canonical jurisdiction ID from regulatory_taxonomy, such as brazil.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "regulationId": {
+            "description": "Canonical regulation ID from regulatory_taxonomy.",
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 160
+          },
+          "query": {
+            "description": "Focused passage search terms. Search requires a jurisdiction or regulationId.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 300
+          },
+          "language": {
+            "description": "Preferred BCP 47 language tag. English is preferred when available.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 20
+          },
+          "anchor": {
+            "description": "Exact stable passage anchor, such as rule-8 or art-5.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "blockTypes": {
+            "description": "Optional passage types to retrieve.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "preamble",
+                "chapter",
+                "section",
+                "article",
+                "paragraph",
+                "sole-paragraph",
+                "item",
+                "annex",
+                "rule",
+                "heading",
+                "body"
+              ]
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "description": "Document lists only: use nextOffset from the previous response to retrieve the next page.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "action": "list",
+        "limit": 3
+      },
+      "key": "media.market_access_search_regulations.search"
+    },
+    {
+      "name": "get_regulatory_updates",
+      "title": "Recent official regulatory updates",
+      "description": "What changed recently for medical devices in a country? Returns the latest official announcements from medical-device regulators (about 80 countries and the EU) collected by Pure Global AI: title, publication date, regulator and the original link. Filter by country, keyword and start date.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "country": {
+            "description": "Country name, e.g. \"Brazil\", \"Saudi Arabia\", \"EU\". Omit for all countries.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "query": {
+            "description": "Keyword in the title, e.g. \"UDI\", \"cybersecurity\", \"fees\".",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "since": {
+            "description": "Earliest publication date, YYYY, YYYY-MM or YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2})?(-\\d{2})?$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.market_access_get_regulatory_updates.get"
+    }
+  ]
+}

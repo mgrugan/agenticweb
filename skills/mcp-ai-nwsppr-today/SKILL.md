@@ -2,7 +2,7 @@
 
 Free, no sign-in: today's most important industry news, ranked, with sources and why each matters.
 
-Hosted MCP server `https://mcp.nwsppr.ai/signup`, listed in the official MCP registry as `ai.nwsppr/today`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.nwsppr.ai/signup`, listed in the official MCP registry as `ai.nwsppr/today`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

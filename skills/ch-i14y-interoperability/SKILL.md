@@ -6,13 +6,13 @@ Browse the Swiss federal catalogue of code lists and data concepts used across g
 - **Website:** https://www.i14y.admin.ch/en/home
 - **API:** https://api.i14y.admin.ch
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List concepts and code lists
 
-`data.ch_i14y_interoperabi_switzerland.list` · `GET /api/public/v1/concepts` · passed 3/3 live tests, ~580 ms
+`data.ch_i14y_interoperabi_switzerland.list` · `GET /api/public/v1/concepts` · passed 3/3 live tests, ~881 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

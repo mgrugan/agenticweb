@@ -2,7 +2,7 @@
 
 AI electrical drafting: create and edit 2D/3D drawings. Find equipment CAD, datasheets and manuals.
 
-Hosted MCP server `https://mcp.eloragrid.ai/mcp`, listed in the official MCP registry as `ai.eloragrid/elora`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.eloragrid.ai/mcp`, listed in the official MCP registry as `ai.eloragrid/elora`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

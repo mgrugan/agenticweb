@@ -2,7 +2,7 @@
 
 Prices, instant quotes and open dates for short-term and festival rental cleaning in Boulder, CO.
 
-Hosted MCP server `https://boulderrentalcleaning.com/mcp`, listed in the official MCP registry as `com.boulderrentalcleaning/booking`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://boulderrentalcleaning.com/mcp`, listed in the official MCP registry as `com.boulderrentalcleaning/booking`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
