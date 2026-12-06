@@ -20,7 +20,7 @@ concurrency:
 jobs:
   learn:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     env:
       HAS_CLAUDE_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
     steps:
@@ -43,13 +43,19 @@ jobs:
         run: pnpm agent crawl --max-sites 800 --concurrency 32 --max-minutes 20
 
       - name: Open-data portals (OpenDataSoft, CKAN) whose robots.txt allows their API
-        run: pnpm agent portals --concurrency 16 --max-minutes 25
+        run: pnpm agent portals --not arcgis --concurrency 16 --max-minutes 25
+
+      - name: Find more US cities, counties, states and agencies publishing on ArcGIS (a new slice of searches each day)
+        run: pnpm agent arcgis-discover --queries 40 --pages 5 --max-minutes 10
+
+      - name: Test the newly found US organisations (named institutions only, at least two working actions)
+        run: pnpm agent portals --platform arcgis --new --concurrency 100 --max-minutes 40
 
       - name: MCP registry servers (screened for malware, prompt injection and secret-stealing; read-only tools only)
         run: pnpm agent mcp --concurrency 24 --max-minutes 30
 
       - name: Re-test the hand-picked everyday sites
-        run: pnpm agent curate
+        run: pnpm agent curate --concurrency 16
 
       - name: Install a headless browser (renders docs pages that need JavaScript)
         if: env.HAS_CLAUDE_KEY == 'true'
@@ -66,7 +72,7 @@ jobs:
 
       - name: Commit new skills
         run: |
-          git add skills
+          git add skills packages/site-agent/seeds
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0

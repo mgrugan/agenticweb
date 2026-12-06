@@ -1,8 +1,10 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { politeGet, setHostDelay } from "./http.js";
+import { readArcgisSeeds } from "./arcgis.js";
 import { p } from "./curated-p.js";
+import { readWordpressSeeds } from "./wordpress.js";
 import { slugFor } from "./scout.js";
 import type { ApiOp, ApiSpec } from "./spec.js";
 
@@ -18,7 +20,11 @@ import type { ApiOp, ApiSpec } from "./spec.js";
  */
 export interface PortalCandidate {
   slug: string;
-  platform: "opendatasoft" | "ckan" | "socrata" | "arcgis";
+  platform: "opendatasoft" | "ckan" | "socrata" | "arcgis" | "wordpress";
+  /** WordPress only. */
+  category?: string;
+  place?: string;
+  word?: string;
   origin: string; // https://data.example.org
   apiBase: string; // e.g. https://data.example.org/api/3/action
   title: string | null;
@@ -106,11 +112,10 @@ export async function portalCandidates(): Promise<PortalCandidate[]> {
   }
   // 4. ArcGIS servers run by US cities, counties, states and agencies (seeds/arcgis.json, taken from the public
   //    ArcGIS Online search). Many organisations share one host, so these are keyed by their own address.
-  const arcgis = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "arcgis.json");
   const list = [...out.values()];
-  if (existsSync(arcgis)) {
+  {
     const seen = new Set(list.map((c) => c.slug));
-    for (const e of JSON.parse(readFileSync(arcgis, "utf8")) as Array<{ base: string; slug: string; name: string; services: NonNullable<PortalCandidate["services"]> }>) {
+    for (const e of readArcgisSeeds()) {
       if (seen.has(e.slug)) continue;
       seen.add(e.slug);
       // Esri's shared hosting serves thousands of separate organisations from a handful of hosts; still one
@@ -118,6 +123,15 @@ export async function portalCandidates(): Promise<PortalCandidate[]> {
       const h = new URL(e.base).hostname;
       if (/^services\d*\.arcgis\.com$/.test(h)) setHostDelay(h, 250, 250);
       list.push({ slug: e.slug, platform: "arcgis", origin: e.base, apiBase: e.base.replace(/\/services$/, ""), title: e.name, services: e.services });
+    }
+  }
+  // 5. Official US government and university websites with an open WordPress interface (seeds/wordpress.json).
+  {
+    const seen = new Set(list.map((c) => c.slug));
+    for (const e of readWordpressSeeds()) {
+      if (seen.has(e.slug)) continue;
+      seen.add(e.slug);
+      list.push({ slug: e.slug, platform: "wordpress", origin: e.origin, apiBase: `${e.origin}/wp-json/wp/v2`, title: e.name, category: e.category, place: e.place, word: e.word });
     }
   }
   return list;
@@ -355,7 +369,32 @@ async function arcgisSpec(c: PortalCandidate): Promise<Built | string> {
   return { name: portal, spec: { title: portal, description: `Public records and map data published by ${portal} in the United States: ${clip(picked.map((s) => s.title).join(", "), 160)}.`, baseUrl: c.apiBase, ops } };
 }
 
+function wordpressSpec(c: PortalCandidate): Built {
+  const site = c.title ?? host(c.origin);
+  const where = c.place ? ` (${c.place})` : "";
+  const list = (what: string) => [
+    p("search", "string", undefined, { description: `Words to look for in ${what}` }),
+    p("per_page", "integer", 5, { required: true, description: "How many results (max 100)" }),
+    p("page", "integer", undefined, { description: "Page number, for more results" }),
+    p("_fields", "string", "id,date,link,title,excerpt", { required: true, description: "Keep as is: the fields to return" }),
+  ];
+  const ops: ApiOp[] = [
+    op({ path: "/posts", operationId: "latestNews", summary: clip(`Latest news and announcements from ${site}`, 90), description: `Latest news, announcements and notices published on the official website of ${site}${where}, newest first. Add search words to narrow them down.`, tags: ["news"], params: list("news and announcements") }),
+    op({ path: "/pages", operationId: "findPages", summary: clip(`Find pages on the official website of ${site}`, 90), description: `Find information pages (services, departments, contacts, how-to guides) on the official website of ${site}${where}.`, tags: ["pages"], params: list("page titles and text") }),
+    op({
+      path: "/search",
+      operationId: "searchSite",
+      summary: clip(`Search everything on the official website of ${site}`, 90),
+      description: `Search all news and pages on the official website of ${site}${where} and get matching titles with links.`,
+      tags: ["search"],
+      params: [p("search", "string", c.word ?? "news", { required: true, description: "Words to search for" }), p("per_page", "integer", 5, { required: true, description: "How many results (max 100)" })],
+    }),
+  ];
+  return { name: site, spec: { title: site, description: `The official website of ${site}${where}: latest news and announcements, information pages and site-wide search.`, baseUrl: c.apiBase, ops } };
+}
+
 export async function portalSpec(c: PortalCandidate): Promise<Built | string> {
   if (c.platform === "arcgis") return arcgisSpec(c);
+  if (c.platform === "wordpress") return wordpressSpec(c);
   return c.platform === "opendatasoft" ? odsSpec(c) : c.platform === "socrata" ? socrataSpec(c) : ckanSpec(c);
 }

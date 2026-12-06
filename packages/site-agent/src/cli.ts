@@ -165,15 +165,31 @@ async function main() {
     console.log(`${r.verdicts.length} screened, ${accepted.length} accepted, ${rejected.filter((v) => v.danger).length} flagged dangerous; ${onFile.length} servers on file`);
     return;
   }
+  if (cmd === "arcgis-discover") {
+    // Find more US organisations publishing on ArcGIS (a different slice of searches each day).
+    const { discoverArcgis } = await import("./arcgis.js");
+    const r = await discoverArcgis({ queries: Number(flag("queries", "40")), pages: Number(flag("pages", "5")), offset: Number(flag("offset", "0")), ...(Number(flag("max-minutes", "0")) > 0 ? { stopAt: deadline } : {}) });
+    console.log(`asked ${r.asked} searches, saw ${r.found} organisations, added ${r.added} new ones (${r.total} on the list)`);
+    return;
+  }
+  if (cmd === "wp-discover") {
+    // Find official US government and university websites with an open WordPress search interface.
+    const { discoverWordpress } = await import("./wordpress.js");
+    const r = await discoverWordpress({ slice: Number(flag("slice", "3000")), offset: Number(flag("offset", "0")), concurrency: Number(flag("concurrency", "100")), ...(Number(flag("max-minutes", "0")) > 0 ? { stopAt: deadline } : {}) });
+    console.log(`checked ${r.checked} institutions, added ${r.added} new sites (${r.total} on the list)`);
+    return;
+  }
   if (cmd === "portals") {
     // Open-data portals: every portal on a platform shares one API, so one template covers them all.
     const index = readIndex(outDir);
     const knownHosts = new Set(index.flatMap((e) => [e.apiBase, e.homepage].filter((u): u is string => !!u).map((u) => new URL(u).hostname)));
     const match = flag("match");
-    let candidates = (await portalCandidates()).filter((c) => (c.platform === "arcgis" ? !args.includes("--new") || !index.some((e) => e.slug === c.slug) : !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug)));
+    let candidates = (await portalCandidates()).filter((c) => (c.platform === "wordpress" && knownHosts.has(new URL(c.origin).hostname) && !index.some((e) => e.slug === c.slug) ? false : c.platform === "arcgis" || c.platform === "wordpress" ? !args.includes("--new") || !index.some((e) => e.slug === c.slug) : !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug)));
     if (match) candidates = candidates.filter((c) => c.origin.includes(match));
     const platform = flag("platform");
     if (platform) candidates = candidates.filter((c) => c.platform === platform);
+    const not = flag("not");
+    if (not) candidates = candidates.filter((c) => !not.split(",").includes(c.platform));
     candidates = candidates.slice(0, Number(flag("limit", "2000")));
     console.log(`${candidates.length} open-data portals to check`);
     let done = 0;
@@ -183,9 +199,14 @@ async function main() {
       const built = await portalSpec(c).catch((e: Error) => `agent error: ${e.message.slice(0, 100)}`);
       if (typeof built === "string") o = { status: "skipped", slug: c.slug, reason: built };
       else
-        o = await learnSite({ slug: c.slug, specUrl: c.apiBase, prebuilt: built.spec, categories: [], category: "government", homepage: c.origin, source: "portal" }, outDir, { mapPages: c.platform === "arcgis" ? 0 : 1 }).catch(
+        o = await learnSite({ slug: c.slug, specUrl: c.apiBase, prebuilt: built.spec, categories: [], category: c.category ?? "government", homepage: c.origin, source: "portal" }, outDir, { mapPages: c.platform === "arcgis" || c.platform === "wordpress" ? 0 : 1 }).catch(
           (e: Error): Outcome => ({ status: "skipped", slug: c.slug, reason: `agent error: ${e.message.slice(0, 100)}` }),
         );
+      if (o.status === "learned" && c.platform === "arcgis" && o.entry.actions < 2) {
+        // A list of services with no readable data behind it is not useful to anyone.
+        (await import("node:fs")).rmSync(join(outDir, c.slug), { recursive: true, force: true });
+        o = { status: "skipped", slug: c.slug, reason: "only one action passed live testing" };
+      }
       log(o, done++, candidates.length);
       if (o.status === "learned") {
         const at = index.findIndex((e) => e.slug === o.entry.slug);
@@ -399,7 +420,7 @@ async function main() {
         pruned++;
         continue;
       }
-      if (keep.length !== m.actions.length) {
+      if (keep.length !== m.actions.length && existsSync(join(outDir, d.name, "openapi.json"))) {
         const specPath = join(outDir, d.name, "openapi.json");
         const spec = JSON.parse(readFileSync(specPath, "utf8")) as { paths: Record<string, unknown> };
         for (const path of Object.keys(spec.paths)) if (LOW_VALUE_PATH.test(path)) delete spec.paths[path];
