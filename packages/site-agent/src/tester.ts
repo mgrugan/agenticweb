@@ -25,7 +25,9 @@ function looksLikeError(body: unknown): string | null {
   const keys = Object.keys(o);
   if (keys.length === 0) return "empty object";
   if (o.success === false || o.ok === false) return "site reported failure";
-  if ((o.error && o.error !== null && o.error !== false) || (Array.isArray(o.errors) && o.errors.length)) return "site returned an error";
+  // An empty list or object under "error" means "no errors" (Kraken answers every call with "error": []).
+  const hasError = Array.isArray(o.error) ? o.error.length > 0 : o.error && typeof o.error === "object" ? Object.keys(o.error).length > 0 : Boolean(o.error);
+  if (hasError || (Array.isArray(o.errors) && o.errors.length)) return "site returned an error";
   if (typeof o.status === "string" && /^(error|fail)/i.test(o.status)) return "site returned an error";
   return null;
 }

@@ -1,7 +1,8 @@
 import { createInterface } from "node:readline";
 import { Readable } from "node:stream";
-import { rmSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { USER_AGENT } from "@iae/integrations";
 import { readIndex, writeIndex } from "./skill.js";
 
@@ -18,6 +19,10 @@ export const BLOCKLISTS: Record<string, string> = {
 };
 
 // Large, plainly legitimate platforms that broad lists sometimes include; a listing of one of these is not acted on.
+/** Sites removed by screening, so the daily run does not learn them again. */
+const BLOCKED = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "blocked.txt");
+export const blockedSlugs = (): Set<string> => new Set(existsSync(BLOCKED) ? readFileSync(BLOCKED, "utf8").split("\n").map((l) => l.split("\t")[0]!).filter(Boolean) : []);
+
 const TRUSTED = /(^|\.)(github\.com|coinbase\.com)$/;
 const bare = (u: string) => new URL(u).hostname.toLowerCase().replace(/^www\./, "");
 
@@ -64,6 +69,10 @@ export async function screenLibrary(outDir: string, opts: { dryRun?: boolean } =
   if (!opts.dryRun && removed.length) {
     for (const r of removed) rmSync(join(outDir, r.slug), { recursive: true, force: true });
     writeIndex(outDir, index.filter((e) => !hit.has(e.slug)));
+    const known = blockedSlugs();
+    const lines = existsSync(BLOCKED) ? readFileSync(BLOCKED, "utf8").trimEnd().split("\n").filter(Boolean) : [];
+    for (const r of removed) if (!known.has(r.slug)) lines.push(`${r.slug}\t${r.host}\t${r.list}`);
+    writeFileSync(BLOCKED, `${lines.sort().join("\n")}\n`);
   }
   return { lists, entries, removed };
 }

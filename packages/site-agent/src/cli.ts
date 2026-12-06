@@ -184,7 +184,8 @@ async function main() {
     const index = readIndex(outDir);
     const knownHosts = new Set(index.flatMap((e) => [e.apiBase, e.homepage].filter((u): u is string => !!u).map((u) => new URL(u).hostname)));
     const match = flag("match");
-    let candidates = (await portalCandidates()).filter((c) => (c.platform === "wordpress" && knownHosts.has(new URL(c.origin).hostname) && !index.some((e) => e.slug === c.slug) ? false : c.platform === "arcgis" || c.platform === "wordpress" ? !args.includes("--new") || !index.some((e) => e.slug === c.slug) : !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug)));
+    const blockedPortals = (await import("./screen.js")).blockedSlugs();
+    let candidates = (await portalCandidates()).filter((c) => !blockedPortals.has(c.slug)).filter((c) => (c.platform === "wordpress" && knownHosts.has(new URL(c.origin).hostname) && !index.some((e) => e.slug === c.slug) ? false : c.platform === "arcgis" || c.platform === "wordpress" ? !args.includes("--new") || !index.some((e) => e.slug === c.slug) : !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug)));
     if (match) candidates = candidates.filter((c) => c.origin.includes(match));
     const platform = flag("platform");
     if (platform) candidates = candidates.filter((c) => c.platform === platform);
@@ -224,7 +225,9 @@ async function main() {
     const only = flag("match");
     // --new: only sites that are not in the library yet (used after adding entries).
     const have = new Set(index.map((e) => e.slug));
-    const sites = (only ? CURATED.filter((s) => s.slug.includes(only)) : CURATED).filter((s) => !args.includes("--new") || !have.has(s.slug));
+    const { blockedSlugs } = await import("./screen.js");
+    const blocked = blockedSlugs();
+    const sites = (only ? CURATED.filter((s) => s.slug.includes(only)) : CURATED).filter((s) => !blocked.has(s.slug) && (!args.includes("--new") || !have.has(s.slug)));
     let done = 0;
     // Different sites are different hosts, so a few can be tested side by side (each host is still paced on its own).
     await mapLimit(sites, Number(flag("concurrency", "6")), async (site) => {

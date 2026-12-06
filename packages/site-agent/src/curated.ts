@@ -13,6 +13,7 @@ import { ACCOUNTING_2 } from "./curated-accounting-2.js";
 import { TEACHING_2 } from "./curated-teaching-2.js";
 import { DATA_AGENCY_2 } from "./curated-data-agency-2.js";
 import { CONSULTING_2 } from "./curated-consulting-2.js";
+import { FINANCE_3 } from "./curated-finance-3.js";
 
 /**
  * Hand-picked, genuinely useful websites. Each one is free, needs no account or key, and its robots.txt
@@ -236,7 +237,7 @@ const DROP = new Set([
  * market and competitor signals). Several researchers covered overlapping ground, so when two entries from
  * different lists use the same host, the one with more actions is kept.
  */
-const WORKFLOW_LISTS: CuratedSite[][] = [FIN_COMPLIANCE, MKT_WEB, MKT_INTEL, FIN_MARKETS, ACCOUNTING, TEACHING, DATA_AGENCY, CONSULTING, ACCOUNTING_2, TEACHING_2, DATA_AGENCY_2, CONSULTING_2];
+const WORKFLOW_LISTS: CuratedSite[][] = [FIN_COMPLIANCE, MKT_WEB, MKT_INTEL, FIN_MARKETS, ACCOUNTING, TEACHING, DATA_AGENCY, CONSULTING, ACCOUNTING_2, TEACHING_2, DATA_AGENCY_2, CONSULTING_2, FINANCE_3];
 const WORKFLOW: CuratedSite[] = (() => {
   const best = new Map<string, { site: CuratedSite; list: number }>();
   const out: CuratedSite[] = [];

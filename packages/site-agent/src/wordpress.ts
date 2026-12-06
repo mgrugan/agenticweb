@@ -59,6 +59,7 @@ const KINDS: Record<string, { prefix: string; category: string }> = {
   mus: { prefix: "usmuseum", category: "places" },
   bank: { prefix: "usbank", category: "finance" },
   cu: { prefix: "uscu", category: "finance" },
+  fin: { prefix: "usfin", category: "finance" },
   co: { prefix: "uscompany", category: "business" },
   hosp: { prefix: "ushospital", category: "health" },
   lib: { prefix: "uslibrary", category: "education" },
