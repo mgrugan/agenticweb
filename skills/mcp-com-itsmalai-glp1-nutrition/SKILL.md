@@ -2,7 +2,7 @@
 
 Free GLP-1 nutrition facts: USDA food lookup, protein and calorie targets, medication guides.
 
-Hosted MCP server `https://mcp.itsmalai.com/open`, listed in the official MCP registry as `com.itsmalai/glp1-nutrition`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.itsmalai.com/open`, listed in the official MCP registry as `com.itsmalai/glp1-nutrition`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

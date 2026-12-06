@@ -6,13 +6,13 @@ A word-finding tool for writers: get words with a similar meaning, synonyms, rhy
 - **Website:** https://www.datamuse.com/api/
 - **API:** https://api.datamuse.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Words with a similar meaning to a word or phrase
 
-`text.datamuse_words.list` · `GET /words` · passed 3/3 live tests, ~34 ms
+`text.datamuse_words.list` · `GET /words` · passed 3/3 live tests, ~59 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Synonyms of a word
 
-`text.datamuse_words2.list` · `GET /words` · passed 3/3 live tests, ~30 ms
+`text.datamuse_words2.list` · `GET /words` · passed 3/3 live tests, ~74 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Words that rhyme with a word
 
-`text.datamuse_words3.list` · `GET /words` · passed 3/3 live tests, ~18 ms
+`text.datamuse_words3.list` · `GET /words` · passed 3/3 live tests, ~59 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -72,7 +72,7 @@ Example:
 
 ### Words that sound like a word (useful when checking brand names)
 
-`text.datamuse_words4.list` · `GET /words` · passed 3/3 live tests, ~38 ms
+`text.datamuse_words4.list` · `GET /words` · passed 3/3 live tests, ~57 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -92,7 +92,7 @@ Example:
 
 ### Complete a partly typed word
 
-`text.datamuse_words.search` · `GET /sug` · passed 3/3 live tests, ~22 ms
+`text.datamuse_words.search` · `GET /sug` · passed 3/3 live tests, ~49 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

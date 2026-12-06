@@ -6,13 +6,13 @@ Look up a product by its barcode number: name, brand, category, images and the p
 - **Website:** https://www.upcitemdb.com/wp/docs/main/development/getting-started/
 - **API:** https://api.upcitemdb.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Product name, brand, category and shop offers for a barcode
 
-`shopping.upcitemdb_barcode_lo_products.get` · `GET /prod/trial/lookup` · passed 3/3 live tests, ~48 ms
+`shopping.upcitemdb_barcode_lo_products.get` · `GET /prod/trial/lookup` · passed 3/3 live tests, ~132 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

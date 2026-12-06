@@ -6,13 +6,13 @@ Match free-text medical terms to standard MeSH subject headings and their identi
 - **Website:** https://id.nlm.nih.gov/mesh/swagger/ui
 - **API:** https://id.nlm.nih.gov
 - **robots.txt:** 7 rules apply, crawl delay 2s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find MeSH descriptors by label
 
-`health.nlm_mesh_lookup_mesh.get` · `GET /mesh/lookup/descriptor` · passed 3/3 live tests, ~50 ms
+`health.nlm_mesh_lookup_mesh.get` · `GET /mesh/lookup/descriptor` · passed 3/3 live tests, ~57 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

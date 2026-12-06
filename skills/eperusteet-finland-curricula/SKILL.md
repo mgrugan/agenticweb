@@ -6,13 +6,13 @@ Search Finland's national core curricula and vocational qualification requiremen
 - **Website:** https://eperusteet.opintopolku.fi/
 - **API:** https://eperusteet.opintopolku.fi
 - **robots.txt:** 14 rules apply, crawl delay 30s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Finnish national curricula and qualification requirements
 
-`education.eperusteet_finland_c_curriculum.get` · `GET /eperusteet-service/api/external/perusteet` · passed 3/3 live tests, ~319 ms
+`education.eperusteet_finland_c_curriculum.get` · `GET /eperusteet-service/api/external/perusteet` · passed 3/3 live tests, ~422 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

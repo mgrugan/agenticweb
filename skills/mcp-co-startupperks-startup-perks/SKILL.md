@@ -2,7 +2,7 @@
 
 Find the startup credits, perks and deals a company qualifies for, across 3,000+ cited programs.
 
-Hosted MCP server `https://startupperks.co/mcp`, listed in the official MCP registry as `co.startupperks/startup-perks`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://startupperks.co/mcp`, listed in the official MCP registry as `co.startupperks/startup-perks`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

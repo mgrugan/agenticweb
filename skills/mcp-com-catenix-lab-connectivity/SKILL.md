@@ -2,7 +2,7 @@
 
 Check if a lab or point-of-care analyzer connects to your EHR or LIS, how, and plan the lab setup.
 
-Hosted MCP server `https://www.catenix.com/api/mcp`, listed in the official MCP registry as `com.catenix/lab-connectivity`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.catenix.com/api/mcp`, listed in the official MCP registry as `com.catenix/lab-connectivity`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

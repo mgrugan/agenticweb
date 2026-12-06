@@ -6,13 +6,13 @@ Search JSR, the newer registry for JavaScript and TypeScript packages, and see e
 - **Website:** https://jsr.io/docs/api
 - **API:** https://api.jsr.io
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search packages by keyword
 
-`developer.jsr_packages_packages.search` · `GET /packages` · passed 3/3 live tests, ~86 ms
+`developer.jsr_packages_packages.search` · `GET /packages` · passed 3/3 live tests, ~81 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Pregnancy and baby guidance by week or age: UK, US, Türkiye, general elsewhere. Not medical advice.
 
-Hosted MCP server `https://api.proactiveparent.app/mcp`, listed in the official MCP registry as `app.proactiveparent/guidance`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.proactiveparent.app/mcp`, listed in the official MCP registry as `app.proactiveparent/guidance`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Official European Union statistics from Eurostat: inflation, unemployment, GDP g
 - **Website:** https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api
 - **API:** https://ec.europa.eu
 - **robots.txt:** 203 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Monthly 10-year government bond yield (Maastricht criterion)
 
-`finance.eurostat_statistics_yields.get` · `GET /eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_m` · passed 3/3 live tests, ~224 ms
+`finance.eurostat_statistics_yields.get` · `GET /eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_m` · passed 3/3 live tests, ~184 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Example:
 
 ### Annual inflation rate (HICP) by month
 
-`finance.eurostat_statistics_inflation.get` · `GET /eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr` · passed 3/3 live tests, ~147 ms
+`finance.eurostat_statistics_inflation.get` · `GET /eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr` · passed 3/3 live tests, ~142 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Example:
 
 ### Quarterly real GDP growth
 
-`finance.eurostat_statistics_gdp.get` · `GET /eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp` · passed 3/3 live tests, ~157 ms
+`finance.eurostat_statistics_gdp.get` · `GET /eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp` · passed 3/3 live tests, ~139 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -86,7 +86,7 @@ Example:
 
 ### Monthly unemployment rate
 
-`finance.eurostat_statistics_labour.get` · `GET /eurostat/api/dissemination/statistics/1.0/data/une_rt_m` · passed 3/3 live tests, ~156 ms
+`finance.eurostat_statistics_labour.get` · `GET /eurostat/api/dissemination/statistics/1.0/data/une_rt_m` · passed 3/3 live tests, ~204 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

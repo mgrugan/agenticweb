@@ -2,7 +2,7 @@
 
 Find an MCP server for a task. See if its endpoint answers and what its tools cost in context.
 
-Hosted MCP server `https://mcp.stork.ai/mcp?tools=directory`, listed in the official MCP registry as `ai.stork/mcp-directory`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.stork.ai/mcp?tools=directory`, listed in the official MCP registry as `ai.stork/mcp-directory`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

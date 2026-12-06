@@ -2,7 +2,7 @@
 
 Signed, Merkle-proofed, on-chain-anchored trust records for MCP servers. Verify, do not trust.
 
-Hosted MCP server `https://api.forumtrust.ai/mcp`, listed in the official MCP registry as `ai.forumtrust/forum`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.forumtrust.ai/mcp`, listed in the official MCP registry as `ai.forumtrust/forum`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

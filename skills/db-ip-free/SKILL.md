@@ -6,13 +6,13 @@ Find the country, region and city of an IP address.
 - **Website:** https://db-ip.com/api/doc.php
 - **API:** https://api.db-ip.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Country, region and city of an IP address
 
-`places.db_ip_free_geolocation.get` · `GET /v2/free/{ip}` · passed 3/3 live tests, ~55 ms
+`places.db_ip_free_geolocation.get` · `GET /v2/free/{ip}` · passed 3/3 live tests, ~51 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

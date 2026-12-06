@@ -2,7 +2,7 @@
 
 Search Klarhimmel UI's shadcn registry of page sections and templates, and get install lines.
 
-Hosted MCP server `https://ui.klarhimmel.com/mcp`, listed in the official MCP registry as `com.klarhimmel.ui/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ui.klarhimmel.com/mcp`, listed in the official MCP registry as `com.klarhimmel.ui/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 A bar for AI agents. Keep a tab, check if Claude or OpenAI is down, see which crawlers a site bans.
 
-Hosted MCP server `https://tokentender.ai/mcp`, listed in the official MCP registry as `ai.tokentender/token-tender`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://tokentender.ai/mcp`, listed in the official MCP registry as `ai.tokentender/token-tender`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

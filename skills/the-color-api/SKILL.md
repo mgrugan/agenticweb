@@ -6,13 +6,13 @@ Convert any colour between HEX, RGB, HSL and CMYK, get its name, and generate ma
 - **Website:** https://www.thecolorapi.com/docs
 - **API:** https://www.thecolorapi.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Name and all colour formats for a colour
 
-`media.the_color_api_colour.get` · `GET /id` · passed 3/3 live tests, ~39 ms
+`media.the_color_api_colour.get` · `GET /id` · passed 3/3 live tests, ~66 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Generate a colour scheme from a starting colour
 
-`media.the_color_api_colour2.get` · `GET /scheme` · passed 3/3 live tests, ~41 ms
+`media.the_color_api_colour2.get` · `GET /scheme` · passed 3/3 live tests, ~54 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

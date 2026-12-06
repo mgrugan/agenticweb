@@ -6,13 +6,13 @@ Find NASA's science visualisations and animations of Earth, the Sun, planets and
 - **Website:** https://svs.gsfc.nasa.gov/help/#apis
 - **API:** https://svs.gsfc.nasa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search NASA visualisations by keyword
 
-`science.us_nasa_svs_visualisations.search` · `GET /api/search/` · passed 3/3 live tests, ~80 ms
+`science.us_nasa_svs_visualisations.search` · `GET /api/search/` · passed 3/3 live tests, ~105 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

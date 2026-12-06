@@ -2,7 +2,7 @@
 
 Polish flat prices on deweloperuch.pl: RCN sale prices (valuation, stats, rankings), asking prices.
 
-Hosted MCP server `https://mcp.wondel.ai/deweloperuch/mcp`, listed in the official MCP registry as `ai.wondel/deweloperuch`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.wondel.ai/deweloperuch/mcp`, listed in the official MCP registry as `ai.wondel/deweloperuch`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

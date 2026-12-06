@@ -2,7 +2,7 @@
 
 Gemology lessons to search and quote: the 4 Cs, diamond anatomy, grading reports, moissanite
 
-Hosted MCP server `https://digitalgemology.com/mcp/learn`, listed in the official MCP registry as `com.digitalgemology/gemology-lessons`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://digitalgemology.com/mcp/learn`, listed in the official MCP registry as `com.digitalgemology/gemology-lessons`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

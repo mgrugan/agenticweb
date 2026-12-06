@@ -2,7 +2,7 @@
 
 Exact US seller fees, payout and profit for eBay, Poshmark, Mercari, Etsy, Amazon and 7 more.
 
-Hosted MCP server `https://mcp.fliprofit.com/mcp`, listed in the official MCP registry as `com.fliprofit/fee-calculator`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.fliprofit.com/mcp`, listed in the official MCP registry as `com.fliprofit/fee-calculator`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

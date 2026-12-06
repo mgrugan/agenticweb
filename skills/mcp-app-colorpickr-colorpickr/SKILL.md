@@ -2,7 +2,7 @@
 
 Contrast checks with fixes, OKLCH harmonies, palettes, color-blind previews and code export.
 
-Hosted MCP server `https://colorpickr.app/mcp`, listed in the official MCP registry as `app.colorpickr/colorpickr`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://colorpickr.app/mcp`, listed in the official MCP registry as `app.colorpickr/colorpickr`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

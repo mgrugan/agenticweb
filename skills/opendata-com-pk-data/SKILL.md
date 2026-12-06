@@ -6,13 +6,13 @@ Open data published by Open Data Pakistan: search its datasets, see their detail
 - **Website:** https://opendata.com.pk
 - **API:** https://opendata.com.pk/api/3/action
 - **robots.txt:** 5 rules apply, crawl delay 10s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the datasets published on Open Data Pakistan
 
-`government.opendata_pk_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~140 ms
+`government.opendata_pk_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~1436 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get a dataset's details and download links on Open Data Pakistan
 
-`government.opendata_pk_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~118 ms
+`government.opendata_pk_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~382 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Example:
 
 ### Get rows from any data table on Open Data Pakistan
 
-`government.opendata_pk_data_rows.search` · `GET /datastore_search` · passed 3/3 live tests, ~177 ms
+`government.opendata_pk_data_rows.search` · `GET /datastore_search` · passed 3/3 live tests, ~225 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

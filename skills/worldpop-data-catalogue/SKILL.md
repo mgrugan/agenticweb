@@ -6,13 +6,13 @@ Find gridded population datasets for any country and year, with download links a
 - **Website:** https://www.worldpop.org/sdi/introapi/
 - **API:** https://hub.worldpop.org
 - **robots.txt:** 5 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List WorldPop data categories
 
-`data.worldpop_data_catalo_datasets.get` · `GET /rest/data` · passed 3/3 live tests, ~347 ms
+`data.worldpop_data_catalo_datasets.get` · `GET /rest/data` · passed 3/3 live tests, ~368 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List population datasets for a country
 
-`data.worldpop_data_catalo_population.get` · `GET /rest/data/pop/wpgp` · passed 3/3 live tests, ~509 ms
+`data.worldpop_data_catalo_population.get` · `GET /rest/data/pop/wpgp` · passed 3/3 live tests, ~955 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

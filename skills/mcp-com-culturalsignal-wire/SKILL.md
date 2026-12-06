@@ -2,7 +2,7 @@
 
 Art-world news wire: latest stories, search, art jobs, fair calendar and salary data. Free.
 
-Hosted MCP server `https://culturalsignal.com/api/mcp`, listed in the official MCP registry as `com.culturalsignal/wire`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://culturalsignal.com/api/mcp`, listed in the official MCP registry as `com.culturalsignal/wire`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Live material weakness status and Clock figures for public companies, from their own SEC filings.
 
-Hosted MCP server `https://ctrlworx.com/wp-json/ctrlworx/v1/ask-the-clock`, listed in the official MCP registry as `com.ctrlworx/ask-the-clock`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ctrlworx.com/wp-json/ctrlworx/v1/ask-the-clock`, listed in the official MCP registry as `com.ctrlworx/ask-the-clock`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

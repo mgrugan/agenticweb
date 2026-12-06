@@ -2,7 +2,7 @@
 
 GS1 barcodes, check digits, freight class, CBM, Julian dates and shelf life, worked out from input.
 
-Hosted MCP server `https://eancheck.com/api/mcp`, listed in the official MCP registry as `com.eancheck/barcode-tools`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://eancheck.com/api/mcp`, listed in the official MCP registry as `com.eancheck/barcode-tools`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Read-only: search US local businesses, read a page, counts and prices. Free, no key.
 
-Hosted MCP server `https://1network.com/mcp/readonly`, listed in the official MCP registry as `com.1network/directory-readonly`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://1network.com/mcp/readonly`, listed in the official MCP registry as `com.1network/directory-readonly`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Check AI crawler robots.txt policy and monitor public-site policy, sitemap, and llms.txt changes.
 
-Hosted MCP server `https://actablesite.com/mcp/`, listed in the official MCP registry as `com.actablesite/ai-crawler-robots-monitor`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://actablesite.com/mcp/`, listed in the official MCP registry as `com.actablesite/ai-crawler-robots-monitor`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

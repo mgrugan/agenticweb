@@ -6,13 +6,13 @@ The Texas Education Agency's official curriculum standards (TEKS) as machine-rea
 - **Website:** https://teks.texasgateway.org
 - **API:** https://teks.texasgateway.org
 - **robots.txt:** 40 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the published standards frameworks
 
-`education.us_texas_teks_case_standards.list` · `GET /ims/case/v1p0/CFDocuments` · passed 3/3 live tests, ~132 ms
+`education.us_texas_teks_case_standards.list` · `GET /ims/case/v1p0/CFDocuments` · passed 3/3 live tests, ~203 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get the details of one standards framework
 
-`education.us_texas_teks_case_standards.get` · `GET /ims/case/v1p0/CFDocuments/{id}` · passed 3/3 live tests, ~96 ms
+`education.us_texas_teks_case_standards.get` · `GET /ims/case/v1p0/CFDocuments/{id}` · passed 3/3 live tests, ~181 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

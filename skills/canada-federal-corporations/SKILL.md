@@ -6,13 +6,13 @@ Federal corporation records from Corporations Canada: status, registered address
 - **Website:** https://ised-isde.canada.ca/site/corporations-canada/en/accessing-federal-corporation-json-datasets
 - **API:** https://ised-isde.canada.ca
 - **robots.txt:** 44 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a Canadian federal corporation by number
 
-`government.canada_federal_corpo_companies.get` · `GET /cc/lgcy/api/corporations/{id}.json` · passed 3/3 live tests, ~77 ms
+`government.canada_federal_corpo_companies.get` · `GET /cc/lgcy/api/corporations/{id}.json` · passed 3/3 live tests, ~162 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

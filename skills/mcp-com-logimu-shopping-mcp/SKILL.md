@@ -2,7 +2,7 @@
 
 Amazon (11 marketplaces) and Walmart US product data: search, prices, stock, history, sellers.
 
-Hosted MCP server `https://api.logimu.com/mcp`, listed in the official MCP registry as `com.logimu/shopping-mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.logimu.com/mcp`, listed in the official MCP registry as `com.logimu/shopping-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

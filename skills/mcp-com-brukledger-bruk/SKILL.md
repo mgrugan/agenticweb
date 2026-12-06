@@ -2,7 +2,7 @@
 
 Verified XRP Ledger answers with proof: payment, send, and issuer checks. Pay per call via x402.
 
-Hosted MCP server `https://bruk-agent-api.fly.dev/mcp`, listed in the official MCP registry as `com.brukledger/bruk`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://bruk-agent-api.fly.dev/mcp`, listed in the official MCP registry as `com.brukledger/bruk`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

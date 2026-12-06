@@ -2,7 +2,7 @@
 
 Macro, market and decision intelligence over x402. Gaps are unavailable rather than estimated.
 
-Hosted MCP server `https://pay.edge-agents.ai/mcp`, listed in the official MCP registry as `ai.edge-agents/intelligence`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://pay.edge-agents.ai/mcp`, listed in the official MCP registry as `ai.edge-agents/intelligence`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

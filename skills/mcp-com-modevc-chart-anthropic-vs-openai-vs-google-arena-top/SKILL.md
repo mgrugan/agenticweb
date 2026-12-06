@@ -2,7 +2,7 @@
 
 Anthropic holds 8 of the Arena top 20, Google 7 and OpenAI 0. In Apr 2025 OpenAI held 9 and.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-anthropic-vs-openai-vs-google-arena-top-20`, listed in the official MCP registry as `com.modevc/chart-anthropic-vs-openai-vs-google-arena-top-20`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-anthropic-vs-openai-vs-google-arena-top-20`, listed in the official MCP registry as `com.modevc/chart-anthropic-vs-openai-vs-google-arena-top-20`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

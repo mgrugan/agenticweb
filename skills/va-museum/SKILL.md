@@ -6,13 +6,13 @@ Search over a million objects of art, design, fashion and advertising from Londo
 - **Website:** https://developers.vam.ac.uk/guide/v2/welcome.html
 - **API:** https://api.vam.ac.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the V&A collection
 
-`media.va_museum_art.search` · `GET /v2/objects/search` · passed 3/3 live tests, ~318 ms
+`media.va_museum_art.search` · `GET /v2/objects/search` · passed 3/3 live tests, ~421 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Full record of one object
 
-`media.va_museum_art.get` · `GET /v2/object/{systemNumber}` · passed 3/3 live tests, ~110 ms
+`media.va_museum_art.get` · `GET /v2/object/{systemNumber}` · passed 3/3 live tests, ~177 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

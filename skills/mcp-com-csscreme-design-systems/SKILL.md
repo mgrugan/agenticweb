@@ -2,7 +2,7 @@
 
 Give your agent a real design system: tokens, measured WCAG contrast, and rules to follow.
 
-Hosted MCP server `https://csscreme.com/mcp`, listed in the official MCP registry as `com.csscreme/design-systems`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://csscreme.com/mcp`, listed in the official MCP registry as `com.csscreme/design-systems`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Look up the state, county and measurement-type codes used by the national Water 
 - **Website:** https://www.waterqualitydata.us/webservices_documentation/
 - **API:** https://www.waterqualitydata.us
 - **robots.txt:** 4 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Groups of water measurements
 
-`science.us_water_quality_por_codes.get` · `GET /Codes/characteristictype` · passed 3/3 live tests, ~56 ms
+`science.us_water_quality_por_codes.get` · `GET /Codes/characteristictype` · passed 3/3 live tests, ~37 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### County codes for a state
 
-`science.us_water_quality_por_codes2.get` · `GET /Codes/countycode` · passed 3/3 live tests, ~59 ms
+`science.us_water_quality_por_codes2.get` · `GET /Codes/countycode` · passed 3/3 live tests, ~46 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

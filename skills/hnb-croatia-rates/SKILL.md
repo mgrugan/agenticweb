@@ -6,13 +6,13 @@ Official euro exchange rate list from the Croatian National Bank, for today or a
 - **Website:** https://api.hnb.hr/
 - **API:** https://api.hnb.hr
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Exchange rate list against the euro
 
-`finance.hnb_croatia_rates_fx.get` · `GET /tecajn-eur/v3` · passed 3/3 live tests, ~160 ms
+`finance.hnb_croatia_rates_fx.get` · `GET /tecajn-eur/v3` · passed 3/3 live tests, ~510 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

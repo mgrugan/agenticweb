@@ -2,7 +2,7 @@
 
 Live LinReg fan charts, 64-setup playbook, 11-section MTF TA. Remote MCP, no API key.
 
-Hosted MCP server `https://mcp.maatsii.com/mcp`, listed in the official MCP registry as `com.maatsii/linreg`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.maatsii.com/mcp`, listed in the official MCP registry as `com.maatsii/linreg`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

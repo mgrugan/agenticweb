@@ -2,7 +2,7 @@
 
 Free samples, summaries and provenance for each dataset, plus live feeds. Query fee for filters.
 
-Hosted MCP server `https://agentnative.dennery.ai/mcp/free-official-data-insights`, listed in the official MCP registry as `com.cazimedia.agentnative/official-provenance-aggregations-insights-free-samples-open-data`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agentnative.dennery.ai/mcp/free-official-data-insights`, listed in the official MCP registry as `com.cazimedia.agentnative/official-provenance-aggregations-insights-free-samples-open-data`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

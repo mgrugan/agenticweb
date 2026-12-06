@@ -2,7 +2,7 @@
 
 North Vancouver plumbing, heating & drainage: business info, services, areas and quote requests.
 
-Hosted MCP server `https://lordmechanical.ca/mcp/`, listed in the official MCP registry as `ca.lordmechanical/lordmechanical`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://lordmechanical.ca/mcp/`, listed in the official MCP registry as `ca.lordmechanical/lordmechanical`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

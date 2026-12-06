@@ -6,13 +6,13 @@ Australian federal government contracts in the Open Contracting standard: look u
 - **Website:** https://github.com/austender/austender-ocds-api
 - **API:** https://api.tenders.gov.au
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one Australian government contract by its contract notice number
 
-`government.austender_contracts_procurement.get` · `GET /ocds/findById/{contractId}` · passed 3/3 live tests, ~599 ms
+`government.austender_contracts_procurement.get` · `GET /ocds/findById/{contractId}` · passed 3/3 live tests, ~706 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

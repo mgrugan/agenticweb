@@ -6,13 +6,13 @@ Look up Portuguese postcodes and municipalities: streets, parish, district and c
 - **Website:** https://geoapi.pt/
 - **API:** https://json.geoapi.pt
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a Portuguese postcode
 
-`places.geoapi_pt_postcode.get` · `GET /cp/{postcode}` · passed 3/3 live tests, ~167 ms
+`places.geoapi_pt_postcode.get` · `GET /cp/{postcode}` · passed 3/3 live tests, ~148 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get details and census figures for a municipality
 
-`places.geoapi_pt_municipality.get` · `GET /municipio/{name}` · passed 3/3 live tests, ~451 ms
+`places.geoapi_pt_municipality.get` · `GET /municipio/{name}` · passed 3/3 live tests, ~382 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

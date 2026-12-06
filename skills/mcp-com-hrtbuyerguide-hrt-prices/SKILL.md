@@ -2,7 +2,7 @@
 
 Month-to-month HRT program prices checked by HRT Buyer Guide, with sources and check dates.
 
-Hosted MCP server `https://prices.hrtbuyerguide.com/mcp`, listed in the official MCP registry as `com.hrtbuyerguide/hrt-prices`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://prices.hrtbuyerguide.com/mcp`, listed in the official MCP registry as `com.hrtbuyerguide/hrt-prices`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

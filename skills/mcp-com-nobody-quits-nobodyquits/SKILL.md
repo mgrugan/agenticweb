@@ -2,7 +2,7 @@
 
 The book «From Voltage to Prompt» by Mike Fluff: contents, free parts, buying it, reader discussion.
 
-Hosted MCP server `https://nobody-quits.com/mcp`, listed in the official MCP registry as `com.nobody-quits/nobodyquits`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://nobody-quits.com/mcp`, listed in the official MCP registry as `com.nobody-quits/nobodyquits`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

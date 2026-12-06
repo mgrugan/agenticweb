@@ -6,13 +6,13 @@ Hosted layers: New York City's PLUTO tax lot file (owner, building class, assess
 - **Website:** https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change
 - **API:** https://services5.arcgis.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find New York City tax lots
 
-`government.us_arcgis_nyc_pluto_property_tax.get` · `GET /GfwWNkhOj9bNBqoJ/arcgis/rest/services/MAPPLUTO/FeatureServer/0/query` · passed 3/3 live tests, ~61 ms
+`government.us_arcgis_nyc_pluto_property_tax.get` · `GET /GfwWNkhOj9bNBqoJ/arcgis/rest/services/MAPPLUTO/FeatureServer/0/query` · passed 3/3 live tests, ~27 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### New Mexico gross receipts tax rate for a location
 
-`government.us_arcgis_nyc_pluto_sales_tax.get` · `GET /f4lpEvI6fkgVYigk/arcgis/rest/services/New_Mexico_gross_receipts_tax_Jan_July_2025_pub/FeatureServer/33/query` · passed 3/3 live tests, ~363 ms
+`government.us_arcgis_nyc_pluto_sales_tax.get` · `GET /f4lpEvI6fkgVYigk/arcgis/rest/services/New_Mexico_gross_receipts_tax_Jan_July_2025_pub/FeatureServer/33/query` · passed 3/3 live tests, ~131 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Mexico's official gazette: the notices published on a date and the day's officia
 - **Website:** https://sidof.segob.gob.mx/
 - **API:** https://sidof.segob.gob.mx
 - **robots.txt:** 101 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Official exchange rate, UDIS and TIIE published on a date
 
-`government.mexico_dof_fx.get` · `GET /dof/sidof/indicadores/{date}` · passed 3/3 live tests, ~75 ms
+`government.mexico_dof_fx.get` · `GET /dof/sidof/indicadores/{date}` · passed 3/3 live tests, ~269 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

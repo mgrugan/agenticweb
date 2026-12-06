@@ -2,7 +2,7 @@
 
 Statements, invoices, tables, ledgers — every result carries its own arithmetic proof.
 
-Hosted MCP server `https://ainetcafe.com/mcp/docs?s=registry`, listed in the official MCP registry as `com.ainetcafe/netcafe-docs`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ainetcafe.com/mcp/docs?s=registry`, listed in the official MCP registry as `com.ainetcafe/netcafe-docs`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

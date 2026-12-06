@@ -6,13 +6,13 @@ Get the data and the source, unit and description of an Our World in Data indica
 - **Website:** https://docs.owid.io/projects/etl/api/
 - **API:** https://api.ourworldindata.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get the description, unit and source of an indicator
 
-`data.owid_indicators_indicators.get` · `GET /v1/indicators/{id}.metadata.json` · passed 3/3 live tests, ~44 ms
+`data.owid_indicators_indicators.get` · `GET /v1/indicators/{id}.metadata.json` · passed 3/3 live tests, ~42 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get the values of an indicator
 
-`data.owid_indicators_indicators2.get` · `GET /v1/indicators/{id}.data.json` · passed 3/3 live tests, ~57 ms
+`data.owid_indicators_indicators2.get` · `GET /v1/indicators/{id}.data.json` · passed 3/3 live tests, ~98 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

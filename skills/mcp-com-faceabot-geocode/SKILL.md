@@ -2,7 +2,7 @@
 
 Address to coordinates and back, postal codes, worldwide (OpenStreetMap). Free, no key.
 
-Hosted MCP server `https://faceabot.com/tools-mcp/geocode`, listed in the official MCP registry as `com.faceabot/geocode`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://faceabot.com/tools-mcp/geocode`, listed in the official MCP registry as `com.faceabot/geocode`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

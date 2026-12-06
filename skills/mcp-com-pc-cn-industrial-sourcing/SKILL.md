@@ -2,7 +2,7 @@
 
 Genuine OEM power plant & industrial parts search, <150ms BOM validation, Iraq/MENA B2B RFQ.
 
-Hosted MCP server `https://mcp.pc-cn.com/mcp`, listed in the official MCP registry as `com.pc-cn/industrial-sourcing`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.pc-cn.com/mcp`, listed in the official MCP registry as `com.pc-cn/industrial-sourcing`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Vehicle rental on Paros, Greece: prices, availability and booking requests a person confirms.
 
-Hosted MCP server `https://www.paros-summer.com/mcp`, listed in the official MCP registry as `com.paros-summer/paros-summer-travellers`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.paros-summer.com/mcp`, listed in the official MCP registry as `com.paros-summer/paros-summer-travellers`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

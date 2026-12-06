@@ -2,7 +2,7 @@
 
 Find source-checked US boutiques with plus-size bridal samples physically available to try on.
 
-Hosted MCP server `https://persnickety.bot/mcp`, listed in the official MCP registry as `bot.persnickety/bridal`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://persnickety.bot/mcp`, listed in the official MCP registry as `bot.persnickety/bridal`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

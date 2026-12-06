@@ -6,13 +6,13 @@ Open data published by performance.cityofcamas.us: search its datasets and read 
 - **Website:** https://performance.cityofcamas.us
 - **API:** https://performance.cityofcamas.us
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Employee Position IDs
 
-`government.performance_cityofca_top1.get` · `GET /resource/8ue9-her7.json` · passed 3/3 live tests, ~1772 ms
+`government.performance_cityofca_top1.get` · `GET /resource/8ue9-her7.json` · passed 3/3 live tests, ~185 ms
 
 Current and approved Camas employee positions.
 
@@ -27,7 +27,7 @@ Example:
 
 ### FD- Datasets
 
-`government.performance_cityofca_top2.get` · `GET /resource/emy4-qnse.json` · passed 3/3 live tests, ~491 ms
+`government.performance_cityofca_top2.get` · `GET /resource/emy4-qnse.json` · passed 3/3 live tests, ~228 ms
 
 Fire Department datasets, including Fire, Emergency Medical Services, and Fire Marshal's office.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Capital Project Funding
 
-`government.performance_cityofca_top3.get` · `GET /resource/5edh-h5wh.json` · passed 3/3 live tests, ~209 ms
+`government.performance_cityofca_top3.get` · `GET /resource/5edh-h5wh.json` · passed 3/3 live tests, ~1286 ms
 
 A list of all capital projects budgeted for the biennium, including yearly budget amounts and funding sources.
 
@@ -57,7 +57,7 @@ Example:
 
 ### PW- Utility Datasets
 
-`government.performance_cityofca_top4.get` · `GET /resource/w4yn-4qvc.json` · passed 3/3 live tests, ~172 ms
+`government.performance_cityofca_top4.get` · `GET /resource/w4yn-4qvc.json` · passed 3/3 live tests, ~181 ms
 
 Public Works utility datasets such as water, sewer, and solid waste
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on performance.cityofcamas.us
 
-`government.performance_cityofca_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~87 ms
+`government.performance_cityofca_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~112 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on performance.cityofcamas.us
 
-`government.performance_cityofca_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~1282 ms
+`government.performance_cityofca_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~215 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

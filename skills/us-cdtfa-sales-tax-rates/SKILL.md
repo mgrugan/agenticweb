@@ -6,7 +6,7 @@ Official California sales and use tax rate for a street address or a map point, 
 - **Website:** https://services.maps.cdtfa.ca.gov/
 - **API:** https://services.maps.cdtfa.ca.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -33,7 +33,7 @@ Example:
 
 ### Sales tax rate for a California street address
 
-`finance.us_cdtfa_sales_tax_r_sales_tax.list` · `GET /api/taxrate/GetRateByAddress` · passed 3/3 live tests, ~783 ms
+`finance.us_cdtfa_sales_tax_r_sales_tax.list` · `GET /api/taxrate/GetRateByAddress` · passed 3/3 live tests, ~707 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

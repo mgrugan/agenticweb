@@ -2,7 +2,7 @@
 
 Read-only directory of Miami businesses: list, find and read each business's site. No sign-in.
 
-Hosted MCP server `https://miami44.com/functions/publicMcp`, listed in the official MCP registry as `com.miami44/directory`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://miami44.com/functions/publicMcp`, listed in the official MCP registry as `com.miami44/directory`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

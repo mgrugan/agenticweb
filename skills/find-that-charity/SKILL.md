@@ -6,13 +6,13 @@ UK charities and other nonprofit organisations in one index: look up a charity o
 - **Website:** https://findthatcharity.uk/api/v1/docs
 - **API:** https://findthatcharity.uk
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a UK charity
 
-`business.find_that_charity_charities.get` · `GET /api/v1/charities/{charity_id}` · passed 3/3 live tests, ~131 ms
+`business.find_that_charity_charities.get` · `GET /api/v1/charities/{charity_id}` · passed 3/3 live tests, ~253 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Latest reported income and spending of a UK charity
 
-`business.find_that_charity_charities2.get` · `GET /api/v1/charities/{charity_id}/financial/latest` · passed 3/3 live tests, ~139 ms
+`business.find_that_charity_charities2.get` · `GET /api/v1/charities/{charity_id}/financial/latest` · passed 3/3 live tests, ~185 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Look up a UK company by Companies House number
 
-`business.find_that_charity_companies.get` · `GET /api/v1/companies/{company_number}` · passed 3/3 live tests, ~131 ms
+`business.find_that_charity_companies.get` · `GET /api/v1/companies/{company_number}` · passed 3/3 live tests, ~179 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Example:
 
 ### Look up any UK nonprofit organisation by org id
 
-`business.find_that_charity_organisations.get` · `GET /api/v1/organisations/{organisation_id}` · passed 3/3 live tests, ~137 ms
+`business.find_that_charity_organisations.get` · `GET /api/v1/organisations/{organisation_id}` · passed 3/3 live tests, ~226 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Example:
 
 ### Find organisations by the start of their name
 
-`business.find_that_charity_search.get` · `GET /api/v1/reconcile/suggest/entity` · passed 3/3 live tests, ~695 ms
+`business.find_that_charity_search.get` · `GET /api/v1/reconcile/suggest/entity` · passed 3/3 live tests, ~559 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -107,7 +107,5 @@ Example:
 
 ## Site map
 
-Crawled 3 page(s) on https://findthatcharity.uk.
-Forms found: 2 (1 search).
-OpenSearch: https://findthatcharity.uk/opensearch.xml
+Crawled 1 page(s) on https://findthatcharity.uk.
 

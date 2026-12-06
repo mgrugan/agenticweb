@@ -2,7 +2,7 @@
 
 Travel eSIM plans from haalaan; returns only destinations currently available.
 
-Hosted MCP server `https://mcp.haalaan.com/mcp/registry`, listed in the official MCP registry as `com.haalaan/travel-esim`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.haalaan.com/mcp/registry`, listed in the official MCP registry as `com.haalaan/travel-esim`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

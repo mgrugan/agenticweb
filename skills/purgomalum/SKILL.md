@@ -6,13 +6,13 @@ Check a piece of text for profanity and get back a cleaned version with offensiv
 - **Website:** https://www.purgomalum.com/
 - **API:** https://www.purgomalum.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Mask any profanity in a text
 
-`text.purgomalum_moderation.search` · `GET /service/json` · passed 3/3 live tests, ~3725 ms
+`text.purgomalum_moderation.search` · `GET /service/json` · passed 3/3 live tests, ~6730 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

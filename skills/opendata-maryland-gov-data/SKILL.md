@@ -6,13 +6,13 @@ Open data published by opendata.maryland.gov: search its datasets and read their
 - **Website:** https://opendata.maryland.gov
 - **API:** https://opendata.maryland.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Maryland Port Administration General Cargo
 
-`government.opendata_maryland_da_top2.get` · `GET /resource/2ir4-626w.json` · passed 3/3 live tests, ~316 ms
+`government.opendata_maryland_da_top2.get` · `GET /resource/2ir4-626w.json` · passed 3/3 live tests, ~302 ms
 
 Maryland Port Administration General Cargo Monthly Data for the MPA's public terminals (Souce: Internal MPA data)
 
@@ -27,7 +27,7 @@ Example:
 
 ### Reported Sewer Overflows
 
-`government.opendata_maryland_da_top3.get` · `GET /resource/3rgd-zjxx.json` · passed 3/3 live tests, ~408 ms
+`government.opendata_maryland_da_top3.get` · `GET /resource/3rgd-zjxx.json` · passed 3/3 live tests, ~631 ms
 
 NOTE: This dataset is no longer updated. Due to a change in databases, overflows after after January 31, 2023 are reported at https://opendata.maryland.gov/dataset/Reported-Sewer-Overflows-New-for-2023-/stgj-u72u/data_preview Reported sewer overflows from January 1, 2005 through January 31, 2023. Although MDE requires that all public sewer system owners or operators report ove…
 
@@ -42,7 +42,7 @@ Example:
 
 ### Search the datasets published on opendata.maryland.gov
 
-`government.opendata_maryland_da_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~166 ms
+`government.opendata_maryland_da_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~286 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

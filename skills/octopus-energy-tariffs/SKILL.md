@@ -6,13 +6,13 @@ Public tariff data from a large UK energy supplier: current products, standing c
 - **Website:** https://developer.octopus.energy/rest/guides/
 - **API:** https://api.octopus.energy
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List energy products currently on sale
 
-`business.octopus_energy_tarif_energy.list` · `GET /v1/products/` · passed 3/3 live tests, ~360 ms
+`business.octopus_energy_tarif_energy.list` · `GET /v1/products/` · passed 3/3 live tests, ~283 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get a product's tariffs and prices for every UK region
 
-`business.octopus_energy_tarif_energy.get` · `GET /v1/products/{productCode}/` · passed 3/3 live tests, ~322 ms
+`business.octopus_energy_tarif_energy.get` · `GET /v1/products/{productCode}/` · passed 3/3 live tests, ~205 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Find which electricity region a UK postcode is in
 
-`business.octopus_energy_tarif_energy2.list` · `GET /v1/industry/grid-supply-points/` · passed 3/3 live tests, ~208 ms
+`business.octopus_energy_tarif_energy2.list` · `GET /v1/industry/grid-supply-points/` · passed 3/3 live tests, ~274 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Example:
 
 ### Get electricity unit rates over time for a tariff
 
-`business.octopus_energy_tarif_energy2.get` · `GET /v1/products/{productCode}/electricity-tariffs/{tariffCode}/standard-unit-rates/` · passed 3/3 live tests, ~309 ms
+`business.octopus_energy_tarif_energy2.get` · `GET /v1/products/{productCode}/electricity-tariffs/{tariffCode}/standard-unit-rates/` · passed 3/3 live tests, ~225 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

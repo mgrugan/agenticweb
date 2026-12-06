@@ -2,7 +2,7 @@
 
 Electric motorcycles in Chile: Thunder and Chopper prices (CLP), colours, terms and checkout links.
 
-Hosted MCP server `https://gilroymotor.cl/mcp`, listed in the official MCP registry as `cl.gilroymotor/agent-door`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://gilroymotor.cl/mcp`, listed in the official MCP registry as `cl.gilroymotor/agent-door`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

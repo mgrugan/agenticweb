@@ -2,7 +2,7 @@
 
 Brazil real estate: 2.96M property transactions from city tax records (ITBI) in 6 capitals.
 
-Hosted MCP server `https://itbisp.com/mcp`, listed in the official MCP registry as `com.itbisp/itbisp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://itbisp.com/mcp`, listed in the official MCP registry as `com.itbisp/itbisp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

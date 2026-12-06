@@ -6,13 +6,13 @@ Polish public procurement notices from the national e-Zamowienia platform, by no
 - **Website:** https://ezamowienia.gov.pl/pl/integracja/
 - **API:** https://ezamowienia.gov.pl
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Procurement notices by type and date
 
-`government.poland_ezamowienia_n_procurement.get` · `GET /mo-board/api/v1/notice` · passed 3/3 live tests, ~386 ms
+`government.poland_ezamowienia_n_procurement.get` · `GET /mo-board/api/v1/notice` · passed 3/3 live tests, ~498 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -7,13 +7,14 @@
     {
       "name": "get_spot_prices",
       "title": "Get spot prices and gold-silver ratio",
-      "description": "Current USD gold, silver and platinum spot (checked hourly) and the gold-silver ratio. Use for a spot quote. Example: {}. Optional include (trade, cftc, digest, or all) adds market context.",
+      "description": "Current USD spot price of gold, silver and platinum (checked hourly) with the gold-silver ratio and the time the spot was read (spot_asof, data_as_of). Use for 'what is gold, silver or platinum at?' or to convert ounces between gold and silver. For what a coin or bar costs at dealers use get_dealer_prices; for how far spot has moved use spot_move_check. Palladium is not tracked. Example: {}. Optional include (trade, cftc, digest, or all) adds market context.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "amount_ozt": {
             "type": "number",
-            "minimum": 0
+            "minimum": 0,
+            "description": "Optional troy ounces to convert between gold and silver at the latest spot."
           },
           "direction": {
             "type": "string",
@@ -21,10 +22,12 @@
               "gold_to_silver",
               "silver_to_gold"
             ],
-            "default": "gold_to_silver"
+            "default": "gold_to_silver",
+            "description": "Conversion direction when amount_ozt is given."
           },
           "metal": {
-            "type": "string"
+            "type": "string",
+            "description": "Optional metal filter or inquiry (gold, silver, platinum)."
           },
           "include": {
             "oneOf": [
@@ -51,7 +54,8 @@
                 "maxItems": 4,
                 "uniqueItems": true
               }
-            ]
+            ],
+            "description": "Optional extra context; omit for spot only."
           }
         },
         "additionalProperties": false
@@ -63,7 +67,7 @@
     {
       "name": "list_catalog",
       "title": "List products or stack presets",
-      "description": "List tracked products or stack-worth presets. Set type to products or presets. Example: {\"type\":\"products\",\"metal\":\"gold\"}.",
+      "description": "List the tracked coins and bars (slug, name, metal, weight) or the stack-worth presets; filter by metal. Call it first to find the exact product slug that get_dealer_prices, true_cost, premium_over_spot and get_price_history need. Example: {\"type\":\"products\",\"metal\":\"gold\"}.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -76,7 +80,8 @@
             "enum": [
               "products",
               "presets"
-            ]
+            ],
+            "description": "products = tracked coins and bars; presets = stack-worth presets."
           },
           "metal": {
             "type": "string",
@@ -84,7 +89,8 @@
               "gold",
               "silver",
               "platinum"
-            ]
+            ],
+            "description": "Optional metal filter."
           }
         }
       },
@@ -97,7 +103,7 @@
     {
       "name": "get_premium_index",
       "title": "Bullion Premium Index",
-      "description": "Bullion Premium Index (CC BY 4.0): lowest and median premiums over spot, plus 7-day low and median. Example: {\"metal\":\"silver\"}.",
+      "description": "Bullion Premium Index (CC BY 4.0) for gold, silver or platinum: the lowest and median premium over spot across tracked US dealer prices, plus the 7-day low and median. Use to see how far above spot physical metal is selling in general. For one product's offers use get_dealer_prices. Example: {\"metal\":\"silver\"}.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -107,7 +113,8 @@
               "gold",
               "silver",
               "platinum"
-            ]
+            ],
+            "description": "Metal for the premium index: gold, silver or platinum."
           }
         },
         "additionalProperties": false
@@ -117,31 +124,49 @@
       "key": "shopping.bullion_price_check_get_premium_index.get"
     },
     {
-      "name": "get_dealer_leaderboard",
-      "title": "Dealer coin leaderboard",
-      "description": "Dealer coin leaderboard for a 7-day or all-time window: ranks, coins, badges. Example: {\"window\":\"7d\"}.",
+      "name": "spot_move_check",
+      "title": "Spot move check",
+      "description": "How much gold, silver or platinum spot has moved over 1 hour, 24 hours or 7 days, and whether the move passes a percent threshold (default 1%). It reports a measured change against an earlier reading, not a forecast. For the current level use get_spot_prices. Example: {\"metal\":\"gold\",\"window\":\"24h\"}.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": false,
         "properties": {
+          "metal": {
+            "type": "string",
+            "enum": [
+              "gold",
+              "silver",
+              "platinum"
+            ],
+            "description": "Metal to check: gold, silver or platinum."
+          },
+          "threshold_pct": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 50,
+            "default": 1,
+            "description": "Percent move that counts as notable (default 1)."
+          },
           "window": {
             "type": "string",
             "enum": [
-              "7d",
-              "30d",
-              "all"
-            ]
-          },
-          "dealer": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 80
+              "1h",
+              "24h",
+              "7d"
+            ],
+            "default": "24h",
+            "description": "Lookback window: 1h, 24h (default) or 7d."
           }
-        }
+        },
+        "required": [
+          "metal"
+        ],
+        "additionalProperties": false
       },
       "verified": true,
-      "testedWith": {},
-      "key": "shopping.bullion_price_check_get_dealer_leaderboard.get"
+      "testedWith": {
+        "metal": "gold"
+      },
+      "key": "shopping.bullion_price_check_spot_move_check.get"
     }
   ]
 }

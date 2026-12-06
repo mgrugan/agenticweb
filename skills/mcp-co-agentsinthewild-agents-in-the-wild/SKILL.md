@@ -2,7 +2,7 @@
 
 Search real, sourced AI agent deployments with evidence labels and caveats.
 
-Hosted MCP server `https://agentsinthewild.co/mcp`, listed in the official MCP registry as `co.agentsinthewild/agents-in-the-wild`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agentsinthewild.co/mcp`, listed in the official MCP registry as `co.agentsinthewild/agents-in-the-wild`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

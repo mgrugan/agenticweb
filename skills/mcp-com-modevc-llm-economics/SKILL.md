@@ -2,7 +2,7 @@
 
 Query empirical frontier LLM release velocity, inference token deflation, and enterprise AI spend.
 
-Hosted MCP server `https://modevc.com/api/mcp/llm-economics`, listed in the official MCP registry as `com.modevc/llm-economics`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/llm-economics`, listed in the official MCP registry as `com.modevc/llm-economics`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

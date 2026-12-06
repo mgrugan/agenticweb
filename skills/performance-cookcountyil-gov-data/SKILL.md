@@ -6,13 +6,28 @@ Open data published by performance.cookcountyil.gov: search its datasets and rea
 - **Website:** https://performance.cookcountyil.gov
 - **API:** https://performance.cookcountyil.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
+### ACS - Population by Race
+
+`government.performance_cookcoun_top1.get` · `GET /resource/76zv-hit6.json` · passed 3/3 live tests, ~158 ms
+
+American Community Survey 5-Year Estimates, 2010–2017
+
+Example:
+
+```json
+{
+  "action": "government.performance_cookcoun_top1.get",
+  "inputs": {}
+}
+```
+
 ### EPA - Air Quality
 
-`government.performance_cookcoun_top2.get` · `GET /resource/74m2-e6ax.json` · passed 3/3 live tests, ~1160 ms
+`government.performance_cookcoun_top2.get` · `GET /resource/74m2-e6ax.json` · passed 3/3 live tests, ~185 ms
 
 Example:
 
@@ -25,7 +40,7 @@ Example:
 
 ### ACS - Median Household Income by Race
 
-`government.performance_cookcoun_top3.get` · `GET /resource/j4ak-uawm.json` · passed 3/3 live tests, ~517 ms
+`government.performance_cookcoun_top3.get` · `GET /resource/j4ak-uawm.json` · passed 3/3 live tests, ~211 ms
 
 American Community Survey 5-Year Estimates, 2010–2017
 
@@ -40,7 +55,7 @@ Example:
 
 ### Budget - Historical Preliminary Gaps
 
-`government.performance_cookcoun_top4.get` · `GET /resource/r5h8-zgmh.json` · passed 3/3 live tests, ~199 ms
+`government.performance_cookcoun_top4.get` · `GET /resource/r5h8-zgmh.json` · passed 3/3 live tests, ~130 ms
 
 This dataset measures the gap in expenditures and revenues in the preliminary projected budget for the fiscal year. The preliminary projected budget is calculated mid-way through the fiscal year to gauge whether there will be a budget shortfall.
 
@@ -55,7 +70,7 @@ Example:
 
 ### Search the datasets published on performance.cookcountyil.gov
 
-`government.performance_cookcoun_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~75 ms
+`government.performance_cookcoun_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~63 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -78,7 +93,7 @@ Example:
 
 ### Get rows from any dataset on performance.cookcountyil.gov
 
-`government.performance_cookcoun_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~213 ms
+`government.performance_cookcoun_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~149 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -100,8 +115,4 @@ Example:
 Crawled 1 page(s) on https://performance.cookcountyil.gov.
 Forms found: 2 (2 search).
 OpenSearch: https://performance.cookcountyil.gov/opensearch.xml
-
-## Not used
-
-- `/resource/76zv-hit6.json`: failed live test: timeout
 

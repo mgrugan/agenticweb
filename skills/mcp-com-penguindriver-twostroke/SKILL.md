@@ -2,7 +2,7 @@
 
 二行程經典車資料庫：經典二行程機車規格、零件與保養。台灣繁體中文 MCP 工具。
 
-Hosted MCP server `https://twostroke.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/twostroke`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://twostroke.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/twostroke`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

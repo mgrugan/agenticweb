@@ -2,7 +2,7 @@
 
 Find author events (signings, library talks, festivals) and authors available for bookings.
 
-Hosted MCP server `https://mcp.bookgather.com/mcp`, listed in the official MCP registry as `com.bookgather/bookgather`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.bookgather.com/mcp`, listed in the official MCP registry as `com.bookgather/bookgather`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

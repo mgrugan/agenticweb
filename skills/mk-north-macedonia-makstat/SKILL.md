@@ -6,13 +6,13 @@ Browse and search statistics tables from North Macedonia's State Statistical Off
 - **Website:** https://makstat.stat.gov.mk/PXWeb/pxweb/en/MakStat/
 - **API:** https://makstat.stat.gov.mk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List subject areas
 
-`data.mk_north_macedonia_m_pxweb.get` · `GET /PXWeb/api/v1/en/MakStat/` · passed 3/3 live tests, ~144 ms
+`data.mk_north_macedonia_m_pxweb.get` · `GET /PXWeb/api/v1/en/MakStat/` · passed 3/3 live tests, ~768 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Search tables by word
 
-`data.mk_north_macedonia_m_pxweb.search` · `GET /PXWeb/api/v1/en/MakStat` · passed 3/3 live tests, ~273 ms
+`data.mk_north_macedonia_m_pxweb.search` · `GET /PXWeb/api/v1/en/MakStat` · passed 3/3 live tests, ~468 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

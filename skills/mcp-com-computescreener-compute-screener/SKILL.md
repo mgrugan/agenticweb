@@ -2,7 +2,7 @@
 
 Free compute prices: GPU rental indices, compute futures and AI token prices, with daily history.
 
-Hosted MCP server `https://computescreener.com/mcp`, listed in the official MCP registry as `com.computescreener/compute-screener`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://computescreener.com/mcp`, listed in the official MCP registry as `com.computescreener/compute-screener`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

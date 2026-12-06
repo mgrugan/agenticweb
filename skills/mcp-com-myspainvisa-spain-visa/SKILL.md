@@ -2,7 +2,7 @@
 
 Spain visa rules 2026, Schengen 90/180 calculator and consulate wait times, by immigration lawyers
 
-Hosted MCP server `https://myspainvisa.com/api/mcp`, listed in the official MCP registry as `com.myspainvisa/spain-visa`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://myspainvisa.com/api/mcp`, listed in the official MCP registry as `com.myspainvisa/spain-visa`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

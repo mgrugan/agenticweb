@@ -2,7 +2,7 @@
 
 Live & historical FX rates and currency conversion for AI agents. No API keys.
 
-Hosted MCP server `https://market.datakoot.com/mcp`, listed in the official MCP registry as `com.datakoot/fx-currency-exchange-rates`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://market.datakoot.com/mcp`, listed in the official MCP registry as `com.datakoot/fx-currency-exchange-rates`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

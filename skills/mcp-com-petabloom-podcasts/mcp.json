@@ -1,0 +1,139 @@
+{
+  "name": "com.petabloom/podcasts",
+  "title": "com.petabloom/podcasts",
+  "description": "An MCP server that provides tools to discover and retrieve podcast episodes transcripts.",
+  "url": "https://podcasts.petabloom.com/mcp",
+  "tools": [
+    {
+      "name": "get_latest_episodes",
+      "title": "Get Latest Episodes",
+      "description": "Return the most recent transcript-ready episodes across the full podcast catalog.",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "default": 5,
+            "description": "Maximum number of episodes to return. Must be between 1 and 50.",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "published_after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive lower publication-date bound. Accepts YYYY-MM-DD or ISO 8601 datetime."
+          },
+          "published_before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive upper publication-date bound. Accepts YYYY-MM-DD or ISO 8601 datetime."
+          },
+          "sort": {
+            "default": "published_desc",
+            "description": "Sort order for results. `relevance` ranks full-text searches first and falls back to newest-first when no query is provided.",
+            "enum": [
+              "relevance",
+              "published_desc",
+              "published_asc"
+            ],
+            "type": "string"
+          },
+          "cursor": {
+            "default": 0,
+            "description": "Zero-based episode offset for pagination. Use the `next_cursor` returned by a prior search/listing call to fetch the next page of results.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.podcasts_get_latest_episodes.get"
+    },
+    {
+      "name": "search_episodes_by_topic",
+      "title": "Search Episodes by Topic",
+      "description": "Semantic topic search across the podcast catalog. Unlike `search_episodes` (which does lexical/keyword matching), this tool understands meaning: a query for 'AI safety' will match episodes about 'AI alignment', 'AGI risk', or 'frontier model evaluation' even if they don't contain the exact phrase. Returns ranked episodes with the matched topic phrases so you can explain *why* each result is relevant before fetching the transcript. Best for conceptual or thematic queries — use `search_episodes` instead when the user is looking for a specific person, product, or verbatim phrase.",
+      "inputSchema": {
+        "properties": {
+          "topic": {
+            "description": "Semantic topic to find episodes about. Free-form phrasing welcome — the server embeds this string and finds episodes whose extracted topic phrases are closest in meaning. Good examples: 'AI safety', 'EU AI Act regulation', 'GPU supply constraints', 'Theo Epstein on roster construction'. Distinct from `search_episodes`, which performs lexical keyword matching.",
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "show_guid": {
+            "default": "",
+            "description": "Optional canonical show GUID (as returned by `search_episodes` or `get_latest_episodes` in the `show_guid` field) to restrict topic search to a single podcast. Leave empty to search across all shows.",
+            "type": "string"
+          },
+          "published_after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive lower publication-date bound. Accepts YYYY-MM-DD or ISO 8601 datetime."
+          },
+          "published_before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive upper publication-date bound. Accepts YYYY-MM-DD or ISO 8601 datetime."
+          },
+          "limit": {
+            "default": 5,
+            "description": "Maximum number of episodes to return. Must be between 1 and 50.",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "cursor": {
+            "default": 0,
+            "description": "Zero-based episode offset for pagination. Use the `next_cursor` returned by a prior search/listing call to fetch the next page of results.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "coffee",
+        "limit": 3
+      },
+      "key": "media.podcasts_search_episodes_by_topic.search"
+    }
+  ]
+}

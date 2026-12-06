@@ -2,7 +2,7 @@
 
 Melissa Anne’s Pride and Prejudice variations: books, audiobooks, free bonus stories, and links.
 
-Hosted MCP server `https://melissaanneauthor.com/mcp`, listed in the official MCP registry as `com.melissaanneauthor/books`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://melissaanneauthor.com/mcp`, listed in the official MCP registry as `com.melissaanneauthor/books`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

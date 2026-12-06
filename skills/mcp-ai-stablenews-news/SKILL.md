@@ -2,7 +2,7 @@
 
 One news edition a day, ranked by a published rule, in our own words with links to the outlets.
 
-Hosted MCP server `https://stablenews.ai/mcp/news`, listed in the official MCP registry as `ai.stablenews/news`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://stablenews.ai/mcp/news`, listed in the official MCP registry as `ai.stablenews/news`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

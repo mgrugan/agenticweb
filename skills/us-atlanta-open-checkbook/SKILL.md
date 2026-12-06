@@ -6,13 +6,13 @@ City of Atlanta payments to vendors and purchase orders: who was paid, how much,
 - **Website:** https://atlanta.data.socrata.com/
 - **API:** https://atlanta.data.socrata.com
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Payments to a vendor
 
-`government.us_atlanta_open_chec_payments.get` · `GET /resource/jmke-icfi.json` · passed 3/3 live tests, ~699 ms
+`government.us_atlanta_open_chec_payments.get` · `GET /resource/jmke-icfi.json` · passed 3/3 live tests, ~457 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Purchase order lines for a supplier
 
-`government.us_atlanta_open_chec_procurement.get` · `GET /resource/2btc-kzrd.json` · passed 3/3 live tests, ~847 ms
+`government.us_atlanta_open_chec_procurement.get` · `GET /resource/2btc-kzrd.json` · passed 3/3 live tests, ~146 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Written fix-and-flip term sheets for 1–4 unit investment purchases, by email. Business-purpose only.
 
-Hosted MCP server `https://dominickprevete.com/api/mcp/fix-and-flip`, listed in the official MCP registry as `com.dominickprevete/instant-fix-and-flip-term-sheet`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://dominickprevete.com/api/mcp/fix-and-flip`, listed in the official MCP registry as `com.dominickprevete/instant-fix-and-flip-term-sheet`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

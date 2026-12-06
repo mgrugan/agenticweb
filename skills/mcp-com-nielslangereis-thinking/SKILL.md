@@ -2,7 +2,7 @@
 
 Essays, an enterprise AI map and a skill-matrix gap analysis on AI adoption and junior formation.
 
-Hosted MCP server `https://nielslangereis.com/mcp`, listed in the official MCP registry as `com.nielslangereis/thinking`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://nielslangereis.com/mcp`, listed in the official MCP registry as `com.nielslangereis/thinking`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

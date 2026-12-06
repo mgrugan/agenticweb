@@ -2,7 +2,7 @@
 
 Search SEC Form D and ADV, Form 5500 pensions, 990 foundations, 13F filers and endowments.
 
-Hosted MCP server `https://lpbacked.com/mcp`, listed in the official MCP registry as `com.lpbacked/filings`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://lpbacked.com/mcp`, listed in the official MCP registry as `com.lpbacked/filings`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

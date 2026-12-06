@@ -2,7 +2,7 @@
 
 Real guitar amps, their circuits and modeler presets for Quad Cortex, Axe-Fx, FM3, FM9 and Helix.
 
-Hosted MCP server `https://api.gridleak.app/mcp`, listed in the official MCP registry as `app.gridleak/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.gridleak.app/mcp`, listed in the official MCP registry as `app.gridleak/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

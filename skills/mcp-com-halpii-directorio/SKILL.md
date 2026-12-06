@@ -2,7 +2,7 @@
 
 Directorio público de profesionales de oficios en Latinoamérica: buscar, ver perfiles y oficios.
 
-Hosted MCP server `https://mcp.halpii.com/mcp`, listed in the official MCP registry as `com.halpii/directorio`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.halpii.com/mcp`, listed in the official MCP registry as `com.halpii/directorio`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

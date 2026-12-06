@@ -6,13 +6,13 @@ Get the latest weather observation from a Polish weather station.
 - **Website:** https://danepubliczne.imgw.pl/apiinfo
 - **API:** https://danepubliczne.imgw.pl
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest observation for a station
 
-`weather.pl_imgw_weather_poland.get` · `GET /api/data/synop/station/{station}` · passed 3/3 live tests, ~135 ms
+`weather.pl_imgw_weather_poland.get` · `GET /api/data/synop/station/{station}` · passed 3/3 live tests, ~259 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 14 labs launched 50 named AI models from 6 Jul 2026 to 27 Sept 2026. Alibaba's Qwen team led.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-ai-model-releases-2026`, listed in the official MCP registry as `com.modevc/chart-ai-model-releases-2026`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-ai-model-releases-2026`, listed in the official MCP registry as `com.modevc/chart-ai-model-releases-2026`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

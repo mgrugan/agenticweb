@@ -6,13 +6,13 @@ Mecklenburg County (Charlotte) parcels with a property tax exemption: exemption 
 - **Website:** https://maps.mecknc.gov/openmapping/
 - **API:** https://meckgis.mecklenburgcountync.gov
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Property tax exemption for a parcel
 
-`government.us_mecklenburg_tax_e_property_tax.get` · `GET /server/rest/services/ExemptParcels/MapServer/0/query` · passed 3/3 live tests, ~124 ms
+`government.us_mecklenburg_tax_e_property_tax.get` · `GET /server/rest/services/ExemptParcels/MapServer/0/query` · passed 3/3 live tests, ~389 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

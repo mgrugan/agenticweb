@@ -6,13 +6,13 @@ Look up US healthcare providers and organisations by NPI number or name: taxonom
 - **Website:** https://npiregistry.cms.hhs.gov/api-page
 - **API:** https://npiregistry.cms.hhs.gov
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a provider by NPI number
 
-`health.nppes_npi_registry_npi.get` · `GET /api/` · passed 3/3 live tests, ~77 ms
+`health.nppes_npi_registry_npi.get` · `GET /api/` · passed 3/3 live tests, ~48 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Search healthcare organisations by name and state
 
-`health.nppes_npi_registry_npi2.get` · `GET /api/` · passed 3/3 live tests, ~140 ms
+`health.nppes_npi_registry_npi2.get` · `GET /api/` · passed 3/3 live tests, ~50 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

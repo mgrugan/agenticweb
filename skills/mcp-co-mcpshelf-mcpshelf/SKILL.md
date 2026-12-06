@@ -2,7 +2,7 @@
 
 Search a hand-picked shelf of MCP servers, compare them and get checked install configs.
 
-Hosted MCP server `https://mcpshelf.co/mcp`, listed in the official MCP registry as `co.mcpshelf/mcpshelf`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcpshelf.co/mcp`, listed in the official MCP registry as `co.mcpshelf/mcpshelf`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

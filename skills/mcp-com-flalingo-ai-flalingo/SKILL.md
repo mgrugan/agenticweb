@@ -2,7 +2,7 @@
 
 Find live English trial tutors with 48h open slots or take Flalingo's adaptive CEFR level test.
 
-Hosted MCP server `https://ai.flalingo.com/mcp`, listed in the official MCP registry as `com.flalingo.ai/flalingo`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ai.flalingo.com/mcp`, listed in the official MCP registry as `com.flalingo.ai/flalingo`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

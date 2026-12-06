@@ -6,13 +6,13 @@ Dominican Republic government contracts from the public procurement office: buye
 - **Website:** https://datosabiertos.dgcp.gob.do/api-dgcp/v1/docs
 - **API:** https://datosabiertos.dgcp.gob.do
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List public contracts
 
-`government.dominican_republic_d_procurement.list` · `GET /api-dgcp/v1/contratos` · passed 3/3 live tests, ~87 ms
+`government.dominican_republic_d_procurement.list` · `GET /api-dgcp/v1/contratos` · passed 3/3 live tests, ~193 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

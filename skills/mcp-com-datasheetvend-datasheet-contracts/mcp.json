@@ -104,17 +104,386 @@
       "key": "tools.datasheet_contracts_datasheetvend_search_compone.search"
     },
     {
-      "name": "datasheetvend_list_hardware_modules",
-      "title": "List the hardware intelligence modules",
-      "description": "List all available hardware extraction modules supported by DatasheetVend (KiCad footprints/symbols, Universal Pinout, Thermal Limits, Absolute Maximum Ratings, Timing Characteristics, Logic Levels, Register Maps, Decoupling Passive BOM, Part Number Decoders, etc.).",
+      "name": "datasheetvend_estimate_power_runtime",
+      "title": "Estimate MCU power consumption and battery runtime",
+      "description": "Estimate microcontroller battery runtime and average current from active, sleep and burst phases, with plain arithmetic and no model call. Give a hand-checked example (sample_part_id: 'stm32g031k8', 'nrf52840', 'esp32') and optionally pick its modes by name, or give your own currents in uA (a typed 0 counts; a missing value does not). Typical and worst-case runtimes are decided separately: runtime_typ_days or runtime_max_days is null, with the reasons in blockers or max_blockers, when a current is missing, a voltage cannot work (chip range, LDO headroom, buck step-down) or the battery cannot s",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {
+          "sample_part_id": {
+            "description": "Hand-checked example part.",
+            "type": "string",
+            "enum": [
+              "stm32g031k8",
+              "nrf52840",
+              "esp32"
+            ]
+          },
+          "active_mode": {
+            "description": "Mode name from the example part for the active phase.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "sleep_mode": {
+            "description": "Mode name from the example part for the sleep phase.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "burst_mode": {
+            "description": "Mode name from the example part for the burst phase.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "temperature_c": {
+            "description": "Temperature column to read, e.g. 25, 85 or 125 (STM32G031 example).",
+            "type": "number",
+            "minimum": -55,
+            "maximum": 175
+          },
+          "active_ms": {
+            "default": 500,
+            "description": "Active time per cycle, milliseconds.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 86400000
+          },
+          "sleep_ms": {
+            "default": 59500,
+            "description": "Sleep time per cycle, milliseconds.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 86400000
+          },
+          "burst_ms": {
+            "default": 0,
+            "description": "Radio or high-current burst time per cycle, milliseconds.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 86400000
+          },
+          "wake_us": {
+            "description": "Wake-up time per cycle, microseconds. Default: the sleep mode's own, if stated.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "active_current_ua": {
+            "description": "Your typical active current, uA. Replaces the mode's figure.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "active_max_current_ua": {
+            "description": "Your maximum active current, uA.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "sleep_current_ua": {
+            "description": "Your typical sleep current, uA.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "sleep_max_current_ua": {
+            "description": "Your maximum sleep current, uA.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "burst_current_ua": {
+            "description": "Your typical burst current, uA.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "burst_max_current_ua": {
+            "description": "Your maximum burst current, uA.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "external_active_ua": {
+            "default": 0,
+            "description": "Other board load during the active phase, uA.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "external_sleep_ua": {
+            "default": 0,
+            "description": "Other board load during sleep, uA.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "external_burst_ua": {
+            "default": 0,
+            "description": "Other board load during the burst, uA.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "burst_includes_processor": {
+            "default": false,
+            "description": "Add the active (processor) current on top of the burst current.",
+            "type": "boolean"
+          },
+          "chip_min_v": {
+            "description": "Chip's minimum supply voltage.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 60
+          },
+          "chip_max_v": {
+            "description": "Chip's maximum supply voltage.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 60
+          },
+          "regulator_topology": {
+            "description": "How the battery feeds the chip. Default: direct, or the example's.",
+            "type": "string",
+            "enum": [
+              "direct",
+              "ldo",
+              "buck"
+            ]
+          },
+          "mcu_vdd_v": {
+            "description": "Regulator output voltage (LDO or buck).",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 60
+          },
+          "regulator_iq_ua": {
+            "description": "Regulator's own current, uA. Required for an LDO. Buck: only what its efficiency leaves out.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "ldo_dropout_v": {
+            "description": "LDO dropout voltage. Default 0.2 V (assumed).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "buck_active_efficiency": {
+            "description": "Buck efficiency under load. Default 0.88 (assumed).",
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1
+          },
+          "buck_sleep_efficiency": {
+            "description": "Buck efficiency at light load. Default 0.65 (assumed).",
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1
+          },
+          "battery_preset": {
+            "description": "Battery starting point. Default: cr2032, or the example's. 'custom' needs battery_capacity_mah and battery_nominal_v.",
+            "type": "string",
+            "enum": [
+              "cr2032",
+              "aa_2x_alkaline",
+              "aaa_2x_alkaline",
+              "lipo_500",
+              "liion_18650",
+              "lthionyl_aa",
+              "custom"
+            ]
+          },
+          "battery_capacity_mah": {
+            "description": "Rated capacity, mAh.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000
+          },
+          "battery_nominal_v": {
+            "description": "Nominal voltage.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 60
+          },
+          "battery_full_v": {
+            "description": "Voltage when fresh or fully charged.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 60
+          },
+          "battery_cutoff_v": {
+            "description": "Voltage at which the battery counts as empty.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "battery_usable_share": {
+            "description": "Share of rated capacity you expect to get.",
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1
+          },
+          "battery_self_discharge_pct_per_year": {
+            "description": "Self-discharge, percent per year.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "battery_max_pulse_ma": {
+            "description": "Largest peak the battery supplies, mA. 0 = not checked.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "battery_max_continuous_ma": {
+            "description": "Average current the capacity is rated at, mA. 0 = not given.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "peaks_supplied_by_capacitor": {
+            "default": false,
+            "description": "Your design has a capacitor that supplies peaks above the battery's limit.",
+            "type": "boolean"
+          },
+          "include_self_discharge": {
+            "default": true,
+            "description": "Count battery self-discharge.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {},
-      "key": "tools.datasheet_contracts_datasheetvend_list_hardware.get"
+      "key": "tools.datasheet_contracts_datasheetvend_estimate_power.get"
+    },
+    {
+      "name": "datasheetvend_check_bootstrap_pins",
+      "title": "Check MCU bootstrap and strapping pin circuits",
+      "description": "Check MCU bootstrap and strapping pin circuits (ESP32 v5.2 and STM32G031K8) using loaded Thevenin voltage intervals across internal pull resistance bounds and external resistor tolerances, exact PDF-verified VIH/VIL thresholds, reset RC rise time, and non-volatile silicon overrides (ESP32 EFUSE_SDIO_FORCE/TIEH, STM32G0 nBOOT_SEL and empty-flash check). Returns an honest 4-state verdict (SAFE_TO_BOOT, CONDITIONAL, UNSAFE, UNKNOWN) with per-pin voltage ranges, formulas, and datasheet page citations. Free, no API key, no model call.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "part_id": {
+            "type": "string",
+            "enum": [
+              "esp32",
+              "stm32g031k8"
+            ],
+            "description": "Verified MCU specification ID."
+          },
+          "vdd_v": {
+            "default": 3.3,
+            "description": "Supply rail voltage VDD in volts.",
+            "type": "number",
+            "minimum": 1.2,
+            "maximum": 5.5
+          },
+          "pins": {
+            "default": [],
+            "description": "External wiring attached to strapping pins.",
+            "maxItems": 32,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pin_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "wiring": {
+                  "type": "string",
+                  "enum": [
+                    "unconnected",
+                    "pull_up",
+                    "pull_down",
+                    "led_to_gnd",
+                    "led_to_vdd",
+                    "external_ic_or_shifter"
+                  ]
+                },
+                "resistor_kohm": {
+                  "default": 10,
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 10000
+                },
+                "tolerance_pct": {
+                  "default": 5,
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 50
+                }
+              },
+              "required": [
+                "pin_id",
+                "wiring"
+              ]
+            }
+          },
+          "reset_r_kohm": {
+            "description": "Optional EN/NRST pull-up resistor in kOhm.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10000
+          },
+          "reset_c_nf": {
+            "description": "Optional EN/NRST capacitor in nF.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000
+          },
+          "esp32_flash_voltage_v": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 3.3
+              },
+              {
+                "type": "number",
+                "const": 1.8
+              }
+            ]
+          },
+          "esp32_efuse_sdio": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "unprogrammed",
+              "force_3v3",
+              "force_1v8"
+            ]
+          },
+          "stm32_nboot_sel": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "boot0_pin_enabled",
+              "option_byte_flash_only"
+            ]
+          },
+          "stm32_flash_state": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "programmed",
+              "empty"
+            ]
+          }
+        },
+        "required": [
+          "part_id"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "part_id": "esp32"
+      },
+      "key": "tools.datasheet_contracts_datasheetvend_check_bootstra.get"
     }
   ]
 }

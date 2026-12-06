@@ -2,7 +2,7 @@
 
 Search travel eSIM data plans worldwide with live prices, plan details and a buy link.
 
-Hosted MCP server `https://e-esim.com/wp-json/e-esim/mcp`, listed in the official MCP registry as `com.e-esim/esim-catalog`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://e-esim.com/wp-json/e-esim/mcp`, listed in the official MCP registry as `com.e-esim/esim-catalog`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

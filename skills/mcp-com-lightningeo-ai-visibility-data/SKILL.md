@@ -2,7 +2,7 @@
 
 AI-visibility studies for agents: how ChatGPT, Gemini and Claude answer, any region or industry.
 
-Hosted MCP server `https://api.lightningeo.com/mcp`, listed in the official MCP registry as `com.lightningeo/ai-visibility-data`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.lightningeo.com/mcp`, listed in the official MCP registry as `com.lightningeo/ai-visibility-data`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

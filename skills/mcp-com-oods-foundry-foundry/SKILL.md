@@ -2,7 +2,7 @@
 
 OODS Foundry is an object-oriented design system that extends the one you already have.
 
-Hosted MCP server `https://oods-foundry.com/mcp`, listed in the official MCP registry as `com.oods-foundry/foundry`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://oods-foundry.com/mcp`, listed in the official MCP registry as `com.oods-foundry/foundry`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

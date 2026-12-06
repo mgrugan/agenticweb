@@ -6,13 +6,13 @@ Look up official English geography and planning records (local authorities, cons
 - **Website:** https://www.planning.data.gov.uk/docs
 - **API:** https://www.planning.data.gov.uk
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one record by its entity number
 
-`government.planning_data_englan_entities.get` · `GET /entity/{entity}.json` · passed 3/3 live tests, ~62 ms
+`government.planning_data_englan_entities.get` · `GET /entity/{entity}.json` · passed 3/3 live tests, ~139 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### List the records in a dataset
 
-`government.planning_data_englan_entities2.get` · `GET /entity.json` · passed 3/3 live tests, ~128 ms
+`government.planning_data_englan_entities2.get` · `GET /entity.json` · passed 3/3 live tests, ~144 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Find the records of a dataset that cover a map point
 
-`government.planning_data_englan_entities3.get` · `GET /entity.json` · passed 3/3 live tests, ~130 ms
+`government.planning_data_englan_entities3.get` · `GET /entity.json` · passed 3/3 live tests, ~222 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

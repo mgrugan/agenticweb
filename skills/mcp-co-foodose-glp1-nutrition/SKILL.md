@@ -2,7 +2,7 @@
 
 GLP-1 calorie and protein targets with a dose aware appetite ceiling, plus food and recipe search.
 
-Hosted MCP server `https://www.foodose.co/mcp`, listed in the official MCP registry as `co.foodose/glp1-nutrition`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.foodose.co/mcp`, listed in the official MCP registry as `co.foodose/glp1-nutrition`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

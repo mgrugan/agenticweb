@@ -6,13 +6,13 @@ Search the full set of emoji by keyword or browse them by group, with shortcodes
 - **Website:** https://www.emoji.family/api
 - **API:** https://www.emoji.family
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find emoji by keyword
 
-`media.emoji_family_emoji.search` · `GET /api/emojis` · passed 3/3 live tests, ~40 ms
+`media.emoji_family_emoji.search` · `GET /api/emojis` · passed 3/3 live tests, ~33 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### All emoji in a group
 
-`media.emoji_family_emoji.list` · `GET /api/emojis` · passed 3/3 live tests, ~54 ms
+`media.emoji_family_emoji.list` · `GET /api/emojis` · passed 3/3 live tests, ~28 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

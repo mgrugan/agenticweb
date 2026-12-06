@@ -2,7 +2,7 @@
 
 Anthropic builds 14 of the Arena's top 50 models and OpenAI builds 5. But 44% of US adults use.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-best-ai-model-vs-most-popular-ai-chatbot`, listed in the official MCP registry as `com.modevc/chart-best-ai-model-vs-most-popular-ai-chatbot`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-best-ai-model-vs-most-popular-ai-chatbot`, listed in the official MCP registry as `com.modevc/chart-best-ai-model-vs-most-popular-ai-chatbot`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

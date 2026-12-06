@@ -2,7 +2,7 @@
 
 Check custom metal part files and price them at every lead time. No account or API key needed.
 
-Hosted MCP server `https://app.oshcut.com/api/mcp`, listed in the official MCP registry as `com.oshcut/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://app.oshcut.com/api/mcp`, listed in the official MCP registry as `com.oshcut/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

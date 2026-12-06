@@ -6,13 +6,13 @@ Free daily exchange rates for over 200 currencies, including cryptocurrencies an
 - **Website:** https://github.com/fawazahmed0/exchange-api
 - **API:** https://cdn.jsdelivr.net
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List of currencies and their names
 
-`finance.currency_api_jsdeliv_fx.get` · `GET /npm/@fawazahmed0/currency-api@{date}/v1/currencies.json` · passed 3/3 live tests, ~24 ms
+`finance.currency_api_jsdeliv_fx.get` · `GET /npm/@fawazahmed0/currency-api@{date}/v1/currencies.json` · passed 3/3 live tests, ~105 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Exchange rates for a base currency
 
-`finance.currency_api_jsdeliv_fx2.get` · `GET /npm/@fawazahmed0/currency-api@{date}/v1/currencies/{base}.json` · passed 3/3 live tests, ~25 ms
+`finance.currency_api_jsdeliv_fx2.get` · `GET /npm/@fawazahmed0/currency-api@{date}/v1/currencies/{base}.json` · passed 3/3 live tests, ~85 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

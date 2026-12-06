@@ -2,7 +2,7 @@
 
 Hourly radar of Roblox, Steam, Fortnite, iOS and itch.io games: rising games, niches and gaps.
 
-Hosted MCP server `https://wieldr.app/mcp`, listed in the official MCP registry as `app.wieldr/radar`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://wieldr.app/mcp`, listed in the official MCP registry as `app.wieldr/radar`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

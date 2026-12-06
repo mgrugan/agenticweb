@@ -6,7 +6,7 @@ Open data published by data.roseville.ca.us: search its datasets and read their 
 - **Website:** https://data.roseville.ca.us
 - **API:** https://data.roseville.ca.us
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -27,7 +27,7 @@ Example:
 
 ### Stale Dated Checks
 
-`government.data_roseville_ca_us_top2.get` · `GET /resource/vtyn-52t8.json` · passed 3/3 live tests, ~1532 ms
+`government.data_roseville_ca_us_top2.get` · `GET /resource/vtyn-52t8.json` · passed 3/3 live tests, ~241 ms
 
 Roseville's Stale Dated Checks (UNCL) as of August, 2026.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Building Permits Issued
 
-`government.data_roseville_ca_us_top3.get` · `GET /resource/buxi-gsvq.json` · passed 3/3 live tests, ~414 ms
+`government.data_roseville_ca_us_top3.get` · `GET /resource/buxi-gsvq.json` · passed 3/3 live tests, ~232 ms
 
 Example:
 
@@ -55,7 +55,7 @@ Example:
 
 ### Average Monthly Electric Bill Comparison
 
-`government.data_roseville_ca_us_top4.get` · `GET /resource/hxgu-t6hq.json` · passed 3/3 live tests, ~125 ms
+`government.data_roseville_ca_us_top4.get` · `GET /resource/hxgu-t6hq.json` · passed 3/3 live tests, ~155 ms
 
 Example:
 
@@ -68,7 +68,7 @@ Example:
 
 ### Search the datasets published on data.roseville.ca.us
 
-`government.data_roseville_ca_us_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~81 ms
+`government.data_roseville_ca_us_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~93 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -91,7 +91,7 @@ Example:
 
 ### Get rows from any dataset on data.roseville.ca.us
 
-`government.data_roseville_ca_us_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~269 ms
+`government.data_roseville_ca_us_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~212 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

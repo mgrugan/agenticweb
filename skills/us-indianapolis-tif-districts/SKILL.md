@@ -6,13 +6,13 @@ Indianapolis tax increment financing districts: name, type, status, base year an
 - **Website:** https://data.indy.gov/
 - **API:** https://gis.indy.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find TIF districts
 
-`government.us_indianapolis_tif_tax_incentives.get` · `GET /server/rest/services/OpenData/OpenData_PlanningZoning/MapServer/15/query` · passed 3/3 live tests, ~107 ms
+`government.us_indianapolis_tif_tax_incentives.get` · `GET /server/rest/services/OpenData/OpenData_PlanningZoning/MapServer/15/query` · passed 3/3 live tests, ~173 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

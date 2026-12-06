@@ -2,7 +2,7 @@
 
 The integration hub for your CRM, field service and accounting apps: integrations and AI agents.
 
-Hosted MCP server `https://platform-mcp.crm-connector.com`, listed in the official MCP registry as `com.crm-connector/crm-connector`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://platform-mcp.crm-connector.com`, listed in the official MCP registry as `com.crm-connector/crm-connector`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

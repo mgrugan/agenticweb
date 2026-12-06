@@ -6,13 +6,13 @@ Find the annual financial statements Slovak companies have filed with the offici
 - **Website:** https://www.registeruz.sk/cruz-public/home/api
 - **API:** https://www.registeruz.sk
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Company details and the IDs of its filed statements and annual reports
 
-`finance.slovakia_financial_s_financials.get` · `GET /cruz-public/api/uctovna-jednotka` · passed 3/3 live tests, ~134 ms
+`finance.slovakia_financial_s_financials.get` · `GET /cruz-public/api/uctovna-jednotka` · passed 3/3 live tests, ~273 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Details of one filed financial statement
 
-`finance.slovakia_financial_s_financials2.get` · `GET /cruz-public/api/uctovna-zavierka` · passed 3/3 live tests, ~130 ms
+`finance.slovakia_financial_s_financials2.get` · `GET /cruz-public/api/uctovna-zavierka` · passed 3/3 live tests, ~298 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

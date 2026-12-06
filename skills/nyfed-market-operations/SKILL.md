@@ -6,13 +6,13 @@ Results of the New York Fed's daily open market operations: repo and reverse rep
 - **Website:** https://markets.newyorkfed.org/static/docs/markets-api.html
 - **API:** https://markets.newyorkfed.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest repo and reverse repo operation results
 
-`finance.nyfed_market_operati_repo.get` · `GET /api/rp/all/all/results/latest.json` · passed 3/3 live tests, ~107 ms
+`finance.nyfed_market_operati_repo.get` · `GET /api/rp/all/all/results/latest.json` · passed 3/3 live tests, ~288 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Latest securities lending operation
 
-`finance.nyfed_market_operati_securities_lending.get` · `GET /api/seclending/all/results/summary/latest.json` · passed 3/3 live tests, ~120 ms
+`finance.nyfed_market_operati_securities_lending.get` · `GET /api/seclending/all/results/summary/latest.json` · passed 3/3 live tests, ~139 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Weekly history of the Fed's securities holdings (SOMA) by asset type
 
-`finance.nyfed_market_operati_soma.get` · `GET /api/soma/summary.json` · passed 3/3 live tests, ~102 ms
+`finance.nyfed_market_operati_soma.get` · `GET /api/soma/summary.json` · passed 3/3 live tests, ~71 ms
 
 Example:
 
@@ -51,7 +51,7 @@ Example:
 
 ### Most recent Treasury securities operations
 
-`finance.nyfed_market_operati_treasury.get` · `GET /api/tsy/all/results/summary/last/{count}.json` · passed 3/3 live tests, ~150 ms
+`finance.nyfed_market_operati_treasury.get` · `GET /api/tsy/all/results/summary/last/{count}.json` · passed 3/3 live tests, ~346 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Search and read NASA's news releases and feature articles about missions, discov
 - **Website:** https://www.nasa.gov/news/
 - **API:** https://www.nasa.gov
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest articles with full text
 
-`media.us_nasa_news_news.search` · `GET /wp-json/wp/v2/posts` · passed 3/3 live tests, ~250 ms
+`media.us_nasa_news_news.search` · `GET /wp-json/wp/v2/posts` · passed 3/3 live tests, ~233 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Search articles by keyword (titles and links)
 
-`media.us_nasa_news_news2.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~207 ms
+`media.us_nasa_news_news2.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~232 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

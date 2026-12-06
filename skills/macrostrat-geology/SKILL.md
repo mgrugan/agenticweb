@@ -6,13 +6,13 @@ Look up the geological time scale, minerals and rock types: names, ages in milli
 - **Website:** https://macrostrat.org/api
 - **API:** https://macrostrat.org
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the periods of a geological time scale with their ages
 
-`science.macrostrat_geology_geology.list` · `GET /api/v2/defs/intervals` · passed 3/3 live tests, ~25 ms
+`science.macrostrat_geology_geology.list` · `GET /api/v2/defs/intervals` · passed 3/3 live tests, ~32 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get the formula, hardness and class of a mineral
 
-`science.macrostrat_geology_geology2.list` · `GET /api/v2/defs/minerals` · passed 3/3 live tests, ~24 ms
+`science.macrostrat_geology_geology2.list` · `GET /api/v2/defs/minerals` · passed 3/3 live tests, ~32 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### List rock types of a class
 
-`science.macrostrat_geology_geology3.list` · `GET /api/v2/defs/lithologies` · passed 3/3 live tests, ~40 ms
+`science.macrostrat_geology_geology3.list` · `GET /api/v2/defs/lithologies` · passed 3/3 live tests, ~65 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

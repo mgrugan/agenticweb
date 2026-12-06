@@ -6,13 +6,13 @@ Official Macedonian denar exchange rates from the National Bank of the Republic 
 - **Website:** https://www.nbrm.mk/web-servis-novo-en.nspx
 - **API:** https://www.nbrm.mk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Official denar exchange rates between two dates
 
-`finance.nbrm_north_macedonia_fx.get` · `GET /KLServiceNOV/GetExchangeRate` · passed 3/3 live tests, ~225 ms
+`finance.nbrm_north_macedonia_fx.get` · `GET /KLServiceNOV/GetExchangeRate` · passed 3/3 live tests, ~502 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

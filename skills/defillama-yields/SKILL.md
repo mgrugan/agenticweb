@@ -6,13 +6,13 @@ History of the yield (APY) and size of a DeFi lending or staking pool.
 - **Website:** https://api-docs.defillama.com/
 - **API:** https://yields.llama.fi
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Daily APY and TVL history of a pool
 
-`finance.defillama_yields_yields.get` · `GET /chart/{pool}` · passed 3/3 live tests, ~77 ms
+`finance.defillama_yields_yields.get` · `GET /chart/{pool}` · passed 3/3 live tests, ~346 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

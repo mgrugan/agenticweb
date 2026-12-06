@@ -2,7 +2,7 @@
 
 Cited, verification-labelled GTA VI answers from a fan-made, AI-disclosed news desk.
 
-Hosted MCP server `https://snn.rendrr.app/mcp`, listed in the official MCP registry as `app.rendrr/snn`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://snn.rendrr.app/mcp`, listed in the official MCP registry as `app.rendrr/snn`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

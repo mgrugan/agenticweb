@@ -6,13 +6,13 @@ Search Latvia's official statistics database for tables on population, labour, p
 - **Website:** https://data.stat.gov.lv/pxweb/en/OSP_PUB/
 - **API:** https://data.stat.gov.lv
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Latvian statistics tables by keyword
 
-`government.statistics_latvia_statistics.search` · `GET /api/v1/en/OSP_PUB` · passed 3/3 live tests, ~191 ms
+`government.statistics_latvia_statistics.search` · `GET /api/v1/en/OSP_PUB` · passed 3/3 live tests, ~511 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

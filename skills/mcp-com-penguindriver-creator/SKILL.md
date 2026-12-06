@@ -2,7 +2,7 @@
 
 網紅開團合規工具箱：開團廣告用語、定價、稅務與上架。台灣繁體中文 MCP 工具。
 
-Hosted MCP server `https://creator.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/creator`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://creator.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/creator`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

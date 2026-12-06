@@ -2,7 +2,7 @@
 
 Latest and historical ECB foreign-exchange reference rates for 30+ currencies, via Frankfurter.
 
-Hosted MCP server `https://invokera.com/r/currency-rates`, listed in the official MCP registry as `com.invokera/currency-rates`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://invokera.com/r/currency-rates`, listed in the official MCP registry as `com.invokera/currency-rates`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

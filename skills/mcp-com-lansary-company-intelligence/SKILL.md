@@ -1,8 +1,8 @@
 # Lansary Company Intelligence
 
-Source-cited industrial company intelligence. Any MCP client, no sign-in; free search; x402 records.
+Source-cited company intelligence: free search over MCP, paid dossiers via x402 USDC or credits.
 
-Hosted MCP server `https://mcp.lansary.com/mcp`, listed in the official MCP registry as `com.lansary/company-intelligence`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.lansary.com/mcp`, listed in the official MCP registry as `com.lansary/company-intelligence`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

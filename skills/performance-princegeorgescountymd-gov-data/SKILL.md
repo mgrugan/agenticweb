@@ -6,13 +6,13 @@ Open data published by performance.princegeorgescountymd.gov: search its dataset
 - **Website:** https://performance.princegeorgescountymd.gov
 - **API:** https://performance.princegeorgescountymd.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### 170- FY19 Proposed, Performance Metrics Obj 3.1
 
-`government.performance_princege_top1.get` · `GET /resource/gfhr-er3d.json` · passed 3/3 live tests, ~1095 ms
+`government.performance_princege_top1.get` · `GET /resource/gfhr-er3d.json` · passed 3/3 live tests, ~225 ms
 
 Health Department Performance Metrics Objective 3.1- Pregnant Women with Prenatal Care, FY 2019 Proposed Budget.
 
@@ -27,7 +27,7 @@ Example:
 
 ### 177- FY19 Proposed, Performance Metrics, Obj 1.1
 
-`government.performance_princege_top2.get` · `GET /resource/h8af-vzpm.json` · passed 3/3 live tests, ~746 ms
+`government.performance_princege_top2.get` · `GET /resource/h8af-vzpm.json` · passed 3/3 live tests, ~143 ms
 
 Prince George's County Public Schools/Board of Education Performance Metrics Objective 1.1, FY 2019 Proposed Budget.
 
@@ -42,7 +42,7 @@ Example:
 
 ### 150- FY19 Proposed Performance Metrics, Obj. 1.2
 
-`government.performance_princege_top3.get` · `GET /resource/ar6e-fidn.json` · passed 3/3 live tests, ~2187 ms
+`government.performance_princege_top3.get` · `GET /resource/ar6e-fidn.json` · passed 3/3 live tests, ~2698 ms
 
 Property crime reduction.
 
@@ -57,7 +57,7 @@ Example:
 
 ### 137- FY19 Proposed, Performance Metrics, Obj 2.1
 
-`government.performance_princege_top4.get` · `GET /resource/yavw-p76x.json` · passed 3/3 live tests, ~2069 ms
+`government.performance_princege_top4.get` · `GET /resource/yavw-p76x.json` · passed 3/3 live tests, ~219 ms
 
 Family Services Performance Metrics Objective 2.1- Improved School Performance, FY 2019 Proposed Budget
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on performance.princegeorgescountymd.gov
 
-`government.performance_princege_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~70 ms
+`government.performance_princege_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~117 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on performance.princegeorgescountymd.gov
 
-`government.performance_princege_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~1534 ms
+`government.performance_princege_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~205 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

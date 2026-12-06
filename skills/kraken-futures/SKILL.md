@@ -6,13 +6,13 @@ Live market data from Kraken's futures venue: prices, funding rates and open int
 - **Website:** https://docs.kraken.com/api/docs/futures-api/trading/get-tickers
 - **API:** https://futures.kraken.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Prices, funding and open interest for all contracts
 
-`finance.kraken_futures_derivatives.list` · `GET /derivatives/api/v3/tickers` · passed 3/3 live tests, ~162 ms
+`finance.kraken_futures_derivatives.list` · `GET /derivatives/api/v3/tickers` · passed 3/3 live tests, ~147 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Price, funding and open interest for one contract
 
-`finance.kraken_futures_derivatives.get` · `GET /derivatives/api/v3/tickers/{symbol}` · passed 3/3 live tests, ~119 ms
+`finance.kraken_futures_derivatives.get` · `GET /derivatives/api/v3/tickers/{symbol}` · passed 3/3 live tests, ~134 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Order book for a contract
 
-`finance.kraken_futures_derivatives2.get` · `GET /derivatives/api/v3/orderbook` · passed 3/3 live tests, ~222 ms
+`finance.kraken_futures_derivatives2.get` · `GET /derivatives/api/v3/orderbook` · passed 3/3 live tests, ~143 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

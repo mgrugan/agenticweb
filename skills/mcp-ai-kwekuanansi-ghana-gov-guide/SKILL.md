@@ -2,7 +2,7 @@
 
 Steps, documents, fees and the agencies' own web addresses for public services in Ghana.
 
-Hosted MCP server `https://kwekuanansi.ai/mcp/ghana-gov-guide`, listed in the official MCP registry as `ai.kwekuanansi/ghana-gov-guide`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://kwekuanansi.ai/mcp/ghana-gov-guide`, listed in the official MCP registry as `ai.kwekuanansi/ghana-gov-guide`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

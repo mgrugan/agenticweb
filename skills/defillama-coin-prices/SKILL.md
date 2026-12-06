@@ -6,13 +6,13 @@ Current and historical token prices from DefiLlama, looked up by CoinGecko id or
 - **Website:** https://api-docs.defillama.com/
 - **API:** https://coins.llama.fi
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current price of one or more coins
 
-`finance.defillama_coin_price_prices.get` · `GET /prices/current/{coins}` · passed 3/3 live tests, ~81 ms
+`finance.defillama_coin_price_prices.get` · `GET /prices/current/{coins}` · passed 3/3 live tests, ~210 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Price of coins at a past moment
 
-`finance.defillama_coin_price_prices2.get` · `GET /prices/historical/{timestamp}/{coins}` · passed 3/3 live tests, ~49 ms
+`finance.defillama_coin_price_prices2.get` · `GET /prices/historical/{timestamp}/{coins}` · passed 3/3 live tests, ~213 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### The block closest to a moment on a blockchain
 
-`finance.defillama_coin_price_blocks.get` · `GET /block/{chain}/{timestamp}` · passed 3/3 live tests, ~82 ms
+`finance.defillama_coin_price_blocks.get` · `GET /block/{chain}/{timestamp}` · passed 3/3 live tests, ~208 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

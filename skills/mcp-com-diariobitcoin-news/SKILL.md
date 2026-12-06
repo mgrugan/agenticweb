@@ -2,7 +2,7 @@
 
 Spanish crypto, Bitcoin, AI and finance news since 2014. Free search and excerpts, paid full text.
 
-Hosted MCP server `https://www.diariobitcoin.com/mcp`, listed in the official MCP registry as `com.diariobitcoin/news`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.diariobitcoin.com/mcp`, listed in the official MCP registry as `com.diariobitcoin/news`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

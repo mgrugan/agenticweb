@@ -2,7 +2,7 @@
 
 Checks whether a property in England is in a council's selective or HMO licensing scheme
 
-Hosted MCP server `https://www.housefile.app/mcp`, listed in the official MCP registry as `app.housefile/licensing`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.housefile.app/mcp`, listed in the official MCP registry as `app.housefile/licensing`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

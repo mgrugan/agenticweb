@@ -6,13 +6,13 @@ Search thousands of traditional Irish jigs, reels and other tunes, with type, ke
 - **Website:** https://thesession.org/api
 - **API:** https://thesession.org
 - **robots.txt:** 3 rules apply, crawl delay 10s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search tunes by name
 
-`media.the_session_music.search` · `GET /tunes/search` · passed 3/3 live tests, ~515 ms
+`media.the_session_music.search` · `GET /tunes/search` · passed 3/3 live tests, ~589 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### Get a tune with its settings in ABC notation
 
-`media.the_session_music.get` · `GET /tunes/{id}` · passed 3/3 live tests, ~927 ms
+`media.the_session_music.get` · `GET /tunes/{id}` · passed 3/3 live tests, ~774 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

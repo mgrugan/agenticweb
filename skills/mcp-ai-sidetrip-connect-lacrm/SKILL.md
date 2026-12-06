@@ -2,7 +2,7 @@
 
 Unofficial read-only CRM demo on a seeded sample account. Built by Sidetrip Connect.
 
-Hosted MCP server `https://demo-lacrm.sidetrip.ai/mcp`, listed in the official MCP registry as `ai.sidetrip.connect/lacrm`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://demo-lacrm.sidetrip.ai/mcp`, listed in the official MCP registry as `ai.sidetrip.connect/lacrm`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

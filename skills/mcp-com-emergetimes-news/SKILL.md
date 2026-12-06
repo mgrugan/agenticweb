@@ -2,7 +2,7 @@
 
 News on AI agents, AGI, robotics and the agent economy. Read-only; articles CC BY 4.0.
 
-Hosted MCP server `https://et-mcp-ks4n6ix7wa-du.a.run.app/mcp`, listed in the official MCP registry as `com.emergetimes/news`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://et-mcp-ks4n6ix7wa-du.a.run.app/mcp`, listed in the official MCP registry as `com.emergetimes/news`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Query Pennsylvania open geographic data hosted by Penn State, such as Philadelph
 - **Website:** https://www.pasda.psu.edu/
 - **API:** https://mapservices.pasda.psu.edu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Philadelphia library locations
 
-`places.us_pasda_pennsylvani_pennsylvania.get` · `GET /server/rest/services/pasda/CityPhilly/MapServer/12/query` · passed 3/3 live tests, ~60 ms
+`places.us_pasda_pennsylvani_pennsylvania.get` · `GET /server/rest/services/pasda/CityPhilly/MapServer/12/query` · passed 3/3 live tests, ~169 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

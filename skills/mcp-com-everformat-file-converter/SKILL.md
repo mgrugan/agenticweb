@@ -1,8 +1,8 @@
 # Everformat File Converter
 
-Open and convert Publisher, Visio, Project, Access, WordPerfect, XPS, Apple iWork & InfoPath files.
+Preview and convert 14 legacy file families, including Publisher, Project, Access and WordPerfect.
 
-Hosted MCP server `https://everformat.com/mcp`, listed in the official MCP registry as `com.everformat/file-converter`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://everformat.com/mcp`, listed in the official MCP registry as `com.everformat/file-converter`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

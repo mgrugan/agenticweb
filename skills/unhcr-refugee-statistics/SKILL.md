@@ -6,13 +6,13 @@ Counts of refugees, asylum seekers and displaced people by year, country of orig
 - **Website:** https://api.unhcr.org/docs/refugee-statistics.html
 - **API:** https://api.unhcr.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List countries with their UNHCR and ISO codes
 
-`data.unhcr_refugee_statis_reference.list` · `GET /population/v1/countries/` · passed 3/3 live tests, ~190 ms
+`data.unhcr_refugee_statis_reference.list` · `GET /population/v1/countries/` · passed 3/3 live tests, ~274 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get displaced population totals by year and country
 
-`data.unhcr_refugee_statis_population.get` · `GET /population/v1/population/` · passed 3/3 live tests, ~135 ms
+`data.unhcr_refugee_statis_population.get` · `GET /population/v1/population/` · passed 3/3 live tests, ~155 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

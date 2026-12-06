@@ -2,7 +2,7 @@
 
 20 blogging, brand-voice, copywriting, video and social skill products. 6 of 8 free.
 
-Hosted MCP server `https://mcp.moltlinestudio.com/creator`, listed in the official MCP registry as `com.moltlinestudio/creator`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.moltlinestudio.com/creator`, listed in the official MCP registry as `com.moltlinestudio/creator`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

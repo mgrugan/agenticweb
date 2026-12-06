@@ -6,13 +6,13 @@ City of Henderson business licences: business description, address, owner, licen
 - **Website:** https://www.cityofhenderson.com/
 - **API:** https://maps.cityofhenderson.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find business licences
 
-`government.us_henderson_nv_busi_licences.get` · `GET /arcgis/rest/services/public/BusLicense/MapServer/4/query` · passed 3/3 live tests, ~156 ms
+`government.us_henderson_nv_busi_licences.get` · `GET /arcgis/rest/services/public/BusLicense/MapServer/4/query` · passed 3/3 live tests, ~141 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

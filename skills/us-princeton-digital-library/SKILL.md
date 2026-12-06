@@ -6,7 +6,7 @@ Search Princeton University Library's digitised manuscripts, maps, photographs a
 - **Website:** https://dpul.princeton.edu
 - **API:** https://dpul.princeton.edu
 - **robots.txt:** 1 rules apply, crawl delay 10s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Australian price comparison across every store on lianex.ai/stores. Free, read-only.
 
-Hosted MCP server `https://api.lianex.ai/api/public/mcp`, listed in the official MCP registry as `ai.lianex/lianex`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.lianex.ai/api/public/mcp`, listed in the official MCP registry as `ai.lianex/lianex`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

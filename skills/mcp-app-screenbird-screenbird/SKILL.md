@@ -2,7 +2,7 @@
 
 Digital signage for agents: screens, files, designs, data feeds, playlists, schedules and more.
 
-Hosted MCP server `https://mcp.screenbird.app/mcp`, listed in the official MCP registry as `app.screenbird/screenbird`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.screenbird.app/mcp`, listed in the official MCP registry as `app.screenbird/screenbird`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

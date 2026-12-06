@@ -6,13 +6,13 @@ Sonoma County assessor parcels: assessment number, tax rate area, taxability, us
 - **Website:** https://gis-sonomacounty.hub.arcgis.com/
 - **API:** https://socogis.sonomacounty.ca.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Sonoma County parcels
 
-`government.us_sonoma_county_par_property_tax.get` · `GET /map/rest/services/CRAPublic/ParcelsPublic/FeatureServer/0/query` · passed 3/3 live tests, ~93 ms
+`government.us_sonoma_county_par_property_tax.get` · `GET /map/rest/services/CRAPublic/ParcelsPublic/FeatureServer/0/query` · passed 3/3 live tests, ~107 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

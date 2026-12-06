@@ -2,7 +2,7 @@
 
 Pay2GPT plans and prices, Markdown how-to guides, and the business activation API for ChatGPT.
 
-Hosted MCP server `https://pay2gpt.com/mcp`, listed in the official MCP registry as `com.pay2gpt/pay2gpt`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://pay2gpt.com/mcp`, listed in the official MCP registry as `com.pay2gpt/pay2gpt`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

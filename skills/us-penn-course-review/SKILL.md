@@ -6,13 +6,13 @@ Search the current University of Pennsylvania course catalogue by keyword or dep
 - **Website:** https://penncoursereview.com/api/documentation/
 - **API:** https://penncoursereview.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search this semester's Penn courses
 
-`education.us_penn_course_revie_courses.search` · `GET /api/base/current/search/courses/` · passed 3/3 live tests, ~81 ms
+`education.us_penn_course_revie_courses.search` · `GET /api/base/current/search/courses/` · passed 3/3 live tests, ~148 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

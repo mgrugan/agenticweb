@@ -6,13 +6,13 @@ Look up the slang meaning of a word or phrase - a useful sanity check before usi
 - **Website:** https://www.urbandictionary.com/
 - **API:** https://api.urbandictionary.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Slang definitions of a word or phrase
 
-`text.urban_dictionary_slang.search` · `GET /v0/define` · passed 3/3 live tests, ~51 ms
+`text.urban_dictionary_slang.search` · `GET /v0/define` · passed 3/3 live tests, ~85 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

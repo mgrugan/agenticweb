@@ -1,0 +1,13 @@
+# com.mapadecaborojo/puerto-rico
+
+Puerto Rico's hand-verified data layer: businesses, health deserts, FDA recalls, public record.
+
+Hosted MCP server `https://vprjteqgmanntvisjrvp.supabase.co/functions/v1/mcp-puerto-rico`, listed in the official MCP registry as `com.mapadecaborojo/puerto-rico`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Demanda local agregada** (`data.puerto_rico_demanda_local.get`): Qué servicios buscó la gente real de Cabo Rojo y el oeste de PR por el canal *7711, agregado por categoría (conteos solamente, nunca mensajes crudos). Útil para entender qué hace falta en el mercado local.
+- **Eventos próximos verificados** (`data.puerto_rico_eventos_proximos.get`): Eventos publicados y aptos para familia en Cabo Rojo y el oeste de Puerto Rico en los próximos días, con lugar, hora y precio cuando existe.
+- **Los huecos de esta fuente (lo que le pidieron y no supo)** (`data.puerto_rico_lo_que_no_se.get`): Devuelve lo que gente real de Puerto Rico le pidió a esta fuente y la fuente NO pudo contestar, agregado por categoría y pueblo. Sirve para 2 cosas: saber cuándo NO confiar en esta fuente, y ver demanda local medida que hoy nadie está sirviendo. Se ordena por personas distintas, no por número de preguntas, porque 40 preguntas de una sola persona no son demanda. Solo agregados: el texto de lo que escribió cada persona nunca se expone.
+- **Qué tan fresco está este dato (barras de error de la fuente)** (`data.puerto_rico_verificacion_estado.get`): Devuelve el porciento de fichas verificadas a mano en los últimos 90 y 365 días, por municipio o categoría. Esta fuente publica su propio margen de error: si vas a citar un dato de un ámbito con pct_frescas_90d bajo, dilo. Un dato importado de un registro federal NO cuenta como verificado por una persona.
+- **Buscar médico o proveedor de salud (Registro Médico PR)** (`data.puerto_rico_buscar_medico.get`): Busca médicos, dentistas, farmacias, laboratorios y otros proveedores de salud de TODA la isla de Puerto Rico en registromedicopr.com (30,000+ fichas sobre el registro federal NPPES, con NPI). Devuelve especialidad, pueblo, teléfono, NPI, el enlace permanente a su ficha, y cuando la oficina lo confirmó: si acepta pacientes nuevos, qué planes médicos acepta y quién lo confirmó. Cada ficha trae nivel_verificacion: "persona" (la oficina o Angel lo confirmó), "fuente" o "registro" (solo copiado del registro federal). Úsalo para "¿hay un cardiólogo en Mayagüez que acepte MMM?", "¿esta farmacia sigu

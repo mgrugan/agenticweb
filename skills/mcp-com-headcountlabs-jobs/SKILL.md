@@ -2,7 +2,7 @@
 
 Job postings search: find, count and read open jobs from employer career sites, with pay and links.
 
-Hosted MCP server `https://api.headcountlabs.com/mcp/public`, listed in the official MCP registry as `com.headcountlabs/jobs`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.headcountlabs.com/mcp/public`, listed in the official MCP registry as `com.headcountlabs/jobs`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

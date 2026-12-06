@@ -2,7 +2,7 @@
 
 The gap between Arena's #1 and #10 models fell from 148 points in Feb 2024 to 18. #10 now wins.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-llm-leaderboard-top-10-gap`, listed in the official MCP registry as `com.modevc/chart-llm-leaderboard-top-10-gap`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-llm-leaderboard-top-10-gap`, listed in the official MCP registry as `com.modevc/chart-llm-leaderboard-top-10-gap`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

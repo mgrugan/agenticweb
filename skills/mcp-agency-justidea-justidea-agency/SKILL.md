@@ -2,7 +2,7 @@
 
 Services, prices, inquiries and free analytics, AI and Google visibility scans by JustIdea, Poland.
 
-Hosted MCP server `https://justidea.agency/mcp`, listed in the official MCP registry as `agency.justidea/justidea-agency`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://justidea.agency/mcp`, listed in the official MCP registry as `agency.justidea/justidea-agency`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

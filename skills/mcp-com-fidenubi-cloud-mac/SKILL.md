@@ -2,7 +2,7 @@
 
 Compare cloud Mac mini and Mac Studio rental: prices, score, ping from your city, local AI fit.
 
-Hosted MCP server `https://fidenubi.com/mcp`, listed in the official MCP registry as `com.fidenubi/cloud-mac`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://fidenubi.com/mcp`, listed in the official MCP registry as `com.fidenubi/cloud-mac`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

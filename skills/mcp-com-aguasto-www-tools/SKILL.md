@@ -2,7 +2,7 @@
 
 Educational model-memory, facility-energy and completed-token cost calculations.
 
-Hosted MCP server `https://www.aguasto.com/mcp/tools`, listed in the official MCP registry as `com.aguasto.www/tools`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.aguasto.com/mcp/tools`, listed in the official MCP registry as `com.aguasto.www/tools`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

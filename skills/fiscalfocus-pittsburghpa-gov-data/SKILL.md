@@ -6,13 +6,13 @@ Open data published by fiscalfocus.pittsburghpa.gov: search its datasets and rea
 - **Website:** https://fiscalfocus.pittsburghpa.gov
 - **API:** https://fiscalfocus.pittsburghpa.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Checkbook Data
 
-`government.fiscalfocus_pittsbur_top1.get` · `GET /resource/t8t2-4b5n.json` · passed 3/3 live tests, ~779 ms
+`government.fiscalfocus_pittsbur_top1.get` · `GET /resource/t8t2-4b5n.json` · passed 3/3 live tests, ~455 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Expenses
 
-`government.fiscalfocus_pittsbur_top2.get` · `GET /resource/f3ui-3zxw.json` · passed 3/3 live tests, ~1016 ms
+`government.fiscalfocus_pittsbur_top2.get` · `GET /resource/f3ui-3zxw.json` · passed 3/3 live tests, ~1091 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### FFP Payroll 2019
 
-`government.fiscalfocus_pittsbur_top3.get` · `GET /resource/tjuk-45tm.json` · passed 3/3 live tests, ~305 ms
+`government.fiscalfocus_pittsbur_top3.get` · `GET /resource/tjuk-45tm.json` · passed 3/3 live tests, ~471 ms
 
 City Payroll from 2017
 
@@ -53,7 +53,7 @@ Example:
 
 ### New Revenue Budget
 
-`government.fiscalfocus_pittsbur_top4.get` · `GET /resource/mk7i-weg4.json` · passed 3/3 live tests, ~388 ms
+`government.fiscalfocus_pittsbur_top4.get` · `GET /resource/mk7i-weg4.json` · passed 3/3 live tests, ~328 ms
 
 Example:
 
@@ -66,7 +66,7 @@ Example:
 
 ### Search the datasets published on fiscalfocus.pittsburghpa.gov
 
-`government.fiscalfocus_pittsbur_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~73 ms
+`government.fiscalfocus_pittsbur_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~84 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -89,7 +89,7 @@ Example:
 
 ### Get rows from any dataset on fiscalfocus.pittsburghpa.gov
 
-`government.fiscalfocus_pittsbur_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~632 ms
+`government.fiscalfocus_pittsbur_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~506 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

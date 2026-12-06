@@ -2,7 +2,7 @@
 
 Search 340M+ academic papers — citation graphs, semantic similarity, and AI literature reviews.
 
-Hosted MCP server `https://mcp.nobleblocks.com/mcp`, listed in the official MCP registry as `com.nobleblocks/nobleblocks-mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.nobleblocks.com/mcp`, listed in the official MCP registry as `com.nobleblocks/nobleblocks-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

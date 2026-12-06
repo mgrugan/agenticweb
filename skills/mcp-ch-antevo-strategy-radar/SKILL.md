@@ -2,7 +2,7 @@
 
 A daily board of risks and opportunities for companies, matched to your strategy in your assistant.
 
-Hosted MCP server `https://api.antevo.ch/mcp/strategy/mcp`, listed in the official MCP registry as `ch.antevo/strategy-radar`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.antevo.ch/mcp/strategy/mcp`, listed in the official MCP registry as `ch.antevo/strategy-radar`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Read-only EOR provider prices and employer costs by country, each with source URL and check date.
 
-Hosted MCP server `https://eorbench.com/mcp`, listed in the official MCP registry as `com.eorbench/eor-data`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://eorbench.com/mcp`, listed in the official MCP registry as `com.eorbench/eor-data`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

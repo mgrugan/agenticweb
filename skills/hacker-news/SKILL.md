@@ -6,13 +6,13 @@ What the technology world is reading and discussing right now, and search across
 - **Website:** https://hn.algolia.com/api
 - **API:** https://hn.algolia.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Front page stories, or search stories
 
-`media.hacker_news_stories.search` · `GET /api/v1/search` · passed 3/3 live tests, ~236 ms
+`media.hacker_news_stories.search` · `GET /api/v1/search` · passed 3/3 live tests, ~397 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

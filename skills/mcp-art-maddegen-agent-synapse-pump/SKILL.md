@@ -2,7 +2,7 @@
 
 Every pump.fun curve trade since 09-11: tape, launches, forensics, devs, odds + Meteora DLMM pools.
 
-Hosted MCP server `https://augur-trade.com/hub/mcp/pump`, listed in the official MCP registry as `art.maddegen.agent/synapse-pump`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://augur-trade.com/hub/mcp/pump`, listed in the official MCP registry as `art.maddegen.agent/synapse-pump`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

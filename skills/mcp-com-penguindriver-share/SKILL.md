@@ -2,7 +2,7 @@
 
 好片分享排行榜：台灣網友分享的熱門影片與貼文日週月年排行。台灣繁體中文 MCP 工具。
 
-Hosted MCP server `https://share.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/share`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://share.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/share`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

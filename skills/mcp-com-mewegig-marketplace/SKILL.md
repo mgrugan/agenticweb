@@ -2,7 +2,7 @@
 
 Search local tasks, estimate prices, draft and post service jobs on the MeWe Gig marketplace.
 
-Hosted MCP server `https://mewegig.com/mcp`, listed in the official MCP registry as `com.mewegig/marketplace`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mewegig.com/mcp`, listed in the official MCP registry as `com.mewegig/marketplace`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

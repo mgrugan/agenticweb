@@ -2,7 +2,7 @@
 
 Frost dates and what to plant monthly in 400+ cities; growing notes for 700+ plants; pest advice.
 
-Hosted MCP server `https://g4rden.com/mcp`, listed in the official MCP registry as `com.g4rden/garden-planner`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://g4rden.com/mcp`, listed in the official MCP registry as `com.g4rden/garden-planner`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

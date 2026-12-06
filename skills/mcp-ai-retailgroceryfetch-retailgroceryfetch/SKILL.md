@@ -2,7 +2,7 @@
 
 84M GTINs on gtinfetch. Agentic commerce hub for the grocery shelf. Trade only. Was A2A Grocery.
 
-Hosted MCP server `https://mcp.retailgroceryfetch.ai/mcp`, listed in the official MCP registry as `ai.retailgroceryfetch/retailgroceryfetch`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.retailgroceryfetch.ai/mcp`, listed in the official MCP registry as `ai.retailgroceryfetch/retailgroceryfetch`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

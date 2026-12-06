@@ -2,7 +2,7 @@
 
 OpenAI、Claude、Gemini 模型下架日、剩餘天數與官方建議替代，可檢查程式碼裡的模型。每筆附官方來源。
 
-Hosted MCP server `https://models.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/models`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://models.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/models`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

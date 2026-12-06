@@ -6,13 +6,13 @@ Get station locations and live availability for US bike-share systems run on BCy
 - **Website:** https://gbfs.bcycle.com/
 - **API:** https://gbfs.bcycle.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### System details
 
-`travel.us_bcycle_gbfs_gbfs.get` · `GET /{system}/system_information.json` · passed 3/3 live tests, ~69 ms
+`travel.us_bcycle_gbfs_gbfs.get` · `GET /{system}/system_information.json` · passed 3/3 live tests, ~94 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Station names and locations
 
-`travel.us_bcycle_gbfs_gbfs2.get` · `GET /{system}/station_information.json` · passed 3/3 live tests, ~777 ms
+`travel.us_bcycle_gbfs_gbfs2.get` · `GET /{system}/station_information.json` · passed 3/3 live tests, ~121 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Live bikes and docks per station
 
-`travel.us_bcycle_gbfs_gbfs3.get` · `GET /{system}/station_status.json` · passed 3/3 live tests, ~753 ms
+`travel.us_bcycle_gbfs_gbfs3.get` · `GET /{system}/station_status.json` · passed 3/3 live tests, ~57 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Slovakia's register of companies that do business with the state and their benef
 - **Website:** https://rpvs.gov.sk/opendatav2/swagger/index.html
 - **API:** https://rpvs.gov.sk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List registered public sector partners
 
-`government.slovak_rpvs_ownership.get` · `GET /opendatav2/PartneriVerejnehoSektora` · passed 3/3 live tests, ~134 ms
+`government.slovak_rpvs_ownership.get` · `GET /opendatav2/PartneriVerejnehoSektora` · passed 3/3 live tests, ~293 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get one public sector partner record
 
-`government.slovak_rpvs_ownership2.get` · `GET /opendatav2/PartneriVerejnehoSektora/{id}` · passed 3/3 live tests, ~129 ms
+`government.slovak_rpvs_ownership2.get` · `GET /opendatav2/PartneriVerejnehoSektora/{id}` · passed 3/3 live tests, ~291 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Get one beneficial owner record
 
-`government.slovak_rpvs_ownership3.get` · `GET /opendatav2/KonecniUzivateliaVyhod/{id}` · passed 3/3 live tests, ~129 ms
+`government.slovak_rpvs_ownership3.get` · `GET /opendatav2/KonecniUzivateliaVyhod/{id}` · passed 3/3 live tests, ~279 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

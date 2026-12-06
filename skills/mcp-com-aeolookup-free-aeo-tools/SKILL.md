@@ -2,7 +2,7 @@
 
 Free AI crawler, schema, llms.txt and answer-readiness checks for public web pages. No API key.
 
-Hosted MCP server `https://aeolookup.com/mcp`, listed in the official MCP registry as `com.aeolookup/free-aeo-tools`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://aeolookup.com/mcp`, listed in the official MCP registry as `com.aeolookup/free-aeo-tools`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

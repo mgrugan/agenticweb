@@ -6,13 +6,13 @@ Open data published by data.napacounty.gov: search its datasets and read their r
 - **Website:** https://data.napacounty.gov
 - **API:** https://data.napacounty.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Office of Traffic Safety Crash Data for Napa County and Selected Cities
 
-`government.data_napacounty_data_top1.get` · `GET /resource/c7ub-ipet.json` · passed 3/3 live tests, ~168 ms
+`government.data_napacounty_data_top1.get` · `GET /resource/c7ub-ipet.json` · passed 3/3 live tests, ~151 ms
 
 Automobile crash data for Napa County, the City of Napa, American Canyon, Calistoga, St. Helena and Yountville. Data Source: California Office of Traffic Safety This data biography shares the how, who, what, where, when, and why about this dataset. We, the epidemiology team at Napa County Health and Human Services Agency, Public Health Division, created it to help you understa…
 
@@ -27,7 +27,7 @@ Example:
 
 ### CDC WONDER Death Rates
 
-`government.data_napacounty_data_top2.get` · `GET /resource/y2h4-8ipp.json` · passed 3/3 live tests, ~1838 ms
+`government.data_napacounty_data_top2.get` · `GET /resource/y2h4-8ipp.json` · passed 3/3 live tests, ~215 ms
 
 Centers for Disease Control and Prevention, National Center for Health Statistics. National Vital Statistics System, Mortality 2018-2024 on CDC WONDER Online Database, released in 2026. Data are from the Multiple Cause of Death Files, 2018-2024, as compiled from data provided by the 57 vital statistics jurisdictions through the Vital Statistics Cooperative Program. Accessed at…
 
@@ -42,7 +42,7 @@ Example:
 
 ### Search the datasets published on data.napacounty.gov
 
-`government.data_napacounty_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~663 ms
+`government.data_napacounty_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~69 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Example:
 
 ### Get rows from any dataset on data.napacounty.gov
 
-`government.data_napacounty_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~786 ms
+`government.data_napacounty_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~118 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

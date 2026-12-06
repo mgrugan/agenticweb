@@ -2,7 +2,7 @@
 
 8-tool non-custodial 7-chain crypto checkout (USDT/USDC/ETH/SOL/BTC), webhooks & x402 paywalls.
 
-Hosted MCP server `https://chainguard-studio-production.up.railway.app/paygate/mcp`, listed in the official MCP registry as `app.railway.up.chainguard-studio-production/paygate-usdt`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://chainguard-studio-production.up.railway.app/paygate/mcp`, listed in the official MCP registry as `app.railway.up.chainguard-studio-production/paygate-usdt`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

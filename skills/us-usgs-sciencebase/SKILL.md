@@ -6,13 +6,13 @@ Search US Geological Survey datasets and data releases.
 - **Website:** https://www.usgs.gov/sciencebase-instructions-and-documentation/api-and-web-services
 - **API:** https://www.sciencebase.gov
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one item by id
 
-`science.us_usgs_sciencebase_datasets.get` · `GET /catalog/item/{itemId}` · passed 3/3 live tests, ~2037 ms
+`science.us_usgs_sciencebase_datasets.get` · `GET /catalog/item/{itemId}` · passed 3/3 live tests, ~207 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Search ScienceBase items
 
-`science.us_usgs_sciencebase_datasets.search` · `GET /catalog/items` · passed 3/3 live tests, ~177 ms
+`science.us_usgs_sciencebase_datasets.search` · `GET /catalog/items` · passed 3/3 live tests, ~195 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Official Swedish school data: the register of school units by municipality, a se
 - **Website:** https://www.skolverket.se/om-oss/oppna-data
 - **API:** https://api.skolverket.se
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List Swedish municipalities with their codes
 
-`government.skolverket_sweden_schools.get` · `GET /skolenhetsregistret/v1/kommun` · passed 3/3 live tests, ~131 ms
+`government.skolverket_sweden_schools.get` · `GET /skolenhetsregistret/v1/kommun` · passed 3/3 live tests, ~644 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List all school units in a Swedish municipality
 
-`government.skolverket_sweden_schools2.get` · `GET /skolenhetsregistret/v1/kommun/{kommunkod}` · passed 3/3 live tests, ~296 ms
+`government.skolverket_sweden_schools2.get` · `GET /skolenhetsregistret/v1/kommun/{kommunkod}` · passed 3/3 live tests, ~564 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Get details of one Swedish school unit: address, head teacher, school forms
 
-`government.skolverket_sweden_schools3.get` · `GET /skolenhetsregistret/v1/skolenhet/{skolenhetskod}` · passed 3/3 live tests, ~130 ms
+`government.skolverket_sweden_schools3.get` · `GET /skolenhetsregistret/v1/skolenhet/{skolenhetskod}` · passed 3/3 live tests, ~284 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Example:
 
 ### Get the national syllabus for a subject: aims, core content, grading criteria
 
-`government.skolverket_sweden_curriculum.get` · `GET /syllabus/v1/subjects/{code}` · passed 3/3 live tests, ~141 ms
+`government.skolverket_sweden_curriculum.get` · `GET /syllabus/v1/subjects/{code}` · passed 3/3 live tests, ~394 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

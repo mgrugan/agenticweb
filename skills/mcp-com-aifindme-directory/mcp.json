@@ -7,7 +7,7 @@
     {
       "name": "search_businesses",
       "title": "Search businesses",
-      "description": "Search the AI Find Me business directory by words (a service, product, business name or feature), category and/or city. A sentence works too: small words (\"where\", \"buy\", \"the\") and shop words are ignored, plurals and accents don't matter, a country named last becomes a filter, a web address finds its listing. Listings with every word come first; when none has them all, the answer says relaxed: true and has listings with some. Returns up to 25 matching businesses with slug, name, category, city, a short summary, phone, website, whether someone proved control of the website or a mailbox (ownerV",
+      "description": "Search the AI Find Me business directory by words (a service, product, business name or feature), category and/or city. A sentence works too: small words (\"where\", \"buy\", \"the\") and shop words are ignored, plurals and accents don't matter, a country named last becomes a filter, a web address finds its listing. Listings with every word come first; when none has them all, the answer says relaxed: true and has listings with some. Returns up to 25 matching businesses a call (offset for the next ones, while hasMore is true; verified_only keeps the listings someone proved they run) with slug, name, ",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -62,11 +62,21 @@
             "description": "Only web shops (online stores), e.g. for \"where can I buy X\" questions",
             "type": "boolean"
           },
+          "verified_only": {
+            "description": "Only listings whose owner proved they control the website or a mailbox at its domain (as verified=1 in the REST API)",
+            "type": "boolean"
+          },
           "limit": {
             "description": "Number of results, default 10",
             "type": "integer",
             "minimum": 1,
             "maximum": 25
+          },
+          "offset": {
+            "description": "Results to skip, for the next page: the previous offset plus limit while hasMore is true (up to 1000)",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
           }
         }
       },
@@ -79,7 +89,7 @@
     {
       "name": "list_new_listings",
       "title": "List new listings",
-      "description": "Businesses newly listed in the directory since a date (default: the last 7 days, at most 90 days back), newest first, with their listing date; kind \"shop\" keeps the web shops, country (NL, BE, GB or US) one country. Poll it to learn about new shops and businesses; get_business and get_products give the facts.",
+      "description": "Businesses newly listed in the directory since a date (default: the last 7 days, at most 90 days back), newest first, with their listing date; kind \"shop\" keeps the web shops, country one country, offset the next page while hasMore is true. Poll it to learn about new shops and businesses; get_business and get_products give the facts.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -107,6 +117,12 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 100
+          },
+          "offset": {
+            "description": "Results to skip, for the next page (up to 10,000)",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
           }
         }
       },

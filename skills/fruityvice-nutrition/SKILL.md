@@ -6,13 +6,13 @@ Nutrition facts for fruits: calories, sugar, carbohydrates, protein and fat per 
 - **Website:** https://www.fruityvice.com
 - **API:** https://www.fruityvice.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Nutrition facts for a fruit
 
-`food.fruityvice_nutrition_nutrition.get` · `GET /api/fruit/{name}` · passed 3/3 live tests, ~138 ms
+`food.fruityvice_nutrition_nutrition.get` · `GET /api/fruit/{name}` · passed 3/3 live tests, ~207 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

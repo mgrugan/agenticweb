@@ -2,7 +2,7 @@
 
 Will my credits transfer: courses and exam scores read against a named school's published rules.
 
-Hosted MCP server `https://goldcheck.ksaworks.com/mcp`, listed in the official MCP registry as `com.ksaworks/goldcheck`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://goldcheck.ksaworks.com/mcp`, listed in the official MCP registry as `com.ksaworks/goldcheck`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

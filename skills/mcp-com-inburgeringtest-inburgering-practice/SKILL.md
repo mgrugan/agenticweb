@@ -2,7 +2,7 @@
 
 Browse Dutch Inburgeringsexamen A2, B1, and KNM modules and grade free practice answers.
 
-Hosted MCP server `https://inburgeringtest.com/api/mcp`, listed in the official MCP registry as `com.inburgeringtest/inburgering-practice`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://inburgeringtest.com/api/mcp`, listed in the official MCP registry as `com.inburgeringtest/inburgering-practice`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

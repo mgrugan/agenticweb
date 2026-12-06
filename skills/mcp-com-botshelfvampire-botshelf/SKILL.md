@@ -2,7 +2,7 @@
 
 Search 1,295 prompts, skills, AI teams and tools; read 1,067 free ones in full. No account, no key.
 
-Hosted MCP server `https://botshelfvampire.com/api/mcp`, listed in the official MCP registry as `com.botshelfvampire/botshelf`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://botshelfvampire.com/api/mcp`, listed in the official MCP registry as `com.botshelfvampire/botshelf`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

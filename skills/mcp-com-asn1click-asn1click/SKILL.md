@@ -2,7 +2,7 @@
 
 Decode, encode, generate and debug ETSI V2X / C-ITS messages (CAM, DENM, CPM...) and ASN.1 schemas.
 
-Hosted MCP server `https://mcp.asn1click.com/mcp`, listed in the official MCP registry as `com.asn1click/asn1click`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.asn1click.com/mcp`, listed in the official MCP registry as `com.asn1click/asn1click`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

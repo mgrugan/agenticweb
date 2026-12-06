@@ -6,13 +6,13 @@ Official French address search: find the coordinates of any address in France, o
 - **Website:** https://geoservices.ign.fr/documentation/services/services-geoplateforme/geocodage
 - **API:** https://data.geopf.fr
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find a French address and its coordinates
 
-`places.france_geoplateforme_geocoding.search` · `GET /geocodage/search` · passed 3/3 live tests, ~210 ms
+`places.france_geoplateforme_geocoding.search` · `GET /geocodage/search` · passed 3/3 live tests, ~259 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Nearest French address to coordinates
 
-`places.france_geoplateforme_geocoding.get` · `GET /geocodage/reverse` · passed 3/3 live tests, ~127 ms
+`places.france_geoplateforme_geocoding.get` · `GET /geocodage/reverse` · passed 3/3 live tests, ~130 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

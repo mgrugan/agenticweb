@@ -6,13 +6,13 @@ Official education figures for every country: completion and literacy rates, pup
 - **Website:** https://api.uis.unesco.org/api/public/documentation/
 - **API:** https://api.uis.unesco.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the countries and regions with their codes
 
-`data.unesco_uis_education_countries.list` · `GET /api/public/definitions/geounits` · passed 3/3 live tests, ~19 ms
+`data.unesco_uis_education_countries.list` · `GET /api/public/definitions/geounits` · passed 3/3 live tests, ~25 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### See which data release is current and when it was published
 
-`data.unesco_uis_education_statistics.get` · `GET /api/public/versions/default` · passed 3/3 live tests, ~17 ms
+`data.unesco_uis_education_statistics.get` · `GET /api/public/versions/default` · passed 3/3 live tests, ~14 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Get yearly values of an education indicator for a country
 
-`data.unesco_uis_education_statistics.list` · `GET /api/public/data/indicators` · passed 3/3 live tests, ~72 ms
+`data.unesco_uis_education_statistics.list` · `GET /api/public/data/indicators` · passed 3/3 live tests, ~15 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

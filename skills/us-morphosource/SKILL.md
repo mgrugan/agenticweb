@@ -6,13 +6,13 @@ Search thousands of 3D scans of fossils, skulls, bones and other museum specimen
 - **Website:** https://www.morphosource.org/api/docs
 - **API:** https://www.morphosource.org
 - **robots.txt:** blocks automated agents
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search 3D specimen scans by keyword
 
-`science.us_morphosource_n3d.search` · `GET /api/media` · passed 3/3 live tests, ~264 ms
+`science.us_morphosource_n3d.search` · `GET /api/media` · passed 3/3 live tests, ~396 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

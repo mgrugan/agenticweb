@@ -6,13 +6,13 @@ Search articles and podcast episodes on teaching strategies, classroom managemen
 - **Website:** https://www.cultofpedagogy.com
 - **API:** https://www.cultofpedagogy.com
 - **robots.txt:** 2 rules apply, crawl delay 10s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search articles by keyword (titles and links)
 
-`media.us_cult_of_pedagogy_news.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~111 ms
+`media.us_cult_of_pedagogy_news.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~168 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

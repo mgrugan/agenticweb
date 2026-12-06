@@ -6,13 +6,13 @@ Country statistics from the World Bank: population, GDP, life expectancy and tho
 - **Website:** https://datahelpdesk.worldbank.org/knowledgebase/articles/889392
 - **API:** https://api.worldbank.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Region, income level and capital of a country
 
-`data.world_bank_indicator_countries.get` · `GET /v2/country/{country}` · passed 3/3 live tests, ~52 ms
+`data.world_bank_indicator_countries.get` · `GET /v2/country/{country}` · passed 3/3 live tests, ~56 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Yearly values of an indicator for a country
 
-`data.world_bank_indicator_indicators.get` · `GET /v2/country/{country}/indicator/{indicator}` · passed 3/3 live tests, ~44 ms
+`data.world_bank_indicator_indicators.get` · `GET /v2/country/{country}/indicator/{indicator}` · passed 3/3 live tests, ~63 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

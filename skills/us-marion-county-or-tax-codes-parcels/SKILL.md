@@ -6,13 +6,13 @@ Marion County (Salem) tax code areas listing every taxing district in each code,
 - **Website:** https://www.co.marion.or.us/AO
 - **API:** https://gis.co.marion.or.us
 - **robots.txt:** 8 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Taxing districts that make up a tax code area
 
-`government.us_marion_county_or_property_tax.get` · `GET /arcgis/rest/services/Public/TaxDistricts/MapServer/10/query` · passed 3/3 live tests, ~91 ms
+`government.us_marion_county_or_property_tax.get` · `GET /arcgis/rest/services/Public/TaxDistricts/MapServer/10/query` · passed 3/3 live tests, ~95 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Find Marion County parcels
 
-`government.us_marion_county_or_property_tax2.get` · `GET /arcgis/rest/services/Public/Parcels/MapServer/0/query` · passed 3/3 live tests, ~88 ms
+`government.us_marion_county_or_property_tax2.get` · `GET /arcgis/rest/services/Public/Parcels/MapServer/0/query` · passed 3/3 live tests, ~120 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

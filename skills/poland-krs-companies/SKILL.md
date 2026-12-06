@@ -6,13 +6,13 @@ Get the official current extract for a Polish company from the National Court Re
 - **Website:** https://prs.ms.gov.pl/krs/openApi
 - **API:** https://api-krs.ms.gov.pl
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current register extract for a Polish company
 
-`business.poland_krs_companies_companies.get` · `GET /api/krs/OdpisAktualny/{krs}` · passed 3/3 live tests, ~299 ms
+`business.poland_krs_companies_companies.get` · `GET /api/krs/OdpisAktualny/{krs}` · passed 3/3 live tests, ~390 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Clark County (Vancouver, WA) taxlots: market land, building and total value, tax
 - **Website:** https://gis.clark.wa.gov/
 - **API:** https://gis.clark.wa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Clark County taxlots
 
-`government.us_clark_county_wa_t_property_tax.get` · `GET /arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0/query` · passed 3/3 live tests, ~82 ms
+`government.us_clark_county_wa_t_property_tax.get` · `GET /arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0/query` · passed 3/3 live tests, ~198 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

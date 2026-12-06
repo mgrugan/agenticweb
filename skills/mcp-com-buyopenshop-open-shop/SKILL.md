@@ -2,7 +2,7 @@
 
 Car key fobs, garage remotes and parts matched by FCC ID or part number. You pay on Stripe.
 
-Hosted MCP server `https://buyopenshop.com/mcp`, listed in the official MCP registry as `com.buyopenshop/open-shop`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://buyopenshop.com/mcp`, listed in the official MCP registry as `com.buyopenshop/open-shop`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

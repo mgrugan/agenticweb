@@ -6,13 +6,13 @@ List the chapters of the Quran with their names and meanings, and look up indivi
 - **Website:** https://api-docs.quran.com/
 - **API:** https://api.quran.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List all chapters with names, meanings and verse counts
 
-`text.quran_quran.list` · `GET /api/v4/chapters` · passed 3/3 live tests, ~37 ms
+`text.quran_quran.list` · `GET /api/v4/chapters` · passed 3/3 live tests, ~18 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Get the name, meaning and verse count of one chapter
 
-`text.quran_quran.get` · `GET /api/v4/chapters/{chapterId}` · passed 3/3 live tests, ~41 ms
+`text.quran_quran.get` · `GET /api/v4/chapters/{chapterId}` · passed 3/3 live tests, ~19 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Example:
 
 ### Get one verse by chapter and verse number
 
-`text.quran_quran2.get` · `GET /api/v4/verses/by_key/{verseKey}` · passed 3/3 live tests, ~38 ms
+`text.quran_quran2.get` · `GET /api/v4/verses/by_key/{verseKey}` · passed 3/3 live tests, ~42 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

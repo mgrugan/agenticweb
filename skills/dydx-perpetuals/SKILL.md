@@ -6,13 +6,13 @@ Market data from the dYdX decentralised perpetual futures exchange: prices, open
 - **Website:** https://docs.dydx.xyz/indexer-client/http
 - **API:** https://indexer.dydx.trade
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Oracle price, 24-hour volume, open interest and next funding rate for a market
 
-`finance.dydx_perpetuals_derivatives.list` · `GET /v4/perpetualMarkets` · passed 3/3 live tests, ~237 ms
+`finance.dydx_perpetuals_derivatives.list` · `GET /v4/perpetualMarkets` · passed 3/3 live tests, ~353 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Recent funding rates for a market
 
-`finance.dydx_perpetuals_derivatives.get` · `GET /v4/historicalFunding/{ticker}` · passed 3/3 live tests, ~229 ms
+`finance.dydx_perpetuals_derivatives.get` · `GET /v4/historicalFunding/{ticker}` · passed 3/3 live tests, ~193 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Order book for a market
 
-`finance.dydx_perpetuals_derivatives2.get` · `GET /v4/orderbooks/perpetualMarket/{ticker}` · passed 3/3 live tests, ~349 ms
+`finance.dydx_perpetuals_derivatives2.get` · `GET /v4/orderbooks/perpetualMarket/{ticker}` · passed 3/3 live tests, ~292 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Example:
 
 ### Price candles for a market
 
-`finance.dydx_perpetuals_derivatives3.get` · `GET /v4/candles/perpetualMarkets/{ticker}` · passed 3/3 live tests, ~210 ms
+`finance.dydx_perpetuals_derivatives3.get` · `GET /v4/candles/perpetualMarkets/{ticker}` · passed 3/3 live tests, ~188 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

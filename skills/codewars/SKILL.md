@@ -6,13 +6,13 @@ Look up coding practice challenges with their difficulty rank and languages, and
 - **Website:** https://dev.codewars.com/
 - **API:** https://www.codewars.com
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a coding challenge: description, rank, languages, tags
 
-`developer.codewars_coding.get` · `GET /api/v1/code-challenges/{challenge}` · passed 3/3 live tests, ~129 ms
+`developer.codewars_coding.get` · `GET /api/v1/code-challenges/{challenge}` · passed 3/3 live tests, ~218 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get a user's rank, honour and languages
 
-`developer.codewars_coding2.get` · `GET /api/v1/users/{username}` · passed 3/3 live tests, ~160 ms
+`developer.codewars_coding2.get` · `GET /api/v1/users/{username}` · passed 3/3 live tests, ~128 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### List the challenges a user has completed
 
-`developer.codewars_coding3.get` · `GET /api/v1/users/{username}/code-challenges/completed` · passed 3/3 live tests, ~224 ms
+`developer.codewars_coding3.get` · `GET /api/v1/users/{username}/code-challenges/completed` · passed 3/3 live tests, ~206 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

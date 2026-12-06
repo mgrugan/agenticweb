@@ -2,7 +2,7 @@
 
 Check if a site or service like Stripe is down, and monitor your sites, cron jobs and status pages.
 
-Hosted MCP server `https://mcp.flarewarden.com/mcp`, listed in the official MCP registry as `com.flarewarden/website-monitoring`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.flarewarden.com/mcp`, listed in the official MCP registry as `com.flarewarden/website-monitoring`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

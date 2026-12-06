@@ -2,7 +2,7 @@
 
 Who is calling? Spam reports, a verdict and the business behind NL, BE and LU phone numbers.
 
-Hosted MCP server `https://www.calmido.com/api/mcp`, listed in the official MCP registry as `com.calmido/phone-number-lookup`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.calmido.com/api/mcp`, listed in the official MCP registry as `com.calmido/phone-number-lookup`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

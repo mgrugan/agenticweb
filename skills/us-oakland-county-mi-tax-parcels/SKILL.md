@@ -6,13 +6,13 @@ Oakland County tax parcels: owner, site address, tax unit, class code, assessed 
 - **Website:** https://accessoakland.oakgov.com/
 - **API:** https://gisservices.oakgov.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Oakland County tax parcels
 
-`government.us_oakland_county_mi_property_tax.get` · `GET /arcgis/rest/services/Enterprise/EnterpriseOpenParcelDataMapService/MapServer/1/query` · passed 3/3 live tests, ~2246 ms
+`government.us_oakland_county_mi_property_tax.get` · `GET /arcgis/rest/services/Enterprise/EnterpriseOpenParcelDataMapService/MapServer/1/query` · passed 3/3 live tests, ~291 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

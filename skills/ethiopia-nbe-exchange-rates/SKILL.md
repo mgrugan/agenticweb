@@ -6,13 +6,13 @@ Official daily buying and selling rates of the Ethiopian birr against major curr
 - **Website:** https://nbe.gov.et/exchange/indicatives-rates/
 - **API:** https://api.nbe.gov.et
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Official exchange rates on a date
 
-`finance.ethiopia_nbe_exchang_fx.list` · `GET /api/filter-exchange-rates` · passed 3/3 live tests, ~277 ms
+`finance.ethiopia_nbe_exchang_fx.list` · `GET /api/filter-exchange-rates` · passed 3/3 live tests, ~706 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

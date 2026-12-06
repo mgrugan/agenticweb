@@ -6,13 +6,13 @@ Open data published by performance.ci.janesville.wi.us: search its datasets and 
 - **Website:** https://performance.ci.janesville.wi.us
 - **API:** https://performance.ci.janesville.wi.us
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Property Tax Data
 
-`government.performance_ci_janes_top1.get` · `GET /resource/tpc7-ae4k.json` · passed 3/3 live tests, ~1735 ms
+`government.performance_ci_janes_top1.get` · `GET /resource/tpc7-ae4k.json` · passed 3/3 live tests, ~143 ms
 
 This data looks at the property tax rate per $1,000, the average assessed home value, the average city property taxes paid, and the percentage of City property taxes paid per year.
 
@@ -27,7 +27,7 @@ Example:
 
 ### TID Values Over Time
 
-`government.performance_ci_janes_top2.get` · `GET /resource/rjpy-em54.json` · passed 3/3 live tests, ~1246 ms
+`government.performance_ci_janes_top2.get` · `GET /resource/rjpy-em54.json` · passed 3/3 live tests, ~213 ms
 
 Example:
 
@@ -40,7 +40,7 @@ Example:
 
 ### Crime Rate Data
 
-`government.performance_ci_janes_top3.get` · `GET /resource/psxu-hnqa.json` · passed 3/3 live tests, ~904 ms
+`government.performance_ci_janes_top3.get` · `GET /resource/psxu-hnqa.json` · passed 3/3 live tests, ~846 ms
 
 The “Crime Rate” is the number of Part I Index Crimes per 100,000 population. The crime rate for Janesville decreased 12% in 2019 from the previous year. The following chart shows the crime rate for the City of Janesville for a ten year period and the average crime rate during the same period.
 
@@ -55,7 +55,7 @@ Example:
 
 ### Average Number of Twitter Followers
 
-`government.performance_ci_janes_top4.get` · `GET /resource/xns3-m8p7.json` · passed 3/3 live tests, ~1074 ms
+`government.performance_ci_janes_top4.get` · `GET /resource/xns3-m8p7.json` · passed 3/3 live tests, ~1067 ms
 
 Example:
 
@@ -68,7 +68,7 @@ Example:
 
 ### Search the datasets published on performance.ci.janesville.wi.us
 
-`government.performance_ci_janes_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~449 ms
+`government.performance_ci_janes_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~70 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -91,7 +91,7 @@ Example:
 
 ### Get rows from any dataset on performance.ci.janesville.wi.us
 
-`government.performance_ci_janes_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~449 ms
+`government.performance_ci_janes_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~112 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

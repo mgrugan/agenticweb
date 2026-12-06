@@ -6,13 +6,13 @@ Live bid and ask for currency pairs, precious metals and crypto against the US d
 - **Website:** https://uphold.com/en/developer/api/documentation/
 - **API:** https://api.uphold.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Bid and ask for a pair
 
-`finance.uphold_tickers_quotes.get` · `GET /v0/ticker/{pair}` · passed 3/3 live tests, ~64 ms
+`finance.uphold_tickers_quotes.get` · `GET /v0/ticker/{pair}` · passed 3/3 live tests, ~85 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

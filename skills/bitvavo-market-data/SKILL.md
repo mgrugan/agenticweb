@@ -6,13 +6,13 @@ Live cryptocurrency prices in euros from Bitvavo, a large Dutch exchange.
 - **Website:** https://docs.bitvavo.com/
 - **API:** https://api.bitvavo.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### 24-hour statistics for a market
 
-`finance.bitvavo_market_data_market.get` · `GET /v2/ticker/24h` · passed 3/3 live tests, ~138 ms
+`finance.bitvavo_market_data_market.get` · `GET /v2/ticker/24h` · passed 3/3 live tests, ~142 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Latest price of a market
 
-`finance.bitvavo_market_data_market2.get` · `GET /v2/ticker/price` · passed 3/3 live tests, ~137 ms
+`finance.bitvavo_market_data_market2.get` · `GET /v2/ticker/price` · passed 3/3 live tests, ~134 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Price candles for a market
 
-`finance.bitvavo_market_data_market3.get` · `GET /v2/{market}/candles` · passed 3/3 live tests, ~68 ms
+`finance.bitvavo_market_data_market3.get` · `GET /v2/{market}/candles` · passed 3/3 live tests, ~70 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

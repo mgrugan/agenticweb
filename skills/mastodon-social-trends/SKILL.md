@@ -6,13 +6,13 @@ See which hashtags, news links and posts are trending on Mastodon's largest serv
 - **Website:** https://docs.joinmastodon.org/methods/trends/
 - **API:** https://mastodon.social
 - **robots.txt:** 3 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Hashtags trending now, with daily use counts for the past week
 
-`social.mastodon_social_tren_trends.list` · `GET /api/v1/trends/tags` · passed 3/3 live tests, ~188 ms
+`social.mastodon_social_tren_trends.list` · `GET /api/v1/trends/tags` · passed 3/3 live tests, ~184 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### News articles and links being shared the most right now
 
-`social.mastodon_social_tren_trends2.list` · `GET /api/v1/trends/links` · passed 3/3 live tests, ~135 ms
+`social.mastodon_social_tren_trends2.list` · `GET /api/v1/trends/links` · passed 3/3 live tests, ~532 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Posts gaining the most attention right now
 
-`social.mastodon_social_tren_trends3.list` · `GET /api/v1/trends/statuses` · passed 3/3 live tests, ~130 ms
+`social.mastodon_social_tren_trends3.list` · `GET /api/v1/trends/statuses` · passed 3/3 live tests, ~126 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Example:
 
 ### Most recent public posts using a hashtag
 
-`social.mastodon_social_tren_posts.get` · `GET /api/v1/timelines/tag/{tag}` · passed 3/3 live tests, ~407 ms
+`social.mastodon_social_tren_posts.get` · `GET /api/v1/timelines/tag/{tag}` · passed 3/3 live tests, ~182 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Example:
 
 ### Public account details: followers, post count and bio
 
-`social.mastodon_social_tren_profiles.get` · `GET /api/v1/accounts/lookup` · passed 3/3 live tests, ~199 ms
+`social.mastodon_social_tren_profiles.get` · `GET /api/v1/accounts/lookup` · passed 3/3 live tests, ~175 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

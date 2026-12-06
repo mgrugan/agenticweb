@@ -2,7 +2,7 @@
 
 Hourly WoW Forever auction house prices, 14-day hourly history, vendor flips, and profitable crafts.
 
-Hosted MCP server `https://www.goblinstreet.com/mcp`, listed in the official MCP registry as `com.goblinstreet/goblin-street`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.goblinstreet.com/mcp`, listed in the official MCP registry as `com.goblinstreet/goblin-street`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

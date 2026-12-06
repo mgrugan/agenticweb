@@ -6,13 +6,13 @@ Look up Japanese kanji: meanings, readings, stroke count, school grade and JLPT 
 - **Website:** https://kanjiapi.dev/
 - **API:** https://kanjiapi.dev
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the kanji taught in the first school grade
 
-`education.kanjiapi_japanese_ka_japanese.get` · `GET /v1/kanji/grade-1` · passed 3/3 live tests, ~114 ms
+`education.kanjiapi_japanese_ka_japanese.get` · `GET /v1/kanji/grade-1` · passed 3/3 live tests, ~352 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List the kanji for the beginner JLPT N5 exam
 
-`education.kanjiapi_japanese_ka_japanese2.get` · `GET /v1/kanji/jlpt-5` · passed 3/3 live tests, ~113 ms
+`education.kanjiapi_japanese_ka_japanese2.get` · `GET /v1/kanji/jlpt-5` · passed 3/3 live tests, ~93 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Get the meanings, readings, grade and JLPT level of a kanji
 
-`education.kanjiapi_japanese_ka_japanese3.get` · `GET /v1/kanji/{character}` · passed 3/3 live tests, ~101 ms
+`education.kanjiapi_japanese_ka_japanese3.get` · `GET /v1/kanji/{character}` · passed 3/3 live tests, ~92 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Example:
 
 ### Find the kanji that have a given reading
 
-`education.kanjiapi_japanese_ka_japanese4.get` · `GET /v1/reading/{reading}` · passed 3/3 live tests, ~192 ms
+`education.kanjiapi_japanese_ka_japanese4.get` · `GET /v1/reading/{reading}` · passed 3/3 live tests, ~116 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

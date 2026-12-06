@@ -6,13 +6,13 @@ Get CDC/ATSDR Social Vulnerability Index figures for US counties: population, po
 - **Website:** https://www.atsdr.cdc.gov/place-health/php/svi/
 - **API:** https://onemap.cdc.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### County-level SVI 2022 records
 
-`health.us_cdc_svi_gis_svi.get` · `GET /OneMapServices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/FeatureServer/1/query` · passed 3/3 live tests, ~210 ms
+`health.us_cdc_svi_gis_svi.get` · `GET /OneMapServices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/FeatureServer/1/query` · passed 3/3 live tests, ~249 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

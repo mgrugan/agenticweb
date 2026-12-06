@@ -2,7 +2,7 @@
 
 Seven residences in Patras, Greece, by TPL S.A.: live status, prices and every page in 7 languages.
 
-Hosted MCP server `https://mav19-goldenvisa.com/mcp`, listed in the official MCP registry as `com.mav19-goldenvisa/residences`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mav19-goldenvisa.com/mcp`, listed in the official MCP registry as `com.mav19-goldenvisa/residences`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

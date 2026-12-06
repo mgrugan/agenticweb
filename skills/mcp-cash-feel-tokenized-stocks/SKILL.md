@@ -2,7 +2,7 @@
 
 Live buy and sell prices of tokenized US stocks compared across issuers and chains. Read-only.
 
-Hosted MCP server `https://api.feel.cash/mcp`, listed in the official MCP registry as `cash.feel/tokenized-stocks`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.feel.cash/mcp`, listed in the official MCP registry as `cash.feel/tokenized-stocks`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

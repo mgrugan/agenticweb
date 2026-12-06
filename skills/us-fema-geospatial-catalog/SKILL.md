@@ -6,13 +6,13 @@ Search FEMA map datasets: flood hazard layers, disaster declarations, shelters a
 - **Website:** https://gis-fema.hub.arcgis.com/
 - **API:** https://gis-fema.hub.arcgis.com
 - **robots.txt:** 6 rules apply, crawl delay 60s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search FEMA datasets
 
-`government.us_fema_geospatial_c_disaster.search` · `GET /api/search/v1/collections/dataset/items` · passed 3/3 live tests, ~234 ms
+`government.us_fema_geospatial_c_disaster.search` · `GET /api/search/v1/collections/dataset/items` · passed 3/3 live tests, ~254 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

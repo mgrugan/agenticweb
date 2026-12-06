@@ -6,13 +6,13 @@ The Internet Engineering Task Force's record of internet standards work: drafts 
 - **Website:** https://datatracker.ietf.org/api/
 - **API:** https://datatracker.ietf.org
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search internet drafts and RFCs by name
 
-`developer.ietf_datatracker_standards.get` · `GET /api/v1/doc/document/` · passed 3/3 live tests, ~151 ms
+`developer.ietf_datatracker_standards.get` · `GET /api/v1/doc/document/` · passed 3/3 live tests, ~203 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### Get a working group by its short name
 
-`developer.ietf_datatracker_standards2.get` · `GET /api/v1/group/group/` · passed 3/3 live tests, ~71 ms
+`developer.ietf_datatracker_standards2.get` · `GET /api/v1/group/group/` · passed 3/3 live tests, ~69 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

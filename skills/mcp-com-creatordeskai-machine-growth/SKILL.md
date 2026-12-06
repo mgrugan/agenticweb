@@ -2,7 +2,7 @@
 
 Make x402/MCP services discoverable and buyable by agents: audits, preflight, fixes.
 
-Hosted MCP server `https://api.creatordeskai.com/mcp/machine-growth`, listed in the official MCP registry as `com.creatordeskai/machine-growth`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.creatordeskai.com/mcp/machine-growth`, listed in the official MCP registry as `com.creatordeskai/machine-growth`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

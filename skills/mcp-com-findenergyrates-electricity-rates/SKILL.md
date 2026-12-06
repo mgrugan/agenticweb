@@ -2,7 +2,7 @@
 
 Free US electricity rates: compare current plans, check a quoted rate, find your utility. Read-only.
 
-Hosted MCP server `https://findenergyrates.com/mcp/public`, listed in the official MCP registry as `com.findenergyrates/electricity-rates`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://findenergyrates.com/mcp/public`, listed in the official MCP registry as `com.findenergyrates/electricity-rates`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

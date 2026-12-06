@@ -6,13 +6,13 @@ Live status of London's Tube, Overground, Elizabeth line, DLR and trams: delays,
 - **Website:** https://api.tfl.gov.uk
 - **API:** https://api.tfl.gov.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Live line status by transport mode
 
-`travel.tfl_london_status.get` · `GET /Line/Mode/{modes}/Status` · passed 3/3 live tests, ~119 ms
+`travel.tfl_london_status.get` · `GET /Line/Mode/{modes}/Status` · passed 3/3 live tests, ~143 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

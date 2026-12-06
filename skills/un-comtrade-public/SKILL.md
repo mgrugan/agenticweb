@@ -6,13 +6,13 @@ Get headline international trade values between countries by HS product code, an
 - **Website:** https://comtradedeveloper.un.org/
 - **API:** https://comtradeapi.un.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List reporting countries with UN M49 and ISO codes
 
-`data.un_comtrade_public_reference.get` · `GET /files/v1/app/reference/Reporters.json` · passed 3/3 live tests, ~335 ms
+`data.un_comtrade_public_reference.get` · `GET /files/v1/app/reference/Reporters.json` · passed 3/3 live tests, ~390 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List all available reference code tables
 
-`data.un_comtrade_public_reference2.get` · `GET /files/v1/app/reference/ListofReferences.json` · passed 3/3 live tests, ~174 ms
+`data.un_comtrade_public_reference2.get` · `GET /files/v1/app/reference/ListofReferences.json` · passed 3/3 live tests, ~185 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Get annual goods trade for a reporter, partner and product
 
-`data.un_comtrade_public_trade.get` · `GET /public/v1/preview/C/A/HS` · passed 3/3 live tests, ~208 ms
+`data.un_comtrade_public_trade.get` · `GET /public/v1/preview/C/A/HS` · passed 3/3 live tests, ~187 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

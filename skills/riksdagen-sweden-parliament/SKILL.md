@@ -6,13 +6,13 @@ Swedish parliament documents and votes: government bills, committee reports, mot
 - **Website:** https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/
 - **API:** https://data.riksdagen.se
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List recorded votes in the Riksdag for a session
 
-`government.riksdagen_sweden_par_parliament.get` · `GET /voteringlista/` · passed 3/3 live tests, ~915 ms
+`government.riksdagen_sweden_par_parliament.get` · `GET /voteringlista/` · passed 3/3 live tests, ~1654 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Search Swedish parliamentary documents and laws
 
-`government.riksdagen_sweden_par_legislation.get` · `GET /dokumentlista/` · passed 3/3 live tests, ~337 ms
+`government.riksdagen_sweden_par_legislation.get` · `GET /dokumentlista/` · passed 3/3 live tests, ~418 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -56,5 +56,5 @@ Example:
 
 ## Site map
 
-Crawled 3 page(s) on https://www.riksdagen.se.
+Crawled 0 page(s) on https://www.riksdagen.se.
 

@@ -6,13 +6,13 @@ List members of Brazil's Chamber of Deputies with party and state.
 - **Website:** https://dadosabertos.camara.leg.br/swagger/api.html
 - **API:** https://dadosabertos.camara.leg.br
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List deputies
 
-`government.br_camara_dados_aber_brazil.list` · `GET /api/v2/deputados` · passed 3/3 live tests, ~657 ms
+`government.br_camara_dados_aber_brazil.list` · `GET /api/v2/deputados` · passed 3/3 live tests, ~1278 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

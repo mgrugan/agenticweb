@@ -6,13 +6,13 @@ Search Medicaid and CHIP datasets (enrolment, drug utilisation, drug pricing, ma
 - **Website:** https://data.medicaid.gov/
 - **API:** https://data.medicaid.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Medicaid and CHIP datasets by keyword
 
-`health.us_medicaid_data_medicaid.get` · `GET /api/1/search` · passed 3/3 live tests, ~430 ms
+`health.us_medicaid_data_medicaid.get` · `GET /api/1/search` · passed 3/3 live tests, ~67 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get rows from a Medicaid dataset (example: State Drug Utilization Data)
 
-`health.us_medicaid_data_medicaid2.get` · `GET /api/1/datastore/query/{datasetId}/0` · passed 3/3 live tests, ~75 ms
+`health.us_medicaid_data_medicaid2.get` · `GET /api/1/datastore/query/{datasetId}/0` · passed 3/3 live tests, ~135 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

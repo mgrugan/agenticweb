@@ -6,13 +6,13 @@ Get the time zone name and UTC offset for any latitude/longitude.
 - **Website:** https://timezone.bertold.org/
 - **API:** https://timezone.bertold.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Time zone at a point
 
-`places.us_timezone_lookup_timezone.get` · `GET /timezone` · passed 3/3 live tests, ~197 ms
+`places.us_timezone_lookup_timezone.get` · `GET /timezone` · passed 3/3 live tests, ~14 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

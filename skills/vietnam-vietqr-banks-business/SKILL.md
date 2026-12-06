@@ -6,13 +6,13 @@ Vietnamese bank directory (name, short name, BIN and SWIFT code) and company loo
 - **Website:** https://www.vietqr.io/danh-sach-api/
 - **API:** https://api.vietqr.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List Vietnamese banks with BIN and SWIFT codes
 
-`business.vietnam_vietqr_banks_banks.list` · `GET /v2/banks` · passed 3/3 live tests, ~34 ms
+`business.vietnam_vietqr_banks_banks.list` · `GET /v2/banks` · passed 3/3 live tests, ~44 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Company name and address by tax code
 
-`business.vietnam_vietqr_banks_companies.get` · `GET /v2/business/{taxCode}` · passed 3/3 live tests, ~459 ms
+`business.vietnam_vietqr_banks_companies.get` · `GET /v2/business/{taxCode}` · passed 3/3 live tests, ~491 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Legal AI help for business lawsuits: organize your case with AI and cut legal fees. Not a law firm.
 
-Hosted MCP server `https://legalheadquarters.com/mcp`, listed in the official MCP registry as `com.legalheadquarters/legal-hq`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://legalheadquarters.com/mcp`, listed in the official MCP registry as `com.legalheadquarters/legal-hq`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

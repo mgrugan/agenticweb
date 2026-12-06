@@ -6,13 +6,13 @@ Get Boston-area transit lines, routes, stops and service alerts.
 - **Website:** https://api-v3.mbta.com/docs/swagger/index.html
 - **API:** https://api-v3.mbta.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### All transit lines
 
-`travel.us_mbta_v3_transit.list` · `GET /lines` · passed 3/3 live tests, ~40 ms
+`travel.us_mbta_v3_transit.list` · `GET /lines` · passed 3/3 live tests, ~111 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### One stop or station
 
-`travel.us_mbta_v3_transit.get` · `GET /stops/{id}` · passed 3/3 live tests, ~35 ms
+`travel.us_mbta_v3_transit.get` · `GET /stops/{id}` · passed 3/3 live tests, ~83 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### One route
 
-`travel.us_mbta_v3_transit2.get` · `GET /routes/{id}` · passed 3/3 live tests, ~36 ms
+`travel.us_mbta_v3_transit2.get` · `GET /routes/{id}` · passed 3/3 live tests, ~57 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

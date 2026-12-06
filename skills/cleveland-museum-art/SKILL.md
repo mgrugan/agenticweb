@@ -6,13 +6,13 @@ Search more than 60,000 artworks from the Cleveland Museum of Art, many with hig
 - **Website:** https://openaccess-api.clevelandart.org/
 - **API:** https://openaccess-api.clevelandart.org
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search artworks, optionally only free-to-use ones with images
 
-`media.cleveland_museum_art_art.search` · `GET /api/artworks/` · passed 3/3 live tests, ~191 ms
+`media.cleveland_museum_art_art.search` · `GET /api/artworks/` · passed 3/3 live tests, ~368 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

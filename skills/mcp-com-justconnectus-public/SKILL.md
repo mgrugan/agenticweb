@@ -2,7 +2,7 @@
 
 Search jobs in Israel by role and city: 7,500+ openings at 1,000+ companies, apply links. Daily.
 
-Hosted MCP server `https://mcp.justconnectus.com/public`, listed in the official MCP registry as `com.justconnectus/public`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.justconnectus.com/public`, listed in the official MCP registry as `com.justconnectus/public`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Get the description, unit and source of a Brazilian economic time series from th
 - **Website:** https://www.ipeadata.gov.br/api/
 - **API:** https://www.ipeadata.gov.br
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Metadata for a series
 
-`finance.br_ipeadata_brazil.get` · `GET /api/odata4/Metadados('{code}')` · passed 3/3 live tests, ~181 ms
+`finance.br_ipeadata_brazil.get` · `GET /api/odata4/Metadados('{code}')` · passed 3/3 live tests, ~846 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

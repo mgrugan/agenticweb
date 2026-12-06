@@ -2,7 +2,7 @@
 
 Halal (Sharia) stock screen for US, ASX, Bursa and SGX stocks, with dated verdict changes.
 
-Hosted MCP server `https://app.barakahprofits.com/mcp`, listed in the official MCP registry as `com.barakahprofits.app/halal-screen`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://app.barakahprofits.com/mcp`, listed in the official MCP registry as `com.barakahprofits.app/halal-screen`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

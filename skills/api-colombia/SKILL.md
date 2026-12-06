@@ -6,13 +6,13 @@ Reference lists for Colombia: departments and cities with population and area, f
 - **Website:** https://api-colombia.com/
 - **API:** https://api-colombia.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List Colombian departments
 
-`places.api_colombia_reference.get` · `GET /api/v1/Department` · passed 3/3 live tests, ~37 ms
+`places.api_colombia_reference.get` · `GET /api/v1/Department` · passed 3/3 live tests, ~97 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Find Colombian cities by name
 
-`places.api_colombia_reference.search` · `GET /api/v1/City/search/{keyword}` · passed 3/3 live tests, ~31 ms
+`places.api_colombia_reference.search` · `GET /api/v1/City/search/{keyword}` · passed 3/3 live tests, ~41 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

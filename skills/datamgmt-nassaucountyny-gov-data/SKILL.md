@@ -6,13 +6,13 @@ Open data published by datamgmt.nassaucountyny.gov: search its datasets and read
 - **Website:** https://datamgmt.nassaucountyny.gov
 - **API:** https://datamgmt.nassaucountyny.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### 2022 NIFA Conformed Budget Expenditures
 
-`government.datamgmt_nassaucount_top1.get` · `GET /resource/jnuh-8cn8.json` · passed 3/3 live tests, ~407 ms
+`government.datamgmt_nassaucount_top1.get` · `GET /resource/jnuh-8cn8.json` · passed 3/3 live tests, ~274 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### ARPA Total Spending
 
-`government.datamgmt_nassaucount_top2.get` · `GET /resource/kwpd-uzf7.json` · passed 3/3 live tests, ~288 ms
+`government.datamgmt_nassaucount_top2.get` · `GET /resource/kwpd-uzf7.json` · passed 3/3 live tests, ~240 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Sales Tax, Assessed Value and Estimated Actual Value of Taxable Property
 
-`government.datamgmt_nassaucount_top3.get` · `GET /resource/mz5n-mrnr.json` · passed 3/3 live tests, ~699 ms
+`government.datamgmt_nassaucount_top3.get` · `GET /resource/mz5n-mrnr.json` · passed 3/3 live tests, ~385 ms
 
 Dollars in thousands ($,000s). Sales Tax revenues include preempted sales tax in lieu of property taxes.
 
@@ -53,7 +53,7 @@ Example:
 
 ### OSC Fiscal Stress Score
 
-`government.datamgmt_nassaucount_top4.get` · `GET /resource/dxjw-2zkc.json` · passed 3/3 live tests, ~840 ms
+`government.datamgmt_nassaucount_top4.get` · `GET /resource/dxjw-2zkc.json` · passed 3/3 live tests, ~200 ms
 
 Example:
 
@@ -66,7 +66,7 @@ Example:
 
 ### Search the datasets published on datamgmt.nassaucountyny.gov
 
-`government.datamgmt_nassaucount_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~573 ms
+`government.datamgmt_nassaucount_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~143 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -89,7 +89,7 @@ Example:
 
 ### Get rows from any dataset on datamgmt.nassaucountyny.gov
 
-`government.datamgmt_nassaucount_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~252 ms
+`government.datamgmt_nassaucount_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~301 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

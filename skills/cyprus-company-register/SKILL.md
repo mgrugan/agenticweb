@@ -6,13 +6,13 @@ Search the Cyprus Registrar of Companies list: organisation name, registration n
 - **Website:** https://www.data.gov.cy/
 - **API:** https://www.data.gov.cy
 - **robots.txt:** 67 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Cyprus registered companies
 
-`government.cyprus_company_regis_companies.search` · `GET /api/action/datastore/search.json` · passed 3/3 live tests, ~284 ms
+`government.cyprus_company_regis_companies.search` · `GET /api/action/datastore/search.json` · passed 3/3 live tests, ~899 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Search and book live flights and hotels. No API key; the traveller confirms on their phone.
 
-Hosted MCP server `https://mcp.getvuelo.com/mcp`, listed in the official MCP registry as `com.getvuelo/travel`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.getvuelo.com/mcp`, listed in the official MCP registry as `com.getvuelo/travel`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

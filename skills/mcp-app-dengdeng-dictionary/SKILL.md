@@ -2,7 +2,7 @@
 
 Free Chinese–English dictionary: pinyin, meanings, HSK 3.0 bands, examples, audio and widget code.
 
-Hosted MCP server `https://dengdeng.app/dictionary/mcp`, listed in the official MCP registry as `app.dengdeng/dictionary`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://dengdeng.app/dictionary/mcp`, listed in the official MCP registry as `app.dengdeng/dictionary`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

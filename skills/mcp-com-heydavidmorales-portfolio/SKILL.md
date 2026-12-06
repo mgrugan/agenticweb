@@ -2,7 +2,7 @@
 
 ShyftOff remote CS jobs ($14–$20/hr, 30-min shifts) and contact center staffing, by David Morales
 
-Hosted MCP server `https://heydavidmorales.com/mcp`, listed in the official MCP registry as `com.heydavidmorales/portfolio`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://heydavidmorales.com/mcp`, listed in the official MCP registry as `com.heydavidmorales/portfolio`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

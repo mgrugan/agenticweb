@@ -6,13 +6,13 @@ Search the Metropolitan Museum of Art's collection and get each object's title, 
 - **Website:** https://metmuseum.github.io/
 - **API:** https://collectionapi.metmuseum.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the collection (returns object IDs)
 
-`entertainment.met_museum_collectio_collection.search` · `GET /public/collection/v1.1/search` · passed 3/3 live tests, ~56 ms
+`entertainment.met_museum_collectio_collection.search` · `GET /public/collection/v1.1/search` · passed 3/3 live tests, ~86 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Example:
 
 ### Details and image of one object
 
-`entertainment.met_museum_collectio_collection.get` · `GET /public/collection/v1/objects/{objectID}` · passed 3/3 live tests, ~263 ms
+`entertainment.met_museum_collectio_collection.get` · `GET /public/collection/v1/objects/{objectID}` · passed 3/3 live tests, ~398 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

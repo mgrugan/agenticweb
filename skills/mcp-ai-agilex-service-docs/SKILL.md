@@ -2,7 +2,7 @@
 
 Official AGILEX robotics product docs: manuals, CAN protocol, firmware, FAQ. Read-only.
 
-Hosted MCP server `https://service.agilex.ai/agilex-docs/mcp`, listed in the official MCP registry as `ai.agilex.service/docs`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://service.agilex.ai/agilex-docs/mcp`, listed in the official MCP registry as `ai.agilex.service/docs`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

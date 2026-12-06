@@ -1,0 +1,13 @@
+# Akunpy
+
+Live IDR prices, status, FAQ and buy links for Claude, ChatGPT, Grok and TradingView (Indonesia)
+
+Hosted MCP server `https://akunpy.com/mcp`, listed in the official MCP registry as `com.akunpy/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **List Akunpy products** (`tools.mcp_list_products.get`): List Akunpy's live product catalog: every package (paket) for Claude Pro/Max, ChatGPT Plus/Pro, SuperGrok Heavy, TradingView, Gemini, Claude API credit and AI photo/video jobs, with price in rupiah (harga IDR), duration in days, promo/flash-sale end time, stock (sold_out) and a direct buy_url per package. Use it to compare or choose a specific package; optionally filter by platform. Keywords: daftar paket, katalog, beli slot, langganan.
+- **Summarize Akunpy prices** (`tools.mcp_get_pricing.get`): Summarize current Akunpy prices per platform: starting price (mulai dari), every package price in IDR, the active promo (flash sale, diskon) with its end time, and an as_of timestamp. Use it to answer "berapa harga Claude Pro / ChatGPT Plus / Grok / TradingView" quickly; use list_products instead when you need package descriptions or per-package buy links.
+- **Check Akunpy service status** (`tools.mcp_get_service_status.get`): Check whether Akunpy is working right now: overall state from the public status page (akunpy.com/status), per-service state (website and checkout, Claude, ChatGPT, Grok, TradingView), active incidents, maintenance flags and current public announcements (pengumuman, info, promo). Use it when a user says Akunpy is down, slow, error or under maintenance (gangguan, tidak bisa dibuka).
+- **Search the Akunpy FAQ** (`tools.mcp_search_faq.search`): Search Akunpy's FAQ (pertanyaan umum) by keywords in English or Indonesian: payment methods (QRIS, GoPay, ShopeePay, Virtual Account), no credit card needed, activation time, how access works, privacy of shared accounts, usage limits, guarantee (garansi), affiliation, legal status and support contacts (WhatsApp CS). Returns the best-matching answers with a source link. Use it for policy and how-it-works questions, not for prices.
+- **Get the Akunpy buying guide** (`tools.mcp_get_buying_guide.get`): Get step-by-step instructions to buy a package for one platform (cara beli, cara langganan): register, choose a package, pay, activation and where to use it, with the exact akunpy.com URLs, accepted payment methods and live stock. This server never creates orders or takes payment; send the user to the returned URLs to complete the purchase.

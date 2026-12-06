@@ -7,17 +7,48 @@
     {
       "name": "search_stays",
       "title": "Search HolidayFox stays",
-      "description": "Search HolidayFox for UK holiday accommodation — farm stays, glamping, shepherd huts, caravan and camping pitches, and self-catering cottages. Filter by area and by amenity/audience tags. When checkinDate and checkoutDate are supplied, each result carries the live total price for that exact stay and only genuinely bookable options are counted. Returns destination ids used by the other tools.",
+      "description": "Search HolidayFox for UK holiday accommodation: farm stays, glamping, shepherd huts, caravan and camping pitches, lodges and self-catering cottages. Takes free text in `query` (place, type of stay, dogs, party size, e.g. \"dog friendly glamping near Hereford for 4\") or the explicit filters. Place can be a town, village, county, national park or UK postcode; a town, village, postcode or \"near X\" returns the closest stays first with their distance. With checkinDate and checkoutDate each result carries the live total for that exact stay and only bookable options are counted; without dates it shows",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text as the guest said it, e.g. \"dog friendly glamping near Hereford\". Place, stay type, dogs, hot tub and party size are picked out of it."
+          },
           "area": {
             "type": "string",
-            "description": "Region key, lowercase and hyphenated, e.g. \"cornwall\", \"north-devon\", \"peak-district\"."
+            "description": "Place: town, village, county, national park or UK postcode, any case, e.g. \"Hereford\", \"Herefordshire\", \"Lake District\", \"St Ives, Cornwall\", \"LL22\". Overrides a place in query."
+          },
+          "near": {
+            "type": "boolean",
+            "description": "Treat the place as a centre point and return the closest stays first. Towns already work this way."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "glamping",
+              "camping",
+              "touring",
+              "static-caravan",
+              "lodge",
+              "cottage",
+              "shepherds-hut",
+              "treehouse",
+              "yurt",
+              "bell-tent",
+              "pod",
+              "tipi",
+              "bed-and-breakfast"
+            ],
+            "description": "Type of stay."
+          },
+          "dogsAllowed": {
+            "type": "boolean",
+            "description": "Only sites that welcome dogs, and only units without a no-dogs rule."
           },
           "tags": {
             "type": "array",
-            "description": "Optional facet filters, e.g. [{\"key\":\"hot-tub\",\"category\":\"AMENITY\"}].",
+            "description": "Optional facet filters, e.g. [{\"key\":\"hot-tub\",\"category\":\"AMENITY\"}]. Every tag given has to match.",
             "items": {
               "type": "object",
               "properties": {
@@ -56,7 +87,7 @@
           },
           "numAdults": {
             "type": "integer",
-            "description": "Default 2."
+            "description": "Default 2, or the party size in query."
           },
           "numChildren": {
             "type": "integer"

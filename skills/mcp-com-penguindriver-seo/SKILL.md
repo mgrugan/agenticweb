@@ -2,7 +2,7 @@
 
 搜尋引擎與 AI 爬蟲工具箱：搜尋指令、爬蟲驗證、收錄與 AEO 健檢。台灣繁體中文 MCP 工具。
 
-Hosted MCP server `https://seo.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/seo`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://seo.penguindriver.com/mcp`, listed in the official MCP registry as `com.penguindriver/seo`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

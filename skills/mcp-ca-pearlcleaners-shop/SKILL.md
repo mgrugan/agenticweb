@@ -2,7 +2,7 @@
 
 Hours, services, offers and callback requests for Pearl Cleaners & Alterations, Vaughan.
 
-Hosted MCP server `https://pearlcleaners.ca/mcp`, listed in the official MCP registry as `ca.pearlcleaners/shop`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://pearlcleaners.ca/mcp`, listed in the official MCP registry as `ca.pearlcleaners/shop`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

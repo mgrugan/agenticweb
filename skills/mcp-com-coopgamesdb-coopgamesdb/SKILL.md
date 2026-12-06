@@ -2,7 +2,7 @@
 
 Co-op games for your group: player counts, split screen, platforms, prices, new and upcoming games.
 
-Hosted MCP server `https://coopgamesdb.com/mcp`, listed in the official MCP registry as `com.coopgamesdb/coopgamesdb`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://coopgamesdb.com/mcp`, listed in the official MCP registry as `com.coopgamesdb/coopgamesdb`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

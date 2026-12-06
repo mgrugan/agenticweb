@@ -6,13 +6,13 @@ Look up towns by postcode, or postcodes by town name, in Germany, Austria and Sw
 - **Website:** https://www.openplzapi.org/en/
 - **API:** https://openplzapi.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### German towns for a postcode
 
-`places.openplz_postcodes.list` · `GET /de/Localities` · passed 3/3 live tests, ~134 ms
+`places.openplz_postcodes.list` · `GET /de/Localities` · passed 3/3 live tests, ~209 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Postcodes of a German town
 
-`places.openplz_postcodes2.list` · `GET /de/Localities` · passed 3/3 live tests, ~135 ms
+`places.openplz_postcodes2.list` · `GET /de/Localities` · passed 3/3 live tests, ~209 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Austrian towns for a postcode
 
-`places.openplz_postcodes3.list` · `GET /at/Localities` · passed 3/3 live tests, ~139 ms
+`places.openplz_postcodes3.list` · `GET /at/Localities` · passed 3/3 live tests, ~244 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Example:
 
 ### Swiss towns for a postcode
 
-`places.openplz_postcodes4.list` · `GET /ch/Localities` · passed 3/3 live tests, ~128 ms
+`places.openplz_postcodes4.list` · `GET /ch/Localities` · passed 3/3 live tests, ~157 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

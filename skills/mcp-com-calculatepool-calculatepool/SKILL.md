@@ -2,7 +2,7 @@
 
 Swimming pool math: volume in gallons, chemical doses, pump flow and heater BTU for any pool.
 
-Hosted MCP server `https://calculatepool.com/mcp?src=mcp`, listed in the official MCP registry as `com.calculatepool/calculatepool`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://calculatepool.com/mcp?src=mcp`, listed in the official MCP registry as `com.calculatepool/calculatepool`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

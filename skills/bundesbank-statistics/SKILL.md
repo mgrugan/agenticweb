@@ -6,13 +6,13 @@ Official time series from Germany's central bank: euro exchange rates, German go
 - **Website:** https://api.statistiken.bundesbank.de/doc/index.html
 - **API:** https://api.statistiken.bundesbank.de
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Daily yield on 10-year German government bonds
 
-`finance.bundesbank_statistic_yields.get` · `GET /rest/data/BBSIS/D.I.ZAR.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A` · passed 3/3 live tests, ~812 ms
+`finance.bundesbank_statistic_yields.get` · `GET /rest/data/BBSIS/D.I.ZAR.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A` · passed 3/3 live tests, ~1011 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Daily euro reference rate against a currency
 
-`finance.bundesbank_statistic_fx.get` · `GET /rest/data/BBEX3/D.{currency}.EUR.BB.AC.000` · passed 3/3 live tests, ~803 ms
+`finance.bundesbank_statistic_fx.get` · `GET /rest/data/BBEX3/D.{currency}.EUR.BB.AC.000` · passed 3/3 live tests, ~954 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### Most recent values of any Bundesbank time series
 
-`finance.bundesbank_statistic_series.get` · `GET /rest/data/{flow}/{key}` · passed 3/3 live tests, ~810 ms
+`finance.bundesbank_statistic_series.get` · `GET /rest/data/{flow}/{key}` · passed 3/3 live tests, ~1042 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

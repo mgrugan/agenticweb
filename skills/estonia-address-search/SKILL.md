@@ -6,13 +6,13 @@ The Estonian Land Board's official address lookup: find and normalise an Estonia
 - **Website:** https://inaadress.maaamet.ee/inaadress/juhend/
 - **API:** https://inaadress.maaamet.ee
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Estonian addresses
 
-`places.estonia_address_sear_address.get` · `GET /inaadress/gazetteer` · passed 3/3 live tests, ~130 ms
+`places.estonia_address_sear_address.get` · `GET /inaadress/gazetteer` · passed 3/3 live tests, ~461 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

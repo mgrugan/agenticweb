@@ -2,7 +2,7 @@
 
 Shop Cop, a Canadian marketplace for sneakers, clothing and designer fashion, with checkout links.
 
-Hosted MCP server `https://cop.boutique/mcp`, listed in the official MCP registry as `boutique.cop/cop`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://cop.boutique/mcp`, listed in the official MCP registry as `boutique.cop/cop`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

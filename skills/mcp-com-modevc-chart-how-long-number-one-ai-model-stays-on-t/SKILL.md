@@ -2,7 +2,7 @@
 
 Since Jan 2025, Arena's #1 spot has changed hands 16 times. Half of the finished reigns lasted.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-how-long-number-one-ai-model-stays-on-top`, listed in the official MCP registry as `com.modevc/chart-how-long-number-one-ai-model-stays-on-top`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-how-long-number-one-ai-model-stays-on-top`, listed in the official MCP registry as `com.modevc/chart-how-long-number-one-ai-model-stays-on-top`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

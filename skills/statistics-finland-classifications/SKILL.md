@@ -6,13 +6,13 @@ Official classification code lists from Statistics Finland, including the indust
 - **Website:** https://data.stat.fi/api/classifications/v2/
 - **API:** https://data.stat.fi
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List available classifications
 
-`data.statistics_finland_c_classifications.list` · `GET /api/classifications/v2/classifications` · passed 3/3 live tests, ~348 ms
+`data.statistics_finland_c_classifications.list` · `GET /api/classifications/v2/classifications` · passed 3/3 live tests, ~432 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Look up one code in a classification
 
-`data.statistics_finland_c_classifications.get` · `GET /api/classifications/v2/classifications/{classification}/classificationItems/{code}` · passed 3/3 live tests, ~147 ms
+`data.statistics_finland_c_classifications.get` · `GET /api/classifications/v2/classifications/{classification}/classificationItems/{code}` · passed 3/3 live tests, ~372 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

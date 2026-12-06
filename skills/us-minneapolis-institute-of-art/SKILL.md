@@ -6,13 +6,13 @@ Search over 90,000 artworks at the Minneapolis Institute of Art and get titles, 
 - **Website:** https://github.com/artsmia/collection-info
 - **API:** https://search.artsmia.org
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search artworks by keyword
 
-`media.us_minneapolis_insti_art.search` · `GET /{query}` · passed 3/3 live tests, ~98 ms
+`media.us_minneapolis_insti_art.search` · `GET /{query}` · passed 3/3 live tests, ~115 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get one artwork by id
 
-`media.us_minneapolis_insti_art.get` · `GET /id/{id}` · passed 3/3 live tests, ~80 ms
+`media.us_minneapolis_insti_art.get` · `GET /id/{id}` · passed 3/3 live tests, ~113 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Read-only market and on-chain data for Bitcoin, Ethereum and more; on-chain from our own nodes.
 
-Hosted MCP server `https://cryptokeyhole.com/api/v1/mcp`, listed in the official MCP registry as `com.cryptokeyhole/analytics`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://cryptokeyhole.com/api/v1/mcp`, listed in the official MCP registry as `com.cryptokeyhole/analytics`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

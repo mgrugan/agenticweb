@@ -6,13 +6,13 @@ Open data published by data.edmonton.ca: search its datasets and read their rows
 - **Website:** https://data.edmonton.ca
 - **API:** https://data.edmonton.ca
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Property Assessment Data (Current Calendar Year)
 
-`government.data_edmonton_ca_dat_top2.get` · `GET /resource/q7d6-ambg.json` · passed 3/3 live tests, ~418 ms
+`government.data_edmonton_ca_dat_top2.get` · `GET /resource/q7d6-ambg.json` · passed 3/3 live tests, ~244 ms
 
 The City of Edmonton does not warrant or guarantee the completeness and accuracy of the information presented. The City of Edmonton does not assume responsibility nor accept any liability arising from any use of the information other than for property assessment interpretation. This dataset is the assessed value of properties within the City of Edmonton for the current calenda…
 
@@ -27,7 +27,7 @@ Example:
 
 ### City of Edmonton - Business Licences
 
-`government.data_edmonton_ca_dat_top3.get` · `GET /resource/qhi4-bdpu.json` · passed 3/3 live tests, ~322 ms
+`government.data_edmonton_ca_dat_top3.get` · `GET /resource/qhi4-bdpu.json` · passed 3/3 live tests, ~336 ms
 
 A list of businesses with a valid licence to operate in Edmonton.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Search the datasets published on data.edmonton.ca
 
-`government.data_edmonton_ca_dat_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~591 ms
+`government.data_edmonton_ca_dat_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~117 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 台灣法院法拍案件唯讀查詢：搜尋案件、單案標的與風險字樣、縣市行政區概況、知識庫、降價階梯與逾期差額試算。免費免註冊。
 
-Hosted MCP server `https://foreclosure-radar.com/mcp`, listed in the official MCP registry as `com.foreclosure-radar/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://foreclosure-radar.com/mcp`, listed in the official MCP registry as `com.foreclosure-radar/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

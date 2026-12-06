@@ -6,13 +6,13 @@ Search the US Consumer Financial Protection Bureau's public database of complain
 - **Website:** https://cfpb.github.io/api/ccdb/
 - **API:** https://www.consumerfinance.gov
 - **robots.txt:** 14 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search consumer complaints by keyword
 
-`finance.cfpb_consumer_compla_complaints.get` · `GET /data-research/consumer-complaints/search/api/v1/` · passed 3/3 live tests, ~286 ms
+`finance.cfpb_consumer_compla_complaints.get` · `GET /data-research/consumer-complaints/search/api/v1/` · passed 3/3 live tests, ~490 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Example:
 
 ### Get one complaint by its ID
 
-`finance.cfpb_consumer_compla_complaints2.get` · `GET /data-research/consumer-complaints/search/api/v1/{complaintId}` · passed 3/3 live tests, ~36 ms
+`finance.cfpb_consumer_compla_complaints2.get` · `GET /data-research/consumer-complaints/search/api/v1/{complaintId}` · passed 3/3 live tests, ~222 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

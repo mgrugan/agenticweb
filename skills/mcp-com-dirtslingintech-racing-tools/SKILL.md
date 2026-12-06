@@ -2,7 +2,7 @@
 
 Dirt track setup calculators: gears, RPM, cross weight, ballast, stagger, springs, toe, tire psi.
 
-Hosted MCP server `https://mcp.dirtslingintech.com/mcp`, listed in the official MCP registry as `com.dirtslingintech/racing-tools`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.dirtslingintech.com/mcp`, listed in the official MCP registry as `com.dirtslingintech/racing-tools`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

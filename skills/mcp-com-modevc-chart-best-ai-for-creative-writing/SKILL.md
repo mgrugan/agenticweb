@@ -2,7 +2,7 @@
 
 Anthropic has 7 of the top 10 creative writing models and Google 3. Meta's muse-spark-1.2.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-best-ai-for-creative-writing`, listed in the official MCP registry as `com.modevc/chart-best-ai-for-creative-writing`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-best-ai-for-creative-writing`, listed in the official MCP registry as `com.modevc/chart-best-ai-for-creative-writing`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

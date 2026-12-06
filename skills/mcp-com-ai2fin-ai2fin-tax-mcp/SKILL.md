@@ -2,7 +2,7 @@
 
 Free, cited tax MCP: GST/VAT for 193 countries, US/CA sales tax, income tax 57, company 139, CGT 71.
 
-Hosted MCP server `https://taxmcp.ai2fin.com`, listed in the official MCP registry as `com.ai2fin/ai2fin-tax-mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://taxmcp.ai2fin.com`, listed in the official MCP registry as `com.ai2fin/ai2fin-tax-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

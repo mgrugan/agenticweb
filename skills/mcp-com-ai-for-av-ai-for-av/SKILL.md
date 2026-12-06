@@ -2,7 +2,7 @@
 
 日本の成人向け作品 (18歳以上) の出演者・作品検索。画像からの出演者判定はサイトで発行する認証コードが必要。
 
-Hosted MCP server `https://ai-for-av.com/mcp`, listed in the official MCP registry as `com.ai-for-av/ai-for-av`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ai-for-av.com/mcp`, listed in the official MCP registry as `com.ai-for-av/ai-for-av`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Sell and find boats on Boatopoly, the boat marketplace, right from your AI chat.
 
-Hosted MCP server `https://boatopoly.com/functions/v1/ai-import-mcp`, listed in the official MCP registry as `com.boatopoly/boatopoly`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://boatopoly.com/functions/v1/ai-import-mcp`, listed in the official MCP registry as `com.boatopoly/boatopoly`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

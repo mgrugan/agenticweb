@@ -49,14 +49,77 @@
       "responseShape": ""
     },
     {
-      "key": "tools.datasheet_contracts_datasheetvend_list_hardware.get",
-      "name": "List the hardware intelligence modules",
-      "description": "List all available hardware extraction modules supported by DatasheetVend (KiCad footprints/symbols, Universal Pinout, Thermal Limits, Absolute Maximum Ratings, Timing Characteristics, Logic Levels, Register Maps, Decoupling Passive BOM, Part Number Decoders, etc.).",
+      "key": "tools.datasheet_contracts_datasheetvend_estimate_power.get",
+      "name": "Estimate MCU power consumption and battery runtime",
+      "description": "Estimate microcontroller battery runtime and average current from active, sleep and burst phases, with plain arithmetic and no model call. Give a hand-checked example (sample_part_id: 'stm32g031k8', 'nrf52840', 'esp32') and optionally pick its modes by name, or give your own currents in uA (a typed 0 counts; a missing value does not). Typical and worst-case runtimes are decided separately: runtime_typ_days or runtime_max_days is null, with the reasons in blockers or max_blockers, when a current is missing, a voltage cannot work (chip range, LDO headroom, buck step-down) or the battery cannot s",
       "method": "MCP",
-      "path": "/datasheetvend_list_hardware_modules",
-      "operationId": "datasheetvend_list_hardware_modules",
-      "inputs": [],
+      "path": "/datasheetvend_estimate_power_runtime",
+      "operationId": "datasheetvend_estimate_power_runtime",
+      "inputs": [
+        "sample_part_id",
+        "active_mode",
+        "sleep_mode",
+        "burst_mode",
+        "temperature_c",
+        "active_ms",
+        "sleep_ms",
+        "burst_ms",
+        "wake_us",
+        "active_current_ua",
+        "active_max_current_ua",
+        "sleep_current_ua",
+        "sleep_max_current_ua",
+        "burst_current_ua",
+        "burst_max_current_ua",
+        "external_active_ua",
+        "external_sleep_ua",
+        "external_burst_ua",
+        "burst_includes_processor",
+        "chip_min_v",
+        "chip_max_v",
+        "regulator_topology",
+        "mcu_vdd_v",
+        "regulator_iq_ua",
+        "ldo_dropout_v",
+        "buck_active_efficiency",
+        "buck_sleep_efficiency",
+        "battery_preset",
+        "battery_capacity_mah",
+        "battery_nominal_v",
+        "battery_full_v",
+        "battery_cutoff_v",
+        "battery_usable_share",
+        "battery_self_discharge_pct_per_year",
+        "battery_max_pulse_ma",
+        "battery_max_continuous_ma",
+        "peaks_supplied_by_capacitor",
+        "include_self_discharge"
+      ],
       "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.datasheet_contracts_datasheetvend_check_bootstra.get",
+      "name": "Check MCU bootstrap and strapping pin circuits",
+      "description": "Check MCU bootstrap and strapping pin circuits (ESP32 v5.2 and STM32G031K8) using loaded Thevenin voltage intervals across internal pull resistance bounds and external resistor tolerances, exact PDF-verified VIH/VIL thresholds, reset RC rise time, and non-volatile silicon overrides (ESP32 EFUSE_SDIO_FORCE/TIEH, STM32G0 nBOOT_SEL and empty-flash check). Returns an honest 4-state verdict (SAFE_TO_BOOT, CONDITIONAL, UNSAFE, UNKNOWN) with per-pin voltage ranges, formulas, and datasheet page citations. Free, no API key, no model call.",
+      "method": "MCP",
+      "path": "/datasheetvend_check_bootstrap_pins",
+      "operationId": "datasheetvend_check_bootstrap_pins",
+      "inputs": [
+        "part_id",
+        "vdd_v",
+        "pins",
+        "reset_r_kohm",
+        "reset_c_nf",
+        "esp32_flash_voltage_v",
+        "esp32_efuse_sdio",
+        "stm32_nboot_sel",
+        "stm32_flash_state"
+      ],
+      "testedWith": {
+        "part_id": "esp32"
+      },
       "tests": [],
       "responseShape": ""
     }
@@ -288,6 +351,11 @@
       "reason": "no harmless sample inputs to test with"
     },
     {
+      "operationId": "datasheetvend_solve_pin_mux",
+      "path": "/datasheetvend_solve_pin_mux",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
       "operationId": "datasheetvend_find_linux_driver",
       "path": "/datasheetvend_find_linux_driver",
       "reason": "no harmless sample inputs to test with"
@@ -336,21 +404,11 @@
       "operationId": "datasheetvend_check_fcc_id",
       "path": "/datasheetvend_check_fcc_id",
       "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "datasheetvend_get_part_pack_manifest",
-      "path": "/datasheetvend_get_part_pack_manifest",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "datasheetvend_list_component_twins",
-      "path": "/datasheetvend_list_component_twins",
-      "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "c76f98fd697c19516bbd5150f9c164fe",
-    "screenedAt": "2026-12-04T08:21:40.751Z",
+    "toolsHash": "36f5a262a3113f9a463618addc43eff0",
+    "screenedAt": "2026-12-06T18:54:11.834Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -359,6 +417,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-04T08:21:40.751Z",
+  "generatedAt": "2026-12-06T18:54:11.834Z",
   "agentVersion": "0.1.0"
 }

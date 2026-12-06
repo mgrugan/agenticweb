@@ -6,13 +6,13 @@ Open data published by data.wcad.org: search its datasets and read their rows.
 - **Website:** https://data.wcad.org
 - **API:** https://data.wcad.org
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Agents of Record
 
-`government.data_wcad_data_top2.get` · `GET /resource/rt65-q2b3.json` · passed 3/3 live tests, ~1040 ms
+`government.data_wcad_data_top2.get` · `GET /resource/rt65-q2b3.json` · passed 3/3 live tests, ~810 ms
 
 Accounts agents are assigned to.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Owner
 
-`government.data_wcad_data_top3.get` · `GET /resource/bbia-wsxs.json` · passed 3/3 live tests, ~824 ms
+`government.data_wcad_data_top3.get` · `GET /resource/bbia-wsxs.json` · passed 3/3 live tests, ~898 ms
 
 Property Owner Information
 
@@ -42,7 +42,7 @@ Example:
 
 ### Property - PropertyDataExport
 
-`government.data_wcad_data_top4.get` · `GET /resource/ij43-xknu.json` · passed 3/3 live tests, ~352 ms
+`government.data_wcad_data_top4.get` · `GET /resource/ij43-xknu.json` · passed 3/3 live tests, ~781 ms
 
 Example:
 
@@ -55,7 +55,7 @@ Example:
 
 ### Search the datasets published on data.wcad.org
 
-`government.data_wcad_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~650 ms
+`government.data_wcad_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~76 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

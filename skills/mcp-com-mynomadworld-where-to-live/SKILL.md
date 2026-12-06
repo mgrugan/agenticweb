@@ -2,7 +2,7 @@
 
 Ranks 197 countries for remote workers: tax, cost of living, climate, safety, visas, internet
 
-Hosted MCP server `https://mynomadworld.com/api/mcp`, listed in the official MCP registry as `com.mynomadworld/where-to-live`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mynomadworld.com/api/mcp`, listed in the official MCP registry as `com.mynomadworld/where-to-live`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

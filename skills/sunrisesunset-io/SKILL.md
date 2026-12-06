@@ -6,13 +6,13 @@ Sunrise, sunset, dawn, dusk, golden hour and day length for any place on Earth.
 - **Website:** https://sunrisesunset.io/api/
 - **API:** https://api.sunrisesunset.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Sunrise, sunset and golden hour for a location (today by default)
 
-`travel.sunrisesunset_sun.get` · `GET /json` · passed 3/3 live tests, ~39 ms
+`travel.sunrisesunset_sun.get` · `GET /json` · passed 3/3 live tests, ~90 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

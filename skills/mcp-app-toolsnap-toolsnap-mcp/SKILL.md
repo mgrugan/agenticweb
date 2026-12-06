@@ -2,7 +2,7 @@
 
 Deterministic AI agent microtools, no accounts/API keys. fetch_extract: 98% token cut. 47 tools.
 
-Hosted MCP server `https://mcp.toolsnap.app/mcp`, listed in the official MCP registry as `app.toolsnap/toolsnap-mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.toolsnap.app/mcp`, listed in the official MCP registry as `app.toolsnap/toolsnap-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

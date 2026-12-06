@@ -6,13 +6,13 @@ Open data published by data.datacenterresearch.org: search its datasets and read
 - **Website:** https://data.datacenterresearch.org
 - **API:** https://data.datacenterresearch.org
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Historical Population By Race Over 300 Years
 
-`government.data_datacenterresea_top1.get` · `GET /resource/34pm-mf8u.json` · passed 3/3 live tests, ~150 ms
+`government.data_datacenterresea_top1.get` · `GET /resource/34pm-mf8u.json` · passed 3/3 live tests, ~142 ms
 
 Count and percent of historical population by race over 300 years in New Orleans
 
@@ -27,7 +27,7 @@ Example:
 
 ### Monthly population indicators from July 2005 through 2020 by ZIP and parish f…
 
-`government.data_datacenterresea_top2.get` · `GET /resource/dw4d-pzfa.json` · passed 3/3 live tests, ~947 ms
+`government.data_datacenterresea_top2.get` · `GET /resource/dw4d-pzfa.json` · passed 3/3 live tests, ~145 ms
 
 Residential addresses actively receiving mail by ZIP code and parish for the New Orleans metro area and other selected parishes. Monthly data for July 2005 and August 2006-Present month for Orleans, Jefferson, Plaquemines, St. Bernard, St. Charles, St. John the Baptist, and St. Tammany. Monthly data for January 2016-Present month for Ascensions, East Baton Rouge, and Livingsto…
 
@@ -42,7 +42,7 @@ Example:
 
 ### Household Income
 
-`government.data_datacenterresea_top3.get` · `GET /resource/cdhi-nwem.json` · passed 3/3 live tests, ~1844 ms
+`government.data_datacenterresea_top3.get` · `GET /resource/cdhi-nwem.json` · passed 3/3 live tests, ~1639 ms
 
 Median household income by race/ethnicity in New Orleans, Metro New Orleans, and the United States, 1979, 1989, 1999, 2010, 2016
 
@@ -57,7 +57,7 @@ Example:
 
 ### Income Quintiles
 
-`government.data_datacenterresea_top4.get` · `GET /resource/y67b-vwdd.json` · passed 3/3 live tests, ~910 ms
+`government.data_datacenterresea_top4.get` · `GET /resource/y67b-vwdd.json` · passed 3/3 live tests, ~116 ms
 
 Proportion of households by national income quintiles by race/ethnicity in New Orleans, 1979, 1989, 1999, 2010, 2016
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on data.datacenterresearch.org
 
-`government.data_datacenterresea_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~75 ms
+`government.data_datacenterresea_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~76 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on data.datacenterresearch.org
 
-`government.data_datacenterresea_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~501 ms
+`government.data_datacenterresea_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~126 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

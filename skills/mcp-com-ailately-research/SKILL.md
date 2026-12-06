@@ -2,7 +2,7 @@
 
 AI news through the people who build it: Ai Lately's reporting, people, companies and weekly moves.
 
-Hosted MCP server `https://ailately.com/mcp`, listed in the official MCP registry as `com.ailately/research`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ailately.com/mcp`, listed in the official MCP registry as `com.ailately/research`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

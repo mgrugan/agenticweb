@@ -6,13 +6,13 @@ Research PHP packages: search by keyword, see the most popular packages this wee
 - **Website:** https://packagist.org/apidoc
 - **API:** https://packagist.org
 - **robots.txt:** 4 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Most installed packages of the past week
 
-`developer.packagist_php_packag_charts.get` · `GET /explore/popular.json` · passed 3/3 live tests, ~70 ms
+`developer.packagist_php_packag_charts.get` · `GET /explore/popular.json` · passed 3/3 live tests, ~138 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Total number of PHP packages, versions and installs
 
-`developer.packagist_php_packag_stats.get` · `GET /statistics.json` · passed 3/3 live tests, ~144 ms
+`developer.packagist_php_packag_stats.get` · `GET /statistics.json` · passed 3/3 live tests, ~195 ms
 
 Example:
 
@@ -44,7 +44,7 @@ Example:
 
 ### Search PHP packages with download and favourite counts
 
-`developer.packagist_php_packag_packages.search` · `GET /search.json` · passed 3/3 live tests, ~79 ms
+`developer.packagist_php_packag_packages.search` · `GET /search.json` · passed 3/3 live tests, ~135 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Example:
 
 ### Total, monthly and daily installs of a package
 
-`developer.packagist_php_packag_downloads.get` · `GET /packages/{vendor}/{package}/stats.json` · passed 3/3 live tests, ~167 ms
+`developer.packagist_php_packag_downloads.get` · `GET /packages/{vendor}/{package}/stats.json` · passed 3/3 live tests, ~281 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

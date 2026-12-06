@@ -7,13 +7,13 @@
     {
       "name": "get_pit_universe",
       "title": "Point-in-Time Universe",
-      "description": "Historical index membership, survivorship-free: who was in an index on `as_of_date` (companies that existed and belonged on that exact date, including ones delisted since; no hindsight). Use it INSTEAD OF `search_companies` for any past date (\"Was X in the S&P 500 on Y?\"); `search_companies` knows only current membership. To check one company, pass `ticker` (better, a CIK) + `index` + the date: present = member. Coverage: S&P 500 members on a date, including former members, from 1996 (reconstructed, incomplete before about 2007); Russell 1000/2000/3000 from 2000-09-30 at medium confidence. Eac",
+      "description": "Who was in an index on `as_of_date`, survivorship-free (members on that date, including those delisted since). Use it for any past date; for current S&P 500 members use `search_companies`. To check one company pass its CIK, `index` and the date: present means member. Coverage: S&P 500 members on a date, including former members, from 1996 (reconstructed, incomplete before about 2007); Russell 1000 from 2000-10-02 and Russell 2000/3000 from 2001-04-02, from SEC filings only. Read each result's `note` (depth and gaps) before a backtest, and branch on `_meta.pit_safe` and each row's `confidence`.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "index": {
-            "description": "Index filter. 'sp500' (~500 large caps; reconstructed history from 1996, incomplete before ~2007, check pit_safe), 'russell1000' (~1000 large/mid), 'russell2000' (~2000 small caps), 'russell3000' (~3000 broad market) — the three Russell indices carry fund-derived history back to 2000-09-30 at medium confidence, with observation spacing that widens before 2007. Built from SEC index-fund portfolio filings, mostly medium or low confidence (date windows), so pit_safe is usually false: 'sp400' (mid caps, from 1999-06), 'sp600' (small caps) and 'sp1500' (S&P 500 + 400 + 600), both from 2000-09, 'sp100' (from 2001-03), 'djia' (30 stocks, from 1999-10), 'nasdaq100' (from 2001-05), 'russellmidcap' (from 2001-09), 'russelltop200' (from 2009-06). Omit for no index filter (sector-only or full universe queries).",
+            "description": "Index filter. 'sp500' (~500 large caps; reconstructed history from 1996, incomplete before ~2007, check pit_safe), 'russell1000' (~1000 large/mid), 'russell2000' (~2000 small caps), 'russell3000' (~3000 broad market) — the Russell indices are built from SEC filings only, Russell 1000 from 2000-10-02 and Russell 2000/3000 from 2001-04-02, with fund-filing spacing that widens before about 2005. Built from SEC index-fund portfolio filings, mostly medium or low confidence (date windows), so pit_safe is usually false: 'sp400' (mid caps, from 1999-06), 'sp600' (small caps) and 'sp1500' (S&P 500 + 400 + 600), both from 2000-09, 'sp100' (from 2001-03), 'djia' (30 stocks, from 1999-10), 'nasdaq100' (from 2001-05), 'russellmidcap' (from 2001-09), 'russelltop200' (from 2009-06). Omit for no index filter (sector-only or full universe queries).",
             "type": "string",
             "enum": [
               "sp500",
@@ -46,7 +46,7 @@
           },
           "as_known": {
             "default": false,
-            "description": "With as_of_date: true returns membership as it was public on that date (a change counts only once a filing or holdings report showed it), false (default) as dated. Requires as_of_date.",
+            "description": "With as_of_date: true returns membership as it was public on that date (a change counts only once an SEC filing showed it), false (default) as dated. Requires as_of_date.",
             "type": "boolean"
           },
           "include_share_classes": {
@@ -87,7 +87,7 @@
     {
       "name": "describe_schema",
       "title": "Describe Data Schema",
-      "description": "Describes the Valuein SEC data warehouse. With no arguments it lists every table with a one-line description and its column count; pass `table` (e.g. 'fact') for that table's columns, types, primary keys and foreign-key references. Use this tool to understand the data model before querying with other tools. No data reads required — schema is embedded in the manifest. Available on all plans.",
+      "description": "The Valuein SEC data model: with no arguments, every table with a one-line description and its column count; with `table` (e.g. `fact`), that table's columns, types, primary keys and references. Use it to understand a table before reading it with another tool or `get_compute_ready_stream`. No data reads. Plan: every plan.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -109,7 +109,7 @@
     {
       "name": "list_sops",
       "title": "List Research Playbooks (SOPs)",
-      "description": "List Valuein's expert research playbooks — the step-by-step procedures a senior equity analyst follows, each encoding the exact tool sequence, parallel-wave grouping, and output structure for one task (research brief, screen and shortlist, forensic quality audit, capital-allocation review, survivorship-free backtest, smart-money brief, thesis lifecycle, and more). CALL THIS FIRST for any multi-step financial research request, then load the matching playbook with `get_sop`. Following a playbook produces materially better results than improvising a tool order — the sequences encode which figures",
+      "description": "List Valuein's research playbooks and skills: the tool order, the parallel steps and the output shape for one task each (research brief, screen and shortlist, forensic audit, capital-allocation review, survivorship-free backtest, smart-money brief and more). Call it first for a multi-step research request, then load one with `get_sop`. First-party Valuein content; no data reads. Plan: every plan.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",

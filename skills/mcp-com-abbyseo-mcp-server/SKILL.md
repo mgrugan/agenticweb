@@ -2,7 +2,7 @@
 
 Scan any URL for on-page, technical & content SEO; 0-100 score with copy-paste fixes.
 
-Hosted MCP server `https://www.abbyseo.com/mcp`, listed in the official MCP registry as `com.abbyseo/mcp-server`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.abbyseo.com/mcp`, listed in the official MCP registry as `com.abbyseo/mcp-server`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

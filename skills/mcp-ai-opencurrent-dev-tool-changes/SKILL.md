@@ -2,7 +2,7 @@
 
 Check removed, renamed and changed flags in Claude Code, Codex CLI and Gemini CLI before using them.
 
-Hosted MCP server `https://opencurrent.ai/mcp/changes`, listed in the official MCP registry as `ai.opencurrent/dev-tool-changes`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://opencurrent.ai/mcp/changes`, listed in the official MCP registry as `ai.opencurrent/dev-tool-changes`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

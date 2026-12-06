@@ -2,7 +2,7 @@
 
 AI agency API: free tools for glossary, comparisons, blog, guides, estimates and consulting
 
-Hosted MCP server `https://mcp.contextstudios.ai/api/public/mcp`, listed in the official MCP registry as `ai.contextstudios/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.contextstudios.ai/api/public/mcp`, listed in the official MCP registry as `ai.contextstudios/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

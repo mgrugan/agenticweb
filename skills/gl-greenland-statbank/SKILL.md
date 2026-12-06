@@ -6,13 +6,13 @@ Browse and search statistics tables from Statistics Greenland.
 - **Website:** https://bank.stat.gl/
 - **API:** https://bank.stat.gl
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List subject areas
 
-`data.gl_greenland_statban_pxweb.get` · `GET /api/v1/en/Greenland/` · passed 3/3 live tests, ~95 ms
+`data.gl_greenland_statban_pxweb.get` · `GET /api/v1/en/Greenland/` · passed 3/3 live tests, ~907 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Search tables by word
 
-`data.gl_greenland_statban_pxweb.search` · `GET /api/v1/en/Greenland` · passed 3/3 live tests, ~765 ms
+`data.gl_greenland_statban_pxweb.search` · `GET /api/v1/en/Greenland` · passed 3/3 live tests, ~396 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

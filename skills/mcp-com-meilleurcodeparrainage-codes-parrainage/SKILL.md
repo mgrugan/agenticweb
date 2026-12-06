@@ -2,7 +2,7 @@
 
 Codes de parrainage vérifiés, ouverts à tous : bonus filleul et parrain, conditions, fiche source.
 
-Hosted MCP server `https://meilleurcodeparrainage.com/mcp`, listed in the official MCP registry as `com.meilleurcodeparrainage/codes-parrainage`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://meilleurcodeparrainage.com/mcp`, listed in the official MCP registry as `com.meilleurcodeparrainage/codes-parrainage`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

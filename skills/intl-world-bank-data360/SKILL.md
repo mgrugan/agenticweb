@@ -6,13 +6,13 @@ List indicators in a World Bank database and get indicator values by country and
 - **Website:** https://data360.worldbank.org/en/api
 - **API:** https://data360api.worldbank.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Indicator IDs in a database
 
-`data.intl_world_bank_data_indicators.list` · `GET /data360/indicators` · passed 3/3 live tests, ~944 ms
+`data.intl_world_bank_data_indicators.list` · `GET /data360/indicators` · passed 3/3 live tests, ~3792 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Indicator values for a country
 
-`data.intl_world_bank_data_indicators.get` · `GET /data360/data` · passed 3/3 live tests, ~89 ms
+`data.intl_world_bank_data_indicators.get` · `GET /data360/data` · passed 3/3 live tests, ~203 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

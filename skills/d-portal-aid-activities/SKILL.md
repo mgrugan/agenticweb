@@ -6,13 +6,13 @@ Explore international aid and development-finance projects published under the I
 - **Website:** https://d-portal.org/
 - **API:** https://d-portal.org
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Aid projects in a recipient country
 
-`finance.d_portal_aid_activit_aid.get` · `GET /q.json` · passed 3/3 live tests, ~141 ms
+`finance.d_portal_aid_activit_aid.get` · `GET /q.json` · passed 3/3 live tests, ~147 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

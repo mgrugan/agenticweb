@@ -2,7 +2,7 @@
 
 Search 41,000+ agent skills, MCP servers, plugins & loops — real install counts and stars.
 
-Hosted MCP server `https://getagentictools.com/api/mcp`, listed in the official MCP registry as `com.getagentictools/catalog`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://getagentictools.com/api/mcp`, listed in the official MCP registry as `com.getagentictools/catalog`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

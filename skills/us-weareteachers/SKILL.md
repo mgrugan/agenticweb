@@ -6,13 +6,13 @@ Search classroom ideas, printable activities and practical advice written for US
 - **Website:** https://www.weareteachers.com
 - **API:** https://www.weareteachers.com
 - **robots.txt:** 13 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search articles by keyword (titles and links)
 
-`media.us_weareteachers_news.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~57 ms
+`media.us_weareteachers_news.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~545 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Bank names and bank codes for Nigeria, Ghana, South Africa and Kenya, for settin
 - **Website:** https://paystack.com/docs/api/miscellaneous/
 - **API:** https://api.paystack.co
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Countries and currencies supported
 
-`finance.paystack_banks_reference.get` · `GET /country` · passed 3/3 live tests, ~219 ms
+`finance.paystack_banks_reference.get` · `GET /country` · passed 3/3 live tests, ~337 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List banks and bank codes of a country
 
-`finance.paystack_banks_banks.get` · `GET /bank` · passed 3/3 live tests, ~180 ms
+`finance.paystack_banks_banks.get` · `GET /bank` · passed 3/3 live tests, ~216 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

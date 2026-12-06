@@ -6,13 +6,13 @@ Open data published by data.ny.gov: search its datasets and read their rows.
 - **Website:** https://data.ny.gov
 - **API:** https://data.ny.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Lottery Cash 4 Life Winning Numbers: 2014 - 2026 (Retired Game)
 
-`government.data_ny_data_top1.get` · `GET /resource/kwxv-fwze.json` · passed 3/3 live tests, ~234 ms
+`government.data_ny_data_top1.get` · `GET /resource/kwxv-fwze.json` · passed 3/3 live tests, ~138 ms
 
 Go to http://on.ny.gov/1xRIvPz on the New York Lottery website for past Cash 4 Life results and payouts.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Lottery Daily Numbers/Win-4 Winning Numbers: Beginning 1980
 
-`government.data_ny_data_top2.get` · `GET /resource/hsys-3def.json` · passed 3/3 live tests, ~332 ms
+`government.data_ny_data_top2.get` · `GET /resource/hsys-3def.json` · passed 3/3 live tests, ~208 ms
 
 Go to http://on.ny.gov/1Cx6zvs or http://on.ny.gov/1KYjE6X on the New York Lottery website for past Daily Numbers/Win-4 results and payouts.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Horse Racing Rulings: Beginning 1985
 
-`government.data_ny_data_top3.get` · `GET /resource/igam-2tkj.json` · passed 3/3 live tests, ~1517 ms
+`government.data_ny_data_top3.get` · `GET /resource/igam-2tkj.json` · passed 3/3 live tests, ~1133 ms
 
 The Horse Racing Rulings report lists any fines and suspensions issued by the New York State Gaming Commission’s Division of Horse Racing and Pari-Mutuel Wagering.
 
@@ -57,7 +57,7 @@ Example:
 
 ### Equine Death and Breakdown
 
-`government.data_ny_data_top4.get` · `GET /resource/q6ts-kwhk.json` · passed 3/3 live tests, ~1309 ms
+`government.data_ny_data_top4.get` · `GET /resource/q6ts-kwhk.json` · passed 3/3 live tests, ~432 ms
 
 The Equine Death and Breakdown report lists horses that have broken down, been injured, or have died at New York State race tracks.
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on data.ny.gov
 
-`government.data_ny_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~92 ms
+`government.data_ny_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~83 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on data.ny.gov
 
-`government.data_ny_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~222 ms
+`government.data_ny_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~238 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Look up Japanese words from English or Japanese: readings, meanings, how common 
 - **Website:** https://jisho.org/
 - **API:** https://jisho.org
 - **robots.txt:** 1 rules apply, crawl delay 40s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Japanese words by English or Japanese text
 
-`text.jisho_japanese_dicti_japanese.search` · `GET /api/v1/search/words` · passed 3/3 live tests, ~508 ms
+`text.jisho_japanese_dicti_japanese.search` · `GET /api/v1/search/words` · passed 3/3 live tests, ~685 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

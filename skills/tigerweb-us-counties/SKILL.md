@@ -6,13 +6,13 @@ Find the official US county name and FIPS/GEOID code by name, by state, or for a
 - **Website:** https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_restmapservice.html
 - **API:** https://tigerweb.geo.census.gov
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find US counties by name or state FIPS code
 
-`places.tigerweb_us_counties_fips.get` · `GET /arcgis/rest/services/TIGERweb/State_County/MapServer/1/query` · passed 3/3 live tests, ~112 ms
+`places.tigerweb_us_counties_fips.get` · `GET /arcgis/rest/services/TIGERweb/State_County/MapServer/1/query` · passed 3/3 live tests, ~115 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Find the US county that contains a longitude/latitude point
 
-`places.tigerweb_us_counties_fips2.get` · `GET /arcgis/rest/services/TIGERweb/State_County/MapServer/1/query` · passed 3/3 live tests, ~60 ms
+`places.tigerweb_us_counties_fips2.get` · `GET /arcgis/rest/services/TIGERweb/State_County/MapServer/1/query` · passed 3/3 live tests, ~62 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

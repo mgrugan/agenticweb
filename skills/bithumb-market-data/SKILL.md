@@ -6,13 +6,13 @@ Live cryptocurrency prices in Korean won from the Bithumb exchange.
 - **Website:** https://apidocs.bithumb.com/
 - **API:** https://api.bithumb.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current price and 24-hour statistics for a pair
 
-`finance.bithumb_market_data_market.get` · `GET /public/ticker/{pair}` · passed 3/3 live tests, ~188 ms
+`finance.bithumb_market_data_market.get` · `GET /public/ticker/{pair}` · passed 3/3 live tests, ~176 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Order book for a pair
 
-`finance.bithumb_market_data_market2.get` · `GET /public/orderbook/{pair}` · passed 3/3 live tests, ~190 ms
+`finance.bithumb_market_data_market2.get` · `GET /public/orderbook/{pair}` · passed 3/3 live tests, ~174 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,6 +52,6 @@ Example:
 
 ## Site map
 
-Crawled 3 page(s) on https://apidocs.bithumb.com.
+Crawled 1 page(s) on https://apidocs.bithumb.com.
 Publishes llms.txt.
 

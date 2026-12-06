@@ -2,7 +2,7 @@
 
 Classic table games (cards, board, dice) with rules, played free in the browser, and daily puzzles.
 
-Hosted MCP server `https://parlortable.com/mcp`, listed in the official MCP registry as `com.parlortable/parlor-table`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://parlortable.com/mcp`, listed in the official MCP registry as `com.parlortable/parlor-table`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

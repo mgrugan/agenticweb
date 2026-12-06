@@ -2,7 +2,7 @@
 
 Exploited CVEs ranked by what to patch first, with CISA KEV, EPSS and ATT&CK evidence.
 
-Hosted MCP server `https://patchfirst.co/mcp`, listed in the official MCP registry as `co.patchfirst/patchfirst`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://patchfirst.co/mcp`, listed in the official MCP registry as `co.patchfirst/patchfirst`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

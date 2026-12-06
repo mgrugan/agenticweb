@@ -6,13 +6,13 @@ Brazilian official statistics tables. Read the IPCA consumer price index (index 
 - **Website:** https://apisidra.ibge.gov.br/home/ajuda
 - **API:** https://apisidra.ibge.gov.br
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### IPCA consumer price index for Brazil
 
-`data.ibge_sidra_inflation.get` · `GET /values/t/1737/n1/all/v/{variable}/p/{period}` · passed 3/3 live tests, ~204 ms
+`data.ibge_sidra_inflation.get` · `GET /values/t/1737/n1/all/v/{variable}/p/{period}` · passed 3/3 live tests, ~202 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

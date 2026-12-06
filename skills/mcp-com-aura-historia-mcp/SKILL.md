@@ -2,7 +2,7 @@
 
 Search art and antiques from dealers and auction houses; manage your watchlist and saved searches.
 
-Hosted MCP server `https://mcp.aura-historia.com/v1`, listed in the official MCP registry as `com.aura-historia/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.aura-historia.com/v1`, listed in the official MCP registry as `com.aura-historia/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

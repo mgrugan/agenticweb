@@ -2,7 +2,7 @@
 
 Search and read a curated directory of high-quality YouTube channels, with editorial guides.
 
-Hosted MCP server `https://www.channelmoon.com/mcp`, listed in the official MCP registry as `com.channelmoon/channelmoon`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.channelmoon.com/mcp`, listed in the official MCP registry as `com.channelmoon/channelmoon`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

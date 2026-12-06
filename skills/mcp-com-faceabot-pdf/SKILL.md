@@ -2,7 +2,7 @@
 
 Read the text of any public PDF, page by page, plus page count and metadata. Free, no key.
 
-Hosted MCP server `https://pdf.faceabot.com/mcp`, listed in the official MCP registry as `com.faceabot/pdf`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://pdf.faceabot.com/mcp`, listed in the official MCP registry as `com.faceabot/pdf`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

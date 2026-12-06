@@ -6,13 +6,13 @@ Search the FDA/NIH registry of substances in medicines (names, UNII codes, struc
 - **Website:** https://gsrs.ncats.nih.gov/#/api
 - **API:** https://gsrs.ncats.nih.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search substances by name or code
 
-`health.us_ncats_substance_r_substances.search` · `GET /api/v1/substances/search` · passed 3/3 live tests, ~310 ms
+`health.us_ncats_substance_r_substances.search` · `GET /api/v1/substances/search` · passed 3/3 live tests, ~421 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Cited home water treatment answers, part matching and sizing calculators for AI agents.
 
-Hosted MCP server `https://ownerspec.com/mcp`, listed in the official MCP registry as `com.ownerspec/mcp`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ownerspec.com/mcp`, listed in the official MCP registry as `com.ownerspec/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

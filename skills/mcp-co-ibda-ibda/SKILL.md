@@ -2,7 +2,7 @@
 
 Ask about IBDÅ, a design-led R&D and innovation studio in Dubai, and prepare a project enquiry.
 
-Hosted MCP server `https://www.ibda.co/mcp`, listed in the official MCP registry as `co.ibda/ibda`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.ibda.co/mcp`, listed in the official MCP registry as `co.ibda/ibda`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

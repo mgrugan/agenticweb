@@ -2,7 +2,7 @@
 
 Find children's activities in Florianópolis, read published conditions and get request-form links.
 
-Hosted MCP server `https://oiair.com.br/api/mcp`, listed in the official MCP registry as `br.com.oiair/marketplace`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://oiair.com.br/api/mcp`, listed in the official MCP registry as `br.com.oiair/marketplace`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

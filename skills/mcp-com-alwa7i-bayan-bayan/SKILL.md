@@ -2,7 +2,7 @@
 
 Hadith with grades and takhrij, Qur'an verses with tafsir, narrators and articles, in Arabic.
 
-Hosted MCP server `https://bayan.alwa7i.com/mcp`, listed in the official MCP registry as `com.alwa7i.bayan/bayan`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://bayan.alwa7i.com/mcp`, listed in the official MCP registry as `com.alwa7i.bayan/bayan`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

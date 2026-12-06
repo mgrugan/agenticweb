@@ -2,7 +2,7 @@
 
 Read-only opt-out guides, removal routes for 950+ data brokers, and privacy library search.
 
-Hosted MCP server `https://myprivacyagent.com/api/mcp`, listed in the official MCP registry as `com.myprivacyagent/public`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://myprivacyagent.com/api/mcp`, listed in the official MCP registry as `com.myprivacyagent/public`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

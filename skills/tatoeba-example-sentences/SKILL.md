@@ -6,13 +6,13 @@ Find real example sentences in hundreds of languages with their translations, fo
 - **Website:** https://tatoeba.org/
 - **API:** https://tatoeba.org
 - **robots.txt:** 10 rules apply, crawl delay 8s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one sentence with all of its translations
 
-`text.tatoeba_example_sent_sentences.get` · `GET /en/api_v0/sentence/{sentenceId}` · passed 3/3 live tests, ~668 ms
+`text.tatoeba_example_sent_sentences.get` · `GET /en/api_v0/sentence/{sentenceId}` · passed 3/3 live tests, ~703 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Search example sentences containing a word, with translations
 
-`text.tatoeba_example_sent_sentences.search` · `GET /en/api_v0/search` · passed 3/3 live tests, ~747 ms
+`text.tatoeba_example_sent_sentences.search` · `GET /en/api_v0/search` · passed 3/3 live tests, ~826 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

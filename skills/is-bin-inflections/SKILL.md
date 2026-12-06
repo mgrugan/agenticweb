@@ -6,13 +6,13 @@ Get the full inflection tables of Icelandic words from the Database of Icelandic
 - **Website:** https://bin.arnastofnun.is/api/
 - **API:** https://bin.arnastofnun.is
 - **robots.txt:** 1 rules apply, crawl delay 60s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Inflection of an Icelandic word
 
-`text.is_bin_inflections_inflection.get` · `GET /api/ord/{word}` · passed 3/3 live tests, ~376 ms
+`text.is_bin_inflections_inflection.get` · `GET /api/ord/{word}` · passed 3/3 live tests, ~369 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

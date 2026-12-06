@@ -1,7 +1,7 @@
 {
   "name": "com.david-medeiros/archive",
   "title": "David Medeiros Archive (read-only)",
-  "description": "Read-only records on Medicaid disability money in 56 U.S. jurisdictions. A filing is not a finding.",
+  "description": "Read-only Medicaid money, records and owner data, 56 U.S. jurisdictions. A filing is not a finding.",
   "url": "https://mcp.david-medeiros.com/mcp",
   "tools": [
     {
@@ -26,7 +26,7 @@
       "testedWith": {
         "query": "coffee"
       },
-      "key": "tools.archive_trace_proof_chain.get"
+      "key": "data.archive_trace_proof_chain.get"
     },
     {
       "name": "get_federal_authorities",
@@ -38,7 +38,125 @@
       },
       "verified": true,
       "testedWith": {},
-      "key": "tools.archive_get_federal_authorities.get"
+      "key": "data.archive_get_federal_authorities.get"
+    },
+    {
+      "name": "money_trail_status",
+      "title": "Money-trail records requests: status in all 56 U.S. jurisdictions",
+      "description": "Read-only. Status of the archive's money-trail public-records requests (510 requests to Medicaid agencies, state payments offices and CMS in all 56 U.S. jurisdictions: states, DC and territories): counts by status and the matching requests (office, sent date, latest step, agency reference, record page). Filter by jurisdiction (postal code or name), status word or request id. A records request is a question, not an accusation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Postal code (TX) or name (Texas); leave out for all 56"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Status word, e.g. acknowledged, fee, denied, produced, closed, sent"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 60,
+            "description": "Request id or part of it, e.g. DM-VND-20261122-AK-M"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Rows to return (default 20)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.archive_money_trail_status.get"
+    },
+    {
+      "name": "national_medicaid_money",
+      "title": "Federal Medicaid money by jurisdiction and year (CMS-64)",
+      "description": "Read-only. Public federal CMS-64 Medicaid spending for all 56 U.S. jurisdictions, FY2014-FY2024 (total, federal share, state share, administration, claims systems/MMIS, eligibility systems, home and community-based services), plus CMS Financial Management Report workbook lines FY2015-FY2025 when published. No jurisdiction = national totals by year. Figures as published; a spending total is not a finding.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Postal code (OH) or name (Ohio); leave out for national totals"
+          },
+          "fy": {
+            "type": "integer",
+            "minimum": 2014,
+            "maximum": 2025,
+            "description": "Federal fiscal year; leave out for all years"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.archive_national_medicaid_money.get"
+    },
+    {
+      "name": "vendor_top_owners",
+      "title": "Top owners, investors and lenders behind Medicaid vendors",
+      "description": "Read-only. Who owns or backs the companies that pay Medicaid claims, check home-care visits (EVV), audit and recover payments, run self-direction payroll or host public-records portals, across the 56 U.S. jurisdictions: vendor, role, parent owner, stake as published, as-of date, jurisdictions, source URL. Search by vendor or owner name and/or jurisdiction. An owner, investor and lender are different things; a shared owner is not proof of wrongdoing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Vendor or owner name, e.g. Gainwell, Veritas, Sandata"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Postal code or name"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.archive_vendor_top_owners.get"
+    },
+    {
+      "name": "microsoft_google_requests",
+      "title": "Microsoft and Google payment records requests tracker",
+      "description": "Read-only. The archive's records requests to Medicaid agencies and central payments offices in the 56 U.S. jurisdictions for payments to Microsoft and Google: which are SENT (with UTC time, timeline id and letter SHA-256) and which are not yet sent, with the reason. Filter by jurisdiction or status. Being named in a request is not proof of wrongdoing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Postal code or name"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+            "description": "e.g. SENT"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.archive_microsoft_google_requests.get"
     }
   ]
 }

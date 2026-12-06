@@ -6,13 +6,13 @@ Look up FEMA Disaster Recovery Center locations, the disaster they served and th
 - **Website:** https://gis.fema.gov/arcgis/rest/services/FEMA/DRC/MapServer
 - **API:** https://gis.fema.gov
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Past Disaster Recovery Center locations
 
-`government.us_fema_gis_fema.get` · `GET /arcgis/rest/services/FEMA/DRC/MapServer/1/query` · passed 3/3 live tests, ~170 ms
+`government.us_fema_gis_fema.get` · `GET /arcgis/rest/services/FEMA/DRC/MapServer/1/query` · passed 3/3 live tests, ~419 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -1,8 +1,8 @@
 # Airfare Brain
 
-True cost of flight extras (bags, seats, fees) on 47 airlines, plus live fares with your bags added.
+True cost of flight extras (bags, seats, fees) on 47 airlines, from each airline's own pages.
 
-Hosted MCP server `https://airfarebrain.com/mcp`, listed in the official MCP registry as `com.airfarebrain/airfare-brain`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://airfarebrain.com/mcp`, listed in the official MCP registry as `com.airfarebrain/airfare-brain`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

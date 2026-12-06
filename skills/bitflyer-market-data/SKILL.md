@@ -6,13 +6,13 @@ Live cryptocurrency prices in Japanese yen from bitFlyer, one of Japan's largest
 - **Website:** https://lightning.bitflyer.com/docs?lang=en
 - **API:** https://api.bitflyer.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List of products
 
-`finance.bitflyer_market_data_market.list` · `GET /v1/markets` · passed 3/3 live tests, ~184 ms
+`finance.bitflyer_market_data_market.list` · `GET /v1/markets` · passed 3/3 live tests, ~257 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Last price, bid, ask and volume for a product
 
-`finance.bitflyer_market_data_market.get` · `GET /v1/ticker` · passed 3/3 live tests, ~179 ms
+`finance.bitflyer_market_data_market.get` · `GET /v1/ticker` · passed 3/3 live tests, ~158 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

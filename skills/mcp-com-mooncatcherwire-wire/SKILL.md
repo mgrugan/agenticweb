@@ -1,0 +1,14 @@
+# Mooncatcher Wire
+
+Free crypto news for agents: top stories by market impact, search, topics, AI digest.
+
+Hosted MCP server `https://mooncatcherwire.com/mcp`, listed in the official MCP registry as `com.mooncatcherwire/wire`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Get the Moon Catcher Wire board** (`finance.wire_mcw_get_board.get`): The current crypto news board: mood, counts and the top stories by market impact. It carries no digest: the AI digest is mcw-get-digest. This is what www.mooncatcherwire.com shows. An answer carries up to 20 (`limit`), from `offset`. `has_more` is true when stories remain, and `next_offset` is where the next page starts.
+- **List stories** (`finance.wire_mcw_list_stories.get`): Stories with filters. `ticker` matches TSP's ticker tags (BTC, ETH, SOL…). `topic` matches a Moon Catcher Wire topic (see mcw-list-topics) — these are OUR keyword rules, not TSP's, because TSP has no topic model. `since_hours` bounds by publication time. `breaking_only` keeps just the high-impact wires. `matched` counts every match; an answer carries up to 20 of them (`limit`), from `offset`. `has_more` is true when matches remain, and `next_offset` is where the next page starts.
+- **Search the wire** (`finance.wire_mcw_search.search`): Case-insensitive search over headlines and summaries of the current board. A query that equals a ticker tag (BTC, ETH, SOL…) also finds every story tagged with it. `matched` counts every match; an answer carries up to 20 of them (`limit`), from `offset`. `has_more` is true when matches remain, and `next_offset` is where the next page starts.
+- **List topics** (`finance.wire_mcw_list_topics.get`): The Moon Catcher Wire topics and the rules behind them. These are ours: TSP classifies only by ticker, so a topic like "ai" is not representable upstream and is a keyword rule over the headline and summary here.
+- **Get the market digest** (`finance.wire_mcw_get_digest.get`): The AI-written market digest for the current board: overview, the bull/neutral/bear split, per-ticker takeaways and the clustered highlights.
+- **Bitcoin signals: overview** (`finance.wire_mcw_signals_overview.get`): Bitcoin only, beta. The BTC spot price with the change TSP reports beside it (`spot.delta_pct`, in percent; TSP says it is the exchange-reported change over a rolling day), the trend, direction and confidence on each of thirteen timeframes with their consensus, each timeframe's direction recomputed every minute (`live`), the bull, base and bear cases with their probabilities for three horizons (TSP's own labels for them, `most_probable_arm` and `dominant_case`, are defined in mcw-signals-thesis), and support and resistance by how often they recur. Direction and confidence only: no entry, targe

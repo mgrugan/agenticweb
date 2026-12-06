@@ -2,7 +2,7 @@
 
 Search remote jobs by the country you live in, each with the line that proves you can apply.
 
-Hosted MCP server `https://remotejobify.app/mcp`, listed in the official MCP registry as `app.remotejobify/remote-jobs`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://remotejobify.app/mcp`, listed in the official MCP registry as `app.remotejobify/remote-jobs`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

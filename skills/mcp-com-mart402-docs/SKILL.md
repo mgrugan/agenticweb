@@ -2,7 +2,7 @@
 
 Documents and web for AI agents: PDF parse, OCR, web extract, invoice checks. x402, no API key.
 
-Hosted MCP server `https://mart402.com/mcp/docs`, listed in the official MCP registry as `com.mart402/docs`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mart402.com/mcp/docs`, listed in the official MCP registry as `com.mart402/docs`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

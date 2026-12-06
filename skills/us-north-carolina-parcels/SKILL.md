@@ -6,13 +6,13 @@ North Carolina parcels from all counties: owner, site address, land, improvement
 - **Website:** https://www.nconemap.gov/pages/parcels
 - **API:** https://services.nconemap.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find North Carolina parcels
 
-`government.us_north_carolina_pa_property_tax.get` · `GET /secure/rest/services/NC1Map_Parcels/FeatureServer/1/query` · passed 3/3 live tests, ~1409 ms
+`government.us_north_carolina_pa_property_tax.get` · `GET /secure/rest/services/NC1Map_Parcels/FeatureServer/1/query` · passed 3/3 live tests, ~5713 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

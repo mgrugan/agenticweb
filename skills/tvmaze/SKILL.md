@@ -6,13 +6,13 @@ TV listings and shows: what's on today in your country, and details for any seri
 - **Website:** https://www.tvmaze.com/api
 - **API:** https://api.tvmaze.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### What's on TV today in a country
 
-`entertainment.tvmaze_schedule.get` · `GET /schedule` · passed 3/3 live tests, ~379 ms
+`entertainment.tvmaze_schedule.get` · `GET /schedule` · passed 3/3 live tests, ~266 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Find a TV show
 
-`entertainment.tvmaze_shows.search` · `GET /search/shows` · passed 3/3 live tests, ~132 ms
+`entertainment.tvmaze_shows.search` · `GET /search/shows` · passed 3/3 live tests, ~126 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

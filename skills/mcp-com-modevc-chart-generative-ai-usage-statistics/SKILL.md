@@ -2,7 +2,7 @@
 
 54.8% of Americans aged 18–64 used generative AI outside work in Q2 2026, up from 36.0% in Q3.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-generative-ai-usage-statistics`, listed in the official MCP registry as `com.modevc/chart-generative-ai-usage-statistics`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-generative-ai-usage-statistics`, listed in the official MCP registry as `com.modevc/chart-generative-ai-usage-statistics`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ See the subject areas of the Open Textbook Library, a catalogue of free, openly 
 - **Website:** https://open.umn.edu/opentextbooks/
 - **API:** https://open.umn.edu
 - **robots.txt:** 1 rules apply, crawl delay 120s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the subjects and sub-subjects of the open textbook catalogue
 
-`education.open_textbook_librar_textbooks.get` · `GET /opentextbooks/subjects.json` · passed 3/3 live tests, ~119 ms
+`education.open_textbook_librar_textbooks.get` · `GET /opentextbooks/subjects.json` · passed 3/3 live tests, ~179 ms
 
 Example:
 

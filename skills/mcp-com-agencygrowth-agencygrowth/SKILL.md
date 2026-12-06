@@ -2,7 +2,7 @@
 
 A growing library of AI agents and growth tools for agencies, in any AI assistant.
 
-Hosted MCP server `https://agencygrowth.com/api/mcp`, listed in the official MCP registry as `com.agencygrowth/agencygrowth`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agencygrowth.com/api/mcp`, listed in the official MCP registry as `com.agencygrowth/agencygrowth`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

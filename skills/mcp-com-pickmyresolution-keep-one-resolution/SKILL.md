@@ -2,7 +2,7 @@
 
 Helps you pick one New Year's resolution you will actually keep, matched to your life now.
 
-Hosted MCP server `https://mcp.pickmyresolution.com/mcp`, listed in the official MCP registry as `com.pickmyresolution/keep-one-resolution`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.pickmyresolution.com/mcp`, listed in the official MCP registry as `com.pickmyresolution/keep-one-resolution`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

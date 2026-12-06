@@ -2,7 +2,7 @@
 
 Public fellowship and grant search with sourced details and live filter vocabularies.
 
-Hosted MCP server `https://openmedici.com/mcp`, listed in the official MCP registry as `com.openmedici/public`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://openmedici.com/mcp`, listed in the official MCP registry as `com.openmedici/public`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

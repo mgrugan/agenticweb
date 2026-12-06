@@ -2,7 +2,7 @@
 
 W-2 staffing: 300+ U.S. and Canadian markets, 5,000+ events, 100,000+ completed shifts.
 
-Hosted MCP server `https://mcp.tempguru.co/mcp`, listed in the official MCP registry as `co.tempguru/event-staffing`. Screened 2026-12-04: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.tempguru.co/mcp`, listed in the official MCP registry as `co.tempguru/event-staffing`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

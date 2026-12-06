@@ -6,13 +6,13 @@ Irish parliament open data: bills and acts with their status, parliamentary ques
 - **Website:** https://api.oireachtas.ie/
 - **API:** https://api.oireachtas.ie
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List Irish bills and acts, filtered by status and year
 
-`government.oireachtas_ireland_p_legislation.get` · `GET /v1/legislation` · passed 3/3 live tests, ~93 ms
+`government.oireachtas_ireland_p_legislation.get` · `GET /v1/legislation` · passed 3/3 live tests, ~104 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### List parliamentary questions put to ministers
 
-`government.oireachtas_ireland_p_parliament.list` · `GET /v1/questions` · passed 3/3 live tests, ~128 ms
+`government.oireachtas_ireland_p_parliament.list` · `GET /v1/questions` · passed 3/3 live tests, ~302 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Example:
 
 ### List members of the Dáil or Seanad
 
-`government.oireachtas_ireland_p_parliament2.list` · `GET /v1/members` · passed 3/3 live tests, ~63 ms
+`government.oireachtas_ireland_p_parliament2.list` · `GET /v1/members` · passed 3/3 live tests, ~68 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

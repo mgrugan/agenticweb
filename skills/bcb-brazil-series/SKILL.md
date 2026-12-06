@@ -6,13 +6,13 @@ Official Brazilian time series from the central bank: the Selic policy rate, the
 - **Website:** https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom
 - **API:** https://api.bcb.gov.br
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Most recent values of a series
 
-`finance.bcb_brazil_series_series.get` · `GET /dados/serie/bcdata.sgs.{code}/dados/ultimos/{count}` · passed 3/3 live tests, ~223 ms
+`finance.bcb_brazil_series_series.get` · `GET /dados/serie/bcdata.sgs.{code}/dados/ultimos/{count}` · passed 3/3 live tests, ~363 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

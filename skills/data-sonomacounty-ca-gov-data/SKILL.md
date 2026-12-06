@@ -6,13 +6,13 @@ Open data published by data.sonomacounty.ca.gov: search its datasets and read th
 - **Website:** https://data.sonomacounty.ca.gov
 - **API:** https://data.sonomacounty.ca.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Salary Steps by Job Classification
 
-`government.data_sonomacounty_ca_top3.get` · `GET /resource/t7x3-ntip.json` · passed 3/3 live tests, ~387 ms
+`government.data_sonomacounty_ca_top3.get` · `GET /resource/t7x3-ntip.json` · passed 3/3 live tests, ~369 ms
 
 Current salary steps (A Step - I Step) and unit designations for all job classifications.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Search the datasets published on data.sonomacounty.ca.gov
 
-`government.data_sonomacounty_ca_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~89 ms
+`government.data_sonomacounty_ca_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~223 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

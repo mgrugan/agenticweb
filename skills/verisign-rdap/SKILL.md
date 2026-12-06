@@ -6,13 +6,13 @@ Official registration record for any .com or .net domain: when it was registered
 - **Website:** https://www.verisign.com/en_US/domain-names/registration-data-access-protocol/index.xhtml
 - **API:** https://rdap.verisign.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Registration details of a .com domain
 
-`web.verisign_rdap_domains.get` · `GET /com/v1/domain/{domain}` · passed 3/3 live tests, ~91 ms
+`web.verisign_rdap_domains.get` · `GET /com/v1/domain/{domain}` · passed 3/3 live tests, ~157 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Registration details of a .net domain
 
-`web.verisign_rdap_domains2.get` · `GET /net/v1/domain/{domain}` · passed 3/3 live tests, ~90 ms
+`web.verisign_rdap_domains2.get` · `GET /net/v1/domain/{domain}` · passed 3/3 live tests, ~112 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

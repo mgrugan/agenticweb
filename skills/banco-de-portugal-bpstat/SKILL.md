@@ -6,13 +6,13 @@ Bank of Portugal statistics: browse statistical domains, find a series and read 
 - **Website:** https://bpstat.bportugal.pt/data/docs
 - **API:** https://bpstat.bportugal.pt
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List statistical domains
 
-`finance.banco_portugal_bpsta_series.list` · `GET /data/v1/domains/` · passed 3/3 live tests, ~131 ms
+`finance.banco_portugal_bpsta_series.list` · `GET /data/v1/domains/` · passed 3/3 live tests, ~198 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Describe one or more series
 
-`finance.banco_portugal_bpsta_series2.list` · `GET /data/v1/series/` · passed 3/3 live tests, ~141 ms
+`finance.banco_portugal_bpsta_series2.list` · `GET /data/v1/series/` · passed 3/3 live tests, ~216 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Read observations of series in a dataset
 
-`finance.banco_portugal_bpsta_series.get` · `GET /data/v1/domains/{domain_id}/datasets/{dataset_id}/` · passed 3/3 live tests, ~135 ms
+`finance.banco_portugal_bpsta_series.get` · `GET /data/v1/domains/{domain_id}/datasets/{dataset_id}/` · passed 3/3 live tests, ~211 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
