@@ -5,18 +5,16 @@ import { join } from "node:path";
 import { USER_AGENT } from "@iae/integrations";
 import { readIndex, writeIndex } from "./skill.js";
 
-/** Open malware, phishing and fraud blocklists (plain domain or hosts-file format, no key needed). */
+/** Open malware, phishing and fraud blocklists (plain domain or hosts-file format, no key needed). Only lists whose terms allow commercial use. */
 export const BLOCKLISTS: Record<string, string> = {
   "blocklistproject-malware": "https://blocklistproject.github.io/Lists/alt-version/malware-nl.txt",
   "blocklistproject-phishing": "https://blocklistproject.github.io/Lists/alt-version/phishing-nl.txt",
   "blocklistproject-fraud": "https://blocklistproject.github.io/Lists/alt-version/fraud-nl.txt",
   "blocklistproject-scam": "https://blocklistproject.github.io/Lists/alt-version/scam-nl.txt",
   "phishing-database": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt",
-  "phishing-army": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
   "cert-pl": "https://hole.cert.pl/domains/v2/domains.txt",
   "stevenblack-hosts": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
   "dandelion-antimalware": "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareDomains.txt",
-  openphish: "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
 };
 
 // Large, plainly legitimate platforms that broad lists sometimes include; a listing of one of these is not acted on.
