@@ -123,7 +123,8 @@ export async function titleMatches(origin: string, name: string, domain: string)
   const compact = b.name.toLowerCase().replace(/[^a-z0-9]/g, "");
   const label = domain.split(".")[0]!.replace(/[^a-z0-9]/g, "");
   // Short names (call signs, tickers, abbreviations): the title itself is the abbreviation the name or the listed domain spells.
-  return compact.length >= 3 && (compact === initials || (compact === label && [...listed].some((w) => label.includes(w))));
+  const bare = compact.replace(/^www/, "").replace(/(org|com|net|us|edu)$/, "");
+  return compact.length >= 3 && (compact === initials || ((compact === label || bare === label) && [...listed].some((w) => label.includes(w))));
 }
 
 async function probe(i: Institution): Promise<WordpressSeed | null> {
