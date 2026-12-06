@@ -1,0 +1,89 @@
+# Equest
+
+The official website of Equest: latest news and announcements, information pages and site-wide search.
+
+- **Category:** social
+- **Website:** https://equest.org
+- **API:** https://equest.org/wp-json/wp/v2
+- **robots.txt:** 7 rules apply
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+
+## Actions
+
+### Latest news and announcements from Equest
+
+`social.usnonprofit_equest_news.search` · `GET /posts` · passed 3/3 live tests, ~1182 ms
+
+Latest news, announcements and notices published on the official website of Equest, newest first. Add search words to narrow them down.
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `search` | no | string |  |
+| `per_page` | yes | integer | `5` |
+| `page` | no | integer |  |
+| `_fields` | yes | string | `"id,date,link,title,excerpt"` |
+
+Example:
+
+```json
+{
+  "action": "social.usnonprofit_equest_news.search",
+  "inputs": {
+    "per_page": 5,
+    "_fields": "id,date,link,title,excerpt"
+  }
+}
+```
+
+### Find pages on the official website of Equest
+
+`social.usnonprofit_equest_pages.search` · `GET /pages` · passed 3/3 live tests, ~983 ms
+
+Find information pages (services, departments, contacts, how-to guides) on the official website of Equest.
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `search` | no | string |  |
+| `per_page` | yes | integer | `5` |
+| `page` | no | integer |  |
+| `_fields` | yes | string | `"id,date,link,title,excerpt"` |
+
+Example:
+
+```json
+{
+  "action": "social.usnonprofit_equest_pages.search",
+  "inputs": {
+    "per_page": 5,
+    "_fields": "id,date,link,title,excerpt"
+  }
+}
+```
+
+### Search everything on the official website of Equest
+
+`social.usnonprofit_equest_search.search` · `GET /search` · passed 3/3 live tests, ~1079 ms
+
+Search all news and pages on the official website of Equest and get matching titles with links.
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `search` | yes | string | `"transformative"` |
+| `per_page` | yes | integer | `5` |
+
+Example:
+
+```json
+{
+  "action": "social.usnonprofit_equest_search.search",
+  "inputs": {
+    "search": "transformative",
+    "per_page": 5
+  }
+}
+```
+
+## Site map
+
+Crawled 0 page(s) on https://equest.org.
+

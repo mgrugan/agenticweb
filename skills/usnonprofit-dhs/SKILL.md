@@ -1,0 +1,89 @@
+# Dominican House of Studies
+
+The official website of Dominican House of Studies: latest news and announcements, information pages and site-wide search.
+
+- **Category:** social
+- **Website:** https://dhs.edu
+- **API:** https://dhs.edu/wp-json/wp/v2
+- **robots.txt:** 1 rules apply
+- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+
+## Actions
+
+### Latest news and announcements from Dominican House of Studies
+
+`social.usnonprofit_dhs_news.search` · `GET /posts` · passed 3/3 live tests, ~1489 ms
+
+Latest news, announcements and notices published on the official website of Dominican House of Studies, newest first. Add search words to narrow them down.
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `search` | no | string |  |
+| `per_page` | yes | integer | `5` |
+| `page` | no | integer |  |
+| `_fields` | yes | string | `"id,date,link,title,excerpt"` |
+
+Example:
+
+```json
+{
+  "action": "social.usnonprofit_dhs_news.search",
+  "inputs": {
+    "per_page": 5,
+    "_fields": "id,date,link,title,excerpt"
+  }
+}
+```
+
+### Find pages on the official website of Dominican House of Studies
+
+`social.usnonprofit_dhs_pages.search` · `GET /pages` · passed 3/3 live tests, ~1372 ms
+
+Find information pages (services, departments, contacts, how-to guides) on the official website of Dominican House of Studies.
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `search` | no | string |  |
+| `per_page` | yes | integer | `5` |
+| `page` | no | integer |  |
+| `_fields` | yes | string | `"id,date,link,title,excerpt"` |
+
+Example:
+
+```json
+{
+  "action": "social.usnonprofit_dhs_pages.search",
+  "inputs": {
+    "per_page": 5,
+    "_fields": "id,date,link,title,excerpt"
+  }
+}
+```
+
+### Search everything on the official website of Dominican House of Studies
+
+`social.usnonprofit_dhs_search.search` · `GET /search` · passed 3/3 live tests, ~1517 ms
+
+Search all news and pages on the official website of Dominican House of Studies and get matching titles with links.
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `search` | yes | string | `"priesthood"` |
+| `per_page` | yes | integer | `5` |
+
+Example:
+
+```json
+{
+  "action": "social.usnonprofit_dhs_search.search",
+  "inputs": {
+    "search": "priesthood",
+    "per_page": 5
+  }
+}
+```
+
+## Site map
+
+Crawled 0 page(s) on https://dhs.edu.
+
