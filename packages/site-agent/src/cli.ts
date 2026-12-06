@@ -175,7 +175,7 @@ async function main() {
   if (cmd === "wp-discover") {
     // Find official US government and university websites with an open WordPress search interface.
     const { discoverWordpress } = await import("./wordpress.js");
-    const r = await discoverWordpress({ slice: Number(flag("slice", "3000")), offset: Number(flag("offset", "0")), concurrency: Number(flag("concurrency", "100")), ...(Number(flag("max-minutes", "0")) > 0 ? { stopAt: deadline } : {}) });
+    const r = await discoverWordpress({ slice: Number(flag("slice", "3000")), offset: Number(flag("offset", "0")), concurrency: Number(flag("concurrency", "100")), ...(flag("kinds", "") ? { kinds: String(flag("kinds", "")).split(",") } : {}), ...(Number(flag("max-minutes", "0")) > 0 ? { stopAt: deadline } : {}) });
     console.log(`checked ${r.checked} institutions, added ${r.added} new sites (${r.total} on the list)`);
     return;
   }

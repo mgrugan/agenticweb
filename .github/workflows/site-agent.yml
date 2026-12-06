@@ -43,13 +43,19 @@ jobs:
         run: pnpm agent crawl --max-sites 800 --concurrency 32 --max-minutes 20
 
       - name: Open-data portals (OpenDataSoft, CKAN) whose robots.txt allows their API
-        run: pnpm agent portals --not arcgis --concurrency 16 --max-minutes 25
+        run: pnpm agent portals --not arcgis,wordpress --concurrency 16 --max-minutes 25
 
       - name: Find more US cities, counties, states and agencies publishing on ArcGIS (a new slice of searches each day)
         run: pnpm agent arcgis-discover --queries 40 --pages 5 --max-minutes 10
 
       - name: Test the newly found US organisations (named institutions only, at least two working actions)
         run: pnpm agent portals --platform arcgis --new --concurrency 100 --max-minutes 40
+
+      - name: Check a new slice of listed US institutions for an open site-search interface (robots.txt respected, site title must match the listed name)
+        run: pnpm agent wp-discover --slice 4000 --concurrency 80 --max-minutes 20
+
+      - name: Test the newly found institution websites
+        run: pnpm agent portals --platform wordpress --new --concurrency 80 --max-minutes 30
 
       - name: MCP registry servers (screened for malware, prompt injection and secret-stealing; read-only tools only)
         run: pnpm agent mcp --concurrency 24 --max-minutes 30
