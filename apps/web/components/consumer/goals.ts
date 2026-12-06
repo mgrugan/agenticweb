@@ -10,7 +10,7 @@ import { consumerApi } from "./lib";
  * agent connected over MCP or REST would call, so the trace shown under each brief is the real thing.
  */
 
-export type GoalKind = "trip" | "weather" | "tube" | "tv" | "news" | "grid" | "define" | "convert" | "postcode";
+export type GoalKind = "trip" | "weather" | "tube" | "tv" | "news" | "grid" | "define" | "convert" | "postcode" | "stock" | "fxbest" | "market" | "odds";
 export type Goal = {
   kind: GoalKind;
   place?: string;
@@ -21,6 +21,8 @@ export type Goal = {
   from?: string;
   to?: string;
   query?: string;
+  symbol?: string;
+  date?: string;
 };
 
 export type Step = {
@@ -48,6 +50,14 @@ export const A = {
   define: "text.free_dictionary_definition.get",
   postcode: "places.zippopotam_postcode.get",
   grid: "data.carbon_intensity_forecast.get",
+  stockFind: "finance.robinhood_market_dat_stocks.search",
+  stockFacts: "finance.robinhood_market_dat_stocks.get",
+  stockEarnings: "finance.robinhood_market_dat_earnings.list",
+  marketHours: "finance.robinhood_market_dat_calendar.get",
+  wise: "finance.wise_exchange_rates_fx.get",
+  openEr: "finance.open_er_api_fx.get",
+  polymarket: "finance.polymarket_predictio_search.search",
+  manifold: "finance.manifold_markets_search.search",
 } as const;
 
 const SITE: Record<string, string> = {
@@ -61,6 +71,14 @@ const SITE: Record<string, string> = {
   [A.define]: "Free Dictionary",
   [A.postcode]: "Zippopotam",
   [A.grid]: "Carbon Intensity (NESO)",
+  [A.stockFind]: "Robinhood market data",
+  [A.stockFacts]: "Robinhood market data",
+  [A.stockEarnings]: "Robinhood market data",
+  [A.marketHours]: "Robinhood market data",
+  [A.wise]: "Wise",
+  [A.openEr]: "ExchangeRate-API (open)",
+  [A.polymarket]: "Polymarket",
+  [A.manifold]: "Manifold Markets",
 };
 
 /** Example goals shown to people: each one is a real multi-step run. */
@@ -71,6 +89,10 @@ export const EXAMPLE_GOALS: { label: string; send: string }[] = [
   { label: "What's big in tech today?", send: "What's big in tech today?" },
   { label: "What's on TV tonight?", send: "What's on TV tonight?" },
   { label: "Convert 250 USD to JPY", send: "Convert 250 USD to JPY" },
+  { label: "Brief me on Apple stock", send: "Brief me on Apple stock" },
+  { label: "Best rate for 1000 USD to EUR", send: "Compare rates for 1000 USD to EUR" },
+  { label: "Is the stock market open tomorrow?", send: "Is the stock market open tomorrow?" },
+  { label: "Odds of a Fed rate cut", send: "What are the odds of a Fed rate cut?" },
 ];
 
 /* ---------- understanding a sentence (free, no model) ---------- */
@@ -81,7 +103,25 @@ export function parseGoal(input: string): Goal | null {
   const t = input.trim();
   const l = t.toLowerCase();
   let m: RegExpMatchArray | null;
-  if ((m = t.match(/(\d+(?:[.,]\d+)?)\s*([A-Za-z]{3})\s+(?:to|in|into)\s+([A-Za-z]{3})\b/)))
+  const pair = t.match(/(\d+(?:[.,]\d+)?)\s*([A-Za-z]{3})\s+(?:to|in|into)\s+([A-Za-z]{3})\b/);
+  if (pair && /\b(best|compare|comparison|cheapest|better|who has)\b/.test(l))
+    return { kind: "fxbest", amount: Number(pair[1]!.replace(",", ".")), from: pair[2]!.toUpperCase(), to: pair[3]!.toUpperCase() };
+  if (/\b(stock market|stock exchange|markets?|nyse|nasdaq|wall street)\b.*\b(open|closed?|hours|holiday|trading)\b|^market hours\b/.test(l)) {
+    const day = t.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+    return { kind: "market", date: day ? day[1]! : iso(addDays(new Date(), /\btomorrow\b/.test(l) ? 1 : 0)) };
+  }
+  if ((m = t.match(/^(?:what(?:'s| is| are) the )?(?:odds|chances?|probability|likelihood)\s+(?:of|that|on|for)?\s*(.{3,80})$/i)) || (m = t.match(/^how likely (?:is|are) (?:it that )?(.{3,80})$/i)))
+    return { kind: "odds", query: clean(m[1]!).replace(/^(an?|the)\s+/i, "") };
+  if (/\b(stocks?|shares?|ticker|earnings|market cap)\b/.test(l)) {
+    const tick = t.match(/\b([A-Z]{1,5})\b(?!\s*(?:to|in)\s+[A-Z]{3}\b)/g)?.find((w) => !STOP_TICKERS.has(w));
+    const name = clean(t)
+      .replace(/\b(brief me on|brief on|tell me about|how is|how are|how's|what about|is|are|the|doing|stocks?|shares?|ticker|earnings|market cap|price|of|for|on|a|an|my|me|give|quick|brief|when|next|report)\b/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (tick) return { kind: "stock", symbol: tick };
+    if (name.length >= 2) return { kind: "stock", query: name };
+  }
+  if ((m = pair))
     return { kind: "convert", amount: Number(m[1]!.replace(",", ".")), from: m[2]!.toUpperCase(), to: m[3]!.toUpperCase() };
   if (/\b(tube|underground|tfl|elizabeth line|overground)\b/.test(l)) return { kind: "tube" };
   if (/\b(dishwasher|washing machine|tumble dryer|charge my (car|ev)|electricity|carbon|grid|greenest|cleanest)\b/.test(l)) {
@@ -101,6 +141,9 @@ export function parseGoal(input: string): Goal | null {
   if ((m = t.match(/^(?:postcode|zip(?: code)?)\s+([A-Za-z0-9 -]{3,10})$/i))) return { kind: "postcode", postcode: m[1]!.trim(), country: "us" };
   return null;
 }
+
+/** Capitalised words that are not tickers. */
+const STOP_TICKERS = new Set(["I", "A", "US", "USA", "UK", "EU", "CEO", "IPO", "ETF", "GDP", "FED", "SEC", "NYSE", "AI", "PE", "EPS", "USD", "EUR", "GBP", "JPY"]);
 
 /** The visitor's country from their browser language (en-GB → GB), for TV listings and home currency. */
 export function regionOf(): string {
@@ -162,6 +205,10 @@ export function titleFor(g: Goal): string {
     case "define": return `Meaning of "${g.word}"`;
     case "convert": return `${g.amount} ${g.from} in ${g.to}`;
     case "postcode": return `Postcode ${g.postcode}`;
+    case "stock": return `Stock brief: ${g.symbol ?? g.query}`;
+    case "fxbest": return `Best rate: ${g.amount} ${g.from} to ${g.to}`;
+    case "market": return `US stock market on ${fmtDay(g.date ?? iso(new Date()))}`;
+    case "odds": return `Market odds: ${g.query}`;
   }
 }
 
@@ -299,6 +346,90 @@ const RECIPES: Record<GoalKind, (g: Goal, r: Runner, b: BriefLine[]) => Promise<
     b.push({ label: "Rate", text: `1 ${g.from} = ${fmtNum(rate)} ${g.to}, European Central Bank${out?.date ? `, ${fmtDay(out.date)}` : ""}.` });
   },
 
+  /* A company brief from several tested actions on one site, each feeding the next. */
+  async stock(g, r, b) {
+    let symbol = g.symbol;
+    if (!symbol) {
+      const found = await step<{ results?: RhInstrument[] }>(r, `Find "${g.query}" among US-listed stocks`, A.stockFind, { query: g.query });
+      const hit = found?.results?.find((x) => x.state === "active" && x.type === "stock") ?? found?.results?.[0];
+      if (!hit) return void (found && b.push({ label: "Company", text: `I couldn't find a US-listed stock matching "${g.query}".` }));
+      symbol = hit.symbol;
+    }
+    const f = await step<RhFundamentals>(r, `Get ${symbol} fundamentals`, A.stockFacts, { symbol });
+    if (!f) return;
+    const n = (v?: string | null) => (v === null || v === undefined || v === "" ? null : Number(v));
+    b.push({ label: "Company", text: `${symbol}${f.sector ? ` · ${f.sector}` : ""}${f.headquarters_city ? ` · ${f.headquarters_city}${f.headquarters_state ? `, ${f.headquarters_state}` : ""}` : ""}${f.ceo ? ` · CEO ${f.ceo}` : ""}`, href: `https://robinhood.com/us/en/stocks/${symbol}/` });
+    const cap = n(f.market_cap);
+    if (cap) b.push({ label: "Size", text: `Market value ${fmtMoney(cap)}${n(f.pe_ratio) ? ` · P/E ${n(f.pe_ratio)!.toFixed(1)}` : ""}${n(f.dividend_yield) ? ` · dividend yield ${n(f.dividend_yield)!.toFixed(2)}%` : ""}` });
+    if (n(f.open) && n(f.high) && n(f.low)) b.push({ label: `Last session${f.market_date ? ` (${fmtDay(f.market_date)})` : ""}`, text: `Opened $${n(f.open)!.toFixed(2)}, range $${n(f.low)!.toFixed(2)}–$${n(f.high)!.toFixed(2)}${n(f.volume) ? `, ${fmtMoney(n(f.volume)!).replace("$", "")} shares traded` : ""}.` });
+    if (n(f.high_52_weeks) && n(f.low_52_weeks)) b.push({ label: "52 weeks", text: `Low $${n(f.low_52_weeks)!.toFixed(2)}${f.low_52_weeks_date ? ` (${fmtDay(f.low_52_weeks_date)})` : ""} · high $${n(f.high_52_weeks)!.toFixed(2)}${f.high_52_weeks_date ? ` (${fmtDay(f.high_52_weeks_date)})` : ""}` });
+    const e = await step<{ results?: RhEarnings[] }>(r, `Get ${symbol} earnings history`, A.stockEarnings, { symbol });
+    const reports = (e?.results ?? []).filter((x) => x.report?.date).sort((x, y) => x.report!.date.localeCompare(y.report!.date));
+    const today = iso(new Date());
+    const next = reports.find((x) => x.report!.date >= today);
+    const last = [...reports].reverse().find((x) => x.report!.date < today && x.eps?.actual);
+    if (last) {
+      const act = Number(last.eps!.actual);
+      const est = last.eps!.estimate ? Number(last.eps!.estimate) : null;
+      b.push({ label: "Last earnings", text: `${fmtDay(last.report!.date)}: earned $${act.toFixed(2)} a share${est !== null ? `, ${act >= est ? "beating" : "missing"} the $${est.toFixed(2)} estimate` : ""}.` });
+    }
+    if (next) b.push({ label: "Next earnings", text: `${fmtDay(next.report!.date)}${next.report!.timing === "pm" ? ", after the close" : next.report!.timing === "am" ? ", before the open" : ""}${next.report!.verified ? "" : " (not yet confirmed)"}.` });
+    const hours = await step<RhHours>(r, "Check whether the market is open today", A.marketHours, { exchange: "XNYS", date: today });
+    if (hours) b.push({ label: "Market today", text: hoursText(hours) });
+    b.push({ label: "Note", text: "Figures are from the last completed trading session, not a live quote. This is information, not investment advice." });
+  },
+
+  /* The same question asked of several independent sources, then ranked: the pattern behind any "find the best" goal. */
+  async fxbest(g, r, b) {
+    const amount = g.amount ?? 1000;
+    const quotes: { source: string; rate: number; note: string }[] = [];
+    const wise = await step<{ value?: number }>(r, `Ask Wise for ${g.from} → ${g.to}`, A.wise, { source: g.from, target: g.to });
+    if (wise?.value) quotes.push({ source: "Wise", rate: wise.value, note: "live mid-market rate" });
+    const ecb = await step<{ rates?: Record<string, number>; date?: string }>(r, `Ask the European Central Bank reference rate`, A.rates, { from: g.from, to: g.to });
+    if (ecb?.rates?.[g.to!]) quotes.push({ source: "European Central Bank", rate: ecb.rates[g.to!]!, note: `daily reference rate${ecb.date ? `, ${fmtDay(ecb.date)}` : ""}` });
+    const er = await step<{ rates?: Record<string, number> }>(r, `Ask ExchangeRate-API`, A.openEr, { base: g.from });
+    if (er?.rates?.[g.to!]) quotes.push({ source: "ExchangeRate-API", rate: er.rates[g.to!]!, note: "daily blended rate" });
+    if (!quotes.length) return;
+    quotes.sort((x, y) => y.rate - x.rate);
+    quotes.forEach((q, i) => b.push({ label: `${i + 1}. ${q.source}`, text: `${fmtNum(amount)} ${g.from} = ${fmtNum(amount * q.rate)} ${g.to} (1 ${g.from} = ${fmtNum(q.rate)} ${g.to}, ${q.note})` }));
+    if (quotes.length > 1) {
+      const spread = ((quotes[0]!.rate - quotes.at(-1)!.rate) / quotes.at(-1)!.rate) * 100;
+      b.push({ label: "Spread", text: `${spread.toFixed(2)}% between the highest and lowest of ${quotes.length} sources (${fmtNum(amount * (quotes[0]!.rate - quotes.at(-1)!.rate))} ${g.to} on this amount).` });
+    }
+    b.push({ label: "Note", text: "These are reference rates before any provider's fee or markup; what you receive depends on who you send with." });
+  },
+
+  async market(g, r, b) {
+    const date = g.date ?? iso(new Date());
+    const nyse = await step<RhHours>(r, `Check the New York Stock Exchange on ${fmtDay(date)}`, A.marketHours, { exchange: "XNYS", date });
+    if (nyse) b.push({ label: "NYSE", text: hoursText(nyse) });
+    const nasdaq = await step<RhHours>(r, `Check Nasdaq on ${fmtDay(date)}`, A.marketHours, { exchange: "XNAS", date });
+    if (nasdaq) b.push({ label: "Nasdaq", text: hoursText(nasdaq) });
+    const h = nyse ?? nasdaq;
+    if (h?.is_open && h.extended_opens_at && h.extended_closes_at) b.push({ label: "Extended hours", text: `${fmtEt(h.extended_opens_at)}–${fmtEt(h.extended_closes_at)} Eastern.` });
+  },
+
+  /* Two independent prediction markets asked the same question, most-traded first. */
+  async odds(g, r, b) {
+    const q = g.query ?? "";
+    const poly = await step<{ events?: PolyEvent[] }>(r, `Search Polymarket for "${q}"`, A.polymarket, { q });
+    const events = (poly?.events ?? []).filter((e) => e.active && !e.closed).sort((x, y) => (y.volume ?? 0) - (x.volume ?? 0)).slice(0, 2);
+    for (const e of events) {
+      const lines = (e.markets ?? [])
+        .map((m) => ({ name: m.groupItemTitle || m.question || "", yes: yesPrice(m.outcomePrices) }))
+        .filter((m) => m.yes !== null)
+        .sort((x, y) => y.yes! - x.yes!)
+        .slice(0, 4)
+        .map((m) => `${m.name.slice(0, 60)}: ${Math.round(m.yes! * 100)}%`);
+      if (lines.length) b.push({ label: "Polymarket", text: `${e.title}${e.volume ? ` ($${fmtMoney(e.volume).replace("$", "")} traded)` : ""}. ${lines.join(" · ")}`, href: e.slug ? `https://polymarket.com/event/${e.slug}` : undefined });
+    }
+    const mani = await step<ManifoldMarket[]>(r, `Search Manifold for "${q}"`, A.manifold, { term: q, limit: 5 });
+    for (const m of (mani ?? []).filter((x) => !x.isResolved && typeof x.probability === "number").sort((x, y) => (y.volume ?? 0) - (x.volume ?? 0)).slice(0, 2))
+      b.push({ label: "Manifold", text: `${m.question}: ${Math.round(m.probability! * 100)}% (play money, ${m.uniqueBettorCount ?? 0} traders)`, href: m.url });
+    if (b.length) b.push({ label: "Note", text: "Prices are what traders are paying right now, read as a probability. They move, and they can be wrong." });
+    else if (poly || mani) b.push({ label: "Markets", text: `No open market found for "${q}".` });
+  },
+
   async postcode(g, r, b) {
     const out = await step<{ places?: Array<Record<string, string>>; country?: string }>(r, `Look up ${g.postcode}`, A.postcode, { country: g.country ?? "us", postcode: g.postcode });
     const p = out?.places?.[0];
@@ -324,12 +455,36 @@ type TflLine = { name: string; lineStatuses?: { statusSeverity: number; statusSe
 type TvEpisode = { airtime?: string; show?: { name: string; url?: string; genres?: string[]; rating?: { average?: number | null }; network?: { name?: string } | null } };
 type HnHit = { title: string; url?: string; points?: number; num_comments?: number; objectID: string };
 type GridSlot = { from: string; to: string; intensity: { forecast: number; index: string } };
+type RhInstrument = { symbol: string; simple_name?: string; name?: string; state?: string; type?: string };
+type RhFundamentals = {
+  open?: string; high?: string; low?: string; volume?: string; market_date?: string; high_52_weeks?: string; high_52_weeks_date?: string; low_52_weeks?: string; low_52_weeks_date?: string;
+  dividend_yield?: string | null; market_cap?: string; pe_ratio?: string | null; ceo?: string; headquarters_city?: string; headquarters_state?: string; sector?: string;
+};
+type RhEarnings = { eps?: { estimate?: string | null; actual?: string | null }; report?: { date: string; timing?: string; verified?: boolean } };
+type RhHours = { date: string; is_open: boolean; opens_at?: string | null; closes_at?: string | null; extended_opens_at?: string | null; extended_closes_at?: string | null };
+type PolyEvent = { title: string; slug?: string; active?: boolean; closed?: boolean; volume?: number; markets?: { question?: string; groupItemTitle?: string; outcomePrices?: string }[] };
+type ManifoldMarket = { question: string; url?: string; probability?: number; volume?: number; isResolved?: boolean; uniqueBettorCount?: number };
 type DictEntry = { phonetic?: string; meanings?: { partOfSpeech?: string; definitions?: { definition: string; example?: string }[] }[] };
 
 const round = (n: number) => Math.round(n * 100) / 100;
 const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const fmtNum = (n: number) => (n >= 100 ? Math.round(n).toLocaleString("en-GB") : n.toLocaleString("en-GB", { maximumFractionDigits: n < 1 ? 4 : 2 }));
 const fmtDay = (d: string) => new Date(`${d.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const fmtEt = (d: string) => new Date(d).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
+const fmtMoney = (n: number) => (n >= 1e12 ? `$${(n / 1e12).toFixed(2)} trillion` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)} billion` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)} million` : `$${Math.round(n).toLocaleString("en-US")}`);
+const hoursText = (h: RhHours) =>
+  h.is_open && h.opens_at && h.closes_at
+    ? `Open ${fmtEt(h.opens_at)}–${fmtEt(h.closes_at)} Eastern on ${fmtDay(h.date)}${fmtEt(h.closes_at) !== "4:00 PM" ? " (early close)" : ""}.`
+    : `Closed on ${fmtDay(h.date)}.`;
+/** Polymarket sends outcome prices as a JSON string like '["0.62","0.38"]'; the first is "yes". */
+function yesPrice(raw?: string): number | null {
+  try {
+    const v = Number((JSON.parse(raw ?? "") as string[])[0]);
+    return Number.isFinite(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
 const fmtTime = (d: string) => new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
 const fmtWindow = (a: string, b: string) => {
   const day = new Date(a).toLocaleDateString("en-GB", { weekday: "short", timeZone: "Europe/London" });

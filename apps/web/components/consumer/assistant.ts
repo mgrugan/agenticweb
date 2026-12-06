@@ -127,6 +127,10 @@ const GOAL_INTRO: Record<Goal["kind"], string> = {
   define: "Looking it up.",
   convert: "Getting today's European Central Bank rate.",
   postcode: "Looking up that postcode.",
+  stock: "On it. I'll find the company, then pull its fundamentals, earnings dates and today's market hours.",
+  fxbest: "Asking three independent rate sources the same question, then ranking them.",
+  market: "Checking the exchange calendars for that day.",
+  odds: "Searching two prediction markets and putting the most-traded questions first.",
 };
 
 async function find(query: string, ctx: Ctx, run = false): Promise<Message> {

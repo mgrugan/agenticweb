@@ -122,7 +122,11 @@ Read the visitor's latest message and return one JSON object:
   "tech news today",
   "tv tonight in <us, uk, canada, australia, ireland, germany or france>" (or "tv tonight" if no country),
   "define <one English word>",
-  "convert <amount> <3-letter currency> to <3-letter currency>".
+  "convert <amount> <3-letter currency> to <3-letter currency>",
+  "compare rates <amount> <3-letter currency> to <3-letter currency>" (who gives the best exchange rate, comparing sources),
+  "stock <US ticker in capitals, or the company name>" (a company's shares, fundamentals, earnings dates),
+  "market hours <today, tomorrow, or a date as YYYY-MM-DD>" (whether US stock exchanges are open),
+  "odds of <the event in 2 to 5 words>" (what prediction markets say about an event, e.g. a Fed rate cut).
 - "find": they want to get something done or look something up on a website. Put a short search phrase in "query" (3 to 8 words, the task only, no personal details).
 - "answer": they ask about Tesseract itself (what it is, safety, cost, which sites, API, how testing works). Put a short, factual reply in "reply" using only the facts above. If the facts above don't cover it, say you don't know and suggest the docs.
 - "greet": a greeting or thanks. Reply briefly and invite them to say what they want done.
