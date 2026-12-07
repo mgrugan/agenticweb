@@ -81,10 +81,18 @@ export function loadPacked(dir: string): { sites: Map<string, { kind: string; si
     const tpl = join(dir, PACKED_DIR, `${kind}.openapi.json`);
     if (!existsSync(list) || !existsSync(tpl)) continue;
     templates.set(kind, JSON.parse(readFileSync(tpl, "utf8")));
+    // Lines stay as text and are parsed when read: with a very large library that keeps memory low.
     for (const line of readFileSync(list, "utf8").split("\n")) {
       if (!line) continue;
-      const site = JSON.parse(line) as PackedSite;
-      sites.set(site.s, { kind, site });
+      const slug = /^\{"s":"([^"\\]+)"/.exec(line)?.[1] ?? (JSON.parse(line) as PackedSite).s;
+      // A copy of the line, so the whole file's text is not kept alive by its slices.
+      const raw = Buffer.from(line, "utf8");
+      sites.set(slug, {
+        kind,
+        get site() {
+          return JSON.parse(raw.toString("utf8")) as PackedSite;
+        },
+      });
     }
   }
   const out = { sites, templates };

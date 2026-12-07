@@ -28,7 +28,10 @@ export function listSkills(dir = skillsDir()): SkillFile[] {
   const out: SkillFile[] = [];
   for (const { slug } of index.skills) {
     const p = join(dir, slug, "skill.json");
-    if (existsSync(p)) out.push(JSON.parse(readFileSync(p, "utf8")) as SkillFile);
+    if (!existsSync(p)) continue;
+    // Only the fields the sync needs: a skill file also holds every action, which adds up over thousands of sites.
+    const f = JSON.parse(readFileSync(p, "utf8")) as SkillFile;
+    out.push({ slug: f.slug, name: f.name, category: f.category, apiBase: f.apiBase, robots: f.robots, generatedAt: f.generatedAt, actions: [] });
   }
   // Sites that share one interface are stored one line each.
   for (const { kind, site } of loadPacked(dir).sites.values())
@@ -40,7 +43,7 @@ export async function syncSkills(db: Database, orgId: string, dir = skillsDir())
   const skills = listSkills(dir);
   // The library can hold tens of thousands of sites: write them in batches, and only touch rows that
   // actually changed, so a deploy with nothing new writes nothing.
-  const rows = skills.map((s) => ({
+  const row = (s: SkillFile) => ({
     orgId,
     slug: s.slug,
     name: s.name.slice(0, 120),
@@ -53,11 +56,11 @@ export async function syncSkills(db: Database, orgId: string, dir = skillsDir())
     allowedDomains: [new URL(s.apiBase).hostname],
     sandbox: false,
     provenance: "live",
-  }));
-  for (let i = 0; i < rows.length; i += 500) {
+  });
+  for (let i = 0; i < skills.length; i += 250) {
     await db
       .insert(services)
-      .values(rows.slice(i, i + 500))
+      .values(skills.slice(i, i + 250).map(row))
       .onConflictDoUpdate({
         target: [services.orgId, services.slug],
         set: {
