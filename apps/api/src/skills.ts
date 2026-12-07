@@ -9,7 +9,7 @@ import type { AppContext } from "./context.js";
  * real sites are never hit in a burst, and at most BATCH sites are queued per pass (every 15 minutes), so a very
  * large library never floods the small Redis the queue lives in.
  */
-const BATCH = Number(process.env.SKILLS_QUEUE_BATCH ?? 300);
+const BATCH = Number(process.env.SKILLS_QUEUE_BATCH ?? 600);
 const EVERY_MS = 15 * 60_000;
 
 /** Redis memory in use as a share of its limit (0 when it has no limit). */
