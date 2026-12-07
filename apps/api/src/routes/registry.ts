@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { categories, createService, findService, getActionDetail, listServices, searchActions, setServiceAuthorization } from "@iae/database";
+import { categories, createService, findService, getActionDetail, listServices, registryCounts, searchActions, setServiceAuthorization } from "@iae/database";
 import { ActionSearchRequestZ, ActionStatus, TargetType } from "@iae/shared-types";
 import type { AppContext } from "../context.js";
 import { ownerScope, requireScope } from "../context.js";
@@ -15,6 +15,11 @@ export async function registryRoutes(app: FastifyInstance, ctx: AppContext) {
   r.get("/v1/services", { schema: { tags: ["registry"], summary: "List indexed services" } }, async (req) => {
     const a = requireScope(req, "actions:read");
     return { items: await listServices(db, a.orgId) };
+  });
+
+  r.get("/v1/registry/counts", { schema: { tags: ["registry"], summary: "How many websites and actions are usable right now" } }, async (req) => {
+    const a = requireScope(req, "actions:read");
+    return registryCounts(db, a.orgId);
   });
 
   r.post(

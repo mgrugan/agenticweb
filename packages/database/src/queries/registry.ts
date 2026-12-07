@@ -95,12 +95,24 @@ export function toActionDTO(a: typeof actions.$inferSelect, svc: { slug: string 
   };
 }
 
-export async function listServices(db: Database, orgId: string): Promise<ServiceDTO[]> {
+/** How many real websites have at least one usable action, and how many usable actions there are in all. */
+export async function registryCounts(db: Database, orgId: string): Promise<{ sites: number; actions: number }> {
+  const [row] = await db
+    .select({ sites: sql<number>`count(distinct ${actions.serviceId})`, actions: sql<number>`count(*)` })
+    .from(actions)
+    .innerJoin(services, eq(services.id, actions.serviceId))
+    .where(and(eq(actions.orgId, orgId), eq(actions.status, "active"), sql`${services.slug} not like 'demo-%'`));
+  return { sites: Number(row?.sites ?? 0), actions: Number(row?.actions ?? 0) };
+}
+
+/** Services in slug order. The library can hold a very large number of sites, so one call returns at most `limit`. */
+export async function listServices(db: Database, orgId: string, limit = 5_000): Promise<ServiceDTO[]> {
   const rows = await db
     .select({ s: services, actionCount: sql<number>`(select count(*) from actions a where a.service_id = ${services.id})` })
     .from(services)
     .where(eq(services.orgId, orgId))
-    .orderBy(asc(services.slug));
+    .orderBy(asc(services.slug))
+    .limit(limit);
   return rows.map(({ s, actionCount }) => ({
     id: s.id,
     slug: s.slug,

@@ -124,14 +124,17 @@ async function json<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-async function allActiveActions(): Promise<ActionDTO[]> {
+/** The actions listed on the site (the first 30,000), and whether there are more than that. */
+async function allActiveActions(): Promise<{ items: ActionDTO[]; complete: boolean }> {
   const out: ActionDTO[] = [];
+  let total = 0;
   for (let offset = 0; offset < 30_000; offset += 200) {
     const page = await json<{ items: ActionDTO[]; total: number }>(`/v1/actions?status=active&limit=200&offset=${offset}`);
     out.push(...page.items);
+    total = page.total;
     if (page.items.length < 200 || out.length >= page.total) break;
   }
-  return out;
+  return { items: out, complete: out.length >= total };
 }
 
 const titleCase = (slug: string) =>
@@ -154,7 +157,7 @@ export async function publicStats(): Promise<PublicStats> {
 
 async function buildStats(): Promise<PublicStats> {
 
-  const [actions, executions] = await Promise.all([
+  const [{ items: actions, complete }, executions] = await Promise.all([
     allActiveActions(),
     json<{ items: ExecutionDTO[] }>("/v1/executions?status=VERIFIED_SUCCESS&limit=200").then((r) => r.items, () => [] as ExecutionDTO[]),
   ]);
@@ -205,12 +208,15 @@ async function buildStats(): Promise<PublicStats> {
   const cheapest = frontier[frontier.length - 1]!;
   const priciest = frontier[0]!;
   const safeEngine = Math.max(engineCost, 1e-6);
+  // When the library is larger than what is listed here, the headline numbers come from a count of everything.
+  const listed = { sites: sites.length, actions: sites.reduce((s, x) => s + x.actions.length, 0) };
+  const counts = complete ? listed : await json<{ sites: number; actions: number }>("/v1/registry/counts").catch(() => listed);
   const value: PublicStats = {
     generatedAt: new Date().toISOString(),
     sites,
     siteNames,
-    siteCount: sites.length,
-    actionCount: sites.reduce((s, x) => s + x.actions.length, 0),
+    siteCount: Math.max(listed.sites, counts.sites),
+    actionCount: Math.max(listed.actions, counts.actions),
     categories: [...new Set(sites.map((s) => s.category))].sort(),
     executions: { measured: timed.length, avgCostUsd: engineCost, avgSeconds: engineSeconds, source: measured ? "measured" : "default" },
     frontier: {
