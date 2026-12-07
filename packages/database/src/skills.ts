@@ -105,11 +105,11 @@ export const SKILL_DISCOVERY_CONFIG = {
 
 /**
  * Publishing a site stores its tested actions, workflows and evidence, so a very large library needs disk.
- * Publishing pauses once the database passes SKILLS_MAX_DB_MB (default 800), well before a small disk fills
- * up; published sites keep working. Raise the limit after giving the database more disk.
+ * Publishing pauses once the database passes SKILLS_MAX_DB_MB (default 12,000, for a 15 GB disk), before the disk
+ * fills up; published sites keep working. Raise the limit after giving the database more disk.
  */
 export async function skillPublishingRoom(db: Database): Promise<{ ok: boolean; sizeMb: number; limitMb: number }> {
-  const limitMb = Number(process.env.SKILLS_MAX_DB_MB ?? 800);
+  const limitMb = Number(process.env.SKILLS_MAX_DB_MB ?? 12_000);
   const [row] = (await db.execute(sql`select pg_database_size(current_database())::bigint as bytes`)) as unknown as Array<{ bytes: string | number }>;
   const sizeMb = Math.round(Number(row?.bytes ?? 0) / 1_048_576);
   return { ok: !(limitMb > 0) || sizeMb < limitMb, sizeMb, limitMb };

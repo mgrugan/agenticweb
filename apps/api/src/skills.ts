@@ -8,7 +8,7 @@ import type { AppContext } from "./context.js";
  * real sites are never hit in a burst, and at most BATCH sites are queued per pass, so a very large library
  * never floods the queue; the pass repeats every few hours until everything has had its turn.
  */
-const BATCH = 2_000;
+const BATCH = Number(process.env.SKILLS_QUEUE_BATCH ?? 6_000);
 const EVERY_MS = 6 * 60 * 60_000;
 
 async function pass(ctx: AppContext, log: (msg: string, extra?: Record<string, unknown>) => void): Promise<number> {
