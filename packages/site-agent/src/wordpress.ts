@@ -207,6 +207,7 @@ export async function discoverWordpress(opts: { slice: number; offset?: number; 
   await mapLimit(todo, opts.concurrency, async (i) => {
     if (opts.stopAt && Date.now() > opts.stopAt) return;
     checked++;
+    if (checked % 1000 === 0) console.log(`  ${checked}/${todo.length} checked, ${added} found`);
     const seed = await probe(i).catch(() => null);
     if (seed && !known.has(seed.slug)) {
       known.add(seed.slug);
