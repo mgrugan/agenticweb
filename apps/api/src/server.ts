@@ -3,7 +3,7 @@ import { createDb, createRuntime, runMigrations, startJobWorkers } from "@iae/da
 import { buildTestServices } from "@iae/test-services";
 import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
-import { queueSkillDiscovery } from "./skills.js";
+import { queueSkillDiscovery, relieveQueue } from "./skills.js";
 
 const config = loadConfig();
 if (config.RUN_MIGRATIONS_ON_START) await runMigrations(config.DATABASE_URL);
@@ -19,6 +19,9 @@ if (config.EMBED_TEST_SERVICES) {
 
 const { db, close } = createDb(config.DATABASE_URL);
 const { app, ctx } = await buildApp({ db, config });
+
+// A nearly full Redis makes workers spin on errors; clear an oversized discovery queue before they start.
+await relieveQueue(ctx, (msg, extra) => app.log.warn(extra ?? {}, msg)).catch((e: unknown) => app.log.warn({ err: e }, "queue check failed"));
 
 // Optional: in-process worker for single-instance deployments (same code as apps/worker).
 let workers: { close: () => Promise<void> } | null = null;
