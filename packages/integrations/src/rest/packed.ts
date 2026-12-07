@@ -18,6 +18,7 @@ export interface PackedSite {
   /** when it was tested */ t: string;
   /** action key stem */ k: string;
   /** operationIds that passed the live test */ a: string[];
+  /** description version (the day it was written), when it differs from the template's */ v?: string;
 }
 
 export const PACKED_DIR = "_packed";
@@ -57,7 +58,8 @@ export function fromTemplate(template: unknown, e: PackedSite): unknown {
     if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x, k)]));
     return v;
   };
-  const doc = fill(template) as { paths?: Record<string, Record<string, { operationId?: string }>> };
+  const doc = fill(template) as { info?: { version?: string }; paths?: Record<string, Record<string, { operationId?: string }>> };
+  if (e.v && doc.info) doc.info.version = e.v;
   // Keep only the operations that passed this site's live test.
   for (const [path, methods] of Object.entries(doc.paths ?? {})) {
     for (const [m, op] of Object.entries(methods)) if (op && typeof op === "object" && op.operationId && !e.a.includes(op.operationId)) delete methods[m];

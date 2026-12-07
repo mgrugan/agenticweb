@@ -456,7 +456,9 @@ async function main() {
     const blocked = blockedSlugs();
     const sites = readPacked(outDir);
     const have = new Set([...sites.map((x) => x.s), ...readIndex(outDir).map((e) => e.slug)]);
-    const hosts = new Set(sites.map((x) => new URL(x.o).hostname.replace(/^www\./, "")));
+    const hosts = new Set([...sites.map((x) => x.o), ...readIndex(outDir).flatMap((e) => [e.apiBase, e.homepage].filter((u): u is string => !!u))].map((u) => new URL(u).hostname.replace(/^www\./, "")));
+    // Action keys are built from this stem, so two sites may not share one (the same organisation on two domains).
+    const stems = new Set(sites.map((x) => `${x.c}.${x.k}`));
     let added = 0;
     const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith(".jsonl") ? [join(d, e.name)] : []));
     for (const file of walk(String(flag("from")))) {
@@ -471,8 +473,9 @@ async function main() {
         // Only what a shard is meant to produce: a named organisation, an https origin, at least one tested action.
         if (typeof x.s !== "string" || !/^org-[a-z0-9-]{1,60}$/.test(x.s) || typeof x.n !== "string" || !x.n || typeof x.o !== "string" || !/^https:\/\/[a-z0-9.-]+$/.test(x.o) || !Array.isArray(x.a) || !x.a.length) continue;
         const host = new URL(x.o).hostname.replace(/^www\./, "");
-        if (have.has(x.s) || hosts.has(host) || blocked.has(x.s)) continue;
+        if (have.has(x.s) || hosts.has(host) || blocked.has(x.s) || typeof x.k !== "string" || stems.has(`${x.c}.${x.k}`)) continue;
         have.add(x.s);
+        stems.add(`${x.c}.${x.k}`);
         hosts.add(host);
         sites.push(x);
         added++;

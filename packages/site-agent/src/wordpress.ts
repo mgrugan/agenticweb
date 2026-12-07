@@ -51,6 +51,8 @@ interface Institution {
   /** Slug prefix: which official list the institution comes from. */
   prefix: string;
   place: string;
+  /** The same organisation's name in other languages (its site may not be in English). */
+  alt?: string[];
 }
 
 // Other lists, prepared once into seeds/us-institutions.tsv: school districts, museums, insured banks and credit unions
@@ -83,9 +85,9 @@ function worldOrganisations(): Institution[] {
   if (!existsSync(WORLD)) return [];
   const out: Institution[] = [];
   for (const line of gunzipSync(readFileSync(WORLD)).toString("utf8").split("\n")) {
-    const [category, domain, name, item] = line.split("\t");
+    const [category, domain, name, item, alt] = line.split("\t");
     if (!category || !domain || !name || !WORLD_CATEGORIES.has(category)) continue;
-    out.push({ domain, name: name.slice(0, 80), category, prefix: "org", place: item ? `Wikidata ${item}` : "" });
+    out.push({ domain, name: name.slice(0, 80), category, prefix: "org", place: item ? `Wikidata ${item}` : "", ...(alt ? { alt: alt.split("|").filter(Boolean) } : {}) });
   }
   return out;
 }
@@ -141,19 +143,29 @@ const keyword = (title: string) =>
     .sort((a, b) => b.length - a.length)[0]
     ?.toLowerCase() ?? "";
 
-const GENERIC = new Set("that this with from your home welcome official website site page news city town village county state school schools district public bank banking museum library hospital health medical center centre national american america united states association society foundation institute company corporation group trust credit union federal community radio television station high academy college university church services service department board first".split(" "));
-const words = (s: string) => new Set(s.toLowerCase().replace(/&[#a-z0-9]+;/gi, " ").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !GENERIC.has(w)));
+const GENERIC = new Set(
+  (
+    "that this with from your home welcome official website site page news city town village county state school schools district public bank banking museum library hospital health medical center centre national american america united states association society foundation institute company corporation group trust credit union federal community radio television station high academy college university church services service department board first " +
+    // Joining words, and the same generic words in other languages: sharing one of these says nothing about who runs a site.
+    "the and for not are was has our all new one its inc ltd llc gmbh sarl srl spa org com net www der die das und von van den des les los las del della dei per para por con sur aux une uno una och med het een voor " +
+    "universidad universidade universita universite universitat universiteit universitet hochschule museo museu musee stadt gemeinde verein ayuntamiento municipio comune mairie ville escuela colegio scuola ecole schule lycee instituto istituto institut fundacion fundacao fondation fondazione stiftung asociacion associacao associazione sociedad sociedade societe societa banco banque banca club international internacional nacional nazionale nationale official oficial officiel offizielle"
+  ).split(" "),
+);
+// Accents are folded, so a name and a title written with and without them still meet.
+const words = (s: string) => new Set(s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&[#a-z0-9]+;/gi, " ").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !GENERIC.has(w)));
 
 /** The site's own title must share a distinctive word with the listed name, or spell its initials: guards against a lapsed domain now run by someone else. */
-export async function titleMatches(origin: string, name: string, domain: string): Promise<boolean> {
+export async function titleMatches(origin: string, name: string, domain: string, alt: string[] = []): Promise<boolean> {
   const res = await politeGet(`${origin}/wp-json/?_fields=name,description`, { timeoutMs: 10_000, maxBytes: 600_000 }).catch(() => null);
   const b = res?.status === 200 ? (res.body as { name?: unknown; description?: unknown }) : null;
   if (!b || typeof b.name !== "string") return false;
   const title = words(`${b.name} ${typeof b.description === "string" ? b.description : ""}`);
-  const listed = words(name);
+  const listed = words([name, ...alt].join(" "));
   for (const w of listed) if (title.has(w)) return true;
-  const initials = name.split(/[^A-Za-z]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").toLowerCase();
   const compact = b.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const initialsOf = (n: string) => n.split(/[^A-Za-z]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").toLowerCase();
+  if (compact.length >= 3 && alt.some((n) => initialsOf(n) === compact)) return true;
+  const initials = initialsOf(name);
   const label = domain.split(".")[0]!.replace(/[^a-z0-9]/g, "");
   // Short names (call signs, tickers, abbreviations): the title itself is the abbreviation the name or the listed domain spells.
   const bare = compact.replace(/^www/, "").replace(/(org|com|net|us|edu)$/, "");
@@ -171,7 +183,7 @@ async function probe(i: Institution): Promise<WordpressSeed | null> {
     const word = keyword(first.title.rendered);
     if (!word) return null;
     // Government and university domains are vouched for by their registries; every other list gets the title check.
-    if (!["usgov", "usedu"].includes(i.prefix) && !(await titleMatches(origin, i.name, i.domain))) return null;
+    if (!["usgov", "usedu"].includes(i.prefix) && !(await titleMatches(origin, i.name, i.domain, i.alt))) return null;
     return { origin, slug: slugOf(i), name: i.name, category: i.category, place: i.place, word };
   }
   return null;

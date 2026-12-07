@@ -12,7 +12,7 @@ const stable = (v: unknown): string =>
   Array.isArray(v) ? `[${v.map(stable).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`).join(",")}}` : JSON.stringify(v);
 
 interface SkillJson { slug: string; name: string; description: string; category: string; homepage: string; apiBase: string; robots: string; generatedAt: string; source?: { kind?: string }; actions: Array<{ key: string; operationId: string }> }
-type OpenApi = { paths?: Record<string, Record<string, { operationId?: string; parameters?: Array<{ name: string; example?: unknown; schema?: { example?: unknown; default?: unknown } }> }>> };
+type OpenApi = { info?: { version?: string }; paths?: Record<string, Record<string, { operationId?: string; parameters?: Array<{ name: string; example?: unknown; schema?: { example?: unknown; default?: unknown } }> }>> };
 
 /** The one-line form of an institution-website skill, or null if it does not fit the shared shape. */
 function describe(skill: SkillJson, openapi: OpenApi): PackedSite | null {
@@ -26,7 +26,7 @@ function describe(skill: SkillJson, openapi: OpenApi): PackedSite | null {
   if (!stem || !mids.every((m) => m.startsWith(`${stem}_`))) return null;
   const search = openapi.paths?.["/search"]?.get?.parameters?.find((p) => p.name === "search");
   const word = String(search?.example ?? search?.schema?.example ?? search?.schema?.default ?? "");
-  return { s: skill.slug, n: skill.name, c: skill.category, o: skill.apiBase.slice(0, -WP.length), p: place, w: word, r: skill.robots, t: skill.generatedAt, k: stem, a: skill.actions.map((a) => a.operationId) };
+  return { s: skill.slug, n: skill.name, c: skill.category, o: skill.apiBase.slice(0, -WP.length), p: place, w: word, r: skill.robots, t: skill.generatedAt, k: stem, a: skill.actions.map((a) => a.operationId), ...(openapi.info?.version ? { v: openapi.info.version } : {}) };
 }
 
 export function readPacked(dir: string): PackedSite[] {
@@ -75,6 +75,8 @@ export function packLibrary(dir: string): { packed: number; kept: number; total:
     const f = load(e.slug);
     const d = f && describe(f.skill, f.openapi);
     if (!f || !d) continue;
+    // The version is only written down when it is not the template's own.
+    if (d.v === (template as OpenApi).info?.version) delete d.v;
     if (stable(fromTemplate(template, d)) !== stable(f.openapi)) {
       kept++;
       continue;
