@@ -1,0 +1,144 @@
+# Bulk run of the site agent over organisations worldwide and their official websites as recorded on Wikidata
+# (packages/site-agent/seeds/world-organisations.tsv.gz). The list is split between machines; each machine checks
+# its share (robots.txt respected, the site's own title must match the recorded name), live-tests what it finds and
+# hands the result to one final job, which screens everything against malware, phishing and fraud blocklists and
+# commits it to main.
+# Free: GitHub Actions minutes are unlimited for public repositories.
+# Starts when .github/bulk-run.json changes on main, or by hand from the Actions tab.
+name: Site agent (bulk)
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/bulk-run.json"]
+  workflow_dispatch:
+    inputs:
+      of:
+        description: "Number of shares the list is split into"
+        default: "60"
+      from:
+        description: "First share to check in this run"
+        default: "0"
+      to:
+        description: "Last share to check in this run"
+        default: "19"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-agent-bulk
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      of: ${{ steps.plan.outputs.of }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          IN_OF: ${{ inputs.of }}
+          IN_FROM: ${{ inputs.from }}
+          IN_TO: ${{ inputs.to }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = JSON.parse(fs.readFileSync(".github/bulk-run.json", "utf8"));
+            const pick = (v, d) => (Number.isInteger(Number(v)) && String(v) !== "" ? Number(v) : d);
+            const of = Math.min(Math.max(pick(process.env.IN_OF, file.of), 1), 400);
+            const from = Math.max(pick(process.env.IN_FROM, file.from), 0);
+            const to = Math.min(pick(process.env.IN_TO, file.to), of - 1, from + 199);
+            const shards = [];
+            for (let i = from; i <= to; i++) shards.push(i);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `shards=${JSON.stringify(shards)}\nof=${of}\n`);
+            console.log(`shares ${from} to ${to} of ${of}`);
+          '
+
+  check:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Remember what the library already has
+        run: cp skills/_packed/wordpress.jsonl "$RUNNER_TEMP/before.jsonl"
+
+      - name: Check this share of the list for an open site-search interface (robots.txt respected, site title must match the recorded name)
+        run: pnpm agent wp-discover --world --slice 0 --shard ${{ matrix.shard }}/${{ needs.plan.outputs.of }} --concurrency 120 --max-minutes 170
+
+      - name: Live-test the websites found
+        run: pnpm agent portals --platform wordpress --new --prefix org- --limit 100000 --concurrency 60 --max-minutes 140
+
+      - name: Store them one line each
+        run: |
+          pnpm agent pack
+          mkdir -p out
+          pnpm agent bulk-new --before "$RUNNER_TEMP/before.jsonl" --to out/shard-${{ matrix.shard }}.jsonl
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 7
+
+  merge:
+    needs: [plan, check]
+    if: always() && needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/bulk
+          pattern: shard-*
+
+      - name: Add the new sites, screen them against open malware, phishing and fraud blocklists, and commit
+        run: |
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            pnpm agent bulk-merge --from "$RUNNER_TEMP/bulk"
+            pnpm agent screen
+            git add skills packages/site-agent/seeds/blocked.txt
+            if git diff --cached --quiet; then
+              echo "No changes."
+              exit 0
+            fi
+            summary=$(node -e 'const fs=require("fs");const i=require("./skills/index.json");const p=fs.readFileSync("skills/_packed/wordpress.jsonl","utf8").split("\n").filter(Boolean).map(l=>JSON.parse(l).a.length);console.log(`${i.skills.length+p.length} sites, ${i.skills.reduce((n,s)=>n+s.actions,0)+p.reduce((a,b)=>a+b,0)} actions`)')
+            git -c user.name=mgrugan -c user.email=150832515+mgrugan@users.noreply.github.com \
+              commit -q -m "Site agent bulk run: ${summary}"
+            git push origin HEAD:main && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1

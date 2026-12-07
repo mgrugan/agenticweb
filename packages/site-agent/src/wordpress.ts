@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mapLimit, politeGet } from "./http.js";
@@ -72,9 +73,40 @@ const KINDS: Record<string, { prefix: string; category: string }> = {
   org: { prefix: "usorg", category: "business" },
   npo: { prefix: "usnonprofit", category: "social" },
 };
+// Organisations worldwide and their official websites as recorded on Wikidata (seeds/world-organisations.tsv.gz,
+// one row per organisation: category, domain, English name, Wikidata item). Only read for a bulk run (--world).
+const WORLD = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "world-organisations.tsv.gz");
+const WORLD_CATEGORIES = new Set(["business", "education", "government", "social", "places", "health", "finance", "media"]);
 const LISTED = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "us-institutions.tsv");
 
-async function institutions(kinds?: string[]): Promise<Institution[]> {
+function worldOrganisations(): Institution[] {
+  if (!existsSync(WORLD)) return [];
+  const out: Institution[] = [];
+  for (const line of gunzipSync(readFileSync(WORLD)).toString("utf8").split("\n")) {
+    const [category, domain, name, item] = line.split("\t");
+    if (!category || !domain || !name || !WORLD_CATEGORIES.has(category)) continue;
+    out.push({ domain, name: name.slice(0, 80), category, prefix: "org", place: item ? `Wikidata ${item}` : "" });
+  }
+  return out;
+}
+
+const slugOf = (i: Institution) =>
+  // Organisations worldwide keep their whole domain in the slug: example.com and example.org are different organisations.
+  `${i.prefix}-${(i.prefix === "org" ? i.domain : i.domain.replace(/\.(gov|edu|org|com|net|us)$/, "")).replace(/[^a-z0-9]+/g, "-")}`.slice(0, 60).replace(/-+$/, "");
+
+/** A stable number for a domain, used to split a long list between machines. */
+const hash = (s: string) => {
+  let h = 2166136261;
+  for (let k = 0; k < s.length; k++) h = Math.imul(h ^ s.charCodeAt(k), 16777619);
+  return h >>> 0;
+};
+
+async function institutions(kinds?: string[], world = false): Promise<Institution[]> {
+  if (world) {
+    const first = new Map<string, Institution>();
+    for (const i of worldOrganisations()) if (!first.has(i.domain)) first.set(i.domain, i);
+    return [...first.values()];
+  }
   const out: Institution[] = [];
   const gov = await politeGet(GOV_LIST, { timeoutMs: 30_000, maxBytes: 8_000_000, accept: "text/plain" });
   for (const line of gov.text.split(/\r?\n/).slice(1)) {
@@ -140,16 +172,20 @@ async function probe(i: Institution): Promise<WordpressSeed | null> {
     if (!word) return null;
     // Government and university domains are vouched for by their registries; every other list gets the title check.
     if (!["usgov", "usedu"].includes(i.prefix) && !(await titleMatches(origin, i.name, i.domain))) return null;
-    return { origin, slug: `${i.prefix}-${i.domain.replace(/\.(gov|edu|org|com|net|us)$/, "").replace(/[^a-z0-9]+/g, "-")}`.slice(0, 60).replace(/-+$/, ""), name: i.name, category: i.category, place: i.place, word };
+    return { origin, slug: slugOf(i), name: i.name, category: i.category, place: i.place, word };
   }
   return null;
 }
 
 /** Check a slice of the institution lists (a different slice each day; --slice 0 checks everything). */
-export async function discoverWordpress(opts: { slice: number; offset?: number; concurrency: number; stopAt?: number; kinds?: string[] }): Promise<{ checked: number; added: number; total: number }> {
+export async function discoverWordpress(opts: { slice: number; offset?: number; concurrency: number; stopAt?: number; kinds?: string[]; world?: boolean; shard?: { index: number; of: number }; known?: Iterable<string> }): Promise<{ checked: number; added: number; total: number }> {
   const seeds = readWordpressSeeds();
-  const known = new Set(seeds.map((s) => s.slug));
-  const all = await institutions(opts.kinds);
+  const known = new Set([...seeds.map((s) => s.slug), ...(opts.known ?? [])]);
+  let all = await institutions(opts.kinds, opts.world);
+  // A bulk run is split between machines by domain, and skips what the library already has.
+  if (opts.shard) all = all.filter((i) => hash(i.domain) % opts.shard!.of === opts.shard!.index);
+  if (opts.world) all = all.filter((i) => !known.has(slugOf(i)));
+  if (!all.length) return { checked: 0, added: 0, total: seeds.length };
   const n = opts.slice > 0 ? Math.min(opts.slice, all.length) : all.length;
   const start = opts.slice > 0 ? ((Math.floor(Date.now() / 86_400_000) + (opts.offset ?? 0)) * n) % all.length : 0;
   const todo = Array.from({ length: n }, (_, k) => all[(start + k) % all.length]!);

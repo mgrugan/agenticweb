@@ -38,9 +38,8 @@ export function listSkills(dir = skillsDir()): SkillFile[] {
 
 export async function syncSkills(db: Database, orgId: string, dir = skillsDir()): Promise<{ registered: number; retired: number }> {
   const skills = listSkills(dir);
-  // The library can hold tens of thousands of sites: write them in batches, then retire whatever this
-  // run did not touch (a "slug not in (...)" list that long would exceed the database's parameter limit).
-  const [{ now: started } = { now: new Date() }] = (await db.execute(sql`select now() as now`)) as unknown as Array<{ now: Date }>;
+  // The library can hold tens of thousands of sites: write them in batches, and only touch rows that
+  // actually changed, so a deploy with nothing new writes nothing.
   const rows = skills.map((s) => ({
     orgId,
     slug: s.slug,
@@ -74,13 +73,16 @@ export async function syncSkills(db: Database, orgId: string, dir = skillsDir())
           provenance: sql`excluded.provenance`,
           updatedAt: sql`now()`,
         },
+        setWhere: sql`(${services.name}, ${services.category}, ${services.baseUrl}, ${services.specUrl}, ${services.targetType}, ${services.authorized}, ${services.authorizationNote}, ${services.allowedDomains}::text, ${services.sandbox}, ${services.provenance}) is distinct from (excluded.name, excluded.category, excluded.base_url, excluded.spec_url, excluded.target_type, excluded.authorized, excluded.authorization_note, excluded.allowed_domains::text, excluded.sandbox, excluded.provenance)`,
       });
   }
-  // Skills removed from the library (e.g. pruned by newer quality rules) stop being offered.
+  // Skills removed from the library (e.g. pruned by newer quality rules) stop being offered. The current slugs go
+  // over as one JSON value: a "not in (...)" list this long would exceed the database's parameter limit.
+  const current = JSON.stringify(skills.map((s) => s.slug));
   const stale = await db
     .update(services)
     .set({ authorized: false, updatedAt: sql`now()` })
-    .where(and(eq(services.orgId, orgId), sql`${services.specUrl} like 'skill:%'`, eq(services.authorized, true), sql`${services.updatedAt} < ${started}`))
+    .where(and(eq(services.orgId, orgId), sql`${services.specUrl} like 'skill:%'`, eq(services.authorized, true), sql`${services.slug} not in (select jsonb_array_elements_text(${current}::jsonb))`))
     .returning({ id: services.id });
   for (const { id } of stale) await db.update(actions).set({ status: "disabled" }).where(and(eq(actions.serviceId, id), eq(actions.status, "active")));
   return { registered: skills.length, retired: stale.length };
@@ -98,18 +100,33 @@ export const SKILL_DISCOVERY_CONFIG = {
   reason: "initial",
 } as const satisfies Omit<DiscoveryJobRequest, "serviceId">;
 
-/** Skill services that have no published actions and no discovery job in the last day. */
-export async function skillServicesNeedingDiscovery(db: Database, orgId: string): Promise<Array<{ id: string; slug: string }>> {
+/**
+ * Publishing a site stores its tested actions, workflows and evidence, so a very large library needs disk.
+ * Publishing pauses once the database passes SKILLS_MAX_DB_MB (default 800), well before a small disk fills
+ * up; published sites keep working. Raise the limit after giving the database more disk.
+ */
+export async function skillPublishingRoom(db: Database): Promise<{ ok: boolean; sizeMb: number; limitMb: number }> {
+  const limitMb = Number(process.env.SKILLS_MAX_DB_MB ?? 800);
+  const [row] = (await db.execute(sql`select pg_database_size(current_database())::bigint as bytes`)) as unknown as Array<{ bytes: string | number }>;
+  const sizeMb = Math.round(Number(row?.bytes ?? 0) / 1_048_576);
+  return { ok: !(limitMb > 0) || sizeMb < limitMb, sizeMb, limitMb };
+}
+
+/** Skill services that have no published actions and no discovery job in the last day (at most `limit`, oldest first). */
+export async function skillServicesNeedingDiscovery(db: Database, orgId: string, limit = 2_000): Promise<Array<{ id: string; slug: string }>> {
   const rows = await db
     .select({ id: services.id, slug: services.slug })
     .from(services)
     .where(
       and(
         eq(services.orgId, orgId),
+        eq(services.authorized, true),
         sql`${services.specUrl} like 'skill:%'`,
         sql`not exists (select 1 from ${actions} a where a.service_id = ${services.id})`,
         sql`not exists (select 1 from ${discoveryJobs} j where j.service_id = ${services.id} and j.created_at > now() - interval '1 day')`,
       ),
-    );
+    )
+    .orderBy(services.createdAt)
+    .limit(limit);
   return rows;
 }

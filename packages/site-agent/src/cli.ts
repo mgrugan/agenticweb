@@ -175,7 +175,19 @@ async function main() {
   if (cmd === "wp-discover") {
     // Find official US government and university websites with an open WordPress search interface.
     const { discoverWordpress } = await import("./wordpress.js");
-    const r = await discoverWordpress({ slice: Number(flag("slice", "3000")), offset: Number(flag("offset", "0")), concurrency: Number(flag("concurrency", "100")), ...(flag("kinds", "") ? { kinds: String(flag("kinds", "")).split(",") } : {}), ...(Number(flag("max-minutes", "0")) > 0 ? { stopAt: deadline } : {}) });
+    // --world --shard 3/60: a bulk run over organisations worldwide, split between machines.
+    const [shardIndex, shardOf] = String(flag("shard", "")).split("/").map(Number);
+    const packedSlugs = (await import("./pack.js")).readPacked(outDir).map((x) => x.s);
+    const r = await discoverWordpress({
+      slice: Number(flag("slice", "3000")),
+      offset: Number(flag("offset", "0")),
+      concurrency: Number(flag("concurrency", "100")),
+      known: [...packedSlugs, ...(await import("./screen.js")).blockedSlugs()],
+      ...(args.includes("--world") ? { world: true } : {}),
+      ...(shardOf && shardOf > 0 && Number.isInteger(shardIndex) ? { shard: { index: shardIndex!, of: shardOf } } : {}),
+      ...(flag("kinds", "") ? { kinds: String(flag("kinds", "")).split(",") } : {}),
+      ...(Number(flag("max-minutes", "0")) > 0 ? { stopAt: deadline } : {}),
+    });
     console.log(`checked ${r.checked} institutions, added ${r.added} new sites (${r.total} on the list)`);
     return;
   }
@@ -196,6 +208,8 @@ async function main() {
     if (platform) candidates = candidates.filter((c) => c.platform === platform);
     const not = flag("not");
     if (not) candidates = candidates.filter((c) => !not.split(",").includes(c.platform));
+    const prefix = flag("prefix");
+    if (prefix) candidates = candidates.filter((c) => c.slug.startsWith(prefix));
     candidates = candidates.slice(0, Number(flag("limit", "2000")));
     console.log(`${candidates.length} open-data portals to check`);
     let done = 0;
@@ -424,6 +438,48 @@ async function main() {
     const r = await screenLibrary(outDir, { dryRun: args.includes("--dry-run") });
     for (const x of r.removed) console.log(`  ${args.includes("--dry-run") ? "listed" : "removed"} ${x.slug} (${x.host} on ${x.list})`);
     console.log(`checked against ${r.lists} lists (${r.entries} entries): ${r.removed.length} sites ${args.includes("--dry-run") ? "listed" : "removed"}`);
+    return;
+  }
+  if (cmd === "bulk-new") {
+    // After a bulk shard has run: write the packed sites this machine added (those not in --before) to --to.
+    const { readPacked } = await import("./pack.js");
+    const before = new Set(readFileSync(String(flag("before")), "utf8").split("\n").filter(Boolean).map((l) => (JSON.parse(l) as { s: string }).s));
+    const added = readPacked(outDir).filter((x) => !before.has(x.s));
+    writeFileSync(String(flag("to")), added.map((x) => JSON.stringify(x)).join("\n") + (added.length ? "\n" : ""));
+    console.log(`${added.length} new sites written`);
+    return;
+  }
+  if (cmd === "bulk-merge") {
+    // Add the sites found by every bulk shard (one .jsonl file each under --from) to the packed library.
+    const { readPacked, writePacked } = await import("./pack.js");
+    const { blockedSlugs } = await import("./screen.js");
+    const blocked = blockedSlugs();
+    const sites = readPacked(outDir);
+    const have = new Set([...sites.map((x) => x.s), ...readIndex(outDir).map((e) => e.slug)]);
+    const hosts = new Set(sites.map((x) => new URL(x.o).hostname.replace(/^www\./, "")));
+    let added = 0;
+    const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith(".jsonl") ? [join(d, e.name)] : []));
+    for (const file of walk(String(flag("from")))) {
+      for (const line of readFileSync(file, "utf8").split("\n")) {
+        if (!line) continue;
+        let x: import("@iae/integrations").PackedSite;
+        try {
+          x = JSON.parse(line) as import("@iae/integrations").PackedSite;
+        } catch {
+          continue;
+        }
+        // Only what a shard is meant to produce: a named organisation, an https origin, at least one tested action.
+        if (typeof x.s !== "string" || !/^org-[a-z0-9-]{1,60}$/.test(x.s) || typeof x.n !== "string" || !x.n || typeof x.o !== "string" || !/^https:\/\/[a-z0-9.-]+$/.test(x.o) || !Array.isArray(x.a) || !x.a.length) continue;
+        const host = new URL(x.o).hostname.replace(/^www\./, "");
+        if (have.has(x.s) || hosts.has(host) || blocked.has(x.s)) continue;
+        have.add(x.s);
+        hosts.add(host);
+        sites.push(x);
+        added++;
+      }
+    }
+    writePacked(outDir, sites);
+    console.log(`added ${added} sites; ${sites.length} packed in all`);
     return;
   }
   if (cmd === "reindex") {
