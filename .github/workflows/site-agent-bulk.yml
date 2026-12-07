@@ -1,8 +1,8 @@
 # Bulk run of the site agent over organisations worldwide and their official websites as recorded on Wikidata
 # (packages/site-agent/seeds/world-organisations.tsv.gz). The list is split between machines; each machine checks
 # its share (robots.txt respected, the site's own title must match the recorded name), live-tests what it finds and
-# hands the result to one final job, which screens everything against malware, phishing and fraud blocklists and
-# commits it to main.
+# hands the result to one final job, which collects everything on the bulk-results branch. From there the sites
+# are screened against malware, phishing and fraud blocklists and added to main in one step.
 # Free: GitHub Actions minutes are unlimited for public repositories.
 # Starts when .github/bulk-run.json changes on main, or by hand from the Actions tab.
 name: Site agent (bulk)
@@ -124,21 +124,34 @@ jobs:
           path: ${{ runner.temp }}/bulk
           pattern: shard-*
 
-      - name: Add the new sites, screen them against open malware, phishing and fraud blocklists, and commit
+      # Results are collected on their own branch, so a bulk run never starts a Render build (build minutes are
+      # limited). They are screened against blocklists and added to main in one step when the runs are done:
+      #   pnpm agent bulk-merge --from bulk && pnpm agent screen
+      - name: Add the new sites to the bulk-results branch
         run: |
           for attempt in 1 2 3 4; do
-            git fetch -q origin main && git reset -q --hard origin/main
-            pnpm agent bulk-merge --from "$RUNNER_TEMP/bulk"
-            pnpm agent screen
-            git add skills packages/site-agent/seeds/blocked.txt
+            if git fetch -q origin bulk-results 2>/dev/null; then git checkout -q -B bulk-results FETCH_HEAD; else git checkout -q -B bulk-results; fi
+            mkdir -p bulk
+            node -e '
+              const fs = require("fs"), path = require("path");
+              const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".jsonl") ? [path.join(d, e.name)] : []));
+              const out = new Map();
+              const files = [...(fs.existsSync("bulk/sites.jsonl") ? ["bulk/sites.jsonl"] : []), ...walk(process.argv[1])];
+              for (const f of files) for (const line of fs.readFileSync(f, "utf8").split("\n")) {
+                if (!line) continue;
+                try { const x = JSON.parse(line); if (typeof x.s === "string" && !out.has(x.s)) out.set(x.s, line); } catch {}
+              }
+              fs.writeFileSync("bulk/sites.jsonl", [...out.values()].sort().join("\n") + "\n");
+              console.log(`${out.size} sites found by bulk runs so far`);
+            ' "$RUNNER_TEMP/bulk"
+            git add bulk/sites.jsonl
             if git diff --cached --quiet; then
               echo "No changes."
               exit 0
             fi
-            summary=$(node -e 'const fs=require("fs");const i=require("./skills/index.json");const p=fs.readFileSync("skills/_packed/wordpress.jsonl","utf8").split("\n").filter(Boolean).map(l=>JSON.parse(l).a.length);console.log(`${i.skills.length+p.length} sites, ${i.skills.reduce((n,s)=>n+s.actions,0)+p.reduce((a,b)=>a+b,0)} actions`)')
             git -c user.name=mgrugan -c user.email=150832515+mgrugan@users.noreply.github.com \
-              commit -q -m "Site agent bulk run: ${summary}"
-            git push origin HEAD:main && exit 0
+              commit -q -m "Bulk run: $(wc -l < bulk/sites.jsonl) sites found so far"
+            git push origin HEAD:bulk-results && exit 0
             sleep $((attempt * 15))
           done
           exit 1
