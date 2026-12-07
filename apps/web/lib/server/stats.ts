@@ -98,6 +98,19 @@ function skillIndex(): Map<string, { name: string; homepage: string | null }> {
       } catch {
         /* unreadable index: fall back to slugs */
       }
+      // Institution websites that share one interface are stored one line each.
+      const packed = join(dir, "skills", "_packed", "wordpress.jsonl");
+      if (existsSync(packed)) {
+        for (const line of readFileSync(packed, "utf8").split("\n")) {
+          if (!line) continue;
+          try {
+            const e = JSON.parse(line) as { s: string; n: string; o: string };
+            out.set(e.s, { name: e.n, homepage: e.o });
+          } catch {
+            /* skip an unreadable line */
+          }
+        }
+      }
       break;
     }
     dir = dirname(dir);

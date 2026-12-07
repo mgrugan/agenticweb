@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { USER_AGENT } from "@iae/integrations";
 import { readIndex, writeIndex } from "./skill.js";
+import { readPacked, writePacked } from "./pack.js";
 
 /** Open malware, phishing and fraud blocklists (plain domain or hosts-file format, no key needed). Only lists whose terms allow commercial use. */
 export const BLOCKLISTS: Record<string, string> = {
@@ -30,7 +31,8 @@ const bare = (u: string) => new URL(u).hostname.toLowerCase().replace(/^www\./, 
 export async function screenLibrary(outDir: string, opts: { dryRun?: boolean } = {}): Promise<{ lists: number; entries: number; removed: Array<{ slug: string; host: string; list: string }> }> {
   const index = readIndex(outDir);
   const want = new Map<string, Set<string>>(); // domain or parent domain -> slugs
-  for (const e of index) {
+  const packed = readPacked(outDir);
+  for (const e of [...index, ...packed.map((x) => ({ slug: x.s, homepage: x.o, apiBase: x.o }))]) {
     for (const u of [e.homepage, e.apiBase]) {
       let h: string;
       if (!u) continue;
@@ -69,6 +71,7 @@ export async function screenLibrary(outDir: string, opts: { dryRun?: boolean } =
   if (!opts.dryRun && removed.length) {
     for (const r of removed) rmSync(join(outDir, r.slug), { recursive: true, force: true });
     writeIndex(outDir, index.filter((e) => !hit.has(e.slug)));
+    if (packed.some((x) => hit.has(x.s))) writePacked(outDir, packed.filter((x) => !hit.has(x.s)));
     const known = blockedSlugs();
     const lines = existsSync(BLOCKED) ? readFileSync(BLOCKED, "utf8").trimEnd().split("\n").filter(Boolean) : [];
     for (const r of removed) if (!known.has(r.slug)) lines.push(`${r.slug}\t${r.host}\t${r.list}`);

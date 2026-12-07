@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { and, eq, sql } from "drizzle-orm";
-import { skillsDir } from "@iae/integrations";
+import { loadPacked, packedApiBase, skillsDir } from "@iae/integrations";
 import type { DiscoveryJobRequest } from "@iae/shared-types";
 import type { Database } from "./client.js";
 import { actions, discoveryJobs, services } from "./schema.js";
@@ -30,36 +30,57 @@ export function listSkills(dir = skillsDir()): SkillFile[] {
     const p = join(dir, slug, "skill.json");
     if (existsSync(p)) out.push(JSON.parse(readFileSync(p, "utf8")) as SkillFile);
   }
+  // Sites that share one interface are stored one line each.
+  for (const { kind, site } of loadPacked(dir).sites.values())
+    out.push({ slug: site.s, name: site.n, category: site.c, apiBase: packedApiBase(kind, site), robots: site.r, generatedAt: site.t, actions: [] });
   return out;
 }
 
 export async function syncSkills(db: Database, orgId: string, dir = skillsDir()): Promise<{ registered: number; retired: number }> {
   const skills = listSkills(dir);
-  for (const s of skills) {
-    const host = new URL(s.apiBase).hostname;
-    const values = {
-      name: s.name.slice(0, 120),
-      category: s.category,
-      baseUrl: s.apiBase,
-      specUrl: `skill:${s.slug}`,
-      targetType: "openapi",
-      authorized: true,
-      authorizationNote: `Public API, no login required. robots.txt: ${s.robots}. Learned by the site agent on ${s.generatedAt.slice(0, 10)}.`,
-      allowedDomains: [host],
-      sandbox: false,
-      provenance: "live",
-    };
+  // The library can hold tens of thousands of sites: write them in batches, then retire whatever this
+  // run did not touch (a "slug not in (...)" list that long would exceed the database's parameter limit).
+  const [{ now: started } = { now: new Date() }] = (await db.execute(sql`select now() as now`)) as unknown as Array<{ now: Date }>;
+  const rows = skills.map((s) => ({
+    orgId,
+    slug: s.slug,
+    name: s.name.slice(0, 120),
+    category: s.category,
+    baseUrl: s.apiBase,
+    specUrl: `skill:${s.slug}`,
+    targetType: "openapi",
+    authorized: true,
+    authorizationNote: `Public API, no login required. robots.txt: ${s.robots}. Learned by the site agent on ${s.generatedAt.slice(0, 10)}.`,
+    allowedDomains: [new URL(s.apiBase).hostname],
+    sandbox: false,
+    provenance: "live",
+  }));
+  for (let i = 0; i < rows.length; i += 500) {
     await db
       .insert(services)
-      .values({ orgId, slug: s.slug, ...values })
-      .onConflictDoUpdate({ target: [services.orgId, services.slug], set: { ...values, updatedAt: sql`now()` } });
+      .values(rows.slice(i, i + 500))
+      .onConflictDoUpdate({
+        target: [services.orgId, services.slug],
+        set: {
+          name: sql`excluded.name`,
+          category: sql`excluded.category`,
+          baseUrl: sql`excluded.base_url`,
+          specUrl: sql`excluded.spec_url`,
+          targetType: sql`excluded.target_type`,
+          authorized: sql`excluded.authorized`,
+          authorizationNote: sql`excluded.authorization_note`,
+          allowedDomains: sql`excluded.allowed_domains`,
+          sandbox: sql`excluded.sandbox`,
+          provenance: sql`excluded.provenance`,
+          updatedAt: sql`now()`,
+        },
+      });
   }
   // Skills removed from the library (e.g. pruned by newer quality rules) stop being offered.
-  const keep = skills.map((s) => s.slug);
   const stale = await db
     .update(services)
     .set({ authorized: false, updatedAt: sql`now()` })
-    .where(and(eq(services.orgId, orgId), sql`${services.specUrl} like 'skill:%'`, keep.length ? sql`${services.slug} not in (${sql.join(keep.map((k) => sql`${k}`), sql`, `)})` : sql`true`))
+    .where(and(eq(services.orgId, orgId), sql`${services.specUrl} like 'skill:%'`, eq(services.authorized, true), sql`${services.updatedAt} < ${started}`))
     .returning({ id: services.id });
   for (const { id } of stale) await db.update(actions).set({ status: "disabled" }).where(and(eq(actions.serviceId, id), eq(actions.status, "active")));
   return { registered: skills.length, retired: stale.length };

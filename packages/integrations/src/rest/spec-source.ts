@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { packedSpec } from "./packed.js";
 
 /**
  * Specs can live in the repository's skill library instead of on the provider's server:
@@ -34,7 +35,12 @@ export function loadSkillSpec(specUrl: string): unknown {
   if (!/^[a-z0-9][a-z0-9-]{0,62}$/.test(slug)) throw new Error(`invalid skill reference ${specUrl}`);
   const dir = skillsDir();
   if (!dir) throw new Error("skill library not found (set SKILLS_DIR)");
-  return JSON.parse(readFileSync(join(dir, slug, "openapi.json"), "utf8"));
+  const file = join(dir, slug, "openapi.json");
+  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8"));
+  // Sites that share one interface are stored one line each (see packed.ts).
+  const packed = packedSpec(dir, slug);
+  if (packed) return packed;
+  throw new Error(`skill ${slug} not found in the library`);
 }
 
 /** A skill that is a screened third-party MCP server keeps its tool list in `skills/<slug>/mcp.json`. */

@@ -1,0 +1,104 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+/**
+ * Packed skills. Sites that share one interface (for example the thousands of institution websites that
+ * all expose the same search and news endpoints) differ only in a handful of fields, so the library keeps
+ * them as one line each in `skills/_packed/<kind>.jsonl` plus one shared template, instead of three files
+ * per site. Unpacking a line gives exactly the openapi.json the site agent wrote when it tested the site.
+ */
+export interface PackedSite {
+  /** slug */ s: string;
+  /** name */ n: string;
+  /** category */ c: string;
+  /** origin, e.g. https://www.example.org */ o: string;
+  /** place shown after the name, or "" */ p: string;
+  /** example search word */ w: string;
+  /** robots.txt summary */ r: string;
+  /** when it was tested */ t: string;
+  /** action key stem */ k: string;
+  /** operationIds that passed the live test */ a: string[];
+}
+
+export const PACKED_DIR = "_packed";
+const TOKENS = ["full", "name", "origin", "slug", "stem", "category", "word"] as const;
+type Vars = Record<(typeof TOKENS)[number], string>;
+
+export const packedVars = (e: PackedSite): Vars => ({ full: e.p ? `${e.n} (${e.p})` : e.n, name: e.n, origin: e.o, slug: e.s, stem: e.k, category: e.c, word: e.w });
+
+/** Replace site-specific text with {{tokens}} (longest value first, so a name inside a longer string is not split). */
+export function toTemplate(openapi: unknown, e: PackedSite): unknown {
+  const vars = Object.entries(packedVars(e)).filter(([k, v]) => v && k !== "word" && k !== "category").sort((a, b) => b[1].length - a[1].length);
+  const walk = (v: unknown, key?: string): unknown => {
+    if (typeof v === "string") {
+      if ((key === "example" || key === "default") && e.w && v === e.w) return "{{word}}";
+      if (key === "x-action-key" && v.startsWith(`${e.c}.`)) v = `{{category}}.${v.slice(e.c.length + 1)}`;
+      let out = v as string;
+      for (const [k, val] of vars) out = out.split(val).join(`{{${k}}}`);
+      return out;
+    }
+    if (Array.isArray(v)) return v.map((x) => walk(x));
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x, k)]));
+    return v;
+  };
+  return walk(openapi);
+}
+
+/** Rebuild a site's openapi.json from the shared template. */
+export function fromTemplate(template: unknown, e: PackedSite): unknown {
+  const vars = packedVars(e);
+  const fill = (v: unknown, key?: string): unknown => {
+    if (typeof v === "string") {
+      const out = v.replace(/\{\{(\w+)\}\}/g, (m, k: string) => (k in vars ? vars[k as keyof Vars] : m));
+      // The site agent shortens long summaries to 80 characters; do the same so the result is identical.
+      return key === "summary" && out.length > 80 ? `${out.slice(0, 77)}…` : out;
+    }
+    if (Array.isArray(v)) return v.map((x) => fill(x));
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x, k)]));
+    return v;
+  };
+  const doc = fill(template) as { paths?: Record<string, Record<string, { operationId?: string }>> };
+  // Keep only the operations that passed this site's live test.
+  for (const [path, methods] of Object.entries(doc.paths ?? {})) {
+    for (const [m, op] of Object.entries(methods)) if (op && typeof op === "object" && op.operationId && !e.a.includes(op.operationId)) delete methods[m];
+    if (!Object.keys(methods).length) delete doc.paths![path];
+  }
+  return doc;
+}
+
+const cache = new Map<string, { sites: Map<string, { kind: string; site: PackedSite }>; templates: Map<string, unknown> }>();
+
+/** Every packed site in a skill library, keyed by slug. */
+export function loadPacked(dir: string): { sites: Map<string, { kind: string; site: PackedSite }>; templates: Map<string, unknown> } {
+  const hit = cache.get(dir);
+  if (hit) return hit;
+  const sites = new Map<string, { kind: string; site: PackedSite }>();
+  const templates = new Map<string, unknown>();
+  for (const kind of ["wordpress"]) {
+    const list = join(dir, PACKED_DIR, `${kind}.jsonl`);
+    const tpl = join(dir, PACKED_DIR, `${kind}.openapi.json`);
+    if (!existsSync(list) || !existsSync(tpl)) continue;
+    templates.set(kind, JSON.parse(readFileSync(tpl, "utf8")));
+    for (const line of readFileSync(list, "utf8").split("\n")) {
+      if (!line) continue;
+      const site = JSON.parse(line) as PackedSite;
+      sites.set(site.s, { kind, site });
+    }
+  }
+  const out = { sites, templates };
+  cache.set(dir, out);
+  return out;
+}
+
+export function clearPackedCache(): void {
+  cache.clear();
+}
+
+/** The spec of a packed site, or null if the slug is not packed. */
+export function packedSpec(dir: string, slug: string): unknown | null {
+  const { sites, templates } = loadPacked(dir);
+  const hit = sites.get(slug);
+  return hit ? fromTemplate(templates.get(hit.kind), hit.site) : null;
+}
+
+export const packedApiBase = (kind: string, e: PackedSite): string => (kind === "wordpress" ? `${e.o}/wp-json/wp/v2` : e.o);

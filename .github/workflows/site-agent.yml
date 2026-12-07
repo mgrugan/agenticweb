@@ -79,6 +79,9 @@ jobs:
       - name: Apply quality rules and rebuild the index
         run: pnpm agent reindex
 
+      - name: Store institution websites that share one interface as one line each
+        run: pnpm agent pack
+
       - name: Commit new skills
         run: |
           git add skills packages/site-agent/seeds
@@ -86,7 +89,7 @@ jobs:
             echo "No changes."
             exit 0
           fi
-          summary=$(node -e 'const i=require("./skills/index.json");console.log(`${i.skills.length} sites, ${i.skills.reduce((n,s)=>n+s.actions,0)} actions`)')
+          summary=$(node -e 'const fs=require("fs");const i=require("./skills/index.json");const f="skills/_packed/wordpress.jsonl";const p=fs.existsSync(f)?fs.readFileSync(f,"utf8").split("\n").filter(Boolean).map(l=>JSON.parse(l).a.length):[];console.log(`${i.skills.length+p.length} sites, ${i.skills.reduce((n,s)=>n+s.actions,0)+p.reduce((a,b)=>a+b,0)} actions`)')
           git -c user.name=mgrugan -c user.email=150832515+mgrugan@users.noreply.github.com \
             commit -q -m "Site agent daily run: ${summary}"
           for attempt in 1 2 3 4; do

@@ -185,6 +185,11 @@ async function main() {
     const knownHosts = new Set(index.flatMap((e) => [e.apiBase, e.homepage].filter((u): u is string => !!u).map((u) => new URL(u).hostname)));
     const match = flag("match");
     const blockedPortals = (await import("./screen.js")).blockedSlugs();
+    // Packed sites are in the library too: they count as known, and are not learned twice.
+    for (const site of (await import("./pack.js")).readPacked(outDir)) {
+      blockedPortals.add(site.s);
+      knownHosts.add(new URL(site.o).hostname);
+    }
     let candidates = (await portalCandidates()).filter((c) => !blockedPortals.has(c.slug)).filter((c) => (c.platform === "wordpress" && knownHosts.has(new URL(c.origin).hostname) && !index.some((e) => e.slug === c.slug) ? false : c.platform === "arcgis" || c.platform === "wordpress" ? !args.includes("--new") || !index.some((e) => e.slug === c.slug) : !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug)));
     if (match) candidates = candidates.filter((c) => c.origin.includes(match));
     const platform = flag("platform");
@@ -406,6 +411,13 @@ async function main() {
     return;
   }
 
+  if (cmd === "pack") {
+    // Store sites that share one interface as one line each instead of three files each.
+    const { packLibrary } = await import("./pack.js");
+    const r = packLibrary(outDir);
+    console.log(`packed ${r.packed} sites (${r.kept} did not fit the shared shape and stay as files); ${r.total} packed in all`);
+    return;
+  }
   if (cmd === "screen") {
     // Check every site's hosts against open malware and phishing blocklists and remove any that are listed.
     const { screenLibrary } = await import("./screen.js");
@@ -447,7 +459,7 @@ async function main() {
     return;
   }
 
-  console.log("usage: scout | crawl | map <url> | learn <spec-url> | screen | reindex");
+  console.log("usage: scout | crawl | map <url> | learn <spec-url> | screen | pack | reindex");
 }
 
 main().catch((e: unknown) => {
