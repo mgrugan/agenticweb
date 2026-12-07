@@ -8,6 +8,31 @@ import { ownerScope, requireScope } from "../context.js";
 import { ApiError, notFound } from "../errors.js";
 import { checkUrl } from "@iae/policy-engine";
 
+/**
+ * Totals and the public list are read by the website for every visitor snapshot. They are kept in memory and
+ * refreshed in the background, so a busy database never makes the website wait (or give up) on them.
+ */
+const KEEP_MS = 5 * 60_000;
+const kept = new Map<string, { at: number; value: unknown; refreshing: Promise<unknown> | null }>();
+function remembered<T>(key: string, load: () => Promise<T>): Promise<T> {
+  const hit = kept.get(key);
+  if (hit && hit.value !== undefined && Date.now() - hit.at < KEEP_MS) return Promise.resolve(hit.value as T);
+  const entry = hit ?? { at: 0, value: undefined, refreshing: null };
+  kept.set(key, entry);
+  entry.refreshing ??= load()
+    .then((value) => {
+      entry.value = value;
+      entry.at = Date.now();
+      return value;
+    })
+    .finally(() => (entry.refreshing = null));
+  if (entry.value !== undefined) {
+    entry.refreshing.catch(() => undefined);
+    return Promise.resolve(entry.value as T);
+  }
+  return entry.refreshing as Promise<T>;
+}
+
 export async function registryRoutes(app: FastifyInstance, ctx: AppContext) {
   const r = app.withTypeProvider<ZodTypeProvider>();
   const { db } = ctx;
@@ -19,12 +44,12 @@ export async function registryRoutes(app: FastifyInstance, ctx: AppContext) {
 
   r.get("/v1/registry/counts", { schema: { tags: ["registry"], summary: "How many websites and actions are usable right now" } }, async (req) => {
     const a = requireScope(req, "actions:read");
-    return registryCounts(db, a.orgId);
+    return remembered(`counts:${a.orgId}`, () => registryCounts(db, a.orgId));
   });
 
   r.get("/v1/registry/sites", { schema: { tags: ["registry"], summary: "Every usable action in compact form, for listing websites" } }, async (req) => {
     const a = requireScope(req, "actions:read");
-    return { items: await registrySites(db, a.orgId) };
+    return { items: await remembered(`sites:${a.orgId}`, () => registrySites(db, a.orgId)) };
   });
 
   r.post(

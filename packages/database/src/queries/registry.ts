@@ -97,27 +97,35 @@ export function toActionDTO(a: typeof actions.$inferSelect, svc: { slug: string 
 
 /** How many real websites have at least one usable action, and how many usable actions there are in all. */
 export async function registryCounts(db: Database, orgId: string): Promise<{ sites: number; actions: number }> {
+  // No join: the demo sites are a handful of ids, and the count then only reads the actions table.
   const [row] = await db
     .select({ sites: sql<number>`count(distinct ${actions.serviceId})`, actions: sql<number>`count(*)` })
     .from(actions)
-    .innerJoin(services, eq(services.id, actions.serviceId))
-    .where(and(eq(actions.orgId, orgId), eq(actions.status, "active"), sql`${services.slug} not like 'demo-%'`));
+    .where(
+      and(
+        eq(actions.orgId, orgId),
+        eq(actions.status, "active"),
+        sql`${actions.serviceId} not in (select id from services where org_id = ${orgId} and slug like 'demo-%')`,
+      ),
+    );
   return { sites: Number(row?.sites ?? 0), actions: Number(row?.actions ?? 0) };
 }
 
 /**
- * Every usable action in compact form (no reliability figures), for the public list of websites: one query
- * instead of paging through the full listing. Bulk-added organisation sites come after the rest, so a capped
- * list keeps the hand-picked and data-rich sites.
+ * Usable actions in compact form (no reliability figures), for the public list of websites. Hand-picked and
+ * data-rich sites come first; bulk-added organisation sites fill what is left of `limit`. Nothing is sorted
+ * (the website orders sites by name itself), so each part stops as soon as it has enough rows.
  */
 export async function registrySites(db: Database, orgId: string, limit = 30_000): Promise<Array<{ key: string; name: string; description: string; category: string; serviceSlug: string }>> {
-  return db
-    .select({ key: actions.key, name: actions.name, description: actions.description, category: actions.category, serviceSlug: services.slug })
-    .from(actions)
-    .innerJoin(services, eq(services.id, actions.serviceId))
-    .where(and(eq(actions.orgId, orgId), eq(actions.status, "active")))
-    .orderBy(sql`(${services.slug} like 'org-%')`, asc(actions.key))
-    .limit(limit);
+  const part = (bulk: boolean, n: number) =>
+    db
+      .select({ key: actions.key, name: actions.name, description: actions.description, category: actions.category, serviceSlug: services.slug })
+      .from(actions)
+      .innerJoin(services, eq(services.id, actions.serviceId))
+      .where(and(eq(actions.orgId, orgId), eq(actions.status, "active"), bulk ? sql`${services.slug} like 'org-%'` : sql`${services.slug} not like 'org-%'`))
+      .limit(n);
+  const picked = await part(false, limit);
+  return picked.length >= limit ? picked : [...picked, ...(await part(true, limit - picked.length))];
 }
 
 /** Services in slug order. The library can hold a very large number of sites, so one call returns at most `limit`. */

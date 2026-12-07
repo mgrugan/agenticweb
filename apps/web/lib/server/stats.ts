@@ -85,6 +85,7 @@ let cache: { at: number; value: PublicStats } | null = null;
 let building: Promise<PublicStats> | null = null;
 /** The library grows during the day (new sites are re-tested and published continuously), so refresh hourly. */
 const REFRESH_MS = 60 * 60_000;
+const RETRY_MS = 3 * 60_000;
 
 function skillIndex(): Map<string, { name: string; homepage: string | null }> {
   const out = new Map<string, { name: string; homepage: string | null }>();
@@ -126,20 +127,22 @@ async function json<T>(path: string): Promise<T> {
 
 type ListedAction = Pick<ActionDTO, "key" | "name" | "description" | "category" | "serviceSlug">;
 
+/** Ask again a few times: the API answers these from memory once it has worked them out. */
+async function patient<T>(path: string, tries = 3): Promise<T> {
+  for (let i = 1; ; i++) {
+    try {
+      return await json<T>(path);
+    } catch (e) {
+      if (i >= tries) throw e;
+      await new Promise((r) => setTimeout(r, 20_000));
+    }
+  }
+}
+
 /** The actions listed on the site (at most 30,000), and whether that is all of them. */
 async function allActiveActions(): Promise<{ items: ListedAction[]; complete: boolean }> {
-  // One compact query; the paged listing below is only a fallback for an API that does not have it yet.
-  const compact = await json<{ items: ListedAction[] }>("/v1/registry/sites").catch(() => null);
-  if (compact) return { items: compact.items, complete: compact.items.length < 30_000 };
-  const out: ActionDTO[] = [];
-  let total = 0;
-  for (let offset = 0; offset < 6_000; offset += 200) {
-    const page = await json<{ items: ActionDTO[]; total: number }>(`/v1/actions?status=active&limit=200&offset=${offset}`);
-    out.push(...page.items);
-    total = page.total;
-    if (page.items.length < 200 || out.length >= page.total) break;
-  }
-  return { items: out, complete: out.length >= total };
+  const { items } = await patient<{ items: ListedAction[] }>("/v1/registry/sites");
+  return { items, complete: items.length < 30_000 };
 }
 
 const titleCase = (slug: string) =>
@@ -151,8 +154,15 @@ const titleCase = (slug: string) =>
 
 export async function publicStats(): Promise<PublicStats> {
   if (cache && Date.now() - cache.at < REFRESH_MS) return cache.value;
-  // One rebuild at a time; visitors keep getting the previous snapshot while it runs.
-  building ??= buildStats().finally(() => (building = null));
+  // One rebuild at a time; visitors keep getting the previous snapshot while it runs. A rebuild that fails
+  // (the API could not give the totals) publishes nothing: the previous snapshot stays, and the next try is
+  // a few minutes later, so a short or partial count is never shown.
+  building ??= buildStats()
+    .catch((e: unknown) => {
+      if (cache) cache.at = Date.now() - REFRESH_MS + RETRY_MS;
+      throw e;
+    })
+    .finally(() => (building = null));
   if (cache) {
     building.catch(() => undefined);
     return cache.value;
@@ -215,7 +225,7 @@ async function buildStats(): Promise<PublicStats> {
   const safeEngine = Math.max(engineCost, 1e-6);
   // When the library is larger than what is listed here, the headline numbers come from a count of everything.
   const listed = { sites: sites.length, actions: sites.reduce((s, x) => s + x.actions.length, 0) };
-  const counts = complete ? listed : await json<{ sites: number; actions: number }>("/v1/registry/counts").catch(() => listed);
+  const counts = complete ? listed : await patient<{ sites: number; actions: number }>("/v1/registry/counts");
   const value: PublicStats = {
     generatedAt: new Date().toISOString(),
     sites,
