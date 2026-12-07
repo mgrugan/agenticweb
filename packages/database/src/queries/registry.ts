@@ -105,6 +105,21 @@ export async function registryCounts(db: Database, orgId: string): Promise<{ sit
   return { sites: Number(row?.sites ?? 0), actions: Number(row?.actions ?? 0) };
 }
 
+/**
+ * Every usable action in compact form (no reliability figures), for the public list of websites: one query
+ * instead of paging through the full listing. Bulk-added organisation sites come after the rest, so a capped
+ * list keeps the hand-picked and data-rich sites.
+ */
+export async function registrySites(db: Database, orgId: string, limit = 30_000): Promise<Array<{ key: string; name: string; description: string; category: string; serviceSlug: string }>> {
+  return db
+    .select({ key: actions.key, name: actions.name, description: actions.description, category: actions.category, serviceSlug: services.slug })
+    .from(actions)
+    .innerJoin(services, eq(services.id, actions.serviceId))
+    .where(and(eq(actions.orgId, orgId), eq(actions.status, "active")))
+    .orderBy(sql`(${services.slug} like 'org-%')`, asc(actions.key))
+    .limit(limit);
+}
+
 /** Services in slug order. The library can hold a very large number of sites, so one call returns at most `limit`. */
 export async function listServices(db: Database, orgId: string, limit = 5_000): Promise<ServiceDTO[]> {
   const rows = await db

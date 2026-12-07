@@ -124,11 +124,16 @@ async function json<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-/** The actions listed on the site (the first 30,000), and whether there are more than that. */
-async function allActiveActions(): Promise<{ items: ActionDTO[]; complete: boolean }> {
+type ListedAction = Pick<ActionDTO, "key" | "name" | "description" | "category" | "serviceSlug">;
+
+/** The actions listed on the site (at most 30,000), and whether that is all of them. */
+async function allActiveActions(): Promise<{ items: ListedAction[]; complete: boolean }> {
+  // One compact query; the paged listing below is only a fallback for an API that does not have it yet.
+  const compact = await json<{ items: ListedAction[] }>("/v1/registry/sites").catch(() => null);
+  if (compact) return { items: compact.items, complete: compact.items.length < 30_000 };
   const out: ActionDTO[] = [];
   let total = 0;
-  for (let offset = 0; offset < 30_000; offset += 200) {
+  for (let offset = 0; offset < 6_000; offset += 200) {
     const page = await json<{ items: ActionDTO[]; total: number }>(`/v1/actions?status=active&limit=200&offset=${offset}`);
     out.push(...page.items);
     total = page.total;
