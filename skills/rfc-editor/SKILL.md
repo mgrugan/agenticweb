@@ -6,13 +6,13 @@ Official details of any internet standard (RFC): title, authors, publication dat
 - **Website:** https://www.rfc-editor.org/
 - **API:** https://www.rfc-editor.org
 - **robots.txt:** 3 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get an RFC's title, authors, date and status
 
-`developer.rfc_editor_standards.get` · `GET /rfc/{rfc}.json` · passed 3/3 live tests, ~77 ms
+`developer.rfc_editor_standards.get` · `GET /rfc/{rfc}.json` · passed 3/3 live tests, ~72 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

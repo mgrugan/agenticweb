@@ -6,13 +6,13 @@ European Parliament data: current MEPs, plenary documents, adopted texts and mee
 - **Website:** https://data.europarl.europa.eu/en/developer-corner/opendata-api
 - **API:** https://data.europarl.europa.eu
 - **robots.txt:** 1 rules apply, crawl delay 2s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List current Members of the European Parliament
 
-`government.european_parliament_parliament.get` · `GET /api/v2/meps/show-current` · passed 3/3 live tests, ~136 ms
+`government.european_parliament_parliament.get` · `GET /api/v2/meps/show-current` · passed 3/3 live tests, ~94 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,9 +31,53 @@ Example:
 }
 ```
 
+### List texts adopted by the European Parliament in a year
+
+`government.european_parliament_legislation.list` · `GET /api/v2/adopted-texts` · passed 3/3 live tests, ~974 ms
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `format` | yes | string | `"application/ld+json"` |
+| `year` | no | integer |  |
+| `limit` | no | integer | `5` |
+
+Example:
+
+```json
+{
+  "action": "government.european_parliament_legislation.list",
+  "inputs": {
+    "format": "application/ld+json",
+    "limit": 5
+  }
+}
+```
+
+### List plenary meetings in a year
+
+`government.european_parliament_parliament.list` · `GET /api/v2/meetings` · passed 3/3 live tests, ~714 ms
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `format` | yes | string | `"application/ld+json"` |
+| `year` | no | integer |  |
+| `limit` | no | integer | `5` |
+
+Example:
+
+```json
+{
+  "action": "government.european_parliament_parliament.list",
+  "inputs": {
+    "format": "application/ld+json",
+    "limit": 5
+  }
+}
+```
+
 ### Get one MEP's profile, memberships and contact details
 
-`government.european_parliament_parliament2.get` · `GET /api/v2/meps/{mepId}` · passed 3/3 live tests, ~158 ms
+`government.european_parliament_parliament2.get` · `GET /api/v2/meps/{mepId}` · passed 3/3 live tests, ~87 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -55,9 +99,4 @@ Example:
 ## Site map
 
 Crawled 1 page(s) on https://data.europarl.europa.eu.
-
-## Not used
-
-- `/api/v2/adopted-texts`: failed live test: timeout
-- `/api/v2/meetings`: failed live test: timeout
 

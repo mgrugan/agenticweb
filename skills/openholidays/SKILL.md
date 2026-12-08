@@ -6,13 +6,13 @@ Public holidays for European countries, so you know when shops, offices and tran
 - **Website:** https://www.openholidaysapi.org
 - **API:** https://openholidaysapi.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Countries with holiday data
 
-`travel.openholidays_countries.list` · `GET /Countries` · passed 3/3 live tests, ~242 ms
+`travel.openholidays_countries.list` · `GET /Countries` · passed 3/3 live tests, ~304 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Public holidays in a country between two dates
 
-`travel.openholidays_holidays.list` · `GET /PublicHolidays` · passed 3/3 live tests, ~211 ms
+`travel.openholidays_holidays.list` · `GET /PublicHolidays` · passed 3/3 live tests, ~220 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

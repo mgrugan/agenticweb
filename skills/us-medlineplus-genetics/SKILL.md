@@ -6,13 +6,13 @@ Plain-language summaries of genetic conditions and genes for biology lessons: wh
 - **Website:** https://medlineplus.gov/about/developers/geneticsdatafilesapi/
 - **API:** https://medlineplus.gov
 - **robots.txt:** 15 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Summary of a genetic condition
 
-`health.us_medlineplus_genet_genetics.get` · `GET /download/genetics/condition/{conditionFile}` · passed 3/3 live tests, ~49 ms
+`health.us_medlineplus_genet_genetics.get` · `GET /download/genetics/condition/{conditionFile}` · passed 3/3 live tests, ~43 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Summary of a gene
 
-`health.us_medlineplus_genet_genetics2.get` · `GET /download/genetics/gene/{geneFile}` · passed 3/3 live tests, ~76 ms
+`health.us_medlineplus_genet_genetics2.get` · `GET /download/genetics/gene/{geneFile}` · passed 3/3 live tests, ~53 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

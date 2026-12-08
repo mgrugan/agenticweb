@@ -6,13 +6,13 @@ Identify the card scheme, type, issuing bank and country from the first 6-8 digi
 - **Website:** https://www.handyapi.com/bin-list
 - **API:** https://data.handyapi.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a card BIN
 
-`finance.handyapi_bin_lookup_bin.get` · `GET /bin/{bin}` · passed 3/3 live tests, ~213 ms
+`finance.handyapi_bin_lookup_bin.get` · `GET /bin/{bin}` · passed 3/3 live tests, ~229 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

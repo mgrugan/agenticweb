@@ -2,7 +2,7 @@
 
 Ofertas das principais lojas online do Brasil: busca, em alta, categorias e cupons.
 
-Hosted MCP server `https://cloo.be/mcp`, listed in the official MCP registry as `be.cloo/ofertas`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://cloo.be/mcp`, listed in the official MCP registry as `be.cloo/ofertas`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

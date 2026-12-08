@@ -6,13 +6,13 @@ Live bid/ask quotes for forex pairs and precious metals against the US dollar, b
 - **Website:** https://www.swissquote.com/
 - **API:** https://forex-data-feed.swissquote.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Bid/ask quotes for an instrument
 
-`finance.swissquote_public_qu_quotes.get` · `GET /public-quotes/bboquotes/instrument/{base}/{quote}` · passed 3/3 live tests, ~206 ms
+`finance.swissquote_public_qu_quotes.get` · `GET /public-quotes/bboquotes/instrument/{base}/{quote}` · passed 3/3 live tests, ~134 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

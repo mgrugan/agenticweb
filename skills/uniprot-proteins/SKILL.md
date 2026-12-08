@@ -6,13 +6,13 @@ Look up proteins such as insulin or haemoglobin: names, the organism they come f
 - **Website:** https://www.uniprot.org/help/api_queries
 - **API:** https://rest.uniprot.org
 - **robots.txt:** 15 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search proteins by name
 
-`science.uniprot_proteins_biology.search` · `GET /uniprotkb/search` · passed 3/3 live tests, ~196 ms
+`science.uniprot_proteins_biology.search` · `GET /uniprotkb/search` · passed 3/3 live tests, ~263 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

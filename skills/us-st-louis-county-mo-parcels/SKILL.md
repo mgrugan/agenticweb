@@ -6,13 +6,13 @@ St. Louis County assessor parcels: owner, address, tax code, appraised land and 
 - **Website:** https://data.stlouisco.com/
 - **API:** https://maps.stlouisco.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find St. Louis County parcels
 
-`government.us_st_louis_county_m_property_tax.get` · `GET /hosting/rest/services/Maps/AGS_Parcels/MapServer/0/query` · passed 3/3 live tests, ~254 ms
+`government.us_st_louis_county_m_property_tax.get` · `GET /hosting/rest/services/Maps/AGS_Parcels/MapServer/0/query` · passed 3/3 live tests, ~230 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

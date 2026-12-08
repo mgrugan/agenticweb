@@ -2,7 +2,7 @@
 
 Catálogo de 130 produtos em 7 categorias e 4 planos — servido via Scrypta.
 
-Hosted MCP server `https://scrypta.com.br/mcp/compraracoes`, listed in the official MCP registry as `br.com.scrypta/compraracoes`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://scrypta.com.br/mcp/compraracoes`, listed in the official MCP registry as `br.com.scrypta/compraracoes`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

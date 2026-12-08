@@ -2,7 +2,7 @@
 
 Instant Malta visit facts and AI consultation: activities, dining, venues, photos and routes.
 
-Hosted MCP server `https://www.ai-maxx.com/api/mcp`, listed in the official MCP registry as `com.ai-maxx.www/public-passports`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.ai-maxx.com/api/mcp`, listed in the official MCP registry as `com.ai-maxx.www/public-passports`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

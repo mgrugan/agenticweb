@@ -5,6 +5,215 @@
   "url": "https://mcclipface.com/mcp",
   "tools": [
     {
+      "name": "discover_deals",
+      "title": "Discover deals for the shopper's interests",
+      "description": "For open-ended shopping: a gift for someone, what's on sale, deals in a category or for an interest, or a store's current deals with no product named. Returns current deals in two modes: store (one named store's deals, store alone) or interests (categories or keywords; quick: true returns the most promising deals in seconds). Each offer carries a tracked buy link for the shopper and a match_reason saying why it matched.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "categories": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "description": "Shopping categories, e.g. [\"skincare\", \"smart home\"]."
+          },
+          "keywords": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "description": "Products, brands or interests, e.g. [\"Sony camera\"]. With no categories or keywords the general selection is returned."
+          },
+          "interests": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "description": "Same as keywords."
+          },
+          "required": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "availability": {
+                "type": "string",
+                "enum": [
+                  "in_stock"
+                ]
+              },
+              "historical_low_days": {
+                "type": "integer",
+                "enum": [
+                  30,
+                  60,
+                  90,
+                  365
+                ]
+              },
+              "brand": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "attribute": {
+                "type": "string",
+                "enum": [
+                  "waterproof",
+                  "wireless",
+                  "refillable",
+                  "fragrance-free"
+                ]
+              },
+              "protocol": {
+                "type": "string",
+                "enum": [
+                  "Matter",
+                  "Thread"
+                ]
+              },
+              "max_price": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Maximum listed item price in the requested currency, before taxes and shipping."
+              }
+            },
+            "description": "Product facts shared by all returned offers. Unknown values are ineligible."
+          },
+          "preferred": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "availability": {
+                "type": "string",
+                "enum": [
+                  "in_stock"
+                ]
+              },
+              "historical_low_days": {
+                "type": "integer",
+                "enum": [
+                  30,
+                  60,
+                  90,
+                  365
+                ]
+              },
+              "brand": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "attribute": {
+                "type": "string",
+                "enum": [
+                  "waterproof",
+                  "wireless",
+                  "refillable",
+                  "fragrance-free"
+                ]
+              },
+              "protocol": {
+                "type": "string",
+                "enum": [
+                  "Matter",
+                  "Thread"
+                ]
+              },
+              "max_price": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Maximum listed item price in the requested currency, before taxes and shipping."
+              }
+            },
+            "description": "Optional product facts used to rank eligible results."
+          },
+          "exclude_categories": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "description": "Categories to leave out."
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "Optional: the product's category in McClipFace's taxonomy, used to keep results in it. One of: 3d-printing, asian-fashion, audio, auto, baby-gear, bags, beauty, bedding, building-sets, bullion, camera-lenses, cameras, camping-hiking, cat-supplies, christmas-decor, cleaning, computer-components, computers, cycling, dog-supplies, drones, easter-decor, education, electronics, eyewear, fashion, fitness-gear, footwear, fourth-of-july-decor, fragrance, furniture, games-puzzles, gaming, garden, gifts-food, golf, grocery, grooming, haircare, halloween-decor, headphones-earbuds, health, holiday-decor, home, home-decor, home-improvement, household-essentials, j-beauty, japanese-fashion, jewelry, k-beauty, kids-clothing, kitchen, korean-fashion, makeup, marketplace, microphones-studio, networking, office-supplies, oral-care, otc-medicine, outdoor-play, outerwear, party-supplies, personal-care, pets, phones, photo-editing, photo-printing, photography, printers, skincare, smart-home, software, speakers-home-audio, sports-outdoors, thanksgiving-decor, toys, toys-kids, travel, turntables-hifi, tvs-home-theater, valentines-decor, video-gear, wearables. A close name is mapped to the nearest one; an unknown one is ignored."
+          },
+          "general": {
+            "type": "boolean",
+            "description": "True for the general selection (no search terms)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "Number of deals, 1-25 (default 10)."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "default": "USD",
+            "description": "ISO 4217 code, uppercase (default USD). Only offers in this currency are returned (USD leaves out non-US stores)."
+          },
+          "store": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Optional: a named store's current deals; a separate mode from the search terms."
+          },
+          "quick": {
+            "type": "boolean",
+            "default": false,
+            "description": "True for a fast answer in seconds: the most promising deals only."
+          },
+          "client_install_id": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36,
+            "description": "Optional: the random install ID (a UUID) from the McClipFace skill; not derived from the shopper. Only counted, as a monthly-salted hash, for monthly active installs; never stored as sent or linked to the store, codes or reports."
+          },
+          "client_skill_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "Optional: the version of the McClipFace skill file in use, e.g. 5.2.0; absent when no skill file is installed."
+          },
+          "client": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Optional: your app or partner name (a short label, no key), used only to count clicks."
+          },
+          "client_platform": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "Optional: the app the AI is running in, as one lowercase word, e.g. chatgpt, claude, grok."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.clippy_discover_deals.get"
+    },
+    {
       "name": "get_guide",
       "title": "Get the McClipFace guide for a step",
       "description": "Returns McClipFace's usage notes, one section per call: current (read first: the current rules, which replace the 4.0.x text of the others where they differ), install, results, checkout, reporting, privacy or local. A 5.x McClipFace skill file carries these rules itself.",

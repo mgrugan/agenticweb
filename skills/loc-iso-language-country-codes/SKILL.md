@@ -6,13 +6,13 @@ Authoritative lookups for ISO 639 language codes and MARC country codes: check a
 - **Website:** https://id.loc.gov/vocabulary/iso639-2.html
 - **API:** https://id.loc.gov
 - **robots.txt:** 2 rules apply, crawl delay 3s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a language by its 3-letter ISO 639-2 code
 
-`data.loc_iso_language_cou_languages.get` · `GET /vocabulary/iso639-2/{code}.json` · passed 3/3 live tests, ~69 ms
+`data.loc_iso_language_cou_languages.get` · `GET /vocabulary/iso639-2/{code}.json` · passed 3/3 live tests, ~22 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get a language by its 2-letter ISO 639-1 code
 
-`data.loc_iso_language_cou_languages2.get` · `GET /vocabulary/iso639-1/{code}.json` · passed 3/3 live tests, ~68 ms
+`data.loc_iso_language_cou_languages2.get` · `GET /vocabulary/iso639-1/{code}.json` · passed 3/3 live tests, ~18 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Find language codes by language name
 
-`data.loc_iso_language_cou_languages.search` · `GET /vocabulary/iso639-2/suggest2` · passed 3/3 live tests, ~56 ms
+`data.loc_iso_language_cou_languages.search` · `GET /vocabulary/iso639-2/suggest2` · passed 3/3 live tests, ~21 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

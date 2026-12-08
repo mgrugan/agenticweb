@@ -6,13 +6,13 @@ Open data published by data.montgomerycountymd.gov: search its datasets and read
 - **Website:** https://data.montgomerycountymd.gov
 - **API:** https://data.montgomerycountymd.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Police Dispatched Incidents
 
-`government.data_montgomerycount_top1.get` · `GET /resource/98cc-bc7d.json` · passed 3/3 live tests, ~375 ms
+`government.data_montgomerycount_top1.get` · `GET /resource/98cc-bc7d.json` · passed 3/3 live tests, ~180 ms
 
 This dataset contains a list of Police Dispatched Incidents records. Update Frequency : 4 Times Daily
 
@@ -27,7 +27,7 @@ Example:
 
 ### Daily Arrests
 
-`government.data_montgomerycount_top2.get` · `GET /resource/xhwt-7h2h.json` · passed 3/3 live tests, ~292 ms
+`government.data_montgomerycount_top2.get` · `GET /resource/xhwt-7h2h.json` · passed 3/3 live tests, ~166 ms
 
 This dataset provides the public with arrest information from the Montgomery County Central Processing Unit (CPU) systems. The data presented is derived from every booking; criminal, civil and motor vehicle entered through CPU. The data is compiled by “CRIMS”, a respected jail records-management system used by the Montgomery County Corrections and many other law enforcement ag…
 
@@ -42,7 +42,7 @@ Example:
 
 ### Parking Garage Space Availability
 
-`government.data_montgomerycount_top3.get` · `GET /resource/qahs-fevu.json` · passed 3/3 live tests, ~153 ms
+`government.data_montgomerycount_top3.get` · `GET /resource/qahs-fevu.json` · passed 3/3 live tests, ~81 ms
 
 This dataset includes parking spaces availability for Montgomery County Public Parking Facilities. This dataset only includes facilities that are equipped with vehicle counting systems. Update frequency: Every few minutes
 
@@ -57,7 +57,7 @@ Example:
 
 ### Contracts
 
-`government.data_montgomerycount_top4.get` · `GET /resource/vmu2-pnrc.json` · passed 3/3 live tests, ~994 ms
+`government.data_montgomerycount_top4.get` · `GET /resource/vmu2-pnrc.json` · passed 3/3 live tests, ~1170 ms
 
 The dataset lists all active County contracts. This list is updated daily. To obtain a copy of a contract, submit a Procurement MPIA request to #PRO.MPIA@montgomerycountymd.gov .
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on data.montgomerycountymd.gov
 
-`government.data_montgomerycount_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~88 ms
+`government.data_montgomerycount_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~56 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on data.montgomerycountymd.gov
 
-`government.data_montgomerycount_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~281 ms
+`government.data_montgomerycount_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~351 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

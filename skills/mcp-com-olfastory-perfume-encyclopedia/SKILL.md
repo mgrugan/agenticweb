@@ -2,7 +2,7 @@
 
 Perfume encyclopedia: notes, family, perfumer, year and house of 4,000+ perfumes in six languages.
 
-Hosted MCP server `https://www.olfastory.com/mcp`, listed in the official MCP registry as `com.olfastory/perfume-encyclopedia`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.olfastory.com/mcp`, listed in the official MCP registry as `com.olfastory/perfume-encyclopedia`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

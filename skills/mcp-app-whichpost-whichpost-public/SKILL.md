@@ -2,7 +2,7 @@
 
 What WhichPost is, how it works, pricing and a simulated sample report. No sign-in.
 
-Hosted MCP server `https://whichpost.app/mcp/public`, listed in the official MCP registry as `app.whichpost/whichpost-public`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://whichpost.app/mcp/public`, listed in the official MCP registry as `app.whichpost/whichpost-public`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

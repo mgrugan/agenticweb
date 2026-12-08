@@ -6,13 +6,13 @@ Argentina's official and informal (blue) dollar and euro exchange rates, updated
 - **Website:** https://bluelytics.com.ar/#!/api
 - **API:** https://api.bluelytics.com.ar
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest official and blue dollar and euro rates (buy, sell, average)
 
-`finance.bluelytics_argentina_fx.get` · `GET /v2/latest` · passed 3/3 live tests, ~48 ms
+`finance.bluelytics_argentina_fx.get` · `GET /v2/latest` · passed 3/3 live tests, ~43 ms
 
 Example:
 

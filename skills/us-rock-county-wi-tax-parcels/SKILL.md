@@ -6,13 +6,13 @@ Rock County tax parcels: owner, mailing address, acres, and land and improvement
 - **Website:** https://www.co.rock.wi.us/departments/land-information
 - **API:** https://rockgis.co.rock.wi.us
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Rock County tax parcels
 
-`government.us_rock_county_wi_ta_property_tax.get` · `GET /rockpub/rest/services/TaxParcels/Tax_Parcel_Layer/FeatureServer/26/query` · passed 3/3 live tests, ~109 ms
+`government.us_rock_county_wi_ta_property_tax.get` · `GET /rockpub/rest/services/TaxParcels/Tax_Parcel_Layer/FeatureServer/26/query` · passed 3/3 live tests, ~101 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Pasze dla drobiu, przepisy i kultury do sera, sklepy i gospodarstwa w Polsce, ze źródłem i datą.
 
-Hosted MCP server `https://danerolne.com/mcp?z=rejestr-mcp`, listed in the official MCP registry as `com.danerolne/dane-rolne`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://danerolne.com/mcp?z=rejestr-mcp`, listed in the official MCP registry as `com.danerolne/dane-rolne`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

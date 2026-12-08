@@ -6,13 +6,13 @@ Fast free lookup of what is publicly known about a server's IP address: open por
 - **Website:** https://internetdb.shodan.io/
 - **API:** https://internetdb.shodan.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Open ports, host names and known vulnerabilities for an IP address
 
-`web.shodan_internetdb_security.get` · `GET /{ip}` · passed 3/3 live tests, ~29 ms
+`web.shodan_internetdb_security.get` · `GET /{ip}` · passed 3/3 live tests, ~17 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

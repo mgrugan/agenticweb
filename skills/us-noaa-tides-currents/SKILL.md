@@ -6,13 +6,13 @@ Get tide predictions, observed water levels and station details for US coastal s
 - **Website:** https://api.tidesandcurrents.noaa.gov/api/prod/
 - **API:** https://api.tidesandcurrents.noaa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Metadata for one station
 
-`weather.us_noaa_tides_curren_tides.get` · `GET /mdapi/prod/webapi/stations/{station}.json` · passed 3/3 live tests, ~63 ms
+`weather.us_noaa_tides_curren_tides.get` · `GET /mdapi/prod/webapi/stations/{station}.json` · passed 3/3 live tests, ~28 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Tide predictions or observations for a station and date range
 
-`weather.us_noaa_tides_curren_tides2.get` · `GET /api/prod/datagetter` · passed 3/3 live tests, ~128 ms
+`weather.us_noaa_tides_curren_tides2.get` · `GET /api/prod/datagetter` · passed 3/3 live tests, ~24 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

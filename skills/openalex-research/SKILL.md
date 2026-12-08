@@ -6,13 +6,13 @@ Open catalogue of the world's research: find papers and researchers with citatio
 - **Website:** https://docs.openalex.org
 - **API:** https://api.openalex.org
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find research papers on a topic
 
-`science.openalex_research_works.search` · `GET /works` · passed 3/3 live tests, ~597 ms
+`science.openalex_research_works.search` · `GET /works` · passed 3/3 live tests, ~414 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Find a researcher
 
-`science.openalex_research_authors.search` · `GET /authors` · passed 3/3 live tests, ~191 ms
+`science.openalex_research_authors.search` · `GET /authors` · passed 3/3 live tests, ~371 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

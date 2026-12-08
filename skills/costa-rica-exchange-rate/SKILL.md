@@ -6,13 +6,13 @@ The Costa Rican colón's official buy and sell rate against the US dollar, from 
 - **Website:** https://tipodecambio.paginasweb.cr/
 - **API:** https://tipodecambio.paginasweb.cr
 - **robots.txt:** 4 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Today's buy and sell rate for the US dollar
 
-`finance.costa_rica_exchange_fx.get` · `GET /api` · passed 3/3 live tests, ~68 ms
+`finance.costa_rica_exchange_fx.get` · `GET /api` · passed 3/3 live tests, ~91 ms
 
 Example:
 

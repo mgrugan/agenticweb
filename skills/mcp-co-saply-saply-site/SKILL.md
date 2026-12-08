@@ -2,7 +2,7 @@
 
 Read what Saply is and costs, and request a demo for a lodge, no sign-in.
 
-Hosted MCP server `https://saply.co/mcp`, listed in the official MCP registry as `co.saply/saply-site`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://saply.co/mcp`, listed in the official MCP registry as `co.saply/saply-site`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

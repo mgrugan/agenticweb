@@ -6,13 +6,13 @@ Convert dates between the Gregorian and Islamic (Hijri) calendars and see a whol
 - **Website:** https://aladhan.com/islamic-calendar-api
 - **API:** https://api.aladhan.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Convert a Gregorian date to the Islamic calendar
 
-`data.aladhan_islamic_cale_calendar.get` · `GET /v1/gToH/{date}` · passed 3/3 live tests, ~26 ms
+`data.aladhan_islamic_cale_calendar.get` · `GET /v1/gToH/{date}` · passed 3/3 live tests, ~10 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get the Islamic dates and holidays for every day of a Gregorian month
 
-`data.aladhan_islamic_cale_calendar2.get` · `GET /v1/gToHCalendar/{month}/{year}` · passed 3/3 live tests, ~44 ms
+`data.aladhan_islamic_cale_calendar2.get` · `GET /v1/gToHCalendar/{month}/{year}` · passed 3/3 live tests, ~10 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

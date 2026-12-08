@@ -1,0 +1,444 @@
+{
+  "slug": "docs-leen-dev",
+  "name": "Leen Security",
+  "description": "",
+  "category": "web",
+  "homepage": "https://docs.leen.dev",
+  "apiBase": "https://api.leen.dev/v1",
+  "source": {
+    "kind": "site",
+    "url": "https://docs.leen.dev/openapi.json"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://docs.leen.dev",
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "title": "Introduction - Leen.dev Unified API for Security",
+        "links": 18
+      },
+      {
+        "path": "/llms.txt",
+        "status": 200,
+        "title": "",
+        "links": 0
+      },
+      {
+        "path": "/intro/introduction",
+        "status": 200,
+        "title": "Introduction - Leen.dev Unified API for Security",
+        "links": 18
+      }
+    ],
+    "forms": [],
+    "openSearch": [],
+    "apiSpecs": [
+      "https://docs.leen.dev/openapi.json"
+    ],
+    "llmsTxt": true,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "web.docs_leen_enrichments.get",
+      "name": "Get NVD Enrichment Data for CVEs",
+      "description": "Get NVD Enrichment Data for CVEs",
+      "method": "GET",
+      "path": "/enrichments/nvd",
+      "operationId": "get_nvd_enrichment",
+      "inputs": [
+        {
+          "name": "cve",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "updatedSince",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only records whose `updated_at` is at or after this time. Leen bumps `updated_at` whenever any field on a record changes, so this is the filter for an incremental sync: it returns records that are new and records that changed, and nothing that has stood still. Example: `2021-01-01T00:00:00+00:00`."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "How many records to return per page. The walk is the same either way; a larger page means fewer round trips and more memory per response."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Where to start, counted in records. Offset paging is stable only while the underlying data is; prefer the cursor for anything long-running."
+        },
+        {
+          "name": "excludeTotal",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Skip counting the total. Counting is the expensive half of a large query, so set this when you are walking every page anyway and never read `total`. `total` comes back null."
+        }
+      ],
+      "testedWith": {
+        "limit": 100
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 2018,
+          "bytes": 160953
+        },
+        {
+          "status": 200,
+          "latencyMs": 523,
+          "bytes": 160953
+        },
+        {
+          "status": 200,
+          "latencyMs": 305,
+          "bytes": 160953
+        }
+      ],
+      "responseShape": "{count:number,items:[{…}],total:number}"
+    },
+    {
+      "key": "web.docs_leen_integration.list",
+      "name": "List Integrations",
+      "description": "List every integration Leen supports, with optional filters. Unauthenticated, so it can be called before a connection exists. Integrations available only through Iris and deprecated integrations are left out unless requested. Icons are left out unless requested; logo_url, when set, points at the same logo.",
+      "method": "GET",
+      "path": "/integrations/",
+      "operationId": "list_integrations",
+      "inputs": [
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset index of items (starting from 0)"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Limit size (page size)"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by category, comma separated"
+        },
+        {
+          "name": "integration_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by integration_id, comma separated, case-insensitive"
+        },
+        {
+          "name": "include_iris_integrations",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include integrations that are available only through Iris"
+        },
+        {
+          "name": "include_deprecated",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include deprecated integrations"
+        },
+        {
+          "name": "include_icon",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include each integration's icon inline. When false, icon is an empty string; logo_url, when set, points at the same logo"
+        }
+      ],
+      "testedWith": {
+        "limit": 100
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 278,
+          "bytes": 105369
+        },
+        {
+          "status": 200,
+          "latencyMs": 272,
+          "bytes": 105369
+        },
+        {
+          "status": 200,
+          "latencyMs": 106,
+          "bytes": 105369
+        }
+      ],
+      "responseShape": "{count:number,items:[{…}],total:number}"
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "list_issues",
+      "path": "/appsec/issues",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_issue_by_id",
+      "path": "/appsec/issues/{issue_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_configuration_users",
+      "path": "/configuration/users",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_configuration_user",
+      "path": "/configuration/users/{user_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_cspm_alerts",
+      "path": "/cspm/alerts",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_cspm_compliance_data",
+      "path": "/cspm/compliance",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_cspm_compliance_findings",
+      "path": "/cspm/compliance_findings",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_edr_alerts",
+      "path": "/edr/alerts",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_edr_alert_by_id",
+      "path": "/edr/alerts/{alert_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_device_policies",
+      "path": "/edr/policies",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_device_groups",
+      "path": "/entities/device-groups",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_devices",
+      "path": "/entities/devices",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_device_by_id",
+      "path": "/entities/devices/{device_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_grc_assessments",
+      "path": "/grc/assessments",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_grc_assessment",
+      "path": "/grc/assessments/{assessment_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_grc_controls",
+      "path": "/grc/controls",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_grc_control",
+      "path": "/grc/controls/{control_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_grc_entities",
+      "path": "/grc/entities",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_grc_entity_by_id",
+      "path": "/grc/entities/{entity_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_grc_evidences",
+      "path": "/grc/evidences",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_idp_alerts",
+      "path": "/idp/alerts",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_idp_applications",
+      "path": "/idp/applications",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_idp_groups",
+      "path": "/idp/groups",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_idp_policies",
+      "path": "/idp/policies",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_idp_policy_applications",
+      "path": "/idp/policies/{policy_id}/applications",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_idp_policy_groups",
+      "path": "/idp/policies/{policy_id}/groups",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_idp_policy_users",
+      "path": "/idp/policies/{policy_id}/users",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_idp_users",
+      "path": "/idp/users",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_integration_by_id",
+      "path": "/integrations/{id}",
+      "reason": "needs inputs we can't fill without guessing (e.g. a record ID)"
+    },
+    {
+      "operationId": "get_attachments",
+      "path": "/itsm/attachments",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_attachment_by_id",
+      "path": "/itsm/attachments/{attachment_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_comments",
+      "path": "/itsm/comments",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_comment_by_id",
+      "path": "/itsm/comments/{comment_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_groups",
+      "path": "/itsm/groups",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_group_by_id",
+      "path": "/itsm/groups/{group_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "passthrough_list_projects",
+      "path": "/itsm/passthrough/projects",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "passthrough_list_assignable_users",
+      "path": "/itsm/passthrough/projects/{project_key}/assignable-users",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "passthrough_list_issue_types",
+      "path": "/itsm/passthrough/projects/{project_key}/issue-types",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "passthrough_list_create_fields",
+      "path": "/itsm/passthrough/projects/{project_key}/issue-types/{issue_type_id}/fields",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "passthrough_search_tickets",
+      "path": "/itsm/passthrough/tickets/search",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_projects",
+      "path": "/itsm/projects",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_project_by_id",
+      "path": "/itsm/projects/{project_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_tickets",
+      "path": "/itsm/tickets",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_ticket_by_identifier",
+      "path": "/itsm/tickets/by-identifier/{identifier}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_ticket_by_id",
+      "path": "/itsm/tickets/{ticket_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_users",
+      "path": "/itsm/users",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_user_by_id",
+      "path": "/itsm/users/{user_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_outbound_job",
+      "path": "/outbound-jobs/{job_id}",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "list_organizations",
+      "path": "/provisioning/organizations",
+      "reason": "requires authentication"
+    },
+    {
+      "operationId": "get_organization_by_id",
+      "path": "/provisioning/organizations/{organization_id}",
+      "reason": "requires authentication"
+    }
+  ],
+  "generatedAt": "2026-12-07T23:00:08.814Z",
+  "agentVersion": "0.1.0"
+}

@@ -6,7 +6,7 @@ Open data published by datadiscovery.nlm.nih.gov: search its datasets and read t
 - **Website:** https://datadiscovery.nlm.nih.gov
 - **API:** https://datadiscovery.nlm.nih.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -27,7 +27,7 @@ Example:
 
 ### MeSH 2023 - New Headings with Scope Notes
 
-`government.datadiscovery_nlm_ni_top2.get` · `GET /resource/aqtu-bnvm.json` · passed 3/3 live tests, ~300 ms
+`government.datadiscovery_nlm_ni_top2.get` · `GET /resource/aqtu-bnvm.json` · passed 3/3 live tests, ~273 ms
 
 This dataset includes all newly added MeSH Main Headings for 2023. Headings play a central role in MeSH vocabulary as a unit of Indexing and retrieval. With the exception of Class 3 Descriptors, all descriptors are organized into a numbered tree structure or hierarchy that allows users to browse in a orderly fashion from broader to narrower topics. Scope Notes provide a concis…
 
@@ -42,7 +42,7 @@ Example:
 
 ### MEDLINE/PubMed Baseline Statistics: Misc Report
 
-`government.datadiscovery_nlm_ni_top3.get` · `GET /resource/tap4-sm6y.json` · passed 3/3 live tests, ~1931 ms
+`government.datadiscovery_nlm_ni_top3.get` · `GET /resource/tap4-sm6y.json` · passed 3/3 live tests, ~1526 ms
 
 *A file containing all Misc Baseline Reports for 2018-2023 in their original format is available in the Attachments section below.* MEDLINE/PubMed annual statistical reports are based upon the data elements in the baseline versions of MEDLINE®/PubMed are available. For each year covered the reports include: total citations containing each element; total occurrences of each ele…
 
@@ -57,7 +57,7 @@ Example:
 
 ### MeSH Publication Types
 
-`government.datadiscovery_nlm_ni_top4.get` · `GET /resource/vwzh-6q7y.json` · passed 3/3 live tests, ~201 ms
+`government.datadiscovery_nlm_ni_top4.get` · `GET /resource/vwzh-6q7y.json` · passed 3/3 live tests, ~191 ms
 
 (Last updated - 2023) Publication Types (Publication Characteristics) are Descriptors that indicate what an indexed item is, (i.e., its genre, rather than what it is about - for example, Historical Article). They may include Publication Components, such as Charts; Publication Formats, such as Editorial; and Study Characteristics, such as Clinical Trial. They function as metada…
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on datadiscovery.nlm.nih.gov
 
-`government.datadiscovery_nlm_ni_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~73 ms
+`government.datadiscovery_nlm_ni_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~57 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on datadiscovery.nlm.nih.gov
 
-`government.datadiscovery_nlm_ni_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~2343 ms
+`government.datadiscovery_nlm_ni_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~140 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

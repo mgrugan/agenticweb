@@ -6,13 +6,13 @@ Cocktail and drink recipes: ingredients, measures, glass and instructions for th
 - **Website:** https://www.thecocktaildb.com/api.php
 - **API:** https://www.thecocktaildb.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### A random cocktail recipe
 
-`food.thecocktaildb_drinks_cocktails.get` · `GET /api/json/v1/1/random.php` · passed 3/3 live tests, ~184 ms
+`food.thecocktaildb_drinks_cocktails.get` · `GET /api/json/v1/1/random.php` · passed 3/3 live tests, ~142 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Find a cocktail recipe by name
 
-`food.thecocktaildb_drinks_cocktails.search` · `GET /api/json/v1/1/search.php` · passed 3/3 live tests, ~144 ms
+`food.thecocktaildb_drinks_cocktails.search` · `GET /api/json/v1/1/search.php` · passed 3/3 live tests, ~136 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Full recipe for a cocktail ID
 
-`food.thecocktaildb_drinks_cocktails2.get` · `GET /api/json/v1/1/lookup.php` · passed 3/3 live tests, ~130 ms
+`food.thecocktaildb_drinks_cocktails2.get` · `GET /api/json/v1/1/lookup.php` · passed 3/3 live tests, ~133 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

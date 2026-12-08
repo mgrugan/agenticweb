@@ -2,7 +2,7 @@
 
 Free Pre-K to 5th grade math worksheets, worksheet makers, quizzes, teaching tools and curricula.
 
-Hosted MCP server `https://animalmath.com/mcp`, listed in the official MCP registry as `com.animalmath/animal-math`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://animalmath.com/mcp`, listed in the official MCP registry as `com.animalmath/animal-math`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

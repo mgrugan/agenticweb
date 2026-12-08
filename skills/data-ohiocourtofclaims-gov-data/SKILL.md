@@ -6,13 +6,13 @@ Open data published by data.ohiocourtofclaims.gov: search its datasets and read 
 - **Website:** https://data.ohiocourtofclaims.gov
 - **API:** https://data.ohiocourtofclaims.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Case Index Report
 
-`government.data_ohiocourtofclai_top1.get` · `GET /resource/m2gq-jbvx.json` · passed 3/3 live tests, ~864 ms
+`government.data_ohiocourtofclai_top1.get` · `GET /resource/m2gq-jbvx.json` · passed 3/3 live tests, ~1202 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Public Records Cases - from EVENT LISTING
 
-`government.data_ohiocourtofclai_top2.get` · `GET /resource/fxn9-cg25.json` · passed 3/3 live tests, ~381 ms
+`government.data_ohiocourtofclai_top2.get` · `GET /resource/fxn9-cg25.json` · passed 3/3 live tests, ~436 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Wrongful Imprisonment
 
-`government.data_ohiocourtofclai_top3.get` · `GET /resource/c4kc-r72v.json` · passed 3/3 live tests, ~156 ms
+`government.data_ohiocourtofclai_top3.get` · `GET /resource/c4kc-r72v.json` · passed 3/3 live tests, ~177 ms
 
 Example:
 
@@ -51,7 +51,7 @@ Example:
 
 ### Pending WI Cases
 
-`government.data_ohiocourtofclai_top4.get` · `GET /resource/9gm2-xc4c.json` · passed 3/3 live tests, ~148 ms
+`government.data_ohiocourtofclai_top4.get` · `GET /resource/9gm2-xc4c.json` · passed 3/3 live tests, ~135 ms
 
 Example:
 
@@ -64,7 +64,7 @@ Example:
 
 ### Search the datasets published on data.ohiocourtofclaims.gov
 
-`government.data_ohiocourtofclai_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~87 ms
+`government.data_ohiocourtofclai_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~72 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -87,7 +87,7 @@ Example:
 
 ### Get rows from any dataset on data.ohiocourtofclaims.gov
 
-`government.data_ohiocourtofclai_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~236 ms
+`government.data_ohiocourtofclai_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~969 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

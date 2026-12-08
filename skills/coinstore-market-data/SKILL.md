@@ -6,13 +6,13 @@ Coinstore crypto exchange: latest price and 24-hour statistics for every market.
 - **Website:** https://coinstore-openapi.github.io/en/
 - **API:** https://api.coinstore.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Price and 24-hour statistics for every market
 
-`finance.coinstore_market_dat_prices.list` · `GET /api/v1/market/tickers` · passed 3/3 live tests, ~312 ms
+`finance.coinstore_market_dat_prices.list` · `GET /api/v1/market/tickers` · passed 3/3 live tests, ~381 ms
 
 Example:
 

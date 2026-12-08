@@ -6,13 +6,13 @@ New Zealand earthquakes and volcano alert levels from GeoNet.
 - **Website:** https://api.geonet.org.nz
 - **API:** https://api.geonet.org.nz
 - **robots.txt:** 4 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current volcanic alert level for each NZ volcano
 
-`science.geonet_nz_hazards_volcanoes.get` · `GET /volcano/val` · passed 3/3 live tests, ~431 ms
+`science.geonet_nz_hazards_volcanoes.get` · `GET /volcano/val` · passed 3/3 live tests, ~167 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Recent NZ earthquakes felt at or above an intensity
 
-`science.geonet_nz_hazards_earthquakes.get` · `GET /quake` · passed 3/3 live tests, ~240 ms
+`science.geonet_nz_hazards_earthquakes.get` · `GET /quake` · passed 3/3 live tests, ~178 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Look up internet exchanges and networks: where operators interconnect, by countr
 - **Website:** https://docs.peeringdb.com/api_specs/
 - **API:** https://www.peeringdb.com
 - **robots.txt:** 4 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Internet exchanges in a country
 
-`developer.peeringdb_interconne_internet.get` · `GET /api/ix` · passed 3/3 live tests, ~142 ms
+`developer.peeringdb_interconne_internet.get` · `GET /api/ix` · passed 3/3 live tests, ~85 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

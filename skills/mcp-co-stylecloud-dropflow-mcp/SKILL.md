@@ -2,7 +2,7 @@
 
 Docs, block library and changelog for DropFlow, the free-form canvas page builder for WordPress.
 
-Hosted MCP server `https://dropflow.stylecloud.co/mcp`, listed in the official MCP registry as `co.stylecloud.dropflow/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://dropflow.stylecloud.co/mcp`, listed in the official MCP registry as `co.stylecloud.dropflow/mcp`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Search NASA's library of space photos, videos and audio, which are generally fre
 - **Website:** https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf
 - **API:** https://images-api.nasa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search NASA images, videos and audio
 
-`media.nasa_image_library_images.search` · `GET /search` · passed 3/3 live tests, ~219 ms
+`media.nasa_image_library_images.search` · `GET /search` · passed 3/3 live tests, ~165 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Example:
 
 ### Download links for all sizes of one item
 
-`media.nasa_image_library_images.get` · `GET /asset/{nasa_id}` · passed 3/3 live tests, ~221 ms
+`media.nasa_image_library_images.get` · `GET /asset/{nasa_id}` · passed 3/3 live tests, ~166 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

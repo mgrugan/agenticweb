@@ -6,13 +6,13 @@ Open data published by data.mmcp.ms.gov: search its datasets and read their rows
 - **Website:** https://data.mmcp.ms.gov
 - **API:** https://data.mmcp.ms.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Special Overlay
 
-`government.data_mmcp_ms_data_top2.get` · `GET /resource/uis2-jyrp.json` · passed 3/3 live tests, ~838 ms
+`government.data_mmcp_ms_data_top2.get` · `GET /resource/uis2-jyrp.json` · passed 3/3 live tests, ~1322 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Lot Lines
 
-`government.data_mmcp_ms_data_top4.get` · `GET /resource/uaz4-fmd6.json` · passed 3/3 live tests, ~376 ms
+`government.data_mmcp_ms_data_top4.get` · `GET /resource/uaz4-fmd6.json` · passed 3/3 live tests, ~266 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Search the datasets published on data.mmcp.ms.gov
 
-`government.data_mmcp_ms_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~89 ms
+`government.data_mmcp_ms_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~68 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -62,10 +62,11 @@ Example:
 ## Site map
 
 Crawled 1 page(s) on https://data.mmcp.ms.gov.
+Forms found: 2 (2 search).
 
 ## Not used
 
 - `/resource/jggh-tphn.json`: failed live test: response exceeds 1000000 bytes
-- `/resource/quj8-9rcw.json`: failed live test: response exceeds 1000000 bytes
+- `/resource/quj8-9rcw.json`: failed live test: timeout
 - `/resource/{dataset_id}.json`: failed live test: response exceeds 1000000 bytes
 

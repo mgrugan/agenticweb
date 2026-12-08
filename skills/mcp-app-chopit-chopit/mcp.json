@@ -7,7 +7,7 @@
     {
       "name": "open_chopit",
       "title": "Open Chop it",
-      "description": "Opens a Chop it screen when someone asks to see the app or a widget. view selects the screen; recipeId opens a recipe. Shows the requested screen in chat or continues the task conversationally, with no account changes or draft creation. Available anonymously; private screens need sign-in. For a requested visual picker in Work, use view shopping with shoppingQuestion. Skip questions already answered. For an explicit list review, open its exact review. First obtain the list’s handoffUrl with shop_week or open_shop_handoff, then pass shoppingReviewToken with view shopping, shoppingCountry and sho",
+      "description": "Opens a Chop it screen when someone asks to see the app or a widget. view selects the screen; recipeId opens a recipe. Shows the requested screen in chat or continues the task conversationally, with no account changes or draft creation. Available anonymously; private screens need sign-in. For a requested visual picker in Work, use view shopping with shoppingQuestion. Skip questions already answered. For an explicit list review, open its exact review. First obtain the list’s handoffUrl with create_shopping_list with reviewLink:true or open_shop_handoff, then pass shoppingReviewToken with view s",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -257,63 +257,36 @@
       "key": "tools.chopit_open_chopit.get"
     },
     {
-      "name": "search_recipes",
-      "title": "Search Chop it recipes",
-      "description": "Searches catalogue titles/query text with protein, cuisine, dietary and time filters; returns recipe cards, not method steps. Structured filters are hard constraints; dinner intent excludes sides. Ingredients mentioned in query are not an exact ingredient-set filter: verify matches with get_recipe. limit is at most 20; nextOffset/hasMore paginate total matches. Guests search the guest collection including all ten seasonal Chef IQ weeks; linked accounts search the full catalogue. Read-only; changes no draft.",
+      "name": "get_pantry",
+      "title": "See what's in the pantry",
+      "description": "Reads current Pantry items, locations, quantities, fullness and expiry; supersedes remembered stock. includeTrolleyQuote adds saved quoted prices. Relevant to cooking from stock or using it up; ordinary dinner ideas need no Pantry read. Without a linked account it returns an empty result and a note on planning without one.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "query": {
+          "purchaseLotsFor": {
             "type": "string",
-            "minLength": 1,
-            "description": "What to search the Chop it catalogue for, e.g. 'chicken traybake'."
+            "format": "uuid",
+            "description": "Read original pack prices, brands and remaining amounts for this exact Pantry row."
           },
-          "limit": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 20,
-            "default": 8,
-            "description": "Page size. total in the result is the whole match count."
-          },
-          "offset": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 1000000,
-            "description": "Start at 0, then pass nextOffset from the previous page while hasMore is true."
-          },
-          "filters": {
-            "type": "object",
-            "properties": {
-              "minFibreG": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 100,
-                "description": "Minimum credible estimated fibre grams per serving; unknown nutrition is not a match."
-              },
-              "maxTimeMins": {
-                "type": "integer",
-                "exclusiveMinimum": 0
-              },
-              "dietary": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "e.g. vegetarian, vegan, gluten-conscious"
-              },
-              "cuisine": {
-                "type": "string"
-              },
-              "protein": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "e.g. chicken, beef, fish, veg"
-              }
-            },
-            "additionalProperties": false
-          },
+          "includeTrolleyQuote": {
+            "type": "boolean",
+            "description": "Read the last explicitly saved trolley estimate, including any individual prices."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.chopit_get_pantry.get"
+    },
+    {
+      "name": "get_my_week",
+      "title": "See what I'm cooking this week",
+      "description": "Reads This Week's dinners and portions without planning or changing anything. While This Week is empty, starterWeeks holds ten seasonal Chef IQ weeks to offer first; plan_week (request.action=create) uses one with its five recipe ids in includeRecipeIds. shoppingListId identifies a matching owned snapshot, or a read-only week: reference for an app-created week. get_shopping_list reads its latest revision, line IDs and Pantry coverage; browser-only ticks/extras/overrides are unavailable. A none/stale/unavailable list is not permission to create one. Without a linked account it returns an empty ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
           "region": {
             "type": "string",
             "enum": [
@@ -323,18 +296,25 @@
             "description": "Names and measures for this result. US gives US ingredient names, oz/lb, US fl oz and °F with the metric figure in brackets; UK gives the recipe as written. Defaults to the account's saved region, otherwise UK metric. Saves nothing: update_food_preferences saves a region."
           }
         },
-        "required": [
-          "query"
-        ],
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "verified": true,
-      "testedWith": {
-        "query": "coffee",
-        "limit": 3
+      "testedWith": {},
+      "key": "tools.chopit_get_my_week.get"
+    },
+    {
+      "name": "get_food_preferences",
+      "title": "See food preferences",
+      "description": "Returns the account's food preferences, the same record the app's Food preferences settings show: the diet (none, vegetarian, vegan or pescatarian), the foods to avoid (fourteen common foods such as milk, eggs, peanuts or gluten) and dislikes (other foods the household doesn't eat). Every planning, search and recipe tool applies these on each call. Also returns the saved UK/US region for recipe and shopping-list presentation. An unset region or OTHER means keep original metric in chat unless the user specifies UK/US. Read-only. Without a linked account it returns an empty result and a note on ",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
       },
-      "key": "tools.chopit_search_recipes.search"
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.chopit_get_food_preferences.get"
     }
   ]
 }

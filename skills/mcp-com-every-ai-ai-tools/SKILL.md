@@ -2,7 +2,7 @@
 
 Pick the right AI tool for any task: search 2,000+ reviewed AI tools, or list yours on EveryAI.
 
-Hosted MCP server `https://api.every-ai.com/mcp`, listed in the official MCP registry as `com.every-ai/ai-tools`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.every-ai.com/mcp`, listed in the official MCP registry as `com.every-ai/ai-tools`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

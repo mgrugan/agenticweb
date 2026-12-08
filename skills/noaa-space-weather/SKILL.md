@@ -6,13 +6,13 @@ Space weather from NOAA's Space Weather Prediction Center: the geomagnetic Kp in
 - **Website:** https://www.swpc.noaa.gov
 - **API:** https://services.swpc.noaa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Kp index observed and forecast for the next 3 days (aurora outlook)
 
-`science.noaa_space_weather_aurora.get` · `GET /products/noaa-planetary-k-index-forecast.json` · passed 3/3 live tests, ~132 ms
+`science.noaa_space_weather_aurora.get` · `GET /products/noaa-planetary-k-index-forecast.json` · passed 3/3 live tests, ~142 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Current and predicted radio blackout, solar radiation and geomagnetic storm l…
 
-`science.noaa_space_weather_storms.get` · `GET /products/noaa-scales.json` · passed 3/3 live tests, ~109 ms
+`science.noaa_space_weather_storms.get` · `GET /products/noaa-scales.json` · passed 3/3 live tests, ~225 ms
 
 Current and predicted radio blackout, solar radiation and geomagnetic storm levels
 
@@ -40,7 +40,7 @@ Example:
 
 ### Observed Kp index for the past week
 
-`science.noaa_space_weather_aurora2.get` · `GET /products/noaa-planetary-k-index.json` · passed 3/3 live tests, ~142 ms
+`science.noaa_space_weather_aurora2.get` · `GET /products/noaa-planetary-k-index.json` · passed 3/3 live tests, ~104 ms
 
 Example:
 

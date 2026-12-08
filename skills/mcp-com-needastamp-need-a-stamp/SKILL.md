@@ -2,7 +2,7 @@
 
 Move inherited or gifted US shares without a bank visit: medallion stamp, forms and filing.
 
-Hosted MCP server `https://needastamp.com/mcp`, listed in the official MCP registry as `com.needastamp/need-a-stamp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://needastamp.com/mcp`, listed in the official MCP registry as `com.needastamp/need-a-stamp`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Gas blending calculator for scuba divers: nitrox, trimix, heliair, heliox, MOD, best mix and fills.
 
-Hosted MCP server `https://indamix.divingtechnics.com/mcp`, listed in the official MCP registry as `com.divingtechnics.indamix/indamix`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://indamix.divingtechnics.com/mcp`, listed in the official MCP registry as `com.divingtechnics.indamix/indamix`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

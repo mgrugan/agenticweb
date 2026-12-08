@@ -2,7 +2,7 @@
 
 Search furnished sublets and mid-term rentals on Ohana, read listing details and host profiles.
 
-Hosted MCP server `https://liveohana.ai/mcp`, listed in the official MCP registry as `ai.liveohana/ohana`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://liveohana.ai/mcp`, listed in the official MCP registry as `ai.liveohana/ohana`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

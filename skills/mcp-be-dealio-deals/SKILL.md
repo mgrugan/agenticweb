@@ -2,7 +2,7 @@
 
 Today's promotions from 50+ Belgian retailers, each discount worked out per item. Read-only.
 
-Hosted MCP server `https://dealio.be/mcp`, listed in the official MCP registry as `be.dealio/deals`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://dealio.be/mcp`, listed in the official MCP registry as `be.dealio/deals`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

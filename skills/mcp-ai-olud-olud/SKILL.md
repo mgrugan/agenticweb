@@ -2,7 +2,7 @@
 
 Search 12,000+ open-source AI projects, model prices and open-source alternatives.
 
-Hosted MCP server `https://olud.ai/mcp.php`, listed in the official MCP registry as `ai.olud/olud`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://olud.ai/mcp.php`, listed in the official MCP registry as `ai.olud/olud`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

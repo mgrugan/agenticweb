@@ -6,13 +6,13 @@ Open data published by data.colorado.gov: search its datasets and read their row
 - **Website:** https://data.colorado.gov
 - **API:** https://data.colorado.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Business Entities in Colorado
 
-`government.data_colorado_data_top1.get` · `GET /resource/4ykn-tg5h.json` · passed 3/3 live tests, ~321 ms
+`government.data_colorado_data_top1.get` · `GET /resource/4ykn-tg5h.json` · passed 3/3 live tests, ~378 ms
 
 Recent modifications in the data transformation process may result in data changes. Additional details about the changes can be found here: https://data.colorado.gov/stories/s/pbek-aaa3 Colorado Business Entities (corporations, LLCs, etc.) registered with the Colorado Department of State (CDOS) since 1864.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Professional and Occupational Licenses in Colorado
 
-`government.data_colorado_data_top3.get` · `GET /resource/7s5z-vewr.json` · passed 3/3 live tests, ~728 ms
+`government.data_colorado_data_top3.get` · `GET /resource/7s5z-vewr.json` · passed 3/3 live tests, ~2176 ms
 
 Professional and occupational license types in Colorado from the Department of Regulatory Agencies (DORA).
 
@@ -42,7 +42,7 @@ Example:
 
 ### Colorado Licensed Child Care Facilities Report
 
-`government.data_colorado_data_top4.get` · `GET /resource/a9rr-k8mu.json` · passed 3/3 live tests, ~403 ms
+`government.data_colorado_data_top4.get` · `GET /resource/a9rr-k8mu.json` · passed 3/3 live tests, ~659 ms
 
 This dataset includes all non-24 hour licensed child care facilities in the State of Colorado. It is updated monthly, and is intended for public use. It includes CDEC-issued child care license numbers, legal business names as they appear in the licensing application, the types of service the programs provide, the physical location addresses of the programs as they appear in th…
 
@@ -57,7 +57,7 @@ Example:
 
 ### Search the datasets published on data.colorado.gov
 
-`government.data_colorado_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~132 ms
+`government.data_colorado_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~82 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Example:
 
 ### Get rows from any dataset on data.colorado.gov
 
-`government.data_colorado_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~702 ms
+`government.data_colorado_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~184 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Browse and search statistics tables from the Statistical Committee of Armenia.
 - **Website:** https://statbank.armstat.am/
 - **API:** https://statbank.armstat.am
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List subject areas
 
-`data.am_armenia_armstatba_pxweb.get` · `GET /api/v1/en/ArmStatBank/` · passed 3/3 live tests, ~837 ms
+`data.am_armenia_armstatba_pxweb.get` · `GET /api/v1/en/ArmStatBank/` · passed 3/3 live tests, ~901 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Search tables by word
 
-`data.am_armenia_armstatba_pxweb.search` · `GET /api/v1/en/ArmStatBank` · passed 3/3 live tests, ~903 ms
+`data.am_armenia_armstatba_pxweb.search` · `GET /api/v1/en/ArmStatBank` · passed 3/3 live tests, ~889 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

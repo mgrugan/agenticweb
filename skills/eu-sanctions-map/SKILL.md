@@ -6,13 +6,13 @@ Overview of every sanctions regime in force in the EU: which country or theme it
 - **Website:** https://www.sanctionsmap.eu/
 - **API:** https://www.sanctionsmap.eu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### All EU sanctions regimes with their measures
 
-`finance.eu_sanctions_map_sanctions.get` · `GET /api/v1/regime` · passed 3/3 live tests, ~706 ms
+`finance.eu_sanctions_map_sanctions.get` · `GET /api/v1/regime` · passed 3/3 live tests, ~613 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Details of one sanctions regime, including legal acts and guidance
 
-`finance.eu_sanctions_map_sanctions2.get` · `GET /api/v1/regime/{id}` · passed 3/3 live tests, ~658 ms
+`finance.eu_sanctions_map_sanctions2.get` · `GET /api/v1/regime/{id}` · passed 3/3 live tests, ~424 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

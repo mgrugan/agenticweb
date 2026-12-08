@@ -6,13 +6,13 @@ Browse the Croatian statistics office's databases and the tables inside each one
 - **Website:** https://web.dzs.hr/PXWeb/
 - **API:** https://web.dzs.hr
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Folders in a database
 
-`data.hr_croatia_dzs_pxweb_pxweb.get` · `GET /PXWeb/api/v1/en/{database}` · passed 3/3 live tests, ~712 ms
+`data.hr_croatia_dzs_pxweb_pxweb.get` · `GET /PXWeb/api/v1/en/{database}` · passed 3/3 live tests, ~388 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

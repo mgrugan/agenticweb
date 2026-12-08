@@ -6,13 +6,13 @@ Turn an aircraft's 24-bit transponder code into its registration, type and opera
 - **Website:** https://hexdb.io/
 - **API:** https://hexdb.io
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Aircraft details by ICAO hex code
 
-`travel.intl_hexdb_aircraft_aviation.get` · `GET /api/v1/aircraft/{hex}` · passed 3/3 live tests, ~27 ms
+`travel.intl_hexdb_aircraft_aviation.get` · `GET /api/v1/aircraft/{hex}` · passed 3/3 live tests, ~65 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Checks Sydney homes for sale against a buyer's budget, school zone, commute and area, with reasons.
 
-Hosted MCP server `https://app.sagashi.au/mcp`, listed in the official MCP registry as `au.sagashi/sagashi`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://app.sagashi.au/mcp`, listed in the official MCP registry as `au.sagashi/sagashi`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

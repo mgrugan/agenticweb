@@ -6,13 +6,13 @@ Search Iceland's official statistics for population tables and browse the subjec
 - **Website:** https://statice.is/
 - **API:** https://px.hagstofa.is
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search tables in a subject database
 
-`government.statistics_iceland_statistics.search` · `GET /pxen/api/v1/en/{database}` · passed 3/3 live tests, ~278 ms
+`government.statistics_iceland_statistics.search` · `GET /pxen/api/v1/en/{database}` · passed 3/3 live tests, ~335 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -5,17 +5,22 @@
   "url": "https://mcp.marchindex.com/mcp",
   "tools": [
     {
-      "name": "list_recent_models",
-      "title": "list_recent_models",
-      "description": "AI models released in the last N days (default 30, max 90), newest first.",
+      "name": "search_models",
+      "title": "search_models",
+      "description": "Search published AI model releases on ModelMarch by name, vendor or family, and return compact results with official_source and page_url. Use this to find a model; then call get_model with its slug for the full record. For models released in a recent date window with no name query, use list_recent_models instead. query is required (2+ letters, no wildcards); the vendor filter only narrows it. Results are paged (default 10, max 20; offset max 80); unmatched queries return total_matches: 0. Rate-limited with other search tools (20/min); details in about_marchindex.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
-          "days": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 90
+          "query": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Free-text search (max 100 characters, at least 2 letters or digits). Matched against names and text. Wildcards and match-all queries (*, %, all) are rejected."
+          },
+          "vendor": {
+            "description": "Optional vendor name or whole word of it (for example 'google'), 3-60 characters. Narrows the query; it does not list a vendor's models on its own.",
+            "type": "string",
+            "maxLength": 60
           },
           "limit": {
             "description": "Page size, default 10, max 20",
@@ -24,7 +29,45 @@
             "maximum": 20
           },
           "offset": {
-            "description": "Result offset, max 80",
+            "description": "Result offset, max 80. next_offset is null when there is no further page; offset deeper than 80 is rejected.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 80
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.marchindex_search_models.search"
+    },
+    {
+      "name": "list_recent_models",
+      "title": "list_recent_models",
+      "description": "List AI model releases from the last N days (default 7, max 30), newest first, with official_source and page_url. Use this for a recency window with no name query. To find a model by name, vendor or family, use search_models; for the full record, use get_model with its slug. Results are paged (default 10, max 20; offset max 80); unmatched queries return total_matches: 0. Rate-limited with other search tools (20/min); details in about_marchindex.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "days": {
+            "description": "Lookback window in days, default 7, min 1, max 30.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "limit": {
+            "description": "Page size, default 10, max 20",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "offset": {
+            "description": "Result offset, max 80. next_offset is null when there is no further page; offset deeper than 80 is rejected.",
             "type": "integer",
             "minimum": 0,
             "maximum": 80
@@ -38,19 +81,35 @@
       "key": "tools.marchindex_list_recent_models.get"
     },
     {
-      "name": "upcoming_effective_dates",
-      "title": "upcoming_effective_dates",
-      "description": "Laws taking effect in the next N days (default 180, max 365), soonest first. Not legal advice.",
+      "name": "search_laws",
+      "title": "search_laws",
+      "description": "Search published privacy, cybersecurity and AI laws on LawMarch by name or topic, with optional jurisdiction, category and status filters. Use topic=breach-notification or human-oversight to list the relevant provisions by article cite and title; call get_law with the slug for the passages quoted word for word from the official text. Use this to find laws; then call get_law with the slug for the full record and provisions. For bills still in a legislature, use pending_bills; for laws about to take effect, use upcoming_effective_dates. query is required (2+ letters, no wildcards); the filters o",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
-          "days": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 365
+          "query": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Free-text search (max 100 characters, at least 2 letters or digits). Matched against names and text. Wildcards and match-all queries (*, %, all) are rejected."
           },
           "jurisdiction": {
+            "description": "Optional jurisdiction or region name or whole word of it (for example 'european union' or 'china'), or a 2-letter code (US is United States federal law, UK or GB is the United Kingdom, EU is European Union; not member states or Crown Dependencies); 2-60 characters.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "category": {
+            "description": "Optional category; matches the primary category or a secondary category as a whole word (for example breach-notification).",
+            "type": "string",
+            "maxLength": 60
+          },
+          "status": {
+            "description": "Optional status as a whole word or phrase (for example 'in force').",
+            "type": "string",
+            "maxLength": 60
+          },
+          "topic": {
+            "description": "Optional topic. Only 'breach-notification' and 'human-oversight' are accepted; those results list the matching provisions by cite and title (key_provisions); get_law returns the quoted text.",
             "type": "string",
             "maxLength": 60
           },
@@ -61,7 +120,50 @@
             "maximum": 20
           },
           "offset": {
-            "description": "Result offset, max 80",
+            "description": "Result offset, max 80. next_offset is null when there is no further page; offset deeper than 80 is rejected.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 80
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.marchindex_search_laws.search"
+    },
+    {
+      "name": "upcoming_effective_dates",
+      "title": "upcoming_effective_dates",
+      "description": "List laws that take effect in the next N days (default 180, max 365), soonest first, with official source and page_url. Use this for a forward-looking effective-date window. To search laws by name or topic, use search_laws; for the full record, use get_law with its slug; for bills not yet enacted, use pending_bills. Results are paged (default 10, max 20; offset max 80); unmatched queries return total_matches: 0. Rate-limited with other search tools (20/min); details in about_marchindex. Not legal advice.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "days": {
+            "description": "Forward window in days, default 180, min 1, max 365.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "jurisdiction": {
+            "description": "Optional jurisdiction name, whole word of it, or 2-letter code (US, UK/GB, EU, FR, and so on); 2-60 characters.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "limit": {
+            "description": "Page size, default 10, max 20",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "offset": {
+            "description": "Result offset, max 80. next_offset is null when there is no further page; offset deeper than 80 is rejected.",
             "type": "integer",
             "minimum": 0,
             "maximum": 80
@@ -77,20 +179,23 @@
     {
       "name": "pending_bills",
       "title": "pending_bills",
-      "description": "Privacy/AI bills tracked by LawMarch, with last action and the legislature's page. Defaults to in-committee (pending) bills; pass status=draft, dead, or all for the other tracked counts. Not legal advice.",
+      "description": "List privacy and AI bills tracked by LawMarch, with last action and the legislature's page. Defaults to in-committee (pending) bills; pass status=draft, dead, in_committee, pending, or all for the other tracked counts. Use this for legislation that has not been enacted. For published laws, use search_laws or get_law; for upcoming effective dates of published laws, use upcoming_effective_dates. Optional query and jurisdiction. Results are paged (default 10, max 20; offset max 80); unmatched queries return total_matches: 0. Rate-limited with other search tools (20/min); details in about_marchind",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "maxLength": 100
+            "maxLength": 100,
+            "description": "Free-text search (max 100 characters, at least 2 letters or digits). Matched against names and text. Wildcards and match-all queries (*, %, all) are rejected."
           },
           "jurisdiction": {
+            "description": "Optional jurisdiction name, whole word of it, or 2-letter code (US, UK/GB, EU, FR, and so on); 2-60 characters.",
             "type": "string",
             "maxLength": 60
           },
           "status": {
+            "description": "Bill status filter: pending or in_committee (the default if omitted), draft, dead, or all.",
             "type": "string",
             "maxLength": 60
           },
@@ -101,7 +206,7 @@
             "maximum": 20
           },
           "offset": {
-            "description": "Result offset, max 80",
+            "description": "Result offset, max 80. next_offset is null when there is no further page; offset deeper than 80 is rejected.",
             "type": "integer",
             "minimum": 0,
             "maximum": 80
@@ -117,14 +222,15 @@
     {
       "name": "search_connectors",
       "title": "search_connectors",
-      "description": "Search published AI connectors and MCP servers by name or publisher.",
+      "description": "Search published AI connectors and MCP servers on ConnectorMarch by name or publisher, and return compact results with official_source and page_url. Use this to find a connector; then call get_connector with its slug for the full record. Do not use this for this server's own metadata (use about_marchindex). query is required (2+ letters, no wildcards). Results are paged (default 10, max 20; offset max 80); unmatched queries return total_matches: 0. If no connectors are published yet, total_matches is 0 and a note says listings are still in review. Rate-limited with other search tools (20/min);",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "maxLength": 100
+            "maxLength": 100,
+            "description": "Free-text search (max 100 characters, at least 2 letters or digits). Matched against names and text. Wildcards and match-all queries (*, %, all) are rejected."
           },
           "limit": {
             "description": "Page size, default 10, max 20",
@@ -133,7 +239,7 @@
             "maximum": 20
           },
           "offset": {
-            "description": "Result offset, max 80",
+            "description": "Result offset, max 80. next_offset is null when there is no further page; offset deeper than 80 is rejected.",
             "type": "integer",
             "minimum": 0,
             "maximum": 80

@@ -6,13 +6,13 @@ Search NASA's catalogue of Earth-observation datasets and the individual satelli
 - **Website:** https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html
 - **API:** https://cmr.earthdata.nasa.gov
 - **robots.txt:** 19 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search datasets by keyword
 
-`science.us_nasa_earthdata_cm_satellite.search` · `GET /search/collections.json` · passed 3/3 live tests, ~189 ms
+`science.us_nasa_earthdata_cm_satellite.search` · `GET /search/collections.json` · passed 3/3 live tests, ~506 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### List files in a dataset
 
-`science.us_nasa_earthdata_cm_satellite.get` · `GET /search/granules.json` · passed 3/3 live tests, ~201 ms
+`science.us_nasa_earthdata_cm_satellite.get` · `GET /search/granules.json` · passed 3/3 live tests, ~210 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

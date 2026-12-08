@@ -6,13 +6,13 @@ Get hourly electricity spot prices for a Swedish price area on a given day.
 - **Website:** https://www.elprisetjustnu.se/elpris-api
 - **API:** https://www.elprisetjustnu.se
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Hourly prices for a day and area
 
-`finance.se_elprisetjustnu_electricity.get` · `GET /api/v1/prices/{year}/{dayArea}.json` · passed 3/3 live tests, ~32 ms
+`finance.se_elprisetjustnu_electricity.get` · `GET /api/v1/prices/{year}/{dayArea}.json` · passed 3/3 live tests, ~35 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

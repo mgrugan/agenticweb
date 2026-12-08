@@ -2,7 +2,7 @@
 
 Artigos de lei, súmulas e temas do STF, STJ e TST com o link da fonte oficial. Grátis, sem login.
 
-Hosted MCP server `https://leis.kivohub.ai/mcp?src=registro`, listed in the official MCP registry as `ai.kivohub/pesquisa-de-leis`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://leis.kivohub.ai/mcp?src=registro`, listed in the official MCP registry as `ai.kivohub/pesquisa-de-leis`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Imóveis de alto padrão em São Paulo e Alphaville, com oportunidades de preço. Por André Prazeres.
 
-Hosted MCP server `https://andreprazeresimoveis.com.br/mcp`, listed in the official MCP registry as `br.com.andreprazeresimoveis/faro`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://andreprazeresimoveis.com.br/mcp`, listed in the official MCP registry as `br.com.andreprazeresimoveis/faro`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

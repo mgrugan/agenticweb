@@ -2,7 +2,7 @@
 
 Find participating local businesses, read published facts, and request a quote, callback or booking.
 
-Hosted MCP server `https://api.advocatemcp.com/mcp`, listed in the official MCP registry as `com.advocatemcp/advocate`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.advocatemcp.com/mcp`, listed in the official MCP registry as `com.advocatemcp/advocate`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Find any city, town or place in the world: its coordinates, country, timezone an
 - **Website:** https://open-meteo.com/en/docs/geocoding-api
 - **API:** https://geocoding-api.open-meteo.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find a place by name
 
-`places.open_meteo_places_place.get` · `GET /v1/search` · passed 3/3 live tests, ~204 ms
+`places.open_meteo_places_place.get` · `GET /v1/search` · passed 3/3 live tests, ~97 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

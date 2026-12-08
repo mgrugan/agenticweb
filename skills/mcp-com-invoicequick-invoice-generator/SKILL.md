@@ -2,7 +2,7 @@
 
 Create a free invoice PDF with preview and download links. No account or sign-in needed.
 
-Hosted MCP server `https://invoicequick.com/mcp/generator`, listed in the official MCP registry as `com.invoicequick/invoice-generator`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://invoicequick.com/mcp/generator`, listed in the official MCP registry as `com.invoicequick/invoice-generator`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

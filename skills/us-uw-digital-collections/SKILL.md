@@ -6,13 +6,13 @@ Search the University of Washington Libraries' digitised photographs, maps and d
 - **Website:** https://digitalcollections.lib.washington.edu
 - **API:** https://digitalcollections.lib.washington.edu
 - **robots.txt:** 181 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the digital collections by keyword
 
-`education.us_uw_digital_collec_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~2107 ms
+`education.us_uw_digital_collec_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~1404 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

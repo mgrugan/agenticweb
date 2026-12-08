@@ -6,13 +6,13 @@ Search Croatia's government open-data catalogue.
 - **Website:** https://data.gov.hr/
 - **API:** https://data.gov.hr
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search datasets
 
-`data.hr_open_data_catalog.search` · `GET /ckan/api/3/action/package_search` · passed 3/3 live tests, ~415 ms
+`data.hr_open_data_catalog.search` · `GET /ckan/api/3/action/package_search` · passed 3/3 live tests, ~315 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

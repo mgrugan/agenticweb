@@ -2,7 +2,7 @@
 
 Dish-first ratings (0–10), 50+ walking food trails & 19 vegetarian guides across 22 cities.
 
-Hosted MCP server `https://khaugully.app/mcp`, listed in the official MCP registry as `app.khaugully/khaugully`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://khaugully.app/mcp`, listed in the official MCP registry as `app.khaugully/khaugully`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

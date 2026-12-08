@@ -6,13 +6,13 @@ Turn a New York State street address into coordinates using the state's official
 - **Website:** https://gis.ny.gov/address-geocoder
 - **API:** https://gisservices.its.ny.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Geocode a New York address
 
-`places.us_ny_state_geocoder_geocoding.list` · `GET /arcgis/rest/services/Locators/Street_and_Address_Composite/GeocodeServer/findAddressCandidates` · passed 3/3 live tests, ~103 ms
+`places.us_ny_state_geocoder_geocoding.list` · `GET /arcgis/rest/services/Locators/Street_and_Address_Composite/GeocodeServer/findAddressCandidates` · passed 3/3 live tests, ~81 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

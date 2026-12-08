@@ -6,13 +6,13 @@ Find HUD-approved housing counselling agencies near a location or in a city.
 - **Website:** https://data.hud.gov/housing_counseling.html
 - **API:** https://data.hud.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Agencies within a distance of a point
 
-`government.us_hud_housing_couns_housing.get` · `GET /Housing_Counselor/searchByLocation` · passed 3/3 live tests, ~53 ms
+`government.us_hud_housing_couns_housing.get` · `GET /Housing_Counselor/searchByLocation` · passed 3/3 live tests, ~75 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

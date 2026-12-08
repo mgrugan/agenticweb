@@ -6,13 +6,13 @@ The United Nations' official database for the Sustainable Development Goals: the
 - **Website:** https://unstats.un.org/sdgs/UNSDGAPIV5/swagger/index.html
 - **API:** https://unstats.un.org
 - **robots.txt:** 3 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### The 17 Sustainable Development Goals
 
-`business.un_sdg_indicators_sdg.get` · `GET /sdgapi/v1/sdg/Goal/List` · passed 3/3 live tests, ~198 ms
+`business.un_sdg_indicators_sdg.get` · `GET /sdgapi/v1/sdg/Goal/List` · passed 3/3 live tests, ~175 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Targets and indicators under one goal
 
-`business.un_sdg_indicators_sdg2.get` · `GET /sdgapi/v1/sdg/Goal/{goal}/Target/List` · passed 3/3 live tests, ~213 ms
+`business.un_sdg_indicators_sdg2.get` · `GET /sdgapi/v1/sdg/Goal/{goal}/Target/List` · passed 3/3 live tests, ~127 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Country figures for one indicator
 
-`business.un_sdg_indicators_sdg3.get` · `GET /sdgapi/v1/sdg/Indicator/Data` · passed 3/3 live tests, ~814 ms
+`business.un_sdg_indicators_sdg3.get` · `GET /sdgapi/v1/sdg/Indicator/Data` · passed 3/3 live tests, ~926 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

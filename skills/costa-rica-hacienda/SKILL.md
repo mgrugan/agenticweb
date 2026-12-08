@@ -6,13 +6,13 @@ Costa Rican tax authority data: taxpayer status and registered activities by ID 
 - **Website:** https://api.hacienda.go.cr/docs/
 - **API:** https://api.hacienda.go.cr
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Official US dollar buy and sell rate
 
-`government.costa_rica_hacienda_fx.get` · `GET /indicadores/tc/dolar` · passed 3/3 live tests, ~483 ms
+`government.costa_rica_hacienda_fx.get` · `GET /indicadores/tc/dolar` · passed 3/3 live tests, ~230 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Official dollar and euro reference rates
 
-`government.costa_rica_hacienda_fx2.get` · `GET /indicadores/tc` · passed 3/3 live tests, ~375 ms
+`government.costa_rica_hacienda_fx2.get` · `GET /indicadores/tc` · passed 3/3 live tests, ~232 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Taxpayer status and economic activities by ID
 
-`government.costa_rica_hacienda_taxpayers.get` · `GET /fe/ae` · passed 3/3 live tests, ~171 ms
+`government.costa_rica_hacienda_taxpayers.get` · `GET /fe/ae` · passed 3/3 live tests, ~158 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Example:
 
 ### Search the CABYS goods and services catalogue (with VAT rate)
 
-`government.costa_rica_hacienda_tax_codes.search` · `GET /fe/cabys` · passed 3/3 live tests, ~92 ms
+`government.costa_rica_hacienda_tax_codes.search` · `GET /fe/cabys` · passed 3/3 live tests, ~63 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

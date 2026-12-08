@@ -6,13 +6,13 @@ Live Belgian rail (SNCB/NMBS) departures and journey planning, including delays 
 - **Website:** https://docs.irail.be
 - **API:** https://api.irail.be
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Live departures from a station
 
-`travel.irail_belgian_trains_departures.get` · `GET /v1/liveboard/` · passed 3/3 live tests, ~227 ms
+`travel.irail_belgian_trains_departures.get` · `GET /v1/liveboard/` · passed 3/3 live tests, ~117 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Example:
 
 ### Next train connections between two stations
 
-`travel.irail_belgian_trains_journey.list` · `GET /v1/connections/` · passed 3/3 live tests, ~326 ms
+`travel.irail_belgian_trains_journey.list` · `GET /v1/connections/` · passed 3/3 live tests, ~293 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

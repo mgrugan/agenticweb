@@ -2,7 +2,7 @@
 
 ChatGPT reports 900M weekly users (Feb 2026). Gemini reports 950M monthly (Jul 2026), 2.4× its.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-chatgpt-vs-gemini-vs-meta-ai-users`, listed in the official MCP registry as `com.modevc/chart-chatgpt-vs-gemini-vs-meta-ai-users`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-chatgpt-vs-gemini-vs-meta-ai-users`, listed in the official MCP registry as `com.modevc/chart-chatgpt-vs-gemini-vs-meta-ai-users`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

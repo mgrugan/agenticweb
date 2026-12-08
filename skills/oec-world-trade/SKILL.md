@@ -6,13 +6,13 @@ World trade totals from the BACI dataset: trade value by year or by exporting co
 - **Website:** https://oec.world/en/resources/api
 - **API:** https://oec.world
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get world trade value grouped by year or by exporting country
 
-`data.oec_world_trade_trade.list` · `GET /api/olap-proxy/data.jsonrecords` · passed 3/3 live tests, ~124 ms
+`data.oec_world_trade_trade.list` · `GET /api/olap-proxy/data.jsonrecords` · passed 3/3 live tests, ~194 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

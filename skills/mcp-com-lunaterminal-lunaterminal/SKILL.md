@@ -2,7 +2,7 @@
 
 Planning calculators and market data for financial advisors: Roth, RMD, Social Security, 13F.
 
-Hosted MCP server `https://lunaterminal.com/mcp`, listed in the official MCP registry as `com.lunaterminal/lunaterminal`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://lunaterminal.com/mcp`, listed in the official MCP registry as `com.lunaterminal/lunaterminal`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

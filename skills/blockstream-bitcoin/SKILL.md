@@ -6,13 +6,13 @@ Bitcoin blockchain data from Blockstream's explorer: fee estimates, the latest b
 - **Website:** https://github.com/Blockstream/esplora/blob/master/API.md
 - **API:** https://blockstream.info
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Estimated fee rate for confirmation within a number of blocks
 
-`finance.blockstream_bitcoin_fees.list` · `GET /api/fee-estimates` · passed 3/3 live tests, ~75 ms
+`finance.blockstream_bitcoin_fees.list` · `GET /api/fee-estimates` · passed 3/3 live tests, ~77 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### The ten most recent blocks
 
-`finance.blockstream_bitcoin_blocks.list` · `GET /api/blocks` · passed 3/3 live tests, ~98 ms
+`finance.blockstream_bitcoin_blocks.list` · `GET /api/blocks` · passed 3/3 live tests, ~84 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Size of the pending transaction backlog
 
-`finance.blockstream_bitcoin_network.get` · `GET /api/mempool` · passed 3/3 live tests, ~76 ms
+`finance.blockstream_bitcoin_network.get` · `GET /api/mempool` · passed 3/3 live tests, ~75 ms
 
 Example:
 

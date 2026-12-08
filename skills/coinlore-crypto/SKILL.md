@@ -6,13 +6,13 @@ Prices, market caps and trading venues for thousands of cryptocurrencies.
 - **Website:** https://www.coinlore.com/cryptocurrency-data-api
 - **API:** https://api.coinlore.net
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Coins ranked by market cap with price and changes
 
-`finance.coinlore_crypto_prices.list` · `GET /api/tickers/` · passed 3/3 live tests, ~146 ms
+`finance.coinlore_crypto_prices.list` · `GET /api/tickers/` · passed 3/3 live tests, ~134 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Price and market data for one coin
 
-`finance.coinlore_crypto_prices.get` · `GET /api/ticker/` · passed 3/3 live tests, ~171 ms
+`finance.coinlore_crypto_prices.get` · `GET /api/ticker/` · passed 3/3 live tests, ~26 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Example:
 
 ### Exchanges and pairs where a coin trades
 
-`finance.coinlore_crypto_markets.list` · `GET /api/coin/markets/` · passed 3/3 live tests, ~121 ms
+`finance.coinlore_crypto_markets.list` · `GET /api/coin/markets/` · passed 3/3 live tests, ~100 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

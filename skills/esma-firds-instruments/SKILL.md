@@ -6,13 +6,13 @@ Look up a security by ISIN in the EU markets regulator's reference database: ins
 - **Website:** https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_firds
 - **API:** https://registers.esma.europa.eu
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a financial instrument by ISIN
 
-`finance.esma_firds_instrumen_securities.search` · `GET /solr/esma_registers_firds/select` · passed 3/3 live tests, ~217 ms
+`finance.esma_firds_instrumen_securities.search` · `GET /solr/esma_registers_firds/select` · passed 3/3 live tests, ~218 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

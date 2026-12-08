@@ -6,13 +6,13 @@ The International Monetary Fund's World Economic Outlook figures and forecasts: 
 - **Website:** https://www.imf.org/external/datamapper/api/help
 - **API:** https://www.imf.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List of available indicators
 
-`finance.imf_datamapper_metadata.list` · `GET /external/datamapper/api/v1/indicators` · passed 3/3 live tests, ~285 ms
+`finance.imf_datamapper_metadata.list` · `GET /external/datamapper/api/v1/indicators` · passed 3/3 live tests, ~431 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List of countries and their codes
 
-`finance.imf_datamapper_metadata2.list` · `GET /external/datamapper/api/v1/countries` · passed 3/3 live tests, ~224 ms
+`finance.imf_datamapper_metadata2.list` · `GET /external/datamapper/api/v1/countries` · passed 3/3 live tests, ~378 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Yearly values and forecasts of an indicator for all countries
 
-`finance.imf_datamapper_indicators.get` · `GET /external/datamapper/api/v1/{indicator}` · passed 3/3 live tests, ~511 ms
+`finance.imf_datamapper_indicators.get` · `GET /external/datamapper/api/v1/{indicator}` · passed 3/3 live tests, ~426 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

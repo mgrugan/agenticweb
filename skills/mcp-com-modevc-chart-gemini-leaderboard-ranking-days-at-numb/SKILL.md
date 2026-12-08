@@ -2,7 +2,7 @@
 
 Since Jan 2024, Google's models have been #1 on Arena for 227 of 1003 days, third among labs.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-gemini-leaderboard-ranking-days-at-number-one`, listed in the official MCP registry as `com.modevc/chart-gemini-leaderboard-ranking-days-at-number-one`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-gemini-leaderboard-ranking-days-at-number-one`, listed in the official MCP registry as `com.modevc/chart-gemini-leaderboard-ranking-days-at-number-one`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Open data published by data.readingpa.gov: search its datasets and read their ro
 - **Website:** https://data.readingpa.gov
 - **API:** https://data.readingpa.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Customer Service Requests
 
-`government.data_readingpa_data_top1.get` · `GET /resource/yfh4-xvs5.json` · passed 3/3 live tests, ~548 ms
+`government.data_readingpa_data_top1.get` · `GET /resource/yfh4-xvs5.json` · passed 3/3 live tests, ~1082 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### City Budget
 
-`government.data_readingpa_data_top2.get` · `GET /resource/wf3t-cihf.json` · passed 3/3 live tests, ~178 ms
+`government.data_readingpa_data_top2.get` · `GET /resource/wf3t-cihf.json` · passed 3/3 live tests, ~209 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Untitled layer
 
-`government.data_readingpa_data_top4.get` · `GET /resource/nhkb-d5a4.json` · passed 3/3 live tests, ~190 ms
+`government.data_readingpa_data_top4.get` · `GET /resource/nhkb-d5a4.json` · passed 3/3 live tests, ~494 ms
 
 A list of all available public bike parking facilities in the City of Reading.
 
@@ -53,7 +53,7 @@ Example:
 
 ### Search the datasets published on data.readingpa.gov
 
-`government.data_readingpa_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~90 ms
+`government.data_readingpa_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~61 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Example:
 
 ### Get rows from any dataset on data.readingpa.gov
 
-`government.data_readingpa_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~410 ms
+`government.data_readingpa_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~718 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

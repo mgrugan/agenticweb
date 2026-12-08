@@ -2,7 +2,7 @@
 
 Free options calculators and the Optionscanner Learn library for any AI assistant. No account.
 
-Hosted MCP server `https://optionscanner.ai/mcp`, listed in the official MCP registry as `ai.optionscanner/optionscanner`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://optionscanner.ai/mcp`, listed in the official MCP registry as `ai.optionscanner/optionscanner`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

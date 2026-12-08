@@ -6,13 +6,13 @@ Official Uzbek som exchange rates from the Central Bank of Uzbekistan, for today
 - **Website:** https://cbu.uz/en/arkhiv-kursov-valyut/veb-masteram/
 - **API:** https://cbu.uz
 - **robots.txt:** 34 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest official som rates for all currencies
 
-`finance.cbu_uzbekistan_rates_fx.get` · `GET /en/arkhiv-kursov-valyut/json/` · passed 3/3 live tests, ~750 ms
+`finance.cbu_uzbekistan_rates_fx.get` · `GET /en/arkhiv-kursov-valyut/json/` · passed 3/3 live tests, ~1035 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Official som rate of one currency on a given day
 
-`finance.cbu_uzbekistan_rates_fx2.get` · `GET /en/arkhiv-kursov-valyut/json/{code}/{date}/` · passed 3/3 live tests, ~1700 ms
+`finance.cbu_uzbekistan_rates_fx2.get` · `GET /en/arkhiv-kursov-valyut/json/{code}/{date}/` · passed 3/3 live tests, ~1209 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

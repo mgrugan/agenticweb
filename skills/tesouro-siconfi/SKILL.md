@@ -6,13 +6,13 @@ Brazilian public sector accounting data from the National Treasury: the list of 
 - **Website:** https://apidatalake.tesouro.gov.br/docs/siconfi/
 - **API:** https://apidatalake.tesouro.gov.br
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List Brazilian states and municipalities with their codes
 
-`government.tesouro_siconfi_public_accounts.list` · `GET /ords/siconfi/tt/entes` · passed 3/3 live tests, ~365 ms
+`government.tesouro_siconfi_public_accounts.list` · `GET /ords/siconfi/tt/entes` · passed 3/3 live tests, ~128 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Budget execution report lines of a state or municipality
 
-`government.tesouro_siconfi_public_accounts.get` · `GET /ords/siconfi/tt/rreo` · passed 3/3 live tests, ~304 ms
+`government.tesouro_siconfi_public_accounts.get` · `GET /ords/siconfi/tt/rreo` · passed 3/3 live tests, ~117 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

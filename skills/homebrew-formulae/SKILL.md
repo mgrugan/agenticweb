@@ -6,13 +6,13 @@ Look up any Mac or Linux tool or app distributed through Homebrew and see how ma
 - **Website:** https://formulae.brew.sh/docs/api/
 - **API:** https://formulae.brew.sh
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### A command-line tool: description, version, licence and install counts
 
-`developer.homebrew_formulae_packages.get` · `GET /api/formula/{name}.json` · passed 3/3 live tests, ~33 ms
+`developer.homebrew_formulae_packages.get` · `GET /api/formula/{name}.json` · passed 3/3 live tests, ~13 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### A desktop app: description, version, homepage and install counts
 
-`developer.homebrew_formulae_packages2.get` · `GET /api/cask/{name}.json` · passed 3/3 live tests, ~42 ms
+`developer.homebrew_formulae_packages2.get` · `GET /api/cask/{name}.json` · passed 3/3 live tests, ~17 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

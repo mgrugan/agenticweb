@@ -6,13 +6,13 @@ Manifold, a play-money prediction market with questions on nearly everything: ec
 - **Website:** https://docs.manifold.markets/api
 - **API:** https://api.manifold.markets
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Most recently created questions
 
-`finance.manifold_markets_markets.list` · `GET /v0/markets` · passed 3/3 live tests, ~123 ms
+`finance.manifold_markets_markets.list` · `GET /v0/markets` · passed 3/3 live tests, ~106 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Search questions by words, with current probability and trading volume
 
-`finance.manifold_markets_search.search` · `GET /v0/search-markets` · passed 3/3 live tests, ~142 ms
+`finance.manifold_markets_search.search` · `GET /v0/search-markets` · passed 3/3 live tests, ~71 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

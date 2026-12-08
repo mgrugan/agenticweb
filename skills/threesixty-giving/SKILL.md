@@ -6,13 +6,13 @@ UK grants data: for a charity or other organisation, list the grants it received
 - **Website:** https://api.threesixtygiving.org/
 - **API:** https://api.threesixtygiving.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Summary of an organisation's grants
 
-`business.threesixty_giving_grants.get` · `GET /api/v1/org/{org_id}/` · passed 3/3 live tests, ~140 ms
+`business.threesixty_giving_grants.get` · `GET /api/v1/org/{org_id}/` · passed 3/3 live tests, ~125 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Grants an organisation received
 
-`business.threesixty_giving_grants2.get` · `GET /api/v1/org/{org_id}/grants_received/` · passed 3/3 live tests, ~264 ms
+`business.threesixty_giving_grants2.get` · `GET /api/v1/org/{org_id}/grants_received/` · passed 3/3 live tests, ~196 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Example:
 
 ### Grants an organisation made
 
-`business.threesixty_giving_grants3.get` · `GET /api/v1/org/{org_id}/grants_made/` · passed 3/3 live tests, ~125 ms
+`business.threesixty_giving_grants3.get` · `GET /api/v1/org/{org_id}/grants_made/` · passed 3/3 live tests, ~104 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

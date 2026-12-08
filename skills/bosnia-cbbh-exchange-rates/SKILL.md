@@ -6,13 +6,13 @@ Official exchange rate list of the convertible mark against other currencies for
 - **Website:** https://www.cbbh.ba/CurrencyExchange/
 - **API:** https://www.cbbh.ba
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Exchange rate list for a date
 
-`finance.bosnia_cbbh_exchange_fx.get` · `GET /CurrencyExchange/GetJson` · passed 3/3 live tests, ~319 ms
+`finance.bosnia_cbbh_exchange_fx.get` · `GET /CurrencyExchange/GetJson` · passed 3/3 live tests, ~282 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

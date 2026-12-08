@@ -2,7 +2,7 @@
 
 Lumen is an AI answer engine with a real agentic mode — ask anything and get a cited answer, or swit
 
-Hosted MCP server `https://lumen.eliteaiempire.com/mcp`, listed in the official MCP registry as `com.eliteaiempire/lumen`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://lumen.eliteaiempire.com/mcp`, listed in the official MCP registry as `com.eliteaiempire/lumen`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

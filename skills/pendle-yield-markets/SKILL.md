@@ -6,13 +6,13 @@ Pendle, the market for trading future yield: active markets on a blockchain with
 - **Website:** https://api-v2.pendle.finance/core/docs
 - **API:** https://api-v2.pendle.finance
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Active yield markets with implied rate, expiry and liquidity
 
-`finance.pendle_yield_markets_yield.get` · `GET /core/v1/{chainId}/markets/active` · passed 3/3 live tests, ~131 ms
+`finance.pendle_yield_markets_yield.get` · `GET /core/v1/{chainId}/markets/active` · passed 3/3 live tests, ~31 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

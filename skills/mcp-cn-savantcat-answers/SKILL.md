@@ -2,7 +2,7 @@
 
 中国 AI 客服国标 GB/T 47746—2026 合规知识库：条款级问答 + 全部 61 项达标自查清单（48 应 + 4 宜 + 9 可，含 5 项一票否决），答案标注条款依据。
 
-Hosted MCP server `https://savantcat.cn/mcp`, listed in the official MCP registry as `cn.savantcat/answers`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://savantcat.cn/mcp`, listed in the official MCP registry as `cn.savantcat/answers`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

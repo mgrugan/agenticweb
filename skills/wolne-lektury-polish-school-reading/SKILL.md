@@ -6,13 +6,13 @@ A free library of the books on the Polish school reading list: find works by aut
 - **Website:** https://wolnelektury.pl/api/
 - **API:** https://wolnelektury.pl
 - **robots.txt:** 9 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List themed collections, such as reading lists by school year
 
-`education.wolne_lektury_polish_books.list` · `GET /api/collections/` · passed 3/3 live tests, ~142 ms
+`education.wolne_lektury_polish_books.list` · `GET /api/collections/` · passed 3/3 live tests, ~118 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### List the books of an author
 
-`education.wolne_lektury_polish_books.get` · `GET /api/authors/{author}/books/` · passed 3/3 live tests, ~489 ms
+`education.wolne_lektury_polish_books.get` · `GET /api/authors/{author}/books/` · passed 3/3 live tests, ~401 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Example:
 
 ### Get one book: period, genre, authors and links to text, PDF, EPUB and audio
 
-`education.wolne_lektury_polish_books2.get` · `GET /api/books/{book}/` · passed 3/3 live tests, ~144 ms
+`education.wolne_lektury_polish_books2.get` · `GET /api/books/{book}/` · passed 3/3 live tests, ~118 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

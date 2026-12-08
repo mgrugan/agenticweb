@@ -2,7 +2,7 @@
 
 Find US mortgage loan officers for a borrower's situation and place. Free, lender-neutral, sourced.
 
-Hosted MCP server `https://lendb.ai/mcp`, listed in the official MCP registry as `ai.lendb/lendb`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://lendb.ai/mcp`, listed in the official MCP registry as `ai.lendb/lendb`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

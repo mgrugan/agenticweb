@@ -2,7 +2,7 @@
 
 86% of surveyed Claude users say AI makes them faster and 82% say it widens what they can do..
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-ai-productivity-statistics`, listed in the official MCP registry as `com.modevc/chart-ai-productivity-statistics`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-ai-productivity-statistics`, listed in the official MCP registry as `com.modevc/chart-ai-productivity-statistics`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

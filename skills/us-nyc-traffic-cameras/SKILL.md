@@ -6,13 +6,13 @@ List New York City traffic cameras with their locations and image links.
 - **Website:** https://webcams.nyctmc.org/
 - **API:** https://webcams.nyctmc.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### All traffic cameras
 
-`travel.us_nyc_traffic_camer_traffic.list` · `GET /api/cameras` · passed 3/3 live tests, ~245 ms
+`travel.us_nyc_traffic_camer_traffic.list` · `GET /api/cameras` · passed 3/3 live tests, ~262 ms
 
 Example:
 

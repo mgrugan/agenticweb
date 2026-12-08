@@ -6,13 +6,13 @@ Official sun and moon data from the US Naval Observatory: sunrise, sunset, moonr
 - **Website:** https://aa.usno.navy.mil/data/api
 - **API:** https://aa.usno.navy.mil
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### The next moon phases from a date
 
-`science.usno_sun_moon_moon.get` · `GET /api/moon/phases/date` · passed 3/3 live tests, ~193 ms
+`science.usno_sun_moon_moon.get` · `GET /api/moon/phases/date` · passed 3/3 live tests, ~112 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Sun and moon rise, set and transit times and moon phase for a date and place
 
-`science.usno_sun_moon_sun.get` · `GET /api/rstt/oneday` · passed 3/3 live tests, ~284 ms
+`science.usno_sun_moon_sun.get` · `GET /api/rstt/oneday` · passed 3/3 live tests, ~191 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

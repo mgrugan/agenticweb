@@ -6,13 +6,13 @@ Open data published by data.bloomington.in.gov: search its datasets and read the
 - **Website:** https://data.bloomington.in.gov
 - **API:** https://data.bloomington.in.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Calls for Service
 
-`government.data_bloomington_in_top1.get` · `GET /resource/t5xf-ggw6.json` · passed 3/3 live tests, ~384 ms
+`government.data_bloomington_in_top1.get` · `GET /resource/t5xf-ggw6.json` · passed 3/3 live tests, ~140 ms
 
 Information from the Bloomington Police Department on all calls for service received. Key code for Race: A- Asian/Pacific Island, Non-Hispanic B- African American, Non-Hispanic C- Hawaiian/Other Pacific Island, Hispanic H- Hawaiian/Other Pacific Island, Non-Hispanic I- Indian/Alaskan Native, Non-Hispanic K- African American, Hispanic L- Caucasian, Hispanic N- Indian/Alaskan Na…
 
@@ -27,7 +27,7 @@ Example:
 
 ### City of Bloomington Sars CoV-2 (COVID-19) Wastewater Monitoring
 
-`government.data_bloomington_in_top2.get` · `GET /resource/yv82-z42g.json` · passed 3/3 live tests, ~220 ms
+`government.data_bloomington_in_top2.get` · `GET /resource/yv82-z42g.json` · passed 3/3 live tests, ~244 ms
 
 The City of Bloomington Utilities (CBU) in cooperation with the Indiana Finance Authority is participating in a monitoring program which tests wastewater for coronavirus. From August through December of 2020, wastewater professionals from CBU collected samples three times each week at eight sites across Bloomington, including each of the two wastewater treatment plants. Throug…
 
@@ -42,7 +42,7 @@ Example:
 
 ### Accidents
 
-`government.data_bloomington_in_top3.get` · `GET /resource/vf95-pwwj.json` · passed 3/3 live tests, ~309 ms
+`government.data_bloomington_in_top3.get` · `GET /resource/vf95-pwwj.json` · passed 3/3 live tests, ~227 ms
 
 Bloomington Police Department Calls for Service that reported an accident. Note that this is every call for service that documents an accident, regardless of the outcome of the accident. Not all accidents become State Crash Reports, and, therefore, the data contained in this set will not match accident data supplied by the Indiana State Police.This set of raw data contains inf…
 
@@ -57,7 +57,7 @@ Example:
 
 ### Open311
 
-`government.data_bloomington_in_top4.get` · `GET /resource/aw6y-t4ix.json` · passed 3/3 live tests, ~448 ms
+`government.data_bloomington_in_top4.get` · `GET /resource/aw6y-t4ix.json` · passed 3/3 live tests, ~338 ms
 
 Comprehensive activity from our Open311 system, uReport.
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on data.bloomington.in.gov
 
-`government.data_bloomington_in_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~73 ms
+`government.data_bloomington_in_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~42 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on data.bloomington.in.gov
 
-`government.data_bloomington_in_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~258 ms
+`government.data_bloomington_in_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~271 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

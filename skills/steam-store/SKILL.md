@@ -6,13 +6,13 @@ Research PC games on the Steam store: find a game, see its price, description, g
 - **Website:** https://partner.steamgames.com/doc/store/application
 - **API:** https://store.steampowered.com
 - **robots.txt:** 9 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current specials, top sellers, new releases and coming-soon games
 
-`shopping.steam_store_charts.list` · `GET /api/featuredcategories` · passed 3/3 live tests, ~76 ms
+`shopping.steam_store_charts.list` · `GET /api/featuredcategories` · passed 3/3 live tests, ~168 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Example:
 
 ### Full store details for one game: price, description, genres, publisher, relea…
 
-`shopping.steam_store_games.list` · `GET /api/appdetails` · passed 3/3 live tests, ~116 ms
+`shopping.steam_store_games.list` · `GET /api/appdetails` · passed 3/3 live tests, ~169 ms
 
 Full store details for one game: price, description, genres, publisher, release date
 
@@ -51,7 +51,7 @@ Example:
 
 ### Find games by name with price
 
-`shopping.steam_store_games.search` · `GET /api/storesearch/` · passed 3/3 live tests, ~126 ms
+`shopping.steam_store_games.search` · `GET /api/storesearch/` · passed 3/3 live tests, ~165 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

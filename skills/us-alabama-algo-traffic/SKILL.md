@@ -6,13 +6,13 @@ Get current roadworks, crashes and other traffic events on Alabama roads.
 - **Website:** https://algotraffic.com/
 - **API:** https://api.algotraffic.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current traffic events
 
-`travel.us_alabama_algo_traf_traffic.list` · `GET /v4.0/TrafficEvents` · passed 3/3 live tests, ~148 ms
+`travel.us_alabama_algo_traf_traffic.list` · `GET /v4.0/TrafficEvents` · passed 3/3 live tests, ~66 ms
 
 Example:
 

@@ -6,13 +6,13 @@ Search the Natural History Museum's specimen collection and research data sets: 
 - **Website:** https://data.nhm.ac.uk/about/download
 - **API:** https://data.nhm.ac.uk
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the museum's data sets
 
-`science.natural_history_muse_museum.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~924 ms
+`science.natural_history_muse_museum.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~894 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Search museum specimens
 
-`science.natural_history_muse_museum2.search` · `GET /api/3/action/datastore_search` · passed 3/3 live tests, ~1975 ms
+`science.natural_history_muse_museum2.search` · `GET /api/3/action/datastore_search` · passed 3/3 live tests, ~258 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

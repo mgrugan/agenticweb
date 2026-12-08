@@ -6,13 +6,13 @@ Magic: The Gathering card search: card text, type, set, artwork and current mark
 - **Website:** https://scryfall.com/docs/api
 - **API:** https://api.scryfall.com
 - **robots.txt:** 9 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a card by (approximate) name
 
-`entertainment.scryfall_mtg_cards_cards.get` · `GET /cards/named` · passed 3/3 live tests, ~36 ms
+`entertainment.scryfall_mtg_cards_cards.get` · `GET /cards/named` · passed 3/3 live tests, ~19 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 The MCP SDK had 52.3M npm downloads in the week of 24 Aug, 1.3× the OpenAI SDK and more than.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-mcp-adoption-model-context-protocol-downloads`, listed in the official MCP registry as `com.modevc/chart-mcp-adoption-model-context-protocol-downloads`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-mcp-adoption-model-context-protocol-downloads`, listed in the official MCP registry as `com.modevc/chart-mcp-adoption-model-context-protocol-downloads`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

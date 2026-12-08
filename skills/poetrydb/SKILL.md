@@ -6,13 +6,13 @@ Full text of classic poems: look up a poem by title or list every poem by a poet
 - **Website:** https://poetrydb.org
 - **API:** https://poetrydb.org
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Full text of a poem by title
 
-`books.poetrydb_poems.get` · `GET /title/{title}` · passed 3/3 live tests, ~442 ms
+`books.poetrydb_poems.get` · `GET /title/{title}` · passed 3/3 live tests, ~240 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### List the poems by a poet
 
-`books.poetrydb_poems2.get` · `GET /author/{author}/title` · passed 3/3 live tests, ~688 ms
+`books.poetrydb_poems2.get` · `GET /author/{author}/title` · passed 3/3 live tests, ~504 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

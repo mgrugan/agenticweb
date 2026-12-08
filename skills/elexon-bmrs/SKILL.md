@@ -6,13 +6,13 @@ Great Britain electricity system data: generation by fuel type right now and ove
 - **Website:** https://bmrs.elexon.co.uk/api-documentation
 - **API:** https://data.elexon.co.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get current generation by fuel type
 
-`data.elexon_bmrs_energy.get` · `GET /bmrs/api/v1/generation/outturn/current` · passed 3/3 live tests, ~148 ms
+`data.elexon_bmrs_energy.get` · `GET /bmrs/api/v1/generation/outturn/current` · passed 3/3 live tests, ~197 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Get generation by fuel type for the last 24 hours
 
-`data.elexon_bmrs_energy2.get` · `GET /bmrs/api/v1/generation/outturn/summary` · passed 3/3 live tests, ~179 ms
+`data.elexon_bmrs_energy2.get` · `GET /bmrs/api/v1/generation/outturn/summary` · passed 3/3 live tests, ~199 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Example:
 
 ### Get half-hourly national demand for a date range
 
-`data.elexon_bmrs_energy3.get` · `GET /bmrs/api/v1/demand/outturn` · passed 3/3 live tests, ~157 ms
+`data.elexon_bmrs_energy3.get` · `GET /bmrs/api/v1/demand/outturn` · passed 3/3 live tests, ~96 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

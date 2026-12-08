@@ -6,13 +6,13 @@ Read recent Department of Justice press releases and blog posts.
 - **Website:** https://www.justice.gov/developer/api-documentation/api_v1
 - **API:** https://www.justice.gov
 - **robots.txt:** 74 rules apply, crawl delay 10s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Recent press releases
 
-`government.us_justice_press_rel_justice.get` · `GET /api/v1/press_releases.json` · passed 3/3 live tests, ~78 ms
+`government.us_justice_press_rel_justice.get` · `GET /api/v1/press_releases.json` · passed 3/3 live tests, ~414 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Recent blog entries
 
-`government.us_justice_press_rel_justice2.get` · `GET /api/v1/blog_entries.json` · passed 3/3 live tests, ~231 ms
+`government.us_justice_press_rel_justice2.get` · `GET /api/v1/blog_entries.json` · passed 3/3 live tests, ~243 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

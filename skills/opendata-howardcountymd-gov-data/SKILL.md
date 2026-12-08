@@ -6,13 +6,13 @@ Open data published by opendata.howardcountymd.gov: search its datasets and read
 - **Website:** https://opendata.howardcountymd.gov
 - **API:** https://opendata.howardcountymd.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Howard County Police Department Call For Service - 2014-2023
 
-`government.opendata_howardcount_top1.get` · `GET /resource/qccx-65fg.json` · passed 3/3 live tests, ~302 ms
+`government.opendata_howardcount_top1.get` · `GET /resource/qccx-65fg.json` · passed 3/3 live tests, ~135 ms
 
 Calls for Service by computer aided dispatch (CAD) event type, date, time, location, statistical reporting area (SRA), and beat.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Building, Electrical, Fire, Grading, Mechanical, Plumbing & Sign Permits
 
-`government.opendata_howardcount_top2.get` · `GET /resource/kvz2-j5cj.json` · passed 3/3 live tests, ~310 ms
+`government.opendata_howardcount_top2.get` · `GET /resource/kvz2-j5cj.json` · passed 3/3 live tests, ~434 ms
 
 The related data shows issued permits related to Building, Electrical, Fire, Grading, Mechanical, Plumbing & Sign Permits. This data is updated annually in December and reflects permits filed since May 23rd, 2013.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Fire And Rescue Apparatus Responses: 2012 - 2018
 
-`government.opendata_howardcount_top3.get` · `GET /resource/xvpn-2pnt.json` · passed 3/3 live tests, ~486 ms
+`government.opendata_howardcount_top3.get` · `GET /resource/xvpn-2pnt.json` · passed 3/3 live tests, ~536 ms
 
 One record for each emergency response by a Fire Department unit, including dispatch and response times, action taken, and counts of personnel which responded. This is an expansion of data available in the Howard County Fire And Rescue Incidents data set. Further detail is available in the Howard County Fire and Rescue Personnel Responses data set.
 
@@ -57,7 +57,7 @@ Example:
 
 ### Fire & Rescue Incidents: 2012 - Present
 
-`government.opendata_howardcount_top4.get` · `GET /resource/f362-6fup.json` · passed 3/3 live tests, ~483 ms
+`government.opendata_howardcount_top4.get` · `GET /resource/f362-6fup.json` · passed 3/3 live tests, ~295 ms
 
 One record for each emergency on which the Fire Department sent apparatus and personnel. More detail is available in the Apparatus Response and Personnel Response data sets.
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on opendata.howardcountymd.gov
 
-`government.opendata_howardcount_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~73 ms
+`government.opendata_howardcount_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~87 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on opendata.howardcountymd.gov
 
-`government.opendata_howardcount_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~251 ms
+`government.opendata_howardcount_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~368 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

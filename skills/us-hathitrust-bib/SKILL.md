@@ -6,13 +6,13 @@ Check whether a book is in the HathiTrust Digital Library (a US research-library
 - **Website:** https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/bibliographic-api/
 - **API:** https://catalog.hathitrust.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a book and its digitised copies by identifier
 
-`education.us_hathitrust_bib_books.get` · `GET /api/volumes/brief/{idType}/{idFile}` · passed 3/3 live tests, ~113 ms
+`education.us_hathitrust_bib_books.get` · `GET /api/volumes/brief/{idType}/{idFile}` · passed 3/3 live tests, ~70 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

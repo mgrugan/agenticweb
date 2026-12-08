@@ -6,13 +6,13 @@ Search the Oklahoma Department of Libraries' digital collections of state docume
 - **Website:** https://digitalprairie.ok.gov
 - **API:** https://digitalprairie.ok.gov
 - **robots.txt:** 30 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the digital collections by keyword
 
-`education.us_oklahoma_digital_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~556 ms
+`education.us_oklahoma_digital_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~586 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 AI가 한국 공공데이터를 조회합니다: 조달·국방조달·상권·부동산·땅·공시지가·기업·공시·수출입·창업지원
 
-Hosted MCP server `https://datawatongchal.com/mcp`, listed in the official MCP registry as `com.datawatongchal/korea-data`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://datawatongchal.com/mcp`, listed in the official MCP registry as `com.datawatongchal/korea-data`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Every Australian federal parliament since 1901 with dates and party composition.
 - **Website:** https://handbook.aph.gov.au/
 - **API:** https://handbookapi.aph.gov.au
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List Australian parliaments with party make-up
 
-`government.au_parliamentary_han_parliament.list` · `GET /api/parliaments` · passed 3/3 live tests, ~693 ms
+`government.au_parliamentary_han_parliament.list` · `GET /api/parliaments` · passed 3/3 live tests, ~633 ms
 
 Example:
 

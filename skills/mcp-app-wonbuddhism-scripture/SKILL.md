@@ -2,7 +2,7 @@
 
 원불교 교서 15책 4,969절 원문을 좌표·출처와 함께 찾아 읽는다. 성가 201곡, 원불교대사전 4,523항목, 개념 관계망 포함. 정본은 hub.won.or.kr.
 
-Hosted MCP server `https://scripture.wonbuddhism.app/api/mcp`, listed in the official MCP registry as `app.wonbuddhism/scripture`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://scripture.wonbuddhism.app/api/mcp`, listed in the official MCP registry as `app.wonbuddhism/scripture`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

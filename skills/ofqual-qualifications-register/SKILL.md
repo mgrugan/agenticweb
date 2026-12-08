@@ -6,13 +6,13 @@ Check any regulated qualification in England and Northern Ireland (GCSEs, A leve
 - **Website:** https://register.ofqual.gov.uk/
 - **API:** https://register-api.ofqual.gov.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one qualification by its qualification number
 
-`education.ofqual_qualification_qualifications.get` · `GET /api/Qualifications/{number}` · passed 3/3 live tests, ~186 ms
+`education.ofqual_qualification_qualifications.get` · `GET /api/Qualifications/{number}` · passed 3/3 live tests, ~1440 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get one awarding organisation by recognition number
 
-`education.ofqual_qualification_organisations.get` · `GET /api/Organisations/{recognitionNumber}` · passed 3/3 live tests, ~245 ms
+`education.ofqual_qualification_organisations.get` · `GET /api/Organisations/{recognitionNumber}` · passed 3/3 live tests, ~1269 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Search regulated qualifications by title
 
-`education.ofqual_qualification_qualifications.search` · `GET /api/Qualifications` · passed 3/3 live tests, ~687 ms
+`education.ofqual_qualification_qualifications.search` · `GET /api/Qualifications` · passed 3/3 live tests, ~809 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -72,7 +72,7 @@ Example:
 
 ### Search recognised awarding organisations (exam boards)
 
-`education.ofqual_qualification_organisations.search` · `GET /api/Organisations` · passed 3/3 live tests, ~136 ms
+`education.ofqual_qualification_organisations.search` · `GET /api/Organisations` · passed 3/3 live tests, ~672 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Israel's Central Bureau of Statistics price indices: read the consumer price ind
 - **Website:** https://www.cbs.gov.il/en/Pages/Api-interface.aspx
 - **API:** https://api.cbs.gov.il
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Recent values of a price index
 
-`government.israel_cbs_price_ind_inflation.get` · `GET /index/data/price` · passed 3/3 live tests, ~504 ms
+`government.israel_cbs_price_ind_inflation.get` · `GET /index/data/price` · passed 3/3 live tests, ~425 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Example:
 
 ### Uplift an amount by a price index between two dates
 
-`government.israel_cbs_price_ind_inflation2.get` · `GET /index/data/calculator/{id}` · passed 3/3 live tests, ~289 ms
+`government.israel_cbs_price_ind_inflation2.get` · `GET /index/data/calculator/{id}` · passed 3/3 live tests, ~281 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

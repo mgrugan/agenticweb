@@ -2,7 +2,7 @@
 
 Study decks for 8 languages plus the K2 spaced-repetition engine, runnable on your items.
 
-Hosted MCP server `https://k2kanji.com/api/mcp`, listed in the official MCP registry as `com.k2kanji/study`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://k2kanji.com/api/mcp`, listed in the official MCP registry as `com.k2kanji/study`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

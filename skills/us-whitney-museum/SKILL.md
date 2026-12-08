@@ -6,13 +6,13 @@ Browse the Whitney Museum's collection of twentieth-century and contemporary Ame
 - **Website:** https://whitney.org/about/website/api
 - **API:** https://whitney.org
 - **robots.txt:** 6 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List artists in the Whitney collection
 
-`media.us_whitney_museum_art.list` · `GET /api/artists` · passed 3/3 live tests, ~154 ms
+`media.us_whitney_museum_art.list` · `GET /api/artists` · passed 3/3 live tests, ~160 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### List artworks in the Whitney collection
 
-`media.us_whitney_museum_art2.list` · `GET /api/artworks` · passed 3/3 live tests, ~289 ms
+`media.us_whitney_museum_art2.list` · `GET /api/artworks` · passed 3/3 live tests, ~321 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Example:
 
 ### List Whitney exhibitions
 
-`media.us_whitney_museum_art3.list` · `GET /api/exhibitions` · passed 3/3 live tests, ~284 ms
+`media.us_whitney_museum_art3.list` · `GET /api/exhibitions` · passed 3/3 live tests, ~387 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

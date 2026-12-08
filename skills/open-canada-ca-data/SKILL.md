@@ -6,13 +6,13 @@ Open data published by Canada: search its datasets, see their details and downlo
 - **Website:** https://open.canada.ca
 - **API:** https://open.canada.ca/data/api/3/action
 - **robots.txt:** 73 rules apply, crawl delay 20s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the datasets published on Canada
 
-`government.open_canada_ca_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~2153 ms
+`government.open_canada_ca_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~589 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get a dataset's details and download links on Canada
 
-`government.open_canada_ca_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~227 ms
+`government.open_canada_ca_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~193 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

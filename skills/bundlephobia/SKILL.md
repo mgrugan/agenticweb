@@ -6,13 +6,13 @@ How much an npm package adds to a web app: minified and gzipped size, number of 
 - **Website:** https://bundlephobia.com/
 - **API:** https://bundlephobia.com
 - **robots.txt:** 3 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get the bundle size and dependency count of an npm package
 
-`developer.bundlephobia_packages.get` · `GET /api/size` · passed 3/3 live tests, ~47 ms
+`developer.bundlephobia_packages.get` · `GET /api/size` · passed 3/3 live tests, ~109 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

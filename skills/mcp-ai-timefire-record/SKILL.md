@@ -2,7 +2,7 @@
 
 Timefire's public record of AI stock forecasts: graded books, track record and proof.
 
-Hosted MCP server `https://api.timefire.ai/mcp/`, listed in the official MCP registry as `ai.timefire/record`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.timefire.ai/mcp/`, listed in the official MCP registry as `ai.timefire/record`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

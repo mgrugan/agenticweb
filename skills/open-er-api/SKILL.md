@@ -6,13 +6,13 @@ Daily exchange rates between about 160 world currencies.
 - **Website:** https://www.exchangerate-api.com/docs/free
 - **API:** https://open.er-api.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest exchange rates for a base currency
 
-`finance.open_er_api_fx.get` · `GET /v6/latest/{base}` · passed 3/3 live tests, ~183 ms
+`finance.open_er_api_fx.get` · `GET /v6/latest/{base}` · passed 3/3 live tests, ~127 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

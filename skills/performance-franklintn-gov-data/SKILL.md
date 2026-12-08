@@ -6,13 +6,13 @@ Open data published by performance.franklintn.gov: search its datasets and read 
 - **Website:** https://performance.franklintn.gov
 - **API:** https://performance.franklintn.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Police Stats
 
-`government.performance_franklin_top1.get` · `GET /resource/svmj-n3dg.json` · passed 3/3 live tests, ~3036 ms
+`government.performance_franklin_top1.get` · `GET /resource/svmj-n3dg.json` · passed 3/3 live tests, ~199 ms
 
 Police Statistics for the City of Franklin compares crime rates (violent and property) and clearance rates (violent and property) vs. national averages.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Eco Devo Stats
 
-`government.performance_franklin_top2.get` · `GET /resource/84dc-69ii.json` · passed 3/3 live tests, ~156 ms
+`government.performance_franklin_top2.get` · `GET /resource/84dc-69ii.json` · passed 3/3 live tests, ~126 ms
 
 A variety of economic indicators, financial indicators and measurements for the overall health of the economy in Franklin.
 
@@ -42,7 +42,7 @@ Example:
 
 ### BNS Stats
 
-`government.performance_franklin_top3.get` · `GET /resource/5uvn-iiub.json` · passed 3/3 live tests, ~104 ms
+`government.performance_franklin_top3.get` · `GET /resource/5uvn-iiub.json` · passed 3/3 live tests, ~106 ms
 
 Statistical Information from the City's Building and Neighborhood Services Department (Codes, Building and Permits)
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on performance.franklintn.gov
 
-`government.performance_franklin_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~68 ms
+`government.performance_franklin_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~71 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on performance.franklintn.gov
 
-`government.performance_franklin_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~1995 ms
+`government.performance_franklin_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~112 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

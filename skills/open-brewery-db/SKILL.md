@@ -6,13 +6,13 @@ Find breweries, brewpubs and taprooms by city or name, with address, phone, webs
 - **Website:** https://www.openbrewerydb.org/documentation
 - **API:** https://api.openbrewerydb.org
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search breweries by name
 
-`food.open_brewery_db_breweries.search` · `GET /v1/breweries/search` · passed 3/3 live tests, ~145 ms
+`food.open_brewery_db_breweries.search` · `GET /v1/breweries/search` · passed 3/3 live tests, ~133 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

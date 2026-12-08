@@ -2,7 +2,7 @@
 
 Read-only facts about the Idea Engine: how it works, pricing, and where a first look starts.
 
-Hosted MCP server `https://milliondollarideaengine.com/mcp`, listed in the official MCP registry as `com.milliondollarideaengine/idea-engine`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://milliondollarideaengine.com/mcp`, listed in the official MCP registry as `com.milliondollarideaengine/idea-engine`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

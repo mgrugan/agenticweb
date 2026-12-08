@@ -2,7 +2,7 @@
 
 Find prints of famous paintings, match art to a room's colours and see it on your wall.
 
-Hosted MCP server `https://www.galleryoftheages.com/mcp`, listed in the official MCP registry as `com.galleryoftheages/gallery`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.galleryoftheages.com/mcp`, listed in the official MCP registry as `com.galleryoftheages/gallery`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

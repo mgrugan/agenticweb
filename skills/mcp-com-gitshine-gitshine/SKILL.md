@@ -2,7 +2,7 @@
 
 GitHub stats, Wrapped, comparisons and README cards for any user, repository or organization.
 
-Hosted MCP server `https://gitshine.com/mcp`, listed in the official MCP registry as `com.gitshine/gitshine`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://gitshine.com/mcp`, listed in the official MCP registry as `com.gitshine/gitshine`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

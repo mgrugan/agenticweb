@@ -6,13 +6,13 @@ Zaif, a Japanese crypto exchange: prices in yen, order books and currency inform
 - **Website:** https://zaif-api-document.readthedocs.io/ja/latest/PublicAPI.html
 - **API:** https://api.zaif.jp
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest price, high, low, volume, bid and ask
 
-`finance.zaif_japan_markets_prices.get` · `GET /api/1/ticker/{pair}` · passed 3/3 live tests, ~171 ms
+`finance.zaif_japan_markets_prices.get` · `GET /api/1/ticker/{pair}` · passed 3/3 live tests, ~233 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Last traded price
 
-`finance.zaif_japan_markets_prices2.get` · `GET /api/1/last_price/{pair}` · passed 3/3 live tests, ~364 ms
+`finance.zaif_japan_markets_prices2.get` · `GET /api/1/last_price/{pair}` · passed 3/3 live tests, ~186 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Trading rules for a pair
 
-`finance.zaif_japan_markets_reference.get` · `GET /api/1/currency_pairs/{pair}` · passed 3/3 live tests, ~168 ms
+`finance.zaif_japan_markets_reference.get` · `GET /api/1/currency_pairs/{pair}` · passed 3/3 live tests, ~213 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

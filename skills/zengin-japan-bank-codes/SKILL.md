@@ -6,13 +6,13 @@ Reference list of Japanese banks and their branches with the Zengin codes needed
 - **Website:** https://github.com/zengin-code/zengin-code
 - **API:** https://zengin-code.github.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### All Japanese banks with their 4-digit codes
 
-`finance.zengin_japan_bank_co_bank_codes.get` · `GET /api/banks.json` · passed 3/3 live tests, ~48 ms
+`finance.zengin_japan_bank_co_bank_codes.get` · `GET /api/banks.json` · passed 3/3 live tests, ~27 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### All branches of one Japanese bank with their 3-digit codes
 
-`finance.zengin_japan_bank_co_bank_codes2.get` · `GET /api/branches/{bankCode}.json` · passed 3/3 live tests, ~37 ms
+`finance.zengin_japan_bank_co_bank_codes2.get` · `GET /api/branches/{bankCode}.json` · passed 3/3 live tests, ~17 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

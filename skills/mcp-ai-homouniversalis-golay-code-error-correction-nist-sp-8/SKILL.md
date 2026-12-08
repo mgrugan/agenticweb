@@ -2,7 +2,7 @@
 
 Zero-auth Golay [24,12,8] ECC, NIST SP 800-90A HMAC_DRBG, Exact Q, EU AI Act, GB 45438 & W3C VC.
 
-Hosted MCP server `https://homouniversalis.ai/mcp/diamond?pillar=sacred-equation-crown`, listed in the official MCP registry as `ai.homouniversalis/golay-code-error-correction-nist-sp-800-90a-hmac-drbg-csprng-deterministic-rng-ai-governance-eu-ai-act-iso-42001-nist-ai-rmf-gb-45438-tc260-w3c-vc-rational-arithmetic-crown`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://homouniversalis.ai/mcp/diamond?pillar=sacred-equation-crown`, listed in the official MCP registry as `ai.homouniversalis/golay-code-error-correction-nist-sp-800-90a-hmac-drbg-csprng-deterministic-rng-ai-governance-eu-ai-act-iso-42001-nist-ai-rmf-gb-45438-tc260-w3c-vc-rational-arithmetic-crown`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

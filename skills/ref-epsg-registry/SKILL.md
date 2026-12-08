@@ -6,13 +6,13 @@ Search coordinate reference systems by name and get the full definition of one b
 - **Website:** https://apps.epsg.org/api/swagger/ui/index
 - **API:** https://apps.epsg.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search coordinate systems
 
-`developer.ref_epsg_registry_epsg.search` · `GET /api/v1/CoordRefSystem/` · passed 3/3 live tests, ~663 ms
+`developer.ref_epsg_registry_epsg.search` · `GET /api/v1/CoordRefSystem/` · passed 3/3 live tests, ~626 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### One coordinate system
 
-`developer.ref_epsg_registry_epsg.get` · `GET /api/v1/CoordRefSystem/{code}/` · passed 3/3 live tests, ~131 ms
+`developer.ref_epsg_registry_epsg.get` · `GET /api/v1/CoordRefSystem/{code}/` · passed 3/3 live tests, ~109 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

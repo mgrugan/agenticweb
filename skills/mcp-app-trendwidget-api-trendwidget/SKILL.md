@@ -2,7 +2,7 @@
 
 실시간 검색어(실검) 순위·AI 요약·속보. Live trending searches for Korea, US, Japan with AI summaries.
 
-Hosted MCP server `https://api.trendwidget.app/mcp`, listed in the official MCP registry as `app.trendwidget.api/trendwidget`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.trendwidget.app/mcp`, listed in the official MCP registry as `app.trendwidget.api/trendwidget`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

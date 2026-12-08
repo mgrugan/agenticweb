@@ -6,13 +6,13 @@ Read and compare national constitutions, including the US Constitution: find a c
 - **Website:** https://www.constituteproject.org
 - **API:** https://www.constituteproject.org
 - **robots.txt:** 9 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find the constitutions of a country
 
-`government.constitute_project_constitutions.list` · `GET /service/constitutions` · passed 3/3 live tests, ~118 ms
+`government.constitute_project_constitutions.list` · `GET /service/constitutions` · passed 3/3 live tests, ~203 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get the full text of a constitution
 
-`government.constitute_project_constitutions.get` · `GET /service/html` · passed 3/3 live tests, ~192 ms
+`government.constitute_project_constitutions.get` · `GET /service/html` · passed 3/3 live tests, ~243 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### List the topics used to compare constitutions
 
-`government.constitute_project_constitutions2.list` · `GET /service/topics` · passed 3/3 live tests, ~59 ms
+`government.constitute_project_constitutions2.list` · `GET /service/topics` · passed 3/3 live tests, ~69 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

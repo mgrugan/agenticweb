@@ -6,13 +6,13 @@ Search Ukraine's government open-data catalogue.
 - **Website:** https://data.gov.ua/
 - **API:** https://data.gov.ua
 - **robots.txt:** 8 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search datasets
 
-`data.ua_open_data_catalog.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~886 ms
+`data.ua_open_data_catalog.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~716 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

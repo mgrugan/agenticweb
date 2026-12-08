@@ -2,7 +2,7 @@
 
 Contivo 精算师：《精算制度汇编5.0》225份中国保险监管文件的检索与原文服务。已迁移至 ai.supersubject/contivo-actuary，本条目保留兼容。
 
-Hosted MCP server `https://contivo-actuary.supersubject.ai/mcp`, listed in the official MCP registry as `ai.supersubject/insurance-rules-kb`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://contivo-actuary.supersubject.ai/mcp`, listed in the official MCP registry as `ai.supersubject/insurance-rules-kb`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

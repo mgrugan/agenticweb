@@ -6,13 +6,13 @@ The Massachusetts Comptroller's open books: state payroll by employee and depart
 - **Website:** https://www.macomptroller.org/cthru/
 - **API:** https://cthru.data.socrata.com
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### State employee pay by last name
 
-`government.us_ma_cthru_state_fi_payroll.get` · `GET /resource/9ttk-7vz6.json` · passed 3/3 live tests, ~300 ms
+`government.us_ma_cthru_state_fi_payroll.get` · `GET /resource/9ttk-7vz6.json` · passed 3/3 live tests, ~264 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### Revenue collections for a department and fiscal year
 
-`government.us_ma_cthru_state_fi_revenue.get` · `GET /resource/kcy7-ivxi.json` · passed 3/3 live tests, ~151 ms
+`government.us_ma_cthru_state_fi_revenue.get` · `GET /resource/kcy7-ivxi.json` · passed 3/3 live tests, ~157 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

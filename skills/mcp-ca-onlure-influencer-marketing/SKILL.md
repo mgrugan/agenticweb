@@ -2,7 +2,7 @@
 
 Find creators, draft performance-based campaigns and see the walk-ins and online sales they drive.
 
-Hosted MCP server `https://mcp.onlure.ca/mcp/any`, listed in the official MCP registry as `ca.onlure/influencer-marketing`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.onlure.ca/mcp/any`, listed in the official MCP registry as `ca.onlure/influencer-marketing`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

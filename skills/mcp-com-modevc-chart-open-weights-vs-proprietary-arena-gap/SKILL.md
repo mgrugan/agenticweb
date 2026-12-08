@@ -2,7 +2,7 @@
 
 Open weights briefly beat every proprietary model in early 2025 (deepseek-r1); today the best.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-open-weights-vs-proprietary-arena-gap`, listed in the official MCP registry as `com.modevc/chart-open-weights-vs-proprietary-arena-gap`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-open-weights-vs-proprietary-arena-gap`, listed in the official MCP registry as `com.modevc/chart-open-weights-vs-proprietary-arena-gap`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ The official register of schools and school owners in Norway from the Directorat
 - **Website:** https://data-nsr.udir.no/swagger/index.html
 - **API:** https://data-nsr.udir.no
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one Norwegian school by organisation number
 
-`government.norway_school_regist_schools.get` · `GET /v4/enhet/{orgnr}` · passed 3/3 live tests, ~256 ms
+`government.norway_school_regist_schools.get` · `GET /v4/enhet/{orgnr}` · passed 3/3 live tests, ~254 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Page through all registered schools and school owners in Norway
 
-`government.norway_school_regist_schools2.get` · `GET /v4/enheter` · passed 3/3 live tests, ~221 ms
+`government.norway_school_regist_schools2.get` · `GET /v4/enheter` · passed 3/3 live tests, ~698 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Milwaukee County parcels with property information: owner, address, assessed, la
 - **Website:** https://data-mclio.hub.arcgis.com/
 - **API:** https://lio.milwaukeecountywi.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Milwaukee County parcels
 
-`government.us_milwaukee_county_property_tax.get` · `GET /arcgis/rest/services/PropertyInfo/Parcels_EagleView/MapServer/0/query` · passed 3/3 live tests, ~84 ms
+`government.us_milwaukee_county_property_tax.get` · `GET /arcgis/rest/services/PropertyInfo/Parcels_EagleView/MapServer/0/query` · passed 3/3 live tests, ~90 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

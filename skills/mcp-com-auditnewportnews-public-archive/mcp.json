@@ -29,7 +29,8 @@
           "query": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "description": "Name or keyword to find in the published archive."
           },
           "collection": {
             "type": "string",
@@ -41,19 +42,22 @@
               "documents",
               "claims",
               "parcels"
-            ]
+            ],
+            "description": "Optional collection to search; omit to search all public archive collections."
           },
           "limit": {
             "default": 5,
             "type": "integer",
             "minimum": 1,
-            "maximum": 20
+            "maximum": 20,
+            "description": "Maximum results per collection on this page (1–20; default 5)."
           },
           "page": {
             "default": 1,
             "type": "integer",
             "minimum": 1,
-            "maximum": 100000
+            "maximum": 100000,
+            "description": "One-based results page (default 1). Follow next links with the same release."
           },
           "release": {
             "description": "Release ID from the manifest. Use the same ID for related lookups.",
@@ -77,7 +81,7 @@
     {
       "name": "resolve_entity",
       "title": "resolve_entity",
-      "description": "Resolve a public entity ID, label or reviewed alias. Keep every distinct ID in ambiguous results and cite the matching source.",
+      "description": "Resolve a public entity ID, label, reviewed alias or canonical ANN employee profile URL. Generated name variants suggest candidates, not mergers. Keep every distinct ID in ambiguous results; possible_name is never confirmation. Cite the matching source.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -85,7 +89,8 @@
           "query": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "description": "Entity ID, exact name, reviewed alias, or canonical ANN employee profile URL."
           },
           "kind": {
             "type": "string",
@@ -95,7 +100,8 @@
               "department",
               "parcel",
               "place"
-            ]
+            ],
+            "description": "Optional entity kind to narrow matching. Omit to search all supported kinds."
           },
           "release": {
             "description": "Release ID from the manifest. Use the same ID for related lookups.",
@@ -124,7 +130,7 @@
     {
       "name": "get_entity_network",
       "title": "get_entity_network",
-      "description": "Search public Newport News objects by query, browse without a query, or supply entity_id and depth (default 1) for a graph of cited connections in both directions. nodes list id, name and type; edges list source, target, relationship_type and evidence_url. When truncated, call again with a returned continuation and the same edition and release. Each object includes its stable id, source type and label, and a classification with classId, classLabel and typeLabel for display. For one shortest evidence-backed path, supply both entity_id and target_id. Search each name first to choose exact IDs. P",
+      "description": "Search public Newport News objects by query, browse without a query, or supply entity_id and depth (default 1) for a graph of cited connections in both directions. nodes list id, name and type, plus profile_url for supported Directory identities; edges list source, target, relationship_type and evidence_url. When truncated, call again with a returned continuation and the same edition and release. Each object includes its stable id, source type and label, and a classification with classId, classLabel and typeLabel for display. For one shortest evidence-backed path, supply both entity_id and tar",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -132,7 +138,8 @@
           "entity_id": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 240
+            "maxLength": 240,
+            "description": "Exact graph object ID to explore, or the starting ID for a path."
           },
           "depth": {
             "description": "Neighborhood hops from entity_id, default 1. Use without target_id.",
@@ -155,12 +162,14 @@
           "query": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "description": "Name or keyword to find graph object IDs when entity_id is not known."
           },
           "edition": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "description": "Graph edition returned by discovery; reuse it with the same archive release."
           },
           "release": {
             "description": "Release ID from the manifest. Use the same ID for related lookups.",
@@ -171,12 +180,14 @@
           "offset": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "Zero-based offset for continuing returned edges."
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 50
+            "maximum": 50,
+            "description": "Maximum graph matches or edges to include in this response."
           }
         },
         "additionalProperties": false
@@ -228,29 +239,34 @@
               "central",
               "south",
               "unknown"
-            ]
+            ],
+            "description": "Optional police precinct filter using the published precinct identifier."
           },
           "start": {
             "type": "string",
             "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "First inclusive occurrence date, in YYYY-MM-DD format."
           },
           "end": {
             "type": "string",
             "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "Last inclusive occurrence date, in YYYY-MM-DD format."
           },
           "limit": {
             "default": 10,
             "type": "integer",
             "minimum": 1,
-            "maximum": 25
+            "maximum": 25,
+            "description": "Maximum police reports to return on this page."
           },
           "offset": {
             "default": 0,
             "type": "integer",
             "minimum": 0,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "Zero-based offset in the filtered report results."
           }
         },
         "additionalProperties": false

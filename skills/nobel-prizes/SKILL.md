@@ -6,13 +6,13 @@ Every Nobel Prize and laureate: who won, when, and why.
 - **Website:** https://www.nobelprize.org/about/developer-zone-2/
 - **API:** https://api.nobelprize.org
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Nobel Prizes for a year and category
 
-`education.nobel_prizes_prizes.list` · `GET /2.1/nobelPrizes` · passed 3/3 live tests, ~168 ms
+`education.nobel_prizes_prizes.list` · `GET /2.1/nobelPrizes` · passed 3/3 live tests, ~20 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Example:
 
 ### Nobel laureates by year or name
 
-`education.nobel_prizes_laureates.list` · `GET /2.1/laureates` · passed 3/3 live tests, ~339 ms
+`education.nobel_prizes_laureates.list` · `GET /2.1/laureates` · passed 3/3 live tests, ~19 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

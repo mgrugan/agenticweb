@@ -6,13 +6,13 @@ Look up any Bible verse or passage by reference, in public-domain translations.
 - **Website:** https://bible-api.com
 - **API:** https://bible-api.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Text of a Bible verse or passage
 
-`books.bible_verses_verses.get` · `GET /{reference}` · passed 3/3 live tests, ~105 ms
+`books.bible_verses_verses.get` · `GET /{reference}` · passed 3/3 live tests, ~109 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

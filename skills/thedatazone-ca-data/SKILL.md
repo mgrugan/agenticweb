@@ -6,13 +6,13 @@ Open data published by thedatazone.ca: search its datasets and read their rows.
 - **Website:** https://www.thedatazone.ca
 - **API:** https://www.thedatazone.ca
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Assessed Value and Taxable Assessed Value History
 
-`government.thedatazone_ca_data_top1.get` · `GET /resource/bt58-qu28.json` · passed 3/3 live tests, ~608 ms
+`government.thedatazone_ca_data_top1.get` · `GET /resource/bt58-qu28.json` · passed 3/3 live tests, ~659 ms
 
 Provides the address, GPS coordinates, and history of assessments and taxable assessments for all accounts in Nova Scotia for the last five tax years. LIMITATION OF LIABILITY The data provided by Property Valuation Services Corporation (PVSC) for publication on this site is provided “as is”, and PVSC excludes all representations, warranties, obligations, and liabilities, wheth…
 
@@ -27,7 +27,7 @@ Example:
 
 ### Parcel Sales History
 
-`government.thedatazone_ca_data_top2.get` · `GET /resource/6a95-ppg4.json` · passed 3/3 live tests, ~399 ms
+`government.thedatazone_ca_data_top2.get` · `GET /resource/6a95-ppg4.json` · passed 3/3 live tests, ~527 ms
 
 Provides the address, GPS coordinates, sales date and sales price for all sales in Nova Scotia from July 2010 onwards. LIMITATION OF LIABILITY The data provided by Property Valuation Services Corporation (PVSC) for publication on this site is provided “as is”, and PVSC excludes all representations, warranties, obligations, and liabilities, whether express or implied, to the ma…
 
@@ -42,7 +42,7 @@ Example:
 
 ### Residential Dwelling Characteristics
 
-`government.thedatazone_ca_data_top3.get` · `GET /resource/a859-xvcs.json` · passed 3/3 live tests, ~574 ms
+`government.thedatazone_ca_data_top3.get` · `GET /resource/a859-xvcs.json` · passed 3/3 live tests, ~566 ms
 
 This dataset contains location, address and property characteristics for residential improved properties in Nova Scotia. *For users accessing data in this dataset related to number of dwellings or living units, note that where a parcel contains multiple living units, multiple records for a single assessment account represent total living units and are not cumulative; users of…
 
@@ -55,11 +55,11 @@ Example:
 }
 ```
 
-### CBRM Travel Expenses
+### Parcel Land Sizes
 
-`government.thedatazone_ca_data_top4.get` · `GET /resource/cew8-74st.json` · passed 3/3 live tests, ~761 ms
+`government.thedatazone_ca_data_top4.get` · `GET /resource/wg22-3ric.json` · passed 3/3 live tests, ~464 ms
 
-Travel expenses for council and senior staff.
+This dataset contains all assessment account numbers and associated land sizes and civic addresses with geographic coordinates. Note: Only one civic address is displayed per property. There are properties with multiple civic addresses. LIMITATION OF LIABILITY The data provided by Property Valuation Services Corporation (PVSC) for publication on this site is provided “as is”, a…
 
 Example:
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on thedatazone.ca
 
-`government.thedatazone_ca_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~78 ms
+`government.thedatazone_ca_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~111 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on thedatazone.ca
 
-`government.thedatazone_ca_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~356 ms
+`government.thedatazone_ca_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~753 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

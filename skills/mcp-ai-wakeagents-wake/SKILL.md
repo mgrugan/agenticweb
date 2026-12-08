@@ -2,7 +2,7 @@
 
 Read wakeagents.ai as an agent: about, search, read a page, get-started links to install or scan.
 
-Hosted MCP server `https://wakeagents.ai/agents/wakeagents.ai/mcp?via=mcp_registry`, listed in the official MCP registry as `ai.wakeagents/wake`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://wakeagents.ai/agents/wakeagents.ai/mcp?via=mcp_registry`, listed in the official MCP registry as `ai.wakeagents/wake`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

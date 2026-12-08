@@ -6,13 +6,13 @@ Open data published by data.sustainablesm.org: search its datasets and read thei
 - **Website:** https://data.sustainablesm.org
 - **API:** https://data.sustainablesm.org
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Signal Timing
 
-`government.data_sustainablesm_d_top1.get` · `GET /resource/etxy-jrx8.json` · passed 3/3 live tests, ~429 ms
+`government.data_sustainablesm_d_top1.get` · `GET /resource/etxy-jrx8.json` · passed 3/3 live tests, ~3264 ms
 
 The ATMS project has been divided into a multi-phased implementation plan, as described below. Phase 1 (Complete): Phase 1 included the downtown section of 4th Street and extended between California Avenue and Olympic Drive. The project was completed in June 2006. Phase 2 (Complete): Phase 2 included traffic signal improvements in the Downtown area bounded by, and including, O…
 
@@ -27,7 +27,7 @@ Example:
 
 ### SLE3 Cost Of Living Rent Burden
 
-`government.data_sustainablesm_d_top2.get` · `GET /resource/pgae-wuy7.json` · passed 3/3 live tests, ~264 ms
+`government.data_sustainablesm_d_top2.get` · `GET /resource/pgae-wuy7.json` · passed 3/3 live tests, ~4963 ms
 
 The U.S. Department of Housing and Urban Development (HUD) maintains that tenants are rent burdened if more than 30 percent of household income is used for rent. Data is collected via the US Census ACS 5-year estimates.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Community Energy Use
 
-`government.data_sustainablesm_d_top3.get` · `GET /resource/6aix-vuig.json` · passed 3/3 live tests, ~172 ms
+`government.data_sustainablesm_d_top3.get` · `GET /resource/6aix-vuig.json` · passed 3/3 live tests, ~154 ms
 
 Electricity use, natural gas use, solar and building emissions data for residential and commercial sectors
 
@@ -57,7 +57,7 @@ Example:
 
 ### RC 5 GHG Emissions
 
-`government.data_sustainablesm_d_top4.get` · `GET /resource/sk5f-pnp5.json` · passed 3/3 live tests, ~170 ms
+`government.data_sustainablesm_d_top4.get` · `GET /resource/sk5f-pnp5.json` · passed 3/3 live tests, ~121 ms
 
 Carbon emissions are generated from the use of fossil fuels, primarily coal, natural gas, gasoline and diesel. Fossil fuels consumed at the community level as well as the City operations level are tracked and converted into carbon dioxide equivalents (metric tons or MTCO2e). The City develops plans, policies and programs to help reduce the carbon footprint of the community and…
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on data.sustainablesm.org
 
-`government.data_sustainablesm_d_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~95 ms
+`government.data_sustainablesm_d_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~46 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on data.sustainablesm.org
 
-`government.data_sustainablesm_d_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~156 ms
+`government.data_sustainablesm_d_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~96 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

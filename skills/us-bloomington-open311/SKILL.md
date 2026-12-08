@@ -6,13 +6,13 @@ List the City of Bloomington's service request types and recent requests.
 - **Website:** https://bloomington.in.gov/crm
 - **API:** https://bloomington.in.gov
 - **robots.txt:** 57 rules apply, crawl delay 2s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Service request types
 
-`government.us_bloomington_open3_item.get` · `GET /crm/open311/v2/services.json` · passed 3/3 live tests, ~65 ms
+`government.us_bloomington_open3_item.get` · `GET /crm/open311/v2/services.json` · passed 3/3 live tests, ~87 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Recent service requests
 
-`government.us_bloomington_open3_item2.get` · `GET /crm/open311/v2/requests.json` · passed 3/3 live tests, ~117 ms
+`government.us_bloomington_open3_item2.get` · `GET /crm/open311/v2/requests.json` · passed 3/3 live tests, ~101 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

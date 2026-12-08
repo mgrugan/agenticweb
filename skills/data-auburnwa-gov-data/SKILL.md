@@ -6,13 +6,13 @@ Open data published by data.auburnwa.gov: search its datasets and read their row
 - **Website:** https://data.auburnwa.gov
 - **API:** https://data.auburnwa.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Auburn Spending
 
-`government.data_auburnwa_data_top1.get` · `GET /resource/5d6n-nfb7.json` · passed 3/3 live tests, ~465 ms
+`government.data_auburnwa_data_top1.get` · `GET /resource/5d6n-nfb7.json` · passed 3/3 live tests, ~683 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Auburn Operating Budget
 
-`government.data_auburnwa_data_top2.get` · `GET /resource/224q-xbg8.json` · passed 3/3 live tests, ~246 ms
+`government.data_auburnwa_data_top2.get` · `GET /resource/224q-xbg8.json` · passed 3/3 live tests, ~281 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### US Census Racial Breakdown Dataset
 
-`government.data_auburnwa_data_top3.get` · `GET /resource/yat8-mfng.json` · passed 3/3 live tests, ~115 ms
+`government.data_auburnwa_data_top3.get` · `GET /resource/yat8-mfng.json` · passed 3/3 live tests, ~953 ms
 
 Example:
 
@@ -51,7 +51,7 @@ Example:
 
 ### Permits
 
-`government.data_auburnwa_data_top4.get` · `GET /resource/fted-8bve.json` · passed 3/3 live tests, ~745 ms
+`government.data_auburnwa_data_top4.get` · `GET /resource/fted-8bve.json` · passed 3/3 live tests, ~1108 ms
 
 All permits within the City of Auburn.
 
@@ -66,7 +66,7 @@ Example:
 
 ### Search the datasets published on data.auburnwa.gov
 
-`government.data_auburnwa_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~60 ms
+`government.data_auburnwa_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~70 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -89,7 +89,7 @@ Example:
 
 ### Get rows from any dataset on data.auburnwa.gov
 
-`government.data_auburnwa_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~435 ms
+`government.data_auburnwa_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~225 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

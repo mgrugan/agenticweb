@@ -6,13 +6,13 @@ Look up a Chinese character or word and get pronunciation in Zhuyin and Pinyin, 
 - **Website:** https://github.com/g0v/moedict-webkit
 - **API:** https://www.moedict.tw
 - **robots.txt:** 4 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a Chinese character or word
 
-`text.tw_moedict_dictionary.get` · `GET /uni/{word}` · passed 3/3 live tests, ~317 ms
+`text.tw_moedict_dictionary.get` · `GET /uni/{word}` · passed 3/3 live tests, ~144 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Travis Central Appraisal District (Austin) property: owner, situs address, marke
 - **Website:** https://traviscad.org/
 - **API:** https://gis.traviscountytx.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Travis County properties
 
-`government.us_travis_county_tca_property_tax.get` · `GET /server1/rest/services/Boundaries_and_Jurisdictions/TCAD_Travis_County_Property/MapServer/3/query` · passed 3/3 live tests, ~205 ms
+`government.us_travis_county_tca_property_tax.get` · `GET /server1/rest/services/Boundaries_and_Jurisdictions/TCAD_Travis_County_Property/MapServer/3/query` · passed 3/3 live tests, ~148 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

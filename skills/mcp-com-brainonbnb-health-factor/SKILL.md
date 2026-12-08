@@ -2,7 +2,7 @@
 
 Venus health factor of any BNB Chain account, free; liquidation stress paid, free holding 1M $BOBAI.
 
-Hosted MCP server `https://agent.brainonbnb.com/health-factor/mcp`, listed in the official MCP registry as `com.brainonbnb/health-factor`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agent.brainonbnb.com/health-factor/mcp`, listed in the official MCP registry as `com.brainonbnb/health-factor`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

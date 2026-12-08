@@ -6,13 +6,13 @@ Swedish calendar for payroll: for every day whether it is a working day, a publi
 - **Website:** https://sholiday.faboul.se/
 - **API:** https://sholiday.faboul.se
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Swedish working days and holidays in a month
 
-`data.svenska_dagar_workin_holidays.get` · `GET /dagar/v2.1/{year}/{month}` · passed 3/3 live tests, ~339 ms
+`data.svenska_dagar_workin_holidays.get` · `GET /dagar/v2.1/{year}/{month}` · passed 3/3 live tests, ~438 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

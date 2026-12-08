@@ -6,13 +6,13 @@ Search UK public-sector tender and contract award notices in the Open Contractin
 - **Website:** https://www.contractsfinder.service.gov.uk/apidocumentation
 - **API:** https://www.contractsfinder.service.gov.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search contract notices
 
-`government.uk_contracts_finder_procurement.get` · `GET /Published/Notices/OCDS/Search` · passed 3/3 live tests, ~746 ms
+`government.uk_contracts_finder_procurement.get` · `GET /Published/Notices/OCDS/Search` · passed 3/3 live tests, ~930 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

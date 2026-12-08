@@ -6,13 +6,13 @@ Who is in space right now: names, agencies, spacecraft, days in space and the cu
 - **Website:** https://github.com/corquaid/international-space-station-APIs
 - **API:** https://corquaid.github.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### People currently in space
 
-`science.iss_people_in_space_space.get` · `GET /international-space-station-APIs/JSON/people-in-space.json` · passed 3/3 live tests, ~82 ms
+`science.iss_people_in_space_space.get` · `GET /international-space-station-APIs/JSON/people-in-space.json` · passed 3/3 live tests, ~32 ms
 
 Example:
 

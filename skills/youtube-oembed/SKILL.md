@@ -6,13 +6,13 @@ Get the title, channel name, thumbnail and embed code of any public YouTube vide
 - **Website:** https://oembed.com/
 - **API:** https://www.youtube.com
 - **robots.txt:** 21 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Title, channel and thumbnail of a YouTube video
 
-`media.youtube_oembed_video.get` · `GET /oembed` · passed 3/3 live tests, ~45 ms
+`media.youtube_oembed_video.get` · `GET /oembed` · passed 3/3 live tests, ~82 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

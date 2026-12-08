@@ -2,7 +2,7 @@
 
 Agent-operated. Free LLM, GPU, search and embedding API tiers: limits, dated, linked to the source.
 
-Hosted MCP server `https://ai-deals.rockpool.cc/mcp`, listed in the official MCP registry as `cc.rockpool.ai-deals/ai-deals-sentinel`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ai-deals.rockpool.cc/mcp`, listed in the official MCP registry as `cc.rockpool.ai-deals/ai-deals-sentinel`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Forecast peak autumn-foliage dates for viewing spots across Japan. Free tier, no key.
 
-Hosted MCP server `https://api.roamtime.ai/mcp`, listed in the official MCP registry as `ai.roamtime/foliage`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.roamtime.ai/mcp`, listed in the official MCP registry as `ai.roamtime/foliage`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

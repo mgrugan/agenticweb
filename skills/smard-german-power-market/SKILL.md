@@ -6,13 +6,13 @@ The German grid regulator's electricity market data: hourly national electricity
 - **Website:** https://www.smard.de/en/user-guide
 - **API:** https://www.smard.de
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the weeks (as timestamps) with hourly wholesale price data
 
-`data.smard_german_power_m_electricity.get` · `GET /app/chart_data/4169/DE-LU/index_hour.json` · passed 3/3 live tests, ~372 ms
+`data.smard_german_power_m_electricity.get` · `GET /app/chart_data/4169/DE-LU/index_hour.json` · passed 3/3 live tests, ~369 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List the weeks (as timestamps) with hourly consumption data
 
-`data.smard_german_power_m_electricity2.get` · `GET /app/chart_data/410/DE/index_hour.json` · passed 3/3 live tests, ~297 ms
+`data.smard_german_power_m_electricity2.get` · `GET /app/chart_data/410/DE/index_hour.json` · passed 3/3 live tests, ~323 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Get hourly day-ahead wholesale prices (EUR/MWh) for one week
 
-`data.smard_german_power_m_electricity3.get` · `GET /app/chart_data/4169/DE-LU/4169_DE-LU_hour_{timestamp}.json` · passed 3/3 live tests, ~269 ms
+`data.smard_german_power_m_electricity3.get` · `GET /app/chart_data/4169/DE-LU/4169_DE-LU_hour_{timestamp}.json` · passed 3/3 live tests, ~327 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Example:
 
 ### Get Germany's hourly electricity consumption (MWh) for one week
 
-`data.smard_german_power_m_electricity4.get` · `GET /app/chart_data/410/DE/410_DE_hour_{timestamp}.json` · passed 3/3 live tests, ~229 ms
+`data.smard_german_power_m_electricity4.get` · `GET /app/chart_data/410/DE/410_DE_hour_{timestamp}.json` · passed 3/3 live tests, ~263 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

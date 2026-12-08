@@ -6,13 +6,13 @@ Curated licence and source information for open-source components: the declared 
 - **Website:** https://api.clearlydefined.io/api-docs/
 - **API:** https://api.clearlydefined.io
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get the licence definition for an npm package version
 
-`developer.clearlydefined_licen_licenses.get` · `GET /definitions/npm/npmjs/-/{name}/{version}` · passed 3/3 live tests, ~44 ms
+`developer.clearlydefined_licen_licenses.get` · `GET /definitions/npm/npmjs/-/{name}/{version}` · passed 3/3 live tests, ~129 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Get the licence definition for a Python package version
 
-`developer.clearlydefined_licen_licenses2.get` · `GET /definitions/pypi/pypi/-/{name}/{version}` · passed 3/3 live tests, ~41 ms
+`developer.clearlydefined_licen_licenses2.get` · `GET /definitions/pypi/pypi/-/{name}/{version}` · passed 3/3 live tests, ~108 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

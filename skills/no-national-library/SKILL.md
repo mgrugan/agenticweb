@@ -6,13 +6,13 @@ Search millions of digitised books, newspapers, photographs and maps in the Nati
 - **Website:** https://api.nb.no/catalog/v1/
 - **API:** https://api.nb.no
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the library's items by keyword
 
-`education.no_national_library_library.search` · `GET /catalog/v1/items` · passed 3/3 live tests, ~322 ms
+`education.no_national_library_library.search` · `GET /catalog/v1/items` · passed 3/3 live tests, ~327 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

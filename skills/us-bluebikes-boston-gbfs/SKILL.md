@@ -6,13 +6,13 @@ Get station locations and live bike and dock availability for Boston's Bluebikes
 - **Website:** https://bluebikes.com/system-data
 - **API:** https://gbfs.bluebikes.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### System details
 
-`travel.us_bluebikes_boston_gbfs.get` · `GET /gbfs/en/system_information.json` · passed 3/3 live tests, ~45 ms
+`travel.us_bluebikes_boston_gbfs.get` · `GET /gbfs/en/system_information.json` · passed 3/3 live tests, ~47 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Station names, locations and capacity
 
-`travel.us_bluebikes_boston_gbfs2.get` · `GET /gbfs/en/station_information.json` · passed 3/3 live tests, ~63 ms
+`travel.us_bluebikes_boston_gbfs2.get` · `GET /gbfs/en/station_information.json` · passed 3/3 live tests, ~12 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Live bikes and docks available per station
 
-`travel.us_bluebikes_boston_gbfs3.get` · `GET /gbfs/en/station_status.json` · passed 3/3 live tests, ~40 ms
+`travel.us_bluebikes_boston_gbfs3.get` · `GET /gbfs/en/station_status.json` · passed 3/3 live tests, ~25 ms
 
 Example:
 
@@ -51,5 +51,5 @@ Example:
 
 ## Site map
 
-Crawled 3 page(s) on https://bluebikes.com.
+Crawled 1 page(s) on https://bluebikes.com.
 

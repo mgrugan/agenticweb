@@ -6,13 +6,13 @@ Browse and search statistics tables for the Åland Islands.
 - **Website:** https://pxweb.asub.ax/
 - **API:** https://pxweb.asub.ax
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List subject areas
 
-`data.ax_aland_asub_pxweb.get` · `GET /PXWeb/api/v1/en/Statistik/` · passed 3/3 live tests, ~363 ms
+`data.ax_aland_asub_pxweb.get` · `GET /PXWeb/api/v1/en/Statistik/` · passed 3/3 live tests, ~517 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Search tables by word
 
-`data.ax_aland_asub_pxweb.search` · `GET /PXWeb/api/v1/en/Statistik` · passed 3/3 live tests, ~608 ms
+`data.ax_aland_asub_pxweb.search` · `GET /PXWeb/api/v1/en/Statistik` · passed 3/3 live tests, ~647 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

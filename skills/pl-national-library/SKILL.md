@@ -6,13 +6,13 @@ Search the Polish national bibliography by title or author and get full bibliogr
 - **Website:** https://data.bn.org.pl
 - **API:** https://data.bn.org.pl
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search bibliographic records
 
-`education.pl_national_library_library.get` · `GET /api/institutions/bibs.json` · passed 3/3 live tests, ~402 ms
+`education.pl_national_library_library.get` · `GET /api/institutions/bibs.json` · passed 3/3 live tests, ~357 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

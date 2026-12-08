@@ -6,13 +6,13 @@ Autocomplete-style lookups for medical code sets: ICD-10-CM diagnosis codes, med
 - **Website:** https://clinicaltables.nlm.nih.gov/
 - **API:** https://clinicaltables.nlm.nih.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find medical conditions by name
 
-`health.clinical_tables_code_conditions.get` · `GET /api/conditions/v3/search` · passed 3/3 live tests, ~29 ms
+`health.clinical_tables_code_conditions.get` · `GET /api/conditions/v3/search` · passed 3/3 live tests, ~9 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Find US healthcare organisations and their NPI
 
-`health.clinical_tables_code_npi.get` · `GET /api/npi_org/v3/search` · passed 3/3 live tests, ~29 ms
+`health.clinical_tables_code_npi.get` · `GET /api/npi_org/v3/search` · passed 3/3 live tests, ~9 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Find ICD-10-CM codes by code or diagnosis name
 
-`health.clinical_tables_code_icd10.get` · `GET /api/icd10cm/v3/search` · passed 3/3 live tests, ~29 ms
+`health.clinical_tables_code_icd10.get` · `GET /api/icd10cm/v3/search` · passed 3/3 live tests, ~9 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

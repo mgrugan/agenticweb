@@ -6,13 +6,13 @@ See how many people are on US government websites right now and which federal do
 - **Website:** https://analytics.usa.gov/data
 - **API:** https://analytics.usa.gov
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Active users on federal sites right now
 
-`government.us_analytics_usa_web_traffic.get` · `GET /data/live/realtime.json` · passed 3/3 live tests, ~200 ms
+`government.us_analytics_usa_web_traffic.get` · `GET /data/live/realtime.json` · passed 3/3 live tests, ~179 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Most visited federal domains in the last 30 days
 
-`government.us_analytics_usa_web_traffic2.get` · `GET /data/live/top-domains-30-days.json` · passed 3/3 live tests, ~130 ms
+`government.us_analytics_usa_web_traffic2.get` · `GET /data/live/top-domains-30-days.json` · passed 3/3 live tests, ~206 ms
 
 Example:
 

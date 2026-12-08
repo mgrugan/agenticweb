@@ -2,7 +2,7 @@
 
 SPX, ES, NQ and RTY futures gamma levels (GEX), 1,000+ SPX sessions, plus 100+ ETFs and stocks
 
-Hosted MCP server `https://mcp.firmtape.com/mcp`, listed in the official MCP registry as `com.firmtape/spx-options-gamma`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.firmtape.com/mcp`, listed in the official MCP registry as `com.firmtape/spx-options-gamma`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

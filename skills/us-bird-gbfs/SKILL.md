@@ -6,13 +6,13 @@ Get system details for Bird's shared scooters in a US city.
 - **Website:** https://mds.bird.co/gbfs
 - **API:** https://mds.bird.co
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### System details for a city
 
-`travel.us_bird_gbfs_gbfs.get` · `GET /gbfs/v2/public/{city}/system_information.json` · passed 3/3 live tests, ~89 ms
+`travel.us_bird_gbfs_gbfs.get` · `GET /gbfs/v2/public/{city}/system_information.json` · passed 3/3 live tests, ~123 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

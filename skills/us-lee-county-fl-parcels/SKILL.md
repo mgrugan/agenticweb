@@ -6,13 +6,13 @@ Lee County (Fort Myers) property appraiser parcels: site address, taxing distric
 - **Website:** https://www.leepa.org/
 - **API:** https://gismapserver.leegov.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Lee County parcels
 
-`government.us_lee_county_fl_par_property_tax.get` · `GET /gisserver910/rest/services/Layers/ParcelAddress/MapServer/0/query` · passed 3/3 live tests, ~227 ms
+`government.us_lee_county_fl_par_property_tax.get` · `GET /gisserver910/rest/services/Layers/ParcelAddress/MapServer/0/query` · passed 3/3 live tests, ~153 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

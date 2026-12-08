@@ -6,13 +6,13 @@ Look up any public Bluesky account (followers, bio, recent posts), find accounts
 - **Website:** https://docs.bsky.app/docs/advanced-guides/api-directory
 - **API:** https://public.api.bsky.app
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Topics trending on Bluesky right now
 
-`social.bluesky_public_trends.list` · `GET /xrpc/app.bsky.unspecced.getTrendingTopics` · passed 3/3 live tests, ~187 ms
+`social.bluesky_public_trends.list` · `GET /xrpc/app.bsky.unspecced.getTrendingTopics` · passed 3/3 live tests, ~162 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Profile of a Bluesky account: follower count, post count and bio
 
-`social.bluesky_public_profiles.get` · `GET /xrpc/app.bsky.actor.getProfile` · passed 3/3 live tests, ~114 ms
+`social.bluesky_public_profiles.get` · `GET /xrpc/app.bsky.actor.getProfile` · passed 3/3 live tests, ~189 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Find Bluesky accounts by name or keyword
 
-`social.bluesky_public_profiles.search` · `GET /xrpc/app.bsky.actor.searchActors` · passed 3/3 live tests, ~122 ms
+`social.bluesky_public_profiles.search` · `GET /xrpc/app.bsky.actor.searchActors` · passed 3/3 live tests, ~234 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Example:
 
 ### Latest posts from a Bluesky account with like, repost and reply counts
 
-`social.bluesky_public_posts.get` · `GET /xrpc/app.bsky.feed.getAuthorFeed` · passed 3/3 live tests, ~112 ms
+`social.bluesky_public_posts.get` · `GET /xrpc/app.bsky.feed.getAuthorFeed` · passed 3/3 live tests, ~110 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

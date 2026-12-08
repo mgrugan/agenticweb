@@ -6,13 +6,13 @@ Live cryptocurrency prices and candles from the HTX exchange (formerly Huobi).
 - **Website:** https://www.htx.com/en-us/opend/newApiPages/
 - **API:** https://api.huobi.pro
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Last price, best bid and ask and 24-hour statistics for a pair
 
-`finance.htx_market_data_market.get` · `GET /market/detail/merged` · passed 3/3 live tests, ~184 ms
+`finance.htx_market_data_market.get` · `GET /market/detail/merged` · passed 3/3 live tests, ~159 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Price candles for a pair
 
-`finance.htx_market_data_market2.get` · `GET /market/history/kline` · passed 3/3 live tests, ~243 ms
+`finance.htx_market_data_market2.get` · `GET /market/history/kline` · passed 3/3 live tests, ~264 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

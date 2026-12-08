@@ -2,7 +2,7 @@
 
 9 deterministic audit, rewrite, cadence and batch tools + 4 resources + 5 slash prompts.
 
-Hosted MCP server `https://noaitell.com/api/mcp`, listed in the official MCP registry as `com.noaitell/noaitell`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://noaitell.com/api/mcp`, listed in the official MCP registry as `com.noaitell/noaitell`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

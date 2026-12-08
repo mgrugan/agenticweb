@@ -6,13 +6,13 @@ Look up an Estonian word and get its forms, meanings, part of speech and example
 - **Website:** https://sonapi.ee
 - **API:** https://api.sonapi.ee
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up an Estonian word
 
-`text.ee_sonapi_dictionary.get` · `GET /v2/{word}` · passed 3/3 live tests, ~505 ms
+`text.ee_sonapi_dictionary.get` · `GET /v2/{word}` · passed 3/3 live tests, ~404 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

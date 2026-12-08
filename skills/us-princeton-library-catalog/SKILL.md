@@ -6,13 +6,13 @@ Search Princeton University Library's catalogue of books, journals, maps, scores
 - **Website:** https://catalog.princeton.edu
 - **API:** https://catalog.princeton.edu
 - **robots.txt:** 30 rules apply, crawl delay 10s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the catalogue by keyword
 
-`education.us_princeton_library_library.search` · `GET /catalog.json` · passed 3/3 live tests, ~1301 ms
+`education.us_princeton_library_library.search` · `GET /catalog.json` · passed 3/3 live tests, ~1573 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Get the USDA plant hardiness zone, winter low temperature range and coordinates 
 - **Website:** https://phzmapi.org/
 - **API:** https://phzmapi.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Hardiness zone for a ZIP code
 
-`places.us_plant_hardiness_z_zip.get` · `GET /{zip}.json` · passed 3/3 live tests, ~61 ms
+`places.us_plant_hardiness_z_zip.get` · `GET /{zip}.json` · passed 3/3 live tests, ~157 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

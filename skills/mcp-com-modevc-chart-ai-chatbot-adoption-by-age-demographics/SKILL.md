@@ -2,7 +2,7 @@
 
 61% of Americans aged 18–29 use ChatGPT; Claude reaches 6% of all adults. Query full empirical.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-ai-chatbot-adoption-by-age-demographics`, listed in the official MCP registry as `com.modevc/chart-ai-chatbot-adoption-by-age-demographics`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-ai-chatbot-adoption-by-age-demographics`, listed in the official MCP registry as `com.modevc/chart-ai-chatbot-adoption-by-age-demographics`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

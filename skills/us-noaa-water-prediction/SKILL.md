@@ -6,13 +6,13 @@ Get a US river gauge's location, flood stage thresholds and latest observed and 
 - **Website:** https://api.water.noaa.gov/nwps/v1/docs/
 - **API:** https://api.water.noaa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Details and flood categories for a river gauge
 
-`weather.us_noaa_water_predic_rivers.get` · `GET /nwps/v1/gauges/{identifier}` · passed 3/3 live tests, ~107 ms
+`weather.us_noaa_water_predic_rivers.get` · `GET /nwps/v1/gauges/{identifier}` · passed 3/3 live tests, ~96 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

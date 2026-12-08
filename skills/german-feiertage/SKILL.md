@@ -6,13 +6,13 @@ Public holidays in Germany for any year, for the whole country or a single feder
 - **Website:** https://feiertage-api.de/
 - **API:** https://feiertage-api.de
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Public holidays in one German state for a year
 
-`data.german_feiertage_holidays.get` · `GET /api/` · passed 3/3 live tests, ~512 ms
+`data.german_feiertage_holidays.get` · `GET /api/` · passed 3/3 live tests, ~288 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

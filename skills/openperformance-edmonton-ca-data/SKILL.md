@@ -6,13 +6,13 @@ Open data published by openperformance.edmonton.ca: search its datasets and read
 - **Website:** https://openperformance.edmonton.ca
 - **API:** https://openperformance.edmonton.ca
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Inflation Rate Edmonton CMA
 
-`government.openperformance_edmo_top1.get` · `GET /resource/u7wz-jhk9.json` · passed 3/3 live tests, ~148 ms
+`government.openperformance_edmo_top1.get` · `GET /resource/u7wz-jhk9.json` · passed 3/3 live tests, ~125 ms
 
 Changes in Statistics Canada's Consumer Price Index (CPI) measures the rate of price change for goods and services bought by an average consumer in Edmonton. The CPI does not reflect the type of expenditures required to deliver municipal goods and services, such as construction materials, public transit equipment and professional services. It is worth noting that the CPI is no…
 
@@ -27,7 +27,7 @@ Example:
 
 ### Leisure Centres And Recreation Centres Attendance Data
 
-`government.openperformance_edmo_top2.get` · `GET /resource/iaa7-x8kk.json` · passed 3/3 live tests, ~3144 ms
+`government.openperformance_edmo_top2.get` · `GET /resource/iaa7-x8kk.json` · passed 3/3 live tests, ~127 ms
 
 Leisure Centres and Recreation Centre Attendance measures the year to date total attendance at Leisure Centres and following facilities: "Clareview Community Recreation Centre", "Terwillegar Community Recreation Centre", "The Meadows Community Recreation Centre", "Kinsmen Sports Centre", "Commonwealth Community Recreation Centre", "ACT Aquatic & Recreation Centre", "Londonderr…
 
@@ -42,7 +42,7 @@ Example:
 
 ### Major Attractions Attendance
 
-`government.openperformance_edmo_top3.get` · `GET /resource/jy6g-t358.json` · passed 3/3 live tests, ~124 ms
+`government.openperformance_edmo_top3.get` · `GET /resource/jy6g-t358.json` · passed 3/3 live tests, ~130 ms
 
 Major Attractions Attendance measures year to date attendance at major City of Edmonton attractions which include John Janzen Nature Centre, Muttart Conservatory and the Edmonton Valley Zoo.
 
@@ -57,7 +57,7 @@ Example:
 
 ### ConnectEdmonton Raw Data
 
-`government.openperformance_edmo_top4.get` · `GET /resource/7fhm-5ip2.json` · passed 3/3 live tests, ~140 ms
+`government.openperformance_edmo_top4.get` · `GET /resource/7fhm-5ip2.json` · passed 3/3 live tests, ~160 ms
 
 Example:
 
@@ -70,7 +70,7 @@ Example:
 
 ### Search the datasets published on openperformance.edmonton.ca
 
-`government.openperformance_edmo_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~121 ms
+`government.openperformance_edmo_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~75 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Example:
 
 ### Get rows from any dataset on openperformance.edmonton.ca
 
-`government.openperformance_edmo_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~119 ms
+`government.openperformance_edmo_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~192 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

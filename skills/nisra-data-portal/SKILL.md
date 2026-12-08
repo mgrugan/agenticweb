@@ -6,13 +6,13 @@ Read Northern Ireland official statistics tables, such as mid-year population es
 - **Website:** https://data.nisra.gov.uk/
 - **API:** https://ws-data.nisra.gov.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get the data of a statistics table
 
-`government.nisra_data_portal_statistics.get` · `GET /public/api.restful/PxStat.Data.Cube_API.ReadDataset/{matrix}/JSON-stat/2.0/en` · passed 3/3 live tests, ~492 ms
+`government.nisra_data_portal_statistics.get` · `GET /public/api.restful/PxStat.Data.Cube_API.ReadDataset/{matrix}/JSON-stat/2.0/en` · passed 3/3 live tests, ~462 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get the dimensions of a statistics table without the data
 
-`government.nisra_data_portal_statistics2.get` · `GET /public/api.restful/PxStat.Data.Cube_API.ReadMetadata/{matrix}/JSON-stat/2.0/en` · passed 3/3 live tests, ~197 ms
+`government.nisra_data_portal_statistics2.get` · `GET /public/api.restful/PxStat.Data.Cube_API.ReadMetadata/{matrix}/JSON-stat/2.0/en` · passed 3/3 live tests, ~296 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

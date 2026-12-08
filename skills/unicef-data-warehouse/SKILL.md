@@ -6,13 +6,13 @@ Child and population indicators for every country (child mortality, nutrition, e
 - **Website:** https://data.unicef.org/sdmx-api-documentation/
 - **API:** https://sdmx.data.unicef.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the available UNICEF datasets
 
-`data.unicef_data_warehous_sdmx.get` · `GET /ws/public/sdmxapi/rest/dataflow/UNICEF` · passed 3/3 live tests, ~229 ms
+`data.unicef_data_warehous_sdmx.get` · `GET /ws/public/sdmxapi/rest/dataflow/UNICEF` · passed 3/3 live tests, ~142 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get observations for an indicator series
 
-`data.unicef_data_warehous_indicators.get` · `GET /ws/public/sdmxapi/rest/data/{flow}/{key}` · passed 3/3 live tests, ~172 ms
+`data.unicef_data_warehous_indicators.get` · `GET /ws/public/sdmxapi/rest/data/{flow}/{key}` · passed 3/3 live tests, ~109 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

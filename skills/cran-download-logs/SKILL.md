@@ -6,13 +6,13 @@ See how often an R statistics package is downloaded, which R packages are downlo
 - **Website:** https://github.com/r-hub/cranlogs.app
 - **API:** https://cranlogs.r-pkg.org
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### R packages with the fastest growing downloads this week
 
-`developer.cran_download_logs_trends.get` · `GET /trending` · passed 3/3 live tests, ~142 ms
+`developer.cran_download_logs_trends.get` · `GET /trending` · passed 3/3 live tests, ~116 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Total downloads of an R package over a period
 
-`developer.cran_download_logs_downloads.get` · `GET /downloads/total/{period}/{package}` · passed 3/3 live tests, ~87 ms
+`developer.cran_download_logs_downloads.get` · `GET /downloads/total/{period}/{package}` · passed 3/3 live tests, ~112 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Example:
 
 ### Downloads of an R package day by day
 
-`developer.cran_download_logs_downloads2.get` · `GET /downloads/daily/{period}/{package}` · passed 3/3 live tests, ~92 ms
+`developer.cran_download_logs_downloads2.get` · `GET /downloads/daily/{period}/{package}` · passed 3/3 live tests, ~103 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Example:
 
 ### Most downloaded R packages
 
-`developer.cran_download_logs_charts.get` · `GET /top/{period}/{count}` · passed 3/3 live tests, ~85 ms
+`developer.cran_download_logs_charts.get` · `GET /top/{period}/{count}` · passed 3/3 live tests, ~115 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

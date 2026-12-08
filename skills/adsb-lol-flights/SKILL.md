@@ -6,13 +6,13 @@ Live aircraft positions from a community ADS-B network: what planes are flying o
 - **Website:** https://api.adsb.lol/docs
 - **API:** https://api.adsb.lol
 - **robots.txt:** 3 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find a flight by its callsign
 
-`travel.adsb_lol_flights_aircraft.get` · `GET /v2/callsign/{callsign}` · passed 3/3 live tests, ~239 ms
+`travel.adsb_lol_flights_aircraft.get` · `GET /v2/callsign/{callsign}` · passed 3/3 live tests, ~159 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

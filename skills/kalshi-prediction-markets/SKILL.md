@@ -6,13 +6,13 @@ Kalshi, the US-regulated exchange where people trade on real-world outcomes: Fed
 - **Website:** https://docs.kalshi.com/
 - **API:** https://api.elections.kalshi.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Whether the exchange and trading are currently active
 
-`finance.kalshi_prediction_ma_status.list` · `GET /trade-api/v2/exchange/status` · passed 3/3 live tests, ~81 ms
+`finance.kalshi_prediction_ma_status.list` · `GET /trade-api/v2/exchange/status` · passed 3/3 live tests, ~27 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Standard trading hours and scheduled maintenance windows
 
-`finance.kalshi_prediction_ma_status.get` · `GET /trade-api/v2/exchange/schedule` · passed 3/3 live tests, ~51 ms
+`finance.kalshi_prediction_ma_status.get` · `GET /trade-api/v2/exchange/schedule` · passed 3/3 live tests, ~27 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Markets with current yes/no prices, volume and closing time
 
-`finance.kalshi_prediction_ma_markets.list` · `GET /trade-api/v2/markets` · passed 3/3 live tests, ~56 ms
+`finance.kalshi_prediction_ma_markets.list` · `GET /trade-api/v2/markets` · passed 3/3 live tests, ~28 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Example:
 
 ### Events (a question with one or more markets), with category and title
 
-`finance.kalshi_prediction_ma_events.list` · `GET /trade-api/v2/events` · passed 3/3 live tests, ~51 ms
+`finance.kalshi_prediction_ma_events.list` · `GET /trade-api/v2/events` · passed 3/3 live tests, ~40 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

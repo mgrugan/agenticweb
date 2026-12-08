@@ -1,0 +1,11 @@
+# Dark Arts Performance
+
+Search performance parts and estimate turbocharger and fuel injector sizing.
+
+Hosted MCP server `https://www.darkartsperformance.com/mcp`, listed in the official MCP registry as `com.darkartsperformance/dark-arts-performance`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search the parts catalog** (`search.dark_arts_performanc_search_products.search`): Search Dark Arts Performance’s catalog by keywords or a manufacturer part number. Every term must match the title, brand, part number, category, or fitment. Returns up to `limit` products with price, listing availability, and product URL. For a turbo model’s cores, complete turbos, and housings use get_turbo_model; to size a turbo for an engine use screen_turbo_build.
+- **Screen turbos for an engine build** (`search.dark_arts_performanc_screen_turbo_build.get`): Run Dark Arts Performance’s turbo selector: estimates the engine’s airflow and boost from the build, screens every catalog Garrett and BorgWarner EFR turbo with a digitized compressor map, and pairs each with its sold exhaust housings. Returns up to three picks (smallest compressor, quickest response with headroom, most headroom) with estimated capacity, the rpm where each housing holds full boost, which turbine curves are estimated, and the assumptions used. Results are estimates, not a fitment or power guarantee. Out-of-range inputs are rejected rather than clamped.
+- **Size fuel injectors for a power goal** (`search.dark_arts_performanc_size_fuel_injectors.get`): Run Dark Arts Performance’s injector calculator: estimates the fuel flow each injector needs for a horsepower goal, cylinder count and fuel, converts it to the standard gasoline rating at 43.5 psi, and checks the Injector Dynamics ID1050-XDS, ID1300-XDS, ID1750-XDS and ID2600-XDS. Returns the smallest size that fits with its estimated duty and headroom. Pass vehicle (a chassis or engine name such as "C6 Corvette" or "2JZ-GTE") to list the matching Injector Dynamics part numbers we stock, with prices and product URLs. Results are estimates, not a fitment guarantee. Out-of-range inputs are rejec

@@ -6,13 +6,13 @@ Look up Portuguese words and their definitions, find words by their first letter
 - **Website:** https://dicionario-aberto.net/
 - **API:** https://api.dicionario-aberto.net
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a random Portuguese word
 
-`text.dicionario_aberto_po_portuguese.get` · `GET /random` · passed 3/3 live tests, ~383 ms
+`text.dicionario_aberto_po_portuguese.get` · `GET /random` · passed 3/3 live tests, ~415 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get the definition of a Portuguese word
 
-`text.dicionario_aberto_po_portuguese2.get` · `GET /word/{word}` · passed 3/3 live tests, ~149 ms
+`text.dicionario_aberto_po_portuguese2.get` · `GET /word/{word}` · passed 3/3 live tests, ~244 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### List Portuguese words starting with given letters
 
-`text.dicionario_aberto_po_portuguese3.get` · `GET /prefix/{prefix}` · passed 3/3 live tests, ~180 ms
+`text.dicionario_aberto_po_portuguese3.get` · `GET /prefix/{prefix}` · passed 3/3 live tests, ~167 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

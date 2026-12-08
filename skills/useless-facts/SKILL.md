@@ -6,13 +6,13 @@ Get a random curious fact, or the fact of the day, in English or German, as a le
 - **Website:** https://uselessfacts.jsph.pl/
 - **API:** https://uselessfacts.jsph.pl
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a random fact
 
-`education.useless_facts_facts.get` · `GET /api/v2/facts/random` · passed 3/3 live tests, ~130 ms
+`education.useless_facts_facts.get` · `GET /api/v2/facts/random` · passed 3/3 live tests, ~100 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Get the fact of the day
 
-`education.useless_facts_facts2.get` · `GET /api/v2/facts/today` · passed 3/3 live tests, ~130 ms
+`education.useless_facts_facts2.get` · `GET /api/v2/facts/today` · passed 3/3 live tests, ~100 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

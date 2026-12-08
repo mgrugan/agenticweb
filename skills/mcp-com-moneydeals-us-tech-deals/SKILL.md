@@ -2,7 +2,7 @@
 
 Verified US consumer-tech deals, coupons and 90-day price history. Free, read-only, no API key.
 
-Hosted MCP server `https://go.moneydeals.com/mcp`, listed in the official MCP registry as `com.moneydeals/us-tech-deals`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://go.moneydeals.com/mcp`, listed in the official MCP registry as `com.moneydeals/us-tech-deals`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ The mid-market exchange rate used by Wise, the money transfer company: the live 
 - **Website:** https://wise.com/us/currency-converter/
 - **API:** https://wise.com
 - **robots.txt:** 14 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current mid-market rate between two currencies
 
-`finance.wise_exchange_rates_fx.get` · `GET /rates/live` · passed 3/3 live tests, ~137 ms
+`finance.wise_exchange_rates_fx.get` · `GET /rates/live` · passed 3/3 live tests, ~138 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Recent daily or hourly rates between two currencies
 
-`finance.wise_exchange_rates_fx2.get` · `GET /rates/history` · passed 3/3 live tests, ~138 ms
+`finance.wise_exchange_rates_fx2.get` · `GET /rates/history` · passed 3/3 live tests, ~123 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

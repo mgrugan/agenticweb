@@ -6,13 +6,13 @@ Look up US plants and crops by name or USDA symbol: classification, native statu
 - **Website:** https://plants.usda.gov/
 - **API:** https://plantsservices.sc.egov.usda.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search plants by common or scientific name
 
-`science.us_usda_plants_plants.get` · `GET /api/PlantSearch` · passed 3/3 live tests, ~804 ms
+`science.us_usda_plants_plants.get` · `GET /api/PlantSearch` · passed 3/3 live tests, ~689 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Plant profile by USDA symbol
 
-`science.us_usda_plants_plants2.get` · `GET /api/PlantProfile` · passed 3/3 live tests, ~257 ms
+`science.us_usda_plants_plants2.get` · `GET /api/PlantProfile` · passed 3/3 live tests, ~232 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

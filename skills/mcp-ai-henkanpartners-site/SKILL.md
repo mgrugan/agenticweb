@@ -2,7 +2,7 @@
 
 Read-only access to Henkan Insights and a library of real A/B tests on CRO and analytics.
 
-Hosted MCP server `https://ikadvbreueptbiefzyhk.supabase.co/functions/v1/site-mcp`, listed in the official MCP registry as `ai.henkanpartners/site`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ikadvbreueptbiefzyhk.supabase.co/functions/v1/site-mcp`, listed in the official MCP registry as `ai.henkanpartners/site`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

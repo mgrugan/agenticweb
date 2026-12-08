@@ -2,7 +2,7 @@
 
 Historical dollar-cost-averaging simulator for Bitcoin and other assets.
 
-Hosted MCP server `https://btcdcaengine.com/mcp`, listed in the official MCP registry as `com.btcdcaengine/btc-dca-engine`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://btcdcaengine.com/mcp`, listed in the official MCP registry as `com.btcdcaengine/btc-dca-engine`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

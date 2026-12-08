@@ -6,13 +6,13 @@ Browse Fontshare's catalogue of professional-grade fonts that are free for comme
 - **Website:** https://www.fontshare.com/
 - **API:** https://api.fontshare.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List free fonts with styles, designers and tags
 
-`media.fontshare_fonts.list` · `GET /v2/fonts` · passed 3/3 live tests, ~200 ms
+`media.fontshare_fonts.list` · `GET /v2/fonts` · passed 3/3 live tests, ~149 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Official Hong Kong market figures from the HKMA: interbank liquidity and the cur
 - **Website:** https://apidocs.hkma.gov.hk/
 - **API:** https://api.hkma.gov.hk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Daily interbank liquidity, HIBOR and peg figures
 
-`finance.hkma_market_data_liquidity.get` · `GET /public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity` · passed 3/3 live tests, ~237 ms
+`finance.hkma_market_data_liquidity.get` · `GET /public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity` · passed 3/3 live tests, ~417 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Daily Hong Kong dollar exchange rates against major currencies
 
-`finance.hkma_market_data_fx.get` · `GET /public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/er-eeri-daily` · passed 3/3 live tests, ~315 ms
+`finance.hkma_market_data_fx.get` · `GET /public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/er-eeri-daily` · passed 3/3 live tests, ~412 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Daily monetary base figures
 
-`finance.hkma_market_data_liquidity2.get` · `GET /public/market-data-and-statistics/daily-monetary-statistics/daily-figures-monetary-base` · passed 3/3 live tests, ~314 ms
+`finance.hkma_market_data_liquidity2.get` · `GET /public/market-data-and-statistics/daily-monetary-statistics/daily-figures-monetary-base` · passed 3/3 live tests, ~317 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Example:
 
 ### Daily HIBOR interest rates by tenor
 
-`finance.hkma_market_data_hibor.get` · `GET /public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/hk-interbank-ir-daily` · passed 3/3 live tests, ~365 ms
+`finance.hkma_market_data_hibor.get` · `GET /public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/hk-interbank-ir-daily` · passed 3/3 live tests, ~285 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

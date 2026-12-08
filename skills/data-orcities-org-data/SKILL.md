@@ -6,13 +6,13 @@ Open data published by data.orcities.org: search its datasets and read their row
 - **Website:** https://data.orcities.org
 - **API:** https://data.orcities.org
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### 2018 Salary Survey Data
 
-`government.data_orcities_data_top1.get` · `GET /resource/yh2y-34u7.json` · passed 3/3 live tests, ~538 ms
+`government.data_orcities_data_top1.get` · `GET /resource/yh2y-34u7.json` · passed 3/3 live tests, ~676 ms
 
 This data comes from the 2018 salary survey data. Please notethe following: 1. Where able, the data has been altered to reflect the annual pay of the average employee in this city and in this position based on the city's salary range. 2. Not all salaries and wages of less than 1 FTE could be confirmed. As a result, some salaries for positions with less than 1 FTE are either th…
 
@@ -27,7 +27,7 @@ Example:
 
 ### City financial data
 
-`government.data_orcities_data_top2.get` · `GET /resource/n3gy-ac7h.json` · passed 3/3 live tests, ~410 ms
+`government.data_orcities_data_top2.get` · `GET /resource/n3gy-ac7h.json` · passed 3/3 live tests, ~325 ms
 
 Dataset contains selected budget information from 2006 to 2014 for 50 cities. The data includes: property tax revenue, public safety expenditure, governmental fund revenue and expenditure and general fund revenue and expenditure.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Police Departments and Total Employees
 
-`government.data_orcities_data_top3.get` · `GET /resource/2wew-eeq2.json` · passed 3/3 live tests, ~173 ms
+`government.data_orcities_data_top3.get` · `GET /resource/2wew-eeq2.json` · passed 3/3 live tests, ~129 ms
 
 List of Cities with Police Departments and respective FTE as of 2013.
 
@@ -57,7 +57,7 @@ Example:
 
 ### Search the datasets published on data.orcities.org
 
-`government.data_orcities_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~143 ms
+`government.data_orcities_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~232 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Example:
 
 ### Get rows from any dataset on data.orcities.org
 
-`government.data_orcities_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~441 ms
+`government.data_orcities_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~369 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

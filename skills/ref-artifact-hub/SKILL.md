@@ -6,13 +6,13 @@ Search Helm charts, operators and other Kubernetes packages.
 - **Website:** https://artifacthub.io/docs/api/
 - **API:** https://artifacthub.io
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search packages
 
-`developer.ref_artifact_hub_kubernetes.get` · `GET /api/v1/packages/search` · passed 3/3 live tests, ~135 ms
+`developer.ref_artifact_hub_kubernetes.get` · `GET /api/v1/packages/search` · passed 3/3 live tests, ~91 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

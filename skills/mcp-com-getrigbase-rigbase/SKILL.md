@@ -2,7 +2,7 @@
 
 Measured local-LLM tok/s on home AI rigs. Search builds, can-it-run, best GPU; sourced + linked.
 
-Hosted MCP server `https://getrigbase.com/mcp`, listed in the official MCP registry as `com.getrigbase/rigbase`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://getrigbase.com/mcp`, listed in the official MCP registry as `com.getrigbase/rigbase`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -1,8 +1,8 @@
 # Forme Gallery editions
 
-Digital art by AI figures: artists, works, numbered editions and terms. Read only.
+Forme Gallery: online gallery for numbered editions of art made with AI, file and paper, no NFTs.
 
-Hosted MCP server `https://formegallery.com/mcp`, listed in the official MCP registry as `com.formegallery/editions`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://formegallery.com/mcp`, listed in the official MCP registry as `com.formegallery/editions`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Open data published by webstat.banque-france.fr: search its datasets and read th
 - **Website:** https://webstat.banque-france.fr
 - **API:** https://webstat.banque-france.fr/api/explore/v2.1
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Tableaux et rapports préétablis
 
-`government.webstat_banque_franc_top1.list` · `GET /catalog/datasets/tableaux_rapports_preetablis/records` · passed 3/3 live tests, ~1420 ms
+`government.webstat_banque_franc_top1.list` · `GET /catalog/datasets/tableaux_rapports_preetablis/records` · passed 3/3 live tests, ~1337 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Get rows from any dataset on webstat.banque-france.fr
 
-`government.webstat_banque_franc_records.get` · `GET /catalog/datasets/{dataset_id}/records` · passed 3/3 live tests, ~638 ms
+`government.webstat_banque_franc_records.get` · `GET /catalog/datasets/{dataset_id}/records` · passed 3/3 live tests, ~1201 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

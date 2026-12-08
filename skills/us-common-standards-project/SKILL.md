@@ -6,13 +6,13 @@ Browse the academic standards of every US state and many organisations (Common C
 - **Website:** https://commonstandardsproject.com/developers
 - **API:** https://api.commonstandardsproject.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List states and organisations that publish standards
 
-`education.us_common_standards_standards.list` · `GET /api/v1/jurisdictions` · passed 3/3 live tests, ~131 ms
+`education.us_common_standards_standards.list` · `GET /api/v1/jurisdictions` · passed 3/3 live tests, ~107 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List the standard sets (subject and grade) of a state or organisation
 
-`education.us_common_standards_standards.get` · `GET /api/v1/jurisdictions/{jurisdictionId}` · passed 3/3 live tests, ~62 ms
+`education.us_common_standards_standards.get` · `GET /api/v1/jurisdictions/{jurisdictionId}` · passed 3/3 live tests, ~44 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Get every standard in a standard set, with codes and full text
 
-`education.us_common_standards_standards2.get` · `GET /api/v1/standard_sets/{standardSetId}` · passed 3/3 live tests, ~53 ms
+`education.us_common_standards_standards2.get` · `GET /api/v1/standard_sets/{standardSetId}` · passed 3/3 live tests, ~36 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

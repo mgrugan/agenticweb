@@ -6,13 +6,13 @@ Search Princeton's archival collections and personal papers (for example Woodrow
 - **Website:** https://findingaids.princeton.edu
 - **API:** https://findingaids.princeton.edu
 - **robots.txt:** 15 rules apply, crawl delay 10s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the catalogue by keyword
 
-`education.us_princeton_finding_library.search` · `GET /catalog.json` · passed 3/3 live tests, ~1575 ms
+`education.us_princeton_finding_library.search` · `GET /catalog.json` · passed 3/3 live tests, ~1345 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

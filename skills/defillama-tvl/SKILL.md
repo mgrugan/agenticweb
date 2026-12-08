@@ -6,13 +6,13 @@ How much money is locked in decentralised finance: total value locked (TVL) for 
 - **Website:** https://api-docs.defillama.com/
 - **API:** https://api.llama.fi
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current TVL of every blockchain
 
-`finance.defillama_tvl_tvl.list` · `GET /v2/chains` · passed 3/3 live tests, ~24 ms
+`finance.defillama_tvl_tvl.list` · `GET /v2/chains` · passed 3/3 live tests, ~25 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Daily TVL history of one blockchain
 
-`finance.defillama_tvl_tvl.get` · `GET /v2/historicalChainTvl/{chain}` · passed 3/3 live tests, ~72 ms
+`finance.defillama_tvl_tvl.get` · `GET /v2/historicalChainTvl/{chain}` · passed 3/3 live tests, ~27 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

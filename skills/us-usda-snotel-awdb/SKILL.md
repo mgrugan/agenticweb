@@ -6,13 +6,13 @@ Get snowpack, precipitation and temperature readings from USDA mountain snow sta
 - **Website:** https://wcc.sc.egov.usda.gov/awdbRestApi/swagger-ui/index.html
 - **API:** https://wcc.sc.egov.usda.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Station details
 
-`weather.us_usda_snotel_awdb_snow.list` · `GET /awdbRestApi/services/v1/stations` · passed 3/3 live tests, ~94 ms
+`weather.us_usda_snotel_awdb_snow.list` · `GET /awdbRestApi/services/v1/stations` · passed 3/3 live tests, ~70 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Daily readings for a station
 
-`weather.us_usda_snotel_awdb_snow.get` · `GET /awdbRestApi/services/v1/data` · passed 3/3 live tests, ~301 ms
+`weather.us_usda_snotel_awdb_snow.get` · `GET /awdbRestApi/services/v1/data` · passed 3/3 live tests, ~212 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

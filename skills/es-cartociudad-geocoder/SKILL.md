@@ -6,13 +6,13 @@ Find Spanish addresses and places with postcode, municipality and province from 
 - **Website:** https://www.cartociudad.es/web/portal/servicios-web/geocoder
 - **API:** https://www.cartociudad.es
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Address candidates for a search text
 
-`places.es_cartociudad_geoco_spain.search` · `GET /geocoder/api/geocoder/candidates` · passed 3/3 live tests, ~775 ms
+`places.es_cartociudad_geoco_spain.search` · `GET /geocoder/api/geocoder/candidates` · passed 3/3 live tests, ~1058 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

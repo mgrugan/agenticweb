@@ -6,13 +6,13 @@ Read the Hebrew Bible, Talmud and other Jewish texts in Hebrew and English, see 
 - **Website:** https://developers.sefaria.org/
 - **API:** https://www.sefaria.org
 - **robots.txt:** 3 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get today's readings in the Jewish study calendars
 
-`text.sefaria_jewish_texts_calendar.list` · `GET /api/calendars` · passed 3/3 live tests, ~313 ms
+`text.sefaria_jewish_texts_calendar.list` · `GET /api/calendars` · passed 3/3 live tests, ~147 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get a passage in Hebrew with details of available translations
 
-`text.sefaria_jewish_texts_texts.get` · `GET /api/v3/texts/{ref}` · passed 3/3 live tests, ~152 ms
+`text.sefaria_jewish_texts_texts.get` · `GET /api/v3/texts/{ref}` · passed 3/3 live tests, ~47 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Get the outline and description of a book
 
-`text.sefaria_jewish_texts_texts2.get` · `GET /api/index/{title}` · passed 3/3 live tests, ~105 ms
+`text.sefaria_jewish_texts_texts2.get` · `GET /api/index/{title}` · passed 3/3 live tests, ~42 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Get Statistics Canada's code lists (units, frequencies, classifications), see wh
 - **Website:** https://www.statcan.gc.ca/en/developers/wds/user-guide
 - **API:** https://www150.statcan.gc.ca
 - **robots.txt:** 59 rules apply, crawl delay 2s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get all code lists used in Statistics Canada data
 
-`government.statcan_web_data_ser_statistics.list` · `GET /t1/wds/rest/getCodeSets` · passed 3/3 live tests, ~140 ms
+`government.statcan_web_data_ser_statistics.list` · `GET /t1/wds/rest/getCodeSets` · passed 3/3 live tests, ~65 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List the tables updated on a given date
 
-`government.statcan_web_data_ser_statistics.get` · `GET /t1/wds/rest/getChangedCubeList/{date}` · passed 3/3 live tests, ~207 ms
+`government.statcan_web_data_ser_statistics.get` · `GET /t1/wds/rest/getChangedCubeList/{date}` · passed 3/3 live tests, ~197 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Get the CSV download link for a full table
 
-`government.statcan_web_data_ser_statistics2.get` · `GET /t1/wds/rest/getFullTableDownloadCSV/{productId}/{lang}` · passed 3/3 live tests, ~76 ms
+`government.statcan_web_data_ser_statistics2.get` · `GET /t1/wds/rest/getFullTableDownloadCSV/{productId}/{lang}` · passed 3/3 live tests, ~39 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

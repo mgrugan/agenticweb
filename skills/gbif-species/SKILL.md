@@ -6,13 +6,13 @@ The Global Biodiversity Information Facility: look up any plant or animal specie
 - **Website:** https://techdocs.gbif.org/en/openapi/
 - **API:** https://api.gbif.org
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Identify a species by its scientific or common name
 
-`science.gbif_species_species.get` · `GET /v1/species/match` · passed 3/3 live tests, ~185 ms
+`science.gbif_species_species.get` · `GET /v1/species/match` · passed 3/3 live tests, ~168 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Recorded sightings of a species in a country
 
-`science.gbif_species_occurrences.get` · `GET /v1/occurrence/search` · passed 3/3 live tests, ~388 ms
+`science.gbif_species_occurrences.get` · `GET /v1/occurrence/search` · passed 3/3 live tests, ~335 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

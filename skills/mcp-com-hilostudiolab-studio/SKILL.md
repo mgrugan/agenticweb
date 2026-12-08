@@ -2,7 +2,7 @@
 
 Madrid studio for branding and interactive 3D web: services, prices, work, Lab demos, quotes.
 
-Hosted MCP server `https://hilostudiolab.com/mcp`, listed in the official MCP registry as `com.hilostudiolab/studio`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://hilostudiolab.com/mcp`, listed in the official MCP registry as `com.hilostudiolab/studio`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

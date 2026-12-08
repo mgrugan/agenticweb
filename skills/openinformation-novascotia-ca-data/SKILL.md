@@ -6,13 +6,13 @@ Open data published by openinformation.novascotia.ca: search its datasets and re
 - **Website:** https://openinformation.novascotia.ca
 - **API:** https://openinformation.novascotia.ca
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Public Packages Inventory
 
-`government.openinformation_nova_top1.get` · `GET /resource/rms3-4yx6.json` · passed 3/3 live tests, ~400 ms
+`government.openinformation_nova_top1.get` · `GET /resource/rms3-4yx6.json` · passed 3/3 live tests, ~740 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Search the datasets published on openinformation.novascotia.ca
 
-`government.openinformation_nova_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~87 ms
+`government.openinformation_nova_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~53 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Example:
 
 ### Get rows from any dataset on openinformation.novascotia.ca
 
-`government.openinformation_nova_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~584 ms
+`government.openinformation_nova_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~868 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

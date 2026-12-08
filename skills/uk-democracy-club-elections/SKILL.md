@@ -6,13 +6,13 @@ Every UK election by date and type, from parish councils to general elections.
 - **Website:** https://elections.democracyclub.org.uk/api/
 - **API:** https://elections.democracyclub.org.uk
 - **robots.txt:** 8 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List UK elections
 
-`government.uk_democracy_club_el_elections.list` · `GET /api/elections/` · passed 3/3 live tests, ~322 ms
+`government.uk_democracy_club_el_elections.list` · `GET /api/elections/` · passed 3/3 live tests, ~364 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

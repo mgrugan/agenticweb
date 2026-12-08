@@ -2,7 +2,7 @@
 
 Free CISM, CISSP, CISA, AAISM and AAIA practice questions, and read-only access to your study.
 
-Hosted MCP server `https://certarc.com/mcp/claude`, listed in the official MCP registry as `com.certarc/certarc`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://certarc.com/mcp/claude`, listed in the official MCP registry as `com.certarc/certarc`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
