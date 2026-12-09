@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, or, sql, type SQL } from "drizzle-orm";
 import type {
   ActionDetailDTO,
   ActionDTO,
@@ -154,28 +154,63 @@ export async function listServices(db: Database, orgId: string, limit = 5_000): 
   }));
 }
 
+/** Search ranks at most this many matches; a very common word can match most of a large library. */
+const SEARCH_CANDIDATES = 3_000;
+
+/**
+ * Keyword search over usable actions. Every lookup goes through the full-text index and a bounded set of
+ * candidates, so the cost stays flat however large the library grows (substring scans did not).
+ * Tries, in order: all words (or the exact key), all words as prefixes, then any word.
+ */
 export async function searchActions(db: Database, orgId: string, req: ActionSearchRequest): Promise<Paginated<ActionDTO>> {
   const conds: SQL[] = [eq(actions.orgId, orgId)];
-  const q = req.query.trim();
-  let rank: SQL | null = null;
-  if (q) {
-    const like = `%${q.replace(/[%_\\]/g, (c) => `\\${c}`)}%`;
-    // Keyword search: full-text (english stemming) OR substring match on key / text.
-    // Designed so a pgvector similarity term can be blended into `rank` later.
-    conds.push(
-      or(
-        sql`to_tsvector('english', ${actions.searchText}) @@ websearch_to_tsquery('english', ${q})`,
-        ilike(actions.key, like),
-        ilike(actions.searchText, like),
-      )!,
-    );
-    rank = sql`ts_rank(to_tsvector('english', ${actions.searchText}), websearch_to_tsquery('english', ${q})) + case when ${actions.key} ilike ${like} then 1 else 0 end`;
+  if (req.service) {
+    const [svc] = await db
+      .select({ id: services.id })
+      .from(services)
+      .where(and(eq(services.orgId, orgId), or(eq(services.slug, req.service), sql`${services.id}::text = ${req.service}`)))
+      .limit(1);
+    if (!svc) return { items: [], total: 0, limit: req.limit, offset: req.offset };
+    conds.push(eq(actions.serviceId, svc.id));
   }
-  if (req.service) conds.push(or(eq(services.slug, req.service), sql`${services.id}::text = ${req.service}`)!);
   if (req.category) conds.push(eq(actions.category, req.category));
   if (req.status) conds.push(eq(actions.status, req.status));
-  const where = and(...conds);
-  const [{ total }] = (await db.select({ total: sql<number>`count(*)` }).from(actions).innerJoin(services, eq(services.id, actions.serviceId)).where(where)) as [{ total: number }];
+
+  const q = req.query.trim();
+  const vector = sql`to_tsvector('english', ${actions.searchText})`;
+  const words = (q.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 8);
+  const tries: SQL[] = q
+    ? [
+        sql`websearch_to_tsquery('english', ${q})`,
+        ...(words.length ? [sql`to_tsquery('english', ${words.map((w) => `${w}:*`).join(" & ")})`] : []),
+        ...(words.length > 1 ? [sql`to_tsquery('english', ${words.join(" | ")})`] : []),
+      ]
+    : [];
+
+  let where = and(...conds);
+  let rank: SQL | null = null;
+  let total = 0;
+  const countCapped = async (w: SQL | undefined) => {
+    const capped = db.select({ id: actions.id }).from(actions).where(w).limit(SEARCH_CANDIDATES).as("capped");
+    const [row] = await db.select({ n: sql<number>`count(*)` }).from(capped);
+    return Number(row?.n ?? 0);
+  };
+  if (!q) {
+    total = await countCapped(where);
+  } else {
+    for (const [i, tsq] of tries.entries()) {
+      const match = i === 0 ? or(sql`${vector} @@ ${tsq}`, eq(actions.key, q))! : sql`${vector} @@ ${tsq}`;
+      const candidates = and(...conds, match);
+      total = await countCapped(candidates);
+      if (!total) continue;
+      where = inArray(actions.id, db.select({ id: actions.id }).from(actions).where(candidates).limit(SEARCH_CANDIDATES));
+      // Hand-picked sites get a small head start over the bulk-added organisation sites.
+      rank = sql`ts_rank(${vector}, ${tsq}) + case when ${actions.key} = ${q} then 1 else 0 end + case when ${services.slug} like 'org-%' then 0 else 0.05 end`;
+      break;
+    }
+    if (!rank) return { items: [], total: 0, limit: req.limit, offset: req.offset };
+  }
+
   const rows = await db
     .select({ a: actions, slug: services.slug, wfVersion: workflowVersions.version })
     .from(actions)
@@ -188,7 +223,7 @@ export async function searchActions(db: Database, orgId: string, req: ActionSear
   const aggs = await actionAggregates(db, orgId, "action_id", rows.map((r) => r.a.id));
   return {
     items: rows.map((r) => toActionDTO(r.a, { slug: r.slug }, r.wfVersion !== null ? { version: r.wfVersion } : null, aggs.get(r.a.id))),
-    total: Number(total),
+    total,
     limit: req.limit,
     offset: req.offset,
   };

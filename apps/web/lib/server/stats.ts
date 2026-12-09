@@ -83,8 +83,8 @@ const DEFAULT_ENGINE = { costUsd: 0.0002, seconds: 0.25 };
 
 let cache: { at: number; value: PublicStats } | null = null;
 let building: Promise<PublicStats> | null = null;
-/** The library grows during the day (new sites are re-tested and published continuously), so refresh hourly. */
-const REFRESH_MS = 60 * 60_000;
+/** The library grows during the day (new sites are re-tested and published continuously), so refresh every ten minutes. */
+const REFRESH_MS = 10 * 60_000;
 const RETRY_MS = 3 * 60_000;
 
 function skillIndex(): Map<string, { name: string; homepage: string | null }> {

@@ -1,0 +1,291 @@
+import Anthropic from "@anthropic-ai/sdk";
+import type { ActionDTO, ExecutionResultDTO } from "@iae/shared-types";
+import { cleanText, clientIp, Limiter, priceUsd, sameOrigin } from "./chat";
+import { consumerKey, upstream } from "./upstream";
+
+/**
+ * Side-by-side test: the same model answers the same question twice, once with Tesseract's tested actions
+ * as its tools and once on its own with web search. Each run is real and measured here on the server:
+ * model tokens (every request of the run added up) and wall-clock time.
+ *
+ * Safety and cost
+ *  - Visitors pick from fixed questions; no visitor text reaches the model.
+ *  - The Tesseract side may only run read-only actions that its own search returned in the same run.
+ *  - Same-origin only, per-IP limits, and its own daily dollar budget. When the budget or a limit is
+ *    reached, the last real result for that question is returned, marked with the time it was measured.
+ */
+
+export const PROMPTS = [
+  { id: "tube", text: "Is the London Underground running normally right now? Name any lines with delays." },
+  { id: "fx", text: "How many euros is 250 US dollars at today's exchange rate?" },
+  { id: "news", text: "What are the top three stories on Hacker News right now?" },
+] as const;
+export type Side = "tesseract" | "claude";
+
+export const COMPARE_LIMITS = { perIpPerHour: 12, perIpPerDay: 40, globalPerDay: 400, steps: 6, searches: 3, timeoutMs: 75_000, answerChars: 500 } as const;
+const SEARCH_USD = 0.01;
+
+export type Measured = {
+  side: Side;
+  prompt: string;
+  model: string;
+  answer: string;
+  inputTokens: number;
+  outputTokens: number;
+  ms: number;
+  costUsd: number;
+  /** What the run did, in order: e.g. "Searched actions: tube status", "Ran travel.tfl_london_status.get", "Web search ×2". */
+  steps: string[];
+  at: string;
+};
+
+export type CompareConfig = { enabled: boolean; hasKey: boolean; model: string; dailyBudgetUsd: number; allowedOrigins: string[] };
+
+export function readCompareConfig(env: Record<string, string | undefined> = process.env): CompareConfig {
+  const budget = Number(env.COMPARE_DAILY_BUDGET_USD ?? "0.25");
+  return {
+    enabled: (env.COMPARE_ENABLED ?? "true").toLowerCase() !== "false",
+    hasKey: Boolean(env.ANTHROPIC_API_KEY),
+    // The small model keeps a public test affordable; both sides always use the same one.
+    model: env.COMPARE_MODEL || "claude-haiku-5-5",
+    dailyBudgetUsd: Number.isFinite(budget) && budget >= 0 ? Math.min(budget, 2) : 0.25,
+    allowedOrigins: (env.CHAT_ALLOWED_ORIGINS ?? "")
+      .split(",")
+      .map((s) => s.trim().replace(/\/$/, ""))
+      .filter(Boolean),
+  };
+}
+
+/** The one model call both runners use; replaced by a fake in tests. */
+export type Create = (params: Anthropic.MessageCreateParamsNonStreaming, opts: { signal: AbortSignal }) => Promise<Anthropic.Message>;
+/** Tesseract's own API, as the consumer page uses it. */
+export type Backend = {
+  search(query: string): Promise<ActionDTO[]>;
+  run(action: string, inputs: Record<string, unknown>): Promise<ExecutionResultDTO>;
+};
+
+const ANSWER_RULE = "Answer in at most two short sentences of plain text, with the actual figures or names. No links, lists or markup.";
+const TESSERACT_SYSTEM = `You answer questions with live data from Tesseract, a library of tested website actions.
+1. Call find_actions with one to three general keywords for the kind of task (for example "tube status" or "exchange rate"), never the specific values.
+2. Call run_action once with the best action's key and the inputs its schema asks for.
+3. ${ANSWER_RULE}
+If nothing suitable is found, say so in one sentence.`;
+const CLAUDE_SYSTEM = `You answer questions that need current information. Use web search to get live data. ${ANSWER_RULE}`;
+
+const TOOLS: Anthropic.Tool[] = [
+  {
+    name: "find_actions",
+    description: "Search Tesseract's library of tested, read-only website actions. Returns matching actions with their keys and input fields.",
+    input_schema: { type: "object", properties: { query: { type: "string", description: "One to three general keywords." } }, required: ["query"], additionalProperties: false },
+  },
+  {
+    name: "run_action",
+    description: "Run one action returned by find_actions and get its live result.",
+    input_schema: {
+      type: "object",
+      properties: { key: { type: "string", description: "The action key, exactly as find_actions returned it." }, inputs: { type: "object", description: "Input values named as in the action's fields." } },
+      required: ["key"],
+      additionalProperties: false,
+    },
+  },
+];
+
+function tidy(text: string): string {
+  const t = cleanText(text)
+    .replace(/\b(?:https?:\/\/|www\.)\S+/gi, "")
+    .replace(/[<>`*_#[\]{}|\\]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return t.length > COMPARE_LIMITS.answerChars ? `${t.slice(0, COMPARE_LIMITS.answerChars).replace(/\s+\S*$/, "")}…` : t;
+}
+const textOf = (m: Anthropic.Message) => m.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join(" ");
+const tokensIn = (u: Anthropic.Usage) => u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
+
+/** Claude with Tesseract's two tools. Every model request in the loop counts toward the totals. */
+export async function runTesseract(deps: { create: Create; backend: Backend; model: string }, prompt: string, signal: AbortSignal): Promise<Omit<Measured, "at" | "prompt">> {
+  const started = Date.now();
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content: prompt }];
+  const allowed = new Set<string>();
+  const steps: string[] = [];
+  let inputTokens = 0;
+  let outputTokens = 0;
+  let answer = "";
+
+  for (let i = 0; i < COMPARE_LIMITS.steps; i++) {
+    const res = await deps.create({ model: deps.model, max_tokens: 700, system: TESSERACT_SYSTEM, tools: TOOLS, messages }, { signal });
+    inputTokens += tokensIn(res.usage);
+    outputTokens += res.usage.output_tokens;
+    if (res.stop_reason !== "tool_use") {
+      answer = textOf(res);
+      break;
+    }
+    messages.push({ role: "assistant", content: res.content });
+    const results: Anthropic.ToolResultBlockParam[] = [];
+    for (const block of res.content) {
+      if (block.type !== "tool_use") continue;
+      const input = (block.input ?? {}) as { query?: unknown; key?: unknown; inputs?: unknown };
+      let content: string;
+      let isError = false;
+      try {
+        if (block.name === "find_actions") {
+          const query = cleanText(String(input.query ?? "")).slice(0, 120);
+          const found = (await deps.backend.search(query)).filter((a) => a.sideEffect === "read" && a.status === "active" && !a.serviceSlug.startsWith("demo-")).slice(0, 6);
+          for (const a of found) allowed.add(a.key);
+          steps.push(`Searched actions: ${query}`);
+          content = JSON.stringify(found.map((a) => ({ key: a.key, name: a.name, description: a.description.slice(0, 200), site: a.serviceSlug, inputs: a.inputSchema })));
+        } else if (block.name === "run_action") {
+          const key = String(input.key ?? "");
+          if (!allowed.has(key)) throw new Error("Unknown action key. Use a key that find_actions returned.");
+          const inputs = input.inputs && typeof input.inputs === "object" && !Array.isArray(input.inputs) ? (input.inputs as Record<string, unknown>) : {};
+          const out = await deps.backend.run(key, inputs);
+          steps.push(`Ran ${key}`);
+          content = JSON.stringify({ status: out.execution.status, error: out.execution.error, output: out.output }).slice(0, 6_000);
+        } else throw new Error("Unknown tool.");
+      } catch (e) {
+        isError = true;
+        content = (e as Error).message.slice(0, 300);
+      }
+      results.push({ type: "tool_result", tool_use_id: block.id, content, ...(isError ? { is_error: true } : {}) });
+    }
+    messages.push({ role: "user", content: results });
+  }
+  if (!answer) throw new Error("no answer");
+  return { side: "tesseract", model: deps.model, answer: tidy(answer), inputTokens, outputTokens, ms: Date.now() - started, costUsd: priceUsd(deps.model, inputTokens, outputTokens), steps };
+}
+
+/** The search tool version each model family takes. */
+const searchTool = (model: string, newer = !/haiku/.test(model)): Anthropic.ToolUnion =>
+  newer ? { type: "web_search_20260209", name: "web_search", max_uses: COMPARE_LIMITS.searches } : { type: "web_search_20250305", name: "web_search", max_uses: COMPARE_LIMITS.searches };
+
+/** The same model on its own, with the standard web search tool. */
+export async function runClaude(deps: { create: Create; model: string }, prompt: string, signal: AbortSignal): Promise<Omit<Measured, "at" | "prompt">> {
+  const started = Date.now();
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content: prompt }];
+  let inputTokens = 0;
+  let outputTokens = 0;
+  let searches = 0;
+  let answer = "";
+  let newer = !/haiku/.test(deps.model);
+  let swapped = false;
+
+  for (let i = 0; i < 4; i++) {
+    let res: Anthropic.Message;
+    try {
+      res = await deps.create({ model: deps.model, max_tokens: 1_024, system: CLAUDE_SYSTEM, tools: [searchTool(deps.model, newer)], messages }, { signal });
+    } catch (e) {
+      // A model that does not take this version of the search tool gets the other one, once.
+      if (e instanceof Anthropic.BadRequestError && !swapped && i === 0) {
+        swapped = true;
+        newer = !newer;
+        i -= 1;
+        continue;
+      }
+      throw e;
+    }
+    inputTokens += tokensIn(res.usage);
+    outputTokens += res.usage.output_tokens;
+    searches += res.usage.server_tool_use?.web_search_requests ?? 0;
+    if (res.stop_reason === "pause_turn") {
+      messages.push({ role: "assistant", content: res.content });
+      continue;
+    }
+    answer = textOf(res);
+    break;
+  }
+  if (!answer) throw new Error("no answer");
+  return {
+    side: "claude",
+    model: deps.model,
+    answer: tidy(answer),
+    inputTokens,
+    outputTokens,
+    ms: Date.now() - started,
+    costUsd: priceUsd(deps.model, inputTokens, outputTokens) + searches * SEARCH_USD,
+    steps: searches ? [`Web search ×${searches}`] : ["Answered without searching"],
+  };
+}
+
+/* ---------- defaults used by the route ---------- */
+
+let client: Anthropic | undefined;
+export const anthropicCreate: Create = (params, opts) => {
+  client ??= new Anthropic({ maxRetries: 1 });
+  return client.messages.create(params, opts);
+};
+
+async function api<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
+  const res = await upstream(method, path, consumerKey(), body);
+  if (!res.ok) throw new Error(`The action service answered ${res.status}.`);
+  return (await res.json()) as T;
+}
+export const tesseractBackend: Backend = {
+  search: async (query) => (await api<{ items: ActionDTO[] }>("POST", "/v1/actions/search", { query, status: "active", limit: 12 })).items,
+  run: (action, inputs) => api<ExecutionResultDTO>("POST", "/v1/executions", { action, inputs, constraints: { environment: "sandbox" } }),
+};
+
+/* ---------- handler ---------- */
+
+const json = (status: number, body: unknown, headers: Record<string, string> = {}) =>
+  Response.json(body, { status, headers: { "cache-control": "no-store", "x-content-type-options": "nosniff", ...headers } });
+
+export function createCompareHandler(deps: { create: Create; backend: Backend; limiter?: Limiter; config?: () => CompareConfig }) {
+  const limiter = deps.limiter ?? new Limiter();
+  const config = deps.config ?? (() => readCompareConfig());
+  const last = new Map<string, Measured>();
+
+  /** The model and the fixed questions, so the page can show them before anything runs. */
+  function GET(): Response {
+    const cfg = config();
+    return json(200, { available: cfg.enabled && cfg.hasKey, model: cfg.model, prompts: PROMPTS });
+  }
+
+  async function POST(req: Request): Promise<Response> {
+    const cfg = config();
+    if (!sameOrigin(req, cfg.allowedOrigins)) return json(403, { error: "Forbidden" });
+    if (!(req.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json")) return json(415, { error: "JSON only" });
+    const raw = await req.text();
+    if (raw.length > 500) return json(413, { error: "Too large" });
+    let body: { prompt?: unknown; side?: unknown };
+    try {
+      body = JSON.parse(raw) as typeof body;
+    } catch {
+      return json(400, { error: "Bad request" });
+    }
+    const prompt = PROMPTS.find((p) => p.id === body.prompt);
+    const side = body.side === "tesseract" || body.side === "claude" ? body.side : null;
+    if (!prompt || !side) return json(400, { error: "Bad request" });
+
+    const key = `${prompt.id}:${side}`;
+    /** When a live run is not possible, the last real measurement is shown instead, with its time. */
+    const unavailable = (reason: string, status = 200) => {
+      const earlier = last.get(key);
+      return earlier ? json(200, { result: earlier, live: false, reason }) : json(status, { unavailable: true, reason });
+    };
+
+    if (!cfg.enabled) return unavailable("disabled");
+    if (!cfg.hasKey) return unavailable("not_configured");
+    const ip = clientIp(req);
+    if (limiter.hit(`h:${ip}`, COMPARE_LIMITS.perIpPerHour, 3_600_000)) return unavailable("rate_limited", 429);
+    if (limiter.hit(`d:${ip}`, COMPARE_LIMITS.perIpPerDay, 86_400_000)) return unavailable("rate_limited", 429);
+
+    // Worst case for one run: the web-search side reads far more text than the action side.
+    const reserved = side === "claude" ? priceUsd(cfg.model, 80_000, 1_024) + COMPARE_LIMITS.searches * SEARCH_USD : priceUsd(cfg.model, 20_000, 2_000);
+    if (!limiter.reserve(reserved, cfg.dailyBudgetUsd, COMPARE_LIMITS.globalPerDay)) return unavailable("budget");
+
+    let actual = reserved;
+    try {
+      const signal = AbortSignal.timeout(COMPARE_LIMITS.timeoutMs);
+      const run = side === "tesseract" ? await runTesseract({ create: deps.create, backend: deps.backend, model: cfg.model }, prompt.text, signal) : await runClaude({ create: deps.create, model: cfg.model }, prompt.text, signal);
+      actual = run.costUsd;
+      const result: Measured = { ...run, prompt: prompt.id, at: new Date().toISOString() };
+      last.set(key, result);
+      return json(200, { result, live: true });
+    } catch {
+      return unavailable("run_failed", 502);
+    } finally {
+      limiter.settle(reserved, actual);
+    }
+  }
+
+  return { GET, POST };
+}

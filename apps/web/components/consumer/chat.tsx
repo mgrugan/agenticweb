@@ -17,6 +17,7 @@ import {
   Clock,
   Compass,
   ExternalLink,
+  Gauge,
   HelpCircle,
   Home,
   LayoutGrid,
@@ -39,6 +40,7 @@ import { FieldInput } from "./field-input";
 import { type GoalResult, type Step, mcpCalls, runGoal } from "./goals";
 import { coerce, consumerApi, fieldsOf, outcomeOf, siteName } from "./lib";
 import { Readable } from "./readable";
+import { SpeedTest } from "./speed-test";
 import { useStats } from "./stats";
 
 /** Real goals, each done end to end by chaining tested actions on several websites. */
@@ -56,6 +58,7 @@ export function ChatApp() {
   const [draft, setDraft] = useState("");
   const [thinking, setThinking] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [view, setView] = useState<"chat" | "test">("chat");
   const [drawer, setDrawer] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -96,6 +99,7 @@ export function ChatApp() {
   }
 
   function newChat() {
+    setView("chat");
     setActiveId(null);
     setDraft("");
     setDrawer(false);
@@ -105,6 +109,7 @@ export function ChatApp() {
   async function send(raw: string) {
     const text = raw.trim();
     if (!text || thinking) return;
+    setView("chat");
     // A bare command that needs words gets a reply with examples, and stays in the box ready to finish.
     const bare = /^\/(find|run|search|do)$/i.test(text);
     setDraft(bare ? `${text} ` : "");
@@ -150,8 +155,17 @@ export function ChatApp() {
           </button>
         </div>
         <nav className="chat-nav" aria-label="Main">
-          <button className="active" onClick={newChat}>
+          <button className={view === "chat" ? "active" : ""} onClick={newChat}>
             <MessageSquare size={18} /> Chat
+          </button>
+          <button
+            className={view === "test" ? "active" : ""}
+            onClick={() => {
+              setView("test");
+              setDrawer(false);
+            }}
+          >
+            <Gauge size={18} /> Speed test
           </button>
           <Link href="/app/business/directory">
             <Compass size={18} /> Explore websites
@@ -174,6 +188,7 @@ export function ChatApp() {
               key={c.id}
               className={`chat-recent-item ${c.id === activeId ? "active" : ""}`}
               onClick={() => {
+                setView("chat");
                 setActiveId(c.id);
                 setDrawer(false);
               }}
@@ -199,6 +214,11 @@ export function ChatApp() {
           </LiquidMetal>
         </header>
 
+        {view === "test" ? (
+          <div className="chat-body">
+            <SpeedTest />
+          </div>
+        ) : (
         <div className={`chat-body ${messages.length ? "" : "empty"}`}>
           {messages.length === 0 ? (
             <div className="chat-hello">
@@ -341,7 +361,13 @@ export function ChatApp() {
               ))}
             </div>
           ) : null}
+          {messages.length === 0 ? (
+            <button className="chat-test-link" onClick={() => setView("test")}>
+              <Gauge size={16} aria-hidden /> Run the live test: the same question with and without Tesseract
+            </button>
+          ) : null}
         </div>
+        )}
       </section>
     </div>
   );
