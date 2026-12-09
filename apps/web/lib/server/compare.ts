@@ -16,13 +16,12 @@ import { consumerKey, upstream } from "./upstream";
  */
 
 export const PROMPTS = [
-  { id: "tube", text: "Is the London Underground running normally right now? Name any lines with delays." },
-  { id: "fx", text: "How many euros is 250 US dollars at today's exchange rate?" },
-  { id: "news", text: "What are the top three stories on Hacker News right now, and how many points does each have?" },
-  { id: "carbon", text: "What is the carbon intensity of Great Britain's electricity grid right now, in grams of CO2 per kWh?" },
-  { id: "npm", text: "How many times was the npm package react downloaded in the last week?" },
+  {
+    id: "three",
+    text: "Give me three live readings: the Bitcoin transaction fee recommended for the fastest confirmation in sat/vB, the carbon intensity of Great Britain's electricity grid in grams of CO2 per kWh, and the planetary K-index from NOAA space weather.",
+  },
   { id: "btcfee", text: "What Bitcoin transaction fee is recommended right now for the fastest confirmation, in sat/vB?" },
-  { id: "space", text: "How many people are in space right now, and what are their names?" },
+  { id: "carbon", text: "What is the carbon intensity of Great Britain's electricity grid right now, in grams of CO2 per kWh?" },
   { id: "kp", text: "What is the latest planetary K-index reported by NOAA space weather?" },
 ] as const;
 export type Side = "tesseract" | "claude";
@@ -71,7 +70,7 @@ export type Backend = {
 
 const ANSWER_RULE = "Answer in at most two short sentences of plain text, with the actual figures or names. No links, lists or markup.";
 const TESSERACT_SYSTEM = `You answer questions with live data from Tesseract, a library of tested website actions.
-1. The message lists actions Tesseract already found for the question. If one fits, call run_action straight away with its key and the inputs its schema asks for.
+1. The message lists actions Tesseract already found for the question. Call run_action straight away for each one that fits, with its key and the inputs its schema asks for. When the question has several parts, make all the run_action calls in the same turn.
 2. Only if none fits, call find_actions with the two or three main nouns of the question, in the question's own words, never the specific values, then run the best result.
 3. ${ANSWER_RULE}
 If nothing suitable is found, say so in one sentence.`;
@@ -104,6 +103,15 @@ export function keywords(question: string): string {
   return [...new Set(words)].slice(0, 8).join(" ");
 }
 
+/** The lookups for a question: one per part when it clearly lists several things, otherwise one for the whole. */
+export function clauses(question: string): string[] {
+  const parts = question
+    .split(/[,;:?]|\band\b/i)
+    .map(keywords)
+    .filter((k) => k.split(" ").length >= 3);
+  return parts.length >= 3 ? parts.slice(0, 4) : [keywords(question)];
+}
+
 function tidy(text: string): string {
   const t = cleanText(text)
     .replace(/\b(?:https?:\/\/|www\.)\S+/gi, "")
@@ -124,12 +132,11 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
   const brief = (found: ActionDTO[]) => JSON.stringify(found.map((a) => ({ key: a.key, name: a.name, description: a.description.slice(0, 200), site: a.serviceSlug, inputs: a.inputSchema })));
   // Tesseract looks the question up in its library before the model's first turn, which saves a round trip.
   // That lookup is inside the measured time. If it finds nothing useful the model can still search itself.
-  let first: ActionDTO[] = [];
-  try {
-    first = usable(await deps.backend.search(keywords(prompt)));
-  } catch {
-    first = [];
-  }
+  // A question with several parts is looked up part by part, at the same time.
+  const parts = clauses(prompt);
+  const lookups = await Promise.all(parts.map((part) => deps.backend.search(part).then(usable, () => [] as ActionDTO[])));
+  const seen = new Set<string>();
+  const first = lookups.flatMap((found) => found.slice(0, parts.length > 1 ? 3 : 6)).filter((a) => !seen.has(a.key) && seen.add(a.key));
   for (const a of first) allowed.add(a.key);
   if (first.length) steps.push("Looked up actions");
   const messages: Anthropic.MessageParam[] = [{ role: "user", content: first.length ? `${prompt}\n\nActions found for this question:\n${brief(first)}` : prompt }];
@@ -146,33 +153,33 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
       break;
     }
     messages.push({ role: "assistant", content: res.content });
-    const results: Anthropic.ToolResultBlockParam[] = [];
-    for (const block of res.content) {
-      if (block.type !== "tool_use") continue;
-      const input = (block.input ?? {}) as { query?: unknown; key?: unknown; inputs?: unknown };
-      let content: string;
-      let isError = false;
-      try {
-        if (block.name === "find_actions") {
-          const query = cleanText(String(input.query ?? "")).slice(0, 120);
-          const found = usable(await deps.backend.search(query));
-          for (const a of found) allowed.add(a.key);
-          steps.push(`Searched actions: ${query}`);
-          content = brief(found);
-        } else if (block.name === "run_action") {
-          const key = String(input.key ?? "");
-          if (!allowed.has(key)) throw new Error("Unknown action key. Use a key that find_actions returned.");
-          const inputs = input.inputs && typeof input.inputs === "object" && !Array.isArray(input.inputs) ? (input.inputs as Record<string, unknown>) : {};
-          const out = await deps.backend.run(key, inputs);
-          steps.push(`Ran ${key}`);
-          content = JSON.stringify({ status: out.execution.status, error: out.execution.error, output: out.output }).slice(0, 9_000);
-        } else throw new Error("Unknown tool.");
-      } catch (e) {
-        isError = true;
-        content = (e as Error).message.slice(0, 300);
-      }
-      results.push({ type: "tool_result", tool_use_id: block.id, content, ...(isError ? { is_error: true } : {}) });
-    }
+    // Several tool calls in one turn run at the same time.
+    const calls = res.content.flatMap((block) => (block.type === "tool_use" ? [block] : []));
+    const results = await Promise.all(
+      calls.map(async (block): Promise<Anthropic.ToolResultBlockParam> => {
+        const input = (block.input ?? {}) as { query?: unknown; key?: unknown; inputs?: unknown };
+        try {
+          if (block.name === "find_actions") {
+            const query = cleanText(String(input.query ?? "")).slice(0, 120);
+            const found = usable(await deps.backend.search(query));
+            for (const a of found) allowed.add(a.key);
+            steps.push(`Searched actions: ${query}`);
+            return { type: "tool_result", tool_use_id: block.id, content: brief(found) };
+          }
+          if (block.name === "run_action") {
+            const key = String(input.key ?? "");
+            if (!allowed.has(key)) throw new Error("Unknown action key. Use a key that find_actions returned.");
+            const inputs = input.inputs && typeof input.inputs === "object" && !Array.isArray(input.inputs) ? (input.inputs as Record<string, unknown>) : {};
+            const out = await deps.backend.run(key, inputs);
+            steps.push(`Ran ${key}`);
+            return { type: "tool_result", tool_use_id: block.id, content: JSON.stringify({ status: out.execution.status, error: out.execution.error, output: out.output }).slice(0, 9_000) };
+          }
+          throw new Error("Unknown tool.");
+        } catch (e) {
+          return { type: "tool_result", tool_use_id: block.id, content: (e as Error).message.slice(0, 300), is_error: true };
+        }
+      }),
+    );
     messages.push({ role: "user", content: results });
   }
   if (!answer) throw new Error("no answer");
