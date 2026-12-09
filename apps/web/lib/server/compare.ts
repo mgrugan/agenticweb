@@ -28,6 +28,8 @@ export type Side = "tesseract" | "claude";
 
 export const COMPARE_LIMITS = { perIpPerHour: 12, perIpPerDay: 40, globalPerDay: 400, steps: 6, searches: 3, timeoutMs: 75_000, answerChars: 500 } as const;
 const SEARCH_USD = 0.01;
+/** How much of one action result the model is given. */
+const RESULT_CHARS = 6_000;
 
 export type Measured = {
   side: Side;
@@ -64,15 +66,17 @@ export function readCompareConfig(env: Record<string, string | undefined> = proc
 export type Create = (params: Anthropic.MessageCreateParamsNonStreaming, opts: { signal: AbortSignal }) => Promise<Anthropic.Message>;
 /** Tesseract's own API, as the consumer page uses it. */
 export type Backend = {
-  search(query: string): Promise<ActionDTO[]>;
+  /** `quick` is the lookup Tesseract does itself before the model starts: any of the words, best first. */
+  search(query: string, quick?: boolean): Promise<ActionDTO[]>;
   run(action: string, inputs: Record<string, unknown>): Promise<ExecutionResultDTO>;
 };
 
 const ANSWER_RULE = "Answer in at most two short sentences of plain text, with the actual figures or names. No links, lists or markup.";
 const TESSERACT_SYSTEM = `You answer questions with live data from Tesseract, a library of tested website actions.
-1. The message lists actions Tesseract already found for the question. Call run_action straight away for each one that fits, with its key and the inputs its schema asks for. When the question has several parts, make all the run_action calls in the same turn.
-2. Only if none fits, call find_actions with the two or three main nouns of the question, in the question's own words, never the specific values, then run the best result.
-3. ${ANSWER_RULE}
+1. The message lists actions Tesseract already found for the question, and may include live results of actions it already ran. If those results answer the question, answer straight away from them without calling a tool.
+2. Otherwise call run_action for each listed action that fits, with its key and the inputs its schema asks for, all in the same turn.
+3. Only if none fits, call find_actions with the two or three main nouns of the question, in the question's own words, never the specific values, then run the best result.
+4. ${ANSWER_RULE}
 If nothing suitable is found, say so in one sentence.`;
 const CLAUDE_SYSTEM = `You answer questions that need current information. Use web search to get live data. ${ANSWER_RULE}`;
 
@@ -95,7 +99,7 @@ const TOOLS: Anthropic.Tool[] = [
 ];
 
 const STOP = new Set(
-  "a an and any are as at be by did do does each for from has have how i in is it its many much me my name now of on or reported right so tell than that the their there these this times to today was were what when where which who with you your latest current currently recommended".split(" "),
+  "a an and any are as at be by did do does each for give live reading readings one two three four from has have how i in is it its many much me my name now of on or reported right so tell than that the their there these this times to today was were what when where which who with you your latest current currently recommended".split(" "),
 );
 /** The question's content words, for the library lookup. */
 export function keywords(question: string): string {
@@ -132,14 +136,37 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
   const brief = (found: ActionDTO[]) => JSON.stringify(found.map((a) => ({ key: a.key, name: a.name, description: a.description.slice(0, 200), site: a.serviceSlug, inputs: a.inputSchema })));
   // Tesseract looks the question up in its library before the model's first turn, which saves a round trip.
   // That lookup is inside the measured time. If it finds nothing useful the model can still search itself.
-  // A question with several parts is looked up part by part, at the same time.
+  // Before the model starts, Tesseract looks the question up in its library (part by part when it lists
+  // several things) and runs the best match that needs no inputs. The model then usually needs one turn:
+  // read the result and answer. All of this is inside the measured time, and the model can still search
+  // and run actions itself when what was fetched does not fit.
   const parts = clauses(prompt);
-  const lookups = await Promise.all(parts.map((part) => deps.backend.search(part).then(usable, () => [] as ActionDTO[])));
+  const needsInput = (a: ActionDTO) => ((a.inputSchema as { required?: unknown[] } | null)?.required ?? []).length > 0;
+  const fetched = await Promise.all(
+    parts.map(async (part) => {
+      const found = await deps.backend.search(part, true).then(usable, () => [] as ActionDTO[]);
+      const pick = found.slice(0, 3).find((a) => !needsInput(a));
+      if (!pick) return { found, pick: null, result: "" };
+      try {
+        const out = await deps.backend.run(pick.key, {});
+        return { found, pick, result: JSON.stringify({ status: out.execution.status, error: out.execution.error, output: out.output }).slice(0, RESULT_CHARS) };
+      } catch {
+        return { found, pick: null, result: "" };
+      }
+    }),
+  );
   const seen = new Set<string>();
-  const first = lookups.flatMap((found) => found.slice(0, parts.length > 1 ? 3 : 6)).filter((a) => !seen.has(a.key) && seen.add(a.key));
+  const first = fetched.flatMap((f) => f.found.slice(0, parts.length > 1 ? 3 : 6)).filter((a) => !seen.has(a.key) && seen.add(a.key));
   for (const a of first) allowed.add(a.key);
   if (first.length) steps.push("Looked up actions");
-  const messages: Anthropic.MessageParam[] = [{ role: "user", content: first.length ? `${prompt}\n\nActions found for this question:\n${brief(first)}` : prompt }];
+  const ran = fetched.filter((f) => f.pick && !fetched.slice(0, fetched.indexOf(f)).some((e) => e.pick?.key === f.pick?.key));
+  for (const f of ran) steps.push(`Ran ${f.pick!.key}`);
+  const context = [
+    prompt,
+    ...(first.length ? [`Actions found for this question:\n${brief(first)}`] : []),
+    ...ran.map((f) => `Tesseract already ran ${f.pick!.key}. Its live result:\n${f.result}`),
+  ].join("\n\n");
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content: context }];
   let inputTokens = 0;
   let outputTokens = 0;
   let answer = "";
@@ -172,7 +199,7 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
             const inputs = input.inputs && typeof input.inputs === "object" && !Array.isArray(input.inputs) ? (input.inputs as Record<string, unknown>) : {};
             const out = await deps.backend.run(key, inputs);
             steps.push(`Ran ${key}`);
-            return { type: "tool_result", tool_use_id: block.id, content: JSON.stringify({ status: out.execution.status, error: out.execution.error, output: out.output }).slice(0, 9_000) };
+            return { type: "tool_result", tool_use_id: block.id, content: JSON.stringify({ status: out.execution.status, error: out.execution.error, output: out.output }).slice(0, RESULT_CHARS) };
           }
           throw new Error("Unknown tool.");
         } catch (e) {
@@ -252,7 +279,7 @@ async function api<T>(method: "GET" | "POST", path: string, body?: unknown): Pro
   return (await res.json()) as T;
 }
 export const tesseractBackend: Backend = {
-  search: async (query) => (await api<{ items: ActionDTO[] }>("POST", "/v1/actions/search", { query, status: "active", limit: 12 })).items,
+  search: async (query, quick) => (await api<{ items: ActionDTO[] }>("POST", "/v1/actions/search", { query, status: "active", limit: 12, ...(quick ? { match: "any" } : {}) })).items,
   run: (action, inputs) => api<ExecutionResultDTO>("POST", "/v1/executions", { action, inputs, constraints: { environment: "sandbox" } }),
 };
 

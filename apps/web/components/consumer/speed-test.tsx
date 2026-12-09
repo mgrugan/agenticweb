@@ -9,7 +9,7 @@ type Info = { available: boolean; model: string; prompts: Array<{ id: string; te
 type Run = { status: "idle" | "running" | "done" | "failed"; result?: Measured; live?: boolean; reason?: string };
 
 const SIDES: Array<{ side: Side; title: string; sub: string }> = [
-  { side: "tesseract", title: "With Tesseract", sub: "The model picks a tested action and runs it." },
+  { side: "tesseract", title: "With Tesseract", sub: "Tesseract runs the matching tested action; the model reads the result." },
   { side: "claude", title: "Claude on its own", sub: "The same model searches the web and reads pages." },
 ];
 
@@ -193,7 +193,7 @@ export function SpeedTest() {
       <p className="c-muted c-small st-foot">
         {question ? <>Question sent to both: &ldquo;{question}&rdquo; </> : null}
         Both runs use the same model{info ? ` (${info.model})` : ""}. Tokens are every input and output token the model used across the whole run, including what it
-        read from tools or search results. Time is start to final answer, measured on our server; on the Tesseract side it includes looking the question up in the library before the model starts. Cost is the model&rsquo;s list price for those tokens plus the web search fee. Results vary from run to run.
+        read from tools or search results. Time is start to final answer, measured on our server; on the Tesseract side it includes finding the matching action in the library and running it before the model starts. Cost is the model&rsquo;s list price for those tokens plus the web search fee. Results vary from run to run.
       </p>
     </div>
   );

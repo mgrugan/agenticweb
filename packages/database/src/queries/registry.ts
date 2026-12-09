@@ -187,6 +187,29 @@ export async function searchActions(db: Database, orgId: string, req: ActionSear
       ]
     : [];
 
+  if (req.match === "any" && words.length) {
+    // One query: candidates from hand-checked sites first, topped up from everything else, ranked together.
+    const tsq = sql`to_tsquery('english', ${words.join(" | ")})`;
+    const hit = and(...conds, sql`${vector} @@ ${tsq}`);
+    const bulk = sql`(${services.slug} like 'org-%' or ${services.slug} like 'mcp-%')`;
+    const picked = db
+      .select({ id: actions.id })
+      .from(actions)
+      .innerJoin(services, eq(services.id, actions.serviceId))
+      .where(and(hit, sql`not ${bulk}`))
+      .limit(SEARCH_CANDIDATES);
+    const rest = db.select({ id: actions.id }).from(actions).where(hit).limit(200);
+    const found = await db
+      .select({ a: actions, slug: services.slug })
+      .from(actions)
+      .innerJoin(services, eq(services.id, actions.serviceId))
+      .where(or(inArray(actions.id, picked), inArray(actions.id, rest)))
+      .orderBy(desc(sql`ts_rank(${vector}, ${tsq}) + case when ${bulk} then 0 else 0.15 end`), asc(actions.key))
+      .limit(req.limit)
+      .offset(req.offset);
+    return { items: found.map((r) => toActionDTO(r.a, { slug: r.slug }, null, undefined)), total: found.length, limit: req.limit, offset: req.offset };
+  }
+
   let where = and(...conds);
   let rank: SQL | null = null;
   let total = 0;

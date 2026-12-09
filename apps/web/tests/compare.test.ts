@@ -41,8 +41,9 @@ describe("live test: runs", () => {
     expect(r.inputTokens).toBe(3_300);
     expect(r.outputTokens).toBe(95);
     expect(r.answer).toBe("All lines have a good service. See");
-    expect(r.steps).toEqual(["Looked up actions", "Searched actions: tube status", "Ran travel.tfl_london_status.get"]);
-    expect(t.ran).toEqual(["travel.tfl_london_status.get"]);
+    // Tesseract runs the best read-only match itself before the model starts; the model may still use its tools.
+    expect(r.steps).toEqual(["Looked up actions", "Ran travel.tfl_london_status.get", "Searched actions: tube status", "Ran travel.tfl_london_status.get"]);
+    expect(t.ran).toEqual(["travel.tfl_london_status.get", "travel.tfl_london_status.get"]);
   });
 
   it("refuses to run an action its own search did not return as read-only", async () => {
@@ -58,7 +59,8 @@ describe("live test: runs", () => {
       return replies.shift()!;
     });
     await runTesseract({ create, backend: t.backend, model: "m" }, "q", new AbortController().signal);
-    expect(t.ran).toEqual([]);
+    expect(t.ran).not.toContain("travel.buy_ticket.create");
+    expect(t.ran).not.toContain("demo.x.get");
   });
 
   it("counts a paused web-search turn as part of the same run", async () => {

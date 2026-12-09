@@ -78,6 +78,8 @@ export const ActionSearchRequestZ = z
     service: z.string().optional(),
     category: z.string().optional(),
     status: ActionStatus.optional(),
+    /** "any" is a quick lookup: actions matching any of the words, best first, hand-checked sites preferred, no total. */
+    match: z.enum(["all", "any"]).optional(),
     limit: z.number().int().min(1).max(200).default(50),
     offset: z.number().int().min(0).default(0),
   })
