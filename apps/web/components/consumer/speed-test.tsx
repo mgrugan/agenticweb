@@ -25,6 +25,11 @@ const num = (n: number) => n.toLocaleString("en-US");
 const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 const times = (r: number) => (r >= 10 ? Math.round(r).toString() : r.toFixed(1));
 const total = (m: Measured) => m.inputTokens + m.outputTokens;
+/** "claude-haiku-5-5" reads as "Claude Haiku 5.5". */
+const modelName = (id: string) => {
+  const [, family, ...version] = id.split("-");
+  return family ? `Claude ${family.charAt(0).toUpperCase()}${family.slice(1)}${version.length ? ` ${version.filter((v) => /^\d{1,2}$/.test(v)).join(".")}` : ""}`.trim() : id;
+};
 
 /** "used 12× fewer tokens": says whichever is true, including when Tesseract comes out behind. */
 function versus(tess: number, plain: number, less: string, more: string): string {
@@ -81,8 +86,6 @@ export function SpeedTest() {
   const t = runs.tesseract.result;
   const c = runs.claude.result;
   const both = t && c && !running ? { t, c } : null;
-  const maxTokens = both ? Math.max(total(both.t), total(both.c)) : 0;
-  const maxMs = both ? Math.max(both.t.ms, both.c.ms) : 0;
 
   return (
     <div className="st">
@@ -93,6 +96,13 @@ export function SpeedTest() {
           One click sends the same question to the same AI model twice. One run uses Tesseract&apos;s tested actions; the other searches the web on its own. Both are
           real runs, and the tokens and time are measured as they happen.
         </p>
+        {info ? (
+          <p className="st-model">
+            <span>Model for both runs</span>
+            <b>{modelName(info.model)}</b>
+            <code>{info.model}</code>
+          </p>
+        ) : null}
       </header>
 
       <div className="c-chips st-prompts" role="radiogroup" aria-label="Question">
@@ -129,6 +139,7 @@ export function SpeedTest() {
               <h2>
                 <span className="st-dot" aria-hidden /> {title}
               </h2>
+              {r || info ? <p className="st-model-tag">{modelName(r?.model ?? info!.model)} {side === "tesseract" ? "+ Tesseract actions" : "+ web search"}</p> : null}
               <p className="c-muted c-small">{sub}</p>
               <dl className="st-figures">
                 <div>
@@ -166,26 +177,46 @@ export function SpeedTest() {
             With Tesseract, the model used <b>{versus(total(both.t), total(both.c), "fewer tokens", "more tokens")}</b> and finished{" "}
             <b>{versus(both.t.ms, both.c.ms, "faster", "slower")}</b>.
           </p>
-          <div className="st-bars">
+          <div className="st-legend" aria-hidden>
+            <span>
+              <i className="tesseract" /> {modelName(both.t.model)} with Tesseract
+            </span>
+            <span>
+              <i className="claude" /> {modelName(both.c.model)} on its own
+            </span>
+          </div>
+          <div className="st-charts">
             {(
               [
-                ["Tokens", total(both.t), total(both.c), maxTokens, num],
-                ["Time", both.t.ms, both.c.ms, maxMs, secs],
-                ["Cost", both.t.costUsd * 1e6, both.c.costUsd * 1e6, Math.max(both.t.costUsd, both.c.costUsd) * 1e6, (v: number) => `$${(v / 1e6).toFixed(4)}`],
+                ["Tokens", total(both.t), total(both.c), num, "fewer", "more"],
+                ["Time", both.t.ms, both.c.ms, secs, "faster", "slower"],
+                ["Cost", both.t.costUsd, both.c.costUsd, (v: number) => `$${v.toFixed(4)}`, "cheaper", "dearer"],
               ] as const
-            ).map(([label, a, b, max, fmt]) => (
-              <div key={label} className="st-bar-group">
-                <span className="st-bar-label">{label}</span>
-                <div className="st-bar-row">
-                  <span className="st-bar tesseract" style={{ width: `${Math.max(1, (a / Math.max(max, 1)) * 100)}%` }} />
-                  <span className="st-bar-value">{fmt(a)} · Tesseract</span>
-                </div>
-                <div className="st-bar-row">
-                  <span className="st-bar claude" style={{ width: `${Math.max(1, (b / Math.max(max, 1)) * 100)}%` }} />
-                  <span className="st-bar-value">{fmt(b)} · Claude alone</span>
-                </div>
-              </div>
-            ))}
+            ).map(([label, a, b, fmt, less, more]) => {
+              const max = Math.max(a, b, 1e-9);
+              const ratio = a === b ? "the same" : a < b ? `${times(b / Math.max(a, 1e-9))}× ${less}` : `${times(a / Math.max(b, 1e-9))}× ${more}`;
+              return (
+                <figure key={label} className="st-chart" aria-label={`${label}: ${fmt(a)} with Tesseract, ${fmt(b)} for Claude on its own`}>
+                  <figcaption>
+                    <span>{label}</span>
+                    <b>{ratio}</b>
+                  </figcaption>
+                  <div className="st-plot">
+                    {(
+                      [
+                        ["tesseract", a],
+                        ["claude", b],
+                      ] as const
+                    ).map(([who, v]) => (
+                      <div key={who} className="st-column">
+                        <span className="st-column-value">{fmt(v)}</span>
+                        <span className={`st-column-bar ${who}`} style={{ height: `${Math.max(2, (v / max) * 100)}%` }} />
+                      </div>
+                    ))}
+                  </div>
+                </figure>
+              );
+            })}
           </div>
         </section>
       ) : null}

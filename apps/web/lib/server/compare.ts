@@ -18,9 +18,8 @@ import { consumerKey, upstream } from "./upstream";
  */
 
 export const PROMPTS = [
-  { id: "carbon", text: "What is the carbon intensity of Great Britain's electricity grid right now, in grams of CO2 per kWh?" },
   { id: "btcfee", text: "What Bitcoin transaction fee is recommended right now for the fastest confirmation, in sat/vB?" },
-  { id: "kp", text: "What is the latest planetary K-index reported by NOAA space weather?" },
+  { id: "carbon", text: "What is the carbon intensity of Great Britain's electricity grid right now, in grams of CO2 per kWh?" },
   {
     id: "three",
     text: "Give me three live readings: the Bitcoin transaction fee recommended for the fastest confirmation in sat/vB, the carbon intensity of Great Britain's electricity grid in grams of CO2 per kWh, and the planetary K-index from NOAA space weather.",
