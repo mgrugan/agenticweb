@@ -27,9 +27,9 @@ export const REFERENCE_PROMPT = "btcfee";
 export const RECORDED_PAIR: Pair = {
   model: "claude-fable-5-2",
   prompt: REFERENCE_PROMPT,
-  at: "2026-12-09T21:20:00.000Z",
-  alone: { inputTokens: 23_682, outputTokens: 1_171, searches: 3, ms: 17_199 },
-  tesseract: { inputTokens: 2_224, outputTokens: 148, ms: 16_180 },
+  at: "2026-12-09T21:29:48.671Z",
+  alone: { inputTokens: 22_455, outputTokens: 748, searches: 3, ms: 12_983 },
+  tesseract: { inputTokens: 1_831, outputTokens: 49, ms: 1_012 },
 };
 
 /** The newest measured pair for the reference question, if both sides ran on the same model. */
