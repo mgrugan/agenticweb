@@ -100,51 +100,47 @@ const k = (n: number) => (n >= 1000 ? `${(n / 1000).toLocaleString(undefined, { 
 
 /** The working behind one bar, shown on hover. */
 function Working({ r, stats, measure }: { r: ComparisonRow; stats: PublicStats; measure: "cost" | "time" }) {
-  const f = stats.frontier;
-  const ex = stats.executions;
+  const b = stats.baseline;
   if (r.kind === "engine") {
-    const avg = measure === "cost" ? fmtUsd(ex.avgCostUsd) : fmtSec(ex.avgSeconds);
-    return ex.source === "measured" ? (
+    return measure === "time" ? (
       <>
-        <span>Average of the last {ex.measured} verified tasks</span>
-        <span>No model tokens: the action is called directly</span>
-        <span className="c-tip-sum">= {avg} per task</span>
+        <span>Measured in the live test with {b.modelLabel}</span>
+        <span>Find the action, run it, one model turn to answer</span>
+        <span className="c-tip-sum">= {fmtSec(r.seconds)} per question</span>
       </>
     ) : (
       <>
-        <span>Standard compute charge per task</span>
-        <span>No model tokens: the action is called directly</span>
-        <span className="c-tip-sum">= {avg} per task</span>
+        <span>
+          Measured tokens: {k(b.tesseract.inputTokens)} in + {k(b.tesseract.outputTokens)} out, no web search
+        </span>
+        <span>Priced at each model here, averaged, plus running the action</span>
+        <span className="c-tip-sum">= {fmtUsd(r.costUsd)} per question</span>
       </>
     );
   }
+  const how = r.measured ? "Measured in the live test" : `Estimated from the ${b.modelLabel} run`;
   if (measure === "time")
     return (
       <>
-        <span>Read the page, reason, click: {f.stepsPerTask} steps</span>
-        <span>
-          {f.stepsPerTask} steps × {f.secondsPerStep} s per step
-        </span>
-        <span className="c-tip-sum">= {fmtSec(r.seconds)} per task</span>
+        <span>{how}</span>
+        <span>{r.measured ? `On its own with ${b.alone.searches} web search${b.alone.searches === 1 ? "" : "es"}` : "Assumed to take the same time"}</span>
+        <span className="c-tip-sum">= {fmtSec(r.seconds)} per question</span>
       </>
     );
-  const tin = f.stepsPerTask * f.inputTokensPerStep;
-  const tout = f.stepsPerTask * f.outputTokensPerStep;
   const p = r.price!;
-  const cin = (tin * p.input) / 1_000_000;
-  const cout = (tout * p.output) / 1_000_000;
+  const cin = (b.alone.inputTokens * p.input) / 1_000_000;
+  const cout = (b.alone.outputTokens * p.output) / 1_000_000;
+  const search = b.alone.searches * b.searchUsd;
   return (
     <>
+      <span>{how}</span>
       <span>
-        {f.stepsPerTask} steps × ({k(f.inputTokensPerStep)} in + {k(f.outputTokensPerStep)} out) tokens
+        {k(b.alone.inputTokens)} × ${p.input}/M + {k(b.alone.outputTokens)} × ${p.output}/M
       </span>
       <span>
-        {k(tin)} × ${p.input}/M + {k(tout)} × ${p.output}/M
+        {fmtUsd(cin)} + {fmtUsd(cout)} + {fmtUsd(search)} web search
       </span>
-      <span>
-        {fmtUsd(cin)} + {fmtUsd(cout)}
-      </span>
-      <span className="c-tip-sum">= {fmtUsd(r.costUsd)} per task</span>
+      <span className="c-tip-sum">= {fmtUsd(r.costUsd)} per question</span>
     </>
   );
 }
@@ -152,7 +148,7 @@ function Working({ r, stats, measure }: { r: ComparisonRow; stats: PublicStats; 
 /**
  * Per-task comparison, one measure at a time (cost or time) with a toggle.
  * Each row: provider badge, a thin bar in the provider's colour ending in a dot, and the value.
- * The dotted line is the average frontier model; the part of any bar past it is hatched.
+ * The dotted line is the average model on its own; the part of any bar past it is hatched.
  * Bars grow in when first seen; hovering a row shows how its number was worked out.
  */
 function CompareChart({ stats }: { stats: PublicStats }) {
@@ -188,9 +184,9 @@ function CompareChart({ stats }: { stats: PublicStats }) {
           </svg>
         </span>
         <span className="cc-titles">
-          <figcaption className="cc-title">{measure === "cost" ? "Cost per task" : "Time per task"}</figcaption>
+          <figcaption className="cc-title">{measure === "cost" ? "Cost per question" : "Time per question"}</figcaption>
           <span className="cc-sub">
-            Tesseract {engine ? format(value(engine)) : "–"} · average frontier model {format(avg)}
+            With Tesseract {engine ? format(value(engine)) : "–"} · average model on its own {format(avg)}
           </span>
         </span>
         <span className="cc-toggle" role="tablist" aria-label="Measure">
@@ -205,10 +201,10 @@ function CompareChart({ stats }: { stats: PublicStats }) {
       <div className="cc-body">
         <div className="cc-legend" aria-hidden>
           <span>
-            <i className="sw-nexa" /> Tesseract, measured
+            <i className="sw-nexa" /> With Tesseract, measured
           </span>
           <span>
-            <i className="sw-model" /> Frontier model, estimated
+            <i className="sw-model" /> Model on its own: {stats.baseline.modelLabel} measured, others estimated
           </span>
           <span>
             <i className="sw-avg" /> Average
@@ -245,7 +241,7 @@ function CompareChart({ stats }: { stats: PublicStats }) {
                 </span>
                 <span className="cc-name">
                   {r.label}
-                  {r.kind === "frontier" ? <small>{r.provider}</small> : null}
+                  {r.kind === "frontier" ? <small>{r.provider} · {r.measured ? "measured" : "estimated"}</small> : null}
                 </span>
                 <span className="cc-track">
                   <span className="cc-fill" style={{ width: seen ? `${base}%` : "0%" }} />
@@ -261,7 +257,7 @@ function CompareChart({ stats }: { stats: PublicStats }) {
                       {r.kind === "frontier" ? ` · ${r.provider}` : ""}
                     </b>
                     <Working r={r} stats={stats} measure={measure} />
-                    <span>{ratio}% of the average frontier model</span>
+                    <span>{ratio}% of the average model on its own</span>
                   </span>
                 ) : null}
               </div>
@@ -280,8 +276,8 @@ function CompareChart({ stats }: { stats: PublicStats }) {
         </div>
 
         <p className="cc-note">
-          <span aria-hidden>✦</span> Tesseract is <b>{fmtX(times)}× {measure === "cost" ? "cheaper" : "faster"}</b> than the average frontier model
-          {priciest ? (
+          <span aria-hidden>✦</span> With Tesseract a question is <b>{fmtX(times)}× {measure === "cost" ? "cheaper" : "faster"}</b> than the average model on its own
+          {priciest && measure === "cost" ? (
             <>
               . <b style={{ color: BRAND[priciest.provider] }}>{priciest.label}</b> {measure === "cost" ? "costs" : "takes"} the most at {format(value(priciest))}.
             </>
@@ -300,15 +296,15 @@ export function SavingsTiles({ stats }: { stats: PublicStats }) {
     <div className="c-tiles">
       <div className="c-tile">
         <span className="c-tile-num">{fmtX(s.timesCheaper)}×</span>
-        <span className="c-tile-label">cheaper per task than the average frontier model</span>
+        <span className="c-tile-label">cheaper per question than the average model on its own</span>
       </div>
       <div className="c-tile">
-        <span className="c-tile-num">{s.percentLess.toFixed(2)}%</span>
-        <span className="c-tile-label">less compute spent</span>
+        <span className="c-tile-num">{s.percentLess.toFixed(0)}%</span>
+        <span className="c-tile-label">less spent per question</span>
       </div>
       <div className="c-tile">
         <span className="c-tile-num">{fmtX(s.timesFaster)}×</span>
-        <span className="c-tile-label">faster on average</span>
+        <span className="c-tile-label">faster in the live test</span>
       </div>
     </div>
   );
@@ -321,8 +317,8 @@ export function SavingsCharts({ stats }: { stats: PublicStats }) {
     <>
       <SavingsTiles stats={stats} />
       <p className="c-muted c-small" style={{ marginTop: 10 }}>
-        Even against the cheapest model here ({s.cheapest.label}), a task costs {fmtX(s.cheapest.timesCheaper)}× less. Against the most expensive (
-        {s.priciest.label}), {fmtX(s.priciest.timesCheaper)}× less.
+        Like for like, {s.cheapest.label} (the cheapest model here) costs {fmtX(s.cheapest.timesCheaper)}× less per question with Tesseract than on its own, and{" "}
+        {s.priciest.label} (the most expensive) {fmtX(s.priciest.timesCheaper)}× less.
       </p>
       <CompareChart stats={stats} />
     </>
@@ -331,29 +327,31 @@ export function SavingsCharts({ stats }: { stats: PublicStats }) {
 
 /** The full method: assumptions, per-model prices with sources, and the numbers as a table. */
 export function Methodology({ stats }: { stats: PublicStats }) {
-  const f = stats.frontier;
+  const f = stats.baseline;
   const s = stats.savings;
   const rows = stats.comparison;
+  const when = new Date(f.measuredAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   return (
     <>
       <p>
-        <b>Tesseract.</b>{" "}
-        {stats.executions.source === "measured"
-          ? `Averaged from the last ${stats.executions.measured} verified tasks on the live system: ${fmtUsd(stats.executions.avgCostUsd)} and ${fmtSec(stats.executions.avgSeconds)} per task.`
-          : `Our standard compute charge (${fmtUsd(stats.executions.avgCostUsd)} per task) until enough real tasks have run to measure.`}{" "}
-        No AI model runs at task time, so no model tokens are used.
+        <b>What is measured.</b> The live test on this site sends one question that needs a live figure to the same model twice: once on its own with web
+        search, once with Tesseract. Both runs are real and timed on our server. These figures come from the {f.live ? "latest" : "recorded"} run with{" "}
+        {f.modelLabel}, {when}.
       </p>
       <p>
-        <b>Frontier models (estimate).</b> A frontier model doing a website task itself works in a loop: read the page, reason, click, read the result. For a
-        short task we assume about {f.stepsPerTask} steps. Each step reads about {(f.inputTokensPerStep / 1000).toFixed(0)}k tokens (instructions, the page and
-        what it has done so far) and writes about {f.outputTokensPerStep} tokens (reasoning and the next action), at roughly {f.secondsPerStep} seconds a step.
-        That is {((f.stepsPerTask * (f.inputTokensPerStep + f.outputTokensPerStep)) / 1000).toFixed(0)}k tokens and about {f.stepsPerTask * f.secondsPerStep}{" "}
-        seconds per task, priced at each provider&rsquo;s standard per-token list price ({stats.pricesAsOf}). Discounts (batch, caching) and long-context
-        surcharges are not included; they move the frontier figures by roughly half in either direction, which does not change the conclusion.
+        <b>With Tesseract.</b> Tesseract finds the matching tested action and runs it, then the model reads the result and answers:{" "}
+        {f.tesseract.inputTokens.toLocaleString()} tokens in, {f.tesseract.outputTokens.toLocaleString()} out, {fmtSec(f.tesseract.seconds)}, no web search. The
+        cost shown is those tokens priced at every model below and averaged, plus {fmtUsd(stats.executions.avgCostUsd)} for running the action.
       </p>
       <p>
-        <b>Averages.</b> &ldquo;Average frontier model&rdquo; is the mean cost of the {rows.length - 1} models below: {fmtUsd(s.avgFrontierCostUsd)} per task. At
-        that rate, every 1,000 tasks run through Tesseract save about {fmtUsd(s.savedPer1000TasksUsd)}.
+        <b>A model on its own.</b> {f.modelLabel} used {f.alone.inputTokens.toLocaleString()} tokens in and {f.alone.outputTokens.toLocaleString()} out with{" "}
+        {f.alone.searches} web search{f.alone.searches === 1 ? "" : "es"}, in {fmtSec(f.alone.seconds)}. That row is measured. The other models were not run:
+        they are estimated as the same tokens and searches at their own list price ({stats.pricesAsOf}), with {fmtUsd(f.searchUsd)} per search, and the same
+        time. Real models differ in how much they read and how fast they answer, so treat those rows as estimates.
+      </p>
+      <p>
+        <b>Averages.</b> &ldquo;Average model on its own&rdquo; is the mean cost of the {rows.length - 1} models below: {fmtUsd(s.avgFrontierCostUsd)} per
+        question. At that rate, every 1,000 questions answered with Tesseract save about {fmtUsd(s.savedPer1000TasksUsd)}.
       </p>
       <div className="c-table-wrap">
         <table className="c-table">
@@ -361,8 +359,8 @@ export function Methodology({ stats }: { stats: PublicStats }) {
             <tr>
               <th scope="col">Model</th>
               <th scope="col">Price per 1M tokens (in / out)</th>
-              <th scope="col">Cost per task</th>
-              <th scope="col">Time per task</th>
+              <th scope="col">Cost per question</th>
+              <th scope="col">Time per question</th>
               <th scope="col">Model tokens</th>
             </tr>
           </thead>
@@ -371,7 +369,7 @@ export function Methodology({ stats }: { stats: PublicStats }) {
               <tr key={r.id}>
                 <th scope="row">
                   {r.label}
-                  {r.kind === "frontier" ? <span className="c-muted"> · {r.provider}</span> : null}
+                  {r.kind === "frontier" ? <span className="c-muted"> · {r.provider} · {r.measured ? "measured" : "estimated"}</span> : null}
                 </th>
                 <td>
                   {r.price ? (
@@ -379,7 +377,7 @@ export function Methodology({ stats }: { stats: PublicStats }) {
                       ${r.price.input} / ${r.price.output}
                     </a>
                   ) : (
-                    "none"
+                    "average of the models above"
                   )}
                 </td>
                 <td>{fmtUsd(r.costUsd)}</td>

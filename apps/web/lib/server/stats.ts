@@ -1,13 +1,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { ActionDTO, ExecutionDTO } from "@iae/shared-types";
+import { measuredPair } from "./measured";
 import { consumerKey, upstream } from "./upstream";
 
 /**
  * Public, aggregated numbers for the landing pages: which websites are usable right now
- * and what a task costs here versus a frontier-model agent doing the same task.
- * Everything is computed from live API data, except the frontier estimate, whose
- * assumptions are returned alongside it so the page can show them.
+ * and what a question costs with Tesseract versus a model answering it on its own.
+ * The comparison is built from the live test's measured pair; models that were not
+ * run are estimated from it, and the pair is returned so the page can show the working.
  */
 
 export interface SiteSummary {
@@ -25,6 +26,8 @@ export interface ComparisonRow {
   /** USD per million tokens, for frontier rows. */
   price?: { input: number; output: number; source: string };
   kind: "frontier" | "engine";
+  /** True for the model the live test actually ran; the other models are worked out from that run. */
+  measured?: boolean;
   costUsd: number;
   seconds: number;
   tokens: number;
@@ -39,7 +42,18 @@ export interface PublicStats {
   actionCount: number;
   categories: string[];
   executions: { measured: number; avgCostUsd: number; avgSeconds: number; source: "measured" | "default" };
-  frontier: { stepsPerTask: number; inputTokensPerStep: number; outputTokensPerStep: number; secondsPerStep: number; note: string };
+  /** The live-test pair every figure in the comparison is built from. */
+  baseline: {
+    model: string;
+    modelLabel: string;
+    measuredAt: string;
+    /** False when this server has not run the test yet and a recorded live pair is shown. */
+    live: boolean;
+    searchUsd: number;
+    alone: { inputTokens: number; outputTokens: number; searches: number; seconds: number };
+    tesseract: { inputTokens: number; outputTokens: number; seconds: number };
+    note: string;
+  };
   comparison: ComparisonRow[];
   pricesAsOf: string;
   savings: {
@@ -71,12 +85,8 @@ const MODELS = [
   { id: "deepseek-v4-pro", label: "DeepSeek V4 Pro", provider: "DeepSeek", input: 1.32, output: 3.96, source: "https://www.infoworld.com/article/4209439/deepseek-raises-some-v4-prices-by-more-than-10x-as-ai-demand-strains-capacity.html" },
 ] as const;
 
-/**
- * A frontier model doing a website task itself works in a loop: read the page, think,
- * act, read the result. These are deliberately middle-of-the-road figures for a short
- * lookup task with a browsing agent (prompt + page snapshot + history per step).
- */
-const FRONTIER = { stepsPerTask: 8, inputTokensPerStep: 12_000, outputTokensPerStep: 800, secondsPerStep: 6 };
+/** What one web search costs on top of tokens. Providers charge about this; it is an estimate for the others. */
+const SEARCH_USD = 0.01;
 
 /** Used only until the engine has run enough real tasks to measure. */
 const DEFAULT_ENGINE = { costUsd: 0.0002, seconds: 0.25 };
@@ -212,28 +222,36 @@ async function buildStats(): Promise<PublicStats> {
   const engineCost = measured ? timed.reduce((s, e) => s + e.costUsd, 0) / timed.length : DEFAULT_ENGINE.costUsd;
   const engineSeconds = measured ? timed.reduce((s, e) => s + e.durationMs, 0) / timed.length / 1000 : DEFAULT_ENGINE.seconds;
 
-  const tokensIn = FRONTIER.stepsPerTask * FRONTIER.inputTokensPerStep;
-  const tokensOut = FRONTIER.stepsPerTask * FRONTIER.outputTokensPerStep;
-  const frontierSeconds = FRONTIER.stepsPerTask * FRONTIER.secondsPerStep;
-  const comparison: ComparisonRow[] = [
-    ...MODELS.map((m) => ({
-      id: m.id,
-      label: m.label,
-      provider: m.provider,
-      price: { input: m.input, output: m.output, source: m.source },
-      kind: "frontier" as const,
-      costUsd: (tokensIn * m.input + tokensOut * m.output) / 1_000_000,
-      seconds: frontierSeconds,
-      tokens: tokensIn + tokensOut,
-    })).sort((a, b) => b.costUsd - a.costUsd),
-    { id: "engine", label: "Tesseract", provider: "Us", kind: "engine", costUsd: engineCost, seconds: engineSeconds, tokens: 0 },
-  ];
+  // Everything below comes from the live test: the same question answered by the same model on its own (with
+  // web search) and with Tesseract. That model's row is measured. The other models are worked out from it:
+  // the same token counts and searches at their own list prices, and the same time.
+  const { pair, live } = measuredPair();
+  const alone = pair.alone;
+  const withT = pair.tesseract;
+  const price = (m: { input: number; output: number }, t: { inputTokens: number; outputTokens: number }) => (t.inputTokens * m.input + t.outputTokens * m.output) / 1_000_000;
+  const aloneSeconds = alone.ms / 1000;
+  const withSeconds = withT.ms / 1000;
+  const frontier: ComparisonRow[] = MODELS.map((m) => ({
+    id: m.id,
+    label: m.label,
+    provider: m.provider,
+    price: { input: m.input, output: m.output, source: m.source },
+    kind: "frontier" as const,
+    measured: m.id === pair.model,
+    costUsd: price(m, alone) + alone.searches * SEARCH_USD,
+    seconds: aloneSeconds,
+    tokens: alone.inputTokens + alone.outputTokens,
+  })).sort((a, b) => b.costUsd - a.costUsd);
+  // With Tesseract the model still reads the result and writes the answer, so its tokens are priced too.
+  // One row: the average across the same models, plus what running the action costs.
+  const withCost = MODELS.reduce((n, m) => n + price(m, withT), 0) / MODELS.length + engineCost;
+  const comparison: ComparisonRow[] = [...frontier, { id: "engine", label: "Tesseract", provider: "Us", kind: "engine", measured: true, costUsd: withCost, seconds: withSeconds, tokens: withT.inputTokens + withT.outputTokens }];
 
-  const frontier = comparison.filter((c) => c.kind === "frontier");
   const avgFrontier = frontier.reduce((n, c) => n + c.costUsd, 0) / frontier.length;
   const cheapest = frontier[frontier.length - 1]!;
   const priciest = frontier[0]!;
-  const safeEngine = Math.max(engineCost, 1e-6);
+  const withFor = (id: string) => price(MODELS.find((m) => m.id === id)!, withT) + engineCost;
+  const safeEngine = Math.max(withCost, 1e-6);
   // When the library is larger than what is listed here, the headline numbers come from a count of everything.
   const listed = { sites: sites.length, actions: sites.reduce((s, x) => s + x.actions.length, 0) };
   const counts = complete ? listed : await patient<{ sites: number; actions: number }>("/v1/registry/counts");
@@ -245,20 +263,27 @@ async function buildStats(): Promise<PublicStats> {
     actionCount: Math.max(listed.actions, counts.actions),
     categories: [...new Set(sites.map((s) => s.category))].sort(),
     executions: { measured: timed.length, avgCostUsd: engineCost, avgSeconds: engineSeconds, source: measured ? "measured" : "default" },
-    frontier: {
-      ...FRONTIER,
-      note: "Estimate for a frontier model completing the same task itself with a browsing agent, priced at published per-token list prices.",
+    baseline: {
+      model: pair.model,
+      modelLabel: MODELS.find((m) => m.id === pair.model)?.label ?? pair.model,
+      measuredAt: pair.at,
+      live,
+      searchUsd: SEARCH_USD,
+      alone: { inputTokens: alone.inputTokens, outputTokens: alone.outputTokens, searches: alone.searches, seconds: aloneSeconds },
+      tesseract: { inputTokens: withT.inputTokens, outputTokens: withT.outputTokens, seconds: withSeconds },
+      note: "Measured by the live test on this site: one question needing a live figure, answered by the same model on its own with web search and with Tesseract. Other models are worked out from that run at their list prices.",
     },
     comparison,
     pricesAsOf: PRICES_AS_OF,
     savings: {
       timesCheaper: avgFrontier / safeEngine,
-      percentLess: (1 - engineCost / avgFrontier) * 100,
-      timesFaster: frontierSeconds / Math.max(engineSeconds, 0.01),
-      savedPer1000TasksUsd: (avgFrontier - engineCost) * 1000,
+      percentLess: (1 - withCost / avgFrontier) * 100,
+      timesFaster: aloneSeconds / Math.max(withSeconds, 0.01),
+      savedPer1000TasksUsd: (avgFrontier - withCost) * 1000,
       avgFrontierCostUsd: avgFrontier,
-      cheapest: { label: cheapest.label, timesCheaper: cheapest.costUsd / safeEngine },
-      priciest: { label: priciest.label, timesCheaper: priciest.costUsd / safeEngine },
+      // Like for like: each model on its own against the same model with Tesseract.
+      cheapest: { label: cheapest.label, timesCheaper: cheapest.costUsd / Math.max(withFor(cheapest.id), 1e-6) },
+      priciest: { label: priciest.label, timesCheaper: priciest.costUsd / Math.max(withFor(priciest.id), 1e-6) },
     },
   };
   cache = { at: Date.now(), value };

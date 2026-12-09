@@ -51,7 +51,7 @@ export function BusinessLanding() {
             <b>A fraction of the compute</b>
             <span className="c-muted">
               {stats
-                ? `About ${Math.round(stats.savings.timesCheaper).toLocaleString()}× cheaper per task than the average frontier AI model: ${fmtUsd(stats.executions.avgCostUsd)} instead of ${fmtUsd(stats.savings.avgFrontierCostUsd)}.`
+                ? `About ${Math.round(stats.savings.timesCheaper).toLocaleString()}× cheaper per question than the average AI model on its own in our live test: ${fmtUsd(stats.comparison.find((c) => c.kind === "engine")?.costUsd ?? 0)} instead of ${fmtUsd(stats.savings.avgFrontierCostUsd)}.`
                 : "Tested actions run directly, with no AI model in the loop."}{" "}
               <Link href="/#savings" className="c-link">
                 See the comparison

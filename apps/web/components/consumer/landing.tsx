@@ -37,7 +37,7 @@ const WHY_NOW = [
 const BUSINESS = [
   { title: "Plug into any agent", text: "Connect Claude and other assistants over MCP, or call the REST API." },
   { title: "Verified, not guessed", text: "Actions are listed only after passing live tests, and results are checked." },
-  { title: "Predictable cost", text: "No model tokens per task, so cost stays flat on any site." },
+  { title: "Predictable cost", text: "Running a tested action spends no model tokens, so cost stays low on any site." },
 ];
 
 export function Landing() {
@@ -99,10 +99,10 @@ export function Landing() {
           <div className="m-helix-gap" aria-hidden />
           <div className="m-helix-side">
             <Float side={1} depth={0.8}>
-              <Metric value={stats ? `${fmtX(stats.savings.timesCheaper)}×` : "–"} label="cheaper than the average frontier AI model" accent />
+              <Metric value={stats ? `${fmtX(stats.savings.timesCheaper)}×` : "–"} label="cheaper per question than the average AI model on its own" accent />
             </Float>
             <Float side={1} depth={0.8}>
-              <Metric value={stats ? `${fmtX(stats.savings.timesFaster)}×` : "–"} label="faster per task" />
+              <Metric value={stats ? `${fmtX(stats.savings.timesFaster)}×` : "–"} label="faster in our live test" />
             </Float>
           </div>
         </div>
@@ -124,13 +124,13 @@ export function Landing() {
         <div className="m-copy m-copy-wide">
           <Head kicker="Compute saved" h2="The same task, a fraction of the compute." />
           <p className="n-sub">
-            Measured on live tasks against leading frontier models doing the same work alone. Running a tested action spends no model tokens.
+            From the live test on this site: the same question answered by a model on its own with web search, and with Tesseract. One model is measured; the others are estimated from that run.
           </p>
           <div className="m-panel">{stats ? <SavingsCharts stats={stats} /> : !error ? <p className="c-muted">Loading…</p> : null}</div>
           {stats ? (
             <p className="n-footnote">
-              Average frontier model: {fmtUsd(stats.savings.avgFrontierCostUsd)} per task. Tesseract: {fmtUsd(stats.executions.avgCostUsd)}. That&rsquo;s{" "}
-              {fmtUsd(stats.savings.savedPer1000TasksUsd)} saved per 1,000 tasks.{" "}
+              Average model on its own: {fmtUsd(stats.savings.avgFrontierCostUsd)} per question. With Tesseract:{" "}
+              {fmtUsd(stats.comparison.find((c) => c.kind === "engine")?.costUsd ?? 0)}. That&rsquo;s {fmtUsd(stats.savings.savedPer1000TasksUsd)} saved per 1,000 questions.{" "}
               <Link href="/app/docs#compute" className="c-link">
                 <BookOpen size={15} /> How we measured this
               </Link>

@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { ActionDTO, ExecutionResultDTO } from "@iae/shared-types";
 import { cleanText, clientIp, Limiter, priceUsd, sameOrigin } from "./chat";
 import { buildIndex, lookup, type Listed } from "./lookup";
+import { recordRun } from "./measured";
 import { libraryListing } from "./stats";
 import { consumerKey, upstream } from "./upstream";
 
@@ -41,6 +42,8 @@ export type Measured = {
   outputTokens: number;
   ms: number;
   costUsd: number;
+  /** Web searches the model made (the run on its own only). */
+  searches?: number;
   /** What the run did, in order: e.g. "Searched actions: tube status", "Ran travel.tfl_london_status.get", "Web search ×2". */
   steps: string[];
   at: string;
@@ -130,6 +133,12 @@ const textOf = (m: Anthropic.Message) => m.content.flatMap((b) => (b.type === "t
 const tokensIn = (u: Anthropic.Usage) => u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
 
 /** Claude with Tesseract's two tools. Every model request in the loop counts toward the totals. */
+/**
+ * Both sides ask the model for its quickest setting, so the time measured is the work each side has
+ * to do and not how long the model chooses to think. Older small models do not take the setting.
+ */
+const quick = (model: string): { output_config?: { effort: "low" } } => (/haiku-4|claude-3/.test(model) ? {} : { output_config: { effort: "low" } });
+
 export async function runTesseract(deps: { create: Create; backend: Backend; model: string }, prompt: string, signal: AbortSignal): Promise<Omit<Measured, "at" | "prompt">> {
   const started = Date.now();
   const allowed = new Set<string>();
@@ -174,7 +183,7 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
   let answer = "";
 
   for (let i = 0; i < COMPARE_LIMITS.steps; i++) {
-    const res = await deps.create({ model: deps.model, max_tokens: 2_000, system: TESSERACT_SYSTEM, tools: TOOLS, messages }, { signal });
+    const res = await deps.create({ model: deps.model, max_tokens: 2_000, ...quick(deps.model), system: TESSERACT_SYSTEM, tools: TOOLS, messages }, { signal });
     inputTokens += tokensIn(res.usage);
     outputTokens += res.usage.output_tokens;
     if (res.stop_reason !== "tool_use") {
@@ -233,7 +242,7 @@ export async function runClaude(deps: { create: Create; model: string }, prompt:
   for (let i = 0; i < 4; i++) {
     let res: Anthropic.Message;
     try {
-      res = await deps.create({ model: deps.model, max_tokens: 2_000, system: CLAUDE_SYSTEM, tools: [searchTool(deps.model, newer)], messages }, { signal });
+      res = await deps.create({ model: deps.model, max_tokens: 2_000, ...quick(deps.model), system: CLAUDE_SYSTEM, tools: [searchTool(deps.model, newer)], messages }, { signal });
     } catch (e) {
       // A model that does not take this version of the search tool gets the other one, once.
       if (e instanceof Anthropic.BadRequestError && !swapped && i === 0) {
@@ -263,6 +272,7 @@ export async function runClaude(deps: { create: Create; model: string }, prompt:
     outputTokens,
     ms: Date.now() - started,
     costUsd: priceUsd(deps.model, inputTokens, outputTokens) + searches * SEARCH_USD,
+    searches,
     steps: searches ? [`Web search ×${searches}`] : ["Answered without searching"],
   };
 }
@@ -363,6 +373,7 @@ export function createCompareHandler(deps: { create: Create; backend: Backend; l
       actual = run.costUsd;
       const result: Measured = { ...run, prompt: prompt.id, at: new Date().toISOString() };
       last.set(key, result);
+      recordRun(result);
       return json(200, { result, live: true });
     } catch {
       return unavailable("run_failed", 502);

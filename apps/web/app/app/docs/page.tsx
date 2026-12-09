@@ -53,7 +53,7 @@ export default function DocsPage() {
 
       <h2 className="c-h2" id="compute">Compute comparison</h2>
       <p className="c-muted">
-        The same task, done by Tesseract and by leading frontier AI models working through the website themselves. Hover or tap a bar for details.
+        The same question, answered with Tesseract and by a model on its own with web search, from the live test on this site. One model is measured; the others are estimated from that run. Hover or tap a bar for details.
       </p>
       {stats ? (
         <>
