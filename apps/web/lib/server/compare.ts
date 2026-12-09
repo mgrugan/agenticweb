@@ -49,13 +49,14 @@ export type Measured = {
 export type CompareConfig = { enabled: boolean; hasKey: boolean; model: string; dailyBudgetUsd: number; allowedOrigins: string[] };
 
 export function readCompareConfig(env: Record<string, string | undefined> = process.env): CompareConfig {
-  const budget = Number(env.COMPARE_DAILY_BUDGET_USD ?? "0.25");
+  const budget = Number(env.COMPARE_DAILY_BUDGET_USD ?? "0.6");
   return {
     enabled: (env.COMPARE_ENABLED ?? "true").toLowerCase() !== "false",
     hasKey: Boolean(env.ANTHROPIC_API_KEY),
-    // The small model keeps a public test affordable; both sides always use the same one.
-    model: env.COMPARE_MODEL || "claude-haiku-5-5",
-    dailyBudgetUsd: Number.isFinite(budget) && budget >= 0 ? Math.min(budget, 2) : 0.25,
+    // Both sides always use the same model. It is a large one, so the daily budget below covers only a few
+    // live tests a day; after that the page shows the last real result, marked with when it was measured.
+    model: env.COMPARE_MODEL || "claude-fable-5-2",
+    dailyBudgetUsd: Number.isFinite(budget) && budget >= 0 ? Math.min(budget, 2) : 0.6,
     allowedOrigins: (env.CHAT_ALLOWED_ORIGINS ?? "")
       .split(",")
       .map((s) => s.trim().replace(/\/$/, ""))
@@ -173,7 +174,7 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
   let answer = "";
 
   for (let i = 0; i < COMPARE_LIMITS.steps; i++) {
-    const res = await deps.create({ model: deps.model, max_tokens: 700, system: TESSERACT_SYSTEM, tools: TOOLS, messages }, { signal });
+    const res = await deps.create({ model: deps.model, max_tokens: 2_000, system: TESSERACT_SYSTEM, tools: TOOLS, messages }, { signal });
     inputTokens += tokensIn(res.usage);
     outputTokens += res.usage.output_tokens;
     if (res.stop_reason !== "tool_use") {
@@ -232,7 +233,7 @@ export async function runClaude(deps: { create: Create; model: string }, prompt:
   for (let i = 0; i < 4; i++) {
     let res: Anthropic.Message;
     try {
-      res = await deps.create({ model: deps.model, max_tokens: 1_024, system: CLAUDE_SYSTEM, tools: [searchTool(deps.model, newer)], messages }, { signal });
+      res = await deps.create({ model: deps.model, max_tokens: 2_000, system: CLAUDE_SYSTEM, tools: [searchTool(deps.model, newer)], messages }, { signal });
     } catch (e) {
       // A model that does not take this version of the search tool gets the other one, once.
       if (e instanceof Anthropic.BadRequestError && !swapped && i === 0) {
@@ -351,8 +352,8 @@ export function createCompareHandler(deps: { create: Create; backend: Backend; l
     if (limiter.hit(`h:${ip}`, COMPARE_LIMITS.perIpPerHour, 3_600_000)) return unavailable("rate_limited", 429);
     if (limiter.hit(`d:${ip}`, COMPARE_LIMITS.perIpPerDay, 86_400_000)) return unavailable("rate_limited", 429);
 
-    // Worst case for one run: the web-search side reads far more text than the action side.
-    const reserved = side === "claude" ? priceUsd(cfg.model, 80_000, 1_024) + COMPARE_LIMITS.searches * SEARCH_USD : priceUsd(cfg.model, 20_000, 2_000);
+    // A typical run, set aside before it starts and replaced by the real cost after: the web-search side reads far more text.
+    const reserved = side === "claude" ? priceUsd(cfg.model, 25_000, 800) + COMPARE_LIMITS.searches * SEARCH_USD : priceUsd(cfg.model, 5_000, 300);
     if (!limiter.reserve(reserved, cfg.dailyBudgetUsd, COMPARE_LIMITS.globalPerDay)) return unavailable("budget");
 
     let actual = reserved;

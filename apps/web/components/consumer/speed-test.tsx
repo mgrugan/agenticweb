@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LiquidMetal } from "@/components/nexa/liquid-metal";
+import { TesseractMark } from "@/components/nexa/logo";
+import { BRAND, LOGO } from "./stats";
 
 type Side = "tesseract" | "claude";
 type Measured = { side: Side; prompt: string; model: string; answer: string; inputTokens: number; outputTokens: number; ms: number; costUsd: number; steps: string[]; at: string };
@@ -46,6 +48,88 @@ async function runSide(prompt: string, side: Side): Promise<Run> {
   } catch {
     return { status: "failed", reason: "run_failed" };
   }
+}
+
+const MEASURES = [
+  { id: "time", tab: "Time", title: "Time to answer", value: (m: Measured) => m.ms, format: secs, less: "faster", more: "slower" },
+  { id: "tokens", tab: "Tokens", title: "Tokens used", value: total, format: num, less: "fewer tokens", more: "more tokens" },
+  { id: "cost", tab: "Cost", title: "Cost per question", value: (m: Measured) => m.costUsd, format: (v: number) => `$${v.toFixed(4)}`, less: "cheaper", more: "more expensive" },
+] as const;
+
+/** The two measured runs side by side, in the same chart style as the comparison on the main page. */
+function MeasuredChart({ t, c }: { t: Measured; c: Measured }) {
+  const [measure, setMeasure] = useState<(typeof MEASURES)[number]["id"]>("time");
+  const m = MEASURES.find((x) => x.id === measure)!;
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setSeen(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  const a = m.value(t);
+  const b = m.value(c);
+  const top = Math.max(a, b, 1e-9) * 1.04;
+  const ratio = a === b ? null : a < b ? `${times(b / Math.max(a, 1e-9))}× ${m.less}` : `${times(a / Math.max(b, 1e-9))}× ${m.more}`;
+  const rows = [
+    { kind: "engine", name: "Tesseract", small: `${modelName(t.model)} + tested actions`, v: a, color: "#ffffff" },
+    { kind: "frontier", name: modelName(c.model), small: "Anthropic · on its own, web search", v: b, color: BRAND.Anthropic ?? "#d97757" },
+  ] as const;
+  return (
+    <figure className={`cc st-cc ${seen ? "seen" : ""}`}>
+      <header className="cc-head">
+        <span className="cc-icon" aria-hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <path d="M4 18h16M7 14v4M12 9v9M17 5v13" />
+          </svg>
+        </span>
+        <span className="cc-titles">
+          <figcaption className="cc-title">{m.title}</figcaption>
+          <span className="cc-sub">
+            Same model both runs: {modelName(c.model)} ({c.model})
+          </span>
+        </span>
+        <span className="cc-toggle" role="tablist" aria-label="Measure">
+          {MEASURES.map((x) => (
+            <button key={x.id} type="button" role="tab" aria-selected={measure === x.id} className={measure === x.id ? "on" : ""} onClick={() => setMeasure(x.id)}>
+              {x.tab}
+            </button>
+          ))}
+        </span>
+      </header>
+      <div className="cc-body">
+        <div className="cc-rows" role="list">
+          {rows.map((r, i) => {
+            const pct = Math.max(0.6, (r.v / top) * 100);
+            return (
+              <div key={`${measure}-${r.kind}`} role="listitem" className={`cc-row ${r.kind}`} style={{ "--bar": r.color, "--i": i } as React.CSSProperties} aria-label={`${r.name}, ${r.small}: ${m.format(r.v)}`}>
+                <span className={`cc-badge ${r.kind === "frontier" ? "logo" : ""}`} aria-hidden>
+                  {r.kind === "engine" ? <TesseractMark size={16} weight={1.4} className="cc-mark" /> : <img src={LOGO.Anthropic} alt="" width={24} height={24} loading="lazy" decoding="async" />}
+                </span>
+                <span className="cc-name">
+                  {r.name}
+                  <small>{r.small}</small>
+                </span>
+                <span className="cc-track">
+                  <span className="cc-fill" style={{ width: seen ? `${pct}%` : "0%" }} />
+                  <span className="cc-dot" style={{ left: seen ? `${pct}%` : "0%" }} />
+                </span>
+                <span className="cc-val">{m.format(r.v)}</span>
+              </div>
+            );
+          })}
+        </div>
+        <p className="cc-note">
+          <span aria-hidden>✦</span>
+          {ratio ? (
+            <>
+              With Tesseract, {modelName(t.model)} {measure === "time" ? "answered" : measure === "tokens" ? "used" : "was"} <b>{ratio}</b> on this run.
+            </>
+          ) : (
+            <>Both runs came out the same on this measure.</>
+          )}
+        </p>
+      </div>
+    </figure>
+  );
 }
 
 /** One button: the same question goes to the model twice, with and without Tesseract, and both runs are measured. */
@@ -177,47 +261,7 @@ export function SpeedTest() {
             With Tesseract, the model used <b>{versus(total(both.t), total(both.c), "fewer tokens", "more tokens")}</b> and finished{" "}
             <b>{versus(both.t.ms, both.c.ms, "faster", "slower")}</b>.
           </p>
-          <div className="st-legend" aria-hidden>
-            <span>
-              <i className="tesseract" /> {modelName(both.t.model)} with Tesseract
-            </span>
-            <span>
-              <i className="claude" /> {modelName(both.c.model)} on its own
-            </span>
-          </div>
-          <div className="st-charts">
-            {(
-              [
-                ["Tokens", total(both.t), total(both.c), num, "fewer", "more"],
-                ["Time", both.t.ms, both.c.ms, secs, "faster", "slower"],
-                ["Cost", both.t.costUsd, both.c.costUsd, (v: number) => `$${v.toFixed(4)}`, "cheaper", "dearer"],
-              ] as const
-            ).map(([label, a, b, fmt, less, more]) => {
-              const max = Math.max(a, b, 1e-9);
-              const ratio = a === b ? "the same" : a < b ? `${times(b / Math.max(a, 1e-9))}× ${less}` : `${times(a / Math.max(b, 1e-9))}× ${more}`;
-              return (
-                <figure key={label} className="st-chart" aria-label={`${label}: ${fmt(a)} with Tesseract, ${fmt(b)} for Claude on its own`}>
-                  <figcaption>
-                    <span>{label}</span>
-                    <b>{ratio}</b>
-                  </figcaption>
-                  <div className="st-plot">
-                    {(
-                      [
-                        ["tesseract", a],
-                        ["claude", b],
-                      ] as const
-                    ).map(([who, v]) => (
-                      <div key={who} className="st-column">
-                        <span className="st-column-value">{fmt(v)}</span>
-                        <span className={`st-column-bar ${who}`} style={{ height: `${Math.max(2, (v / max) * 100)}%` }} />
-                      </div>
-                    ))}
-                  </div>
-                </figure>
-              );
-            })}
-          </div>
+          <MeasuredChart t={both.t} c={both.c} />
         </section>
       ) : null}
 
