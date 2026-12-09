@@ -112,12 +112,14 @@ export async function registryCounts(db: Database, orgId: string): Promise<{ sit
 }
 
 /**
- * Usable actions in compact form (no reliability figures), for the public list of websites. Hand-picked and
- * data-rich sites come first; bulk-added organisation sites fill what is left of `limit`. Nothing is sorted
+ * Usable actions in compact form (no reliability figures), for the public list of websites. Hand-picked sites
+ * come first, then bulk-added tool sites, then bulk-added organisation sites, up to `limit`. Nothing is sorted
  * (the website orders sites by name itself), so each part stops as soon as it has enough rows.
  */
 export async function registrySites(db: Database, orgId: string, limit = 30_000): Promise<Array<{ key: string; name: string; description: string; category: string; serviceSlug: string; sideEffect: string; needsInput: boolean }>> {
-  const part = (bulk: boolean, n: number) =>
+  // Three groups, most carefully chosen first, so a full listing never pushes the hand-picked sites out.
+  const groups = [sql`${services.slug} not like 'org-%' and ${services.slug} not like 'mcp-%'`, sql`${services.slug} like 'mcp-%'`, sql`${services.slug} like 'org-%'`];
+  const part = (group: number, n: number) =>
     db
       .select({
         key: actions.key,
@@ -130,10 +132,11 @@ export async function registrySites(db: Database, orgId: string, limit = 30_000)
       })
       .from(actions)
       .innerJoin(services, eq(services.id, actions.serviceId))
-      .where(and(eq(actions.orgId, orgId), eq(actions.status, "active"), bulk ? sql`${services.slug} like 'org-%'` : sql`${services.slug} not like 'org-%'`))
+      .where(and(eq(actions.orgId, orgId), eq(actions.status, "active"), groups[group]!))
       .limit(n);
-  const picked = await part(false, limit);
-  return picked.length >= limit ? picked : [...picked, ...(await part(true, limit - picked.length))];
+  const out: Awaited<ReturnType<typeof part>> = [];
+  for (let g = 0; g < groups.length && out.length < limit; g++) out.push(...(await part(g, limit - out.length)));
+  return out;
 }
 
 /** Services in slug order. The library can hold a very large number of sites, so one call returns at most `limit`. */
