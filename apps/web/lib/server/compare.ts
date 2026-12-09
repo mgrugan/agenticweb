@@ -52,7 +52,7 @@ export type Measured = {
 export type CompareConfig = { enabled: boolean; hasKey: boolean; model: string; dailyBudgetUsd: number; allowedOrigins: string[] };
 
 export function readCompareConfig(env: Record<string, string | undefined> = process.env): CompareConfig {
-  const budget = Number(env.COMPARE_DAILY_BUDGET_USD ?? "0.6");
+  const budget = Number(env.COMPARE_DAILY_BUDGET_USD ?? "1");
   return {
     enabled: (env.COMPARE_ENABLED ?? "true").toLowerCase() !== "false",
     hasKey: Boolean(env.ANTHROPIC_API_KEY),
