@@ -6,13 +6,13 @@ Explore plays as data: lists of plays in Shakespeare, German, French, Russian an
 - **Website:** https://dracor.org/doc/api
 - **API:** https://dracor.org
 - **robots.txt:** 0 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Character network statistics for a play
 
-`education.dracor_drama_corpora_drama.get` · `GET /api/v1/corpora/{corpus}/plays/{play}/metrics` · passed 3/3 live tests, ~394 ms
+`education.dracor_drama_corpora_drama.get` · `GET /api/v1/corpora/{corpus}/plays/{play}/metrics` · passed 3/3 live tests, ~391 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Characters of a play with how much each speaks
 
-`education.dracor_drama_corpora_drama2.get` · `GET /api/v1/corpora/{corpus}/plays/{play}/characters` · passed 3/3 live tests, ~260 ms
+`education.dracor_drama_corpora_drama2.get` · `GET /api/v1/corpora/{corpus}/plays/{play}/characters` · passed 3/3 live tests, ~429 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

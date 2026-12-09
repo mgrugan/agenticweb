@@ -2,7 +2,7 @@
 
 Current time, time zones and time conversion for any city in the world. Free, no key.
 
-Hosted MCP server `https://faceabot.com/tools-mcp/world-time`, listed in the official MCP registry as `com.faceabot/world-time`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://faceabot.com/tools-mcp/world-time`, listed in the official MCP registry as `com.faceabot/world-time`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

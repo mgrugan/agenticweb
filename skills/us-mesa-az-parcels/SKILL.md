@@ -6,13 +6,13 @@ City of Mesa parcels joined to county assessor data: owner, address, use code, e
 - **Website:** https://data.mesaaz.gov/
 - **API:** https://gis.mesaaz.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Mesa parcels
 
-`government.us_mesa_az_parcels_property_tax.get` · `GET /mesaaz/rest/services/MCA/MesaParcels_with_MCAData/MapServer/0/query` · passed 3/3 live tests, ~194 ms
+`government.us_mesa_az_parcels_property_tax.get` · `GET /mesaaz/rest/services/MCA/MesaParcels_with_MCAData/MapServer/0/query` · passed 3/3 live tests, ~200 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

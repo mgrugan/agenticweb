@@ -2,7 +2,7 @@
 
 B2B marketing agency In Motion Marketing: services, pricing, case studies and booking (read-only).
 
-Hosted MCP server `https://mcp.inmotionmktg.com/mcp`, listed in the official MCP registry as `com.inmotionmktg/agency-info`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.inmotionmktg.com/mcp`, listed in the official MCP registry as `com.inmotionmktg/agency-info`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

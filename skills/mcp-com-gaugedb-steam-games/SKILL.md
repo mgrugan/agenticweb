@@ -2,7 +2,7 @@
 
 Steam players, reviews, regional prices and lows, deals, top and upcoming games, and history.
 
-Hosted MCP server `https://gaugedb.com/integrations/public-games/mcp`, listed in the official MCP registry as `com.gaugedb/steam-games`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://gaugedb.com/integrations/public-games/mcp`, listed in the official MCP registry as `com.gaugedb/steam-games`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

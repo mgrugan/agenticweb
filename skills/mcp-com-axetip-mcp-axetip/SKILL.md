@@ -2,7 +2,7 @@
 
 Credit card terms, Fed Prime/SOFR rates, ISO 18245 MCCs, merchant routing, and spend optimization.
 
-Hosted MCP server `https://www.axetip.com/api/mcp`, listed in the official MCP registry as `com.axetip/mcp-axetip`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.axetip.com/api/mcp`, listed in the official MCP registry as `com.axetip/mcp-axetip`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

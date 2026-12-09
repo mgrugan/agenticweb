@@ -6,13 +6,13 @@ Get the daily natural-colour images of the sunlit side of Earth taken by NASA's 
 - **Website:** https://epic.gsfc.nasa.gov/about/api
 - **API:** https://epic.gsfc.nasa.gov
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Most recent day's images of Earth
 
-`science.us_nasa_epic_earth.get` · `GET /api/natural` · passed 3/3 live tests, ~326 ms
+`science.us_nasa_epic_earth.get` · `GET /api/natural` · passed 3/3 live tests, ~273 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Images of Earth taken on a date
 
-`science.us_nasa_epic_earth2.get` · `GET /api/natural/date/{date}` · passed 3/3 live tests, ~268 ms
+`science.us_nasa_epic_earth2.get` · `GET /api/natural/date/{date}` · passed 3/3 live tests, ~267 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

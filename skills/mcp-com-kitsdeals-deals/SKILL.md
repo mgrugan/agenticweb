@@ -2,7 +2,7 @@
 
 Curated, human-reviewed deal feed for AI agents — live deal search + price watches. No auth.
 
-Hosted MCP server `https://mcp.kitsdeals.com`, listed in the official MCP registry as `com.kitsdeals/deals`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.kitsdeals.com`, listed in the official MCP registry as `com.kitsdeals/deals`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

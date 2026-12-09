@@ -6,13 +6,13 @@ Turn a Japanese address or place name into coordinates using the Geospatial Info
 - **Website:** https://maps.gsi.go.jp/development/api.html
 - **API:** https://msearch.gsi.go.jp
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Geocode a Japanese address
 
-`places.jp_gsi_address_searc_japan.search` · `GET /address-search/AddressSearch` · passed 3/3 live tests, ~132 ms
+`places.jp_gsi_address_searc_japan.search` · `GET /address-search/AddressSearch` · passed 3/3 live tests, ~542 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

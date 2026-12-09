@@ -6,13 +6,13 @@ Search millions of human-written example sentences with their translations into 
 - **Website:** https://api.tatoeba.org/
 - **API:** https://api.tatoeba.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Example sentences containing a phrase, with human translations
 
-`text.tatoeba_sentences_translation.search` · `GET /unstable/sentences` · passed 3/3 live tests, ~2012 ms
+`text.tatoeba_sentences_translation.search` · `GET /unstable/sentences` · passed 3/3 live tests, ~2009 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

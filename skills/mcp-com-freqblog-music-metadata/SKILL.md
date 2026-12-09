@@ -2,7 +2,7 @@
 
 Audio features + harmonic set-building for tracks by name/ISRC. Spotify audio-features replacement.
 
-Hosted MCP server `https://mcp.freqblog.com/mcp`, listed in the official MCP registry as `com.freqblog/music-metadata`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.freqblog.com/mcp`, listed in the official MCP registry as `com.freqblog/music-metadata`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

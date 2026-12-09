@@ -6,13 +6,13 @@ Official exchange rates from the Bank of Italy for about 170 currencies against 
 - **Website:** https://tassidicambio.bancaditalia.it/terzevalute-wf-ui-web/assets/files/Operating_Instructions.pdf
 - **API:** https://tassidicambio.bancaditalia.it
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest exchange rates for all currencies
 
-`finance.banca_ditalia_fx_fx.list` · `GET /terzevalute-wf-web/rest/v1.0/latestRates` · passed 3/3 live tests, ~551 ms
+`finance.banca_ditalia_fx_fx.list` · `GET /terzevalute-wf-web/rest/v1.0/latestRates` · passed 3/3 live tests, ~395 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### List of currencies covered
 
-`finance.banca_ditalia_fx_fx2.list` · `GET /terzevalute-wf-web/rest/v1.0/currencies` · passed 3/3 live tests, ~480 ms
+`finance.banca_ditalia_fx_fx2.list` · `GET /terzevalute-wf-web/rest/v1.0/currencies` · passed 3/3 live tests, ~367 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Example:
 
 ### Exchange rates for all currencies on a given day
 
-`finance.banca_ditalia_fx_fx3.list` · `GET /terzevalute-wf-web/rest/v1.0/dailyRates` · passed 3/3 live tests, ~312 ms
+`finance.banca_ditalia_fx_fx3.list` · `GET /terzevalute-wf-web/rest/v1.0/dailyRates` · passed 3/3 live tests, ~358 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

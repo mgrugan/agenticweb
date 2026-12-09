@@ -6,13 +6,13 @@ Nebraska statewide parcels: situs address, legal description, total assessed val
 - **Website:** https://www.nebraskamap.gov/
 - **API:** https://gis.ne.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Nebraska parcels
 
-`government.us_nebraska_statewid_property_tax.get` · `GET /enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query` · passed 3/3 live tests, ~158 ms
+`government.us_nebraska_statewid_property_tax.get` · `GET /enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0/query` · passed 3/3 live tests, ~175 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

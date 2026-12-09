@@ -6,13 +6,13 @@ Find out what a species eats, what eats it, and what it pollinates or parasitise
 - **Website:** https://www.globalbioticinteractions.org
 - **API:** https://api.globalbioticinteractions.org
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### What a species eats, or what eats it
 
-`science.global_biotic_intera_biodiversity.get` · `GET /taxon/{taxon}/{interaction}` · passed 3/3 live tests, ~309 ms
+`science.global_biotic_intera_biodiversity.get` · `GET /taxon/{taxon}/{interaction}` · passed 3/3 live tests, ~399 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

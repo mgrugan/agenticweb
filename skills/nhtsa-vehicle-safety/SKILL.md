@@ -6,13 +6,13 @@ Official US safety recalls and owner complaints for any car make, model and year
 - **Website:** https://www.nhtsa.gov/nhtsa-datasets-and-apis
 - **API:** https://api.nhtsa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Safety recalls for a make, model and year
 
-`data.nhtsa_vehicle_safety_recalls.get` · `GET /recalls/recallsByVehicle` · passed 3/3 live tests, ~310 ms
+`data.nhtsa_vehicle_safety_recalls.get` · `GET /recalls/recallsByVehicle` · passed 3/3 live tests, ~378 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### Owner complaints filed for a make, model and year
 
-`data.nhtsa_vehicle_safety_complaints.get` · `GET /complaints/complaintsByVehicle` · passed 3/3 live tests, ~2062 ms
+`data.nhtsa_vehicle_safety_complaints.get` · `GET /complaints/complaintsByVehicle` · passed 3/3 live tests, ~3498 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Example:
 
 ### Models of a brand in a given year that have recall records
 
-`data.nhtsa_vehicle_safety_vehicles.list` · `GET /products/vehicle/models` · passed 3/3 live tests, ~410 ms
+`data.nhtsa_vehicle_safety_vehicles.list` · `GET /products/vehicle/models` · passed 3/3 live tests, ~492 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

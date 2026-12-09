@@ -6,13 +6,13 @@ One lookup across dozens of software package catalogues: downloads, number of de
 - **Website:** https://packages.ecosyste.ms/docs
 - **API:** https://packages.ecosyste.ms
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Downloads, dependents, rankings and maintainers of a package
 
-`developer.ecosystems_packages_packages.get` · `GET /api/v1/registries/{registry}/packages/{name}` · passed 3/3 live tests, ~68 ms
+`developer.ecosystems_packages_packages.get` · `GET /api/v1/registries/{registry}/packages/{name}` · passed 3/3 live tests, ~27 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

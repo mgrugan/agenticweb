@@ -6,13 +6,13 @@ Music encyclopedia: artist biographies, genres and albums, and track details for
 - **Website:** https://www.theaudiodb.com/free_music_api
 - **API:** https://www.theaudiodb.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Artist biography and details
 
-`music.theaudiodb_music_artists.search` · `GET /api/v1/json/123/search.php` · passed 3/3 live tests, ~127 ms
+`music.theaudiodb_music_artists.search` · `GET /api/v1/json/123/search.php` · passed 3/3 live tests, ~105 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Albums by an artist
 
-`music.theaudiodb_music_albums.search` · `GET /api/v1/json/123/searchalbum.php` · passed 3/3 live tests, ~125 ms
+`music.theaudiodb_music_albums.search` · `GET /api/v1/json/123/searchalbum.php` · passed 3/3 live tests, ~98 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Find a song by artist and title
 
-`music.theaudiodb_music_tracks.search` · `GET /api/v1/json/123/searchtrack.php` · passed 3/3 live tests, ~124 ms
+`music.theaudiodb_music_tracks.search` · `GET /api/v1/json/123/searchtrack.php` · passed 3/3 live tests, ~97 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

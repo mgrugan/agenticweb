@@ -6,13 +6,13 @@ Get reference facts about chemical elements and compounds from the US National L
 - **Website:** https://pubchem.ncbi.nlm.nih.gov/docs/pug-view
 - **API:** https://pubchem.ncbi.nlm.nih.gov
 - **robots.txt:** 49 rules apply, crawl delay 5s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get the full fact sheet of a chemical element
 
-`science.pubchem_chemistry_fa_chemistry.get` · `GET /rest/pug_view/data/element/{atomicNumber}/JSON` · passed 3/3 live tests, ~294 ms
+`science.pubchem_chemistry_fa_chemistry.get` · `GET /rest/pug_view/data/element/{atomicNumber}/JSON` · passed 3/3 live tests, ~96 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get one section of facts about a compound
 
-`science.pubchem_chemistry_fa_chemistry2.get` · `GET /rest/pug_view/data/compound/{cid}/JSON` · passed 3/3 live tests, ~1210 ms
+`science.pubchem_chemistry_fa_chemistry2.get` · `GET /rest/pug_view/data/compound/{cid}/JSON` · passed 3/3 live tests, ~278 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ The World Wide Web Consortium's list of web standards and the groups that write 
 - **Website:** https://api.w3.org/doc
 - **API:** https://api.w3.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List W3C specifications
 
-`developer.w3c_standards_standards.list` · `GET /specifications` · passed 3/3 live tests, ~58 ms
+`developer.w3c_standards_standards.list` · `GET /specifications` · passed 3/3 live tests, ~53 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Example:
 
 ### List W3C working and interest groups
 
-`developer.w3c_standards_standards2.list` · `GET /groups` · passed 3/3 live tests, ~126 ms
+`developer.w3c_standards_standards2.list` · `GET /groups` · passed 3/3 live tests, ~87 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Example:
 
 ### Get one specification by its short name
 
-`developer.w3c_standards_standards.get` · `GET /specifications/{shortname}` · passed 3/3 live tests, ~47 ms
+`developer.w3c_standards_standards.get` · `GET /specifications/{shortname}` · passed 3/3 live tests, ~35 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

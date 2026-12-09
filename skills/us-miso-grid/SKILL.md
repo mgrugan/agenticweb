@@ -6,13 +6,13 @@ Live figures from the Midcontinent grid operator covering 15 US states: fuel mix
 - **Website:** https://www.misoenergy.org/markets-and-operations/rtdataapis/
 - **API:** https://public-api.misoenergy.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current generation by fuel category
 
-`data.us_miso_grid_electricity.get` · `GET /api/FuelMix` · passed 3/3 live tests, ~24 ms
+`data.us_miso_grid_electricity.get` · `GET /api/FuelMix` · passed 3/3 live tests, ~56 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Cleared, forecast and actual load for today
 
-`data.us_miso_grid_electricity2.get` · `GET /api/RealTimeTotalLoad` · passed 3/3 live tests, ~8 ms
+`data.us_miso_grid_electricity2.get` · `GET /api/RealTimeTotalLoad` · passed 3/3 live tests, ~43 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Current system snapshot (demand, forecast, imports)
 
-`data.us_miso_grid_electricity3.get` · `GET /api/Snapshot` · passed 3/3 live tests, ~11 ms
+`data.us_miso_grid_electricity3.get` · `GET /api/Snapshot` · passed 3/3 live tests, ~43 ms
 
 Example:
 

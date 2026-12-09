@@ -2,7 +2,7 @@
 
 Client-education toolkit for advisors: deep-dive tracks, calculators, free onboarding tools.
 
-Hosted MCP server `https://alternativeassetliteracy.com/mcp`, listed in the official MCP registry as `com.alternativeassetliteracy/aal-advisor-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://alternativeassetliteracy.com/mcp`, listed in the official MCP registry as `com.alternativeassetliteracy/aal-advisor-mcp`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

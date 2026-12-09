@@ -6,13 +6,13 @@ Find where marine species have been recorded around the world, with dates, depth
 - **Website:** https://api.obis.org
 - **API:** https://api.obis.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Records of a marine species
 
-`science.obis_ocean_biodivers_biodiversity.get` · `GET /v3/occurrence` · passed 3/3 live tests, ~409 ms
+`science.obis_ocean_biodivers_biodiversity.get` · `GET /v3/occurrence` · passed 3/3 live tests, ~625 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

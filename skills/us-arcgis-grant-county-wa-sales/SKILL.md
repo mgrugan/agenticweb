@@ -6,13 +6,13 @@ Recorded property sales in Grant County, Washington: sale date, price, deed type
 - **Website:** https://www.grantcountywa.gov/
 - **API:** https://services2.arcgis.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find recorded property sales
 
-`government.us_arcgis_grant_coun_property_sales.get` · `GET /hQZvdtFxRzJpMtdS/arcgis/rest/services/Parcel_Sales/FeatureServer/0/query` · passed 3/3 live tests, ~119 ms
+`government.us_arcgis_grant_coun_property_sales.get` · `GET /hQZvdtFxRzJpMtdS/arcgis/rest/services/Parcel_Sales/FeatureServer/0/query` · passed 3/3 live tests, ~81 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

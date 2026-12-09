@@ -1,0 +1,190 @@
+{
+  "name": "com.gapjumper/charisma",
+  "title": "Gapjumper Charisma",
+  "description": "Charisma VST synth: 13 tools for manuals, 1,196 params, 1,000 presets, patches & .dawproject.",
+  "url": "https://gapjumper.com/api/mcp",
+  "tools": [
+    {
+      "name": "get_synth_guide",
+      "title": "Get Charisma Synth Guide",
+      "description": "Retrieve Charisma's concise architectural and workflow reference by topic. Call with topic='overview' first if unfamiliar with Charisma's 5 engines, dual filters, 12-stage FX, 12-voice drums, true-stereo staging, UI layout, or .dawproject workflow.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Guide topic (default 'overview'). Valid topics: overview, va_wt_granular, fm, pm, filters_env, modulation, fx, stereo, drums, arp_microtonal, dawproject, recipes, ui, signal_monitor, dsp_architecture."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.charisma_get_synth_guide.get"
+    },
+    {
+      "name": "search_manual",
+      "title": "Search Charisma Manuals",
+      "description": "Search Charisma's complete Musician's User Guide and Reference Manual (Chapters 1-11, 15, 16) with weighted BM25 ranking. Returns citations with exact gapjumper.com/guide#anchor URLs, PDF page numbers, line ranges, snippets, and verified GUI screenshot URLs. Follow up with read_manual(source, start_line, end_line) when you need full verbatim prose.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search keywords, feature name, control label, or parameter ID (e.g. 'Master_MonoBelowHz', 'Signal Monitor stereo', 'granular freeze', 'MPE setup')."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "both",
+              "user_guide",
+              "reference_manual"
+            ],
+            "description": "Which documentation source to search (default 'both')."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Maximum number of ranked sections to return (default 5, max 12)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.charisma_search_manual.search"
+    },
+    {
+      "name": "read_manual",
+      "title": "Read Manual Line Range",
+      "description": "Read a verbatim bounded line range (up to 120 lines per call) from Charisma's User Guide or Reference Manual using source and line numbers returned by search_manual.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "user_guide",
+              "reference_manual"
+            ],
+            "description": "Documentation source ('user_guide' or 'reference_manual')."
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based starting line number."
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based inclusive ending line number (capped at start_line + 119)."
+          }
+        },
+        "required": [
+          "source",
+          "start_line"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "source": "user_guide",
+        "start_line": 1
+      },
+      "key": "tools.charisma_read_manual.get"
+    },
+    {
+      "name": "describe_params",
+      "title": "Describe APVTS Parameters",
+      "description": "Query authoritative metadata across all 1,196 Charisma APVTS parameters: exact canonical IDs, display names, subsystems, types, min/max ranges, defaults, choice strings, skew, VST3 parameterIDs, and Tier-3 ergonomics flags. Always verify parameter IDs here before calling build_preset or build_dawproject.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "engine": {
+            "type": "string",
+            "description": "Optional subsystem filter: VA, WT, FM, Granular, PM, Filter, Env, Mod, LFO, MSEG, MotionSeq, FX, Drums, Arp, Macro, Scale, Glide, Expr, Master, or all."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional case-insensitive keyword or partial parameter ID / choice label filter."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Maximum parameters to return (default 50, max 200)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Pagination offset (default 0)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.charisma_describe_params.get"
+    },
+    {
+      "name": "search_presets",
+      "title": "Search 1,000 Factory Presets",
+      "description": "Browse and filter all 1,000 Charisma factory presets across 20 categories with lightweight metadata (index, name, category, description, engines, instrument type, physical model, spotlight order). Use get_preset(index) to inspect a specific preset's parameter values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keywords to match against preset name, category, description, or engines."
+          },
+          "category": {
+            "type": "string",
+            "description": "Substring filter on category path (e.g. 'Bass', 'Pads', 'Orchestral', 'Drums', '00 Init')."
+          },
+          "engine": {
+            "type": "string",
+            "description": "Engine filter: VA, WT, FM, PM (or PHYS), Granular (or GRAN), Drums."
+          },
+          "instrument_type": {
+            "type": "string",
+            "description": "Instrument type filter (e.g. 'Bass', 'Lead', 'Pad', 'Keys', 'Brass', 'Strings', 'Winds', 'Percussion')."
+          },
+          "physical_model": {
+            "type": "string",
+            "description": "Physical modeling topology filter (e.g. 'Concert Grand', 'Bowed String', 'Aero Flute', 'Brass Horn', 'Suitcase Tine')."
+          },
+          "spotlight_only": {
+            "type": "boolean",
+            "description": "If true, return only the 16 curated Sound Spotlight presets in showcase order."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum presets to return (default 25, max 100)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Pagination offset (default 0)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.charisma_search_presets.search"
+    }
+  ]
+}

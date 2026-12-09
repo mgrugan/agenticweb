@@ -6,13 +6,13 @@ Reference lists behind Great Britain's road traffic counts: regions, local autho
 - **Website:** https://roadtraffic.dft.gov.uk/docs/index.html
 - **API:** https://roadtraffic.dft.gov.uk
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List annual average daily traffic flow by count point
 
-`government.dft_road_traffic_transport.get` · `GET /api/average-annual-daily-flow` · passed 3/3 live tests, ~535 ms
+`government.dft_road_traffic_transport.get` · `GET /api/average-annual-daily-flow` · passed 3/3 live tests, ~341 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List local authorities used in traffic statistics
 
-`government.dft_road_traffic_transport.list` · `GET /api/local-authorities` · passed 3/3 live tests, ~211 ms
+`government.dft_road_traffic_transport.list` · `GET /api/local-authorities` · passed 3/3 live tests, ~216 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### List regions used in traffic statistics
 
-`government.dft_road_traffic_transport2.list` · `GET /api/regions` · passed 3/3 live tests, ~219 ms
+`government.dft_road_traffic_transport2.list` · `GET /api/regions` · passed 3/3 live tests, ~139 ms
 
 Example:
 

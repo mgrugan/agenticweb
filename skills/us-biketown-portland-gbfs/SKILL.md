@@ -6,13 +6,13 @@ Get system details and station locations for Portland's Biketown bike share.
 - **Website:** https://biketownpdx.com/system-data
 - **API:** https://gbfs.biketownpdx.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### System details
 
-`travel.us_biketown_portland_gbfs.get` · `GET /gbfs/en/system_information.json` · passed 3/3 live tests, ~49 ms
+`travel.us_biketown_portland_gbfs.get` · `GET /gbfs/en/system_information.json` · passed 3/3 live tests, ~60 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Station names, locations and capacity
 
-`travel.us_biketown_portland_gbfs2.get` · `GET /gbfs/en/station_information.json` · passed 3/3 live tests, ~53 ms
+`travel.us_biketown_portland_gbfs2.get` · `GET /gbfs/en/station_information.json` · passed 3/3 live tests, ~47 ms
 
 Example:
 
@@ -38,5 +38,5 @@ Example:
 
 ## Site map
 
-Crawled 1 page(s) on https://biketownpdx.com.
+Crawled 3 page(s) on https://biketownpdx.com.
 

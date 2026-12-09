@@ -2,7 +2,7 @@
 
 Shop DABUGS Vietnamese Y2K women's fashion: search, sizes, quote and place COD/bank/VNPAY orders.
 
-Hosted MCP server `https://dabugs.com/mcp`, listed in the official MCP registry as `com.dabugs/shop`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://dabugs.com/mcp`, listed in the official MCP registry as `com.dabugs/shop`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

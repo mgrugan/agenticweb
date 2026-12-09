@@ -6,13 +6,13 @@ Open data published by datainsights.encinitasca.gov: search its datasets and rea
 - **Website:** https://datainsights.encinitasca.gov
 - **API:** https://datainsights.encinitasca.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Enterprise Service Requests
 
-`government.datainsights_encinit_top1.get` · `GET /resource/62v4-sf7z.json` · passed 3/3 live tests, ~811 ms
+`government.datainsights_encinit_top1.get` · `GET /resource/62v4-sf7z.json` · passed 3/3 live tests, ~470 ms
 
 Data for all service requests including request type, department, location, status, description and dates. For analysis of MyEncinitas Service Request types, processing times and locations.
 
@@ -27,7 +27,7 @@ Example:
 
 ### MyEncinitas App Use Metrics
 
-`government.datainsights_encinit_top2.get` · `GET /resource/tmka-rcvu.json` · passed 3/3 live tests, ~162 ms
+`government.datainsights_encinit_top2.get` · `GET /resource/tmka-rcvu.json` · passed 3/3 live tests, ~120 ms
 
 App Use Metrics from the MyEncinitas App
 
@@ -42,7 +42,7 @@ Example:
 
 ### Senate Bill 272
 
-`government.datainsights_encinit_top3.get` · `GET /resource/nymn-hey2.json` · passed 3/3 live tests, ~176 ms
+`government.datainsights_encinit_top3.get` · `GET /resource/nymn-hey2.json` · passed 3/3 live tests, ~136 ms
 
 As part of the California Public Records Act, Senate Bill 272 requires local agencies to create a catalog of enterprise systems utilized by the agency and disclose those systems for public consumption.
 
@@ -57,7 +57,7 @@ Example:
 
 ### PW Stormwater Management Division Metrics FY23-24
 
-`government.datainsights_encinit_top4.get` · `GET /resource/ap2k-z4sp.json` · passed 3/3 live tests, ~3356 ms
+`government.datainsights_encinit_top4.get` · `GET /resource/ap2k-z4sp.json` · passed 3/3 live tests, ~947 ms
 
 This dataset includes key performance metrics for the City of Encinitas Public Works Stormwater Management Division during Fiscal Year 2023-2024. It includes inspection counts, discharge investigations, outfall monitoring, and structural BMP facility performance as part of the City's Clean Water Program.
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on datainsights.encinitasca.gov
 
-`government.datainsights_encinit_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~116 ms
+`government.datainsights_encinit_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~49 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on datainsights.encinitasca.gov
 
-`government.datainsights_encinit_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~398 ms
+`government.datainsights_encinit_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~565 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

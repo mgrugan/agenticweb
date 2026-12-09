@@ -2,7 +2,7 @@
 
 Taiwan transit in English: HSR and TRA timetables, fares, delays, metro, bus arrivals, YouBike.
 
-Hosted MCP server `https://app-api.cubelv.com/mcp/taiwan-transit`, listed in the official MCP registry as `com.cubelv/taiwan-transit`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://app-api.cubelv.com/mcp/taiwan-transit`, listed in the official MCP registry as `com.cubelv/taiwan-transit`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

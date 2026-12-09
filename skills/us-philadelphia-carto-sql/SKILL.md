@@ -6,13 +6,13 @@ Run read-only SQL over the City of Philadelphia's open tables: property assessme
 - **Website:** https://opendataphilly.org/
 - **API:** https://phl.carto.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Run a SQL query over Philadelphia open data
 
-`government.us_philadelphia_cart_sql.search` · `GET /api/v2/sql` · passed 3/3 live tests, ~65 ms
+`government.us_philadelphia_cart_sql.search` · `GET /api/v2/sql` · passed 3/3 live tests, ~85 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

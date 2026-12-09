@@ -6,13 +6,13 @@ Versioned UK trade and business datasets, including the UK tariff and large comp
 - **Website:** https://data.api.trade.gov.uk/
 - **API:** https://data.api.trade.gov.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List published datasets
 
-`government.uk_dbt_data_api_datasets.list` · `GET /v1/datasets` · passed 3/3 live tests, ~533 ms
+`government.uk_dbt_data_api_datasets.list` · `GET /v1/datasets` · passed 3/3 live tests, ~735 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### List versions of a dataset
 
-`government.uk_dbt_data_api_datasets.get` · `GET /v1/datasets/{dataset_id}/versions` · passed 3/3 live tests, ~368 ms
+`government.uk_dbt_data_api_datasets.get` · `GET /v1/datasets/{dataset_id}/versions` · passed 3/3 live tests, ~364 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

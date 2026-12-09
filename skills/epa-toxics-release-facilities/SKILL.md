@@ -6,13 +6,13 @@ Find US industrial sites that must report toxic chemical releases to the Environ
 - **Website:** https://www.epa.gov/enviro/envirofacts-data-service-api
 - **API:** https://data.epa.gov
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Reporting facilities in a state (first 10)
 
-`business.epa_toxics_release_f_environment.get` · `GET /efservice/tri_facility/state_abbr/{state}/rows/0:9/JSON` · passed 3/3 live tests, ~569 ms
+`business.epa_toxics_release_f_environment.get` · `GET /efservice/tri_facility/state_abbr/{state}/rows/0:9/JSON` · passed 3/3 live tests, ~576 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Reporting facilities whose name contains a word (first 10)
 
-`business.epa_toxics_release_f_environment2.get` · `GET /efservice/tri_facility/facility_name/CONTAINING/{name}/rows/0:9/JSON` · passed 3/3 live tests, ~575 ms
+`business.epa_toxics_release_f_environment2.get` · `GET /efservice/tri_facility/facility_name/CONTAINING/{name}/rows/0:9/JSON` · passed 3/3 live tests, ~526 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

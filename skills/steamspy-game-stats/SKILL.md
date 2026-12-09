@@ -6,13 +6,13 @@ Estimated ownership, playtime, review scores and current player numbers for game
 - **Website:** https://steamspy.com/api.php
 - **API:** https://steamspy.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### The 100 most played games on Steam in the last two weeks
 
-`data.steamspy_game_stats_charts.get` · `GET /api.php` · passed 3/3 live tests, ~32 ms
+`data.steamspy_game_stats_charts.get` · `GET /api.php` · passed 3/3 live tests, ~20 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Owners, playtime, reviews and price for one game
 
-`data.steamspy_game_stats_games.get` · `GET /api.php` · passed 3/3 live tests, ~28 ms
+`data.steamspy_game_stats_games.get` · `GET /api.php` · passed 3/3 live tests, ~68 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Games carrying a tag such as Strategy or Puzzle, with their statistics
 
-`data.steamspy_game_stats_games2.get` · `GET /api.php` · passed 3/3 live tests, ~75 ms
+`data.steamspy_game_stats_games2.get` · `GET /api.php` · passed 3/3 live tests, ~63 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

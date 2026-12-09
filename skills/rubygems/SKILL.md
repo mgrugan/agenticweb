@@ -6,13 +6,13 @@ Research Ruby packages (gems): search by keyword and see total downloads, latest
 - **Website:** https://guides.rubygems.org/rubygems-org-api/
 - **API:** https://rubygems.org
 - **robots.txt:** 5 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Downloads, latest version, authors and links for a gem
 
-`developer.rubygems_packages.get` · `GET /api/v1/gems/{name}.json` · passed 3/3 live tests, ~86 ms
+`developer.rubygems_packages.get` · `GET /api/v1/gems/{name}.json` · passed 3/3 live tests, ~92 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Search gems by keyword with download counts
 
-`developer.rubygems_packages.search` · `GET /api/v1/search.json` · passed 3/3 live tests, ~151 ms
+`developer.rubygems_packages.search` · `GET /api/v1/search.json` · passed 3/3 live tests, ~69 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Latest version number of a gem
 
-`developer.rubygems_packages2.get` · `GET /api/v1/versions/{name}/latest.json` · passed 3/3 live tests, ~169 ms
+`developer.rubygems_packages2.get` · `GET /api/v1/versions/{name}/latest.json` · passed 3/3 live tests, ~69 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

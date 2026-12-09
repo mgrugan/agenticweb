@@ -6,13 +6,13 @@ Market data from the US-listed Bullish crypto exchange: last price, best bid and
 - **Website:** https://api.exchange.bullish.com/docs/api/rest/
 - **API:** https://api.exchange.bullish.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current tick for a market
 
-`finance.bullish_exchange_mar_crypto.get` · `GET /trading-api/v1/markets/{symbol}/tick` · passed 3/3 live tests, ~54 ms
+`finance.bullish_exchange_mar_crypto.get` · `GET /trading-api/v1/markets/{symbol}/tick` · passed 3/3 live tests, ~138 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

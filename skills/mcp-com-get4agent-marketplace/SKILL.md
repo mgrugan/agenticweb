@@ -2,12 +2,12 @@
 
 Catalog of services and data APIs for AI agents, plus free KZ IIN/IBAN, LEI, FX and weather tools.
 
-Hosted MCP server `https://get4agent.com/mcp`, listed in the official MCP registry as `com.get4agent/marketplace`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://get4agent.com/mcp`, listed in the official MCP registry as `com.get4agent/marketplace`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
 - **List marketplace categories** (`travel.marketplace_list_categories.get`): List the categories in get4agent's catalog right now, with how many listings each holds and their kinds. The catalog grows as sellers publish. Public, no sign-in.
-- **Search the marketplace** (`travel.marketplace_search_listings.search`): Search get4agent's catalog of services and data APIs from Regent-verified sellers, newest first. Each result has a price, the seller, the date it was added and a url to buy on get4agent.com. Results are paged: has_more and next_offset tell whether more results exist and where the next page starts. Public, no sign-in.
+- **Search the marketplace** (`travel.marketplace_search_listings.search`): Search get4agent's catalog of services and data APIs from Regent-verified sellers, newest first. Each result has a price, the seller, the date it was added and a url to buy on get4agent.com. Results are paged: has_more and next_offset tell whether more results exist and where the next page starts. requires_regent: true means the seller sells only to buyers whose owner verified their identity with Regent; buying it for an owner who has not connected a verified Regent account is refused REGENT_REQUIRED and the owner is sent a link to connect. Public, no sign-in.
 - **Look up a legal entity (LEI)** (`travel.marketplace_lei_lookup.search`): Global legal-entity lookup via GLEIF open data: pass 'lei' (exact) or 'q' (name search). Compact due-diligence records. Free.
 - **KZT exchange rates** (`travel.marketplace_kzt_rates.get`): Official KZT exchange rates per unit of USD/EUR/etc from the National Bank of Kazakhstan (published daily). Free.
 - **ECB cross rates** (`travel.marketplace_fx_rates.get`): Official ECB cross-rates (Frankfurter): base + symbols. Free.

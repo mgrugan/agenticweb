@@ -6,13 +6,13 @@ Turn a Canadian postal code or a map point into its city, province, coordinates 
 - **Website:** https://represent.opennorth.ca/api/
 - **API:** https://represent.opennorth.ca
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a Canadian postal code
 
-`places.represent_canada_pos_postcode.get` · `GET /postcodes/{postcode}/` · passed 3/3 live tests, ~194 ms
+`places.represent_canada_pos_postcode.get` · `GET /postcodes/{postcode}/` · passed 3/3 live tests, ~127 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Find the boundaries that contain a point
 
-`places.represent_canada_pos_boundaries.list` · `GET /boundaries/` · passed 3/3 live tests, ~128 ms
+`places.represent_canada_pos_boundaries.list` · `GET /boundaries/` · passed 3/3 live tests, ~134 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

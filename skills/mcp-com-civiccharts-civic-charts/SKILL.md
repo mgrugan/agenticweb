@@ -2,7 +2,7 @@
 
 Latest official U.S. data for any state or county, with the source and a chart link.
 
-Hosted MCP server `https://mcp.civiccharts.com`, listed in the official MCP registry as `com.civiccharts/civic-charts`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.civiccharts.com`, listed in the official MCP registry as `com.civiccharts/civic-charts`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

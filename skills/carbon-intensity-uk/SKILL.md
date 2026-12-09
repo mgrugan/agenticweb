@@ -6,13 +6,13 @@ How clean Great Britain's electricity is now and over the next day, by postcode,
 - **Website:** https://carbonintensity.org.uk
 - **API:** https://api.carbonintensity.org.uk
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Carbon intensity of GB electricity right now
 
-`data.carbon_intensity_intensity.get` · `GET /intensity` · passed 3/3 live tests, ~492 ms
+`data.carbon_intensity_intensity.get` · `GET /intensity` · passed 3/3 live tests, ~512 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Grid carbon intensity forecast for a postcode, half-hour by half-hour, for tw…
 
-`data.carbon_intensity_forecast.get` · `GET /regional/intensity/{from}/fw48h/postcode/{postcode}` · passed 3/3 live tests, ~2757 ms
+`data.carbon_intensity_forecast.get` · `GET /regional/intensity/{from}/fw48h/postcode/{postcode}` · passed 3/3 live tests, ~2645 ms
 
 Grid carbon intensity forecast for a postcode, half-hour by half-hour, for two days
 

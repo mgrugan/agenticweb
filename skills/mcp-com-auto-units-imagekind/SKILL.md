@@ -2,7 +2,7 @@
 
 Find artist-credited art prints and canvas, made to order by Image Kind’s studio.
 
-Hosted MCP server `https://imagekind.auto-units.com/mcp`, listed in the official MCP registry as `com.auto-units/imagekind`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://imagekind.auto-units.com/mcp`, listed in the official MCP registry as `com.auto-units/imagekind`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

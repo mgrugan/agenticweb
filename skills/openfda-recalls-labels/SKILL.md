@@ -6,13 +6,13 @@ US Food and Drug Administration data: drug and food recalls, and official drug l
 - **Website:** https://open.fda.gov/apis/
 - **API:** https://api.fda.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Has this medicine been recalled?
 
-`health.openfda_recalls_labe_recalls.search` · `GET /drug/enforcement.json` · passed 3/3 live tests, ~220 ms
+`health.openfda_recalls_labe_recalls.search` · `GET /drug/enforcement.json` · passed 3/3 live tests, ~238 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Example:
 
 ### Food product recalls in the US
 
-`health.openfda_recalls_labe_recalls2.search` · `GET /food/enforcement.json` · passed 3/3 live tests, ~197 ms
+`health.openfda_recalls_labe_recalls2.search` · `GET /food/enforcement.json` · passed 3/3 live tests, ~262 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Example:
 
 ### Official label for a medicine (uses, warnings, dosage)
 
-`health.openfda_recalls_labe_labels.search` · `GET /drug/label.json` · passed 3/3 live tests, ~289 ms
+`health.openfda_recalls_labe_labels.search` · `GET /drug/label.json` · passed 3/3 live tests, ~223 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

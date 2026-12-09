@@ -1,8 +1,8 @@
 # AREMES and RSMAD
 
-Walk Ryan Seslow's AREMES HQ and RSMAD museum, and license virtual spaces, art and 3D models.
+License 3D models, furniture, art and virtual spaces by Ryan Seslow. Agents can order and pay.
 
-Hosted MCP server `https://aremes-mcp.ryan-854.workers.dev/mcp`, listed in the official MCP registry as `com.aremes-enterprises/aremes`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://aremes-mcp.ryan-854.workers.dev/mcp`, listed in the official MCP registry as `com.aremes-enterprises/aremes`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

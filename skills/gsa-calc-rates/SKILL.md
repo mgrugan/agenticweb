@@ -6,13 +6,13 @@ Hourly ceiling rates that US government contractors charge by job title (e.g. ac
 - **Website:** https://open.gsa.gov/api/dx-calc-api/
 - **API:** https://api.gsa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search government contract labor rates by job title
 
-`business.gsa_calc_rates_rates.search` · `GET /acquisition/calc/v3/api/ceilingrates/` · passed 3/3 live tests, ~521 ms
+`business.gsa_calc_rates_rates.search` · `GET /acquisition/calc/v3/api/ceilingrates/` · passed 3/3 live tests, ~360 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

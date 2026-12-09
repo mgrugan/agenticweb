@@ -2,7 +2,7 @@
 
 Read-only stats for public Telegram groups tracked by Limzo, the anti-spam bot. No API key.
 
-Hosted MCP server `https://limzo.com/api/public/mcp`, listed in the official MCP registry as `com.limzo/telegram-group-stats`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://limzo.com/api/public/mcp`, listed in the official MCP registry as `com.limzo/telegram-group-stats`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

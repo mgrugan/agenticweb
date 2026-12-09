@@ -6,13 +6,13 @@ Search the full text of open-access PLOS journal articles, all free to read and 
 - **Website:** https://api.plos.org/solr/faq/
 - **API:** https://api.plos.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search PLOS articles
 
-`science.plos_open_access_art_papers.search` · `GET /search` · passed 3/3 live tests, ~92 ms
+`science.plos_open_access_art_papers.search` · `GET /search` · passed 3/3 live tests, ~233 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

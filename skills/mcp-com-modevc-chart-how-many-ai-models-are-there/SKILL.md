@@ -2,7 +2,7 @@
 
 Arena rates 399 text models from 52 labs, up from 10 models in May 2023. Yet only 5 labs hold.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-how-many-ai-models-are-there`, listed in the official MCP registry as `com.modevc/chart-how-many-ai-models-are-there`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-how-many-ai-models-are-there`, listed in the official MCP registry as `com.modevc/chart-how-many-ai-models-are-there`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

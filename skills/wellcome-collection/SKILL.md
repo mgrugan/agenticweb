@@ -6,13 +6,13 @@ Search a museum and library collection on health and human experience: books, ma
 - **Website:** https://developers.wellcomecollection.org/docs/catalogue
 - **API:** https://api.wellcomecollection.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search books, manuscripts and artworks
 
-`media.wellcome_collection_museum.search` · `GET /catalogue/v2/works` · passed 3/3 live tests, ~133 ms
+`media.wellcome_collection_museum.search` · `GET /catalogue/v2/works` · passed 3/3 live tests, ~155 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Search historical images
 
-`media.wellcome_collection_museum2.search` · `GET /catalogue/v2/images` · passed 3/3 live tests, ~54 ms
+`media.wellcome_collection_museum2.search` · `GET /catalogue/v2/images` · passed 3/3 live tests, ~138 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Website designs as DESIGN.md: real Siteprint exports of Linear, Stripe, Ramp and Cal.com.
 
-Hosted MCP server `https://siteprint.app/api/mcp`, listed in the official MCP registry as `app.siteprint/examples`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://siteprint.app/api/mcp`, listed in the official MCP registry as `app.siteprint/examples`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

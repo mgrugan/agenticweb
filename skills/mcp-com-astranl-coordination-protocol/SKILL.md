@@ -2,7 +2,7 @@
 
 Find real offers, verify references, record agreements between parties. No key. Never holds funds.
 
-Hosted MCP server `https://astranl.com/mcp/streamable?profile=protocol`, listed in the official MCP registry as `com.astranl/coordination-protocol`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://astranl.com/mcp/streamable?profile=protocol`, listed in the official MCP registry as `com.astranl/coordination-protocol`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

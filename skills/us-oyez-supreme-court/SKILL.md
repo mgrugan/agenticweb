@@ -6,13 +6,13 @@ List Supreme Court cases by term and read a case's facts, question, decision and
 - **Website:** https://www.oyez.org/
 - **API:** https://api.oyez.org
 - **robots.txt:** 36 rules apply, crawl delay 10s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Cases in a term
 
-`government.us_oyez_supreme_cour_courts.list` · `GET /cases` · passed 3/3 live tests, ~188 ms
+`government.us_oyez_supreme_cour_courts.list` · `GET /cases` · passed 3/3 live tests, ~143 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### One case
 
-`government.us_oyez_supreme_cour_courts.search` · `GET /cases/{term}/{docket}` · passed 3/3 live tests, ~268 ms
+`government.us_oyez_supreme_cour_courts.search` · `GET /cases/{term}/{docket}` · passed 3/3 live tests, ~513 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

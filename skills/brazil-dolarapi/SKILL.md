@@ -6,13 +6,13 @@ Current exchange rates in Brazil: the US dollar and other major currencies, with
 - **Website:** https://br.dolarapi.com/docs/
 - **API:** https://br.dolarapi.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest exchange rates in Brazil
 
-`finance.brazil_dolarapi_fx.list` · `GET /v1/cotacoes` · passed 3/3 live tests, ~53 ms
+`finance.brazil_dolarapi_fx.list` · `GET /v1/cotacoes` · passed 3/3 live tests, ~57 ms
 
 Example:
 

@@ -2,7 +2,7 @@
 
 Demo personal-finance MCP App: spending, subscriptions, and net worth as interactive UI.
 
-Hosted MCP server `https://mcp.metabind.ai/IgJH0BzIn4LlfnCbcDc7/projects/GLbHk5i3GLlIYcF63XFl`, listed in the official MCP registry as `ai.metabind/banking-assistant`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.metabind.ai/IgJH0BzIn4LlfnCbcDc7/projects/GLbHk5i3GLlIYcF63XFl`, listed in the official MCP registry as `ai.metabind/banking-assistant`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

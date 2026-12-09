@@ -6,13 +6,13 @@ Standard, reduced and super-reduced VAT rates for every EU member state in one f
 - **Website:** https://euvatrates.com/
 - **API:** https://euvatrates.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### VAT rates for all EU countries
 
-`finance.eu_vat_rates_communi_vat.get` · `GET /rates.json` · passed 3/3 live tests, ~74 ms
+`finance.eu_vat_rates_communi_vat.get` · `GET /rates.json` · passed 3/3 live tests, ~34 ms
 
 Example:
 

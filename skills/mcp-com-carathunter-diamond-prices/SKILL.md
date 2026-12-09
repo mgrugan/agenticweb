@@ -2,7 +2,7 @@
 
 Latest prices for one certified diamond across 100+ retailers: search, cert lookup, market prices.
 
-Hosted MCP server `https://carathunter.com/mcp`, listed in the official MCP registry as `com.carathunter/diamond-prices`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://carathunter.com/mcp`, listed in the official MCP registry as `com.carathunter/diamond-prices`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

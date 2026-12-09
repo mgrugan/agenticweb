@@ -6,13 +6,13 @@ Search the standard thesaurus for economics for subject terms in English or Germ
 - **Website:** https://zbw.eu/stw/
 - **API:** https://zbw.eu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search economics terms
 
-`text.ref_zbw_stw_thesauru_thesaurus.search` · `GET /beta/skosmos/rest/v1/stw/search` · passed 3/3 live tests, ~190 ms
+`text.ref_zbw_stw_thesauru_thesaurus.search` · `GET /beta/skosmos/rest/v1/stw/search` · passed 3/3 live tests, ~168 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

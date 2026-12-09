@@ -6,13 +6,13 @@ Find artworks in the Dutch national museum by title or artist and get links to e
 - **Website:** https://data.rijksmuseum.nl/docs/search
 - **API:** https://data.rijksmuseum.nl
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find artworks by artist name
 
-`media.rijksmuseum_collecti_museum.get` · `GET /search/collection` · passed 3/3 live tests, ~363 ms
+`media.rijksmuseum_collecti_museum.get` · `GET /search/collection` · passed 3/3 live tests, ~282 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Find artworks by title
 
-`media.rijksmuseum_collecti_museum2.get` · `GET /search/collection` · passed 3/3 live tests, ~407 ms
+`media.rijksmuseum_collecti_museum2.get` · `GET /search/collection` · passed 3/3 live tests, ~189 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

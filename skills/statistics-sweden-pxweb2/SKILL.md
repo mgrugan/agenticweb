@@ -6,13 +6,13 @@ Search Sweden's official statistics tables, read what each table contains, and p
 - **Website:** https://www.scb.se/en/services/open-data-api/pxwebapi/
 - **API:** https://statistikdatabasen.scb.se
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get the variables and values of a table
 
-`government.statistics_sweden_px_statistics.get` · `GET /api/v2/tables/{id}/metadata` · passed 3/3 live tests, ~486 ms
+`government.statistics_sweden_px_statistics.get` · `GET /api/v2/tables/{id}/metadata` · passed 3/3 live tests, ~599 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Get the default data selection of a table
 
-`government.statistics_sweden_px_statistics2.get` · `GET /api/v2/tables/{id}/data` · passed 3/3 live tests, ~1422 ms
+`government.statistics_sweden_px_statistics2.get` · `GET /api/v2/tables/{id}/data` · passed 3/3 live tests, ~999 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Example:
 
 ### Search statistics tables by keyword
 
-`government.statistics_sweden_px_statistics.search` · `GET /api/v2/tables` · passed 3/3 live tests, ~693 ms
+`government.statistics_sweden_px_statistics.search` · `GET /api/v2/tables` · passed 3/3 live tests, ~973 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

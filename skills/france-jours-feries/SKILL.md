@@ -6,13 +6,13 @@ Official French government calendar of public holidays for mainland France and o
 - **Website:** https://calendrier.api.gouv.fr/jours-feries/
 - **API:** https://calendrier.api.gouv.fr
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### French public holidays in a given year
 
-`data.france_jours_feries_holidays.get` · `GET /jours-feries/{zone}/{year}.json` · passed 3/3 live tests, ~14 ms
+`data.france_jours_feries_holidays.get` · `GET /jours-feries/{zone}/{year}.json` · passed 3/3 live tests, ~33 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

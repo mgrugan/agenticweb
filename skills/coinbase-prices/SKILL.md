@@ -6,13 +6,13 @@ Current and past cryptocurrency prices from Coinbase in any major currency, plus
 - **Website:** https://docs.cdp.coinbase.com/coinbase-app/track-apis/prices
 - **API:** https://api.coinbase.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Exchange rates of one currency against all crypto and fiat currencies
 
-`finance.coinbase_prices_fx.list` · `GET /v2/exchange-rates` · passed 3/3 live tests, ~63 ms
+`finance.coinbase_prices_fx.list` · `GET /v2/exchange-rates` · passed 3/3 live tests, ~27 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### List of fiat currencies Coinbase supports
 
-`finance.coinbase_prices_fx2.list` · `GET /v2/currencies` · passed 3/3 live tests, ~59 ms
+`finance.coinbase_prices_fx2.list` · `GET /v2/currencies` · passed 3/3 live tests, ~82 ms
 
 Example:
 
@@ -42,7 +42,7 @@ Example:
 
 ### Current price of a cryptocurrency, or its price on a past day
 
-`finance.coinbase_prices_prices.get` · `GET /v2/prices/{pair}/spot` · passed 3/3 live tests, ~23 ms
+`finance.coinbase_prices_prices.get` · `GET /v2/prices/{pair}/spot` · passed 3/3 live tests, ~18 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Example:
 
 ### Current price to buy a cryptocurrency on Coinbase
 
-`finance.coinbase_prices_prices2.get` · `GET /v2/prices/{pair}/buy` · passed 3/3 live tests, ~74 ms
+`finance.coinbase_prices_prices2.get` · `GET /v2/prices/{pair}/buy` · passed 3/3 live tests, ~31 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Example:
 
 ### Price of a cryptocurrency on a past day
 
-`finance.coinbase_prices_prices3.get` · `GET /v2/prices/{pair}/spot` · passed 3/3 live tests, ~115 ms
+`finance.coinbase_prices_prices3.get` · `GET /v2/prices/{pair}/spot` · passed 3/3 live tests, ~52 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

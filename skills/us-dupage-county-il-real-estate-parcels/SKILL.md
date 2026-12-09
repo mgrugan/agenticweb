@@ -6,13 +6,13 @@ DuPage County parcels with tax billing data: billing name and address, tax code,
 - **Website:** https://gisdata-dupage.opendata.arcgis.com/
 - **API:** https://gis.dupageco.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find DuPage County parcels with tax bill data
 
-`government.us_dupage_county_il_property_tax.get` · `GET /arcgis/rest/services/DuPage_County_IL/ParcelsWithRealEstateCC/MapServer/0/query` · passed 3/3 live tests, ~197 ms
+`government.us_dupage_county_il_property_tax.get` · `GET /arcgis/rest/services/DuPage_County_IL/ParcelsWithRealEstateCC/MapServer/0/query` · passed 3/3 live tests, ~270 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

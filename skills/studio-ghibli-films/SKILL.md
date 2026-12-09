@@ -6,13 +6,13 @@ Every Studio Ghibli film with director, producer, release year, running time, Ro
 - **Website:** https://ghibliapi.vercel.app
 - **API:** https://ghibliapi.vercel.app
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List all Studio Ghibli films
 
-`entertainment.studio_ghibli_films_films.list` · `GET /films` · passed 3/3 live tests, ~91 ms
+`entertainment.studio_ghibli_films_films.list` · `GET /films` · passed 3/3 live tests, ~76 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Details of one film
 
-`entertainment.studio_ghibli_films_films.get` · `GET /films/{id}` · passed 3/3 live tests, ~107 ms
+`entertainment.studio_ghibli_films_films.get` · `GET /films/{id}` · passed 3/3 live tests, ~81 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

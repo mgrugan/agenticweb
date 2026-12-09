@@ -6,13 +6,13 @@ Maryland State Department of Assessments and Taxation property sales and assessm
 - **Website:** https://data.imap.maryland.gov/
 - **API:** https://mdgeodata.md.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Maryland property sale and assessment by account
 
-`government.us_maryland_property_property_sales.get` · `GET /imap/rest/services/PlanningCadastre/MD_PropertySales/MapServer/0/query` · passed 3/3 live tests, ~234 ms
+`government.us_maryland_property_property_sales.get` · `GET /imap/rest/services/PlanningCadastre/MD_PropertySales/MapServer/0/query` · passed 3/3 live tests, ~535 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Maryland enterprise zones
 
-`government.us_maryland_property_tax_incentives.get` · `GET /imap/rest/services/BusinessEconomy/MD_IncentiveZones/FeatureServer/4/query` · passed 3/3 live tests, ~240 ms
+`government.us_maryland_property_tax_incentives.get` · `GET /imap/rest/services/BusinessEconomy/MD_IncentiveZones/FeatureServer/4/query` · passed 3/3 live tests, ~326 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

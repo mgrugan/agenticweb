@@ -2,7 +2,7 @@
 
 Qwen3.8-Max rates within 30 Arena points of Claude Opus 5.5 for 3.3× less per output token..
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-ai-inference-cost-comparison`, listed in the official MCP registry as `com.modevc/chart-ai-inference-cost-comparison`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-ai-inference-cost-comparison`, listed in the official MCP registry as `com.modevc/chart-ai-inference-cost-comparison`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

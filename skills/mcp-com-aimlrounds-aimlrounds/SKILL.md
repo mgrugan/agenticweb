@@ -2,7 +2,7 @@
 
 Free AI/ML interview prep: lessons, system design, quizzes, mock interviews and AI/ML jobs in India.
 
-Hosted MCP server `https://mcp.aimlrounds.com/mcp`, listed in the official MCP registry as `com.aimlrounds/aimlrounds`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.aimlrounds.com/mcp`, listed in the official MCP registry as `com.aimlrounds/aimlrounds`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

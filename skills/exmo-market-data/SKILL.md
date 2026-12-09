@@ -6,13 +6,13 @@ EXMO crypto exchange: prices and 24-hour statistics for every pair, plus the lis
 - **Website:** https://documenter.getpostman.com/view/10287440/SzYXWKPi
 - **API:** https://api.exmo.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Price, 24-hour high, low and volume for every pair
 
-`finance.exmo_market_data_prices.get` · `GET /v1.1/ticker` · passed 3/3 live tests, ~216 ms
+`finance.exmo_market_data_prices.get` · `GET /v1.1/ticker` · passed 3/3 live tests, ~322 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Trading rules and fees for every pair
 
-`finance.exmo_market_data_reference.list` · `GET /v1.1/pair_settings` · passed 3/3 live tests, ~133 ms
+`finance.exmo_market_data_reference.list` · `GET /v1.1/pair_settings` · passed 3/3 live tests, ~233 ms
 
 Example:
 

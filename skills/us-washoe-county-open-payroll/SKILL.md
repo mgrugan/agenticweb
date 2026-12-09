@@ -6,13 +6,13 @@ Washoe County, Nevada payroll by department and position: salaries, benefits and
 - **Website:** https://washoe.data.socrata.com/
 - **API:** https://washoe.data.socrata.com
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Payroll rows for a department
 
-`government.us_washoe_county_ope_payroll.get` · `GET /resource/jymj-4btn.json` · passed 3/3 live tests, ~206 ms
+`government.us_washoe_county_ope_payroll.get` · `GET /resource/jymj-4btn.json` · passed 3/3 live tests, ~271 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

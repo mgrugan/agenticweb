@@ -6,13 +6,13 @@ List Vietnam's provinces and get the districts inside one, with official codes.
 - **Website:** https://provinces.open-api.vn/
 - **API:** https://provinces.open-api.vn
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### All provinces
 
-`places.vn_provinces_open_ap_vietnam.get` · `GET /api/v1/p/` · passed 3/3 live tests, ~382 ms
+`places.vn_provinces_open_ap_vietnam.get` · `GET /api/v1/p/` · passed 3/3 live tests, ~268 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### One province with its districts
 
-`places.vn_provinces_open_ap_vietnam2.get` · `GET /api/v1/p/{code}` · passed 3/3 live tests, ~271 ms
+`places.vn_provinces_open_ap_vietnam2.get` · `GET /api/v1/p/{code}` · passed 3/3 live tests, ~246 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

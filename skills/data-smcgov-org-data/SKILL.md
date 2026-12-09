@@ -6,13 +6,13 @@ Open data published by data.smcgov.org: search its datasets and read their rows.
 - **Website:** https://data.smcgov.org
 - **API:** https://data.smcgov.org
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Parcels
 
-`government.data_smcgov_data_top2.get` · `GET /resource/nr6j-72z7.json` · passed 3/3 live tests, ~574 ms
+`government.data_smcgov_data_top2.get` · `GET /resource/nr6j-72z7.json` · passed 3/3 live tests, ~387 ms
 
 Active Parcels for the County of San Mateo
 
@@ -27,7 +27,7 @@ Example:
 
 ### Rotating Image Banner
 
-`government.data_smcgov_data_top3.get` · `GET /resource/4ic8-hznc.json` · passed 3/3 live tests, ~776 ms
+`government.data_smcgov_data_top3.get` · `GET /resource/4ic8-hznc.json` · passed 3/3 live tests, ~439 ms
 
 Example:
 
@@ -40,7 +40,7 @@ Example:
 
 ### Search the datasets published on data.smcgov.org
 
-`government.data_smcgov_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~79 ms
+`government.data_smcgov_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~910 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Current exchange rates in Venezuela: the US dollar at the official and parallel 
 - **Website:** https://ve.dolarapi.com/docs/
 - **API:** https://ve.dolarapi.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest exchange rates in Venezuela
 
-`finance.venezuela_dolarapi_fx.list` · `GET /v1/dolares` · passed 3/3 live tests, ~61 ms
+`finance.venezuela_dolarapi_fx.list` · `GET /v1/dolares` · passed 3/3 live tests, ~55 ms
 
 Example:
 

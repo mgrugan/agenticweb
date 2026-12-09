@@ -2,7 +2,7 @@
 
 Retailer offers that work for AI shopping agents, read daily from each store's own site, with proof.
 
-Hosted MCP server `https://mcp.athenrai.com/mcp`, listed in the official MCP registry as `com.athenrai/offers`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.athenrai.com/mcp`, listed in the official MCP registry as `com.athenrai/offers`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

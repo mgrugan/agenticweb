@@ -6,13 +6,13 @@ A fresh, signed 512-bit random value published every minute by the US National I
 - **Website:** https://csrc.nist.gov/projects/interoperable-randomness-beacons/beacon-20
 - **API:** https://beacon.nist.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get the latest random value
 
-`science.us_nist_randomness_b_random.get` · `GET /beacon/2.0/pulse/last` · passed 3/3 live tests, ~67 ms
+`science.us_nist_randomness_b_random.get` · `GET /beacon/2.0/pulse/last` · passed 3/3 live tests, ~93 ms
 
 Example:
 

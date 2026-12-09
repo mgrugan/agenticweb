@@ -2,7 +2,7 @@
 
 Facts about Com.Bot, the WhatsApp Business API platform: plans, channels and site search.
 
-Hosted MCP server `https://com.bot/mcp`, listed in the official MCP registry as `bot.com/combot`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://com.bot/mcp`, listed in the official MCP registry as `bot.com/combot`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

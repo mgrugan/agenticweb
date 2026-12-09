@@ -2,7 +2,7 @@
 
 Swedish normhyra calculation engine: convert rents, process rent rolls, generate PDF reports.
 
-Hosted MCP server `https://mcp.normhyra.ai/`, listed in the official MCP registry as `ai.normhyra/normhyra`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.normhyra.ai/`, listed in the official MCP registry as `ai.normhyra/normhyra`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

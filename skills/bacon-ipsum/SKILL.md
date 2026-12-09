@@ -6,13 +6,13 @@ Generate meaty placeholder text (a fun alternative to lorem ipsum) for design mo
 - **Website:** https://baconipsum.com/json-api/
 - **API:** https://baconipsum.com
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Generate placeholder paragraphs
 
-`text.bacon_ipsum_lorem.get` · `GET /api/` · passed 3/3 live tests, ~149 ms
+`text.bacon_ipsum_lorem.get` · `GET /api/` · passed 3/3 live tests, ~114 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -5,6 +5,87 @@
   "url": "https://api.nobi.ai/v1/shop/mcp?source=mcp_registry",
   "tools": [
     {
+      "name": "search_products",
+      "title": "Search products across independent stores",
+      "description": "Searches US online stores' product catalogs for shopping requests such as product types, brands, budgets and gift ideas. It covers US stores for US shoppers only. Supply requestedBrandNames as an array of the complete brand names the shopper explicitly named, or an empty array when none is named. Each result describes a selected variant, with its Nobi variant ID (id and variantId), parent productId, merchantId, source IDs, name, store, catalog price and currency, stock status, image and link. People buy from the store. When linkLabel is set, such as \"We may earn a commission\", show it beside t",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the user is looking for, in plain words, with the details that matter to them, such as \"waterproof hiking boots\" or \"linen dress for a summer wedding under $150\".",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many products to return, from 1 to 20. The default is 10.",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          },
+          "requestedBrandNames": {
+            "type": "array",
+            "description": "When the shopper explicitly names brands or stores, list their complete names exactly as written, such as Regal Rose or Mirror Palais. Do not include colors, materials, styles, product types, or guessed brands. Use an empty list when none is named. This helps find the requested products even when a named brand is absent from this catalog.",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "description": "When the shopper explicitly names brands or stores, list their complete names exactly as written, such as Regal Rose or Mirror Palais. Do not include colors, materials, styles, product types, or guessed brands. Use an empty list when none is named. This helps find the requested products even when a named brand is absent from this catalog.",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "visitorId": {
+            "type": "string",
+            "description": "For follow-up calls in this conversation, send the visitorId returned by a previous result unchanged. Omit it on the first call; do not invent one.",
+            "minLength": 1,
+            "maxLength": 36,
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.shop_nobi_search_products.search"
+    },
+    {
+      "name": "find_shop_nobi_page",
+      "title": "Find a Shop Nobi page",
+      "description": "Finds a Shop Nobi web page about a product topic, such as \"leather boots\" or \"linen dresses\", to link to. It does not search products, so it is not the tool for a shopper's request to find or compare products. Each page lists matching products from many stores with a short buying guide. Returns the page's title, description and link only when its topic has the same words, allowing changes in word order, accents and singular or plural forms. Says when no matching page exists. It never substitutes a broader page. exactMatch is true for every returned page. For follow-up calls in this conversatio",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "The product topic, in a few plain words, such as \"leather boots\".",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "visitorId": {
+            "type": "string",
+            "description": "For follow-up calls in this conversation, send the visitorId returned by a previous result unchanged. Omit it on the first call; do not invent one.",
+            "minLength": 1,
+            "maxLength": 36,
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "coffee"
+      },
+      "key": "shopping.shop_nobi_find_shop_nobi_page.search"
+    },
+    {
       "name": "about_mcp",
       "title": "About this MCP server",
       "description": "Says who provides this MCP server and gives their website. Call it when someone asks who built or runs this server. It takes no arguments and returns nothing about any catalog. For follow-up calls in this conversation, send the visitorId returned by a previous result unchanged. Omit it on the first call; do not invent one.",

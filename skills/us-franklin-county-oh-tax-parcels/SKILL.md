@@ -6,13 +6,13 @@ Franklin County (Columbus) auditor parcel records: owner, site address, tax dist
 - **Website:** https://www.franklincountyauditor.com/
 - **API:** https://gis.franklincountyohio.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Franklin County tax parcels
 
-`government.us_franklin_county_o_property_tax.get` · `GET /hosting/rest/services/ParcelFeatures/Parcel_Features/MapServer/0/query` · passed 3/3 live tests, ~84 ms
+`government.us_franklin_county_o_property_tax.get` · `GET /hosting/rest/services/ParcelFeatures/Parcel_Features/MapServer/0/query` · passed 3/3 live tests, ~87 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

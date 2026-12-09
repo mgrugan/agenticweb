@@ -6,13 +6,13 @@ School holiday and public holiday dates for every German federal state.
 - **Website:** https://www.mehr-schulferien.de/developers
 - **API:** https://www.mehr-schulferien.de
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### School and public holidays for a federal state between two dates
 
-`data.de_mehr_schulferien_school_holidays.get` · `GET /api/v2.1/federal-states/{state}/periods` · passed 3/3 live tests, ~172 ms
+`data.de_mehr_schulferien_school_holidays.get` · `GET /api/v2.1/federal-states/{state}/periods` · passed 3/3 live tests, ~299 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Entogo (Canada) transformers, switchgear, BESS, EV charging: catalogue, lead times, EV sizing, RFQ
 
-Hosted MCP server `https://entogo.ca/mcp`, listed in the official MCP registry as `ca.entogo/knowledge`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://entogo.ca/mcp`, listed in the official MCP registry as `ca.entogo/knowledge`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

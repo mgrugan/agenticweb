@@ -6,13 +6,13 @@ Which stocks and cryptocurrencies retail investors are talking about most on Red
 - **Website:** https://apewisdom.io/api/
 - **API:** https://apewisdom.io
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Most-mentioned tickers with mentions, upvotes and rank
 
-`finance.apewisdom_retail_sen_sentiment.get` · `GET /api/v1.0/filter/{filter}/page/{page}` · passed 3/3 live tests, ~180 ms
+`finance.apewisdom_retail_sen_sentiment.get` · `GET /api/v1.0/filter/{filter}/page/{page}` · passed 3/3 live tests, ~164 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Free recipe database: find meals by name, main ingredient or cuisine, with ingre
 - **Website:** https://www.themealdb.com/api.php
 - **API:** https://www.themealdb.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find a recipe by meal name
 
-`food.themealdb_recipes_recipes.search` · `GET /api/json/v1/1/search.php` · passed 3/3 live tests, ~166 ms
+`food.themealdb_recipes_recipes.search` · `GET /api/json/v1/1/search.php` · passed 3/3 live tests, ~109 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### List meals that use a main ingredient
 
-`food.themealdb_recipes_recipes.get` · `GET /api/json/v1/1/filter.php` · passed 3/3 live tests, ~135 ms
+`food.themealdb_recipes_recipes.get` · `GET /api/json/v1/1/filter.php` · passed 3/3 live tests, ~138 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Full recipe for a meal ID
 
-`food.themealdb_recipes_recipes2.get` · `GET /api/json/v1/1/lookup.php` · passed 3/3 live tests, ~125 ms
+`food.themealdb_recipes_recipes2.get` · `GET /api/json/v1/1/lookup.php` · passed 3/3 live tests, ~104 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

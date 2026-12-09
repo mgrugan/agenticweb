@@ -2,7 +2,7 @@
 
 中文站能否被豆包/DeepSeek/文心/Kimi 抓取、读懂、引用：可引用性审计、信源池占位探测、五大指标测量、修复计划、观测时序追踪
 
-Hosted MCP server `https://savantcat.cn/mcp-geo`, listed in the official MCP registry as `cn.savantcat/geo-cn`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://savantcat.cn/mcp-geo`, listed in the official MCP registry as `cn.savantcat/geo-cn`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

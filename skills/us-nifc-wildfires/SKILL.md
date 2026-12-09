@@ -6,13 +6,13 @@ Current US wildfires and this year's fire perimeters from the National Interagen
 - **Website:** https://data-nifc.opendata.arcgis.com/
 - **API:** https://services3.arcgis.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Active wildfire incidents
 
-`weather.us_nifc_wildfires_wildfire.get` · `GET /T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations_Current/FeatureServer/0/query` · passed 3/3 live tests, ~115 ms
+`weather.us_nifc_wildfires_wildfire.get` · `GET /T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations_Current/FeatureServer/0/query` · passed 3/3 live tests, ~108 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Fire perimeters recorded this year
 
-`weather.us_nifc_wildfires_wildfire2.get` · `GET /T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters_YearToDate/FeatureServer/0/query` · passed 3/3 live tests, ~121 ms
+`weather.us_nifc_wildfires_wildfire2.get` · `GET /T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters_YearToDate/FeatureServer/0/query` · passed 3/3 live tests, ~70 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

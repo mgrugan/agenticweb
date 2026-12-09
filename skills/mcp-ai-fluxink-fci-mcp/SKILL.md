@@ -2,7 +2,7 @@
 
 Convert handwriting into text, LaTeX math, chemistry, or molecular structures.
 
-Hosted MCP server `https://mcp.fluxink.ai/servers/f6b6758dba6c4c92b83407a113fdb80b/mcp`, listed in the official MCP registry as `ai.fluxink/fci-mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.fluxink.ai/servers/f6b6758dba6c4c92b83407a113fdb80b/mcp`, listed in the official MCP registry as `ai.fluxink/fci-mcp`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

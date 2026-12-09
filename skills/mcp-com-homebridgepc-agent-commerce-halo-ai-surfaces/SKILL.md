@@ -2,7 +2,7 @@
 
 Live Shopify catalog, media, and configuration for Homebridge's major architectural products.
 
-Hosted MCP server `https://agent-commerce.homebridgepc.com/mcp-v2`, listed in the official MCP registry as `com.homebridgepc.agent-commerce/halo-ai-surfaces`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agent-commerce.homebridgepc.com/mcp-v2`, listed in the official MCP registry as `com.homebridgepc.agent-commerce/halo-ai-surfaces`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Look up NHS organisations in England by ODS code, name or postcode: official nam
 - **Website:** https://digital.nhs.uk/developer/api-catalogue/organisation-data-service-ord
 - **API:** https://directory.spineservices.nhs.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get an NHS organisation by ODS code
 
-`health.nhs_ods_organisation_nhs.get` · `GET /ORD/2-0-0/organisations/{code}` · passed 3/3 live tests, ~145 ms
+`health.nhs_ods_organisation_nhs.get` · `GET /ORD/2-0-0/organisations/{code}` · passed 3/3 live tests, ~118 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Search NHS organisations by name
 
-`health.nhs_ods_organisation_nhs.list` · `GET /ORD/2-0-0/organisations` · passed 3/3 live tests, ~172 ms
+`health.nhs_ods_organisation_nhs.list` · `GET /ORD/2-0-0/organisations` · passed 3/3 live tests, ~129 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Find NHS organisations in a postcode area
 
-`health.nhs_ods_organisation_nhs2.list` · `GET /ORD/2-0-0/organisations` · passed 3/3 live tests, ~146 ms
+`health.nhs_ods_organisation_nhs2.list` · `GET /ORD/2-0-0/organisations` · passed 3/3 live tests, ~148 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

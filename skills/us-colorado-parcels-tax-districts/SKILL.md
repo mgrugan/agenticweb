@@ -6,13 +6,13 @@ Colorado's statewide public parcel file (owner, address, sale price, appraised a
 - **Website:** https://geodata.colorado.gov/
 - **API:** https://gis.colorado.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Colorado parcels
 
-`government.us_colorado_parcels_property_tax.get` · `GET /public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/FeatureServer/0/query` · passed 3/3 live tests, ~726 ms
+`government.us_colorado_parcels_property_tax.get` · `GET /public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/FeatureServer/0/query` · passed 3/3 live tests, ~815 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Mill levies and revenue of local governments in a county (2024)
 
-`government.us_colorado_parcels_property_tax2.get` · `GET /public/rest/services/DOLA/Archived_Tax_District_Data/MapServer/0/query` · passed 3/3 live tests, ~81 ms
+`government.us_colorado_parcels_property_tax2.get` · `GET /public/rest/services/DOLA/Archived_Tax_District_Data/MapServer/0/query` · passed 3/3 live tests, ~226 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

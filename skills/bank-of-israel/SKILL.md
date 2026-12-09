@@ -6,13 +6,13 @@ Official Bank of Israel representative exchange rates of the shekel for a date r
 - **Website:** https://www.boi.org.il/en/economic-roles/statistics/
 - **API:** https://edge.boi.gov.il
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Representative shekel exchange rate for a currency
 
-`finance.bank_of_israel_fx.get` · `GET /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/{series}` · passed 3/3 live tests, ~435 ms
+`finance.bank_of_israel_fx.get` · `GET /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/{series}` · passed 3/3 live tests, ~431 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

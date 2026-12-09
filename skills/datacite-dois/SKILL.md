@@ -6,13 +6,13 @@ Search research data sets, theses, reports and open textbooks that have a DOI, a
 - **Website:** https://support.datacite.org/docs/api
 - **API:** https://api.datacite.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search works registered with DataCite
 
-`science.datacite_dois_papers.search` · `GET /dois` · passed 3/3 live tests, ~1160 ms
+`science.datacite_dois_papers.search` · `GET /dois` · passed 3/3 live tests, ~589 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get an organisation that registers DOIs
 
-`science.datacite_dois_organisations.get` · `GET /providers/{providerId}` · passed 3/3 live tests, ~143 ms
+`science.datacite_dois_organisations.get` · `GET /providers/{providerId}` · passed 3/3 live tests, ~154 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,6 +50,6 @@ Example:
 
 ## Site map
 
-Crawled 3 page(s) on https://support.datacite.org.
+Crawled 1 page(s) on https://support.datacite.org.
 Publishes llms.txt.
 

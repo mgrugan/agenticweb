@@ -6,13 +6,13 @@ Find places listed on the US National Register of Historic Places by state, coun
 - **Website:** https://www.nps.gov/subjects/nationalregister/data-downloads.htm
 - **API:** https://mapservices.nps.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find listed historic places
 
-`government.us_nps_historic_plac_history.get` · `GET /arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/query` · passed 3/3 live tests, ~109 ms
+`government.us_nps_historic_plac_history.get` · `GET /arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/query` · passed 3/3 live tests, ~92 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

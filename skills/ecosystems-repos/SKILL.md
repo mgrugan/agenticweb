@@ -6,13 +6,13 @@ Facts about any public code repository or organisation: stars, forks, language, 
 - **Website:** https://repos.ecosyste.ms/docs
 - **API:** https://repos.ecosyste.ms
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### A GitHub organisation: website, location, number of repositories and total stars
 
-`developer.ecosystems_repos_orgs.get` · `GET /api/v1/hosts/GitHub/owners/{owner}` · passed 3/3 live tests, ~62 ms
+`developer.ecosystems_repos_orgs.get` · `GET /api/v1/hosts/GitHub/owners/{owner}` · passed 3/3 live tests, ~65 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Stars, forks, language, topics and activity of a GitHub repository
 
-`developer.ecosystems_repos_repos.get` · `GET /api/v1/hosts/GitHub/repositories/{owner}/{repo}` · passed 3/3 live tests, ~90 ms
+`developer.ecosystems_repos_repos.get` · `GET /api/v1/hosts/GitHub/repositories/{owner}/{repo}` · passed 3/3 live tests, ~83 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

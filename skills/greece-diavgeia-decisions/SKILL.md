@@ -6,13 +6,13 @@ Every published decision of Greek public bodies, including spending approvals, p
 - **Website:** https://diavgeia.gov.gr/api/help
 - **API:** https://diavgeia.gov.gr
 - **robots.txt:** 4 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search published decisions
 
-`government.greece_diavgeia_deci_decisions.search` · `GET /luminapi/opendata/search.json` · passed 3/3 live tests, ~923 ms
+`government.greece_diavgeia_deci_decisions.search` · `GET /luminapi/opendata/search.json` · passed 3/3 live tests, ~1104 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Research projects funded by the Dutch Research Council (NWO): title, summary, fu
 - **Website:** https://data.nwo.nl/en/how-to-use-the-nwopen-api
 - **API:** https://nwopen-api.nwo.nl
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search NWO-funded projects by title or organisation
 
-`science.nwo_dutch_research_p_grants.list` · `GET /NWOpen-API/api/Projects` · passed 3/3 live tests, ~251 ms
+`science.nwo_dutch_research_p_grants.list` · `GET /NWOpen-API/api/Projects` · passed 3/3 live tests, ~438 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

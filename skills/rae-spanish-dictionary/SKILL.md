@@ -6,13 +6,13 @@ Look up Spanish words in the Royal Spanish Academy dictionary: meanings, word ty
 - **Website:** https://rae-api.com/
 - **API:** https://rae-api.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a random Spanish word
 
-`text.rae_spanish_dictiona_spanish.get` · `GET /api/random` · passed 3/3 live tests, ~4329 ms
+`text.rae_spanish_dictiona_spanish.get` · `GET /api/random` · passed 3/3 live tests, ~4089 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get meanings, synonyms and conjugations of a Spanish word
 
-`text.rae_spanish_dictiona_spanish2.get` · `GET /api/words/{word}` · passed 3/3 live tests, ~179 ms
+`text.rae_spanish_dictiona_spanish2.get` · `GET /api/words/{word}` · passed 3/3 live tests, ~115 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Check that a UK postcode exists and get its coordinates, country and whether it 
 - **Website:** https://www.getthedata.com/open-postcode-geo-api
 - **API:** https://api.getthedata.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Validate a UK postcode and get its location
 
-`places.getthedata_postcode_postcode.get` · `GET /postcode/{postcode}` · passed 3/3 live tests, ~141 ms
+`places.getthedata_postcode_postcode.get` · `GET /postcode/{postcode}` · passed 3/3 live tests, ~107 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

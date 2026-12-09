@@ -6,13 +6,13 @@ Official Danish statistics from Statbank Denmark: consumer prices, daily krone e
 - **Website:** https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api
 - **API:** https://api.statbank.dk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List of subject areas
 
-`finance.statistics_denmark_metadata.list` · `GET /v1/subjects` · passed 3/3 live tests, ~234 ms
+`finance.statistics_denmark_metadata.list` · `GET /v1/subjects` · passed 3/3 live tests, ~270 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### What a table contains and which values can be chosen
 
-`finance.statistics_denmark_metadata.get` · `GET /v1/tableinfo/{table}` · passed 3/3 live tests, ~367 ms
+`finance.statistics_denmark_metadata.get` · `GET /v1/tableinfo/{table}` · passed 3/3 live tests, ~218 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### Danish consumer price index, most recent months
 
-`finance.statistics_denmark_inflation.get` · `GET /v1/data/PRIS111/JSONSTAT` · passed 3/3 live tests, ~383 ms
+`finance.statistics_denmark_inflation.get` · `GET /v1/data/PRIS111/JSONSTAT` · passed 3/3 live tests, ~1382 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Example:
 
 ### Daily Danish krone exchange rate for a currency
 
-`finance.statistics_denmark_fx.get` · `GET /v1/data/DNVALD/JSONSTAT` · passed 3/3 live tests, ~1387 ms
+`finance.statistics_denmark_fx.get` · `GET /v1/data/DNVALD/JSONSTAT` · passed 3/3 live tests, ~771 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

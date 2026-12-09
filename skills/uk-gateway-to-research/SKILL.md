@@ -6,13 +6,13 @@ Search UK publicly funded research and innovation projects, the organisations ta
 - **Website:** https://gtr.ukri.org/resources/api.html
 - **API:** https://gtr.ukri.org
 - **robots.txt:** 15 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search funded projects
 
-`science.uk_gateway_to_resear_research.search` · `GET /gtr/api/projects` · passed 3/3 live tests, ~722 ms
+`science.uk_gateway_to_resear_research.search` · `GET /gtr/api/projects` · passed 3/3 live tests, ~618 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Search organisations in funded projects
 
-`science.uk_gateway_to_resear_research2.search` · `GET /gtr/api/organisations` · passed 3/3 live tests, ~595 ms
+`science.uk_gateway_to_resear_research2.search` · `GET /gtr/api/organisations` · passed 3/3 live tests, ~1283 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Example:
 
 ### List grant awards
 
-`science.uk_gateway_to_resear_research3.search` · `GET /gtr/api/funds` · passed 3/3 live tests, ~363 ms
+`science.uk_gateway_to_resear_research3.search` · `GET /gtr/api/funds` · passed 3/3 live tests, ~560 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

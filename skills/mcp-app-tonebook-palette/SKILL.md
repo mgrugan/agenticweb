@@ -2,7 +2,7 @@
 
 Choose a palette, compare digital colors and create portable outfit, event or packing boards.
 
-Hosted MCP server `https://tonebook-muse-mcp-staging.vercel.app/api/openai-mcp-v1`, listed in the official MCP registry as `app.tonebook/palette`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://tonebook-muse-mcp-staging.vercel.app/api/openai-mcp-v1`, listed in the official MCP registry as `app.tonebook/palette`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

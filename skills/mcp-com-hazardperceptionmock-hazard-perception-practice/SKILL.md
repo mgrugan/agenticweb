@@ -2,7 +2,7 @@
 
 Browse UK DVSA and AU NSW/VIC hazard clips and score reaction timestamps deterministically.
 
-Hosted MCP server `https://hazardperceptionmock.com/api/mcp`, listed in the official MCP registry as `com.hazardperceptionmock/hazard-perception-practice`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://hazardperceptionmock.com/api/mcp`, listed in the official MCP registry as `com.hazardperceptionmock/hazard-perception-practice`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

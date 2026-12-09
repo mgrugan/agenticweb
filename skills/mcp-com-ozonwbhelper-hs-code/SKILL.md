@@ -2,7 +2,7 @@
 
 Read-only HS/CN10 customs codes: exact search, official names, hierarchy, CN10/INT6 relations.
 
-Hosted MCP server `https://ozonwbhelper.com/mcp/hs-code`, listed in the official MCP registry as `com.ozonwbhelper/hs-code`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ozonwbhelper.com/mcp/hs-code`, listed in the official MCP registry as `com.ozonwbhelper/hs-code`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

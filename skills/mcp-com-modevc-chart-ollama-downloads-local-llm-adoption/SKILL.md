@@ -2,7 +2,7 @@
 
 On npm, Ollama's client fell from 27 to 6.6 downloads per 1,000 cloud lab SDK downloads in 46.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-ollama-downloads-local-llm-adoption`, listed in the official MCP registry as `com.modevc/chart-ollama-downloads-local-llm-adoption`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-ollama-downloads-local-llm-adoption`, listed in the official MCP registry as `com.modevc/chart-ollama-downloads-local-llm-adoption`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

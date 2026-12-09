@@ -6,13 +6,13 @@ Official US overnight interest rates published by the Federal Reserve Bank of Ne
 - **Website:** https://markets.newyorkfed.org/static/docs/markets-api.html
 - **API:** https://markets.newyorkfed.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest value of every reference rate (SOFR, EFFR, OBFR, TGCR, BGCR, SOFR aver…
 
-`finance.nyfed_reference_rate_rates.get` · `GET /api/rates/all/latest.json` · passed 3/3 live tests, ~201 ms
+`finance.nyfed_reference_rate_rates.get` · `GET /api/rates/all/latest.json` · passed 3/3 live tests, ~188 ms
 
 Latest value of every reference rate (SOFR, EFFR, OBFR, TGCR, BGCR, SOFR averages)
 
@@ -27,7 +27,7 @@ Example:
 
 ### Most recent SOFR rates
 
-`finance.nyfed_reference_rate_sofr.get` · `GET /api/rates/secured/sofr/last/{count}.json` · passed 3/3 live tests, ~144 ms
+`finance.nyfed_reference_rate_sofr.get` · `GET /api/rates/secured/sofr/last/{count}.json` · passed 3/3 live tests, ~475 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Example:
 
 ### Most recent effective federal funds rates
 
-`finance.nyfed_reference_rate_effr.get` · `GET /api/rates/unsecured/effr/last/{count}.json` · passed 3/3 live tests, ~202 ms
+`finance.nyfed_reference_rate_effr.get` · `GET /api/rates/unsecured/effr/last/{count}.json` · passed 3/3 live tests, ~135 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Example:
 
 ### SOFR rates between two dates
 
-`finance.nyfed_reference_rate_sofr2.get` · `GET /api/rates/secured/sofr/search.json` · passed 3/3 live tests, ~154 ms
+`finance.nyfed_reference_rate_sofr2.get` · `GET /api/rates/secured/sofr/search.json` · passed 3/3 live tests, ~110 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

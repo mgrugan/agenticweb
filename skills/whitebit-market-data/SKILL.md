@@ -6,13 +6,13 @@ WhiteBIT, a European crypto exchange: prices for every market, order books and a
 - **Website:** https://docs.whitebit.com/public/http-v4/
 - **API:** https://whitebit.com
 - **robots.txt:** 76 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest price and 24-hour volume of every market
 
-`finance.whitebit_market_data_prices.get` · `GET /api/v4/public/ticker` · passed 3/3 live tests, ~306 ms
+`finance.whitebit_market_data_prices.get` · `GET /api/v4/public/ticker` · passed 3/3 live tests, ~499 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Every asset with deposit and withdrawal status and limits
 
-`finance.whitebit_market_data_reference.list` · `GET /api/v4/public/assets` · passed 3/3 live tests, ~372 ms
+`finance.whitebit_market_data_reference.list` · `GET /api/v4/public/assets` · passed 3/3 live tests, ~364 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Order book for a market
 
-`finance.whitebit_market_data_orderbook.get` · `GET /api/v4/public/orderbook/{market}` · passed 3/3 live tests, ~133 ms
+`finance.whitebit_market_data_orderbook.get` · `GET /api/v4/public/orderbook/{market}` · passed 3/3 live tests, ~111 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

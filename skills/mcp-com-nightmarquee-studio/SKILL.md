@@ -2,7 +2,7 @@
 
 Make your own version of a cinematic website's footage, with your brand and product.
 
-Hosted MCP server `https://mcp.nightmarquee.com/studio`, listed in the official MCP registry as `com.nightmarquee/studio`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.nightmarquee.com/studio`, listed in the official MCP registry as `com.nightmarquee/studio`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

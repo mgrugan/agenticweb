@@ -6,13 +6,13 @@ The financial interests MPs have declared: outside employment and earnings, dona
 - **Website:** https://interests-api.parliament.uk/index.html
 - **API:** https://interests-api.parliament.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List registered interests, newest first
 
-`government.uk_parliament_regist_parliament.list` · `GET /api/v1/Interests` · passed 3/3 live tests, ~2322 ms
+`government.uk_parliament_regist_parliament.list` · `GET /api/v1/Interests` · passed 3/3 live tests, ~175 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Example:
 
 ### List the categories of interest MPs must register
 
-`government.uk_parliament_regist_parliament2.list` · `GET /api/v1/Categories` · passed 3/3 live tests, ~296 ms
+`government.uk_parliament_regist_parliament2.list` · `GET /api/v1/Categories` · passed 3/3 live tests, ~147 ms
 
 Example:
 

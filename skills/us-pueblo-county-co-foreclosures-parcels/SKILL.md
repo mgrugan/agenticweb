@@ -6,13 +6,13 @@ Pueblo County public trustee foreclosures (borrower, lender, original note, unpa
 - **Website:** https://county.pueblo.org/
 - **API:** https://maps.co.pueblo.co.us
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Foreclosure filings in a city
 
-`government.us_pueblo_county_for_foreclosures.get` · `GET /outside/rest/services/Landbase/PuebloCounty_Foreclosures/MapServer/0/query` · passed 3/3 live tests, ~625 ms
+`government.us_pueblo_county_for_foreclosures.get` · `GET /outside/rest/services/Landbase/PuebloCounty_Foreclosures/MapServer/0/query` · passed 3/3 live tests, ~829 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Find Pueblo County parcels
 
-`government.us_pueblo_county_for_property_tax.get` · `GET /outside/rest/services/Landbase/PuebloCounty_Parcels/MapServer/1/query` · passed 3/3 live tests, ~85 ms
+`government.us_pueblo_county_for_property_tax.get` · `GET /outside/rest/services/Landbase/PuebloCounty_Parcels/MapServer/1/query` · passed 3/3 live tests, ~138 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ List Oregon legislative sessions with their dates from the legislature's public 
 - **Website:** https://www.oregonlegislature.gov/citizen_engagement/Pages/data.aspx
 - **API:** https://api.oregonlegislature.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Legislative sessions
 
-`government.us_oregon_legislatur_legislature.list` · `GET /odata/odataservice.svc/LegislativeSessions` · passed 3/3 live tests, ~123 ms
+`government.us_oregon_legislatur_legislature.list` · `GET /odata/odataservice.svc/LegislativeSessions` · passed 3/3 live tests, ~238 ms
 
 Example:
 

@@ -2,7 +2,7 @@
 
 七喵空间 MeowSpace，一站式数字音乐发行平台。One-stop digital music distribution platform. Public trial server.
 
-Hosted MCP server `https://mcp.meowspace.cn/mcp/public`, listed in the official MCP registry as `cn.meowspace/meowspace`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.meowspace.cn/mcp/public`, listed in the official MCP registry as `cn.meowspace/meowspace`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

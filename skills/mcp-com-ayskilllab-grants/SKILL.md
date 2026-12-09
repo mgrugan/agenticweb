@@ -2,7 +2,7 @@
 
 Free, read-only search of open public grants in the US, the UK and the EU, with deadlines.
 
-Hosted MCP server `https://grants.ayskilllab.com/mcp`, listed in the official MCP registry as `com.ayskilllab/grants`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://grants.ayskilllab.com/mcp`, listed in the official MCP registry as `com.ayskilllab/grants`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

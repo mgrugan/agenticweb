@@ -6,13 +6,13 @@ US economic time series from FRED, the St. Louis Fed's database: GDP, unemployme
 - **Website:** https://fred.stlouisfed.org/
 - **API:** https://fred.stlouisfed.org
 - **robots.txt:** 6 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### A series' title, units, frequency and full history of values
 
-`finance.fred_chart_series_series.list` · `GET /graph/api/series/` · passed 3/3 live tests, ~143 ms
+`finance.fred_chart_series_series.list` · `GET /graph/api/series/` · passed 3/3 live tests, ~201 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

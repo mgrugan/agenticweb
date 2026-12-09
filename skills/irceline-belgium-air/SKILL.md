@@ -6,13 +6,13 @@ Belgian air quality measurement network: list monitoring stations with coordinat
 - **Website:** https://www.irceline.be/en/documentation/open-data
 - **API:** https://geo.irceline.be
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List Belgian air quality stations
 
-`science.irceline_belgium_air_air_quality.list` · `GET /sos/api/v1/stations` · passed 3/3 live tests, ~315 ms
+`science.irceline_belgium_air_air_quality.list` · `GET /sos/api/v1/stations` · passed 3/3 live tests, ~316 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### List measured pollutants
 
-`science.irceline_belgium_air_air_quality.get` · `GET /sos/api/v1/phenomena` · passed 3/3 live tests, ~169 ms
+`science.irceline_belgium_air_air_quality.get` · `GET /sos/api/v1/phenomena` · passed 3/3 live tests, ~310 ms
 
 Example:
 

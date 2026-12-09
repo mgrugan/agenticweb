@@ -1,0 +1,138 @@
+{
+  "name": "bible.vineverse/vineverse",
+  "title": "VineVerse — Bible Knowledge Graph",
+  "description": "Bible knowledge graph: 31,102 verses, 341,289 cross references, people, places, themes.",
+  "url": "https://vineverse.bible/api/mcp",
+  "tools": [
+    {
+      "name": "list_documents",
+      "title": "List documents in a collection",
+      "description": "Browse or page through any collection in the knowledge base. This is the tool to reach for when you want to know WHAT EXISTS rather than to look one thing up — \"what events are recorded\", \"list the epochs in order\", \"show me the 613 commandments\". Collections: Person (people/), Place (places/), Theme (themes/), Lexeme (lexemes/), Commandment (commandments/), Event (sa/events/), Epoch (epochs/), Book (bible/), Chapter (bible/), Source (sources/), Dataset (references/), Relation Vocabulary (schema/). Epochs and events default to chronological order, so a single call answers \"what happened, in se",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "type": {
+            "description": "Collection to list. One of: Person, Place, Theme, Lexeme, Commandment, Event, Epoch, Book, Chapter, Source, Dataset, Relation Vocabulary. Plurals and folder names also work (\"themes\", \"sa/events\"). Omit to list everything.",
+            "type": "string"
+          },
+          "tag": {
+            "description": "Only documents carrying this tag. See get_tags for the vocabulary.",
+            "type": "string"
+          },
+          "folder": {
+            "description": "Restrict by bundle folder prefix, e.g. \"bible/john\" for one book's chapters. This is the only way to scope a listing by path rather than by type — Books and Chapters share the bible/ folder, so `type` cannot express it.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "title = alphabetical; degree = most-connected first; canonical = Bible order; chronological = by start year (epochs) or narrative order (events).",
+            "type": "string",
+            "enum": [
+              "title",
+              "degree",
+              "canonical",
+              "chronological"
+            ]
+          },
+          "limit": {
+            "description": "How many to return. Defaults to 50, capped at 200.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "offset": {
+            "description": "Skip this many before returning. Use with `total` in the response to page.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.vineverse_list_documents.get"
+    },
+    {
+      "name": "get_stats",
+      "title": "What is in the knowledge base",
+      "description": "The catalogue: every collection with its document count, its folder, an example path and what it contains, plus graph totals, the most common tags and the licences the data is available under. Call this first if you do not know what the knowledge base holds — it is the map to every other tool.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.vineverse_get_stats.get"
+    },
+    {
+      "name": "get_vocabulary",
+      "title": "Relation vocabulary and canon table",
+      "description": "The closed set of predicates every typed edge in the graph is drawn from — what `develops`, `narrated-in`, `involves`, `stated-in` and `named-by` mean, what their inverses are, which types they connect, and how many edges use each. Also returns the 66-book canon table with OSIS ids, slugs and chapter counts, which is how you find out that Song of Songs is \"Song\" before building a reference. Relations are stored one-directional, so a raw relation array always reads outward from the document you fetched. Read this before interpreting a predicate.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.vineverse_get_vocabulary.get"
+    },
+    {
+      "name": "get_changelog",
+      "title": "Bundle log and generation time",
+      "description": "The knowledge base's own log file, plus when the data was actually ingested. Use `bundleGenerated` to answer \"how current is this\" or to cite a version — the `generated` field on get_stats is when this server built its in-memory index and changes on every restart, which is a fact about the process rather than the data.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.vineverse_get_changelog.get"
+    },
+    {
+      "name": "get_status",
+      "title": "Service status and availability",
+      "description": "Whether this service is up, what its availability has been over the last 24 hours, 30 and 90 days, and the target it is measured against. Also reports which optional datasets this deployment has built: get_interlinear and get_connections fail with `dataset_unavailable` when theirs is missing, and this is how to check before calling rather than after failing. The target is best-effort and carries no service credits, this being a free site, which the response states rather than implies.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.vineverse_get_status.get"
+    },
+    {
+      "name": "get_tags",
+      "title": "Tag vocabulary",
+      "description": "Every tag in the bundle with the number of documents carrying it, most common first. Tags cut across collections — `positive-commandment`, `epoch-judge`, `river`, `share-alike` — and any tag here can be passed to search_concepts or list_documents to filter by it.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "description": "How many tags to return. Defaults to 200, capped at 1000.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "offset": {
+            "description": "Skip this many before returning. Tags come back most-used first.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.vineverse_get_tags.get"
+    }
+  ]
+}

@@ -6,13 +6,13 @@ US stock market reference data from Robinhood's public endpoints (not an officia
 - **Website:** https://robinhood.com/us/en/stocks/AAPL/
 - **API:** https://api.robinhood.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### US exchanges with their codes, time zones and websites
 
-`finance.robinhood_market_dat_calendar.list` · `GET /markets/` · passed 3/3 live tests, ~64 ms
+`finance.robinhood_market_dat_calendar.list` · `GET /markets/` · passed 3/3 live tests, ~62 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Company fundamentals: market value, P/E ratio, dividend yield, 52-week high a…
 
-`finance.robinhood_market_dat_stocks.get` · `GET /fundamentals/{symbol}/` · passed 3/3 live tests, ~66 ms
+`finance.robinhood_market_dat_stocks.get` · `GET /fundamentals/{symbol}/` · passed 3/3 live tests, ~58 ms
 
 Company fundamentals: market value, P/E ratio, dividend yield, 52-week high and low, volume, sector, description
 
@@ -46,7 +46,7 @@ Example:
 
 ### Find a stock or ETF by name or ticker
 
-`finance.robinhood_market_dat_stocks.search` · `GET /instruments/` · passed 3/3 live tests, ~178 ms
+`finance.robinhood_market_dat_stocks.search` · `GET /instruments/` · passed 3/3 live tests, ~161 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Example:
 
 ### A company's quarterly earnings: report dates, estimated and actual earnings p…
 
-`finance.robinhood_market_dat_earnings.list` · `GET /marketdata/earnings/` · passed 3/3 live tests, ~60 ms
+`finance.robinhood_market_dat_earnings.list` · `GET /marketdata/earnings/` · passed 3/3 live tests, ~22 ms
 
 A company's quarterly earnings: report dates, estimated and actual earnings per share
 
@@ -86,7 +86,7 @@ Example:
 
 ### Today's biggest rising or falling S&P 500 stocks
 
-`finance.robinhood_market_dat_stocks2.get` · `GET /midlands/movers/sp500/` · passed 3/3 live tests, ~67 ms
+`finance.robinhood_market_dat_stocks2.get` · `GET /midlands/movers/sp500/` · passed 3/3 live tests, ~51 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -105,7 +105,7 @@ Example:
 
 ### Whether a US exchange is open on a date, with opening and closing times (cove…
 
-`finance.robinhood_market_dat_calendar.get` · `GET /markets/{exchange}/hours/{date}/` · passed 3/3 live tests, ~67 ms
+`finance.robinhood_market_dat_calendar.get` · `GET /markets/{exchange}/hours/{date}/` · passed 3/3 live tests, ~55 ms
 
 Whether a US exchange is open on a date, with opening and closing times (covers holidays and half days)
 

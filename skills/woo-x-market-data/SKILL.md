@@ -6,13 +6,13 @@ WOO X crypto exchange: market details, recent trades and funding rates for perpe
 - **Website:** https://docs.woox.io/
 - **API:** https://api.woox.io
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current funding rate of every perpetual future
 
-`finance.woo_x_market_data_futures.list` · `GET /v1/public/funding_rates` · passed 3/3 live tests, ~165 ms
+`finance.woo_x_market_data_futures.list` · `GET /v1/public/funding_rates` · passed 3/3 live tests, ~249 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Trading rules for a market
 
-`finance.woo_x_market_data_reference.get` · `GET /v1/public/info/{symbol}` · passed 3/3 live tests, ~165 ms
+`finance.woo_x_market_data_reference.get` · `GET /v1/public/info/{symbol}` · passed 3/3 live tests, ~258 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Most recent trades for a market
 
-`finance.woo_x_market_data_trades.list` · `GET /v1/public/market_trades` · passed 3/3 live tests, ~162 ms
+`finance.woo_x_market_data_trades.list` · `GET /v1/public/market_trades` · passed 3/3 live tests, ~196 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

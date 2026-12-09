@@ -6,13 +6,13 @@ Search Alabama's state archives: photographs, letters, maps and records, includi
 - **Website:** https://digital.archives.alabama.gov
 - **API:** https://digital.archives.alabama.gov
 - **robots.txt:** 81 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the digital collections by keyword
 
-`education.us_alabama_archives_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~955 ms
+`education.us_alabama_archives_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~332 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

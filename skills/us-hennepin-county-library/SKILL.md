@@ -6,13 +6,13 @@ Search historical photographs, yearbooks, maps and documents on Minneapolis and 
 - **Website:** https://digitalcollections.hclib.org
 - **API:** https://digitalcollections.hclib.org
 - **robots.txt:** 75 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the digital collections by keyword
 
-`education.us_hennepin_county_l_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~598 ms
+`education.us_hennepin_county_l_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~448 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

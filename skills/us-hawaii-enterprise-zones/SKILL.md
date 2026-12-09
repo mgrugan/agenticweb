@@ -6,13 +6,13 @@ Hawaii state enterprise zone areas by county and island, with effective and expi
 - **Website:** https://geoportal.hawaii.gov/
 - **API:** https://geodata.hawaii.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Enterprise zones in a county
 
-`government.us_hawaii_enterprise_tax_incentives.get` · `GET /arcgis/rest/services/BusinessEconomy/MapServer/4/query` · passed 3/3 live tests, ~132 ms
+`government.us_hawaii_enterprise_tax_incentives.get` · `GET /arcgis/rest/services/BusinessEconomy/MapServer/4/query` · passed 3/3 live tests, ~139 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

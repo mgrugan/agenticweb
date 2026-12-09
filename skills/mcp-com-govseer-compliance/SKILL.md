@@ -2,7 +2,7 @@
 
 Product compliance checks: EU CLP labels, green claims, Amazon claims, CPSC labs and HTS, US DOT
 
-Hosted MCP server `https://govseer-api-823928849037.europe-west1.run.app/mcp`, listed in the official MCP registry as `com.govseer/compliance`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://govseer-api-823928849037.europe-west1.run.app/mcp`, listed in the official MCP registry as `com.govseer/compliance`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 claude-opus-4-6-high leads Arena coding at 1535. Anthropic has held #1 for 280 days, but Z.ai.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-best-llm-for-coding`, listed in the official MCP registry as `com.modevc/chart-best-llm-for-coding`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-best-llm-for-coding`, listed in the official MCP registry as `com.modevc/chart-best-llm-for-coding`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

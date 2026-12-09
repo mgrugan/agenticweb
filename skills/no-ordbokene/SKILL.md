@@ -6,13 +6,13 @@ Look up words in the official Bokmal and Nynorsk dictionaries of Norwegian, with
 - **Website:** https://ordbokene.no
 - **API:** https://ord.uib.no
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a dictionary entry with definitions and inflection
 
-`text.no_ordbokene_dictionary.get` · `GET /{dict}/article/{articleFile}` · passed 3/3 live tests, ~297 ms
+`text.no_ordbokene_dictionary.get` · `GET /{dict}/article/{articleFile}` · passed 3/3 live tests, ~325 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Find dictionary entry ids for a word
 
-`text.no_ordbokene_dictionary.list` · `GET /api/articles` · passed 3/3 live tests, ~363 ms
+`text.no_ordbokene_dictionary.list` · `GET /api/articles` · passed 3/3 live tests, ~277 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

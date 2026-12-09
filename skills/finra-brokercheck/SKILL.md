@@ -6,13 +6,13 @@ Check US brokerage firms and individual brokers: registration status, addresses,
 - **Website:** https://brokercheck.finra.org/
 - **API:** https://api.brokercheck.finra.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search US brokerage firms by name
 
-`finance.finra_brokercheck_firms.search` · `GET /search/firm` · passed 3/3 live tests, ~212 ms
+`finance.finra_brokercheck_firms.search` · `GET /search/firm` · passed 3/3 live tests, ~208 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get a brokerage firm's record by CRD number
 
-`finance.finra_brokercheck_firms.get` · `GET /search/firm/{crd}` · passed 3/3 live tests, ~147 ms
+`finance.finra_brokercheck_firms.get` · `GET /search/firm/{crd}` · passed 3/3 live tests, ~148 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Example:
 
 ### Search individual brokers by name
 
-`finance.finra_brokercheck_individuals.search` · `GET /search/individual` · passed 3/3 live tests, ~207 ms
+`finance.finra_brokercheck_individuals.search` · `GET /search/individual` · passed 3/3 live tests, ~209 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Example:
 
 ### Get an individual broker's record by CRD number
 
-`finance.finra_brokercheck_individuals.get` · `GET /search/individual/{crd}` · passed 3/3 live tests, ~138 ms
+`finance.finra_brokercheck_individuals.get` · `GET /search/individual/{crd}` · passed 3/3 live tests, ~169 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

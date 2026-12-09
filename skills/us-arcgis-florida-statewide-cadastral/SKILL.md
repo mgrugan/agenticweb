@@ -6,13 +6,13 @@ Florida Department of Revenue's statewide parcel tax roll: just value, assessed 
 - **Website:** https://floridarevenue.com/property/Pages/DataPortal_RequestAssessmentRollGISData.aspx
 - **API:** https://services9.arcgis.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Florida parcels on the tax roll
 
-`government.us_arcgis_florida_st_property_tax.get` · `GET /Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0/query` · passed 3/3 live tests, ~412 ms
+`government.us_arcgis_florida_st_property_tax.get` · `GET /Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0/query` · passed 3/3 live tests, ~643 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

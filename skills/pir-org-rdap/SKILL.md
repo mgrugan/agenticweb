@@ -6,13 +6,13 @@ Official registration record for any .org domain: registration and expiry dates,
 - **Website:** https://thenew.org/org-people/domain-products/rdap/
 - **API:** https://rdap.publicinterestregistry.org
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Registration details of a .org domain
 
-`web.pir_rdap_domains.get` · `GET /rdap/domain/{domain}` · passed 3/3 live tests, ~118 ms
+`web.pir_rdap_domains.get` · `GET /rdap/domain/{domain}` · passed 3/3 live tests, ~139 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

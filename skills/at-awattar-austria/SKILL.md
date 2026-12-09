@@ -6,13 +6,13 @@ Get hourly day-ahead electricity market prices for Austria.
 - **Website:** https://www.awattar.at/services/api
 - **API:** https://api.awattar.at
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Hourly day-ahead prices for the next 24 hours
 
-`finance.at_awattar_austria_electricity.get` · `GET /v1/marketdata` · passed 3/3 live tests, ~322 ms
+`finance.at_awattar_austria_electricity.get` · `GET /v1/marketdata` · passed 3/3 live tests, ~276 ms
 
 Example:
 

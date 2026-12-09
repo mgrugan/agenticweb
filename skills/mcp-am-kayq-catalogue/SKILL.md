@@ -2,7 +2,7 @@
 
 Search KAYQ, the Armenian website catalogue: listings, categories, topics, top sites, site status.
 
-Hosted MCP server `https://kayq.am/mcp`, listed in the official MCP registry as `am.kayq/catalogue`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://kayq.am/mcp`, listed in the official MCP registry as `am.kayq/catalogue`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

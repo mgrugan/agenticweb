@@ -2,7 +2,7 @@
 
 Akan proverbs in Twi and English, by topic, by word, or one for the day.
 
-Hosted MCP server `https://kwekuanansi.ai/mcp/akan-proverbs`, listed in the official MCP registry as `ai.kwekuanansi/akan-proverbs`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://kwekuanansi.ai/mcp/akan-proverbs`, listed in the official MCP registry as `ai.kwekuanansi/akan-proverbs`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

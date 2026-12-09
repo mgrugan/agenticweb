@@ -6,13 +6,13 @@ Live Bitcoin network data: recommended transaction fees, the size of the transac
 - **Website:** https://mempool.space/docs/api/rest
 - **API:** https://mempool.space
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Recommended transaction fees right now
 
-`finance.mempool_space_bitcoi_fees.get` · `GET /api/v1/fees/recommended` · passed 3/3 live tests, ~85 ms
+`finance.mempool_space_bitcoi_fees.get` · `GET /api/v1/fees/recommended` · passed 3/3 live tests, ~107 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Size of the pending transaction backlog
 
-`finance.mempool_space_bitcoi_network.get` · `GET /api/mempool` · passed 3/3 live tests, ~85 ms
+`finance.mempool_space_bitcoi_network.get` · `GET /api/mempool` · passed 3/3 live tests, ~108 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Current bitcoin price in major currencies
 
-`finance.mempool_space_bitcoi_prices.list` · `GET /api/v1/prices` · passed 3/3 live tests, ~84 ms
+`finance.mempool_space_bitcoi_prices.list` · `GET /api/v1/prices` · passed 3/3 live tests, ~108 ms
 
 Example:
 
@@ -51,7 +51,7 @@ Example:
 
 ### Mining pools ranked by blocks found
 
-`finance.mempool_space_bitcoi_mining.get` · `GET /api/v1/mining/pools/{period}` · passed 3/3 live tests, ~85 ms
+`finance.mempool_space_bitcoi_mining.get` · `GET /api/v1/mining/pools/{period}` · passed 3/3 live tests, ~108 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Example:
 
 ### Bitcoin price at a past moment
 
-`finance.mempool_space_bitcoi_prices.get` · `GET /api/v1/historical-price` · passed 3/3 live tests, ~101 ms
+`finance.mempool_space_bitcoi_prices.get` · `GET /api/v1/historical-price` · passed 3/3 live tests, ~261 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

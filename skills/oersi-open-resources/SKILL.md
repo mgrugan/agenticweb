@@ -6,13 +6,13 @@ Search over 100,000 free, openly licensed teaching materials for higher educatio
 - **Website:** https://oersi.org
 - **API:** https://oersi.org
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search open educational resources by keyword
 
-`education.oersi_open_resources_oer.search` · `GET /resources/api/search/oer_data/_search` · passed 3/3 live tests, ~975 ms
+`education.oersi_open_resources_oer.search` · `GET /resources/api/search/oer_data/_search` · passed 3/3 live tests, ~877 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

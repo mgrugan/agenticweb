@@ -2,7 +2,7 @@
 
 Of 51 named model launches since 6 Jul 2026, 22 stated their weights: 18 closed, 4 open. All.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-open-weight-models-2026`, listed in the official MCP registry as `com.modevc/chart-open-weight-models-2026`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-open-weight-models-2026`, listed in the official MCP registry as `com.modevc/chart-open-weight-models-2026`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

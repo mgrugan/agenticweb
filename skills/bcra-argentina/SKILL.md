@@ -6,13 +6,13 @@ Official figures from Argentina's central bank: international reserves, the mone
 - **Website:** https://www.bcra.gob.ar/BCRAyVos/catalogo-de-APIs-banco-central.asp
 - **API:** https://api.bcra.gob.ar
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List of monetary variables with their latest values
 
-`finance.bcra_argentina_monetary.list` · `GET /estadisticas/v4.0/Monetarias` · passed 3/3 live tests, ~755 ms
+`finance.bcra_argentina_monetary.list` · `GET /estadisticas/v4.0/Monetarias` · passed 3/3 live tests, ~409 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Latest official exchange rates for all currencies
 
-`finance.bcra_argentina_fx.list` · `GET /estadisticascambiarias/v1.0/Cotizaciones` · passed 3/3 live tests, ~661 ms
+`finance.bcra_argentina_fx.list` · `GET /estadisticascambiarias/v1.0/Cotizaciones` · passed 3/3 live tests, ~655 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Recent history of one monetary variable
 
-`finance.bcra_argentina_monetary.get` · `GET /estadisticas/v4.0/Monetarias/{id}` · passed 3/3 live tests, ~306 ms
+`finance.bcra_argentina_monetary.get` · `GET /estadisticas/v4.0/Monetarias/{id}` · passed 3/3 live tests, ~259 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Example:
 
 ### Official exchange rate of one currency between two dates
 
-`finance.bcra_argentina_fx.get` · `GET /estadisticascambiarias/v1.0/Cotizaciones/{currency}` · passed 3/3 live tests, ~723 ms
+`finance.bcra_argentina_fx.get` · `GET /estadisticascambiarias/v1.0/Cotizaciones/{currency}` · passed 3/3 live tests, ~266 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

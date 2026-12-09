@@ -6,13 +6,13 @@ Search speeches and meetings of the Japanese parliament.
 - **Website:** https://kokkai.ndl.go.jp/api.html
 - **API:** https://kokkai.ndl.go.jp
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search parliamentary speeches
 
-`government.jp_diet_proceedings_parliament.get` · `GET /api/speech` · passed 3/3 live tests, ~486 ms
+`government.jp_diet_proceedings_parliament.get` · `GET /api/speech` · passed 3/3 live tests, ~690 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### Search meetings
 
-`government.jp_diet_proceedings_parliament2.get` · `GET /api/meeting_list` · passed 3/3 live tests, ~571 ms
+`government.jp_diet_proceedings_parliament2.get` · `GET /api/meeting_list` · passed 3/3 live tests, ~728 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

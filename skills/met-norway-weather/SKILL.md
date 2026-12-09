@@ -6,13 +6,13 @@ Weather forecasts for anywhere on Earth from the Norwegian Meteorological Instit
 - **Website:** https://api.met.no/weatherapi/locationforecast/2.0/documentation
 - **API:** https://api.met.no
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Weather forecast for a location
 
-`travel.met_norway_weather_forecast.get` · `GET /weatherapi/locationforecast/2.0/compact` · passed 3/3 live tests, ~787 ms
+`travel.met_norway_weather_forecast.get` · `GET /weatherapi/locationforecast/2.0/compact` · passed 3/3 live tests, ~233 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

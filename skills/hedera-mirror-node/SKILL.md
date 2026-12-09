@@ -6,13 +6,13 @@ The Hedera network through its public mirror node: HBAR supply, the network's HB
 - **Website:** https://docs.hedera.com/hedera/sdks-and-apis/rest-api
 - **API:** https://mainnet.mirrornode.hedera.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Released and total HBAR supply
 
-`finance.hedera_mirror_node_chain.get` · `GET /api/v1/network/supply` · passed 3/3 live tests, ~9 ms
+`finance.hedera_mirror_node_chain.get` · `GET /api/v1/network/supply` · passed 3/3 live tests, ~36 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### The network's current and next HBAR-to-dollar exchange rate
 
-`finance.hedera_mirror_node_chain2.get` · `GET /api/v1/network/exchangerate` · passed 3/3 live tests, ~8 ms
+`finance.hedera_mirror_node_chain2.get` · `GET /api/v1/network/exchangerate` · passed 3/3 live tests, ~43 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Most recent blocks
 
-`finance.hedera_mirror_node_chain.list` · `GET /api/v1/blocks` · passed 3/3 live tests, ~65 ms
+`finance.hedera_mirror_node_chain.list` · `GET /api/v1/blocks` · passed 3/3 live tests, ~88 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

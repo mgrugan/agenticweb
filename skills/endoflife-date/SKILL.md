@@ -6,13 +6,13 @@ Check support and end-of-life dates for databases, languages and data tools (Pos
 - **Website:** https://endoflife.date/docs/api
 - **API:** https://endoflife.date
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List all tracked product slugs
 
-`developer.endoflife_date_eol.get` · `GET /api/all.json` · passed 3/3 live tests, ~38 ms
+`developer.endoflife_date_eol.get` · `GET /api/all.json` · passed 3/3 live tests, ~24 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List release cycles and end-of-life dates for a product
 
-`developer.endoflife_date_eol2.get` · `GET /api/{product}.json` · passed 3/3 live tests, ~37 ms
+`developer.endoflife_date_eol2.get` · `GET /api/{product}.json` · passed 3/3 live tests, ~11 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Get one release cycle of a product
 
-`developer.endoflife_date_eol3.get` · `GET /api/{product}/{cycle}.json` · passed 3/3 live tests, ~75 ms
+`developer.endoflife_date_eol3.get` · `GET /api/{product}/{cycle}.json` · passed 3/3 live tests, ~21 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

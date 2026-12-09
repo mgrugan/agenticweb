@@ -6,13 +6,13 @@ Details of the US National Science Foundation's 81 ecological field sites and th
 - **Website:** https://data.neonscience.org/data-api/
 - **API:** https://data.neonscience.org
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Describe a NEON data product and where it is collected
 
-`science.us_neon_ecology_ecology.get` · `GET /api/v0/products/{productCode}` · passed 3/3 live tests, ~126 ms
+`science.us_neon_ecology_ecology.get` · `GET /api/v0/products/{productCode}` · passed 3/3 live tests, ~88 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Describe a NEON field site and its available data
 
-`science.us_neon_ecology_ecology2.get` · `GET /api/v0/sites/{siteCode}` · passed 3/3 live tests, ~110 ms
+`science.us_neon_ecology_ecology2.get` · `GET /api/v0/sites/{siteCode}` · passed 3/3 live tests, ~117 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

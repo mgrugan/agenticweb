@@ -6,13 +6,13 @@ Daily reference prices in US dollars and on-chain metrics (active addresses, sup
 - **Website:** https://docs.coinmetrics.io/api/v4
 - **API:** https://community-api.coinmetrics.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Metrics available for an asset
 
-`finance.coinmetrics_communit_crypto.list` · `GET /v4/catalog/assets` · passed 3/3 live tests, ~2130 ms
+`finance.coinmetrics_communit_crypto.list` · `GET /v4/catalog/assets` · passed 3/3 live tests, ~3644 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Daily metrics for one or more assets
 
-`finance.coinmetrics_communit_crypto2.list` · `GET /v4/timeseries/asset-metrics` · passed 3/3 live tests, ~52 ms
+`finance.coinmetrics_communit_crypto2.list` · `GET /v4/timeseries/asset-metrics` · passed 3/3 live tests, ~42 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

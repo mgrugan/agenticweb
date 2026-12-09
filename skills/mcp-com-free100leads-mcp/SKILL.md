@@ -2,7 +2,7 @@
 
 Check B2B contact coverage by country, industry, company size and US state.
 
-Hosted MCP server `https://free100leads.com/api/mcp`, listed in the official MCP registry as `com.free100leads/mcp`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://free100leads.com/api/mcp`, listed in the official MCP registry as `com.free100leads/mcp`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

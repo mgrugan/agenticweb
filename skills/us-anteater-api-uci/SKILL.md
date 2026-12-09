@@ -6,13 +6,13 @@ Open data on University of California, Irvine courses: titles, descriptions, uni
 - **Website:** https://docs.anteaterapi.com
 - **API:** https://anteaterapi.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List UC Irvine courses in a department
 
-`education.us_anteater_api_uci_courses.list` · `GET /v2/rest/courses` · passed 3/3 live tests, ~314 ms
+`education.us_anteater_api_uci_courses.list` · `GET /v2/rest/courses` · passed 3/3 live tests, ~320 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

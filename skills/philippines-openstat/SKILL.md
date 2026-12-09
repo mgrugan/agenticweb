@@ -6,13 +6,13 @@ Search the Philippines' official statistics database for tables on population, l
 - **Website:** https://openstat.psa.gov.ph/
 - **API:** https://openstat.psa.gov.ph
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Philippine statistics tables by keyword
 
-`government.philippines_openstat_statistics.search` · `GET /PXWeb/api/v1/en/DB` · passed 3/3 live tests, ~836 ms
+`government.philippines_openstat_statistics.search` · `GET /PXWeb/api/v1/en/DB` · passed 3/3 live tests, ~748 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

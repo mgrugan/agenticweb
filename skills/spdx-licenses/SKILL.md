@@ -6,13 +6,13 @@ The standard list of licence identifiers (including Creative Commons and open-da
 - **Website:** https://spdx.org/licenses/
 - **API:** https://spdx.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List all SPDX licence identifiers
 
-`developer.spdx_licenses_licenses.get` · `GET /licenses/licenses.json` · passed 3/3 live tests, ~31 ms
+`developer.spdx_licenses_licenses.get` · `GET /licenses/licenses.json` · passed 3/3 live tests, ~130 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get one licence by SPDX identifier
 
-`developer.spdx_licenses_licenses2.get` · `GET /licenses/{id}.json` · passed 3/3 live tests, ~18 ms
+`developer.spdx_licenses_licenses2.get` · `GET /licenses/{id}.json` · passed 3/3 live tests, ~89 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

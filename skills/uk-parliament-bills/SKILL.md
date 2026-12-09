@@ -6,13 +6,13 @@ Every bill before the UK Parliament: search by topic, see sponsors and summary, 
 - **Website:** https://bills-api.parliament.uk/index.html
 - **API:** https://bills-api.parliament.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search UK bills by keyword
 
-`government.uk_parliament_bills_legislation.list` · `GET /api/v1/Bills` · passed 3/3 live tests, ~1357 ms
+`government.uk_parliament_bills_legislation.list` · `GET /api/v1/Bills` · passed 3/3 live tests, ~723 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get a bill's summary, sponsors and current stage
 
-`government.uk_parliament_bills_legislation.get` · `GET /api/v1/Bills/{billId}` · passed 3/3 live tests, ~536 ms
+`government.uk_parliament_bills_legislation.get` · `GET /api/v1/Bills/{billId}` · passed 3/3 live tests, ~62 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Example:
 
 ### List the stages a bill has passed with their dates
 
-`government.uk_parliament_bills_legislation2.get` · `GET /api/v1/Bills/{billId}/Stages` · passed 3/3 live tests, ~277 ms
+`government.uk_parliament_bills_legislation2.get` · `GET /api/v1/Bills/{billId}/Stages` · passed 3/3 live tests, ~287 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

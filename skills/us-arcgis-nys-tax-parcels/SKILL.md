@@ -6,13 +6,13 @@ Public tax parcel records for New York State counties: address, property class, 
 - **Website:** https://gis.ny.gov/parcels
 - **API:** https://services6.arcgis.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find New York tax parcels
 
-`government.us_arcgis_nys_tax_pa_property_tax.get` · `GET /EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query` · passed 3/3 live tests, ~201 ms
+`government.us_arcgis_nys_tax_pa_property_tax.get` · `GET /EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query` · passed 3/3 live tests, ~37 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### SBA HUBZone qualified census tracts (2023)
 
-`government.us_arcgis_nys_tax_pa_tax_incentives.get` · `GET /BAJNi3EgCdtQ1BCG/arcgis/rest/services/HUB_Zone_2023/FeatureServer/0/query` · passed 3/3 live tests, ~280 ms
+`government.us_arcgis_nys_tax_pa_tax_incentives.get` · `GET /BAJNi3EgCdtQ1BCG/arcgis/rest/services/HUB_Zone_2023/FeatureServer/0/query` · passed 3/3 live tests, ~297 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

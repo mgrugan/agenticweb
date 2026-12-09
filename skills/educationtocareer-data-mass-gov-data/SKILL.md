@@ -6,13 +6,28 @@ Open data published by educationtocareer.data.mass.gov: search its datasets and 
 - **Website:** https://educationtocareer.data.mass.gov
 - **API:** https://educationtocareer.data.mass.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
+### MCAS Achievement Results
+
+`government.educationtocareer_da_top1.get` · `GET /resource/i9w6-niyt.json` · passed 3/3 live tests, ~586 ms
+
+This dataset contains MCAS results since 2017, including achievement level, participation rate, average scaled score, and average student growth percentile. The Massachusetts Comprehensive Assessment System (MCAS) is a statewide assessment administered to help parents, students, educators, and policymakers determine where districts, schools, and students are meeting expectatio…
+
+Example:
+
+```json
+{
+  "action": "government.educationtocareer_da_top1.get",
+  "inputs": {}
+}
+```
+
 ### District Expenditures by Spending Category
 
-`government.educationtocareer_da_top2.get` · `GET /resource/er3w-dyti.json` · passed 3/3 live tests, ~181 ms
+`government.educationtocareer_da_top2.get` · `GET /resource/er3w-dyti.json` · passed 3/3 live tests, ~224 ms
 
 This dataset includes expenditure data reported by school districts, charter schools, and virtual schools starting with fiscal year 2009. It also includes student enrollment, demographic, and performance indicators as well as teacher salary and staffing data. In addition to showing the overall cost per pupil, this dataset provides detail about how much districts spend in major…
 
@@ -27,7 +42,7 @@ Example:
 
 ### School Expenditures by Spending Category
 
-`government.educationtocareer_da_top3.get` · `GET /resource/i5up-aez6.json` · passed 3/3 live tests, ~242 ms
+`government.educationtocareer_da_top3.get` · `GET /resource/i5up-aez6.json` · passed 3/3 live tests, ~307 ms
 
 This dataset contains school-level expenditures reported by major functional spending category starting with fiscal year 2019. It also includes school-level enrollment, demographic, and performance indicators as well as teacher salary and staffing data. The dataset shows school-level per pupil expenditures by major functional expenditure categories and funding sources, includi…
 
@@ -42,7 +57,7 @@ Example:
 
 ### Commonwealth Cares for Children (C3) Funds by Program
 
-`government.educationtocareer_da_top4.get` · `GET /resource/5722-nbhm.json` · passed 3/3 live tests, ~208 ms
+`government.educationtocareer_da_top4.get` · `GET /resource/5722-nbhm.json` · passed 3/3 live tests, ~322 ms
 
 C3 provides monthly operational funding to child care programs across Massachusetts. Each row in this dataset represents the amount of C3 funds disbursed to a program by fiscal year. The state's fiscal year begins on July 1 and ends on June 30. The C3 funds totals do not include the FY22 Workforce Bonus or FY23 Subsidized Provider Bonus. The data may not reflect all adjustment…
 
@@ -57,7 +72,7 @@ Example:
 
 ### Search the datasets published on educationtocareer.data.mass.gov
 
-`government.educationtocareer_da_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~70 ms
+`government.educationtocareer_da_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~123 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -80,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on educationtocareer.data.mass.gov
 
-`government.educationtocareer_da_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~350 ms
+`government.educationtocareer_da_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~549 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -102,8 +117,4 @@ Example:
 Crawled 1 page(s) on https://educationtocareer.data.mass.gov.
 Forms found: 2 (2 search).
 OpenSearch: https://educationtocareer.data.mass.gov/opensearch.xml
-
-## Not used
-
-- `/resource/i9w6-niyt.json`: failed live test: timeout
 

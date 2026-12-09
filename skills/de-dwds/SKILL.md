@@ -6,13 +6,13 @@ Check German words in the DWDS dictionary: part of speech and dictionary link, a
 - **Website:** https://www.dwds.de/d/api
 - **API:** https://www.dwds.de
 - **robots.txt:** 5 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Part of speech and dictionary entry link for a German word
 
-`text.de_dwds_dictionary.search` · `GET /api/wb/snippet` · passed 3/3 live tests, ~432 ms
+`text.de_dwds_dictionary.search` · `GET /api/wb/snippet` · passed 3/3 live tests, ~277 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### How common a German word is (scale 0 to 6)
 
-`text.de_dwds_frequency.search` · `GET /api/frequency/` · passed 3/3 live tests, ~308 ms
+`text.de_dwds_frequency.search` · `GET /api/frequency/` · passed 3/3 live tests, ~336 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

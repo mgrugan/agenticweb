@@ -6,13 +6,13 @@ Pionex crypto exchange: prices, order books and recent trades.
 - **Website:** https://pionex-doc.gitbook.io/apidocs
 - **API:** https://api.pionex.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### 24-hour price statistics for a market
 
-`finance.pionex_market_data_prices.list` · `GET /api/v1/market/tickers` · passed 3/3 live tests, ~101 ms
+`finance.pionex_market_data_prices.list` · `GET /api/v1/market/tickers` · passed 3/3 live tests, ~164 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Order book for a market
 
-`finance.pionex_market_data_orderbook.get` · `GET /api/v1/market/depth` · passed 3/3 live tests, ~89 ms
+`finance.pionex_market_data_orderbook.get` · `GET /api/v1/market/depth` · passed 3/3 live tests, ~146 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Most recent trades
 
-`finance.pionex_market_data_trades.list` · `GET /api/v1/market/trades` · passed 3/3 live tests, ~105 ms
+`finance.pionex_market_data_trades.list` · `GET /api/v1/market/trades` · passed 3/3 live tests, ~168 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

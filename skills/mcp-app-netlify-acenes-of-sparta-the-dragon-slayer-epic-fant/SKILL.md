@@ -2,7 +2,7 @@
 
 Fantasy book recommendations: ranked reading list of 101 epic fantasy books like the ones you love.
 
-Hosted MCP server `https://acenes-of-sparta-the-dragon-slayer.netlify.app/mcp`, listed in the official MCP registry as `app.netlify.acenes-of-sparta-the-dragon-slayer/epic-fantasy-101-booklist`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://acenes-of-sparta-the-dragon-slayer.netlify.app/mcp`, listed in the official MCP registry as `app.netlify.acenes-of-sparta-the-dragon-slayer/epic-fantasy-101-booklist`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

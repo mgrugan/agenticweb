@@ -6,13 +6,13 @@ Get every member of a given US Senate or House with party, state and ideology sc
 - **Website:** https://voteview.com/data
 - **API:** https://voteview.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Senators of the 118th Congress
 
-`government.us_voteview_congress_congress.get` · `GET /static/data/out/members/S118_members.json` · passed 3/3 live tests, ~89 ms
+`government.us_voteview_congress_congress.get` · `GET /static/data/out/members/S118_members.json` · passed 3/3 live tests, ~83 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Senators of the 117th Congress
 
-`government.us_voteview_congress_congress2.get` · `GET /static/data/out/members/S117_members.json` · passed 3/3 live tests, ~72 ms
+`government.us_voteview_congress_congress2.get` · `GET /static/data/out/members/S117_members.json` · passed 3/3 live tests, ~91 ms
 
 Example:
 

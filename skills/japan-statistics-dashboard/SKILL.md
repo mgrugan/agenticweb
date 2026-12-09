@@ -6,13 +6,13 @@ Headline Japanese government statistics (population, GDP, prices, labour, indust
 - **Website:** https://dashboard.e-stat.go.jp/en/static/api
 - **API:** https://dashboard.e-stat.go.jp
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up what an indicator measures, its unit and its source
 
-`data.japan_statistics_das_statistics.get` · `GET /api/1.0/Json/getIndicatorInfo` · passed 3/3 live tests, ~474 ms
+`data.japan_statistics_das_statistics.get` · `GET /api/1.0/Json/getIndicatorInfo` · passed 3/3 live tests, ~381 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

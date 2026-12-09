@@ -2,7 +2,7 @@
 
 Find free browser games, get recommendations, and read gameplay guides from FoolFish Games.
 
-Hosted MCP server `https://foolfishgames.com/mcp`, listed in the official MCP registry as `com.foolfishgames/games`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://foolfishgames.com/mcp`, listed in the official MCP registry as `com.foolfishgames/games`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

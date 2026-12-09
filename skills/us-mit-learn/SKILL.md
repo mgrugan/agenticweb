@@ -6,13 +6,13 @@ Search MIT's free learning materials, including OpenCourseWare courses, MITx cou
 - **Website:** https://learn.mit.edu
 - **API:** https://api.learn.mit.edu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List MIT courses
 
-`education.us_mit_learn_courses.list` · `GET /api/v1/courses/` · passed 3/3 live tests, ~187 ms
+`education.us_mit_learn_courses.list` · `GET /api/v1/courses/` · passed 3/3 live tests, ~126 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Search MIT courses and learning resources by keyword
 
-`education.us_mit_learn_courses.search` · `GET /api/v1/learning_resources_search/` · passed 3/3 live tests, ~91 ms
+`education.us_mit_learn_courses.search` · `GET /api/v1/learning_resources_search/` · passed 3/3 live tests, ~59 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

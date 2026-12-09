@@ -2,7 +2,7 @@
 
 Does this retailer take offers, and does it price match? Verified answers, checked by a person.
 
-Hosted MCP server `https://registry.bidit.com.au/api/mcp`, listed in the official MCP registry as `au.com.bidit/registry`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://registry.bidit.com.au/api/mcp`, listed in the official MCP registry as `au.com.bidit/registry`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

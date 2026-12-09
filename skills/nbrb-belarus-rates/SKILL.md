@@ -6,13 +6,13 @@ Official Belarusian ruble exchange rates and the refinancing rate from the Natio
 - **Website:** https://www.nbrb.by/apihelp/exrates
 - **API:** https://api.nbrb.by
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### History of the refinancing rate
 
-`finance.nbrb_belarus_rates_rates.get` · `GET /refinancingrate` · passed 3/3 live tests, ~358 ms
+`finance.nbrb_belarus_rates_rates.get` · `GET /refinancingrate` · passed 3/3 live tests, ~282 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Official ruble exchange rates for all currencies today
 
-`finance.nbrb_belarus_rates_fx.list` · `GET /exrates/rates` · passed 3/3 live tests, ~344 ms
+`finance.nbrb_belarus_rates_fx.list` · `GET /exrates/rates` · passed 3/3 live tests, ~277 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Official ruble rate of one currency
 
-`finance.nbrb_belarus_rates_fx.get` · `GET /exrates/rates/{code}` · passed 3/3 live tests, ~509 ms
+`finance.nbrb_belarus_rates_fx.get` · `GET /exrates/rates/{code}` · passed 3/3 live tests, ~287 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Search the Swiss federal, cantonal and city open-data catalogue.
 - **Website:** https://handbook.opendata.swiss/de/content/nutzen/api-nutzen.html
 - **API:** https://opendata.swiss
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Swiss open datasets
 
-`data.ch_opendata_swiss_catalog.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~682 ms
+`data.ch_opendata_swiss_catalog.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~401 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

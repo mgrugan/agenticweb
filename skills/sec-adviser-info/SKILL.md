@@ -6,13 +6,13 @@ Check US registered investment adviser firms and their representatives: registra
 - **Website:** https://adviserinfo.sec.gov/
 - **API:** https://api.adviserinfo.sec.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search investment adviser firms by name
 
-`finance.sec_adviser_firms.search` · `GET /search/firm` · passed 3/3 live tests, ~270 ms
+`finance.sec_adviser_firms.search` · `GET /search/firm` · passed 3/3 live tests, ~246 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get an adviser firm's record by CRD number
 
-`finance.sec_adviser_firms.get` · `GET /search/firm/{crd}` · passed 3/3 live tests, ~158 ms
+`finance.sec_adviser_firms.get` · `GET /search/firm/{crd}` · passed 3/3 live tests, ~195 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Example:
 
 ### Search individual adviser representatives
 
-`finance.sec_adviser_individuals.search` · `GET /search/individual` · passed 3/3 live tests, ~192 ms
+`finance.sec_adviser_individuals.search` · `GET /search/individual` · passed 3/3 live tests, ~302 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

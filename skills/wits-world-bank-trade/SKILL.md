@@ -6,13 +6,13 @@ A country's total exports, imports and average tariffs by year from the World In
 - **Website:** https://wits.worldbank.org/witsapiintro.aspx
 - **API:** https://wits.worldbank.org
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a country's exports to the world by product group for a year
 
-`data.wits_world_bank_trad_trade.get` · `GET /API/V1/SDMX/V21/datasource/tradestats-trade/reporter/{reporter}/year/{year}/partner/wld/product/all/indicator/XPRT-TRD-VL` · passed 3/3 live tests, ~2044 ms
+`data.wits_world_bank_trad_trade.get` · `GET /API/V1/SDMX/V21/datasource/tradestats-trade/reporter/{reporter}/year/{year}/partner/wld/product/all/indicator/XPRT-TRD-VL` · passed 3/3 live tests, ~2341 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### Get a country's imports from the world by product group for a year
 
-`data.wits_world_bank_trad_trade2.get` · `GET /API/V1/SDMX/V21/datasource/tradestats-trade/reporter/{reporter}/year/{year}/partner/wld/product/all/indicator/MPRT-TRD-VL` · passed 3/3 live tests, ~3885 ms
+`data.wits_world_bank_trad_trade2.get` · `GET /API/V1/SDMX/V21/datasource/tradestats-trade/reporter/{reporter}/year/{year}/partner/wld/product/all/indicator/MPRT-TRD-VL` · passed 3/3 live tests, ~3105 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Example:
 
 ### Get the average tariff a country applies by product group
 
-`data.wits_world_bank_trad_trade3.get` · `GET /API/V1/SDMX/V21/datasource/tradestats-tariff/reporter/{reporter}/year/{year}/partner/wld/product/all/indicator/AHS-SMPL-AVRG` · passed 3/3 live tests, ~3709 ms
+`data.wits_world_bank_trad_trade3.get` · `GET /API/V1/SDMX/V21/datasource/tradestats-tariff/reporter/{reporter}/year/{year}/partner/wld/product/all/indicator/AHS-SMPL-AVRG` · passed 3/3 live tests, ~2382 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Current data on NetActuate's data centers, compliance, products, marketplace apps and docs.
 
-Hosted MCP server `https://netactuate.com/mcp`, listed in the official MCP registry as `com.netactuate/net-actuate`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://netactuate.com/mcp`, listed in the official MCP registry as `com.netactuate/net-actuate`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

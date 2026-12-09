@@ -6,13 +6,13 @@ List the US transit agencies on the Umo IQ (formerly NextBus) public feed.
 - **Website:** https://retro.umoiq.com/xmlFeedDocs/NextBusXMLFeed.pdf
 - **API:** https://retro.umoiq.com
 - **robots.txt:** 11 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Transit agencies on the feed
 
-`travel.us_umo_iq_transit_transit.get` · `GET /service/publicJSONFeed` · passed 3/3 live tests, ~133 ms
+`travel.us_umo_iq_transit_transit.get` · `GET /service/publicJSONFeed` · passed 3/3 live tests, ~216 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

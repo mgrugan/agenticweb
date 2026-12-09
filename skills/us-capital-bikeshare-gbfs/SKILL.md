@@ -6,13 +6,13 @@ Get station locations and live bike and dock availability for Capital Bikeshare 
 - **Website:** https://capitalbikeshare.com/system-data
 - **API:** https://gbfs.capitalbikeshare.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### System details
 
-`travel.us_capital_bikeshare_gbfs.get` · `GET /gbfs/en/system_information.json` · passed 3/3 live tests, ~46 ms
+`travel.us_capital_bikeshare_gbfs.get` · `GET /gbfs/en/system_information.json` · passed 3/3 live tests, ~25 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Station names, locations and capacity
 
-`travel.us_capital_bikeshare_gbfs2.get` · `GET /gbfs/en/station_information.json` · passed 3/3 live tests, ~58 ms
+`travel.us_capital_bikeshare_gbfs2.get` · `GET /gbfs/en/station_information.json` · passed 3/3 live tests, ~14 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Live bikes and docks available per station
 
-`travel.us_capital_bikeshare_gbfs3.get` · `GET /gbfs/en/station_status.json` · passed 3/3 live tests, ~60 ms
+`travel.us_capital_bikeshare_gbfs3.get` · `GET /gbfs/en/station_status.json` · passed 3/3 live tests, ~11 ms
 
 Example:
 
@@ -51,5 +51,5 @@ Example:
 
 ## Site map
 
-Crawled 1 page(s) on https://capitalbikeshare.com.
+Crawled 3 page(s) on https://capitalbikeshare.com.
 

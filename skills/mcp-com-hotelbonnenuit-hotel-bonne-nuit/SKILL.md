@@ -2,7 +2,7 @@
 
 Availability, prices and booking with Midtrans payment link for Hôtel Bonne Nuit, Labuan Bajo.
 
-Hosted MCP server `https://hotelbonnenuit.com/wp-json/bonnenuit/v1/mcp`, listed in the official MCP registry as `com.hotelbonnenuit/hotel-bonne-nuit`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://hotelbonnenuit.com/wp-json/bonnenuit/v1/mcp`, listed in the official MCP registry as `com.hotelbonnenuit/hotel-bonne-nuit`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

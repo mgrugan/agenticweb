@@ -6,13 +6,13 @@ Browse the subject areas of the UN Economic Commission for Europe statistics dat
 - **Website:** https://w3.unece.org/PXWeb/en
 - **API:** https://w3.unece.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List subject areas
 
-`data.intl_unece_statistic_pxweb.get` · `GET /PXWeb2015/api/v1/en/STAT/` · passed 3/3 live tests, ~165 ms
+`data.intl_unece_statistic_pxweb.get` · `GET /PXWeb2015/api/v1/en/STAT/` · passed 3/3 live tests, ~340 ms
 
 Example:
 

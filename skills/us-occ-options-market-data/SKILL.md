@@ -6,13 +6,13 @@ The Options Clearing Corporation's daily figures for US listed options and futur
 - **Website:** https://www.theocc.com/market-data/market-data-reports
 - **API:** https://marketdata.theocc.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Total options and futures volume for a date
 
-`finance.us_occ_options_marke_volume.list` · `GET /mdapi/volume-totals` · passed 3/3 live tests, ~261 ms
+`finance.us_occ_options_marke_volume.list` · `GET /mdapi/volume-totals` · passed 3/3 live tests, ~255 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Stock loan transactions and balances for a date
 
-`finance.us_occ_options_marke_stock_loan.get` · `GET /mdapi/stock-loan` · passed 3/3 live tests, ~143 ms
+`finance.us_occ_options_marke_stock_loan.get` · `GET /mdapi/stock-loan` · passed 3/3 live tests, ~138 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

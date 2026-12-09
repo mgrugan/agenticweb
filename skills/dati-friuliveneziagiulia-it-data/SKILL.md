@@ -6,13 +6,13 @@ Open data published by dati.friuliveneziagiulia.it: search its datasets and read
 - **Website:** https://www.dati.friuliveneziagiulia.it
 - **API:** https://www.dati.friuliveneziagiulia.it
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Albo Pretorio
 
-`government.dati_friuliveneziagi_top1.get` · `GET /resource/vny3-2fkg.json` · passed 3/3 live tests, ~656 ms
+`government.dati_friuliveneziagi_top1.get` · `GET /resource/vny3-2fkg.json` · passed 3/3 live tests, ~965 ms
 
 Collezione degli atti pubblicati, alle ore 14.30 della data di aggiornamento del dataset, negli Albi Pretori dei Comuni della Regione Autonoma Friuli Venezia Giulia, che aderiscono alla Convenzione SIIR, limitatamente alle tipologie di atto per le quali i Comuni si avvalgono del servizio come offerto in convenzione.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Strutture Alberghiere e RTA
 
-`government.dati_friuliveneziagi_top2.get` · `GET /resource/fiiw-i5su.json` · passed 3/3 live tests, ~436 ms
+`government.dati_friuliveneziagi_top2.get` · `GET /resource/fiiw-i5su.json` · passed 3/3 live tests, ~417 ms
 
 Il DataSet contiene l'elenco delle strutture alberghiere, comprensive di Alberghi e Residenze turistico alberghiere certificate dai Comuni e dalla Direzione centrale attivita' produttive
 
@@ -42,7 +42,7 @@ Example:
 
 ### Acqua - Acque di classificazione: Sotterranee
 
-`government.dati_friuliveneziagi_top3.get` · `GET /resource/wthn-aebz.json` · passed 3/3 live tests, ~506 ms
+`government.dati_friuliveneziagi_top3.get` · `GET /resource/wthn-aebz.json` · passed 3/3 live tests, ~484 ms
 
 Il report contiene l'elenco dei punti di prelievo per le acque sotterranee di classificazione con i relativi dati di concentrazione delle sostanze riportate.
 
@@ -57,7 +57,7 @@ Example:
 
 ### Corpo elettorale del Comune di Udine 2015
 
-`government.dati_friuliveneziagi_top4.get` · `GET /resource/nfbc-qx8j.json` · passed 3/3 live tests, ~222 ms
+`government.dati_friuliveneziagi_top4.get` · `GET /resource/nfbc-qx8j.json` · passed 3/3 live tests, ~230 ms
 
 Elenco iscritti alle liste regolari del Comune di Udine.
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on dati.friuliveneziagiulia.it
 
-`government.dati_friuliveneziagi_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~155 ms
+`government.dati_friuliveneziagi_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~233 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on dati.friuliveneziagiulia.it
 
-`government.dati_friuliveneziagi_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~1341 ms
+`government.dati_friuliveneziagi_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~496 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

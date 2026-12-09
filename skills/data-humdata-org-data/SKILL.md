@@ -6,13 +6,13 @@ Open data published by The Humanitarian Data Exchange (HDX): search its datasets
 - **Website:** https://data.humdata.org
 - **API:** https://data.humdata.org/api/3/action
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the datasets published on The Humanitarian Data Exchange (HDX)
 
-`government.data_humdata_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~1049 ms
+`government.data_humdata_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~430 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get a dataset's details and download links on The Humanitarian Data Exchange …
 
-`government.data_humdata_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~209 ms
+`government.data_humdata_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~100 ms
 
 Get a dataset's details and download links on The Humanitarian Data Exchange (HDX)
 

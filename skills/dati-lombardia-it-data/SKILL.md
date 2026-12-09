@@ -6,13 +6,13 @@ Open data published by dati.lombardia.it: search its datasets and read their row
 - **Website:** https://www.dati.lombardia.it
 - **API:** https://www.dati.lombardia.it
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Comune Brescia - Elenco Decessi
 
-`government.dati_lombardia_it_da_top1.get` · `GET /resource/avft-pty4.json` · passed 3/3 live tests, ~262 ms
+`government.dati_lombardia_it_da_top1.get` · `GET /resource/avft-pty4.json` · passed 3/3 live tests, ~203 ms
 
 Elenco Decessi
 
@@ -27,7 +27,7 @@ Example:
 
 ### Elenco delle Associazioni di Promozione Sociale
 
-`government.dati_lombardia_it_da_top4.get` · `GET /resource/4twa-i9aj.json` · passed 3/3 live tests, ~487 ms
+`government.dati_lombardia_it_da_top4.get` · `GET /resource/4twa-i9aj.json` · passed 3/3 live tests, ~568 ms
 
 Elenco delle Associazioni di Promozione Sociale iscritte nei Registri Regionale e Provinciali suddivise per Provincia e in ordine alfabetico di Comune, comprensivi delle APS a carattere nazionale. La risorsa contiene le informazioni fino al 2021. Per i dati più aggiornati fare riferimento al Registro Unico Regionale del Terzo Settore(RUNTS) che raccoglie e aggiorna i dati rela…
 
@@ -42,7 +42,7 @@ Example:
 
 ### Search the datasets published on dati.lombardia.it
 
-`government.dati_lombardia_it_da_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~192 ms
+`government.dati_lombardia_it_da_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~145 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Example:
 
 ### Get rows from any dataset on dati.lombardia.it
 
-`government.dati_lombardia_it_da_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~259 ms
+`government.dati_lombardia_it_da_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~201 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

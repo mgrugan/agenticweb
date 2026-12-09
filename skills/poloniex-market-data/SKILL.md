@@ -6,13 +6,13 @@ Live cryptocurrency prices and 24-hour statistics from the Poloniex exchange.
 - **Website:** https://api-docs.poloniex.com/spot/api/public/market-data
 - **API:** https://api.poloniex.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest price and daily change of a pair
 
-`finance.poloniex_market_data_market.get` · `GET /markets/{symbol}/price` · passed 3/3 live tests, ~282 ms
+`finance.poloniex_market_data_market.get` · `GET /markets/{symbol}/price` · passed 3/3 live tests, ~226 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### 24-hour statistics for a pair
 
-`finance.poloniex_market_data_market2.get` · `GET /markets/{symbol}/ticker24h` · passed 3/3 live tests, ~195 ms
+`finance.poloniex_market_data_market2.get` · `GET /markets/{symbol}/ticker24h` · passed 3/3 live tests, ~244 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

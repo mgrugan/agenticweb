@@ -6,13 +6,13 @@ Search the courses of the Technical University of Munich, with titles in German 
 - **Website:** https://api.srv.nat.tum.de/docs
 - **API:** https://api.srv.nat.tum.de
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List or search TUM courses
 
-`education.de_tum_nat_courses_courses.search` · `GET /api/v1/course` · passed 3/3 live tests, ~675 ms
+`education.de_tum_nat_courses_courses.search` · `GET /api/v1/course` · passed 3/3 live tests, ~583 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

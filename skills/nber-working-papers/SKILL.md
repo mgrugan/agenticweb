@@ -6,7 +6,7 @@ Working papers from the National Bureau of Economic Research, the leading US eco
 - **Website:** https://www.nber.org/papers
 - **API:** https://www.nber.org
 - **robots.txt:** 40 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 

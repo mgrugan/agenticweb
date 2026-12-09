@@ -6,13 +6,13 @@ Search the University of South Carolina's digitised photographs, maps, manuscrip
 - **Website:** https://digital.tcl.sc.edu
 - **API:** https://digital.tcl.sc.edu
 - **robots.txt:** 348 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the digital collections by keyword
 
-`education.us_south_carolina_di_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~1106 ms
+`education.us_south_carolina_di_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~1041 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

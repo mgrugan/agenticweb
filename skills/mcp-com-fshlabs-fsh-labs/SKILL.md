@@ -2,7 +2,7 @@
 
 Price and order laser-cut parts and engraved products from FSH Labs. No account or key.
 
-Hosted MCP server `https://www.fshlabs.com/mcp`, listed in the official MCP registry as `com.fshlabs/fsh-labs`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.fshlabs.com/mcp`, listed in the official MCP registry as `com.fshlabs/fsh-labs`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

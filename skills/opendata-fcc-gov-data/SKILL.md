@@ -6,13 +6,13 @@ Open data published by opendata.fcc.gov: search its datasets and read their rows
 - **Website:** https://opendata.fcc.gov
 - **API:** https://opendata.fcc.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### CGB - Consumer Complaints Data
 
-`government.opendata_fcc_data_top1.get` · `GET /resource/3xyp-aqkj.json` · passed 3/3 live tests, ~785 ms
+`government.opendata_fcc_data_top1.get` · `GET /resource/3xyp-aqkj.json` · passed 3/3 live tests, ~672 ms
 
 Individual informal consumer complaint data detailing complaints filed with the Consumer Help Center beginning October 31, 2014. This data represents information selected by the consumer. The FCC does not verify the facts alleged in these complaints.
 
@@ -27,7 +27,7 @@ Example:
 
 ### FCC ODN
 
-`government.opendata_fcc_data_top2.get` · `GET /resource/g8i9-br5r.json` · passed 3/3 live tests, ~227 ms
+`government.opendata_fcc_data_top2.get` · `GET /resource/g8i9-br5r.json` · passed 3/3 live tests, ~414 ms
 
 ODN data format for https://opendata.fcc.gov/Wireline/Wa-Output/mmva-4v2s/data
 
@@ -42,7 +42,7 @@ Example:
 
 ### CSRIC Best Practices
 
-`government.opendata_fcc_data_top3.get` · `GET /resource/qb45-rw2t.json` · passed 3/3 live tests, ~569 ms
+`government.opendata_fcc_data_top3.get` · `GET /resource/qb45-rw2t.json` · passed 3/3 live tests, ~812 ms
 
 The CSRIC Best Practices Search Tool allows you to search CSRIC's collection of Best Practices using a variety of criteria including Network Type, Industry Role, Keywords, Priority Levels, and BP Number. The Communications Security, Reliability and Interoperability Council's (CSRIC) mission is to provide recommendations to the FCC to ensure, among other things, optimal securit…
 
@@ -57,7 +57,7 @@ Example:
 
 ### EAS 2.948 Listed Test Firms
 
-`government.opendata_fcc_data_top4.get` · `GET /resource/naiy-peyd.json` · passed 3/3 live tests, ~153 ms
+`government.opendata_fcc_data_top4.get` · `GET /resource/naiy-peyd.json` · passed 3/3 live tests, ~292 ms
 
 EAS (Equipment Authorization System). The following firms have submitted the information required by Section 2.948 of the FCC Rules for measuring devices subject to Certification under Parts 15 & 18, and have indicated that they are available to the public on a contract basis. This list is provided as a public service. IT IS YOUR RESPONSIBILITY TO SELECT A FIRM THAT IS CAPABLE…
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on opendata.fcc.gov
 
-`government.opendata_fcc_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~72 ms
+`government.opendata_fcc_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~90 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on opendata.fcc.gov
 
-`government.opendata_fcc_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~520 ms
+`government.opendata_fcc_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~886 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

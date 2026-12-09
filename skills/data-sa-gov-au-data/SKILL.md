@@ -6,13 +6,13 @@ Open data published by data.sa.gov.au: search its datasets, see their details an
 - **Website:** https://data.sa.gov.au
 - **API:** https://data.sa.gov.au/data/api/3/action
 - **robots.txt:** 57 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the datasets published on data.sa.gov.au
 
-`government.data_sa_au_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~494 ms
+`government.data_sa_au_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~414 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get a dataset's details and download links on data.sa.gov.au
 
-`government.data_sa_au_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~277 ms
+`government.data_sa_au_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~312 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Example:
 
 ### Get rows from any data table on data.sa.gov.au
 
-`government.data_sa_au_data_rows.search` · `GET /datastore_search` · passed 3/3 live tests, ~392 ms
+`government.data_sa_au_data_rows.search` · `GET /datastore_search` · passed 3/3 live tests, ~459 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

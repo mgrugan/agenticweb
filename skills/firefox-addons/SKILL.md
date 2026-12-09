@@ -6,13 +6,13 @@ Research browser extensions on the Firefox Add-ons store: search by keyword, sor
 - **Website:** https://mozilla.github.io/addons-server/topics/api/addons.html
 - **API:** https://addons.mozilla.org
 - **robots.txt:** 355 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search extensions, most-used first, with ratings and user counts
 
-`shopping.firefox_addons_extensions.search` · `GET /api/v5/addons/search/` · passed 3/3 live tests, ~155 ms
+`shopping.firefox_addons_extensions.search` · `GET /api/v5/addons/search/` · passed 3/3 live tests, ~220 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Example:
 
 ### One extension: daily users, rating, reviews count, last update
 
-`shopping.firefox_addons_extensions.get` · `GET /api/v5/addons/addon/{slug}/` · passed 3/3 live tests, ~120 ms
+`shopping.firefox_addons_extensions.get` · `GET /api/v5/addons/addon/{slug}/` · passed 3/3 live tests, ~123 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Lane County (Eugene) property sales from the last three years: city, account, ma
 - **Website:** https://www.lanecounty.org/
 - **API:** https://lcmaps.lanecounty.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Recent sales in a Lane County city
 
-`government.us_lane_county_or_pr_property_sales.get` · `GET /arcgis/rest/services/AT/AddressParcelSales/MapServer/1/query` · passed 3/3 live tests, ~102 ms
+`government.us_lane_county_or_pr_property_sales.get` · `GET /arcgis/rest/services/AT/AddressParcelSales/MapServer/1/query` · passed 3/3 live tests, ~118 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Calculadoras de treino, nutrição e negócio para personal trainers e busca na TreinoAI Academy.
 
-Hosted MCP server `https://www.treinoai.com.br/mcp`, listed in the official MCP registry as `br.com.treinoai/treinoai`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.treinoai.com.br/mcp`, listed in the official MCP registry as `br.com.treinoai/treinoai`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

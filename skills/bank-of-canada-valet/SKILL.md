@@ -6,13 +6,13 @@ Official Bank of Canada data: daily Canadian dollar exchange rates, the policy i
 - **Website:** https://www.bankofcanada.ca/valet/docs
 - **API:** https://www.bankofcanada.ca
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest daily exchange rates for all major currencies against the Canadian dollar
 
-`finance.bank_of_canada_valet_fx.get` · `GET /valet/observations/group/FX_RATES_DAILY/json` · passed 3/3 live tests, ~124 ms
+`finance.bank_of_canada_valet_fx.get` · `GET /valet/observations/group/FX_RATES_DAILY/json` · passed 3/3 live tests, ~152 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Name and description of a series
 
-`finance.bank_of_canada_valet_series.get` · `GET /valet/series/{series}/json` · passed 3/3 live tests, ~144 ms
+`finance.bank_of_canada_valet_series.get` · `GET /valet/series/{series}/json` · passed 3/3 live tests, ~140 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Most recent values of a series
 
-`finance.bank_of_canada_valet_series2.get` · `GET /valet/observations/{series}/json` · passed 3/3 live tests, ~117 ms
+`finance.bank_of_canada_valet_series2.get` · `GET /valet/observations/{series}/json` · passed 3/3 live tests, ~177 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Example:
 
 ### Values of a series between two dates
 
-`finance.bank_of_canada_valet_series3.get` · `GET /valet/observations/{series}/json` · passed 3/3 live tests, ~47 ms
+`finance.bank_of_canada_valet_series3.get` · `GET /valet/observations/{series}/json` · passed 3/3 live tests, ~238 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

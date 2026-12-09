@@ -6,13 +6,13 @@ Backpack, a regulated crypto exchange: prices, 24-hour statistics, order books a
 - **Website:** https://docs.backpack.exchange/
 - **API:** https://api.backpack.exchange
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### All markets with their trading rules
 
-`finance.backpack_exchange_reference.list` · `GET /api/v1/markets` · passed 3/3 live tests, ~32 ms
+`finance.backpack_exchange_reference.list` · `GET /api/v1/markets` · passed 3/3 live tests, ~56 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Latest price and 24-hour statistics for a market
 
-`finance.backpack_exchange_prices.get` · `GET /api/v1/ticker` · passed 3/3 live tests, ~61 ms
+`finance.backpack_exchange_prices.get` · `GET /api/v1/ticker` · passed 3/3 live tests, ~70 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Order book for a market
 
-`finance.backpack_exchange_orderbook.get` · `GET /api/v1/depth` · passed 3/3 live tests, ~283 ms
+`finance.backpack_exchange_orderbook.get` · `GET /api/v1/depth` · passed 3/3 live tests, ~177 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

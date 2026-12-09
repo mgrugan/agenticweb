@@ -2,7 +2,7 @@
 
 Index of PayperWork's pay-per-call services for agents over x402: lists and describes them. Free.
 
-Hosted MCP server `https://payperwork.app/mcp`, listed in the official MCP registry as `app.payperwork/payperwork`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://payperwork.app/mcp`, listed in the official MCP registry as `app.payperwork/payperwork`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

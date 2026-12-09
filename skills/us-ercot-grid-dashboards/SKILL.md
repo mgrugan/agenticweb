@@ -6,13 +6,13 @@ Live Texas power grid figures from the grid operator: fuel mix, supply and deman
 - **Website:** https://www.ercot.com/gridmktinfo/dashboards
 - **API:** https://www.ercot.com
 - **robots.txt:** 27 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Generation by fuel type in 5-minute steps
 
-`data.us_ercot_grid_dashbo_electricity.get` · `GET /api/1/services/read/dashboards/fuel-mix.json` · passed 3/3 live tests, ~123 ms
+`data.us_ercot_grid_dashbo_electricity.get` · `GET /api/1/services/read/dashboards/fuel-mix.json` · passed 3/3 live tests, ~30 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Hourly demand, capacity and forecast
 
-`data.us_ercot_grid_dashbo_electricity2.get` · `GET /api/1/services/read/dashboards/supply-demand.json` · passed 3/3 live tests, ~48 ms
+`data.us_ercot_grid_dashbo_electricity2.get` · `GET /api/1/services/read/dashboards/supply-demand.json` · passed 3/3 live tests, ~27 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Real-time and day-ahead settlement point prices by hub and zone
 
-`data.us_ercot_grid_dashbo_electricity3.get` · `GET /api/1/services/read/dashboards/system-wide-prices.json` · passed 3/3 live tests, ~38 ms
+`data.us_ercot_grid_dashbo_electricity3.get` · `GET /api/1/services/read/dashboards/system-wide-prices.json` · passed 3/3 live tests, ~19 ms
 
 Example:
 
@@ -51,7 +51,7 @@ Example:
 
 ### Grid condition and physical responsive capability
 
-`data.us_ercot_grid_dashbo_electricity4.get` · `GET /api/1/services/read/dashboards/daily-prc.json` · passed 3/3 live tests, ~30 ms
+`data.us_ercot_grid_dashbo_electricity4.get` · `GET /api/1/services/read/dashboards/daily-prc.json` · passed 3/3 live tests, ~46 ms
 
 Example:
 

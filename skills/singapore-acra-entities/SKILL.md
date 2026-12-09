@@ -6,13 +6,13 @@ Find businesses and organisations registered in Singapore and their Unique Entit
 - **Website:** https://data.gov.sg/datasets/d_3f960c10fed6145404ca7b821f263b87/view
 - **API:** https://data.gov.sg
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Singapore-registered entities by name or UEN
 
-`business.singapore_acra_entit_companies.search` · `GET /api/action/datastore_search` · passed 3/3 live tests, ~3346 ms
+`business.singapore_acra_entit_companies.search` · `GET /api/action/datastore_search` · passed 3/3 live tests, ~3879 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

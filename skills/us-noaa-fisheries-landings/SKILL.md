@@ -6,13 +6,13 @@ Look up US commercial fish landings by species, state and year (pounds and dolla
 - **Website:** https://www.fisheries.noaa.gov/foss
 - **API:** https://apps-st.fisheries.noaa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Commercial landings records
 
-`science.us_noaa_fisheries_la_fisheries.list` · `GET /ods/foss/landings/` · passed 3/3 live tests, ~144 ms
+`science.us_noaa_fisheries_la_fisheries.list` · `GET /ods/foss/landings/` · passed 3/3 live tests, ~107 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

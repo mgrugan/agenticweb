@@ -6,13 +6,13 @@ Search articles, lesson ideas and advocacy resources for US music teachers.
 - **Website:** https://nafme.org
 - **API:** https://nafme.org
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search articles by keyword (titles and links)
 
-`media.us_nafme_music_educa_news.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~897 ms
+`media.us_nafme_music_educa_news.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~953 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

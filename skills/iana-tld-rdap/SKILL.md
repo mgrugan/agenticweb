@@ -6,13 +6,13 @@ Look up who runs a domain ending such as .com, .io or .shop, and find the offici
 - **Website:** https://www.iana.org/domains/root/db
 - **API:** https://rdap.iana.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Who operates a domain ending (TLD) and its name servers
 
-`web.iana_tld_rdap_domains.get` · `GET /domain/{tld}` · passed 3/3 live tests, ~169 ms
+`web.iana_tld_rdap_domains.get` · `GET /domain/{tld}` · passed 3/3 live tests, ~251 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

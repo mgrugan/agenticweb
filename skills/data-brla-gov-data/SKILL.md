@@ -6,28 +6,13 @@ Open data published by data.brla.gov: search its datasets and read their rows.
 - **Website:** https://data.brla.gov
 - **API:** https://data.brla.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
-### Adjudicated Property
-
-`government.data_brla_data_top2.get` · `GET /resource/a4h4-zi7e.json` · passed 3/3 live tests, ~521 ms
-
-In the event that your taxes are not paid by a certain date, the Sheriff's Office will advertise your property for sale to the general public to collect the unpaid taxes. On the advertised date, the property will be subjected to a tax sale. If no one buys the property at the tax sale, the property will then be adjudicated to the Parish of East Baton Rouge in compliance with th…
-
-Example:
-
-```json
-{
-  "action": "government.data_brla_data_top2.get",
-  "inputs": {}
-}
-```
-
 ### Baton Rouge Police Crime Incidents
 
-`government.data_brla_data_top4.get` · `GET /resource/pbin-pcm7.json` · passed 3/3 live tests, ~1696 ms
+`government.data_brla_data_top4.get` · `GET /resource/pbin-pcm7.json` · passed 3/3 live tests, ~442 ms
 
 Crime incident reports beginning January 1, 2021. Includes records for all crimes such as burglaries (vehicle, residential and non-residential), robberies (individual and business), auto theft, homicides and other crimes against people, property and society that occurred within the City of Baton Rouge and responded to by the Baton Rouge Police Department. Please see the discla…
 
@@ -42,7 +27,7 @@ Example:
 
 ### Search the datasets published on data.brla.gov
 
-`government.data_brla_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~116 ms
+`government.data_brla_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~60 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -72,6 +57,7 @@ OpenSearch: https://data.brla.gov/opensearch.xml
 ## Not used
 
 - `/resource/fabb-cnnu.json`: failed live test: response exceeds 1000000 bytes
+- `/resource/a4h4-zi7e.json`: failed live test: unstable response shape
 - `/resource/2tu5-7kif.json`: failed live test: response exceeds 1000000 bytes
 - `/resource/{dataset_id}.json`: failed live test: response exceeds 1000000 bytes
 

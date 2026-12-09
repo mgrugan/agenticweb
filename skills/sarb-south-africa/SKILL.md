@@ -6,13 +6,13 @@ Headline South African figures from the Reserve Bank: the policy (repo) rate, mo
 - **Website:** https://www.resbank.co.za/en/home/what-we-do/statistics/key-statistics
 - **API:** https://custom.resbank.co.za
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Headline rates: inflation, policy rate, prime rate and rand exchange rates
 
-`finance.sarb_south_africa_rates.list` · `GET /SarbWebApi/WebIndicators/HomePageRates` · passed 3/3 live tests, ~678 ms
+`finance.sarb_south_africa_rates.list` · `GET /SarbWebApi/WebIndicators/HomePageRates` · passed 3/3 live tests, ~549 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Current money market, capital market and exchange rates
 
-`finance.sarb_south_africa_rates2.list` · `GET /SarbWebApi/WebIndicators/CurrentMarketRates` · passed 3/3 live tests, ~591 ms
+`finance.sarb_south_africa_rates2.list` · `GET /SarbWebApi/WebIndicators/CurrentMarketRates` · passed 3/3 live tests, ~524 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Latest daily rand exchange rates
 
-`finance.sarb_south_africa_fx.get` · `GET /SarbWebApi/WebIndicators/HistoricalExchangeRatesDaily` · passed 3/3 live tests, ~654 ms
+`finance.sarb_south_africa_fx.get` · `GET /SarbWebApi/WebIndicators/HistoricalExchangeRatesDaily` · passed 3/3 live tests, ~532 ms
 
 Example:
 

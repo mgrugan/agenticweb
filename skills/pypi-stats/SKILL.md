@@ -6,13 +6,13 @@ See how many times a Python package was downloaded in the last day, week and mon
 - **Website:** https://pypistats.org/api/
 - **API:** https://pypistats.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Downloads in the last day, week and month
 
-`developer.pypi_stats_downloads.get` · `GET /api/packages/{package}/recent` · passed 3/3 live tests, ~126 ms
+`developer.pypi_stats_downloads.get` · `GET /api/packages/{package}/recent` · passed 3/3 live tests, ~320 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Daily downloads for the past 180 days
 
-`developer.pypi_stats_downloads2.get` · `GET /api/packages/{package}/overall` · passed 3/3 live tests, ~221 ms
+`developer.pypi_stats_downloads2.get` · `GET /api/packages/{package}/overall` · passed 3/3 live tests, ~173 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Example:
 
 ### Daily downloads split by operating system (Windows, Linux, Mac)
 
-`developer.pypi_stats_downloads3.get` · `GET /api/packages/{package}/system` · passed 3/3 live tests, ~123 ms
+`developer.pypi_stats_downloads3.get` · `GET /api/packages/{package}/system` · passed 3/3 live tests, ~296 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

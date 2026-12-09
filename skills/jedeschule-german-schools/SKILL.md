@@ -6,13 +6,13 @@ A directory of schools across all German federal states, gathered from official 
 - **Website:** https://jedeschule.codefor.de/docs
 - **API:** https://jedeschule.codefor.de
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find German schools by state or name
 
-`education.jedeschule_german_sc_schools.list` · `GET /schools/` · passed 3/3 live tests, ~149 ms
+`education.jedeschule_german_sc_schools.list` · `GET /schools/` · passed 3/3 live tests, ~110 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Example:
 
 ### Get one German school by id
 
-`education.jedeschule_german_sc_schools.get` · `GET /schools/{schoolId}` · passed 3/3 live tests, ~208 ms
+`education.jedeschule_german_sc_schools.get` · `GET /schools/{schoolId}` · passed 3/3 live tests, ~102 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

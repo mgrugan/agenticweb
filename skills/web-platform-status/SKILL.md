@@ -6,13 +6,13 @@ Find out whether a web feature (for example CSS grid) works in all major browser
 - **Website:** https://webstatus.dev/
 - **API:** https://api.webstatus.dev
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search web features and their browser support
 
-`web.web_platform_status_browsers.search` · `GET /v1/features` · passed 3/3 live tests, ~271 ms
+`web.web_platform_status_browsers.search` · `GET /v1/features` · passed 3/3 live tests, ~248 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Browser support of one web feature
 
-`web.web_platform_status_browsers.get` · `GET /v1/features/{feature_id}` · passed 3/3 live tests, ~142 ms
+`web.web_platform_status_browsers.get` · `GET /v1/features/{feature_id}` · passed 3/3 live tests, ~100 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

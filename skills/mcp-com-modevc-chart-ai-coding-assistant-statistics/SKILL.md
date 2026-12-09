@@ -2,7 +2,7 @@
 
 66% of developers use AI coding assistants, but only 48% trust AI output they can validate, a.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-ai-coding-assistant-statistics`, listed in the official MCP registry as `com.modevc/chart-ai-coding-assistant-statistics`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-ai-coding-assistant-statistics`, listed in the official MCP registry as `com.modevc/chart-ai-coding-assistant-statistics`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 LLM rankings from public benchmarks, model comparisons and source-linked results. Updated daily.
 
-Hosted MCP server `https://theaggregate.ai/mcp`, listed in the official MCP registry as `ai.theaggregate/the-aggregate`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://theaggregate.ai/mcp`, listed in the official MCP registry as `ai.theaggregate/the-aggregate`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -5,14 +5,14 @@ Pull rows from Centers for Medicare & Medicaid Services datasets: Medicare enrol
 - **Category:** health
 - **Website:** https://data.cms.gov/
 - **API:** https://data.cms.gov
-- **robots.txt:** 44 rules apply, crawl delay 10s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **robots.txt:** 44 rules apply, crawl delay 15s
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a Provider Data Catalog dataset's title, description, update date and dow…
 
-`health.us_cms_data_providers.get` · `GET /provider-data/api/1/metastore/schemas/dataset/items/{datasetId}` · passed 3/3 live tests, ~179 ms
+`health.us_cms_data_providers.get` · `GET /provider-data/api/1/metastore/schemas/dataset/items/{datasetId}` · passed 3/3 live tests, ~64 ms
 
 Get a Provider Data Catalog dataset's title, description, update date and download links
 
@@ -33,7 +33,7 @@ Example:
 
 ### Get rows from a data.cms.gov dataset, optionally filtered by keyword
 
-`health.us_cms_data_medicare.search` · `GET /data-api/v1/dataset/{datasetId}/data` · passed 3/3 live tests, ~113 ms
+`health.us_cms_data_medicare.search` · `GET /data-api/v1/dataset/{datasetId}/data` · passed 3/3 live tests, ~181 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Example:
 
 ### Get rows from a Provider Data Catalog dataset (e.g. xubh-q36u = Hospital Gene…
 
-`health.us_cms_data_providers2.get` · `GET /provider-data/api/1/datastore/query/{datasetId}/0` · passed 3/3 live tests, ~664 ms
+`health.us_cms_data_providers2.get` · `GET /provider-data/api/1/datastore/query/{datasetId}/0` · passed 3/3 live tests, ~661 ms
 
 Get rows from a Provider Data Catalog dataset (e.g. xubh-q36u = Hospital General Information)
 

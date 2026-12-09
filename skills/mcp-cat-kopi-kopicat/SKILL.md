@@ -2,7 +2,7 @@
 
 Hyperliquid copy trading data: top traders, wallets, markets, KOL calls, picks and bot backtests.
 
-Hosted MCP server `https://app.kopi.cat/mcp`, listed in the official MCP registry as `cat.kopi/kopicat`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://app.kopi.cat/mcp`, listed in the official MCP registry as `cat.kopi/kopicat`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

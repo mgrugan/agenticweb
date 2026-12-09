@@ -6,13 +6,13 @@ Open data published by data.cityofchicago.org: search its datasets and read thei
 - **Website:** https://data.cityofchicago.org
 - **API:** https://data.cityofchicago.org
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the datasets published on data.cityofchicago.org
 
-`government.data_cityofchicago_d_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~148 ms
+`government.data_cityofchicago_d_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~55 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -41,9 +41,9 @@ OpenSearch: https://data.cityofchicago.org/opensearch.xml
 
 ## Not used
 
-- `/resource/ydr8-5enu.json`: failed live test: HTTP 503
-- `/resource/xzkq-xp2w.json`: failed live test: timeout
+- `/resource/ydr8-5enu.json`: failed live test: response exceeds 1000000 bytes
+- `/resource/xzkq-xp2w.json`: failed live test: HTTP 503
 - `/resource/85ca-t3if.json`: failed live test: response exceeds 1000000 bytes
 - `/resource/ijzp-q8t2.json`: failed live test: timeout
-- `/resource/{dataset_id}.json`: failed live test: response exceeds 1000000 bytes
+- `/resource/{dataset_id}.json`: failed live test: HTTP 503
 

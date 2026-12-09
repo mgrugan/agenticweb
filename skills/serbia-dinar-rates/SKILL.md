@@ -6,13 +6,13 @@ National Bank of Serbia dinar exchange rates (middle, buy and sell) served by th
 - **Website:** https://kurs.resenje.org/doc/
 - **API:** https://kurs.resenje.org
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Today's dinar rate for a currency
 
-`finance.serbia_dinar_rates_fx.get` · `GET /api/v1/currencies/{code}/rates/today` · passed 3/3 live tests, ~38 ms
+`finance.serbia_dinar_rates_fx.get` · `GET /api/v1/currencies/{code}/rates/today` · passed 3/3 live tests, ~58 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Dinar rate for a currency on a given day
 
-`finance.serbia_dinar_rates_fx2.get` · `GET /api/v1/currencies/{code}/rates/{date}` · passed 3/3 live tests, ~43 ms
+`finance.serbia_dinar_rates_fx2.get` · `GET /api/v1/currencies/{code}/rates/{date}` · passed 3/3 live tests, ~69 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

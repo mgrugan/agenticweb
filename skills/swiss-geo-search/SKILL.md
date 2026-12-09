@@ -6,13 +6,13 @@ Official Swiss federal map search: find towns, postcodes and addresses in Switze
 - **Website:** https://api3.geo.admin.ch/services/sdiservices.html#search
 - **API:** https://api3.geo.admin.ch
 - **robots.txt:** 6 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Swiss places, postcodes and addresses
 
-`places.swiss_geo_search_geocoding.get` · `GET /rest/services/api/SearchServer` · passed 3/3 live tests, ~267 ms
+`places.swiss_geo_search_geocoding.get` · `GET /rest/services/api/SearchServer` · passed 3/3 live tests, ~755 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

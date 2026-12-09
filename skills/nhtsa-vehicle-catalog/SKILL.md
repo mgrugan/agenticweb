@@ -6,13 +6,13 @@ The official US list of vehicle brands and their models, for example every Tesla
 - **Website:** https://vpic.nhtsa.dot.gov/api/
 - **API:** https://vpic.nhtsa.dot.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### All models of a vehicle brand
 
-`data.nhtsa_vehicle_catalo_vehicles.get` · `GET /api/vehicles/GetModelsForMake/{make}` · passed 3/3 live tests, ~288 ms
+`data.nhtsa_vehicle_catalo_vehicles.get` · `GET /api/vehicles/GetModelsForMake/{make}` · passed 3/3 live tests, ~204 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### All brands that make a type of vehicle
 
-`data.nhtsa_vehicle_catalo_vehicles2.get` · `GET /api/vehicles/GetMakesForVehicleType/{type}` · passed 3/3 live tests, ~564 ms
+`data.nhtsa_vehicle_catalo_vehicles2.get` · `GET /api/vehicles/GetMakesForVehicleType/{type}` · passed 3/3 live tests, ~508 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

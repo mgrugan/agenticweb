@@ -6,13 +6,13 @@ Get the author and ready-made embed code for a public Bluesky post from its link
 - **Website:** https://docs.bsky.app/docs/advanced-guides/oembed
 - **API:** https://embed.bsky.app
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Author and embed code for a Bluesky post
 
-`media.bluesky_oembed_embed.get` · `GET /oembed` · passed 3/3 live tests, ~231 ms
+`media.bluesky_oembed_embed.get` · `GET /oembed` · passed 3/3 live tests, ~282 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

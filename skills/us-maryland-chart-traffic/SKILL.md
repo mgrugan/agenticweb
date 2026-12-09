@@ -6,13 +6,13 @@ Live Maryland highway incidents and traffic camera locations from the state high
 - **Website:** https://chart.maryland.gov/DataFeeds/GetDataFeeds
 - **API:** https://chart.maryland.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Active traffic incidents
 
-`travel.us_maryland_chart_tr_traffic.get` · `GET /DataFeeds/GetIncidentJson` · passed 3/3 live tests, ~145 ms
+`travel.us_maryland_chart_tr_traffic.get` · `GET /DataFeeds/GetIncidentJson` · passed 3/3 live tests, ~54 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Traffic camera locations and feeds
 
-`travel.us_maryland_chart_tr_traffic2.get` · `GET /DataFeeds/GetCamerasJson` · passed 3/3 live tests, ~120 ms
+`travel.us_maryland_chart_tr_traffic2.get` · `GET /DataFeeds/GetCamerasJson` · passed 3/3 live tests, ~139 ms
 
 Example:
 

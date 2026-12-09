@@ -6,13 +6,13 @@ List the health topics the CDC publishes syndicated content about.
 - **Website:** https://tools.cdc.gov/api/docs/info.aspx
 - **API:** https://tools.cdc.gov
 - **robots.txt:** 32 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List CDC content topics
 
-`health.us_cdc_content_topic_health.list` · `GET /api/v2/resources/topics` · passed 3/3 live tests, ~801 ms
+`health.us_cdc_content_topic_health.list` · `GET /api/v2/resources/topics` · passed 3/3 live tests, ~757 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

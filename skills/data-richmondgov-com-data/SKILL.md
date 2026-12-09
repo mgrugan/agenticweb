@@ -6,13 +6,13 @@ Open data published by data.richmondgov.com: search its datasets and read their 
 - **Website:** https://data.richmondgov.com
 - **API:** https://data.richmondgov.com
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Business Licenses
 
-`government.data_richmondgov_dat_top1.get` · `GET /resource/hy5d-7dcv.json` · passed 3/3 live tests, ~276 ms
+`government.data_richmondgov_dat_top1.get` · `GET /resource/hy5d-7dcv.json` · passed 3/3 live tests, ~437 ms
 
 This dataset includes all currently compliant business licenses issued for the current year. The business address provided may be outside the City for out of city businesses licensed to do business within the city, such as contractors. Also, businesses operating as street vendors, peddlers, food carts, etc will use a City Hall address of 900 E Broad Street.
 
@@ -27,7 +27,7 @@ Example:
 
 ### New Datasets
 
-`government.data_richmondgov_dat_top2.get` · `GET /resource/uvs3-g9ps.json` · passed 3/3 live tests, ~1225 ms
+`government.data_richmondgov_dat_top2.get` · `GET /resource/uvs3-g9ps.json` · passed 3/3 live tests, ~115 ms
 
 The most recent batch of new datasets for your perusal!
 
@@ -42,7 +42,7 @@ Example:
 
 ### Delinquent Real Estate Taxes (Six Months or More)
 
-`government.data_richmondgov_dat_top3.get` · `GET /resource/83t5-hbac.json` · passed 3/3 live tests, ~203 ms
+`government.data_richmondgov_dat_top3.get` · `GET /resource/83t5-hbac.json` · passed 3/3 live tests, ~233 ms
 
 List of properties that are delinquent on real estate taxes for six months or more
 
@@ -57,7 +57,7 @@ Example:
 
 ### City Contracts
 
-`government.data_richmondgov_dat_top4.get` · `GET /resource/xqn7-jvv2.json` · passed 3/3 live tests, ~373 ms
+`government.data_richmondgov_dat_top4.get` · `GET /resource/xqn7-jvv2.json` · passed 3/3 live tests, ~375 ms
 
 The Open Data portal provides a list of open and closed city contracts for the past 5 years. This data is updated monthly and includes the following: • agency name • contract number • contract dollar amount • supplier name • procurement type • contract description • solicitation type • effective start and end dates To view the city contracts data, click on the Data tab located…
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on data.richmondgov.com
 
-`government.data_richmondgov_dat_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~115 ms
+`government.data_richmondgov_dat_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~119 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on data.richmondgov.com
 
-`government.data_richmondgov_dat_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~246 ms
+`government.data_richmondgov_dat_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~487 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

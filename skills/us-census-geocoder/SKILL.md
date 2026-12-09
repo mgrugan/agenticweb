@@ -6,13 +6,13 @@ Turn a US street address into map coordinates, or find the state, county and cen
 - **Website:** https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html
 - **API:** https://geocoding.geo.census.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Coordinates of a US street address
 
-`places.us_census_geocoder_geocoding.list` · `GET /geocoder/locations/onelineaddress` · passed 3/3 live tests, ~110 ms
+`places.us_census_geocoder_geocoding.list` · `GET /geocoder/locations/onelineaddress` · passed 3/3 live tests, ~124 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### State, county and census areas at US coordinates
 
-`places.us_census_geocoder_geocoding2.list` · `GET /geocoder/geographies/coordinates` · passed 3/3 live tests, ~219 ms
+`places.us_census_geocoder_geocoding2.list` · `GET /geocoder/geographies/coordinates` · passed 3/3 live tests, ~345 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

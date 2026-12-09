@@ -6,13 +6,13 @@ Search Ohio State University's class schedule by keyword and get course titles, 
 - **Website:** https://classes.osu.edu
 - **API:** https://content.osu.edu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Ohio State classes by keyword
 
-`education.us_ohio_state_classe_courses.search` · `GET /v2/classes/search` · passed 3/3 live tests, ~77 ms
+`education.us_ohio_state_classe_courses.search` · `GET /v2/classes/search` · passed 3/3 live tests, ~115 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

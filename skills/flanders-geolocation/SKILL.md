@@ -6,13 +6,13 @@ Geocode and autocomplete addresses in Flanders and Brussels, returning the stand
 - **Website:** https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/geolocation
 - **API:** https://geo.api.vlaanderen.be
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Geocode a Flemish address
 
-`places.flanders_geolocation_geocoding.search` · `GET /geolocation/v4/Location` · passed 3/3 live tests, ~356 ms
+`places.flanders_geolocation_geocoding.search` · `GET /geolocation/v4/Location` · passed 3/3 live tests, ~224 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Suggest matching addresses for partial text
 
-`places.flanders_geolocation_geocoding2.search` · `GET /geolocation/v4/Suggestion` · passed 3/3 live tests, ~336 ms
+`places.flanders_geolocation_geocoding2.search` · `GET /geolocation/v4/Suggestion` · passed 3/3 live tests, ~368 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

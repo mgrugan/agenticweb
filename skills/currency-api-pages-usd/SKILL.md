@@ -6,13 +6,13 @@ Daily exchange rates for 200+ currencies, crypto and metals against any base suc
 - **Website:** https://github.com/fawazahmed0/exchange-api
 - **API:** https://latest.currency-api.pages.dev
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest rates for a base currency
 
-`finance.currency_api_pages_u_fx.get` · `GET /v1/currencies/{base}.json` · passed 3/3 live tests, ~45 ms
+`finance.currency_api_pages_u_fx.get` · `GET /v1/currencies/{base}.json` · passed 3/3 live tests, ~25 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

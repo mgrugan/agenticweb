@@ -2,7 +2,7 @@
 
 OpenAI's headline model fell from $30 to $2 per million input tokens since Jun 2023: 93% in.
 
-Hosted MCP server `https://modevc.com/api/mcp/chart-llm-api-pricing-history`, listed in the official MCP registry as `com.modevc/chart-llm-api-pricing-history`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://modevc.com/api/mcp/chart-llm-api-pricing-history`, listed in the official MCP registry as `com.modevc/chart-llm-api-pricing-history`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

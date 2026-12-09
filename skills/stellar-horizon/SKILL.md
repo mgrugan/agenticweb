@@ -6,13 +6,13 @@ The Stellar payments network through its official Horizon service: recent ledger
 - **Website:** https://developers.stellar.org/docs/data/apis/horizon
 - **API:** https://horizon.stellar.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current network fee statistics
 
-`finance.stellar_horizon_chain.list` · `GET /fee_stats` · passed 3/3 live tests, ~34 ms
+`finance.stellar_horizon_chain.list` · `GET /fee_stats` · passed 3/3 live tests, ~37 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Most recent ledgers with transaction counts and fees
 
-`finance.stellar_horizon_chain2.list` · `GET /ledgers` · passed 3/3 live tests, ~36 ms
+`finance.stellar_horizon_chain2.list` · `GET /ledgers` · passed 3/3 live tests, ~25 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Example:
 
 ### Issued assets by code, with holders and amounts
 
-`finance.stellar_horizon_assets.list` · `GET /assets` · passed 3/3 live tests, ~220 ms
+`finance.stellar_horizon_assets.list` · `GET /assets` · passed 3/3 live tests, ~203 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ India's official consumer price index, labour force survey (employment, unemploy
 - **Website:** https://www.mospi.gov.in/
 - **API:** https://api.mospi.gov.in
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get India's consumer price index and inflation by state, sector and group
 
-`data.india_mospi_statisti_prices.get` · `GET /api/cpi/getCPIIndex` · passed 3/3 live tests, ~448 ms
+`data.india_mospi_statisti_prices.get` · `GET /api/cpi/getCPIIndex` · passed 3/3 live tests, ~729 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Example:
 
 ### Get labour force survey results (participation, unemployment, wages)
 
-`data.india_mospi_statisti_labour.get` · `GET /api/plfs/getData` · passed 3/3 live tests, ~505 ms
+`data.india_mospi_statisti_labour.get` · `GET /api/plfs/getData` · passed 3/3 live tests, ~467 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Example:
 
 ### Get India's national accounts figures (GDP, GVA and components)
 
-`data.india_mospi_statisti_gdp.get` · `GET /api/nas/getNASData` · passed 3/3 live tests, ~614 ms
+`data.india_mospi_statisti_gdp.get` · `GET /api/nas/getNASData` · passed 3/3 live tests, ~450 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

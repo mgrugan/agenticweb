@@ -2,7 +2,7 @@
 
 Calder workspace preview: deployment tools, retrieval, scoped account exports, and evaluations.
 
-Hosted MCP server `https://mcp.calderinference.com/mcp`, listed in the official MCP registry as `com.calderinference/workspace`. Screened 2026-12-06: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.calderinference.com/mcp`, listed in the official MCP registry as `com.calderinference/workspace`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

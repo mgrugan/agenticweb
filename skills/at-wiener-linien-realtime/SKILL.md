@@ -6,13 +6,13 @@ Get live departures for a Vienna public transport stop.
 - **Website:** https://www.wienerlinien.at/open-data
 - **API:** https://www.wienerlinien.at
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Live departures for a stop
 
-`travel.at_wiener_linien_rea_vienna.get` · `GET /ogd_realtime/monitor` · passed 3/3 live tests, ~191 ms
+`travel.at_wiener_linien_rea_vienna.get` · `GET /ogd_realtime/monitor` · passed 3/3 live tests, ~200 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -1,0 +1,174 @@
+{
+  "name": "com.ivssuk/instant-pricing",
+  "title": "IVSS Instant pricing",
+  "description": "Vehicle shipping guide prices by route, and an exact IVSS quotation once the user confirms.",
+  "url": "https://ivssuk.com/mcp",
+  "tools": [
+    {
+      "name": "list_routes",
+      "title": "List IVSS shipping routes",
+      "description": "Use this when the user asks where IVSS (International Vehicle Shipping Services, UK; member of BIFA and FIATA) ships vehicles. Returns the routes that have published guide prices. No prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.instant_pricing_list_routes.get"
+    },
+    {
+      "name": "get_sailings",
+      "title": "Next IVSS sailings for a route (RORO and container)",
+      "description": "Use this when the user asks when the next ship leaves for a route, or which sailings there are in a month. Returns upcoming sailings (vessel, port of loading, port of discharge, departure and arrival dates, RORO or container) from the IVSS sailing schedule, with the time the schedule was last verified. Dates are subject to confirmation at booking; if the schedule data is out of date the tool says so and gives no dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Where the vehicle ships from: a country (e.g. \"UK\", \"Germany\", \"USA\"), a region (europe, north-america, south-america, oceania ...) or a port code (e.g. GBSOU)"
+          },
+          "to": {
+            "type": "string",
+            "description": "Where it ships to: country, region or port code, e.g. \"Canada\", \"south-america\", \"AUMEL\""
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "roro",
+              "container",
+              "both"
+            ],
+            "description": "Optional, default both"
+          },
+          "month": {
+            "type": "string",
+            "description": "Optional, YYYY-MM within the next 12 months"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.instant_pricing_get_sailings.get"
+    },
+    {
+      "name": "check_vehicle_fit",
+      "title": "Can IVSS ship this vehicle, and how (container or RORO)?",
+      "description": "Use this when the user asks whether their vehicle fits in a shipping container, whether it must go RORO, or what the rules are for fuel, gas bottles, leisure batteries, electric or hybrid vehicles, and customs or temporary import. Returns the IVSS rules for the vehicle described, with links. No prices: call get_indicative_price or request_exact_quote for those. IVSS confirms suitability for the exact route with the quote.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "length_m": {
+            "type": "number",
+            "description": "Overall length in metres, including racks, ladders and tow bars"
+          },
+          "width_m": {
+            "type": "number",
+            "description": "Overall width in metres, including mirrors"
+          },
+          "height_m": {
+            "type": "number",
+            "description": "Overall height in metres, including roof racks, tents and aerials"
+          },
+          "fuel": {
+            "type": "string",
+            "enum": [
+              "petrol",
+              "diesel",
+              "electric",
+              "hybrid",
+              "lpg",
+              "other"
+            ],
+            "description": "Optional"
+          },
+          "gas_bottles": {
+            "type": "boolean",
+            "description": "Optional: the vehicle has gas bottles or a fixed gas tank (campers, motorhomes)"
+          },
+          "lithium_leisure_battery": {
+            "type": "boolean",
+            "description": "Optional: the vehicle has a lithium leisure battery"
+          },
+          "to_country": {
+            "type": "string",
+            "description": "Optional: destination country, for the customs and temporary import pointer"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.instant_pricing_check_vehicle_fit.get"
+    },
+    {
+      "name": "get_price_by_dimensions",
+      "title": "IVSS indicative RORO price for this vehicle (by size)",
+      "description": "Use this when the user gives the route and their vehicle (type and, for anything bigger than a car, its length, width and height) and wants an indicative price. Returns a rounded price range from the IVSS pricing engine (the same one as Instant pricing): sea freight, export handling and destination port costs, before import duty and taxes. Not a quote, no email, nothing is stored. For the exact itemised price use Instant pricing or request_exact_quote.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "from_country",
+          "to_country",
+          "vehicle_type"
+        ],
+        "properties": {
+          "from_country": {
+            "type": "string",
+            "description": "Country the vehicle ships from, e.g. \"United Kingdom\", \"Germany\""
+          },
+          "to_country": {
+            "type": "string",
+            "description": "Country it ships to, e.g. \"United States\", \"Australia\""
+          },
+          "vehicle_type": {
+            "type": "string",
+            "enum": [
+              "Motorcycle",
+              "Normal Car (Sedan)",
+              "4x4",
+              "4x4 Camper (converted or slide on)",
+              "Campervan / Motorhome / RV",
+              "Expedition Truck",
+              "Van (commercial)",
+              "Truck (commercial)",
+              "Trailer",
+              "Equipment / Machinery"
+            ]
+          },
+          "length_m": {
+            "type": "number",
+            "description": "Overall length in metres (optional for a car or 4x4)"
+          },
+          "width_m": {
+            "type": "number",
+            "description": "Overall width in metres, including mirrors"
+          },
+          "height_m": {
+            "type": "number",
+            "description": "Overall height in metres, including roof racks"
+          },
+          "weight_kg": {
+            "type": "number",
+            "description": "Optional"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "Temporary Import",
+              "Permanent Import",
+              "Returning to country of origin",
+              "Transfer of residence"
+            ],
+            "description": "Optional, default Permanent Import"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "from_country": "London",
+        "to_country": "London",
+        "vehicle_type": "Motorcycle"
+      },
+      "key": "tools.instant_pricing_get_price_by_dimensions.get"
+    }
+  ]
+}

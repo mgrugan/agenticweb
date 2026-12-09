@@ -6,13 +6,13 @@ Open data published by data.energystar.gov: search its datasets and read their r
 - **Website:** https://data.energystar.gov
 - **API:** https://data.energystar.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### ENERGY STAR Certified Residential Clothes Washers
 
-`government.data_energystar_data_top2.get` · `GET /resource/bghd-e2wd.json` · passed 3/3 live tests, ~252 ms
+`government.data_energystar_data_top2.get` · `GET /resource/bghd-e2wd.json` · passed 3/3 live tests, ~298 ms
 
 Certified models meet all ENERGY STAR requirements as listed in the Version 8.0 and Version 8.1 ENERGY STAR Program Requirements for Clothes Washers that are effective as of February 5, 2018. A detailed listing of key efficiency criteria are available at https://www.energystar.gov/products/appliances/clothes_washers/key_product_criteria
 
@@ -27,7 +27,7 @@ Example:
 
 ### ENERGY STAR Certified Smart Thermostats
 
-`government.data_energystar_data_top3.get` · `GET /resource/7p2p-wkbf.json` · passed 3/3 live tests, ~211 ms
+`government.data_energystar_data_top3.get` · `GET /resource/7p2p-wkbf.json` · passed 3/3 live tests, ~347 ms
 
 Certified models meet all ENERGY STAR requirements as listed in the Version 1.0 ENERGY STAR Program Requirements for Connected Thermostats that are effective as of December 23, 2016. A detailed listing of key efficiency criteria are available at https://www.energystar.gov/products/heating_cooling/smart_thermostats/key_product_criteria.
 
@@ -42,7 +42,7 @@ Example:
 
 ### ENERGY STAR Certified Commercial Dishwashers
 
-`government.data_energystar_data_top4.get` · `GET /resource/pk8q-dim8.json` · passed 3/3 live tests, ~341 ms
+`government.data_energystar_data_top4.get` · `GET /resource/pk8q-dim8.json` · passed 3/3 live tests, ~311 ms
 
 Certified models meet all ENERGY STAR requirements as listed in the Version 3.0 ENERGY STAR Program Requirements for Commercial Dishwashers that are effective as of July 27, 2021. A detailed listing of key efficiency criteria are available at https://www.energystar.gov/products/commercial_food_service_equipment/commercial_dishwashers/key_product_criteria.
 
@@ -57,7 +57,7 @@ Example:
 
 ### Search the datasets published on data.energystar.gov
 
-`government.data_energystar_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~114 ms
+`government.data_energystar_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~69 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

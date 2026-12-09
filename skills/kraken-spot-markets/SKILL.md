@@ -6,13 +6,13 @@ Kraken, a US-based cryptocurrency exchange: live prices, daily candles, order bo
 - **Website:** https://docs.kraken.com/api/docs/rest-api/get-ticker-information
 - **API:** https://api.kraken.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Whether the exchange is online, in maintenance or cancel-only
 
-`finance.kraken_spot_markets_status.list` · `GET /0/public/SystemStatus` · passed 3/3 live tests, ~123 ms
+`finance.kraken_spot_markets_status.list` · `GET /0/public/SystemStatus` · passed 3/3 live tests, ~113 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Latest price, bid, ask, 24-hour volume, high and low for a pair
 
-`finance.kraken_spot_markets_prices.get` · `GET /0/public/Ticker` · passed 3/3 live tests, ~28 ms
+`finance.kraken_spot_markets_prices.get` · `GET /0/public/Ticker` · passed 3/3 live tests, ~29 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### An asset's name, decimals and status
 
-`finance.kraken_spot_markets_reference.list` · `GET /0/public/Assets` · passed 3/3 live tests, ~129 ms
+`finance.kraken_spot_markets_reference.list` · `GET /0/public/Assets` · passed 3/3 live tests, ~130 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Example:
 
 ### Open, high, low, close and volume candles
 
-`finance.kraken_spot_markets_prices2.get` · `GET /0/public/OHLC` · passed 3/3 live tests, ~94 ms
+`finance.kraken_spot_markets_prices2.get` · `GET /0/public/OHLC` · passed 3/3 live tests, ~29 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -84,7 +84,7 @@ Example:
 
 ### Best bids and asks
 
-`finance.kraken_spot_markets_orderbook.get` · `GET /0/public/Depth` · passed 3/3 live tests, ~61 ms
+`finance.kraken_spot_markets_orderbook.get` · `GET /0/public/Depth` · passed 3/3 live tests, ~84 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

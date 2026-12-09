@@ -5,14 +5,14 @@ Search official Canadian place names and get their province, type and coordinate
 - **Category:** places
 - **Website:** https://natural-resources.canada.ca/earth-sciences/geography/geographical-names-board-canada/about-canadian-geographical-names-database/9180
 - **API:** https://geogratis.gc.ca
-- **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **robots.txt:** 12 rules apply
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search place names
 
-`places.ca_geogratis_geoname_canada.search` · `GET /services/geoname/en/geonames.json` · passed 3/3 live tests, ~390 ms
+`places.ca_geogratis_geoname_canada.search` · `GET /services/geoname/en/geonames.json` · passed 3/3 live tests, ~932 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

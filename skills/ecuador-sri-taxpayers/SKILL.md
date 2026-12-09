@@ -6,13 +6,13 @@ Ecuador's tax authority register: taxpayer name, status, regime and activity by 
 - **Website:** https://srienlinea.sri.gob.ec/
 - **API:** https://srienlinea.sri.gob.ec
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Taxpayer record by RUC
 
-`government.ecuador_sri_taxpayer_taxpayers.get` · `GET /sri-catastro-sujeto-servicio-internet/rest/ConsolidadoContribuyente/obtenerPorNumerosRuc` · passed 3/3 live tests, ~245 ms
+`government.ecuador_sri_taxpayer_taxpayers.get` · `GET /sri-catastro-sujeto-servicio-internet/rest/ConsolidadoContribuyente/obtenerPorNumerosRuc` · passed 3/3 live tests, ~165 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

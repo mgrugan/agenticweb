@@ -6,13 +6,13 @@ Recent earthquakes felt in Japan and the official weather outlook for Japanese p
 - **Website:** https://www.jma.go.jp/jma/indexe.html
 - **API:** https://www.jma.go.jp
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Recent earthquakes in Japan with magnitude and intensity
 
-`weather.jp_jma_earthquakes.get` · `GET /bosai/quake/data/list.json` · passed 3/3 live tests, ~62 ms
+`weather.jp_jma_earthquakes.get` · `GET /bosai/quake/data/list.json` · passed 3/3 live tests, ~60 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Weather outlook for a prefecture (in Japanese)
 
-`weather.jp_jma_weather.get` · `GET /bosai/forecast/data/overview_forecast/{areaFile}` · passed 3/3 live tests, ~202 ms
+`weather.jp_jma_weather.get` · `GET /bosai/forecast/data/overview_forecast/{areaFile}` · passed 3/3 live tests, ~89 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

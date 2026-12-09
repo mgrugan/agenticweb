@@ -6,13 +6,13 @@ Search Brown University Library's digital repository of historical prints, manus
 - **Website:** https://repository.library.brown.edu/studio/api-docs/
 - **API:** https://repository.library.brown.edu
 - **robots.txt:** 7 rules apply, crawl delay 30s
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the repository by keyword
 
-`education.us_brown_digital_rep_archives.search` · `GET /api/search/` · passed 3/3 live tests, ~123 ms
+`education.us_brown_digital_rep_archives.search` · `GET /api/search/` · passed 3/3 live tests, ~116 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

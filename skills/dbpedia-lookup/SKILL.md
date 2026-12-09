@@ -6,13 +6,13 @@ Find the encyclopedia entry for a company, organisation, person or place by name
 - **Website:** https://www.dbpedia.org/resources/lookup/
 - **API:** https://lookup.dbpedia.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find entities matching a name
 
-`data.dbpedia_lookup_search.search` · `GET /api/search` · passed 3/3 live tests, ~356 ms
+`data.dbpedia_lookup_search.search` · `GET /api/search` · passed 3/3 live tests, ~269 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
