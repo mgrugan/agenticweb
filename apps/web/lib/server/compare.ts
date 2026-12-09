@@ -66,7 +66,7 @@ export type Backend = {
 
 const ANSWER_RULE = "Answer in at most two short sentences of plain text, with the actual figures or names. No links, lists or markup.";
 const TESSERACT_SYSTEM = `You answer questions with live data from Tesseract, a library of tested website actions.
-1. Call find_actions with one to three general keywords for the kind of task (for example "tube status" or "exchange rate"), never the specific values.
+1. Call find_actions with the two or three main nouns of the question, in the question's own words (for example "exchange rate" or "weather forecast"), never the specific values. If the first search has nothing suitable, try once more with different words.
 2. Call run_action once with the best action's key and the inputs its schema asks for.
 3. ${ANSWER_RULE}
 If nothing suitable is found, say so in one sentence.`;
@@ -76,7 +76,7 @@ const TOOLS: Anthropic.Tool[] = [
   {
     name: "find_actions",
     description: "Search Tesseract's library of tested, read-only website actions. Returns matching actions with their keys and input fields.",
-    input_schema: { type: "object", properties: { query: { type: "string", description: "One to three general keywords." } }, required: ["query"], additionalProperties: false },
+    input_schema: { type: "object", properties: { query: { type: "string", description: "Two or three main nouns from the question." } }, required: ["query"], additionalProperties: false },
   },
   {
     name: "run_action",

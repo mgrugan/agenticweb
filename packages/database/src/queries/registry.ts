@@ -155,7 +155,7 @@ export async function listServices(db: Database, orgId: string, limit = 5_000): 
 }
 
 /** Search ranks at most this many matches; a very common word can match most of a large library. */
-const SEARCH_CANDIDATES = 3_000;
+const SEARCH_CANDIDATES = 600;
 
 /**
  * Keyword search over usable actions. Every lookup goes through the full-text index and a bounded set of
@@ -205,7 +205,7 @@ export async function searchActions(db: Database, orgId: string, req: ActionSear
       if (!total) continue;
       where = inArray(actions.id, db.select({ id: actions.id }).from(actions).where(candidates).limit(SEARCH_CANDIDATES));
       // Hand-picked sites get a small head start over the bulk-added organisation sites.
-      rank = sql`ts_rank(${vector}, ${tsq}) + case when ${actions.key} = ${q} then 1 else 0 end + case when ${services.slug} like 'org-%' then 0 else 0.05 end`;
+      rank = sql`ts_rank(${vector}, ${tsq}) + case when ${actions.key} = ${q} then 1 else 0 end + case when ${services.slug} like 'org-%' or ${services.slug} like 'mcp-%' then 0 else 0.15 end`;
       break;
     }
     if (!rank) return { items: [], total: 0, limit: req.limit, offset: req.offset };
