@@ -41,7 +41,7 @@ describe("live test: runs", () => {
     expect(r.inputTokens).toBe(3_300);
     expect(r.outputTokens).toBe(95);
     expect(r.answer).toBe("All lines have a good service. See");
-    expect(r.steps).toEqual(["Searched actions: tube status", "Ran travel.tfl_london_status.get"]);
+    expect(r.steps).toEqual(["Looked up actions", "Searched actions: tube status", "Ran travel.tfl_london_status.get"]);
     expect(t.ran).toEqual(["travel.tfl_london_status.get"]);
   });
 

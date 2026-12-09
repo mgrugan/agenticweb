@@ -18,7 +18,12 @@ import { consumerKey, upstream } from "./upstream";
 export const PROMPTS = [
   { id: "tube", text: "Is the London Underground running normally right now? Name any lines with delays." },
   { id: "fx", text: "How many euros is 250 US dollars at today's exchange rate?" },
-  { id: "news", text: "What are the top three stories on Hacker News right now?" },
+  { id: "news", text: "What are the top three stories on Hacker News right now, and how many points does each have?" },
+  { id: "carbon", text: "What is the carbon intensity of Great Britain's electricity grid right now, in grams of CO2 per kWh?" },
+  { id: "npm", text: "How many times was the npm package react downloaded in the last week?" },
+  { id: "btcfee", text: "What Bitcoin transaction fee is recommended right now for the fastest confirmation, in sat/vB?" },
+  { id: "space", text: "How many people are in space right now, and what are their names?" },
+  { id: "kp", text: "What is the latest planetary K-index reported by NOAA space weather?" },
 ] as const;
 export type Side = "tesseract" | "claude";
 
@@ -66,8 +71,8 @@ export type Backend = {
 
 const ANSWER_RULE = "Answer in at most two short sentences of plain text, with the actual figures or names. No links, lists or markup.";
 const TESSERACT_SYSTEM = `You answer questions with live data from Tesseract, a library of tested website actions.
-1. Call find_actions with the two or three main nouns of the question, in the question's own words (for example "exchange rate" or "weather forecast"), never the specific values. If the first search has nothing suitable, try once more with different words.
-2. Call run_action once with the best action's key and the inputs its schema asks for.
+1. The message lists actions Tesseract already found for the question. If one fits, call run_action straight away with its key and the inputs its schema asks for.
+2. Only if none fits, call find_actions with the two or three main nouns of the question, in the question's own words, never the specific values, then run the best result.
 3. ${ANSWER_RULE}
 If nothing suitable is found, say so in one sentence.`;
 const CLAUDE_SYSTEM = `You answer questions that need current information. Use web search to get live data. ${ANSWER_RULE}`;
@@ -90,6 +95,15 @@ const TOOLS: Anthropic.Tool[] = [
   },
 ];
 
+const STOP = new Set(
+  "a an and any are as at be by did do does each for from has have how i in is it its many much me my name now of on or reported right so tell than that the their there these this times to today was were what when where which who with you your latest current currently recommended".split(" "),
+);
+/** The question's content words, for the library lookup. */
+export function keywords(question: string): string {
+  const words = (question.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => w.length > 1 && !STOP.has(w));
+  return [...new Set(words)].slice(0, 8).join(" ");
+}
+
 function tidy(text: string): string {
   const t = cleanText(text)
     .replace(/\b(?:https?:\/\/|www\.)\S+/gi, "")
@@ -104,9 +118,21 @@ const tokensIn = (u: Anthropic.Usage) => u.input_tokens + (u.cache_creation_inpu
 /** Claude with Tesseract's two tools. Every model request in the loop counts toward the totals. */
 export async function runTesseract(deps: { create: Create; backend: Backend; model: string }, prompt: string, signal: AbortSignal): Promise<Omit<Measured, "at" | "prompt">> {
   const started = Date.now();
-  const messages: Anthropic.MessageParam[] = [{ role: "user", content: prompt }];
   const allowed = new Set<string>();
   const steps: string[] = [];
+  const usable = (found: ActionDTO[]) => found.filter((a) => a.sideEffect === "read" && a.status === "active" && !a.serviceSlug.startsWith("demo-")).slice(0, 6);
+  const brief = (found: ActionDTO[]) => JSON.stringify(found.map((a) => ({ key: a.key, name: a.name, description: a.description.slice(0, 200), site: a.serviceSlug, inputs: a.inputSchema })));
+  // Tesseract looks the question up in its library before the model's first turn, which saves a round trip.
+  // That lookup is inside the measured time. If it finds nothing useful the model can still search itself.
+  let first: ActionDTO[] = [];
+  try {
+    first = usable(await deps.backend.search(keywords(prompt)));
+  } catch {
+    first = [];
+  }
+  for (const a of first) allowed.add(a.key);
+  if (first.length) steps.push("Looked up actions");
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content: first.length ? `${prompt}\n\nActions found for this question:\n${brief(first)}` : prompt }];
   let inputTokens = 0;
   let outputTokens = 0;
   let answer = "";
@@ -129,17 +155,17 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
       try {
         if (block.name === "find_actions") {
           const query = cleanText(String(input.query ?? "")).slice(0, 120);
-          const found = (await deps.backend.search(query)).filter((a) => a.sideEffect === "read" && a.status === "active" && !a.serviceSlug.startsWith("demo-")).slice(0, 6);
+          const found = usable(await deps.backend.search(query));
           for (const a of found) allowed.add(a.key);
           steps.push(`Searched actions: ${query}`);
-          content = JSON.stringify(found.map((a) => ({ key: a.key, name: a.name, description: a.description.slice(0, 200), site: a.serviceSlug, inputs: a.inputSchema })));
+          content = brief(found);
         } else if (block.name === "run_action") {
           const key = String(input.key ?? "");
           if (!allowed.has(key)) throw new Error("Unknown action key. Use a key that find_actions returned.");
           const inputs = input.inputs && typeof input.inputs === "object" && !Array.isArray(input.inputs) ? (input.inputs as Record<string, unknown>) : {};
           const out = await deps.backend.run(key, inputs);
           steps.push(`Ran ${key}`);
-          content = JSON.stringify({ status: out.execution.status, error: out.execution.error, output: out.output }).slice(0, 6_000);
+          content = JSON.stringify({ status: out.execution.status, error: out.execution.error, output: out.output }).slice(0, 9_000);
         } else throw new Error("Unknown tool.");
       } catch (e) {
         isError = true;

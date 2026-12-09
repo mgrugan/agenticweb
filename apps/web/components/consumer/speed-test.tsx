@@ -171,6 +171,7 @@ export function SpeedTest() {
               [
                 ["Tokens", total(both.t), total(both.c), maxTokens, num],
                 ["Time", both.t.ms, both.c.ms, maxMs, secs],
+                ["Cost", both.t.costUsd * 1e6, both.c.costUsd * 1e6, Math.max(both.t.costUsd, both.c.costUsd) * 1e6, (v: number) => `$${(v / 1e6).toFixed(4)}`],
               ] as const
             ).map(([label, a, b, max, fmt]) => (
               <div key={label} className="st-bar-group">
@@ -192,7 +193,7 @@ export function SpeedTest() {
       <p className="c-muted c-small st-foot">
         {question ? <>Question sent to both: &ldquo;{question}&rdquo; </> : null}
         Both runs use the same model{info ? ` (${info.model})` : ""}. Tokens are every input and output token the model used across the whole run, including what it
-        read from tools or search results. Time is start to final answer, measured on our server. Results vary from run to run.
+        read from tools or search results. Time is start to final answer, measured on our server; on the Tesseract side it includes looking the question up in the library before the model starts. Cost is the model&rsquo;s list price for those tokens plus the web search fee. Results vary from run to run.
       </p>
     </div>
   );
