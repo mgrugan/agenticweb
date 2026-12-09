@@ -1,6 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { ActionDTO, ExecutionResultDTO } from "@iae/shared-types";
 import { cleanText, clientIp, Limiter, priceUsd, sameOrigin } from "./chat";
+import { buildIndex, lookup, type Listed } from "./lookup";
+import { libraryListing } from "./stats";
 import { consumerKey, upstream } from "./upstream";
 
 /**
@@ -278,8 +280,30 @@ async function api<T>(method: "GET" | "POST", path: string, body?: unknown): Pro
   if (!res.ok) throw new Error(`The action service answered ${res.status}.`);
   return (await res.json()) as T;
 }
+let indexed: { from: Listed[]; index: ReturnType<typeof buildIndex> } | null = null;
+/** Quick lookups use the listing the site already holds in memory; null until that listing is there. */
+function fromMemory(query: string): ActionDTO[] | null {
+  const from = libraryListing();
+  if (!from.length || from[0]!.sideEffect === undefined) return null;
+  if (indexed?.from !== from) indexed = { from, index: buildIndex(from) };
+  return lookup(indexed.index, query, 12).map(
+    (a) =>
+      ({
+        key: a.key,
+        name: a.name,
+        description: a.description,
+        serviceSlug: a.serviceSlug,
+        sideEffect: a.sideEffect,
+        status: "active",
+        inputSchema: a.needsInput ? { required: ["call find_actions with this action's name to get its input fields"] } : { type: "object", required: [], properties: {} },
+      }) as unknown as ActionDTO,
+  );
+}
+/** Called when the test page loads, so the first run does not pay for building the index. */
+export const warmLookup = (): void => void fromMemory("warm");
 export const tesseractBackend: Backend = {
-  search: async (query, quick) => (await api<{ items: ActionDTO[] }>("POST", "/v1/actions/search", { query, status: "active", limit: 12, ...(quick ? { match: "any" } : {}) })).items,
+  search: async (query, quick) =>
+    (quick ? fromMemory(query) : null) ?? (await api<{ items: ActionDTO[] }>("POST", "/v1/actions/search", { query, status: "active", limit: 12, ...(quick ? { match: "any" } : {}) })).items,
   run: (action, inputs) => api<ExecutionResultDTO>("POST", "/v1/executions", { action, inputs, constraints: { environment: "sandbox" } }),
 };
 

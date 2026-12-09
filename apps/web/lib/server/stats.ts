@@ -125,7 +125,17 @@ async function json<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-type ListedAction = Pick<ActionDTO, "key" | "name" | "description" | "category" | "serviceSlug">;
+type ListedAction = Pick<ActionDTO, "key" | "name" | "description" | "category" | "serviceSlug"> & { sideEffect?: string; needsInput?: boolean };
+
+let listing: ListedAction[] = [];
+/**
+ * The library listing from the last snapshot, for finding actions without a database query. Empty until
+ * the first snapshot has been built; asking for it also keeps the snapshot fresh in the background.
+ */
+export function libraryListing(): ListedAction[] {
+  void publicStats().catch(() => undefined);
+  return listing;
+}
 
 /** Ask again a few times: the API answers these from memory once it has worked them out. */
 async function patient<T>(path: string, tries = 3): Promise<T> {
@@ -177,6 +187,7 @@ async function buildStats(): Promise<PublicStats> {
     json<{ items: ExecutionDTO[] }>("/v1/executions?status=VERIFIED_SUCCESS&limit=200").then((r) => r.items, () => [] as ExecutionDTO[]),
   ]);
 
+  listing = actions;
   // Real websites only; the built-in demo sites are shown only when nothing real exists yet.
   const real = actions.filter((a) => !a.serviceSlug.startsWith("demo-"));
   const shown = real.length ? real : actions;

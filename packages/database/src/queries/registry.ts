@@ -116,10 +116,18 @@ export async function registryCounts(db: Database, orgId: string): Promise<{ sit
  * data-rich sites come first; bulk-added organisation sites fill what is left of `limit`. Nothing is sorted
  * (the website orders sites by name itself), so each part stops as soon as it has enough rows.
  */
-export async function registrySites(db: Database, orgId: string, limit = 30_000): Promise<Array<{ key: string; name: string; description: string; category: string; serviceSlug: string }>> {
+export async function registrySites(db: Database, orgId: string, limit = 30_000): Promise<Array<{ key: string; name: string; description: string; category: string; serviceSlug: string; sideEffect: string; needsInput: boolean }>> {
   const part = (bulk: boolean, n: number) =>
     db
-      .select({ key: actions.key, name: actions.name, description: actions.description, category: actions.category, serviceSlug: services.slug })
+      .select({
+        key: actions.key,
+        name: actions.name,
+        description: actions.description,
+        category: actions.category,
+        serviceSlug: services.slug,
+        sideEffect: actions.sideEffect,
+        needsInput: sql<boolean>`case when jsonb_typeof(${actions.inputSchema}->'required') = 'array' then jsonb_array_length(${actions.inputSchema}->'required') > 0 else false end`,
+      })
       .from(actions)
       .innerJoin(services, eq(services.id, actions.serviceId))
       .where(and(eq(actions.orgId, orgId), eq(actions.status, "active"), bulk ? sql`${services.slug} like 'org-%'` : sql`${services.slug} not like 'org-%'`))
@@ -152,6 +160,21 @@ export async function listServices(db: Database, orgId: string, limit = 5_000): 
     provenance: s.provenance as DataProvenance,
     createdAt: s.createdAt.toISOString(),
   }));
+}
+
+const pickedIds = new Map<string, { at: number; ids: string[] }>();
+/** Ids of the hand-checked sites (everything that was not bulk-added), remembered for ten minutes. */
+async function pickedServiceIds(db: Database, orgId: string): Promise<string[]> {
+  const hit = pickedIds.get(orgId);
+  if (hit && Date.now() - hit.at < 600_000) return hit.ids;
+  const rows = await db
+    .select({ id: services.id })
+    .from(services)
+    .where(and(eq(services.orgId, orgId), sql`${services.slug} not like 'org-%' and ${services.slug} not like 'mcp-%'`))
+    .limit(20_000);
+  const ids = rows.map((r) => r.id);
+  pickedIds.set(orgId, { at: Date.now(), ids });
+  return ids;
 }
 
 /** Search ranks at most this many matches; a very common word can match most of a large library. */
@@ -192,11 +215,13 @@ export async function searchActions(db: Database, orgId: string, req: ActionSear
     const tsq = sql`to_tsquery('english', ${words.join(" | ")})`;
     const hit = and(...conds, sql`${vector} @@ ${tsq}`);
     const bulk = sql`(${services.slug} like 'org-%' or ${services.slug} like 'mcp-%')`;
+    // Hand-checked sites are few, so their ids are looked up first (and remembered) and matched through the
+    // service index; filtering by a join instead would read every matching action.
+    const own = await pickedServiceIds(db, orgId);
     const picked = db
       .select({ id: actions.id })
       .from(actions)
-      .innerJoin(services, eq(services.id, actions.serviceId))
-      .where(and(hit, sql`not ${bulk}`))
+      .where(and(hit, own.length ? inArray(actions.serviceId, own) : sql`false`))
       .limit(SEARCH_CANDIDATES);
     const rest = db.select({ id: actions.id }).from(actions).where(hit).limit(200);
     const found = await db
