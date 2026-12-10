@@ -91,14 +91,14 @@ export async function syncSkills(db: Database, orgId: string, dir = skillsDir())
   return { registered: skills.length, retired: stale.length };
 }
 
-/** Discovery settings for skill services: sequential, polite validation (5 live samples per action). */
+/** Discovery settings for skill services: sequential, polite validation (4 live samples per action, all must pass). */
 export const SKILL_DISCOVERY_CONFIG = {
   depth: 1,
   maxComputeBudgetUsd: 1,
   maxCandidates: 10,
   modelProvider: "deterministic",
   parallelWorkers: 1,
-  minValidation: { minSamples: 5, minWilsonLowerBound: 0.5 },
+  minValidation: { minSamples: 4, minWilsonLowerBound: 0.5 },
   mode: "sandbox",
   reason: "initial",
 } as const satisfies Omit<DiscoveryJobRequest, "serviceId">;

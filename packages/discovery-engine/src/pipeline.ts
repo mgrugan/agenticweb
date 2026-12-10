@@ -315,6 +315,10 @@ export async function runDiscoveryJob(jobId: string, deps: DiscoveryDeps): Promi
           computeSpend += cost;
           const v = verifyOutcome({ sideEffect: c.cand.sideEffect, evidence: r.evidence, output: r.output, outputSchema: c.workflow.outputSchema ?? null, assertionFailed: r.assertionFailed, error: r.error, writeDispatched: r.writeDispatched });
           runs.push({ status: v.status, durationMs: r.durationMs, costUsd: cost, failureClass: v.failureClass, evidence: v.evidence, inputs, output: v.status === "VERIFIED_SUCCESS" ? r.output : null });
+          // Stop as soon as the remaining samples could not make it pass even if they all succeeded.
+          const left = cfg.minValidation.minSamples - runs.length;
+          const ok = runs.filter((x) => x.status === "VERIFIED_SUCCESS").length;
+          if (left > 0 && !promotionDecision(ok + left, cfg.minValidation.minSamples, { minSamples: cfg.minValidation.minSamples, minWilsonLower: cfg.minValidation.minWilsonLowerBound }).promote) break;
         }
         const successes = runs.filter((r) => r.status === "VERIFIED_SUCCESS").length;
         const decision = promotionDecision(successes, runs.length, { minSamples: cfg.minValidation.minSamples, minWilsonLower: cfg.minValidation.minWilsonLowerBound });
