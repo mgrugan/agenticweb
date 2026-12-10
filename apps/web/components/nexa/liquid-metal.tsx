@@ -52,8 +52,9 @@ export function LiquidMetal({
           u_isImage: false,
           u_repetition: 3,
           u_softness: 0.35,
-          u_shiftRed: 0.3,
-          u_shiftBlue: 0.3,
+          // Low dispersion: the metal stays silver, colour comes from the brand tint in CSS.
+          u_shiftRed: 0.08,
+          u_shiftBlue: 0.12,
           u_distortion: 0,
           u_contour: 0,
           u_angle: 45,
