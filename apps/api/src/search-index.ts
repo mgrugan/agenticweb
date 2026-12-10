@@ -32,7 +32,7 @@ const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
  * clear room, and a build is given up (search stays on the database) if the heap fills while it runs.
  */
 const MB = 1_048_576;
-const FREE_MB_TO_START = Number(process.env.SEARCH_INDEX_FREE_MB ?? 120);
+const FREE_MB_TO_START = Number(process.env.SEARCH_INDEX_FREE_MB ?? 100);
 const FREE_MB_TO_STOP = 40;
 function heap(): { usedMb: number; limitMb: number; freeMb: number } {
   const h = getHeapStatistics();
@@ -77,7 +77,9 @@ export function searchIndex(db: Database, orgId: string, log: Log = () => undefi
       const started = Date.now();
       const signature = await librarySignature(db, orgId);
       if (e.index && signature === e.signature) return;
-      if (heap().freeMb < FREE_MB_TO_START) throw new Error(`not enough free memory to build now (${heap().freeMb} MB free of ${heap().limitMb})`);
+      // Building takes roughly 0.6 KB of heap per action at its peak; ask for that plus a margin.
+      const needMb = Math.max(FREE_MB_TO_START, Math.round((Number(signature.split(":")[0]) * 0.6) / 1024) + 40);
+      if (heap().freeMb < needMb) throw new Error(`not enough free memory to build now (${heap().freeMb} MB free of ${heap().limitMb}, ${needMb} needed)`);
       lastNote = "building";
       const index = await build(db, orgId);
       e.index = index;

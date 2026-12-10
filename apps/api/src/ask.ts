@@ -1,5 +1,6 @@
 import { actionsByKeys, searchActions } from "@iae/database";
 import { clauses, lookup, type ActionDTO, type AskActionDTO, type AskPartDTO, type AskRequest, type AskResponseDTO, type ExecutionRequest, type ExecutionResultDTO } from "@iae/shared-types";
+import { sql } from "drizzle-orm";
 import type { AppContext } from "./context.js";
 import { searchIndex, type Slim } from "./search-index.js";
 
@@ -33,20 +34,32 @@ export function clearRecentResults(): void {
   inFlight.clear();
 }
 
+/** Whether an action only reads. Taken from the search index when it is built, otherwise from one small query, remembered for ten minutes. */
+const readOnly = new Map<string, { at: number; read: boolean }>();
+async function isReadOnly(ctx: AppContext, orgId: string, action: string, log?: Log): Promise<boolean> {
+  const index = searchIndex(ctx.db, orgId, log);
+  const at = index?.byKey.get(action);
+  if (index && at !== undefined) return index.docs[at]!.sideEffect === "read";
+  const k = `${orgId}|${action}`;
+  const known = readOnly.get(k);
+  if (known && Date.now() - known.at < 600_000) return known.read;
+  const [row] = (await ctx.db.execute(sql`select side_effect from actions where org_id = ${orgId} and key = ${action} and status = 'active' limit 1`)) as unknown as Array<{ side_effect: string }>;
+  const read = row?.side_effect === "read";
+  if (readOnly.size > 5_000) readOnly.clear();
+  readOnly.set(k, { at: Date.now(), read });
+  return read;
+}
+
 /** Run an action, reusing a recent identical read-only result when the caller allows it. */
 export async function executeWithRecent(ctx: AppContext, principal: Principal, body: ExecutionRequest, log?: Log): Promise<ExecutionResultDTO> {
   const { maxAgeSeconds, ...constraints } = body.constraints;
   const request: ExecutionRequest = { ...body, constraints };
   const run = () => ctx.runtime.executionService.execute(principal, request);
   const maxAgeMs = (maxAgeSeconds ?? DEFAULT_MAX_AGE_S) * 1000;
-  // Only actions known to be read-only are ever reused; that is known from the search index.
   // A call that forces a strategy, or comes from an admin key (the platform's own checks), is asking to
   // exercise the site itself, so it is never answered from a recent result.
   const plain = !body.idempotencyKey && !body.approvalId && !constraints.strategy && !principal.scopes.includes("admin");
-  const index = maxAgeMs > 0 && plain ? searchIndex(ctx.db, principal.orgId, log) : null;
-  const at = index?.byKey.get(body.action);
-  const doc = index && at !== undefined ? index.docs[at] : undefined;
-  if (!doc || doc.sideEffect !== "read") return run();
+  if (!(maxAgeMs > 0 && plain) || !(await isReadOnly(ctx, principal.orgId, body.action, log))) return run();
 
   const key = `${principal.orgId}|${principal.agentId ?? ""}|${constraints.environment ?? ""}|${body.service ?? ""}|${body.action}|${stable(body.inputs)}`;
   const hit = recent.get(key);
