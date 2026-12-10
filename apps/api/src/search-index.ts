@@ -1,5 +1,6 @@
 import { actionsByKeys, actionsForIndex, searchActions, type Database } from "@iae/database";
 import { indexBuilder, lookupWithTotal, type ActionDTO, type ActionSearchRequest, type LookupIndex, type Paginated } from "@iae/shared-types";
+import { getHeapStatistics } from "node:v8";
 import { sql } from "drizzle-orm";
 
 /**
@@ -26,6 +27,17 @@ type Log = (msg: string, extra?: Record<string, unknown>) => void;
 
 const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
+/**
+ * The index must never be what runs the server out of memory. It is only built while the heap has
+ * clear room, and a build is given up (search stays on the database) if the heap fills while it runs.
+ */
+const HEAP_SHARE_TO_START = 0.55;
+const HEAP_SHARE_TO_STOP = 0.75;
+function heapShare(): number {
+  const h = getHeapStatistics();
+  return h.used_heap_size / h.heap_size_limit;
+}
+
 /** Changes whenever an action is added, removed, retired or edited. */
 async function librarySignature(db: Database, orgId: string): Promise<string> {
   const [row] = (await db.execute(sql`select count(*)::text as n, coalesce(max(updated_at)::text, '') as latest from actions where org_id = ${orgId} and status = 'active'`)) as unknown as Array<{ n: string; latest: string }>;
@@ -38,6 +50,7 @@ async function build(db: Database, orgId: string): Promise<LookupIndex<Slim>> {
   while (builder.size() < MAX_ACTIONS) {
     const page = await actionsForIndex(db, orgId, after, PAGE);
     for (const row of page) builder.add(row);
+    if (heapShare() > HEAP_SHARE_TO_STOP) throw new Error(`not enough memory to finish (${builder.size()} actions indexed)`);
     if (page.length < PAGE) break;
     after = page[page.length - 1]!.id;
     // Leave room for requests between pages: the database is small and the server has one thread.
@@ -61,6 +74,7 @@ export function searchIndex(db: Database, orgId: string, log: Log = () => undefi
       const started = Date.now();
       const signature = await librarySignature(db, orgId);
       if (e.index && signature === e.signature) return;
+      if (heapShare() > HEAP_SHARE_TO_START) throw new Error("not enough free memory to build now");
       const index = await build(db, orgId);
       e.index = index;
       e.signature = signature;

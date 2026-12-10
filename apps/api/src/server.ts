@@ -60,10 +60,13 @@ process.on("SIGTERM", () => void shutdown("SIGTERM"));
 await app.listen({ host: config.API_HOST, port: config.API_PORT });
 
 // Start loading the search index for the public library, so the first searches are already answered from memory.
-void db.query.organizations
-  .findFirst({ where: (o, { eq }) => eq(o.slug, process.env.SKILLS_ORG_SLUG ?? "acme-labs") })
-  .then((org) => org && searchIndex(db, org.id, (msg, extra) => app.log.info(extra ?? {}, msg)))
-  .catch(() => undefined);
+// It waits a minute first, so it never competes with start-up work for memory.
+setTimeout(() => {
+  void db.query.organizations
+    .findFirst({ where: (o, { eq }) => eq(o.slug, process.env.SKILLS_ORG_SLUG ?? "acme-labs") })
+    .then((org) => org && searchIndex(db, org.id, (msg, extra) => app.log.info(extra ?? {}, msg)))
+    .catch(() => undefined);
+}, 60_000).unref();
 
 // Verify and publish newly learned sites from the skill library (no-op when all are published).
 if (process.env.SKILLS_AUTODISCOVER !== "false") {

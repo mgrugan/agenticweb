@@ -27,15 +27,25 @@ export function terms(text: string): string[] {
  * description in memory: `keep` is what stays for each action after its words have been indexed.
  */
 export function indexBuilder<T extends Kept>(keep: (doc: Listed) => T = (d) => d as unknown as T): { add: (doc: Listed) => void; finish: () => LookupIndex<T>; size: () => number } {
+  // Each word's list of actions is a packed array that doubles when full: four bytes an entry while
+  // building, instead of a plain array's eight or more, so building a large index stays small in memory.
+  type Growing = { list: Uint32Array; n: number };
   const docs: T[] = [];
-  const titles = new Map<string, number[]>();
-  const bodies = new Map<string, number[]>();
+  const titles = new Map<string, Growing>();
+  const bodies = new Map<string, Growing>();
   const seenIn = new Map<string, number>();
   const byKey = new Map<string, number>();
-  const put = (map: Map<string, number[]>, term: string, i: number) => {
-    const list = map.get(term);
-    if (list) list.push(i);
-    else map.set(term, [i]);
+  const put = (map: Map<string, Growing>, term: string, i: number) => {
+    let g = map.get(term);
+    if (!g) {
+      g = { list: new Uint32Array(2), n: 0 };
+      map.set(term, g);
+    } else if (g.n === g.list.length) {
+      const bigger = new Uint32Array(g.list.length * 2);
+      bigger.set(g.list);
+      g.list = bigger;
+    }
+    g.list[g.n++] = i;
   };
   return {
     size: () => docs.length,
@@ -46,21 +56,26 @@ export function indexBuilder<T extends Kept>(keep: (doc: Listed) => T = (d) => d
       byKey.set(d.key, i);
       const title = new Set(terms(`${d.name} ${d.key.replace(/[._]/g, " ")} ${d.serviceSlug.replace(/-/g, " ")}`));
       const body = new Set(terms(d.description));
-      for (const t of title) put(titles, t, i);
-      for (const t of body) if (!title.has(t)) put(bodies, t, i);
-      for (const t of new Set([...title, ...body])) seenIn.set(t, (seenIn.get(t) ?? 0) + 1);
+      for (const t of title) {
+        put(titles, t, i);
+        seenIn.set(t, (seenIn.get(t) ?? 0) + 1);
+      }
+      for (const t of body) {
+        if (title.has(t)) continue;
+        put(bodies, t, i);
+        seenIn.set(t, (seenIn.get(t) ?? 0) + 1);
+      }
     },
     finish() {
-      // Packed lists take about a quarter of the memory of plain arrays, which matters for a large library.
-      const pack = (map: Map<string, number[]>) => {
+      const trim = (map: Map<string, Growing>) => {
         const out = new Map<string, Uint32Array>();
-        for (const [term, list] of map) {
-          out.set(term, Uint32Array.from(list));
+        for (const [term, g] of map) {
+          out.set(term, g.n === g.list.length ? g.list : g.list.slice(0, g.n));
           map.delete(term);
         }
         return out;
       };
-      return { docs, titles: pack(titles), bodies: pack(bodies), seenIn, byKey };
+      return { docs, titles: trim(titles), bodies: trim(bodies), seenIn, byKey };
     },
   };
 }
