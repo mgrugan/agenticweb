@@ -1,3 +1,4 @@
+import { searchIndexStatus } from "../search-index.js";
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
@@ -97,7 +98,7 @@ export async function systemRoutes(app: FastifyInstance, ctx: AppContext) {
     }
     return { ok: dbOk && redisOk, db: dbOk, redis: redisOk };
   };
-  r.get("/health", { schema: { tags: ["system"], summary: "Liveness + dependency status" } }, async () => ({ ...(await health()), service: "iae-api", time: new Date().toISOString() }));
+  r.get("/health", { schema: { tags: ["system"], summary: "Liveness + dependency status" } }, async () => ({ ...(await health()), service: "iae-api", time: new Date().toISOString(), search: searchIndexStatus() }));
   r.get("/health/ready", { schema: { tags: ["system"], summary: "Readiness (503 until DB and Redis are reachable)" } }, async (_req, reply) => {
     const h = await health();
     reply.status(h.ok ? 200 : 503);

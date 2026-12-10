@@ -31,12 +31,15 @@ const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
  * The index must never be what runs the server out of memory. It is only built while the heap has
  * clear room, and a build is given up (search stays on the database) if the heap fills while it runs.
  */
-const HEAP_SHARE_TO_START = 0.55;
-const HEAP_SHARE_TO_STOP = 0.75;
-function heapShare(): number {
+const MB = 1_048_576;
+const FREE_MB_TO_START = Number(process.env.SEARCH_INDEX_FREE_MB ?? 120);
+const FREE_MB_TO_STOP = 40;
+function heap(): { usedMb: number; limitMb: number; freeMb: number } {
   const h = getHeapStatistics();
-  return h.used_heap_size / h.heap_size_limit;
+  return { usedMb: Math.round(h.used_heap_size / MB), limitMb: Math.round(h.heap_size_limit / MB), freeMb: Math.round((h.heap_size_limit - h.used_heap_size) / MB) };
 }
+/** What happened last, for the health check. */
+let lastNote = "not started";
 
 /** Changes whenever an action is added, removed, retired or edited. */
 async function librarySignature(db: Database, orgId: string): Promise<string> {
@@ -50,7 +53,7 @@ async function build(db: Database, orgId: string): Promise<LookupIndex<Slim>> {
   while (builder.size() < MAX_ACTIONS) {
     const page = await actionsForIndex(db, orgId, after, PAGE);
     for (const row of page) builder.add(row);
-    if (heapShare() > HEAP_SHARE_TO_STOP) throw new Error(`not enough memory to finish (${builder.size()} actions indexed)`);
+    if (heap().freeMb < FREE_MB_TO_STOP) throw new Error(`not enough memory to finish (${builder.size()} actions indexed, ${heap().freeMb} MB free)`);
     if (page.length < PAGE) break;
     after = page[page.length - 1]!.id;
     // Leave room for requests between pages: the database is small and the server has one thread.
@@ -74,11 +77,13 @@ export function searchIndex(db: Database, orgId: string, log: Log = () => undefi
       const started = Date.now();
       const signature = await librarySignature(db, orgId);
       if (e.index && signature === e.signature) return;
-      if (heapShare() > HEAP_SHARE_TO_START) throw new Error("not enough free memory to build now");
+      if (heap().freeMb < FREE_MB_TO_START) throw new Error(`not enough free memory to build now (${heap().freeMb} MB free of ${heap().limitMb})`);
+      lastNote = "building";
       const index = await build(db, orgId);
       e.index = index;
       e.signature = signature;
       log("search index built", { actions: index.docs.length, ms: Date.now() - started });
+      lastNote = `built ${index.docs.length} actions in ${Math.round((Date.now() - started) / 1000)} s`;
     })()
       .then(() => {
         e.checkedAt = Date.now();
@@ -86,6 +91,7 @@ export function searchIndex(db: Database, orgId: string, log: Log = () => undefi
       .catch((err: unknown) => {
         e.checkedAt = Date.now() - CHECK_MS + RETRY_MS;
         log("search index not built", { error: (err as Error).message });
+        lastNote = `not built: ${(err as Error).message.slice(0, 160)}`;
       })
       .finally(() => {
         e.working = null;
@@ -115,4 +121,10 @@ export async function findActions(db: Database, orgId: string, req: ActionSearch
 /** How many actions each built index holds (for the status page and tests). */
 export function searchIndexSizes(): number[] {
   return [...entries.values()].flatMap((e) => (e.index ? [e.index.docs.length] : []));
+}
+
+/** Whether search is being answered from memory, and how much room the server has (for the health check). */
+export function searchIndexStatus(): { actions: number; note: string; heapUsedMb: number; heapLimitMb: number } {
+  const h = heap();
+  return { actions: searchIndexSizes().reduce((a, b) => a + b, 0), note: lastNote, heapUsedMb: h.usedMb, heapLimitMb: h.limitMb };
 }
