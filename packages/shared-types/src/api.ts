@@ -33,6 +33,8 @@ export const ExecutionRequestZ = z
         environment: ExecutionEnvironment.optional(),
         strategy: ExecutionStrategy.optional(),
         latencyWeight: z.number().nonnegative().optional(),
+        /** For read-only actions: accept a result this many seconds old instead of calling the site again. 0 always calls the site. */
+        maxAgeSeconds: z.number().int().min(0).max(300).optional(),
       })
       .strict()
       .default({}),
@@ -43,6 +45,47 @@ export const ExecutionRequestZ = z
   .strict();
 export type ExecutionRequest = z.infer<typeof ExecutionRequestZ>;
 export type ExecutionRequestInput = z.input<typeof ExecutionRequestZ>;
+
+/** One call for a whole question: Tesseract splits it into parts, finds an action for each and runs them together. */
+export const AskRequestZ = z
+  .object({
+    question: z.string().min(3).max(500),
+    /** false only finds the actions and does not run them. */
+    run: z.boolean().default(true),
+    /** Accept results this many seconds old (default 30). 0 always calls the sites. */
+    maxAgeSeconds: z.number().int().min(0).max(300).optional(),
+  })
+  .strict();
+export type AskRequest = z.infer<typeof AskRequestZ>;
+
+export interface AskActionDTO {
+  key: string;
+  name: string;
+  description: string;
+  site: string;
+  needsInput: boolean;
+  inputSchema: unknown;
+}
+export interface AskPartDTO {
+  /** The words this part of the question was looked up with. */
+  query: string;
+  /** The action that was run for this part, or null when none could be run without more input. */
+  action: AskActionDTO | null;
+  status: string | null;
+  output: unknown;
+  error: string | null;
+  executionId: string | null;
+  /** True when the result was reused from a recent identical call. */
+  cached: boolean;
+  ageMs: number;
+  /** Other matching actions, for when the one that ran does not fit or inputs are needed. */
+  alternatives: AskActionDTO[];
+}
+export interface AskResponseDTO {
+  question: string;
+  parts: AskPartDTO[];
+  ms: number;
+}
 
 export const DiscoveryJobRequestZ = z
   .object({
@@ -215,6 +258,10 @@ export interface ExecutionResultDTO {
   execution: ExecutionDTO;
   receipt: ExecutionReceipt | null;
   output: unknown;
+  /** True when a read-only result was reused from a recent identical call instead of calling the site again. */
+  cached?: boolean;
+  /** How old a reused result is. */
+  ageMs?: number;
 }
 
 export interface DiscoveryCandidateDTO {

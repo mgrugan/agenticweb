@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { ActionDTO, ExecutionResultDTO } from "@iae/shared-types";
+import { clauses, keywords, type ActionDTO, type ExecutionResultDTO } from "@iae/shared-types";
 import { cleanText, clientIp, Limiter, priceUsd, sameOrigin } from "./chat";
 import { buildIndex, lookup, type Listed } from "./lookup";
 import { recordRun } from "./measured";
@@ -28,7 +28,13 @@ export const PROMPTS = [
 ] as const;
 export type Side = "tesseract" | "claude";
 
-export const COMPARE_LIMITS = { perIpPerHour: 12, perIpPerDay: 40, globalPerDay: 400, steps: 6, searches: 3, timeoutMs: 75_000, answerChars: 500 } as const;
+/**
+ * The web-search side costs roughly fifteen times what the Tesseract side does, so it is measured live a
+ * few times a day and that real measurement is shown in between, with its time. The Tesseract side runs
+ * live on every click. Each side has its own half of the daily budget, so neither can use up the other's.
+ */
+export const ALONE_REUSE_MS = 8 * 3_600_000;
+export const COMPARE_LIMITS = { perIpPerHour: 40, perIpPerDay: 150, globalPerDay: 600, concurrent: 8, steps: 6, searches: 3, timeoutMs: 75_000, answerChars: 500 } as const;
 const SEARCH_USD = 0.01;
 /** How much of one action result the model is given. */
 const RESULT_CHARS = 6_000;
@@ -103,23 +109,7 @@ const TOOLS: Anthropic.Tool[] = [
   },
 ];
 
-const STOP = new Set(
-  "a an and any are as at be by did do does each for give live reading readings one two three four from has have how i in is it its many much me my name now of on or reported right so tell than that the their there these this times to today was were what when where which who with you your latest current currently recommended".split(" "),
-);
-/** The question's content words, for the library lookup. */
-export function keywords(question: string): string {
-  const words = (question.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => w.length > 1 && !STOP.has(w));
-  return [...new Set(words)].slice(0, 8).join(" ");
-}
-
-/** The lookups for a question: one per part when it clearly lists several things, otherwise one for the whole. */
-export function clauses(question: string): string[] {
-  const parts = question
-    .split(/[,;:?]|\band\b/i)
-    .map(keywords)
-    .filter((k) => k.split(" ").length >= 3);
-  return parts.length >= 3 ? parts.slice(0, 4) : [keywords(question)];
-}
+export { clauses, keywords };
 
 function tidy(text: string): string {
   const t = cleanText(text)
@@ -314,7 +304,7 @@ export const warmLookup = (): void => void fromMemory("warm");
 export const tesseractBackend: Backend = {
   search: async (query, quick) =>
     (quick ? fromMemory(query) : null) ?? (await api<{ items: ActionDTO[] }>("POST", "/v1/actions/search", { query, status: "active", limit: 12, ...(quick ? { match: "any" } : {}) })).items,
-  run: (action, inputs) => api<ExecutionResultDTO>("POST", "/v1/executions", { action, inputs, constraints: { environment: "sandbox" } }),
+  run: (action, inputs) => api<ExecutionResultDTO>("POST", "/v1/executions", { action, inputs, constraints: { environment: "sandbox", maxAgeSeconds: 0 } }),
 };
 
 /* ---------- handler ---------- */
@@ -324,6 +314,7 @@ const json = (status: number, body: unknown, headers: Record<string, string> = {
 
 export function createCompareHandler(deps: { create: Create; backend: Backend; limiter?: Limiter; config?: () => CompareConfig }) {
   const limiter = deps.limiter ?? new Limiter();
+  const aloneSpend = new Limiter();
   const config = deps.config ?? (() => readCompareConfig());
   const last = new Map<string, Measured>();
 
@@ -358,27 +349,44 @@ export function createCompareHandler(deps: { create: Create; backend: Backend; l
 
     if (!cfg.enabled) return unavailable("disabled");
     if (!cfg.hasKey) return unavailable("not_configured");
+
+    // The web-search side: a real measurement from the last few hours is shown again instead of paying for a new one.
+    const earlier = last.get(key);
+    if (side === "claude" && earlier && earlier.model === cfg.model && Date.now() - Date.parse(earlier.at) < ALONE_REUSE_MS) {
+      return json(200, { result: earlier, live: false, reason: "recent" });
+    }
+
     const ip = clientIp(req);
     if (limiter.hit(`h:${ip}`, COMPARE_LIMITS.perIpPerHour, 3_600_000)) return unavailable("rate_limited", 429);
     if (limiter.hit(`d:${ip}`, COMPARE_LIMITS.perIpPerDay, 86_400_000)) return unavailable("rate_limited", 429);
 
     // A typical run, set aside before it starts and replaced by the real cost after: the web-search side reads far more text.
     const reserved = side === "claude" ? priceUsd(cfg.model, 25_000, 800) + COMPARE_LIMITS.searches * SEARCH_USD : priceUsd(cfg.model, 5_000, 300);
-    if (!limiter.reserve(reserved, cfg.dailyBudgetUsd, COMPARE_LIMITS.globalPerDay)) return unavailable("budget");
+    const spend = side === "claude" ? aloneSpend : limiter;
+    if (!spend.reserve(reserved, cfg.dailyBudgetUsd / 2, COMPARE_LIMITS.globalPerDay, COMPARE_LIMITS.concurrent)) return unavailable(spend.inFlight >= COMPARE_LIMITS.concurrent ? "busy" : "budget");
 
-    let actual = reserved;
+    let actual = 0;
     try {
-      const signal = AbortSignal.timeout(COMPARE_LIMITS.timeoutMs);
-      const run = side === "tesseract" ? await runTesseract({ create: deps.create, backend: deps.backend, model: cfg.model }, prompt.text, signal) : await runClaude({ create: deps.create, model: cfg.model }, prompt.text, signal);
-      actual = run.costUsd;
+      const once = () => {
+        const signal = AbortSignal.timeout(COMPARE_LIMITS.timeoutMs);
+        return side === "tesseract" ? runTesseract({ create: deps.create, backend: deps.backend, model: cfg.model }, prompt.text, signal) : runClaude({ create: deps.create, model: cfg.model }, prompt.text, signal);
+      };
+      // The Tesseract side is cheap, so a run that did not finish is tried once more before giving up.
+      const run = await once().catch((e: unknown) => {
+        if (side !== "tesseract") throw e;
+        actual += reserved;
+        return once();
+      });
+      actual += run.costUsd;
       const result: Measured = { ...run, prompt: prompt.id, at: new Date().toISOString() };
       last.set(key, result);
       recordRun(result);
       return json(200, { result, live: true });
     } catch {
+      actual += reserved;
       return unavailable("run_failed", 502);
     } finally {
-      limiter.settle(reserved, actual);
+      spend.settle(reserved, actual);
     }
   }
 

@@ -186,6 +186,7 @@ All endpoints require `Authorization: Bearer iae_…` except `/health`, `/health
 | GET | `/v1/actions` · `/v1/actions/facets` · `/v1/actions/:idOrKey` · POST `/v1/actions/search` | actions:read |
 | POST/GET | `/v1/discovery/jobs` · GET `/v1/discovery/jobs/:id` · POST `/v1/discovery/jobs/:id/cancel` | discovery:write / discovery:read |
 | POST | `/v1/discovery/candidates/:id/publish` | admin |
+| POST | `/v1/ask`: one call for a whole question. Splits it into parts, finds a read-only action for each from the in-memory index and runs those that need no input together | actions:execute |
 | POST/GET | `/v1/executions` (supports `Idempotency-Key`) · GET `/v1/executions/:id` · `/v1/executions/:id/receipt` | actions:execute / actions:read |
 | GET/POST | `/v1/workflows/:id` · `/v1/workflows/:id/validate` · `/v1/workflows/:id/activate` (rollback) | actions:read / workflows:write |
 | GET | `/v1/analytics` · `/v1/compute/status` · `/v1/benchmarks` · POST `/v1/benchmarks/run` | analytics:read / admin |

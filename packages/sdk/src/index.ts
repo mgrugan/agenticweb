@@ -4,6 +4,7 @@ import type {
   ActionDetailDTO,
   ActionDTO,
   ActionSearchRequest,
+  AskResponseDTO,
   AnalyticsDTO,
   ApiErrorBody,
   ComputeStatusDTO,
@@ -88,6 +89,10 @@ export class IAEClient {
   }
   searchActions(req: Partial<ActionSearchRequest>): Promise<Paginated<ActionDTO>> {
     return this.request("POST", "/v1/actions/search", req);
+  }
+  /** One call for a whole question: finds an action for each part and runs those that need no input, together. */
+  ask(question: string, opts: { run?: boolean; maxAgeSeconds?: number } = {}): Promise<AskResponseDTO> {
+    return this.request("POST", "/v1/ask", { question, ...opts });
   }
   createDiscoveryJob(req: DiscoveryJobRequestInput): Promise<DiscoveryJobDTO> {
     return this.request("POST", "/v1/discovery/jobs", req);

@@ -2,15 +2,16 @@ import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { getExecutionResult, getReceipt, listExecutions } from "@iae/database";
-import { ExecutionRequestZ, ExecutionStatus } from "@iae/shared-types";
+import { AskRequestZ, ExecutionRequestZ, ExecutionStatus } from "@iae/shared-types";
 import { verifyReceiptHash } from "@iae/verification-engine";
 import type { AppContext } from "../context.js";
 import { ownerScope, requireScope } from "../context.js";
 import { ApiError, notFound } from "../errors.js";
+import { ask, executeWithRecent } from "../ask.js";
 
 export async function executionRoutes(app: FastifyInstance, ctx: AppContext) {
   const r = app.withTypeProvider<ZodTypeProvider>();
-  const { db, runtime } = ctx;
+  const { db } = ctx;
 
   r.post(
     "/v1/executions",
@@ -31,10 +32,30 @@ export async function executionRoutes(app: FastifyInstance, ctx: AppContext) {
       }
       const hdr = req.headers["idempotency-key"];
       const body = { ...req.body, ...(typeof hdr === "string" && !req.body.idempotencyKey ? { idempotencyKey: hdr } : {}) };
-      const result = await runtime.executionService.execute({ orgId: a.orgId, agentId: a.agentId, actor: a.actor, scopes: a.scopes }, body);
+      const result = await executeWithRecent(ctx, { orgId: a.orgId, agentId: a.agentId, actor: a.actor, scopes: a.scopes }, body, (msg, extra) => app.log.info(extra ?? {}, msg));
       const status = result.execution.status;
       reply.status(status === "APPROVAL_REQUIRED" ? 202 : 200);
       return result;
+    },
+  );
+
+  r.post(
+    "/v1/ask",
+    {
+      schema: {
+        tags: ["execution"],
+        summary: "One call for a whole question: find an action for each part and run them together",
+        description: "Splits the question into its parts, finds a read-only action for each from the in-memory index, and runs those that need no input at the same time. No model is used. Parts that need inputs return the matching actions instead.",
+        body: AskRequestZ,
+      },
+      config: { rateLimit: { max: Number(process.env.ASK_RATE_LIMIT_PER_MINUTE ?? 120), timeWindow: "1 minute" } },
+    },
+    async (req) => {
+      const a = req.body.run ? requireScope(req, "actions:execute") : requireScope(req, "actions:read");
+      if (req.body.run && !a.scopes.includes("admin") && (await overDailyQuota(ctx, a.keyId))) {
+        throw new ApiError(429, "DAILY_QUOTA", "this key has reached its daily execution limit; it resets at 00:00 UTC");
+      }
+      return ask(ctx, { orgId: a.orgId, agentId: a.agentId, actor: a.actor, scopes: a.scopes }, req.body, (msg, extra) => app.log.info(extra ?? {}, msg));
     },
   );
 

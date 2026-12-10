@@ -9,7 +9,9 @@ import type { AppContext } from "./context.js";
  * real sites are never hit in a burst, and at most BATCH sites are queued per pass (every 15 minutes), so a very
  * large library never floods the small Redis the queue lives in.
  */
-const BATCH = Number(process.env.SKILLS_QUEUE_BATCH ?? 600);
+const BATCH = Number(process.env.SKILLS_QUEUE_BATCH ?? 1_500);
+/** Jobs of one batch start this far apart. Each job is a different website, so no single site sees a burst. */
+const SPACING_MS = Number(process.env.SKILLS_QUEUE_SPACING_MS ?? 1_000);
 const EVERY_MS = 15 * 60_000;
 
 /** Redis memory in use as a share of its limit (0 when it has no limit). */
@@ -59,7 +61,7 @@ async function pass(ctx: AppContext, log: (msg: string, extra?: Record<string, u
     const config = { ...SKILL_DISCOVERY_CONFIG, serviceId: svc.id };
     const jobId = await ctx.runtime.discoveryStore.createJob(org.id, svc.id, config, "deterministic", "deterministic");
     const payload: DiscoveryJobPayload = { jobId, orgId: org.id };
-    await ctx.queues.discovery.add(QUEUES.discovery, payload, { jobId, attempts: 2, backoff: { type: "exponential", delay: 10_000 }, delay: i++ * 3_000, removeOnComplete: 500, removeOnFail: 500, priority: 10 });
+    await ctx.queues.discovery.add(QUEUES.discovery, payload, { jobId, attempts: 2, backoff: { type: "exponential", delay: 10_000 }, delay: i++ * SPACING_MS, removeOnComplete: 500, removeOnFail: 500, priority: 10 });
   }
   if (pending.length) log("queued skill discovery", { services: pending.length });
   return pending.length;

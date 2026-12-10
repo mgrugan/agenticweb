@@ -108,9 +108,38 @@ describe("live test: route guards", () => {
     const t = tools();
     const h = createCompareHandler({ create: t.create, backend: t.backend, limiter, config: () => cfg() });
     expect(((await (await h.POST(req({ prompt: "carbon", side: "tesseract" }))).json()) as { live: boolean }).live).toBe(true);
-    for (let i = 0; i < 12; i++) limiter.hit("h:1.2.3.4", 12, 3_600_000);
+    for (let i = 0; i < 40; i++) limiter.hit("h:1.2.3.4", 40, 3_600_000);
     const body = (await (await h.POST(req({ prompt: "carbon", side: "tesseract" }))).json()) as { live: boolean; reason: string; result: unknown };
     expect(body).toMatchObject({ live: false, reason: "rate_limited" });
     expect(body.result).toBeTruthy();
+  });
+
+  it("measures the web-search side once and shows that measurement again, while Tesseract runs live every time", async () => {
+    const alone = () => msg([{ type: "text", text: "About 4 sat/vB." }], "end_turn", 20_000, 300, 2);
+    const create = vi.fn(async (p: { tools?: Array<{ name?: string }> }) =>
+      p.tools?.some((t) => t.name === "web_search") ? alone() : msg([{ type: "text", text: "4 sat/vB." }], "end_turn", 1_500, 20),
+    ) as unknown as Create;
+    const h = createCompareHandler({ create, backend: tools().backend, config: () => cfg({ dailyBudgetUsd: 2 }) });
+    const post = async (side: string) => (await (await h.POST(req({ prompt: "btcfee", side }))).json()) as { live: boolean; reason?: string; result: { at: string } };
+
+    const first = await post("claude");
+    expect(first.live).toBe(true);
+    const calls = (create as unknown as { mock: { calls: unknown[] } }).mock.calls.length;
+    const again = await post("claude");
+    expect(again).toMatchObject({ live: false, reason: "recent" });
+    expect(again.result.at).toBe(first.result.at);
+    expect((create as unknown as { mock: { calls: unknown[] } }).mock.calls.length).toBe(calls);
+
+    expect((await post("tesseract")).live).toBe(true);
+    expect((await post("tesseract")).live).toBe(true);
+  });
+
+  it("gives each side its own half of the daily budget", async () => {
+    const create = vi.fn(async () => msg([{ type: "text", text: "ok" }], "end_turn", 1_500, 20)) as unknown as Create;
+    // Too small for a web-search run, enough for Tesseract runs.
+    const h = createCompareHandler({ create, backend: tools().backend, config: () => cfg({ dailyBudgetUsd: 0.05 }) });
+    const post = async (side: string) => (await (await h.POST(req({ prompt: "btcfee", side }))).json()) as { live?: boolean; reason?: string; unavailable?: boolean };
+    expect(await post("claude")).toMatchObject({ unavailable: true, reason: "budget" });
+    expect((await post("tesseract")).live).toBe(true);
   });
 });

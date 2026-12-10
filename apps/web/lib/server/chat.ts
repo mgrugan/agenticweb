@@ -189,9 +189,9 @@ export class Limiter {
   }
 
   /** Reserves the worst-case cost of one call against today's budget. */
-  reserve(usd: number, budgetUsd: number, maxRequests: number): boolean {
+  reserve(usd: number, budgetUsd: number, maxRequests: number, maxConcurrent: number = LIMITS.concurrent): boolean {
     this.rollDay();
-    if (this.requests >= maxRequests || this.spentUsd + usd > budgetUsd || this.inFlight >= LIMITS.concurrent) return false;
+    if (this.requests >= maxRequests || this.spentUsd + usd > budgetUsd || this.inFlight >= maxConcurrent) return false;
     this.requests += 1;
     this.spentUsd += usd;
     this.inFlight += 1;

@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { ActionDetailDTO, ActionDTO, AnalyticsDTO, ExecutionReceipt, ExecutionResultDTO, Paginated } from "@iae/shared-types";
+import type { ActionDetailDTO, ActionDTO, AnalyticsDTO, AskResponseDTO, ExecutionReceipt, ExecutionResultDTO, Paginated } from "@iae/shared-types";
+import { searchIndexSizes } from "../../apps/api/src/search-index.js";
 import { infraAvailable, startHarness, type Harness } from "./harness.js";
 
 const available = await infraAvailable();
@@ -83,6 +84,51 @@ describe.skipIf(!available)("end-to-end: discover → publish → execute → re
     const receipt = await h.call<ExecutionReceipt & { hashValid: boolean }>("GET", `/v1/executions/${executionId}/receipt`, { key: h.agentKey });
     expect(receipt.body.hashValid).toBe(true);
     expect(receipt.body.actionKey).toBe("commerce.orders.track");
+  });
+
+  it("answers worded searches from the in-memory index once it is built", async () => {
+    const search = () => h.call<Paginated<ActionDTO>>("POST", "/v1/actions/search", { key: h.agentKey, body: { query: "track order shipment", status: "active" } });
+    expect((await search()).body.items[0]?.key).toBe("commerce.orders.track");
+    for (let i = 0; i < 40 && !searchIndexSizes().length; i++) await new Promise((r) => setTimeout(r, 100));
+    expect(searchIndexSizes()[0]).toBeGreaterThanOrEqual(4);
+    const fromIndex = await search();
+    expect(fromIndex.body.items[0]?.key).toBe("commerce.orders.track");
+    expect(fromIndex.body.items[0]?.sandbox.total).toBeGreaterThanOrEqual(5);
+    expect(fromIndex.body.total).toBeGreaterThanOrEqual(1);
+    const none = await h.call<Paginated<ActionDTO>>("POST", "/v1/actions/search", { key: h.agentKey, body: { query: "zzzz qqqq", status: "active" } });
+    expect(none.body.items).toEqual([]);
+  });
+
+  it("reuses a recent read-only result for the same inputs, unless a fresh one is asked for", async () => {
+    const body = { action: "commerce.orders.track", inputs: { orderId: "ORD-123" }, constraints: { environment: "sandbox" } };
+    const first = await exec(body);
+    expect(first.body.execution.status).toBe("VERIFIED_SUCCESS");
+    expect(first.body.cached).toBeUndefined();
+    const second = await exec(body);
+    expect(second.body.cached).toBe(true);
+    expect(second.body.execution.id).toBe(first.body.execution.id);
+    const fresh = await exec({ ...body, constraints: { environment: "sandbox", maxAgeSeconds: 0 } });
+    expect(fresh.body.cached).toBeUndefined();
+    expect(fresh.body.execution.id).not.toBe(first.body.execution.id);
+    // Different inputs are a different call.
+    const other = await exec({ ...body, inputs: { orderId: "ORD-778" } });
+    expect(other.body.cached).toBeUndefined();
+  });
+
+  it("answers a whole question in one call: finds an action per part and runs what needs no input", async () => {
+    const r = await h.call<AskResponseDTO>("POST", "/v1/ask", { key: h.agentKey, body: { question: "track my order shipment status" } });
+    expect(r.status).toBe(200);
+    expect(r.body.parts).toHaveLength(1);
+    const part = r.body.parts[0]!;
+    const all = [...(part.action ? [part.action] : []), ...part.alternatives];
+    expect(all.map((a) => a.key)).toContain("commerce.orders.track");
+    // Tracking needs an order id, so it is offered with its input fields and not run blind.
+    expect(all.find((a) => a.key === "commerce.orders.track")?.needsInput).toBe(true);
+    expect(part.action?.key).not.toBe("commerce.orders.track");
+    if (part.action) expect(part.status).toBeTruthy();
+    const findOnly = await h.call<AskResponseDTO>("POST", "/v1/ask", { key: h.agentKey, body: { question: "track my order shipment status", run: false } });
+    expect(findOnly.body.parts[0]?.status).toBeNull();
+    expect((await h.call("POST", "/v1/ask", { key: null, body: { question: "track my order" } })).status).toBe(401);
   });
 
   it("validates inputs against the action schema before executing", async () => {

@@ -1,8 +1,9 @@
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { categories, createService, findService, getActionDetail, listServices, registryCounts, registrySites, searchActions, setServiceAuthorization } from "@iae/database";
+import { categories, createService, findService, getActionDetail, listServices, registryCounts, registrySites, setServiceAuthorization } from "@iae/database";
 import { ActionSearchRequestZ, ActionStatus, TargetType } from "@iae/shared-types";
+import { findActions } from "../search-index.js";
 import type { AppContext } from "../context.js";
 import { ownerScope, requireScope } from "../context.js";
 import { ApiError, notFound } from "../errors.js";
@@ -114,12 +115,12 @@ export async function registryRoutes(app: FastifyInstance, ctx: AppContext) {
   r.get("/v1/actions", { schema: { tags: ["registry"], summary: "List actions", querystring: ListQ } }, async (req) => {
     const a = requireScope(req, "actions:read");
     const q = req.query;
-    return searchActions(db, a.orgId, { query: q.q ?? "", ...(q.service ? { service: q.service } : {}), ...(q.category ? { category: q.category } : {}), ...(q.status ? { status: q.status } : {}), limit: q.limit, offset: q.offset });
+    return findActions(db, a.orgId, { query: q.q ?? "", ...(q.service ? { service: q.service } : {}), ...(q.category ? { category: q.category } : {}), ...(q.status ? { status: q.status } : {}), limit: q.limit, offset: q.offset });
   });
 
   r.post("/v1/actions/search", { schema: { tags: ["registry"], summary: "Keyword search over actions (Postgres full-text; pgvector-ready)", body: ActionSearchRequestZ } }, async (req) => {
     const a = requireScope(req, "actions:read");
-    return searchActions(db, a.orgId, req.body);
+    return findActions(db, a.orgId, req.body, (msg, extra) => app.log.info(extra ?? {}, msg));
   });
 
   r.get("/v1/actions/facets", { schema: { tags: ["registry"], summary: "Filter facets for the action explorer" } }, async (req) => {

@@ -345,3 +345,42 @@ export async function categories(db: Database, orgId: string): Promise<string[]>
   return rows.map((r) => r.c).sort();
 }
 
+
+/** One page of usable actions in id order, for building the in-memory search index. Pass the last id to continue. */
+export async function actionsForIndex(
+  db: Database,
+  orgId: string,
+  afterId: string | null,
+  limit = 5_000,
+): Promise<Array<{ id: string; key: string; name: string; description: string; category: string; serviceSlug: string; sideEffect: string; needsInput: boolean }>> {
+  return db
+    .select({
+      id: actions.id,
+      key: actions.key,
+      name: actions.name,
+      description: sql<string>`left(${actions.description}, 200)`,
+      category: actions.category,
+      serviceSlug: services.slug,
+      sideEffect: actions.sideEffect,
+      needsInput: sql<boolean>`case when jsonb_typeof(${actions.inputSchema}->'required') = 'array' then jsonb_array_length(${actions.inputSchema}->'required') > 0 else false end`,
+    })
+    .from(actions)
+    .innerJoin(services, eq(services.id, actions.serviceId))
+    .where(and(eq(actions.orgId, orgId), eq(actions.status, "active"), afterId ? sql`${actions.id} > ${afterId}::uuid` : undefined))
+    .orderBy(asc(actions.id))
+    .limit(limit);
+}
+
+/** Full records for a handful of action keys, in the order given. Keys that no longer exist are left out. */
+export async function actionsByKeys(db: Database, orgId: string, keys: string[]): Promise<ActionDTO[]> {
+  if (!keys.length) return [];
+  const rows = await db
+    .select({ a: actions, slug: services.slug, wfVersion: workflowVersions.version })
+    .from(actions)
+    .innerJoin(services, eq(services.id, actions.serviceId))
+    .leftJoin(workflowVersions, eq(workflowVersions.id, actions.currentWorkflowId))
+    .where(and(eq(actions.orgId, orgId), inArray(actions.key, keys)));
+  const aggs = await actionAggregates(db, orgId, "action_id", rows.map((r) => r.a.id));
+  const byKey = new Map(rows.map((r) => [r.a.key, toActionDTO(r.a, { slug: r.slug }, r.wfVersion !== null ? { version: r.wfVersion } : null, aggs.get(r.a.id))]));
+  return keys.flatMap((k) => (byKey.has(k) ? [byKey.get(k)!] : []));
+}

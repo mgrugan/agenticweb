@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { searchActions } from "@iae/database";
+import { findActions } from "../search-index.js";
 import { createActionMcpServer } from "@iae/integrations";
 import { ExecutionRequestZ } from "@iae/shared-types";
 import type { AppContext } from "../context.js";
@@ -23,7 +24,7 @@ export async function mcpRoutes(app: FastifyInstance, ctx: AppContext) {
         // One page of active actions: the first ones become direct tools, everything else is reached through
         // find_actions / run_action (database search), so a request stays fast however large the library grows.
         listActions: async () => (await searchActions(db, auth.orgId, { query: "", status: "active", limit: 200, offset: 0 })).items,
-        searchActions: async (query, limit) => (await searchActions(db, auth.orgId, { query, status: "active", limit, offset: 0 })).items,
+        searchActions: async (query, limit) => (await findActions(db, auth.orgId, { query, status: "active", limit, offset: 0 })).items,
         execute: async (action, inputs, environment) => {
           requireScope(req, "actions:execute");
           return runtime.executionService.execute(caller, ExecutionRequestZ.parse({ action, inputs, constraints: { environment } }));

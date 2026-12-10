@@ -71,6 +71,14 @@ export const ENDPOINTS: EndpointDef[] = [
     summary: "Execute an action",
     defaultBody: { action: "commerce.orders.track", inputs: { orderId: "ORD-123" }, constraints: { environment: "sandbox" } },
   },
+  {
+    id: "ask",
+    method: "POST",
+    path: "/v1/ask",
+    group: "Executions",
+    summary: "One call for a whole question",
+    defaultBody: { question: "What Bitcoin transaction fee is recommended right now, and what is the carbon intensity of Great Britain's grid?" },
+  },
   { id: "executions.list", method: "GET", path: "/v1/executions", group: "Executions", summary: "List executions", defaultQuery: "limit=20" },
   { id: "executions.get", method: "GET", path: "/v1/executions/:id", group: "Executions", summary: "Execution detail" },
   { id: "executions.receipt", method: "GET", path: "/v1/executions/:id/receipt", group: "Executions", summary: "Execution receipt" },
@@ -224,6 +232,9 @@ export function sdkSnippet(endpoint: EndpointDef, params: Record<string, string>
       break;
     case "executions.create":
       call = `const res = await iae.execute(${json(body)});\nconsole.log(res.execution.status, res.receipt?.receiptHash);`;
+      break;
+    case "ask":
+      call = `const res = await iae.ask(${json((body as { question?: string } | undefined)?.question ?? "")});\nfor (const part of res.parts) console.log(part.action?.key, part.status, part.output);`;
       break;
     case "executions.get":
       call = `const res = await iae.getExecution(${p("id")});`;

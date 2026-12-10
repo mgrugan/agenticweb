@@ -18,7 +18,8 @@ const SIDES: Array<{ side: Side; title: string; sub: string }> = [
 const WHY: Record<string, string> = {
   disabled: "The live test is switched off right now.",
   not_configured: "The live test isn't set up on this site yet.",
-  rate_limited: "You've run the test several times. Try again in an hour.",
+  rate_limited: "You've run the test many times. Try again in an hour.",
+  busy: "Several tests are running right now. Try again in a moment.",
   budget: "Today's live test budget is used up. Try again tomorrow.",
   run_failed: "This run didn't finish. Try again.",
 };
@@ -138,6 +139,7 @@ export function SpeedTest() {
   const [prompt, setPrompt] = useState<string | null>(null);
   const [runs, setRuns] = useState<Record<Side, Run>>({ tesseract: { status: "idle" }, claude: { status: "idle" } });
   const [elapsed, setElapsed] = useState(0);
+  const latest = useRef(0);
   const started = useRef(0);
 
   useEffect(() => {
@@ -163,7 +165,9 @@ export function SpeedTest() {
     started.current = Date.now();
     setElapsed(0);
     setRuns({ tesseract: { status: "running" }, claude: { status: "running" } });
-    for (const { side } of SIDES) void runSide(prompt, side).then((r) => setRuns((prev) => ({ ...prev, [side]: r })));
+    // Results from an earlier click or another question are ignored.
+    const mine = ++latest.current;
+    for (const { side } of SIDES) void runSide(prompt, side).then((r) => mine === latest.current && setRuns((prev) => ({ ...prev, [side]: r })));
   }
 
   const question = info?.prompts.find((p) => p.id === prompt)?.text;
@@ -198,6 +202,7 @@ export function SpeedTest() {
             className={`c-chip ${p.id === prompt ? "active" : ""}`}
             disabled={running}
             onClick={() => {
+              latest.current += 1;
               setPrompt(p.id);
               setRuns({ tesseract: { status: "idle" }, claude: { status: "idle" } });
             }}
@@ -245,7 +250,9 @@ export function SpeedTest() {
                   </p>
                   {run.live === false ? (
                     <p className="st-note">
-                      {WHY[run.reason ?? ""] ?? ""} Showing the last live run, measured {new Date(r.at).toLocaleString()}.
+                      {run.reason === "recent"
+                        ? `Measured live at ${new Date(r.at).toLocaleString()}. This side costs about fifteen times as much to run, so it is re-measured a few times a day.`
+                        : `${WHY[run.reason ?? ""] ?? ""} Showing the last live run, measured ${new Date(r.at).toLocaleString()}.`}
                     </p>
                   ) : null}
                 </>
