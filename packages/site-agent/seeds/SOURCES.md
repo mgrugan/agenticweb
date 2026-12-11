@@ -19,3 +19,10 @@ The same lists are checked a second time for organisations that have no open sea
 feed (RSS or Atom) on their own website (`pnpm agent feed-discover`, results in `seeds/feeds.json`). The feed address
 is taken from the organisation's own home page; nothing is guessed. Earlier lists are read back from this
 repository's history by the workflow `.github/workflows/site-agent-feeds.yml`.
+
+## Overture Maps places
+
+Organisations for the places run (`.github/workflows/site-agent-places.yml`) come from the Overture Maps Foundation
+places data (overturemaps.org). The places theme is published under CDLA Permissive 2.0, Apache 2.0 (Foursquare,
+Copyright 2024 Foursquare Labs, Inc.) and CC0 1.0 (AllThePlaces), depending on the source; it contains no
+OpenStreetMap data. The list is built by `overture-places.py` and is not kept in this repository.

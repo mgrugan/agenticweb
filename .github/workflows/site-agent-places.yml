@@ -1,0 +1,224 @@
+# Bulk run of the site agent over organisations listed in the Overture Maps places data (overturemaps.org; places
+# theme under CDLA Permissive 2.0, Apache 2.0 and CC0, no OpenStreetMap data): open, named places with a high
+# confidence score whose website is the front page of a domain of their own. The list is far too large to keep in
+# the repository, so one job builds it (packages/site-agent/seeds/overture-places.py) and leaves out every domain
+# already checked or already in the library. It is then split between machines; each machine checks its share for
+# an open site-search interface and then for a news feed (robots.txt respected, the site's own title must match the
+# recorded name), live-tests what it finds and hands the result to one final job, which collects everything on the
+# bulk-results branch. From there the sites are screened against malware, phishing and fraud blocklists and added
+# to main in one step.
+# Free: GitHub Actions minutes are unlimited for public repositories.
+# Started by hand (Actions tab or API), a batch of shares at a time; or when .github/places-run.json changes on main with "run" above 0.
+name: Site agent (places)
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/places-run.json"]
+  workflow_dispatch:
+    inputs:
+      of:
+        description: "Number of shares the list is split into"
+        default: "200"
+      from:
+        description: "First share to check in this run"
+        default: "0"
+      to:
+        description: "Last share to check in this run"
+        default: "49"
+      confidence:
+        description: "Lowest Overture confidence score to include"
+        default: "0.9"
+      release:
+        description: "Overture release"
+        default: "2026-11-18.0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-agent-bulk
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      of: ${{ steps.plan.outputs.of }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          IN_OF: ${{ inputs.of }}
+          IN_FROM: ${{ inputs.from }}
+          IN_TO: ${{ inputs.to }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = JSON.parse(fs.readFileSync(".github/places-run.json", "utf8"));
+            if (process.env.GITHUB_EVENT_NAME === "push" && !(Number(file.run) > 0)) { fs.appendFileSync(process.env.GITHUB_OUTPUT, "shards=[]\nof=1\n"); console.log("not started"); process.exit(0); }
+            const pick = (v, d) => (Number.isInteger(Number(v)) && String(v) !== "" ? Number(v) : d);
+            const of = Math.min(Math.max(pick(process.env.IN_OF, file.of), 1), 400);
+            const from = Math.max(pick(process.env.IN_FROM, file.from), 0);
+            const to = Math.min(pick(process.env.IN_TO, file.to), of - 1, from + 199);
+            const shards = [];
+            for (let i = from; i <= to; i++) shards.push(i);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `shards=${JSON.stringify(shards)}\nof=${of}\n`);
+            console.log(`shares ${from} to ${to} of ${of}`);
+          '
+
+  list:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # The earlier lists were each kept in the same file, so they are read back from the commits that held them.
+      - name: Collect the lists already checked
+        run: |
+          mkdir -p "$RUNNER_TEMP/known"
+          n=0
+          for sha in af2804281bd2772f00b8dd30d45b532caca9e933 359ef2e0f5b17aa6b6435bff3c3e9aa8cdff0fd2 b21edf52054018c5ef86bb4665e5bee84b7cb64b 9419b3e8b5bee698e8b9ae17ddf1e4870f0acb31; do
+            n=$((n + 1))
+            git fetch -q --depth 1 origin "$sha"
+            git show "$sha:packages/site-agent/seeds/world-organisations.tsv.gz" > "$RUNNER_TEMP/known/list-$n.tsv.gz"
+            gzip -t "$RUNNER_TEMP/known/list-$n.tsv.gz"
+          done
+
+      - name: Build the list of organisations from the Overture Maps places data
+        env:
+          CONFIDENCE: ${{ inputs.confidence || '0.9' }}
+          RELEASE: ${{ inputs.release || '2026-11-18.0' }}
+        run: |
+          pip install -q duckdb==2.0.1
+          mkdir -p "$GITHUB_WORKSPACE/list"
+          python3 packages/site-agent/seeds/overture-places.py --release "$RELEASE" --confidence "$CONFIDENCE" --out "$GITHUB_WORKSPACE/list/places.tsv.gz" \
+            --known "$RUNNER_TEMP/known/*.tsv.gz" packages/site-agent/seeds/world-organisations.tsv.gz packages/site-agent/seeds/us-institutions.tsv "skills/_packed/*.jsonl" skills/index.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: places-list
+          path: list/
+          retention-days: 3
+
+  check:
+    needs: [plan, list]
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      # Node resolves host names on a small thread pool (4 by default). Checking many sites at once makes lookups
+      # queue behind slow ones until every request times out, so give it room.
+      UV_THREADPOOL_SIZE: 128
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: places-list
+          path: ${{ runner.temp }}/list
+
+      - name: Remember what the library already has
+        run: |
+          cat skills/_packed/*.jsonl > "$RUNNER_TEMP/before.jsonl"
+          echo "IAE_WORLD_LIST=$RUNNER_TEMP/list/places.tsv.gz" >> "$GITHUB_ENV"
+
+      - name: Check this share of the list for an open site-search interface (robots.txt respected, site title must match the recorded name)
+        run: pnpm agent wp-discover --world --slice 0 --shard ${{ matrix.shard }}/${{ needs.plan.outputs.of }} --concurrency 80 --max-minutes 90
+
+      - name: Live-test the websites found
+        run: pnpm agent portals --platform wordpress --new --prefix org- --limit 100000 --concurrency 60 --max-minutes 70
+
+      - name: Store them one line each, so the next step skips them
+        run: pnpm agent pack
+
+      - name: Check the rest of this share for a news feed on the organisation's own site
+        run: pnpm agent feed-discover --shard ${{ matrix.shard }}/${{ needs.plan.outputs.of }} --concurrency 40 --max-minutes 90
+
+      - name: Live-test the feeds found
+        run: pnpm agent portals --platform feed --new --prefix org- --limit 100000 --concurrency 40 --max-minutes 40
+
+      - name: Store them one line each
+        run: |
+          pnpm agent pack
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          pnpm agent bulk-new --before "$RUNNER_TEMP/before.jsonl" --to "$GITHUB_WORKSPACE/out/shard-${{ matrix.shard }}.jsonl"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 7
+
+  merge:
+    needs: [plan, list, check]
+    if: always() && needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/bulk
+          pattern: shard-*
+
+      # Results are collected on their own branch, so a bulk run never starts a Render build (build minutes are
+      # limited). They are screened against blocklists and added to main in one step when the runs are done:
+      #   pnpm agent bulk-merge --from bulk && pnpm agent screen
+      - name: Add the new sites to the bulk-results branch
+        run: |
+          for attempt in 1 2 3 4; do
+            if git fetch -q origin bulk-results 2>/dev/null; then git checkout -q -B bulk-results FETCH_HEAD; else git checkout -q -B bulk-results; fi
+            mkdir -p bulk
+            node -e '
+              const fs = require("fs"), path = require("path");
+              const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".jsonl") ? [path.join(d, e.name)] : []));
+              const out = new Map();
+              const files = [...(fs.existsSync("bulk/sites.jsonl") ? ["bulk/sites.jsonl"] : []), ...(fs.existsSync(process.argv[1]) ? walk(process.argv[1]) : [])];
+              for (const f of files) for (const line of fs.readFileSync(f, "utf8").split("\n")) {
+                if (!line) continue;
+                try { const x = JSON.parse(line); if (typeof x.s === "string" && !out.has(x.s)) out.set(x.s, line); } catch {}
+              }
+              fs.writeFileSync("bulk/sites.jsonl", [...out.values()].sort().join("\n") + "\n");
+              console.log(`${out.size} sites found by bulk runs so far`);
+            ' "$RUNNER_TEMP/bulk"
+            git add bulk/sites.jsonl
+            if git diff --cached --quiet; then
+              echo "No changes."
+              exit 0
+            fi
+            git -c user.name=mgrugan -c user.email=150832515+mgrugan@users.noreply.github.com \
+              commit -q -m "Bulk run: $(wc -l < bulk/sites.jsonl) sites found so far"
+            git push origin HEAD:bulk-results && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1

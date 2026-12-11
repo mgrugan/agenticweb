@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { FEED_ACCEPT, parseFeed, type Feed } from "@iae/integrations";
 import { mapLimit, politeGet } from "./http.js";
 import { robotsFor } from "./robots.js";
-import { hash, nameAgrees, slugOf, worldOrganisations, type Institution } from "./wordpress.js";
+import { WORLD, hash, nameAgrees, slugOf, worldOrganisations, type Institution } from "./wordpress.js";
 
 /**
  * Many organisations publish their news as a feed (RSS or Atom) and offer no other open interface. This finds
@@ -33,7 +33,7 @@ export const FEED_SEEDS = process.env.IAE_FEED_SEEDS ?? join(HERE, "..", "seeds"
  * Organisations to check for a feed: the world list (category, domain, name, where it is recorded), or several such
  * lists named in IAE_FEED_LISTS separated by ":" (a bulk run reads the earlier lists back out of the repository's history).
  */
-export const FEED_LISTS = (process.env.IAE_FEED_LISTS ?? join(HERE, "..", "seeds", "world-organisations.tsv.gz")).split(":").filter(Boolean);
+export const FEED_LISTS = (process.env.IAE_FEED_LISTS ?? WORLD).split(":").filter(Boolean);
 export const FEED_MAX_AGE_DAYS = 548;
 /** A feed address is stored in every description, so it has to be short and plain. */
 const FEED_PATH = /^\/[A-Za-z0-9\-._~/%?=&+,;:@]{0,118}$/;

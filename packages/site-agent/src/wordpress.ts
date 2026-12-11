@@ -79,7 +79,8 @@ const KINDS: Record<string, { prefix: string; category: string }> = {
 // category, domain, name, where it is recorded). Lists 1 to 4 came from Wikidata (a bare item number); list 5 comes
 // from official registers and names the register and the organisation's number there (see seeds/SOURCES.md).
 // Only read for a bulk run (--world).
-const WORLD = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "world-organisations.tsv.gz");
+// IAE_WORLD_LIST names another list with the same columns (a bulk run over a list too large to keep in the repository).
+export const WORLD = process.env.IAE_WORLD_LIST ?? join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "world-organisations.tsv.gz");
 const WORLD_CATEGORIES = new Set(["business", "education", "government", "social", "places", "health", "finance", "media"]);
 const LISTED = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "us-institutions.tsv");
 
