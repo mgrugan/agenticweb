@@ -84,12 +84,19 @@ export const WORLD = process.env.IAE_WORLD_LIST ?? join(dirname(fileURLToPath(im
 const WORLD_CATEGORIES = new Set(["business", "education", "government", "social", "places", "health", "finance", "media"]);
 const LISTED = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "us-institutions.tsv");
 
-export function worldOrganisations(file = WORLD): Institution[] {
+/** `keep` picks the domains wanted (one machine's share of a bulk run), so a list of millions never sits in memory whole. */
+export function worldOrganisations(file = WORLD, keep?: (domain: string) => boolean): Institution[] {
   if (!existsSync(file)) return [];
   const out: Institution[] = [];
-  for (const line of gunzipSync(readFileSync(file)).toString("utf8").split("\n")) {
+  // Read line by line from the bytes: the whole list as one string can be larger than a string may be.
+  const data = gunzipSync(readFileSync(file), { maxOutputLength: 4 * 1024 ** 3 });
+  for (let at = 0; at < data.length; ) {
+    let end = data.indexOf(10, at);
+    if (end < 0) end = data.length;
+    const line = data.toString("utf8", at, end);
+    at = end + 1;
     const [category, domain, name, item, alt] = line.split("\t");
-    if (!category || !domain || !name || !WORLD_CATEGORIES.has(category)) continue;
+    if (!category || !domain || !name || !WORLD_CATEGORIES.has(category) || (keep && !keep(domain))) continue;
     out.push({ domain, name: name.slice(0, 80), category, prefix: "org", place: item ? (/^Q\d+$/.test(item) ? `Wikidata ${item}` : item) : "", ...(alt ? { alt: alt.split("|").filter(Boolean) } : {}) });
   }
   return out;
@@ -106,10 +113,10 @@ export const hash = (s: string) => {
   return h >>> 0;
 };
 
-async function institutions(kinds?: string[], world = false): Promise<Institution[]> {
+async function institutions(kinds?: string[], world = false, shard?: { index: number; of: number }): Promise<Institution[]> {
   if (world) {
     const first = new Map<string, Institution>();
-    for (const i of worldOrganisations()) if (!first.has(i.domain)) first.set(i.domain, i);
+    for (const i of worldOrganisations(WORLD, shard ? (d) => hash(d) % shard.of === shard.index : undefined)) if (!first.has(i.domain)) first.set(i.domain, i);
     return [...first.values()];
   }
   const out: Institution[] = [];
@@ -202,7 +209,7 @@ async function probe(i: Institution): Promise<WordpressSeed | null> {
 export async function discoverWordpress(opts: { slice: number; offset?: number; concurrency: number; stopAt?: number; kinds?: string[]; world?: boolean; shard?: { index: number; of: number }; known?: Iterable<string> }): Promise<{ checked: number; added: number; total: number }> {
   const seeds = readWordpressSeeds();
   const known = new Set([...seeds.map((s) => s.slug), ...(opts.known ?? [])]);
-  let all = await institutions(opts.kinds, opts.world);
+  let all = await institutions(opts.kinds, opts.world, opts.shard);
   // A bulk run is split between machines by domain, and skips what the library already has.
   if (opts.shard) all = all.filter((i) => hash(i.domain) % opts.shard!.of === opts.shard!.index);
   if (opts.world) all = all.filter((i) => !known.has(slugOf(i)));

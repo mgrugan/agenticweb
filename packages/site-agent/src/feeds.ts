@@ -144,7 +144,8 @@ export async function discoverFeeds(opts: { concurrency: number; stopAt?: number
   const seeds = readFeedSeeds();
   const known = new Set([...seeds.map((s) => s.slug), ...(opts.known ?? [])]);
   const first = new Map<string, Institution>();
-  for (const file of FEED_LISTS) for (const i of worldOrganisations(file)) if (!first.has(i.domain)) first.set(i.domain, i);
+  const mine = opts.shard ? (d: string) => hash(d) % opts.shard!.of === opts.shard!.index : undefined;
+  for (const file of FEED_LISTS) for (const i of worldOrganisations(file, mine)) if (!first.has(i.domain)) first.set(i.domain, i);
   let todo = [...first.values()].filter((i) => !known.has(slugOf(i)));
   if (opts.shard) todo = todo.filter((i) => hash(i.domain) % opts.shard!.of === opts.shard!.index);
   if (opts.limit) todo = todo.slice(0, opts.limit);
