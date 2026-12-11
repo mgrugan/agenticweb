@@ -75,8 +75,10 @@ const KINDS: Record<string, { prefix: string; category: string }> = {
   org: { prefix: "usorg", category: "business" },
   npo: { prefix: "usnonprofit", category: "social" },
 };
-// Organisations worldwide and their official websites as recorded on Wikidata (seeds/world-organisations.tsv.gz,
-// one row per organisation: category, domain, English name, Wikidata item). Only read for a bulk run (--world).
+// Organisations worldwide and their official websites (seeds/world-organisations.tsv.gz, one row per organisation:
+// category, domain, name, where it is recorded). Lists 1 to 4 came from Wikidata (a bare item number); list 5 comes
+// from official registers and names the register and the organisation's number there (see seeds/SOURCES.md).
+// Only read for a bulk run (--world).
 const WORLD = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "world-organisations.tsv.gz");
 const WORLD_CATEGORIES = new Set(["business", "education", "government", "social", "places", "health", "finance", "media"]);
 const LISTED = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "us-institutions.tsv");
@@ -87,7 +89,7 @@ function worldOrganisations(): Institution[] {
   for (const line of gunzipSync(readFileSync(WORLD)).toString("utf8").split("\n")) {
     const [category, domain, name, item, alt] = line.split("\t");
     if (!category || !domain || !name || !WORLD_CATEGORIES.has(category)) continue;
-    out.push({ domain, name: name.slice(0, 80), category, prefix: "org", place: item ? `Wikidata ${item}` : "", ...(alt ? { alt: alt.split("|").filter(Boolean) } : {}) });
+    out.push({ domain, name: name.slice(0, 80), category, prefix: "org", place: item ? (/^Q\d+$/.test(item) ? `Wikidata ${item}` : item) : "", ...(alt ? { alt: alt.split("|").filter(Boolean) } : {}) });
   }
   return out;
 }
