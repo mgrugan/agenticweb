@@ -1,3 +1,4 @@
+import { FEED_ACCEPT, parseFeed } from "@iae/integrations";
 import { politeGet } from "./http.js";
 import { buildUrl } from "./samples.js";
 import type { ApiOp } from "./spec.js";
@@ -55,15 +56,20 @@ export async function testOperation(baseUrl: string, op: ApiOp, inputs: Record<s
   for (let i = 0; i < times; i++) {
     const started = Date.now();
     try {
-      const res = await politeGet(url, { accept: "application/json", maxBytes: 1_000_000, timeoutMs: 15_000 });
+      const res = await politeGet(url, { accept: op.format === "feed" ? FEED_ACCEPT : "application/json", maxBytes: 1_000_000, timeoutMs: 15_000 });
       const ct = res.headers["content-type"] ?? "";
       let reason: string | null = null;
+      let body: unknown = res.body;
       if (res.status !== 200) reason = `HTTP ${res.status}`;
-      else if (!ct.includes("json") || typeof res.body === "string") reason = "not JSON";
+      else if (op.format === "feed") {
+        // A news feed is read the way the engine will read it: as the small JSON form of its entries.
+        body = typeof res.body === "string" ? parseFeed(res.body) : null;
+        reason = !body ? "not a news feed" : (body as { items: unknown[] }).items.length < 3 ? "fewer than 3 entries" : null;
+      } else if (!ct.includes("json") || typeof res.body === "string") reason = "not JSON";
       else reason = looksLikeError(res.body);
       if (!reason) {
-        shapes.add(shapeOf(res.body));
-        sample = res.body;
+        shapes.add(shapeOf(body));
+        sample = body;
       }
       runs.push({ status: res.status, ok: !reason, latencyMs: res.latencyMs, bytes: res.text.length, reason });
       if (reason) break; // a failing call won't pass; don't keep hitting the site

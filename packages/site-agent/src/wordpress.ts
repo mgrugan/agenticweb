@@ -44,7 +44,7 @@ function csvRow(line: string): string[] {
   return out;
 }
 
-interface Institution {
+export interface Institution {
   domain: string;
   name: string;
   category: string;
@@ -83,10 +83,10 @@ const WORLD = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "worl
 const WORLD_CATEGORIES = new Set(["business", "education", "government", "social", "places", "health", "finance", "media"]);
 const LISTED = join(dirname(fileURLToPath(import.meta.url)), "..", "seeds", "us-institutions.tsv");
 
-function worldOrganisations(): Institution[] {
-  if (!existsSync(WORLD)) return [];
+export function worldOrganisations(file = WORLD): Institution[] {
+  if (!existsSync(file)) return [];
   const out: Institution[] = [];
-  for (const line of gunzipSync(readFileSync(WORLD)).toString("utf8").split("\n")) {
+  for (const line of gunzipSync(readFileSync(file)).toString("utf8").split("\n")) {
     const [category, domain, name, item, alt] = line.split("\t");
     if (!category || !domain || !name || !WORLD_CATEGORIES.has(category)) continue;
     out.push({ domain, name: name.slice(0, 80), category, prefix: "org", place: item ? (/^Q\d+$/.test(item) ? `Wikidata ${item}` : item) : "", ...(alt ? { alt: alt.split("|").filter(Boolean) } : {}) });
@@ -94,12 +94,12 @@ function worldOrganisations(): Institution[] {
   return out;
 }
 
-const slugOf = (i: Institution) =>
+export const slugOf = (i: Institution) =>
   // Organisations worldwide keep their whole domain in the slug: example.com and example.org are different organisations.
   `${i.prefix}-${(i.prefix === "org" ? i.domain : i.domain.replace(/\.(gov|edu|org|com|net|us)$/, "")).replace(/[^a-z0-9]+/g, "-")}`.slice(0, 60).replace(/-+$/, "");
 
 /** A stable number for a domain, used to split a long list between machines. */
-const hash = (s: string) => {
+export const hash = (s: string) => {
   let h = 2166136261;
   for (let k = 0; k < s.length; k++) h = Math.imul(h ^ s.charCodeAt(k), 16777619);
   return h >>> 0;
@@ -161,7 +161,13 @@ export async function titleMatches(origin: string, name: string, domain: string,
   const res = await politeGet(`${origin}/wp-json/?_fields=name,description`, { timeoutMs: 10_000, maxBytes: 600_000 }).catch(() => null);
   const b = res?.status === 200 ? (res.body as { name?: unknown; description?: unknown }) : null;
   if (!b || typeof b.name !== "string") return false;
-  const title = words(`${b.name} ${typeof b.description === "string" ? b.description : ""}`);
+  return nameAgrees(b.name, typeof b.description === "string" ? b.description : "", name, domain, alt);
+}
+
+/** The same check on text already in hand: what a site calls itself (and its tagline) against the listed name. */
+export function nameAgrees(siteName: string, tagline: string, name: string, domain: string, alt: string[] = []): boolean {
+  const b = { name: siteName };
+  const title = words(`${siteName} ${tagline}`);
   const listed = words([name, ...alt].join(" "));
   for (const w of listed) if (title.has(w)) return true;
   const compact = b.name.toLowerCase().replace(/[^a-z0-9]/g, "");

@@ -17,6 +17,7 @@ import { readIndex, writeIndex } from "./skill.js";
  * Site agent CLI
  *   pnpm agent scout [--limit N] [--concurrency C] [--match text]   find open-API sites, test them, write skills
  *   pnpm agent mcp [--limit N]                                     MCP servers from the official registry, screened for malware and injection
+ *   pnpm agent feed-discover [--shard i/n]                         Organisations on the verified lists whose own website publishes a news feed (RSS or Atom)
  *   pnpm agent portals [--limit N] [--match text]                  City and government open-data portals (OpenDataSoft, CKAN): one template, live-tested per portal
  *   pnpm agent research [--budget USD] [--limit N]                  Claude reads docs of free keyless APIs; live tests decide (spend capped across runs)
  *   pnpm agent map <url> [--pages N]                                 map one website (robots, pages, forms, API docs)
@@ -191,6 +192,23 @@ async function main() {
     console.log(`checked ${r.checked} institutions, added ${r.added} new sites (${r.total} on the list)`);
     return;
   }
+  if (cmd === "feed-discover") {
+    // Find organisations on the verified lists whose own website publishes a news feed (see feeds.ts).
+    const { discoverFeeds } = await import("./feeds.js");
+    const [shardIndex, shardOf] = String(flag("shard", "")).split("/").map(Number);
+    const packed = (await import("./pack.js")).readPacked(outDir);
+    const r = await discoverFeeds({
+      concurrency: Number(flag("concurrency", "60")),
+      // What the library already has (under any interface) and what the blocklists removed is not checked again.
+      known: [...packed.map((x) => x.s), ...readIndex(outDir).map((e) => e.slug), ...(await import("./screen.js")).blockedSlugs()],
+      ...(shardOf && shardOf > 0 && Number.isInteger(shardIndex) ? { shard: { index: shardIndex!, of: shardOf } } : {}),
+      ...(flag("limit") ? { limit: Number(flag("limit")) } : {}),
+      ...(Number(flag("max-minutes", "0")) > 0 ? { stopAt: deadline } : {}),
+    });
+    console.log(`checked ${r.checked} organisations, added ${r.added} sites with a news feed (${r.total} on the list)`);
+    for (const [why, n] of Object.entries(r.reasons).sort((a, b) => b[1] - a[1])) console.log(`  ${String(n).padStart(7)}  ${why}`);
+    return;
+  }
   if (cmd === "portals") {
     // Open-data portals: every portal on a platform shares one API, so one template covers them all.
     const index = readIndex(outDir);
@@ -202,7 +220,7 @@ async function main() {
       blockedPortals.add(site.s);
       knownHosts.add(new URL(site.o).hostname);
     }
-    let candidates = (await portalCandidates()).filter((c) => !blockedPortals.has(c.slug)).filter((c) => (c.platform === "wordpress" && knownHosts.has(new URL(c.origin).hostname) && !index.some((e) => e.slug === c.slug) ? false : c.platform === "arcgis" || c.platform === "wordpress" ? !args.includes("--new") || !index.some((e) => e.slug === c.slug) : !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug)));
+    let candidates = (await portalCandidates()).filter((c) => !blockedPortals.has(c.slug)).filter((c) => ((c.platform === "wordpress" || c.platform === "feed") && knownHosts.has(new URL(c.origin).hostname) && !index.some((e) => e.slug === c.slug) ? false : c.platform === "arcgis" || c.platform === "wordpress" || c.platform === "feed" ? !args.includes("--new") || !index.some((e) => e.slug === c.slug) : !knownHosts.has(new URL(c.origin).hostname) || index.some((e) => e.slug === c.slug)));
     if (match) candidates = candidates.filter((c) => c.origin.includes(match));
     const platform = flag("platform");
     if (platform) candidates = candidates.filter((c) => c.platform === platform);
@@ -219,7 +237,7 @@ async function main() {
       const built = await portalSpec(c).catch((e: Error) => `agent error: ${e.message.slice(0, 100)}`);
       if (typeof built === "string") o = { status: "skipped", slug: c.slug, reason: built };
       else
-        o = await learnSite({ slug: c.slug, specUrl: c.apiBase, prebuilt: built.spec, categories: [], category: c.category ?? "government", homepage: c.origin, source: "portal" }, outDir, { mapPages: c.platform === "arcgis" || c.platform === "wordpress" ? 0 : 1 }).catch(
+        o = await learnSite({ slug: c.slug, specUrl: c.apiBase, prebuilt: built.spec, categories: [], category: c.category ?? "government", homepage: c.origin, source: "portal" }, outDir, { mapPages: c.platform === "arcgis" || c.platform === "wordpress" || c.platform === "feed" ? 0 : 1 }).catch(
           (e: Error): Outcome => ({ status: "skipped", slug: c.slug, reason: `agent error: ${e.message.slice(0, 100)}` }),
         );
       if (o.status === "learned" && c.platform === "arcgis" && o.entry.actions < 2) {
@@ -474,6 +492,8 @@ async function main() {
         }
         // Only what a shard is meant to produce: a named organisation, an https origin, at least one tested action.
         if (typeof x.s !== "string" || !/^org-[a-z0-9-]{1,60}$/.test(x.s) || typeof x.n !== "string" || !x.n || typeof x.o !== "string" || !/^https:\/\/[a-z0-9.-]+$/.test(x.o) || !Array.isArray(x.a) || !x.a.length) continue;
+        // A news-feed line names the feed's address on that site, and nothing else.
+        if (x.f !== undefined && (typeof x.f !== "string" || !/^\/[A-Za-z0-9\-._~/%?=&+,;:@]{0,118}$/.test(x.f) || x.a.length !== 1 || x.a[0] !== "latestUpdates")) continue;
         const host = new URL(x.o).hostname.replace(/^www\./, "");
         if (unwanted.test(host) || unwanted.test(x.n)) continue;
         if (have.has(x.s) || hosts.has(host) || blocked.has(x.s) || typeof x.k !== "string" || stems.has(`${x.c}.${x.k}`)) continue;

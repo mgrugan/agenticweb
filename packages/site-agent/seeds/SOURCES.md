@@ -12,3 +12,10 @@ use. Only the organisation's name, its website and its number in the source are 
 
 Websites hosted on someone else's domain (social networks, site builders, shared church or parish platforms) are
 left out, as is any website already checked in an earlier list.
+
+## News feeds
+
+The same lists are checked a second time for organisations that have no open search interface but publish a news
+feed (RSS or Atom) on their own website (`pnpm agent feed-discover`, results in `seeds/feeds.json`). The feed address
+is taken from the organisation's own home page; nothing is guessed. Earlier lists are read back from this
+repository's history by the workflow `.github/workflows/site-agent-feeds.yml`.

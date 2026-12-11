@@ -19,7 +19,13 @@ export interface PackedSite {
   /** action key stem */ k: string;
   /** operationIds that passed the live test */ a: string[];
   /** description version (the day it was written), when it differs from the template's */ v?: string;
+  /** news-feed sites only: the feed's address on the site, e.g. /feed/ or /news/rss.xml */ f?: string;
 }
+
+/** The shared interfaces. A line with a feed address is a news-feed site; every other line is a site-search (WordPress) one. */
+export const PACKED_KINDS = ["wordpress", "feed"] as const;
+export type PackedKind = (typeof PACKED_KINDS)[number];
+export const packedKind = (e: PackedSite): PackedKind => (e.f ? "feed" : "wordpress");
 
 export const PACKED_DIR = "_packed";
 const TOKENS = ["full", "name", "origin", "slug", "stem", "category", "word"] as const;
@@ -39,7 +45,8 @@ export function toTemplate(openapi: unknown, e: PackedSite): unknown {
       return out;
     }
     if (Array.isArray(v)) return v.map((x) => walk(x));
-    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x, k)]));
+    // A feed's address is the one path of its description.
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [key === "paths" && e.f && k === e.f ? "{{feed}}" : k, walk(x, k)]));
     return v;
   };
   return walk(openapi);
@@ -55,7 +62,7 @@ export function fromTemplate(template: unknown, e: PackedSite): unknown {
       return key === "summary" && out.length > 80 ? `${out.slice(0, 77)}…` : out;
     }
     if (Array.isArray(v)) return v.map((x) => fill(x));
-    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x, k)]));
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [key === "paths" && k === "{{feed}}" && e.f ? e.f : k, fill(x, k)]));
     return v;
   };
   const doc = fill(template) as { info?: { version?: string }; paths?: Record<string, Record<string, { operationId?: string }>> };
@@ -76,7 +83,7 @@ export function loadPacked(dir: string): { sites: Map<string, { kind: string; si
   if (hit) return hit;
   const sites = new Map<string, { kind: string; site: PackedSite }>();
   const templates = new Map<string, unknown>();
-  for (const kind of ["wordpress"]) {
+  for (const kind of PACKED_KINDS) {
     const list = join(dir, PACKED_DIR, `${kind}.jsonl`);
     const tpl = join(dir, PACKED_DIR, `${kind}.openapi.json`);
     if (!existsSync(list) || !existsSync(tpl)) continue;

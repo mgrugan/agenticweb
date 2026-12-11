@@ -2,6 +2,7 @@ import { guardedFetch, PolicyViolationError, type NetworkPolicy } from "@iae/pol
 import { validateSchemaLite } from "@iae/shared-types";
 import { ConnectorError, type Connector, type ConnectorOperation, type ConnectorResponse, type InvokeContext } from "../connector.js";
 import { parseOpenApi } from "./openapi.js";
+import { FEED_ACCEPT, parseFeed } from "./feed.js";
 import { isSkillSpec, loadSkillMcp, loadSkillSpec } from "./spec-source.js";
 import { McpClientConnector, type McpServerSpec } from "../mcp/client-connector.js";
 
@@ -51,7 +52,7 @@ export class RestConnector implements Connector {
     if (!op) throw new ConnectorError(`operation ${operationId} not found on ${this.id}`, "not_found");
     let path = op.path;
     const query = new URLSearchParams();
-    const headers: Record<string, string> = { accept: "application/json", "user-agent": USER_AGENT };
+    const headers: Record<string, string> = { accept: op.responseFormat === "feed" ? FEED_ACCEPT : "application/json", "user-agent": USER_AGENT };
     let body: unknown;
     for (const p of op.parameters) {
       const v = args[p.name];
@@ -81,8 +82,15 @@ export class RestConnector implements Connector {
         timeoutMs: ctx.timeoutMs,
         ...(ctx.signal ? { signal: ctx.signal } : {}),
       });
+      if (op.responseFormat === "feed" && res.status >= 200 && res.status < 300) {
+        // A news feed is XML; hand on the same small JSON shape whichever feed format the site uses.
+        const feed = typeof res.body === "string" ? parseFeed(res.body) : null;
+        if (!feed) throw new ConnectorError("the site did not return a readable news feed", "transport");
+        return { statusCode: res.status, headers: { ...res.headers, "content-type": "application/json" }, body: feed, latencyMs: res.latencyMs };
+      }
       return { statusCode: res.status, headers: res.headers, body: res.body, latencyMs: res.latencyMs };
     } catch (err) {
+      if (err instanceof ConnectorError) throw err;
       if (err instanceof PolicyViolationError) throw new ConnectorError(err.message, "policy");
       const e = err as Error & { cause?: unknown };
       if (e.name === "AbortError" || e.name === "TimeoutError" || /timeout|aborted/i.test(e.message)) throw new ConnectorError(`request timed out after ${ctx.timeoutMs}ms`, "timeout");

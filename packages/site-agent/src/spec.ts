@@ -26,6 +26,10 @@ export interface ApiOp {
   params: ApiParam[];
   /** Why the operation can't be used without an account, if it can't. */
   blocker: string | null;
+  /** The response is a news feed (RSS or Atom) rather than JSON. */
+  format?: "feed";
+  /** The verb of the action key, when it should not be worked out from the path. */
+  verb?: string;
 }
 
 export interface ApiSpec {

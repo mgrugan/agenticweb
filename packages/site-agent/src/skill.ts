@@ -58,6 +58,7 @@ function toOpenApi(m: SkillManifest, learn: LearnResult): Record<string, unknown
         description: a.description,
         tags: a.op.tags,
         "x-action-key": a.key,
+        ...(a.op.format === "feed" ? { "x-response-format": "feed" } : {}),
         parameters: a.op.params
           .filter((p) => p.required || tested[p.name] !== undefined || a.op.params.length <= 8)
           .map((p) => ({

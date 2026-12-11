@@ -5,6 +5,7 @@ import { politeGet, setHostDelay } from "./http.js";
 import { readArcgisSeeds } from "./arcgis.js";
 import { p } from "./curated-p.js";
 import { readWordpressSeeds } from "./wordpress.js";
+import { readFeedSeeds } from "./feeds.js";
 import { slugFor } from "./scout.js";
 import type { ApiOp, ApiSpec } from "./spec.js";
 
@@ -20,11 +21,13 @@ import type { ApiOp, ApiSpec } from "./spec.js";
  */
 export interface PortalCandidate {
   slug: string;
-  platform: "opendatasoft" | "ckan" | "socrata" | "arcgis" | "wordpress";
-  /** WordPress only. */
+  platform: "opendatasoft" | "ckan" | "socrata" | "arcgis" | "wordpress" | "feed";
+  /** Institution websites (WordPress and news-feed sites) only. */
   category?: string;
   place?: string;
   word?: string;
+  /** News-feed sites only: the feed's address on the site. */
+  feed?: string;
   origin: string; // https://data.example.org
   apiBase: string; // e.g. https://data.example.org/api/3/action
   title: string | null;
@@ -132,6 +135,15 @@ export async function portalCandidates(): Promise<PortalCandidate[]> {
       if (seen.has(e.slug)) continue;
       seen.add(e.slug);
       list.push({ slug: e.slug, platform: "wordpress", origin: e.origin, apiBase: `${e.origin}/wp-json/wp/v2`, title: e.name, category: e.category, place: e.place, word: e.word });
+    }
+  }
+  // 6. Organisations on the verified lists whose website publishes a news feed (seeds/feeds.json).
+  {
+    const seen = new Set(list.map((c) => c.slug));
+    for (const e of readFeedSeeds()) {
+      if (seen.has(e.slug)) continue;
+      seen.add(e.slug);
+      list.push({ slug: e.slug, platform: "feed", origin: e.origin, apiBase: e.origin, title: e.name, category: e.category, place: e.place, feed: e.feed });
     }
   }
   return list;
@@ -393,8 +405,23 @@ function wordpressSpec(c: PortalCandidate): Built {
   return { name: site, spec: { title: site, description: `The official website of ${site}${where}: latest news and announcements, information pages and site-wide search.`, baseUrl: c.apiBase, ops } };
 }
 
+function feedSpec(c: PortalCandidate): Built | string {
+  if (!c.feed) return "no feed address";
+  const site = c.title ?? host(c.origin);
+  const where = c.place ? ` (${c.place})` : "";
+  const ops: ApiOp[] = [
+    {
+      ...op({ path: c.feed, operationId: "latestUpdates", summary: clip(`Latest news and announcements from ${site}`, 90), description: `Latest news, announcements and notices published on the official website of ${site}${where}, newest first, each with its title, date, a short summary and a link to the full text.`, tags: ["updates"], params: [] }),
+      format: "feed",
+      verb: "list",
+    },
+  ];
+  return { name: site, spec: { title: site, description: `The official website of ${site}${where}: latest news and announcements.`, baseUrl: c.apiBase, ops } };
+}
+
 export async function portalSpec(c: PortalCandidate): Promise<Built | string> {
   if (c.platform === "arcgis") return arcgisSpec(c);
+  if (c.platform === "feed") return feedSpec(c);
   if (c.platform === "wordpress") return wordpressSpec(c);
   return c.platform === "opendatasoft" ? odsSpec(c) : c.platform === "socrata" ? socrataSpec(c) : ckanSpec(c);
 }

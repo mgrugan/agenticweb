@@ -110,8 +110,9 @@ function skillIndex(): Map<string, { name: string; homepage: string | null }> {
         /* unreadable index: fall back to slugs */
       }
       // Institution websites that share one interface are stored one line each.
-      const packed = join(dir, "skills", "_packed", "wordpress.jsonl");
-      if (existsSync(packed)) {
+      for (const kind of ["wordpress", "feed"]) {
+        const packed = join(dir, "skills", "_packed", `${kind}.jsonl`);
+        if (!existsSync(packed)) continue;
         for (const line of readFileSync(packed, "utf8").split("\n")) {
           if (!line) continue;
           try {

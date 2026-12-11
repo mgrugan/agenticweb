@@ -68,6 +68,7 @@ const word = (s: string) =>
     .toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").replace(/^(\d)/, "n$1").slice(0, 28) || "item";
 
 function verbFor(op: ApiOp): string {
+  if (op.verb) return op.verb;
   if (op.params.some((p) => /^(q|query|search|term|keywords?|text|s)$/i.test(p.name))) return "search";
   if (op.params.some((p) => p.in === "path")) return "get";
   return /s$/.test(op.path.split("/").filter((x) => x && !x.startsWith("{")).pop() ?? "") ? "list" : "get";

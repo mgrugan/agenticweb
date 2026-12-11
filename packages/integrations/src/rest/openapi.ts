@@ -153,6 +153,7 @@ export function parseOpenApi(doc: unknown): ParsedSpec {
             }
           : {}),
         ...(typeof op["x-action-key"] === "string" ? { actionKeyHint: op["x-action-key"] } : {}),
+        ...(op["x-response-format"] === "feed" && method.toLowerCase() === "get" ? { responseFormat: "feed" as const } : {}),
         ...(op.deprecated === true ? { deprecated: true } : {}),
       });
     }

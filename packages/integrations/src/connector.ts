@@ -34,6 +34,8 @@ export interface ConnectorOperation {
   verifyWith?: { operationId: string; arguments: Record<string, string>; condition?: string };
   /** Suggested semantic action key (x-action-key) — a hint, never trusted for authorisation. */
   actionKeyHint?: string;
+  /** The response is a news feed (RSS or Atom) and is handed on as JSON (x-response-format: feed). */
+  responseFormat?: "feed";
   deprecated?: boolean;
 }
 
