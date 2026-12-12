@@ -43,6 +43,12 @@ export class RestConnectorCache {
       credentialHeaders: () => this.opts.credentialHeaders(orgId, s.id),
     });
     const ops = new Set((await connector.listOperations()).map((o) => o.operationId));
+    // Entries are only reused while fresh, so expired ones are dropped: a library of hundreds of thousands of
+    // sites would otherwise leave one connector per site ever called in memory.
+    if (this.entries.size >= 200) {
+      const cutoff = Date.now() - (this.opts.ttlMs ?? 30_000);
+      for (const [k, v] of this.entries) if (v.at < cutoff) this.entries.delete(k);
+    }
     this.entries.set(key, { at: Date.now(), connector, ops });
     return connector;
   }
