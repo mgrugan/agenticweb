@@ -477,8 +477,10 @@ async function main() {
     const hosts = new Set([...sites.map((x) => x.o), ...readIndex(outDir).flatMap((e) => [e.apiBase, e.homepage].filter((u): u is string => !!u))].map((u) => new URL(u).hostname.replace(/^www\./, "")));
     // Action keys are built from this stem, so two sites may not share one (the same organisation on two domains).
     const stems = new Set(sites.map((x) => `${x.c}.${x.k}`));
-    // Adult and gambling sites are left out of the library.
-    const unwanted = /porn|xxx|brothel|escort|erotic|erotisch|fetish|hentai|strip ?club|casino|betting|poker|gambl|cannabis|sexarbeit|sexshop|sex ?toy|adult (talent|entertain|film|video|store)/i;
+    // Adult, gambling, drug-related, vaping and weapons sites are left out of the library: what is lawful differs between countries.
+    const unwanted = /porn|xxx|brothel|escort|erotic|erotisch|fetish|hentai|strip ?club|casino|betting|poker|gambl|cannabis|sexarbeit|sexshop|sex ?toy|adult (talent|entertain|film|video|store)|bdsm|swinger|gentlem[ae]n'?s club|kratom|marijuana|dispensary|\bweed (club|shop)|\bhemp\b|\bthc\b.*(shop|store)|\bvape|e-?cig|\bguns\b|firearms?|ammunition|sportsbook|bookmaker|torrent(s|z)?\b.*(download|movie)/i;
+    // "CBD" is also the business district of Australian and New Zealand cities.
+    const cbd = (t: string) => /\bcbd\b/i.test(t) && !/melbourne|sydney|brisbane|perth|adelaide|auckland|campus|dent|clinic/i.test(t);
     let added = 0;
     const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith(".jsonl") ? [join(d, e.name)] : []));
     for (const file of walk(String(flag("from")))) {
@@ -495,7 +497,7 @@ async function main() {
         // A news-feed line names the feed's address on that site, and nothing else.
         if (x.f !== undefined && (typeof x.f !== "string" || !/^\/[A-Za-z0-9\-._~/%?=&+,;:@]{0,118}$/.test(x.f) || x.a.length !== 1 || x.a[0] !== "latestUpdates")) continue;
         const host = new URL(x.o).hostname.replace(/^www\./, "");
-        if (unwanted.test(host) || unwanted.test(x.n)) continue;
+        if (unwanted.test(host) || unwanted.test(x.n) || cbd(x.n)) continue;
         if (have.has(x.s) || hosts.has(host) || blocked.has(x.s) || typeof x.k !== "string" || stems.has(`${x.c}.${x.k}`)) continue;
         have.add(x.s);
         stems.add(`${x.c}.${x.k}`);
