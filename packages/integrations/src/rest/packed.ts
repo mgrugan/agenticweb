@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 /**
@@ -75,31 +75,63 @@ export function fromTemplate(template: unknown, e: PackedSite): unknown {
   return doc;
 }
 
-const cache = new Map<string, { sites: Map<string, { kind: string; site: PackedSite }>; templates: Map<string, unknown> }>();
+/** Most lines one library file holds. A kind with more sites continues in `<kind>-2.jsonl`, `<kind>-3.jsonl`, … so no file grows past what the code host accepts. */
+export const PACKED_PART_LINES = 100_000;
+export const packedPartName = (kind: string, n: number): string => (n <= 1 ? `${kind}.jsonl` : `${kind}-${n}.jsonl`);
+
+/** The files of one kind, in order: `<kind>.jsonl`, then its numbered continuations. */
+export function packedFiles(dir: string, kind: string): string[] {
+  const at = join(dir, PACKED_DIR);
+  if (!existsSync(at)) return [];
+  const numbered = readdirSync(at).flatMap((f) => {
+    if (f === `${kind}.jsonl`) return [{ f, n: 1 }];
+    const m = f.startsWith(`${kind}-`) ? /^-([1-9]\d{0,5})\.jsonl$/.exec(f.slice(kind.length)) : null;
+    return m ? [{ f, n: Number(m[1]) }] : [];
+  });
+  return numbered.sort((a, b) => a.n - b.n).map((x) => x.f);
+}
+
+/** One packed site. Its line stays as bytes inside the file it came from and is parsed when read: with a very large library that keeps memory low. */
+class PackedEntry {
+  constructor(
+    readonly kind: string,
+    readonly file: string,
+    private readonly data: Buffer,
+    private readonly from: number,
+    private readonly to: number,
+  ) {}
+  get site(): PackedSite {
+    return JSON.parse(this.data.toString("utf8", this.from, this.to)) as PackedSite;
+  }
+}
+type PackedLibrary = { sites: Map<string, { kind: string; file: string; site: PackedSite }>; templates: Map<string, unknown> };
+
+const cache = new Map<string, PackedLibrary>();
 
 /** Every packed site in a skill library, keyed by slug. */
-export function loadPacked(dir: string): { sites: Map<string, { kind: string; site: PackedSite }>; templates: Map<string, unknown> } {
+export function loadPacked(dir: string): PackedLibrary {
   const hit = cache.get(dir);
   if (hit) return hit;
-  const sites = new Map<string, { kind: string; site: PackedSite }>();
+  const sites: PackedLibrary["sites"] = new Map();
   const templates = new Map<string, unknown>();
   for (const kind of PACKED_KINDS) {
-    const list = join(dir, PACKED_DIR, `${kind}.jsonl`);
     const tpl = join(dir, PACKED_DIR, `${kind}.openapi.json`);
-    if (!existsSync(list) || !existsSync(tpl)) continue;
+    const files = packedFiles(dir, kind);
+    if (!files.length || !existsSync(tpl)) continue;
     templates.set(kind, JSON.parse(readFileSync(tpl, "utf8")));
-    // Lines stay as text and are parsed when read: with a very large library that keeps memory low.
-    for (const line of readFileSync(list, "utf8").split("\n")) {
-      if (!line) continue;
-      const slug = /^\{"s":"([^"\\]+)"/.exec(line)?.[1] ?? (JSON.parse(line) as PackedSite).s;
-      // A copy of the line, so the whole file's text is not kept alive by its slices.
-      const raw = Buffer.from(line, "utf8");
-      sites.set(slug, {
-        kind,
-        get site() {
-          return JSON.parse(raw.toString("utf8")) as PackedSite;
-        },
-      });
+    for (const file of files) {
+      const data = readFileSync(join(dir, PACKED_DIR, file));
+      for (let at = 0; at < data.length; ) {
+        let end = data.indexOf(10, at);
+        if (end < 0) end = data.length;
+        if (end > at) {
+          // The slug is the first field of a line; only an unusual line is parsed in full to find it.
+          const head = data.toString("utf8", at, Math.min(end, at + 100));
+          const slug = /^\{"s":"([^"\\]+)"/.exec(head)?.[1] ?? (JSON.parse(data.toString("utf8", at, end)) as PackedSite).s;
+          sites.set(slug, new PackedEntry(kind, file, data, at, end));
+        }
+        at = end + 1;
+      }
     }
   }
   const out = { sites, templates };

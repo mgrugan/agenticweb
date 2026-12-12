@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { PACKED_DIR, PACKED_KINDS, clearPackedCache, fromTemplate, loadPacked, packedKind, toTemplate, type PackedKind, type PackedSite } from "@iae/integrations";
+import { PACKED_DIR, PACKED_KINDS, PACKED_PART_LINES, clearPackedCache, fromTemplate, loadPacked, packedFiles, packedKind, packedPartName, toTemplate, type PackedKind, type PackedSite } from "@iae/integrations";
 import { readIndex, writeIndex } from "./skill.js";
 
 const WP = "/wp-json/wp/v2";
@@ -39,13 +39,41 @@ export function readPacked(dir: string): PackedSite[] {
   return [...loadPacked(dir).sites.values()].map((x) => x.site);
 }
 
-export function writePacked(dir: string, sites: PackedSite[]): void {
+/**
+ * Write the packed library. Each kind is kept in files of at most `partLines` lines. A site stays in the file it
+ * is already in and new sites go to the first file with room, so adding sites leaves the earlier files as they were.
+ */
+export function writePacked(dir: string, sites: PackedSite[], partLines = PACKED_PART_LINES): void {
   mkdirSync(join(dir, PACKED_DIR), { recursive: true });
+  clearPackedCache();
+  const was = new Map([...loadPacked(dir).sites].map(([slug, x]) => [slug, x.file]));
   const unique = [...new Map(sites.map((s) => [s.s, s])).values()].sort((a, b) => a.s.localeCompare(b.s));
   for (const kind of PACKED_KINDS) {
     const mine = unique.filter((s) => packedKind(s) === kind);
+    const existing = packedFiles(dir, kind);
     // A kind with no sites and no file yet stays without one.
-    if (mine.length || existsSync(listFile(dir, kind))) writeFileSync(listFile(dir, kind), mine.map((s) => JSON.stringify(s)).join("\n") + (mine.length ? "\n" : ""));
+    if (!mine.length && !existing.length) continue;
+    const parts = new Map<string, PackedSite[]>(existing.map((f) => [f, []]));
+    if (!parts.has(packedPartName(kind, 1))) parts.set(packedPartName(kind, 1), []);
+    const fresh: PackedSite[] = [];
+    for (const s of mine) {
+      const part = parts.get(was.get(s.s) ?? "");
+      if (part && part.length < partLines) part.push(s);
+      else fresh.push(s);
+    }
+    let n = 1;
+    for (const s of fresh) {
+      while ((parts.get(packedPartName(kind, n))?.length ?? 0) >= partLines) n++;
+      const name = packedPartName(kind, n);
+      if (!parts.has(name)) parts.set(name, []);
+      parts.get(name)!.push(s);
+    }
+    for (const [name, list] of parts) {
+      const file = join(dir, PACKED_DIR, name);
+      // An emptied continuation file is removed; the first file of a kind stays, even when empty.
+      if (!list.length && name !== packedPartName(kind, 1)) rmSync(file, { force: true });
+      else writeFileSync(file, list.sort((a, b) => a.s.localeCompare(b.s)).map((s) => JSON.stringify(s)).join("\n") + (list.length ? "\n" : ""));
+    }
   }
   clearPackedCache();
 }

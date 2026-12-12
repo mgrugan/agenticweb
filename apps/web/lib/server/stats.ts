@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { ActionDTO, ExecutionDTO } from "@iae/shared-types";
 import { measuredPair } from "./measured";
@@ -97,7 +97,7 @@ let building: Promise<PublicStats> | null = null;
 const REFRESH_MS = 10 * 60_000;
 const RETRY_MS = 3 * 60_000;
 
-function skillIndex(): Map<string, { name: string; homepage: string | null }> {
+function skillIndex(wanted: Set<string>): Map<string, { name: string; homepage: string | null }> {
   const out = new Map<string, { name: string; homepage: string | null }>();
   let dir = process.cwd();
   for (let i = 0; i < 6; i++) {
@@ -109,15 +109,17 @@ function skillIndex(): Map<string, { name: string; homepage: string | null }> {
       } catch {
         /* unreadable index: fall back to slugs */
       }
-      // Institution websites that share one interface are stored one line each.
-      for (const kind of ["wordpress", "feed"]) {
-        const packed = join(dir, "skills", "_packed", `${kind}.jsonl`);
-        if (!existsSync(packed)) continue;
-        for (const line of readFileSync(packed, "utf8").split("\n")) {
+      // Institution websites that share one interface are stored one line each, in one or more files per kind.
+      // Only the sites asked for are kept: the library is far larger than what one page lists.
+      const packedDir = join(dir, "skills", "_packed");
+      for (const file of existsSync(packedDir) ? readdirSync(packedDir).filter((f) => f.endsWith(".jsonl")) : []) {
+        for (const line of readFileSync(join(packedDir, file), "utf8").split("\n")) {
           if (!line) continue;
+          const slug = /^\{"s":"([^"\\]+)"/.exec(line)?.[1];
+          if (slug && !wanted.has(slug)) continue;
           try {
             const e = JSON.parse(line) as { s: string; n: string; o: string };
-            out.set(e.s, { name: e.n, homepage: e.o });
+            if (wanted.has(e.s)) out.set(e.s, { name: e.n, homepage: e.o });
           } catch {
             /* skip an unreadable line */
           }
@@ -202,7 +204,7 @@ async function buildStats(): Promise<PublicStats> {
   // Real websites only; the built-in demo sites are shown only when nothing real exists yet.
   const real = actions.filter((a) => !a.serviceSlug.startsWith("demo-"));
   const shown = real.length ? real : actions;
-  const index = skillIndex();
+  const index = skillIndex(new Set(actions.map((a) => a.serviceSlug)));
   const bySite = new Map<string, SiteSummary>();
   for (const a of shown) {
     const meta = index.get(a.serviceSlug);

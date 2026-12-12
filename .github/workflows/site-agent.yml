@@ -89,7 +89,7 @@ jobs:
             echo "No changes."
             exit 0
           fi
-          summary=$(node -e 'const fs=require("fs");const i=require("./skills/index.json");const p=["wordpress","feed"].map(k=>`skills/_packed/${k}.jsonl`).filter(f=>fs.existsSync(f)).flatMap(f=>fs.readFileSync(f,"utf8").split("\n").filter(Boolean).map(l=>JSON.parse(l).a.length));console.log(`${i.skills.length+p.length} sites, ${i.skills.reduce((n,s)=>n+s.actions,0)+p.reduce((a,b)=>a+b,0)} actions`)')
+          summary=$(node -e 'const fs=require("fs");const i=require("./skills/index.json");const p=fs.readdirSync("skills/_packed").filter(f=>f.endsWith(".jsonl")).map(f=>`skills/_packed/${f}`).flatMap(f=>fs.readFileSync(f,"utf8").split("\n").filter(Boolean).map(l=>JSON.parse(l).a.length));console.log(`${i.skills.length+p.length} sites, ${i.skills.reduce((n,s)=>n+s.actions,0)+p.reduce((a,b)=>a+b,0)} actions`)')
           git -c user.name=mgrugan -c user.email=150832515+mgrugan@users.noreply.github.com \
             commit -q -m "Site agent daily run: ${summary}"
           for attempt in 1 2 3 4; do
