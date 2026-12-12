@@ -478,7 +478,7 @@ async function main() {
     // Action keys are built from this stem, so two sites may not share one (the same organisation on two domains).
     const stems = new Set(sites.map((x) => `${x.c}.${x.k}`));
     // Adult, gambling, drug-related, vaping and weapons sites are left out of the library: what is lawful differs between countries.
-    const unwanted = /porn|xxx|brothel|escort|erotic|erotisch|fetish|hentai|strip ?club|casino|betting|poker|gambl|cannabis|sexarbeit|sexshop|sex ?toy|adult (talent|entertain|film|video|store)|bdsm|swinger|gentlem[ae]n'?s club|kratom|marijuana|dispensary|\bweed (club|shop)|\bhemp\b|\bthc\b.*(shop|store)|\bvape|e-?cig|\bguns\b|firearms?|ammunition|sportsbook|bookmaker|torrent(s|z)?\b.*(download|movie)/i;
+    const unwanted = /porn|xxx|brothel|escort|erotic|erotisch|fetish|hentai|strip ?club|casino|betting|poker|gambl|cannabis|sexarbeit|sexshop|sex ?toy|adult (talent|entertain|film|video|store)|bdsm|swinger|boudoir|naturis[tm]|nudis[tm]|tantra ?mass|laufhaus|\bfkk\b|sauna ?club|love ?h[oô]tel|stripper|kinky|\bsexy\b|gentlem[ae]n'?s club|kratom|marijuana|dispensary|\bweed (club|shop)|\bhemp\b|\bthc\b.*(shop|store)|\bvape|e-?cig|\bguns\b|firearms?|ammunition|sportsbook|bookmaker|torrent(s|z)?\b.*(download|movie)/i;
     // "CBD" is also the business district of Australian and New Zealand cities.
     const cbd = (t: string) => /\bcbd\b/i.test(t) && !/melbourne|sydney|brisbane|perth|adelaide|auckland|campus|dent|clinic/i.test(t);
     let added = 0;
