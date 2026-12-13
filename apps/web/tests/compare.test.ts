@@ -86,6 +86,32 @@ describe("live test: route guards", () => {
     expect(body.result).toMatchObject({ side: "tesseract", inputTokens: 3_300 });
   });
 
+  it("never shows a Tesseract run whose actions failed as a measurement", async () => {
+    const answer = () => msg([{ type: "text", text: "I couldn't get the reading. Please try again shortly." }], "end_turn", 900, 40);
+    let down = true;
+    const backend: Backend = {
+      search: async () => [action("energy.carbon_intensity.get")],
+      run: async () => {
+        if (down) throw new Error("The action service answered 502.");
+        return { execution: { status: "VERIFIED_SUCCESS", error: null }, output: { intensity: 84 } } as unknown as ExecutionResultDTO;
+      },
+    };
+    const create = vi.fn(async () => answer());
+    const h = createCompareHandler({ create, backend, limiter: new Limiter(), config: () => cfg() });
+    // The model still wrote an answer quickly, but nothing was fetched: no result, no figures.
+    const failed = await h.POST(req({ prompt: "carbon", side: "tesseract" }));
+    expect(failed.status).toBe(502);
+    expect(await failed.json()).toEqual({ unavailable: true, reason: "actions_down" });
+    // Once the actions work, the run counts.
+    down = false;
+    const good = (await (await h.POST(req({ prompt: "carbon", side: "tesseract" }))).json()) as { live: boolean; result: { complete: boolean } };
+    expect(good).toMatchObject({ live: true, result: { complete: true } });
+    // If they fail again, the last real run is shown, marked as not live.
+    down = true;
+    const later = (await (await h.POST(req({ prompt: "carbon", side: "tesseract" }))).json()) as { live: boolean; reason: string; result: { complete: boolean } };
+    expect(later).toMatchObject({ live: false, reason: "actions_down", result: { complete: true } });
+  });
+
   it("rejects other origins, free text and unknown sides without calling the model", async () => {
     const { h, t } = handler();
     expect((await h.POST(req({ prompt: "carbon", side: "claude" }, { origin: "https://evil.example" }))).status).toBe(403);

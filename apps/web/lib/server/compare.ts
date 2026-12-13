@@ -52,6 +52,8 @@ export type Measured = {
   searches?: number;
   /** What the run did, in order: e.g. "Searched actions: tube status", "Ran travel.tfl_london_status.get", "Web search ×2". */
   steps: string[];
+  /** False when the Tesseract side could not get a live result for every part of the question. Such a run is never shown as a measurement. */
+  complete?: boolean;
   at: string;
 };
 
@@ -133,6 +135,12 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
   const started = Date.now();
   const allowed = new Set<string>();
   const steps: string[] = [];
+  // Actions that returned a verified live result in this run.
+  const worked = new Set<string>();
+  const ok = (key: string, out: ExecutionResultDTO) => {
+    if (out.execution.status === "VERIFIED_SUCCESS") worked.add(key);
+    return out;
+  };
   const usable = (found: ActionDTO[]) => found.filter((a) => a.sideEffect === "read" && a.status === "active" && !a.serviceSlug.startsWith("demo-")).slice(0, 6);
   const brief = (found: ActionDTO[]) => JSON.stringify(found.map((a) => ({ key: a.key, name: a.name, description: a.description.slice(0, 200), site: a.serviceSlug, inputs: a.inputSchema })));
   // Tesseract looks the question up in its library before the model's first turn, which saves a round trip.
@@ -149,7 +157,7 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
       const pick = found.slice(0, 3).find((a) => !needsInput(a));
       if (!pick) return { found, pick: null, result: "" };
       try {
-        const out = await deps.backend.run(pick.key, {});
+        const out = ok(pick.key, await deps.backend.run(pick.key, {}));
         return { found, pick, result: JSON.stringify({ status: out.execution.status, error: out.execution.error, output: out.output }).slice(0, RESULT_CHARS) };
       } catch {
         return { found, pick: null, result: "" };
@@ -198,7 +206,7 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
             const key = String(input.key ?? "");
             if (!allowed.has(key)) throw new Error("Unknown action key. Use a key that find_actions returned.");
             const inputs = input.inputs && typeof input.inputs === "object" && !Array.isArray(input.inputs) ? (input.inputs as Record<string, unknown>) : {};
-            const out = await deps.backend.run(key, inputs);
+            const out = ok(key, await deps.backend.run(key, inputs));
             steps.push(`Ran ${key}`);
             return { type: "tool_result", tool_use_id: block.id, content: JSON.stringify({ status: out.execution.status, error: out.execution.error, output: out.output }).slice(0, RESULT_CHARS) };
           }
@@ -211,7 +219,8 @@ export async function runTesseract(deps: { create: Create; backend: Backend; mod
     messages.push({ role: "user", content: results });
   }
   if (!answer) throw new Error("no answer");
-  return { side: "tesseract", model: deps.model, answer: tidy(answer), inputTokens, outputTokens, ms: Date.now() - started, costUsd: priceUsd(deps.model, inputTokens, outputTokens), steps };
+  // Being fast is worth nothing without the answer: the run only counts when each part of the question got a verified live result.
+  return { side: "tesseract", model: deps.model, answer: tidy(answer), inputTokens, outputTokens, ms: Date.now() - started, costUsd: priceUsd(deps.model, inputTokens, outputTokens), steps, complete: worked.size >= parts.length };
 }
 
 /** The search tool version each model family takes. */
@@ -372,12 +381,18 @@ export function createCompareHandler(deps: { create: Create; backend: Backend; l
         return side === "tesseract" ? runTesseract({ create: deps.create, backend: deps.backend, model: cfg.model }, prompt.text, signal) : runClaude({ create: deps.create, model: cfg.model }, prompt.text, signal);
       };
       // The Tesseract side is cheap, so a run that did not finish is tried once more before giving up.
-      const run = await once().catch((e: unknown) => {
+      let run = await once().catch((e: unknown) => {
         if (side !== "tesseract") throw e;
         actual += reserved;
         return once();
       });
       actual += run.costUsd;
+      // A Tesseract run that could not get its live results is tried once more, and is never shown or recorded as a measurement.
+      if (side === "tesseract" && run.complete === false) {
+        run = await once();
+        actual += run.costUsd;
+        if (run.complete === false) return unavailable("actions_down", 502);
+      }
       const result: Measured = { ...run, prompt: prompt.id, at: new Date().toISOString() };
       last.set(key, result);
       recordRun(result);

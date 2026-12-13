@@ -22,6 +22,7 @@ const WHY: Record<string, string> = {
   busy: "Several tests are running right now. Try again in a moment.",
   budget: "Today's live test budget is used up. Try again tomorrow.",
   run_failed: "This run didn't finish. Try again.",
+  actions_down: "Tesseract couldn't get live results from its actions on this run, so there is nothing to compare.",
 };
 
 const num = (n: number) => n.toLocaleString("en-US");
