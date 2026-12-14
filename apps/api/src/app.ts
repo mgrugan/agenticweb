@@ -8,6 +8,7 @@ import { jsonSchemaTransform, serializerCompiler, validatorCompiler } from "fast
 import { Queue } from "bullmq";
 import { Redis } from "ioredis";
 import { ApiError } from "./errors.js";
+import { DOCS_THEME, DOCS_UI_CONFIG } from "./docs-theme.js";
 import { abuseGuard, clientIpOf } from "./abuse.js";
 import { createRuntime, type Database } from "@iae/database";
 import { QUEUES } from "@iae/shared-types";
@@ -82,7 +83,7 @@ export async function buildApp(opts: BuildOptions): Promise<{ app: FastifyInstan
     },
     transform: jsonSchemaTransform,
   });
-  await app.register(swaggerUi, { routePrefix: "/docs" });
+  await app.register(swaggerUi, { routePrefix: "/docs", theme: DOCS_THEME, uiConfig: DOCS_UI_CONFIG });
   app.get("/openapi.json", { schema: { hide: true } }, async () => app.swagger());
 
   app.decorateRequest("auth", null);
