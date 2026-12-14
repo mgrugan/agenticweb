@@ -75,6 +75,7 @@ export interface PublicStats {
  */
 const PRICES_AS_OF = "December 2026";
 const MODELS = [
+  { id: "openai-gpt-6-3-astra", label: "GPT-6.3 Astra", provider: "OpenAI", input: 8, output: 40, source: "https://benchlm.ai/openai/api-pricing" },
   { id: "openai-gpt-6-2-astra", label: "GPT-6.2 Astra", provider: "OpenAI", input: 8, output: 40, source: "https://benchlm.ai/openai/api-pricing" },
   { id: "claude-fable-5-2", label: "Fable 5.2", provider: "Anthropic", input: 8, output: 40, source: "https://platform.claude.com/docs/en/about-claude/pricing" },
   { id: "gemini-4-carbon", label: "Gemini 4 Carbon", provider: "Google", input: 4, output: 20, source: "https://benchlm.ai/google/api-pricing" },
