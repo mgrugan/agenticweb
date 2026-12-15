@@ -123,7 +123,7 @@ function CodeBlock({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="c-code">
-      <pre>{text}</pre>
+      <pre tabIndex={0}>{text}</pre>
       <button
         className="c-icon-btn"
         aria-label="Copy"

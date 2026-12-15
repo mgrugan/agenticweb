@@ -564,7 +564,7 @@ function GoalCard({ goal, saved, onDone }: { goal: import("./goals").Goal; saved
               <p>
                 Connect Tesseract to Claude, ChatGPT or any MCP agent once, and every tested action becomes a tool it can call. These are the exact calls made above:
               </p>
-              <pre>{mcpCalls(steps)}</pre>
+              <pre tabIndex={0}>{mcpCalls(steps)}</pre>
               <Link href="/app/business#connect" className="c-link">
                 Connect your agent <ExternalLink size={14} />
               </Link>
