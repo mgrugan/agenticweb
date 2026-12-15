@@ -253,7 +253,7 @@ const material = () =>
         gl_PointSize = uSize * s * uPx * (9.0 / -mv.z);
         // Brand gradient across the shape: soft blue across most of it, coral on the right.
         float h = clamp(position.x / 5.0 + position.y / 10.0 + 0.5 + (fract(aSeed * 5.31) - 0.5) * 0.4, 0.0, 1.0);
-        vec3 blue = vec3(0.957, 0.965, 0.961), vio = vec3(0.957, 0.965, 0.961), warm = vec3(0.984, 0.212, 0.251);
+        vec3 blue = vec3(0.298, 0.788, 0.941), vio = vec3(0.298, 0.788, 0.941), warm = vec3(0.714, 1.0, 0.231);
         vCol = h < 0.3 ? blue : mix(vio, warm, clamp((h - 0.3) * 2.2, 0.0, 1.0));
         vCol = mix(vCol, vec3(1.0), step(0.93, fract(aSeed * 13.7)) * 0.65);
         vA = 0.7 + 0.6 * fract(aSeed * 3.7);
