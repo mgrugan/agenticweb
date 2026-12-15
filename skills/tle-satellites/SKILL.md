@@ -6,13 +6,13 @@ Get the current orbital elements of any satellite, such as the International Spa
 - **Website:** https://tle.ivanstanojevic.me
 - **API:** https://tle.ivanstanojevic.me
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-06 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Orbital elements for a satellite
 
-`science.tle_satellites_space.get` · `GET /api/tle/{id}` · passed 3/3 live tests, ~457 ms
+`science.tle_satellites_space.get` · `GET /api/tle/{id}` · passed 3/3 live tests, ~15 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

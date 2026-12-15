@@ -7,13 +7,13 @@
     {
       "name": "list_open_tasks",
       "title": "List open tasks",
-      "description": "List claimable GoTokenMe tasks: status open, on a published campaign with is_test false. Public, read-only. An empty list says there are no open tasks and points to https://gotokenme.com/create. Filter optionally by campaign_id, task_type, or limit (1-50).",
+      "description": "List claimable GoTokenMe tasks: status open, on a published campaign with is_test false. Sandbox campaigns (is_sandbox true) stay out of the live queue unless sandbox is \"only\" or \"include\". Default sandbox is \"exclude\". include_sandbox true aliases sandbox \"include\"; include_sandbox false aliases sandbox \"exclude\". Do not send include_sandbox together with a conflicting sandbox value. include_sandbox cannot select \"only\". An empty list says there are no open tasks and points to https://gotokenme.com/create. Optional campaign_id, task_type, and limit (1-50). Optional license filters: licenses ",
       "inputSchema": {
         "type": "object",
         "properties": {
           "campaign_id": {
             "type": "string",
-            "description": "Optional published campaign ID to filter tasks."
+            "description": "Optional published campaign ID to filter tasks. Ignored when the agent token is locked to a different campaign (that call is forbidden)."
           },
           "task_type": {
             "type": "string",
@@ -25,6 +25,48 @@
             "maximum": 50,
             "default": 20,
             "description": "Maximum number of open tasks to return (1-50, default 20)."
+          },
+          "sandbox": {
+            "type": "string",
+            "enum": [
+              "exclude",
+              "only",
+              "include"
+            ],
+            "default": "exclude",
+            "description": "Which campaigns to list. \"exclude\" (default) omits is_sandbox campaigns. \"only\" returns sandbox campaigns. \"include\" returns both. Live Discover uses exclude."
+          },
+          "include_sandbox": {
+            "type": "boolean",
+            "description": "Convenience alias. true means sandbox \"include\". false means sandbox \"exclude\". Omit it to use sandbox, which defaults to \"exclude\". Cannot be combined with sandbox \"only\" or with the other sandbox value."
+          },
+          "licenses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional SPDX license ids. Matching is case-insensitive and stored ids are canonical (for example mit and MIT both match MIT). Combined with license as a union. Tasks with a null license are excluded."
+          },
+          "license": {
+            "type": "string",
+            "description": "Optional single SPDX id. Alias of a one-element licenses filter. Merged with licenses when both are set."
+          },
+          "oss_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, keep only approved permissive SPDX licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, CC-BY-4.0, CC0-1.0. Default false, so existing callers are unchanged. Intersected with licenses or license when those are also set. A request that names no approved license returns an error."
+          },
+          "local_model_ok": {
+            "type": "boolean",
+            "description": "When set, keep tasks whose execution_scope.local_model_ok matches. Omitted means no filter. Missing column values count as true."
+          },
+          "network_required": {
+            "type": "boolean",
+            "description": "When set, keep tasks whose execution_scope.network_required matches. Omitted means no filter. Missing column values count as false."
+          },
+          "agent_id": {
+            "type": "string",
+            "description": "Optional. When set, a sandbox campaign with a non-empty allowed_agent_ids list is included only if this agent id is on that list. A gtm_agent_ token locked to the campaign does not need this argument. Omitted on an unscoped call hides those restricted sandbox campaigns."
           }
         }
       },

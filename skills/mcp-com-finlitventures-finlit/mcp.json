@@ -1,0 +1,250 @@
+{
+  "name": "com.finlitventures/finlit",
+  "title": "FinLit Indian stock data",
+  "description": "Free, read-only Indian stock, mutual fund and market data from company filings and exchange prices.",
+  "url": "https://finlitventures.com/mcp",
+  "tools": [
+    {
+      "name": "search_stocks",
+      "title": "Search companies",
+      "description": "Find listed Indian companies by name or symbol. Returns symbol, name and BSE code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Part of a company name, or an NSE/BSE symbol"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "How many to return"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "finance.finlit_search_stocks.search"
+    },
+    {
+      "name": "get_quarter_results",
+      "title": "Quarter results",
+      "description": "Which companies announced results for a quarter or on a date, with each announcement's status: a list of announcements, without the companies' figures. Growth figures are withheld, as on the free website.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quarter": {
+            "type": "string",
+            "pattern": "^\\d{4}-(03|06|09|12)$",
+            "maxLength": 7,
+            "description": "Quarter-end month, for example 2026-09"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "maxLength": 10,
+            "description": "Announcement date, YYYY-MM-DD"
+          },
+          "sector": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Sector name, for example Banks"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25,
+            "description": "How many to return"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.finlit_get_quarter_results.get"
+    },
+    {
+      "name": "get_results_calendar",
+      "title": "Results calendar",
+      "description": "Companies due to announce quarterly results in the next few days, soonest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 7,
+            "description": "How many days ahead"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.finlit_get_results_calendar.get"
+    },
+    {
+      "name": "screen_stocks",
+      "title": "Stock screener",
+      "description": "Filter listed companies on the free FinLit screener metrics (market cap, price, P/E, ROE, ROCE, margins, growth, debt, returns). Each filter is {min, max} in the metric's unit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "market_cap",
+                "price",
+                "ret_1d",
+                "ret_1m",
+                "ret_1y",
+                "pe",
+                "dividend_yield",
+                "roe",
+                "roce",
+                "operating_margin",
+                "sales_cagr_5y",
+                "profit_cagr_5y",
+                "debt_to_equity",
+                "interest_coverage",
+                "fno"
+              ]
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Metric name to {min, max}. Metrics: market_cap, price, ret_1d, ret_1m, ret_1y, pe, dividend_yield, roe, roce, operating_margin, sales_cagr_5y, profit_cagr_5y, debt_to_equity, interest_coverage, fno"
+          },
+          "sector": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Sector name"
+          },
+          "cap": {
+            "type": "string",
+            "enum": [
+              "Large",
+              "Mid",
+              "Small",
+              "Micro"
+            ],
+            "description": "Company size by full market value at the last close: Large above ₹75,000 Cr, Mid ₹25,000-75,000 Cr, Small ₹10,000-25,000 Cr, Micro below ₹10,000 Cr"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Part of a name or symbol"
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "market_cap",
+              "price",
+              "pe",
+              "roe",
+              "roce",
+              "name",
+              "symbol",
+              "ret_1d",
+              "ret_1m",
+              "ret_1y",
+              "dividend_yield",
+              "operating_margin",
+              "sales_cagr_5y",
+              "profit_cagr_5y",
+              "debt_to_equity",
+              "interest_coverage",
+              "fno"
+            ],
+            "default": "market_cap"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "default": "desc"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "How many rows (the free screener shows at most 25)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.finlit_screen_stocks.get"
+    },
+    {
+      "name": "get_market_overview",
+      "title": "Market overview",
+      "description": "Index levels and day change (Nifty, Sensex, sector indices) with their P/E and P/B, and the India economy headline figures (inflation, GDP, and others) the website shows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.finlit_get_market_overview.get"
+    },
+    {
+      "name": "get_fii_dii_flows",
+      "title": "FII and DII flows",
+      "description": "Daily net buying and selling by foreign (FII) and domestic (DII) institutions in the cash market, in Rs crore, with ready month and period totals; each figure names its source (NSE provisional or NSDL) and each total what it sums.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90,
+            "default": 10,
+            "description": "How many recent sessions"
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+            "maxLength": 7,
+            "description": "One calendar month, for example 2026-11: its total and every session in it"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.finlit_get_fii_dii_flows.get"
+    }
+  ]
+}

@@ -6,13 +6,13 @@ Open data published by datahub.austintexas.gov: search its datasets and read the
 - **Website:** https://datahub.austintexas.gov
 - **API:** https://datahub.austintexas.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Real-Time Traffic Incident Reports
 
-`government.datahub_austintexas_top1.get` · `GET /resource/dx9v-zd7x.json` · passed 3/3 live tests, ~286 ms
+`government.datahub_austintexas_top1.get` · `GET /resource/dx9v-zd7x.json` · passed 3/3 live tests, ~985 ms
 
 This dataset contains traffic incident information from the Austin-Travis County traffic reports collected from the various Public Safety agencies through a data feed from the Combined Transportation, Emergency, and Communications Center (CTECC). For further context, see: - Active Incidents: Map and Context - Data Trends and Analysis The dataset is updated every 5 minutes with…
 
@@ -27,7 +27,7 @@ Example:
 
 ### Credit Access Businesses
 
-`government.datahub_austintexas_top3.get` · `GET /resource/92xm-uf99.json` · passed 3/3 live tests, ~180 ms
+`government.datahub_austintexas_top3.get` · `GET /resource/92xm-uf99.json` · passed 3/3 live tests, ~249 ms
 
 The data set may include active and inactive credit access businesses.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Unclaimed Property
 
-`government.datahub_austintexas_top4.get` · `GET /resource/h3i4-5e5v.json` · passed 3/3 live tests, ~132 ms
+`government.datahub_austintexas_top4.get` · `GET /resource/h3i4-5e5v.json` · passed 3/3 live tests, ~159 ms
 
 Visit the City's Unclaimed Property Site, linked in the featured content below, for information about how to submit a claim if you find your name on the list. Every year, various departments of the City of Austin report unclaimed cash and valuables, from uncashed checks, deposits, refunds, overpayments or any other transactions creating a credit balance valued at $100 or less.…
 
@@ -57,7 +57,7 @@ Example:
 
 ### Search the datasets published on datahub.austintexas.gov
 
-`government.datahub_austintexas_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~69 ms
+`government.datahub_austintexas_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~81 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Example:
 
 ### Get rows from any dataset on datahub.austintexas.gov
 
-`government.datahub_austintexas_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~758 ms
+`government.datahub_austintexas_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~769 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -104,5 +104,5 @@ Forms found: 2 (2 search).
 
 ## Not used
 
-- `/resource/3syk-w9eu.json`: failed live test: response exceeds 1000000 bytes
+- `/resource/3syk-w9eu.json`: failed live test: timeout
 

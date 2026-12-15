@@ -2,7 +2,7 @@
 
 Register a Nigerian business with CAC: name checks, fees, register search, TIN. Sign in when needed.
 
-Hosted MCP server `https://api.fastcac.com/mcp`, listed in the official MCP registry as `com.fastcac/cac`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.fastcac.com/mcp`, listed in the official MCP registry as `com.fastcac/cac`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
@@ -11,4 +11,3 @@ Hosted MCP server `https://api.fastcac.com/mcp`, listed in the official MCP regi
 - **Browse CAC's business categories** (`search.cac_list_nature_of_business.get`): Browse CAC's Nature of Business list: with no category, its categories (id, name, how many entries); with a category's id or name, every Specific Nature of Business entry under it. An entry is the line of business a registration uses, exactly as written.
 - **Search CAC's public register** (`search.cac_search_cac_register.search`): Search the Corporate Affairs Commission's (CAC) public register for businesses already registered in Nigeria, by name or by RC/BN number. Returns `results`: name, rc_number (the BN number for a business name), registration_date, classification, nature_of_business, status (e.g. ACTIVE or INACTIVE), company_id, classification_id and match (exact, close, similar or null), best match first; RC/BN numbers ("RC 8911267") are read as numbers. Lead with the result whose match is exact; when none is, say plainly that nothing is registered under that exact name before listing the closest. This lists wha
 - **Search FastCAC's knowledge base** (`search.cac_search_knowledge_base.search`): Search FastCAC's knowledge base: the articles, policies, guides and how-tos FastCAC's team has written (pricing and what it includes, refunds, timelines, documents, what happens after payment, CAC rules and procedures, post-registration steps). Use it before answering a question about FastCAC's service or CAC process that the instructions above don't settle, and answer from the passages, not memory. Returns passages best first, each with its document title, heading, updated_at, a 0-1 rank score and a 0-1 similarity (how close in meaning; about 0.7 and up answers the question), plus total_match
-- **Find a CAC line of business** (`search.cac_search_line_of_business.search`): Find exact entries in CAC's line-of-business picklist matching what the business does.

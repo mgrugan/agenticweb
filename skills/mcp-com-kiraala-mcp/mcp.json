@@ -1,0 +1,124 @@
+{
+  "name": "com.kiraala/mcp",
+  "title": "Kiraala",
+  "description": "Rent items or rent out yours in Türkiye: electronics, camping gear, baby products, tools and more.",
+  "url": "https://mcp.kiraala.com/mcp",
+  "tools": [
+    {
+      "name": "list_categories",
+      "title": "Kategorileri listele",
+      "description": "List Kiraala rental categories and subcategories. Only categories that currently have listed (published, rentable) products are returned. Use the names as search terms in search_products.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_list_categories.get"
+    },
+    {
+      "name": "search_products",
+      "title": "Kiralık ürün ara",
+      "description": "Search rentable products on Kiraala (Turkey). Each query matches title, description and category names. Pass several alternative queries at once for broad needs (e.g. \"having fun at home\" → [\"playstation\", \"oyun konsolu\", \"projeksiyon\", \"masa oyunu\"]); also add likely spelling variants and the Turkish term when the user writes English (e.g. \"stroller\" → \"bebek arabası\"). When the user has dates, ALWAYS pass start_date and end_date. end_date is the RETURN day and rental days = end_date − start_date (Saturday → Sunday is 1 day; for the whole weekend use Saturday → Monday). Products rentable in t",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "queries": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "description": "One or more search terms, e.g. [\"kamp çadırı\"] or [\"playstation\", \"xbox\"]. Only the first 5 are used; the rest are returned in ignored_queries. Omit to browse all products."
+          },
+          "query": {
+            "description": "Single search term (same as queries: [query])",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "city": {
+            "description": "City (il), e.g. \"Denizli\"",
+            "type": "string",
+            "maxLength": 100
+          },
+          "district": {
+            "description": "District (ilçe), e.g. \"Pamukkale\"",
+            "type": "string",
+            "maxLength": 100
+          },
+          "owner_id": {
+            "description": "Only products of this owner (owner_id from get_product / search results)",
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "start_date": {
+            "description": "Rental start / pickup date (YYYY-MM-DD)",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "end_date": {
+            "description": "Return day (YYYY-MM-DD), after start_date; rental days = end_date − start_date",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "sort_by": {
+            "description": "Default: relevance",
+            "type": "string",
+            "enum": [
+              "created_at",
+              "daily_price"
+            ]
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Page number. Values above 5 are treated as 5."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Results per query (default is the maximum). Values above 10 are treated as 10."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_search_products.search"
+    },
+    {
+      "name": "address_form_options",
+      "title": "Adres formu seçenekleri",
+      "description": "Province list, or the districts of a province, for the address form card.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_address_form_options.get"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "name": "ca.sunlist/mcp",
+  "title": "SunList: Canada Sunshine List",
+  "description": "Read-only search and pay stats for Canada's Sunshine Lists across ON, BC, AB, MB, and NB.",
+  "url": "https://sunlist.ca/mcp",
+  "tools": [
+    {
+      "name": "search_sunshine_list",
+      "title": "Search the Sunshine List",
+      "description": "Search Canada public-sector salary disclosures across Ontario (1996-2025), BC (2007-2026), Alberta (2019-2025), Manitoba (2020-2025), and New Brunswick (2020-2025) by person name, employer, Canadian acronym/synonym (e.g. TTC, OPP, UofT, AHS, UBC, WRHA, RN), or job title. Returns exact SQL/FTS5 matches and canonical sunlist.ca URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Search text: name, employer, acronym, or job title"
+          },
+          "province": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "ON",
+              "MB",
+              "AB",
+              "BC",
+              "NB"
+            ],
+            "description": "Optional province filter (ALL, ON, MB, AB, BC, NB; default ALL)"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1996,
+            "description": "Optional calendar or fiscal year filter"
+          },
+          "sector": {
+            "type": "string",
+            "description": "Optional canonical sector slug (e.g. hospitals-public-health, school-boards)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 12,
+            "description": "Max results per group (1-50, default 12)"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.mcp_search_sunshine_list.search"
+    },
+    {
+      "name": "compare_salary",
+      "title": "Compare a Salary",
+      "description": "Compute exact percentile rank on the latest Sunshine List for Ontario (default), Manitoba, Alberta, or British Columbia (plus optional Ontario sector) and Bank of Canada CPI 1996 inflation-adjusted equivalent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "salary": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Annual salary in CAD (e.g. 145000)"
+          },
+          "province": {
+            "type": "string",
+            "enum": [
+              "ON",
+              "MB",
+              "AB",
+              "BC"
+            ],
+            "description": "Optional province code for exact percentile distribution (ON, MB, AB, BC; default ON)"
+          },
+          "sector": {
+            "type": "string",
+            "description": "Optional canonical Ontario sector slug (used when province is ON)"
+          }
+        },
+        "required": [
+          "salary"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "salary": 0
+      },
+      "key": "search.mcp_compare_salary.get"
+    },
+    {
+      "name": "get_ontario_trends",
+      "title": "Ontario Salary Trends",
+      "description": "Fetch pre-calculated verified Ontario Sunshine List trend datasets: 1996-vs-2025 inflation history, biggest YoY changes, rookies, 25+ year veterans, or audited taxable benefits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "1996-vs-2025",
+              "biggest-changes",
+              "veterans",
+              "rookies",
+              "taxable-benefits"
+            ],
+            "description": "Trend topic slug"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "1996-vs-2025"
+      },
+      "key": "search.mcp_get_ontario_trends.get"
+    }
+  ]
+}

@@ -6,13 +6,13 @@ US mortgage lending figures reported under the Home Mortgage Disclosure Act: loa
 - **Website:** https://ffiec.cfpb.gov/documentation/api/data-browser/
 - **API:** https://ffiec.cfpb.gov
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Lenders that reported mortgages in a state and year
 
-`finance.hmda_mortgage_data_mortgages.list` · `GET /v2/data-browser-api/view/filers` · passed 3/3 live tests, ~137 ms
+`finance.hmda_mortgage_data_mortgages.list` · `GET /v2/data-browser-api/view/filers` · passed 3/3 live tests, ~140 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Details of a mortgage lender by LEI and filing year
 
-`finance.hmda_mortgage_data_lenders.get` · `GET /v2/public/institutions/{lei}/year/{year}` · passed 3/3 live tests, ~162 ms
+`finance.hmda_mortgage_data_lenders.get` · `GET /v2/public/institutions/{lei}/year/{year}` · passed 3/3 live tests, ~104 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### Count and total value of mortgage applications for a state and year
 
-`finance.hmda_mortgage_data_mortgages2.list` · `GET /v2/data-browser-api/view/aggregations` · passed 3/3 live tests, ~184 ms
+`finance.hmda_mortgage_data_mortgages2.list` · `GET /v2/data-browser-api/view/aggregations` · passed 3/3 live tests, ~58 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

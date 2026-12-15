@@ -1,0 +1,202 @@
+{
+  "name": "app.tdrmate/tdrmate",
+  "title": "app.tdrmate/tdrmate",
+  "description": "Tokyo Disney Resort data for AI: wait times, show schedules, menus, products, hotel prices.",
+  "url": "https://tdrmate.app/mcp",
+  "tools": [
+    {
+      "name": "list_facilities",
+      "title": "施設一覧",
+      "description": "公式の施設マスタに載っている施設の軽量な一覧。現在のステータスと待ち時間は含まない（それらは get_conditions）。マスタに無い施設は現れない。レストランでは service_type と mobile_order が付き、レストラン詳細が未登録の店では mobile_order は null。mobile_order を指定するとレストランだけが対象になる。",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "park": {
+            "description": "パーク: TDL、TDS または TDR（TDR = パーク外のリゾート施設）",
+            "type": "string",
+            "enum": [
+              "TDL",
+              "TDS",
+              "TDR"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "attraction",
+              "entertainment",
+              "greeting",
+              "restaurant",
+              "shop",
+              "service_spot",
+              "other"
+            ]
+          },
+          "mobile_order": {
+            "description": "モバイルオーダー対応かどうかでレストランを絞り込む",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "返す件数の上限（デフォルト 100、最大 500）。-1 は全件指定だが内部呼び出し専用で、公開呼び出しでは最大値に丸められる",
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 500
+          },
+          "offset": {
+            "description": "返すページの前にスキップする件数（デフォルト 0）",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.tdrmate_list_facilities.get"
+    },
+    {
+      "name": "get_conditions",
+      "title": "現在のコンディション取得",
+      "description": "施設の現在の運営ステータスとスタンバイ待ち時間（分）。状態が記録されていない施設は status \"unknown\"、待ち時間なしで返る。status と待ち時間は最後に変化した時点の値で、有効期限はない。マスタに無い facility_id はエラーにならず結果から欠ける。今日が施設に日付ノートの紐づく日の場合、その施設には notes（その日専用のノート）が付く。公式ページのリード文に一時的な告知が掲載中の施設には notice が付く（ページの告知そのもので、ノートとは別物。ページから消えれば消える）。",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "park": {
+            "type": "string",
+            "enum": [
+              "TDL",
+              "TDS",
+              "TDR"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "attraction",
+              "entertainment",
+              "greeting",
+              "restaurant",
+              "shop",
+              "service_spot",
+              "other"
+            ]
+          },
+          "facility_ids": {
+            "description": "施設 id を最大100件",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sort_by": {
+            "description": "並び順（デフォルト name）",
+            "type": "string",
+            "enum": [
+              "name",
+              "wait_desc",
+              "wait_asc"
+            ]
+          },
+          "limit": {
+            "description": "返す件数の上限（デフォルト 100、最大 500）。-1 は全件指定だが内部呼び出し専用で、公開呼び出しでは最大値に丸められる",
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 500
+          },
+          "offset": {
+            "description": "返すページの前にスキップする件数（デフォルト 0）",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.tdrmate_get_conditions.get"
+    },
+    {
+      "name": "get_forecast",
+      "title": "混雑の見通し取得",
+      "description": "日ごとの混み具合の見通しを当日から最大120日先まで返す。各日に index（全体の混み具合。大きいほど混む）と level（1〜5）が付く。今日については施設ごとの見通しも today に入る: hourly は時間ごとの値で、過ぎた時間は実績（is_actual）、残りは開園前の時点で作った見通しを当日の実績で調整したもの。points は5分刻みで 50%・80%・90% の範囲付き。見通しのない日は days に現れない。施設によっては line_cut（その日の受付が終わる時刻。見込みは estimated、終了済みは actual）が付く。",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "park": {
+            "description": "パーク: TDL または TDS。省略すると両パーク",
+            "type": "string",
+            "enum": [
+              "TDL",
+              "TDS",
+              "TDR"
+            ]
+          },
+          "from_date": {
+            "description": "開始日（YYYY-MM-DD）。省略すると今日",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "to_date": {
+            "description": "終了日（YYYY-MM-DD）。省略すると開始日から120日先",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.tdrmate_get_forecast.get"
+    },
+    {
+      "name": "get_ticket_price_ladders",
+      "title": "チケット価格ラダー取得",
+      "description": "大人1デーパスポートの価格ラダー（価格帯と改定履歴）。日付なしでは全レジーム、日付ありではその日（入園日基準）に有効なレジームのみを返す。最初のレジーム（2020-04-01）より前は空。対象は大人1デーパスポートのみ。",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "date": {
+            "description": "YYYY-MM-DD。省略すると全レジーム",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.tdrmate_get_ticket_price_ladders.get"
+    },
+    {
+      "name": "get_reservation_windows",
+      "title": "予約の受付窓取得",
+      "description": "予約の受付窓を公式ルールから計算して返す。引数は予約日（reservation_date）と利用日（use_date）のどちらか一方だけを指定し、両方指定するとエラーになる。予約日では、その日に予約する場合に取れる利用日の範囲（use_date）と、その後に次に開く窓（next）をサービスごとに返す。予約日はその1日を通して評価し、省略すると今日になる。利用日では、その日を利用日の範囲に含むサービスだけを、範囲は絞らずに返す。対象はプライオリティ・シーティング（パーク内／ディズニーホテル内）、ショーレストラン、ディズニーホテルの客室のみ予約、パークチケット、ボン・ヴォヤージュの来店予約。開始日は「◯ヶ月前の同日」が原則で、同日がない月は翌月1日からとして全サービスで統一している（客室のみ予約とパークチケットは公式にその規則が明記されている）。ボン・ヴォヤージュは来店予約が必要な日が告知で決まるため、判明している要予約の期間はあわせて示す。返すのは受付期間の計算のみで、空きの有無ではない。バケーションパッケージはプランごとに販売期間が告知されるため対象外。",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "reservation_date": {
+            "description": "予約日（YYYY-MM-DD）。この日に予約する場合の窓を返す。省略すると今日。use_date とは同時に指定できない",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "use_date": {
+            "description": "利用日（YYYY-MM-DD）。この日を含むサービスだけを返す。reservation_date とは同時に指定できない",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.tdrmate_get_reservation_windows.get"
+    }
+  ]
+}

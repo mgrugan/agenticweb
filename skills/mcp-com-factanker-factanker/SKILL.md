@@ -1,8 +1,8 @@
 # com.factanker/factanker
 
-The fact layer for AI: official numbers from 100+ sources worldwide, each with source and licence.
+The fact layer for AI: 6B+ numbers from 100+ sources, 200+ countries, each with source and licence.
 
-Hosted MCP server `https://factanker.com/mcp`, listed in the official MCP registry as `com.factanker/factanker`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://factanker.com/mcp`, listed in the official MCP registry as `com.factanker/factanker`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

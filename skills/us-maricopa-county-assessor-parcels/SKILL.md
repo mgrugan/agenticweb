@@ -6,13 +6,13 @@ Maricopa County (Phoenix) assessor parcels: owner, mailing and physical address,
 - **Website:** https://mcassessor.maricopa.gov/
 - **API:** https://gis.mcassessor.maricopa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Maricopa County parcels
 
-`government.us_maricopa_county_a_property_tax.get` · `GET /arcgis/rest/services/Parcels/MapServer/0/query` · passed 3/3 live tests, ~97 ms
+`government.us_maricopa_county_a_property_tax.get` · `GET /arcgis/rest/services/Parcels/MapServer/0/query` · passed 3/3 live tests, ~76 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,6 +39,5 @@ Example:
 
 ## Site map
 
-Crawled 3 page(s) on https://mcassessor.maricopa.gov.
-Forms found: 2 (2 search).
+Crawled 1 page(s) on https://mcassessor.maricopa.gov.
 

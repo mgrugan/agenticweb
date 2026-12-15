@@ -6,13 +6,13 @@ Current and daily weather from airport and farm-belt station networks across the
 - **Website:** https://mesonet.agron.iastate.edu/api/1/docs
 - **API:** https://mesonet.agron.iastate.edu
 - **robots.txt:** 4 rules apply
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest observation for a station
 
-`weather.us_iowa_environmenta_weather.get` · `GET /api/1/currents.json` · passed 3/3 live tests, ~81 ms
+`weather.us_iowa_environmenta_weather.get` · `GET /api/1/currents.json` · passed 3/3 live tests, ~91 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### List stations in a network
 
-`weather.us_iowa_environmenta_weather2.get` · `GET /api/1/network/{networkId}.json` · passed 3/3 live tests, ~77 ms
+`weather.us_iowa_environmenta_weather2.get` · `GET /api/1/network/{networkId}.json` · passed 3/3 live tests, ~66 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Daily high, low and precipitation for a station
 
-`weather.us_iowa_environmenta_weather3.get` · `GET /api/1/daily.json` · passed 3/3 live tests, ~64 ms
+`weather.us_iowa_environmenta_weather3.get` · `GET /api/1/daily.json` · passed 3/3 live tests, ~1325 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

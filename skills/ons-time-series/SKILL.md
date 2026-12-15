@@ -6,13 +6,13 @@ UK official time series as JSON: CPI, CPIH, RPI, average weekly earnings, GDP. F
 - **Website:** https://www.ons.gov.uk/timeseriestool
 - **API:** https://www.ons.gov.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### UK inflation and price index series
 
-`government.ons_time_series_inflation.get` · `GET /economy/inflationandpriceindices/timeseries/{cdid}/{dataset}/data` · passed 3/3 live tests, ~119 ms
+`government.ons_time_series_inflation.get` · `GET /economy/inflationandpriceindices/timeseries/{cdid}/{dataset}/data` · passed 3/3 live tests, ~82 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### UK earnings series
 
-`government.ons_time_series_earnings.get` · `GET /employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/{cdid}/{dataset}/data` · passed 3/3 live tests, ~68 ms
+`government.ons_time_series_earnings.get` · `GET /employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/{cdid}/{dataset}/data` · passed 3/3 live tests, ~168 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### UK GDP series
 
-`government.ons_time_series_gdp.get` · `GET /economy/grossdomesticproductgdp/timeseries/{cdid}/{dataset}/data` · passed 3/3 live tests, ~27 ms
+`government.ons_time_series_gdp.get` · `GET /economy/grossdomesticproductgdp/timeseries/{cdid}/{dataset}/data` · passed 3/3 live tests, ~33 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

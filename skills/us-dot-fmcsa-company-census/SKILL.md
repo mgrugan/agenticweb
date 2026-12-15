@@ -6,13 +6,13 @@ FMCSA's register of interstate trucking and bus companies: legal name, DBA, addr
 - **Website:** https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2
 - **API:** https://data.transportation.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Carrier record by USDOT number
 
-`business.us_dot_fmcsa_company_carriers.get` · `GET /resource/az4n-8mr2.json` · passed 3/3 live tests, ~162 ms
+`business.us_dot_fmcsa_company_carriers.get` · `GET /resource/az4n-8mr2.json` · passed 3/3 live tests, ~263 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

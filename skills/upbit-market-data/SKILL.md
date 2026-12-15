@@ -6,13 +6,13 @@ Live cryptocurrency prices in Korean won from Upbit, South Korea's largest excha
 - **Website:** https://global-docs.upbit.com/reference/tickers
 - **API:** https://api.upbit.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List of all markets
 
-`finance.upbit_market_data_market.get` · `GET /v1/market/all` · passed 3/3 live tests, ~231 ms
+`finance.upbit_market_data_market.get` · `GET /v1/market/all` · passed 3/3 live tests, ~360 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Current price and daily statistics for markets
 
-`finance.upbit_market_data_market2.get` · `GET /v1/ticker` · passed 3/3 live tests, ~276 ms
+`finance.upbit_market_data_market2.get` · `GET /v1/ticker` · passed 3/3 live tests, ~305 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Daily price candles for a market
 
-`finance.upbit_market_data_market.list` · `GET /v1/candles/days` · passed 3/3 live tests, ~223 ms
+`finance.upbit_market_data_market.list` · `GET /v1/candles/days` · passed 3/3 live tests, ~401 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Example:
 
 ### Order book for markets
 
-`finance.upbit_market_data_market3.get` · `GET /v1/orderbook` · passed 3/3 live tests, ~223 ms
+`finance.upbit_market_data_market3.get` · `GET /v1/orderbook` · passed 3/3 live tests, ~211 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

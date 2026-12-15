@@ -6,39 +6,19 @@ Open data published by The Humanitarian Data Exchange (HDX): search its datasets
 - **Website:** https://data.humdata.org
 - **API:** https://data.humdata.org/api/3/action
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
-### Search the datasets published on The Humanitarian Data Exchange (HDX)
-
-`government.data_humdata_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~430 ms
-
-| Input | Required | Type | Tested with |
-|---|---|---|---|
-| `q` | no | string |  |
-| `rows` | no | integer | `10` |
-
-Example:
-
-```json
-{
-  "action": "government.data_humdata_data_datasets.search",
-  "inputs": {
-    "rows": 10
-  }
-}
-```
-
 ### Get a dataset's details and download links on The Humanitarian Data Exchange …
 
-`government.data_humdata_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~100 ms
+`government.data_humdata_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~192 ms
 
 Get a dataset's details and download links on The Humanitarian Data Exchange (HDX)
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
-| `id` | yes | string | `"dtm-round-3-flow-monitoring-of-venezuelan-migration-peru"` |
+| `id` | yes | string | `"tropical-cyclone-maria-damage-assessment-in-the-southern-part-of-dominica"` |
 
 Example:
 
@@ -46,7 +26,7 @@ Example:
 {
   "action": "government.data_humdata_data_dataset.get",
   "inputs": {
-    "id": "dtm-round-3-flow-monitoring-of-venezuelan-migration-peru"
+    "id": "tropical-cyclone-maria-damage-assessment-in-the-southern-part-of-dominica"
   }
 }
 ```
@@ -54,4 +34,8 @@ Example:
 ## Site map
 
 Crawled 1 page(s) on https://data.humdata.org.
+
+## Not used
+
+- `/package_search`: failed live test: response exceeds 1000000 bytes
 

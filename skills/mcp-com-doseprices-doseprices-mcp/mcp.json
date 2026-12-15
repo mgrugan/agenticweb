@@ -6,8 +6,8 @@
   "tools": [
     {
       "name": "find_dose_prices",
-      "title": "Find Verified Medication Dose Prices (UK & US)",
-      "description": "Returns verified UK and US medication prices sorted strictly by ongoing refill all-in cost (zero commercial bias), with Month-1 vs Month-2+ refill prices, licensed cost-per-mg, upfront lock-in warnings, regulator IDs, freshness status (0–14d fresh, 15–30d due, >30d stale), and source URLs.",
+      "title": "Find Verified Medication Dose Prices & Cost Per Mg (UK & US)",
+      "description": "Returns verified UK & US all-in medication prices sorted strictly by lowest price (zero commercial bias), including Month-1 teaser vs Month-2+ refill prices, pack_total_mg, true_refill_cost_per_mg, upfront lock-in flags, regulator IDs, freshness status, source URLs, and ctx_token-tagged /go/:slug links. When to use: Use to rank pharmacies/clinics or calculate official licensed cost-per-mg for a given market, drug, and optional dose_mg. When NOT to use: Do NOT use for 1-v-1 head-to-head comparisons between two specific clinics (call compare_clinics), fixed-dose annual switch savings away from a",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -17,32 +17,55 @@
               "UK",
               "US"
             ],
-            "description": "Jurisdiction code: 'UK' (GPhC pharmacies in GBP) or 'US' (US cash-pay & telehealth in USD)."
+            "examples": [
+              "UK",
+              "US"
+            ],
+            "description": "Strict ISO market code: 'UK' (GPhC pharmacies in GBP) or 'US' (US cash-pay & telehealth in USD)."
           },
           "drug": {
             "type": "string",
             "enum": [
               "mounjaro",
-              "wegovy",
+              "wegovy_injection",
+              "wegovy_pill",
+              "foundayo",
               "zepbound",
               "ozempic"
             ],
-            "description": "Canonical lowercase medication slug."
+            "examples": [
+              "mounjaro",
+              "wegovy_pill",
+              "foundayo",
+              "zepbound"
+            ],
+            "description": "Canonical medication & formulation slug. Use 'wegovy_injection' for 28-day pens and 'wegovy_pill' for 30-tablet oral semaglutide."
           },
           "dose_mg": {
             "type": "number",
-            "description": "Optional weekly dose strength in mg (e.g. 2.5, 5, 7.5, 10, 12.5, 15 for Mounjaro/Zepbound; 0.25, 0.5, 1.0, 1.7, 2.4 for Wegovy)."
+            "examples": [
+              2.5,
+              5,
+              10,
+              15,
+              1.5,
+              0.8
+            ],
+            "description": "Optional exact manufacturer-licensed strength in milligrams (e.g. 2.5, 5, 7.5, 10, 12.5, 15 for Mounjaro/Zepbound; 0.25, 0.5, 1.0, 1.7, 2.4, 7.2 for Wegovy injection; 1.5, 4, 9, 25 for Wegovy pill; 0.8, 2.5, 5.5, 9, 14.5, 17.2 for Foundayo)."
           },
           "sort_by": {
             "type": "string",
             "enum": [
               "refill_all_in_price",
               "month1_all_in_price",
-              "true_refill_cost_per_mg",
-              "calendar_month_equivalent"
+              "true_refill_cost_per_mg"
             ],
             "default": "refill_all_in_price",
-            "description": "Sort field (defaults strictly to 'refill_all_in_price')."
+            "examples": [
+              "refill_all_in_price",
+              "true_refill_cost_per_mg"
+            ],
+            "description": "Price-first sort metric (defaults to 'refill_all_in_price' so Month-1 teasers never distort rankings)."
           }
         },
         "required": [
@@ -59,8 +82,8 @@
     },
     {
       "name": "calculate_escalation_cost",
-      "title": "Compare 6-Pack Stay-At-One-Clinic vs Switch-Per-Pack Costs",
-      "description": "Computes a 6-pack pharmacy cost comparison between staying at a single clinic versus switching each pack to the cheapest verified non-lock-in provider. Framed strictly as pharmacy price comparison, never clinical dosing advice.",
+      "title": "Calculate 6-Pack Multi-Dose Escalation Budget (Stay vs Switch)",
+      "description": "Computes sequential 6-pack pharmacy budgets comparing staying at one clinic versus switching per pack across a 6-step multi-dose escalation schedule (strictly price comparison, never clinical dosing advice). When to use: Use ONLY for sequential multi-dose 6-pack escalation budgets across 6 pack steps. When NOT to use: Do NOT use for fixed-dose 12-pack/13-pack annual savings away from a named current_provider_slug (call find_switch_savings instead); do NOT use for single-dose clinic rankings (call find_dose_prices instead).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -70,17 +93,28 @@
               "UK",
               "US"
             ],
-            "description": "Jurisdiction code ('UK' or 'US')."
+            "examples": [
+              "UK",
+              "US"
+            ],
+            "description": "Strict ISO market code: 'UK' or 'US'."
           },
           "drug": {
             "type": "string",
             "enum": [
               "mounjaro",
-              "wegovy",
+              "wegovy_injection",
+              "wegovy_pill",
+              "foundayo",
               "zepbound",
               "ozempic"
             ],
-            "description": "Canonical lowercase medication slug."
+            "examples": [
+              "mounjaro",
+              "wegovy_injection",
+              "zepbound"
+            ],
+            "description": "Canonical medication slug for the 6-pack escalation sequence."
           },
           "six_step_doses_mg": {
             "type": "array",
@@ -89,15 +123,25 @@
             },
             "minItems": 6,
             "maxItems": 6,
-            "description": "Optional 6-pack sequence of dose strengths in mg to price-compare (defaults to standard 6-step manufacturer pack sequence)."
+            "examples": [
+              [
+                2.5,
+                5,
+                7.5,
+                10,
+                12.5,
+                15
+              ]
+            ],
+            "description": "Optional array of exactly 6 sequential pack strengths in mg (defaults to the standard 6-step manufacturer pack schedule)."
           },
           "provider_slug": {
             "type": "string",
-            "description": "Optional clinic slug to compare directly against the optimal switch path."
-          },
-          "current_provider_slug": {
-            "type": "string",
-            "description": "Alias for provider_slug."
+            "examples": [
+              "uk-medexpress",
+              "us-ro-body"
+            ],
+            "description": "Optional current clinic slug to benchmark against the cheapest single-clinic and switch-per-pack totals."
           }
         },
         "required": [
@@ -113,9 +157,37 @@
       "key": "shopping.doseprices_mcp_calculate_escalation_cost.get"
     },
     {
+      "name": "check_clinic_legitimacy",
+      "title": "Verify Clinic Licence, Regulator ID & Fee Transparency",
+      "description": "Looks up UK & US online pharmacies and telehealth clinics by slug, trading name, dispensing pharmacy, or GPhC/NPI/LegitScript ID, returning official regulator verification URLs, drug_source_type, upfront lock-in flags, and itemised fee schedules. When to use: Use ONLY to audit a clinic or pharmacy identity, regulator registration, dispensing pharmacy, or fee/lock-in terms. When NOT to use: Do NOT use to fetch dose-by-dose medication prices (call find_dose_prices) or to compare two clinics head-to-head on pack pricing (call compare_clinics).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "examples": [
+              "uk-chemist4u",
+              "9011510",
+              "LillyDirect",
+              "NPI-1689411712"
+            ],
+            "description": "Clinic slug, trading name, dispensing pharmacy name, or official UK GPhC / US NPI / LegitScript identifier."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "uk-chemist4u"
+      },
+      "key": "shopping.doseprices_mcp_check_clinic_legitimacy.get"
+    },
+    {
       "name": "list_open_studies",
-      "title": "List CC BY 4.0 Flagship Datasets & Open Studies",
-      "description": "Returns metadata, key findings hooks, and CC BY 4.0 /data/*.json and /data/*.csv download URLs for all 10 DosePrices flagship ledgers, calculators, and empirical studies.",
+      "title": "List CC BY 4.0 Open Studies & Downloadable Datasets",
+      "description": "Lists all DosePrices CC BY 4.0 empirical studies, open ledgers, and CSV/JSON dataset download URLs with key measured findings. When to use: Use ONLY when seeking downloadable open-data files, empirical research reports, or citation URLs. When NOT to use: Do NOT use to enumerate live supported markets/drugs/doses for tool calls (call list_supported_catalog) or to query live pharmacy prices (call find_dose_prices).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -123,10 +195,13 @@
             "type": "string",
             "enum": [
               "UK",
-              "US",
-              "ALL"
+              "US"
             ],
-            "description": "Optional market filter."
+            "examples": [
+              "UK",
+              "US"
+            ],
+            "description": "Optional market filter: 'UK' or 'US'. Omit to list all markets."
           },
           "category": {
             "type": "string",
@@ -135,6 +210,10 @@
               "calculator",
               "legitimacy",
               "study"
+            ],
+            "examples": [
+              "study",
+              "ledger"
             ],
             "description": "Optional dataset category filter."
           }
@@ -145,9 +224,61 @@
       "key": "shopping.doseprices_mcp_list_open_studies.get"
     },
     {
-      "name": "get_market_summary",
-      "title": "Get Live Dated Market Executive Summary",
-      "description": "Returns live dated executive pricing stats for a market and drug (verified provider count, cheapest Month-1, cheapest ongoing refill, median refill, max teaser jump %, per-dose summaries, and canonical DosePrices URL) for AI overview synthesis.",
+      "name": "compare_clinics",
+      "title": "Compare Two Clinics 1-v-1 Head-to-Head",
+      "description": "Performs a direct 1-v-1 head-to-head comparison between exactly two named clinics (provider_a vs provider_b) on Month-1 vs Month-2+ ongoing prices, teaser jump %, mandatory fees, regulator licences, and 13-pack annual cost deltas. When to use: Use ONLY for a direct 1-v-1 head-to-head comparison of two specific named clinics. When NOT to use: Do NOT use to find the cheapest clinic across a market (call find_dose_prices) or to find the top 3 cheaper switch alternatives from one clinic (call find_switch_savings).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider_a": {
+            "type": "string",
+            "examples": [
+              "uk-chemist4u",
+              "us-lillydirect"
+            ],
+            "description": "First clinic slug, ID, or trading name for 1-v-1 comparison."
+          },
+          "provider_b": {
+            "type": "string",
+            "examples": [
+              "uk-medexpress",
+              "us-ro-body"
+            ],
+            "description": "Second distinct clinic slug, ID, or trading name for 1-v-1 comparison."
+          },
+          "drug": {
+            "type": "string",
+            "enum": [
+              "mounjaro",
+              "wegovy_injection",
+              "wegovy_pill",
+              "foundayo",
+              "zepbound",
+              "ozempic"
+            ],
+            "examples": [
+              "mounjaro",
+              "zepbound"
+            ],
+            "description": "Optional canonical medication slug to narrow the 1-v-1 comparison."
+          }
+        },
+        "required": [
+          "provider_a",
+          "provider_b"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "provider_a": "uk-chemist4u",
+        "provider_b": "uk-medexpress"
+      },
+      "key": "shopping.doseprices_mcp_compare_clinics.get"
+    },
+    {
+      "name": "find_switch_savings",
+      "title": "Calculate Fixed-Dose Annual Switch Savings",
+      "description": "Calculates exact per-pack and 13-pack annual savings by switching away from a named current_provider_slug to the top 3 cheapest verified_fresh alternatives at the same fixed market, drug, and dose_mg. When to use: Use ONLY for fixed-dose 12-pack/13-pack annual savings away from a named current_provider_slug. When NOT to use: Do NOT use for sequential multi-dose step-up schedules (call calculate_escalation_cost instead) or for 1-v-1 comparisons of two chosen clinics (call compare_clinics instead).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -157,30 +288,64 @@
               "UK",
               "US"
             ],
-            "description": "Jurisdiction code ('UK' or 'US')."
+            "examples": [
+              "UK",
+              "US"
+            ],
+            "description": "Strict ISO market code: 'UK' or 'US'."
           },
           "drug": {
             "type": "string",
             "enum": [
               "mounjaro",
-              "wegovy",
+              "wegovy_injection",
+              "wegovy_pill",
+              "foundayo",
               "zepbound",
               "ozempic"
             ],
-            "description": "Canonical lowercase medication slug."
+            "examples": [
+              "mounjaro",
+              "wegovy_injection",
+              "zepbound"
+            ],
+            "description": "Canonical medication slug."
+          },
+          "dose_mg": {
+            "type": "number",
+            "examples": [
+              2.5,
+              5,
+              10,
+              15
+            ],
+            "description": "Fixed manufacturer-licensed dose strength in mg."
+          },
+          "current_provider_slug": {
+            "type": "string",
+            "examples": [
+              "uk-voy",
+              "uk-boots-online-doctor",
+              "us-ro-body"
+            ],
+            "description": "Current clinic slug or ID to benchmark fixed-dose switch savings against."
           }
         },
         "required": [
           "market",
-          "drug"
+          "drug",
+          "dose_mg",
+          "current_provider_slug"
         ]
       },
       "verified": true,
       "testedWith": {
         "market": "UK",
-        "drug": "mounjaro"
+        "drug": "mounjaro",
+        "dose_mg": 2.5,
+        "current_provider_slug": "uk-voy"
       },
-      "key": "shopping.doseprices_mcp_get_market_summary.get"
+      "key": "shopping.doseprices_mcp_find_switch_savings.search"
     }
   ]
 }

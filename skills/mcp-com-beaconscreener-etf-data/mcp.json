@@ -1,46 +1,109 @@
 {
   "name": "com.beaconscreener/etf-data",
   "title": "Beacon ETF data",
-  "description": "US ETFs announced but not trading yet, new launches and closures, from SEC EDGAR filings.",
+  "description": "Fundamental data on US-listed ETFs from SEC filings: cost, returns, risk, holdings, launches.",
   "url": "https://www.beaconscreener.com/api/mcp",
   "tools": [
     {
-      "name": "search_upcoming_etfs",
-      "title": "Search upcoming ETFs",
-      "description": "Use this to find ETFs announced in SEC registration filings, most not trading yet. Filter by words in the fund name (an issuer such as \"Defiance\" goes here too), a theme id from list_upcoming_themes, or a trust name copied from a result. Returns 30 funds per page, each with a slug for get_upcoming_etf and its Beacon page URL. Narrow with query, theme or trust rather than paging; page stops at 20. For funds already trading, use list_new_etfs.",
+      "name": "find_etfs",
+      "title": "Find ETFs",
+      "description": "Use this to find ETFs. status \"listed\" (default): funds trading or once traded, filtered by name words, asset class, region, sector or theme, sorted by net assets, return, Sharpe, yield, cost or risk; 20 per page. \"announced\": funds filed with the SEC but not trading yet, by name words, theme id or trust; each has a slug for get_etf. \"new\": funds that started trading in a month (default the last 30 days). \"closed\": closures, newest first, or a month's. Each result has its Beacon url.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
-          "query": {
-            "description": "Words in the fund's name, an issuer's name included, e.g. \"bitcoin covered call\" or \"Defiance\".",
+          "status": {
+            "description": "Which funds: listed (default), announced (not trading yet), new (started trading) or closed.",
+            "default": "listed",
             "type": "string",
-            "minLength": 1,
+            "enum": [
+              "listed",
+              "announced",
+              "new",
+              "closed"
+            ]
+          },
+          "query": {
+            "description": "Words in the fund's name or its issuer's, e.g. \"bitcoin covered call\" or \"Vanguard\".",
+            "type": "string",
+            "minLength": 2,
             "maxLength": 100
           },
+          "asset_class": {
+            "description": "listed only.",
+            "type": "string",
+            "enum": [
+              "equity",
+              "fixed_income",
+              "commodity",
+              "cryptocurrency",
+              "currency",
+              "money_market",
+              "mixed_asset",
+              "alternative"
+            ]
+          },
+          "region": {
+            "description": "listed only.",
+            "type": "string",
+            "enum": [
+              "north_america",
+              "europe",
+              "asia_pacific",
+              "emerging_markets",
+              "latin_america",
+              "global",
+              "global_ex_us"
+            ]
+          },
+          "sector": {
+            "description": "listed only.",
+            "type": "string",
+            "enum": [
+              "energy",
+              "materials",
+              "industrials",
+              "consumer_discretionary",
+              "consumer_staples",
+              "health_care",
+              "financials",
+              "information_technology",
+              "communication_services",
+              "utilities",
+              "real_estate"
+            ]
+          },
           "theme": {
-            "description": "A theme id from list_upcoming_themes, e.g. \"crypto\".",
+            "description": "listed: one of ai, robotics, semiconductor, quantum, cybersecurity, cloud_data, blockchain_crypto, fintech, metaverse_gaming, iot_5g, social_media, ev_battery, clean_energy, nuclear, electrification, industrial_gases, carbon_climate, water, biotech_genomics, obesity_glp1, medical_devices, pharma, digital_health, oncology, aging_longevity, defense_innovation, space_economy, cannabis, pet_care, infrastructure, innovation_general. announced: a theme id copied from a result's themes.",
             "type": "string",
             "minLength": 1,
             "maxLength": 64
           },
           "trust": {
-            "description": "The filing trust's exact name, copied from a result's `trust`. For an issuer, use query.",
+            "description": "announced only: the filing trust's exact name, copied from a result.",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
           },
           "sort": {
-            "description": "`filed`: newest announcement first. `name`: A to Z.",
-            "default": "filed",
+            "description": "listed: net_assets, return_1y, return_3y, return_5y, sharpe_3y, sortino_3y, yield, expense_ratio, volatility, max_drawdown, name (default net_assets). announced: filed (default, newest first) or name.",
+            "type": "string"
+          },
+          "direction": {
+            "description": "listed only. Default: asc for name, expense_ratio and volatility, desc otherwise.",
             "type": "string",
             "enum": [
-              "filed",
-              "name"
+              "asc",
+              "desc"
             ]
           },
+          "month": {
+            "description": "new and closed only: YYYY-MM. Omit for the most recent.",
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
           "page": {
-            "description": "1-based, at most 20; stay within meta.totalPages. Past 600 results, narrow the search instead.",
+            "description": "1-based, at most 20; stay within meta.totalPages.",
             "default": 1,
             "type": "integer",
             "minimum": 1,
@@ -51,61 +114,7 @@
       },
       "verified": true,
       "testedWith": {},
-      "key": "data.etf_data_search_upcoming_etfs.search"
-    },
-    {
-      "name": "list_upcoming_themes",
-      "title": "List upcoming ETF themes",
-      "description": "The themes Beacon tags announced ETFs with (AI, bitcoin, covered calls…), each with its id and how many announced funds carry it. Call it before passing `theme` to search_upcoming_etfs, which needs one of these ids.",
-      "inputSchema": {
-        "type": "object",
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {},
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "data.etf_data_list_upcoming_themes.get"
-    },
-    {
-      "name": "list_new_etfs",
-      "title": "List new ETFs",
-      "description": "Use this for ETFs that already started trading: in a calendar month, or in the last 30 days when no month is given. Returns name, ticker, issuer, first trading day, themes, and whether it converted from a mutual fund. For funds not trading yet, use search_upcoming_etfs.",
-      "inputSchema": {
-        "type": "object",
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "month": {
-            "description": "YYYY-MM. Omit for the last 30 days.",
-            "type": "string",
-            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
-          }
-        },
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "data.etf_data_list_new_etfs.get"
-    },
-    {
-      "name": "list_closed_etfs",
-      "title": "List closed ETFs",
-      "description": "Use this for ETFs that closed or announced their closure, newest first: last trading day, liquidation date and the SEC filing that announced it. Without a month: the 50 most recent; if total is larger, pass a month to see the rest. With a month (YYYY-MM, by last trading day): every closure of that month.",
-      "inputSchema": {
-        "type": "object",
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "month": {
-            "description": "YYYY-MM of the last trading day. Omit for the most recent closures.",
-            "type": "string",
-            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
-          }
-        },
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "data.etf_data_list_closed_etfs.get"
+      "key": "data.etf_data_find_etfs.search"
     }
   ]
 }

@@ -1,0 +1,174 @@
+{
+  "name": "ch.signetex/register",
+  "title": "Signetex",
+  "description": "Claims register: AI, human impact, politics-economy, corporate promises. E0-E4 grades, no verdicts.",
+  "url": "https://mcp.signetex.ch/mcp",
+  "tools": [
+    {
+      "name": "search_claims",
+      "title": "Search claims",
+      "description": "START HERE. Keyword search and filtering over the whole Signetex register of verified claims (public pages and MCP-only entries; findings, forecasts and possibilities) across machine-intelligence, human-impact, politics-economy and corporate-promises. Results are ranked and each carries id, claim, speaker, organisation, date, area, kind, evidence grade, outcome, due date and canonical URL; pass an id to get_entry for the full record. For forecasts on one topic grouped by source use compare_forecasts; for what is due when use due_forecasts or list_due. Internal or paywalled corporate entries ar",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free-text search over English and German claim text, verbatim quote, speaker, organisation, company, ticker, topic and ID. Several words are matched individually (case and accents ignored) and results are ranked; common names and abbreviations are understood, for example SNB, Fed/FOMC, ECB/EZB, IMF, Take-Two/TTWO, GTA 6, Nvidia/NVDA, Altman. Examples: \"inflation 2027\", \"Altman AGI\", \"SNB\". Optional if filters are set.",
+            "examples": [
+              "inflation 2027",
+              "Altman AGI",
+              "SNB"
+            ]
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "machine-intelligence",
+              "human-impact",
+              "politics-economy",
+              "corporate-promises"
+            ],
+            "description": "Register area: machine-intelligence (the AI itself; IDs SGX-AI-), human-impact (AI and humans; SGX-HU-), politics-economy (forecasts by governments, central banks, politicians and economists; SGX-PE-) or corporate-promises (company and CEO statements; SGX-CO-). Omit to search all areas.",
+            "examples": [
+              "politics-economy"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "finding",
+              "forecast",
+              "possibility"
+            ],
+            "description": "Entry kind: finding (a documented fact or result), forecast (a prediction with a due date) or possibility. The stored German values befund, prognose and moeglichkeit are also accepted."
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "E0",
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "description": "Evidence grade filter, E0 to E4 (definitions: evidence_grades). A grade describes the quality of the evidence, not whether a claim is true."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "open",
+              "met",
+              "partial",
+              "not_met",
+              "unclear"
+            ],
+            "description": "Forecast outcome filter: open, met, partial, not_met or unclear (German stored values also accepted). Only forecasts have an outcome."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return (default 10, max 50).",
+            "minimum": 1,
+            "maximum": 50,
+            "examples": [
+              10
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.register_search_claims.search"
+    },
+    {
+      "name": "get_entry",
+      "title": "Get register entry",
+      "description": "Get ONE register entry by its stable ID, with the full record: verbatim quote, sources, counter-evidence, grade rationale, forecast criterion and outcome, history, and the canonical page URL. Get IDs from search_claims, compare_forecasts, due_forecasts or list_due. IDs look like SGX-AI-000031, SGX-HU-000016, SGX-PE-000056 or SGX-CO-000018 (case-insensitive); unknown or internal IDs return an error. Signetex grades evidence and issues no true/false verdicts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable Signetex entry ID: SGX-, area code (AI, HU, PE or CO), dash, six digits. Example: SGX-AI-000031.",
+            "examples": [
+              "SGX-AI-000031",
+              "SGX-PE-000056"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "id": "SGX-AI-000031"
+      },
+      "key": "tools.register_get_entry.get"
+    },
+    {
+      "name": "due_forecasts",
+      "title": "Open forecasts due soon",
+      "description": "RELATIVE window from today: forecasts that are still OPEN and whose due date is on or before today plus within_days (overdue open forecasts are included), oldest due date first. Use it for \"what is due soon or overdue right now\". For a fixed calendar range, or to include forecasts that already closed, use list_due instead. Returns at most `limit` entries (default 10, max 50) with total (all matches), count (returned) and truncated; if truncated, narrow within_days or use list_due. Futures essays are not included. Signetex grades evidence and issues no true/false verdicts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "within_days": {
+            "type": "integer",
+            "description": "Include open forecasts due on or before today plus this many days (default 365, max 3650). 0 means due today or earlier. Already-due open forecasts are always included.",
+            "minimum": 0,
+            "maximum": 3650,
+            "examples": [
+              90,
+              365
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of forecasts to return (default 10, max 50). The response reports total and truncated.",
+            "minimum": 1,
+            "maximum": 50,
+            "examples": [
+              10
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.register_due_forecasts.get"
+    },
+    {
+      "name": "evidence_grades",
+      "title": "Evidence grade definitions",
+      "description": "Return the published E0–E4 evidence-grade definitions from the Signetex method page, not a true/false scale. Use it to interpret the grade field in search results and entries. Takes no arguments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.register_evidence_grades.get"
+    },
+    {
+      "name": "latest_proof",
+      "title": "Latest timestamp proof",
+      "description": "Return the latest published OpenTimestamps proof snapshot of the register (date, root hash, status, entry count, manifest URLs) so that the integrity of published entries can be verified independently. Takes no arguments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.register_latest_proof.get"
+    }
+  ]
+}

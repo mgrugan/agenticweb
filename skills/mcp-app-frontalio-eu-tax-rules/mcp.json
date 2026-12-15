@@ -1,0 +1,527 @@
+{
+  "name": "app.frontalio/eu-tax-rules",
+  "title": "Frontalio EU & Swiss Cross-Border Tax Rules",
+  "description": "Deterministic CH/LU telework, 26 cantonal holidays, UK SRT, US states, EU WFA & Schengen 90/180.",
+  "url": "https://frontalio.app/api/mcp",
+  "tools": [
+    {
+      "name": "get_corridor_rule",
+      "title": "Get Bilateral Cross-Border Tax & Telework Rule",
+      "description": "Returns the exact bilateral cross-border tax telework/non-return threshold, mission sub-cap, half-day counting rule, part-time pro-rating rule, Swiss 1983 cantonal regime, EU/EFTA A1 social-security thresholds, and official government sources for any supported CH or LU corridor.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "residenceCountry": {
+            "type": "string",
+            "enum": [
+              "FR",
+              "IT",
+              "DE",
+              "AT",
+              "LI",
+              "BE"
+            ],
+            "description": "ISO-2 country of residence (FR, IT, DE, AT, LI for CH; FR, BE, DE for LU)."
+          },
+          "workCountry": {
+            "type": "string",
+            "enum": [
+              "CH",
+              "LU"
+            ],
+            "description": "ISO-2 country of employment (CH = Switzerland, LU = Luxembourg)."
+          },
+          "canton": {
+            "type": "string",
+            "enum": [
+              "AG",
+              "AI",
+              "AR",
+              "BE",
+              "BL",
+              "BS",
+              "FR",
+              "GE",
+              "GL",
+              "GR",
+              "JU",
+              "LU",
+              "NE",
+              "NW",
+              "OW",
+              "SG",
+              "SH",
+              "SO",
+              "SZ",
+              "TG",
+              "TI",
+              "UR",
+              "VD",
+              "VS",
+              "ZG",
+              "ZH"
+            ],
+            "description": "Optional 2-letter Swiss canton code (e.g. GE, VD, BS, TI, ZH) when workCountry is CH."
+          }
+        },
+        "required": [
+          "residenceCountry",
+          "workCountry"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "residenceCountry": "FR",
+        "workCountry": "CH"
+      },
+      "key": "tools.eu_tax_rules_get_corridor_rule.get"
+    },
+    {
+      "name": "calculate_telework_budget",
+      "title": "Calculate Annual Cross-Border Telework Budget",
+      "description": "Computes exact annual working days (accounting for cantonal/Luxembourg weekday public holidays, vacation/PTO, and FTE work percentage), statutory telework or non-return day allowance, remaining budget, safe weekly WFH cadence, and EU/EFTA A1 social-security thresholds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "residenceCountry": {
+            "type": "string",
+            "enum": [
+              "FR",
+              "IT",
+              "DE",
+              "AT",
+              "LI",
+              "BE"
+            ],
+            "description": "ISO-2 country of residence."
+          },
+          "workCountry": {
+            "type": "string",
+            "enum": [
+              "CH",
+              "LU"
+            ],
+            "description": "ISO-2 country of employment."
+          },
+          "canton": {
+            "type": "string",
+            "enum": [
+              "AG",
+              "AI",
+              "AR",
+              "BE",
+              "BL",
+              "BS",
+              "FR",
+              "GE",
+              "GL",
+              "GR",
+              "JU",
+              "LU",
+              "NE",
+              "NW",
+              "OW",
+              "SG",
+              "SH",
+              "SO",
+              "SZ",
+              "TG",
+              "TI",
+              "UR",
+              "VD",
+              "VS",
+              "ZG",
+              "ZH"
+            ],
+            "description": "Optional 2-letter Swiss canton code when workCountry is CH."
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2020,
+            "maximum": 2040,
+            "description": "Calendar tax year (default 2026)."
+          },
+          "workPct": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 100,
+            "description": "Contractual FTE work percentage from 10 to 100 (default 100)."
+          },
+          "vacationDays": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Annual personal vacation / PTO workdays (default 25 for CH, 26 for LU)."
+          },
+          "usedWfhDays": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 366,
+            "description": "Counted telework / remote days already used year-to-date (default 0)."
+          }
+        },
+        "required": [
+          "residenceCountry",
+          "workCountry"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "residenceCountry": "FR",
+        "workCountry": "CH"
+      },
+      "key": "tools.eu_tax_rules_calculate_telework_budget.get"
+    },
+    {
+      "name": "simulate_year_end",
+      "title": "Simulate Year-End Telework & A1 Projection",
+      "description": "Projects remaining calendar workdays (excluding weekends, bundled cantonal/Luxembourg public holidays, and planned vacation) from year-to-date WFH days and weekly WFH pace to forecast year-end consumption, exact breach date if exceeded, EU/EFTA A1 25%/50% status, and maximum safe weekly WFH cadence.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "residenceCountry": {
+            "type": "string",
+            "enum": [
+              "FR",
+              "IT",
+              "DE",
+              "AT",
+              "LI",
+              "BE"
+            ],
+            "description": "ISO-2 country of residence."
+          },
+          "workCountry": {
+            "type": "string",
+            "enum": [
+              "CH",
+              "LU"
+            ],
+            "description": "ISO-2 country of employment."
+          },
+          "canton": {
+            "type": "string",
+            "enum": [
+              "AG",
+              "AI",
+              "AR",
+              "BE",
+              "BL",
+              "BS",
+              "FR",
+              "GE",
+              "GL",
+              "GR",
+              "JU",
+              "LU",
+              "NE",
+              "NW",
+              "OW",
+              "SG",
+              "SH",
+              "SO",
+              "SZ",
+              "TG",
+              "TI",
+              "UR",
+              "VD",
+              "VS",
+              "ZG",
+              "ZH"
+            ],
+            "description": "Optional 2-letter Swiss canton code when workCountry is CH."
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2020,
+            "maximum": 2040,
+            "description": "Calendar tax year to simulate (default 2026)."
+          },
+          "ytdWfhDays": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 366,
+            "description": "Counted home-office / telework days already used year-to-date."
+          },
+          "weeklyWfhPace": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Planned home-office days per workweek for the remainder of the year (0 to 5, supports 0.5 steps)."
+          },
+          "plannedVacationDays": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Planned personal vacation / PTO workdays remaining in the year (default 0)."
+          },
+          "workPct": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 100,
+            "description": "Contractual FTE work percentage from 10 to 100 (default 100)."
+          },
+          "asOf": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Optional simulation reference date YYYY-MM-DD (defaults to today UTC)."
+          }
+        },
+        "required": [
+          "residenceCountry",
+          "workCountry",
+          "ytdWfhDays",
+          "weeklyWfhPace"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "residenceCountry": "FR",
+        "workCountry": "CH",
+        "ytdWfhDays": 0,
+        "weeklyWfhPace": 0
+      },
+      "key": "tools.eu_tax_rules_simulate_year_end.get"
+    },
+    {
+      "name": "list_public_holidays",
+      "title": "List Statutory Public Holidays (26 Swiss Cantons & Luxembourg)",
+      "description": "Computes the exact list of statutory public holidays for any of the 26 Swiss cantons or Luxembourg in any Gregorian year using the deterministic Meeus/Jones/Butcher Easter algorithm, including weekday vs weekend breakdown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workCountry": {
+            "type": "string",
+            "enum": [
+              "CH",
+              "LU"
+            ],
+            "description": "ISO-2 work country (CH or LU)."
+          },
+          "canton": {
+            "type": "string",
+            "enum": [
+              "AG",
+              "AI",
+              "AR",
+              "BE",
+              "BL",
+              "BS",
+              "FR",
+              "GE",
+              "GL",
+              "GR",
+              "JU",
+              "LU",
+              "NE",
+              "NW",
+              "OW",
+              "SG",
+              "SH",
+              "SO",
+              "SZ",
+              "TG",
+              "TI",
+              "UR",
+              "VD",
+              "VS",
+              "ZG",
+              "ZH"
+            ],
+            "description": "2-letter Swiss canton code (required/recommended for CH; defaults to GE if omitted)."
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2000,
+            "maximum": 2100,
+            "description": "Calendar year."
+          }
+        },
+        "required": [
+          "workCountry",
+          "year"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "workCountry": "CH",
+        "year": 2000
+      },
+      "key": "tools.eu_tax_rules_list_public_holidays.get"
+    },
+    {
+      "name": "optimize_bridge_days",
+      "title": "Optimize Cross-Border Bridge Days & Denominator-Shift Impact",
+      "description": "Computes optimal PTO bridge days and multi-holiday super-bridges for any of the 26 Swiss cantons or Luxembourg (2025–2030), AND quantifies the exact worked-day denominator shift on percentage telework limits (FR-CH 40%, IT-CH 25%) vs fixed-day caps (LU 34d, DE-CH 60d) and EU A1 thresholds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "residenceCountry": {
+            "type": "string",
+            "enum": [
+              "FR",
+              "IT",
+              "DE",
+              "AT",
+              "LI",
+              "BE"
+            ],
+            "description": "ISO-2 country of residence (FR, IT, DE, AT, LI for CH; FR, BE, DE for LU)."
+          },
+          "workCountry": {
+            "type": "string",
+            "enum": [
+              "CH",
+              "LU"
+            ],
+            "description": "ISO-2 country of employment (CH = Switzerland, LU = Luxembourg)."
+          },
+          "canton": {
+            "type": "string",
+            "enum": [
+              "AG",
+              "AI",
+              "AR",
+              "BE",
+              "BL",
+              "BS",
+              "FR",
+              "GE",
+              "GL",
+              "GR",
+              "JU",
+              "LU",
+              "NE",
+              "NW",
+              "OW",
+              "SG",
+              "SH",
+              "SO",
+              "SZ",
+              "TG",
+              "TI",
+              "UR",
+              "VD",
+              "VS",
+              "ZG",
+              "ZH"
+            ],
+            "description": "Optional 2-letter Swiss canton code (e.g. GE, VD, BS, TI, ZH) when workCountry is CH."
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2025,
+            "maximum": 2030,
+            "description": "Calendar year (default 2027)."
+          },
+          "workPct": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 100,
+            "description": "FTE percentage (default 100)."
+          },
+          "basePtoDays": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Baseline annual PTO days."
+          },
+          "ptoBudget": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "Extra bridge PTO days budget (default 5)."
+          }
+        },
+        "required": [
+          "residenceCountry",
+          "workCountry"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "residenceCountry": "FR",
+        "workCountry": "CH"
+      },
+      "key": "tools.eu_tax_rules_optimize_bridge_days.get"
+    },
+    {
+      "name": "check_uk_srt",
+      "title": "Evaluate UK Statutory Residence Test (HMRC RDR3)",
+      "description": "Runs the deterministic HMRC RDR3 Statutory Residence Test (Automatic Overseas Tests, Automatic UK Tests, and Arriver/Leaver Sufficient Ties matrix across 1–5 UK ties) and returns residency status plus remaining safe UK midnight days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taxYear": {
+            "type": "string",
+            "description": "UK tax year label (e.g. \"2026/27\")."
+          },
+          "ukDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 366,
+            "description": "UK midnight presence days in the tax year."
+          },
+          "ukWorkdays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 366,
+            "description": "Days with >3 hours of work in the UK."
+          },
+          "wasUkResidentInPrior3Years": {
+            "type": "boolean",
+            "description": "True = Leaver (resident in 1+ of prior 3 UK tax years); false = Arriver."
+          },
+          "worksFullTimeOverseas": {
+            "type": "boolean",
+            "description": "True if meeting HMRC Third Automatic Overseas Test (full-time work overseas, <91 UK days, <31 UK workdays)."
+          },
+          "worksFullTimeInUk": {
+            "type": "boolean",
+            "description": "True if meeting HMRC Third Automatic UK Test (full-time work in the UK over 365 days)."
+          },
+          "onlyHomeInUk": {
+            "type": "boolean",
+            "description": "True if the individual has a UK home for 91+ days and no significant overseas home (Second Automatic UK Test)."
+          },
+          "ties": {
+            "type": "object",
+            "description": "HMRC RDR3 Sufficient Ties Test indicators (up to 5 ties for Leavers, up to 4 ties for Arrivers).",
+            "properties": {
+              "family": {
+                "type": "boolean",
+                "description": "UK-resident spouse/civil partner, partner, or minor child."
+              },
+              "accommodation": {
+                "type": "boolean",
+                "description": "Place to live in the UK available for 91+ continuous days and used at least 1 night."
+              },
+              "work": {
+                "type": "boolean",
+                "description": "40 or more UK workdays (>3 hours/day) in the UK tax year."
+              },
+              "ninetyDay": {
+                "type": "boolean",
+                "description": "Spent more than 90 days in the UK in either of the prior 2 tax years."
+              },
+              "country": {
+                "type": "boolean",
+                "description": "Leavers only: spent more midnight days in the UK than in any other single country."
+              }
+            }
+          }
+        },
+        "required": [
+          "ukDays",
+          "wasUkResidentInPrior3Years"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "ukDays": 0,
+        "wasUkResidentInPrior3Years": false
+      },
+      "key": "tools.eu_tax_rules_check_uk_srt.get"
+    }
+  ]
+}

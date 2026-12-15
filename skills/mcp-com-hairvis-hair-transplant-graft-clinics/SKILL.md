@@ -1,0 +1,12 @@
+# HairVis — Hair Transplant Graft Estimator & Clinic Intelligence
+
+Hair transplant ISHRS graft estimator, 3D simulation links, curated clinics, and 6-language reports
+
+Hosted MCP server `https://hairvis.com/mcp`, listed in the official MCP registry as `com.hairvis/hair-transplant-graft-clinics`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Estimate Hair Grafts (ISHRS Zones) & Prepare HairVis Simulation Link** (`tools.hair_transplant_graf_estimate_hair_grafts_and_pre.get`): Computes a transparent, non-diagnostic ISHRS regional scalp area (cm²) and graft range pre-estimate from affected thinning zones or Norwood pattern, matches curated clinics/reports, and generates a ready-to-open pre-filled HairVis simulation session URL (https://hairvis.com/scanner/prepare?...) in any of 6 languages (en, tr, de, fr, pl, ar) so the user can upload or capture photos for calibrated 3D FLAME surface mapping and an AI hairline preview.
+- **Search HairVis Curated Hair Transplant Clinics** (`tools.hair_transplant_graf_search_curated_clinics.search`): Searches HairVis’s 110 curated, source-reviewed international hair transplant clinic profiles (lightweight directory index cards) by country, city, name/keyword, recorded technique, published Clinic Intelligence Report availability, and minimum recorded Google rating. After finding candidate clinics, call compare_clinics for side-by-side verification matrices and call get_clinic_intelligence_report to read full 15–20 source surgical-role and risk findings.
+- **Get HairVis Deep Clinic Intelligence Report (6 Languages)** (`tools.hair_transplant_graf_get_clinic_intelligence_repo.get`): Retrieves a published 15–20 source HairVis Clinic Intelligence Report (executive brief, surgical roles matrix, evidence sections, risk signals, information gaps, and verified citations) localized in any of 6 languages (en, tr, de, fr, pl, ar). Omit clinic_slug or pass "list" to list all clinics with published reports.
+- **Search HairVis Source-Linked Knowledge Hub Guides** (`tools.hair_transplant_graf_search_hair_transplant_guide.search`): Searches HairVis’s 65 source-linked educational guides covering Surgical Planning, Clinic Selection, Medical Treatments, and Recovery, or retrieves a full guide summary by slug.

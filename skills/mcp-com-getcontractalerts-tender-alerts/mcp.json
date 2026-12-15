@@ -5,6 +5,147 @@
   "url": "https://getcontractalerts.com/mcp",
   "tools": [
     {
+      "name": "search_tenders",
+      "title": "Search public tenders",
+      "description": "Search US federal, state, county and city contracts, plus UK and European tenders from national, regional and local buyers for free by work, country or procurement category. No account required. Returns titles, buyers, countries, estimated contract values, deadlines and original notice links. Confirmed deadlines must be more than three days away; an earlier deadline_after does not relax this limit. Notices with no stated deadline are labelled deadline_unknown and included unless include_unknown_deadline is false. English queries can match other languages through CPV categories.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 3000,
+            "description": "The work being bought, in a few words, e.g. \"website development\" or \"office furniture\"."
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "description": "Countries to search, by English name or ISO code (e.g. [\"DE\", \"France\", \"GB\"]). Omit to search every covered country."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "all",
+              "eu",
+              "europe_non_eu",
+              "uk",
+              "us"
+            ],
+            "description": "\"eu\" for the 27 EU member states only, \"uk\" for the United Kingdom, \"europe_non_eu\" for other European countries, \"us\" for US federal, state, county and city opportunities, \"all\" (default) for everything covered. Combined with countries, only countries inside the region are searched."
+          },
+          "cpv_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "Optional CPV codes or prefixes to require, e.g. [\"72\", \"39130000\"]."
+          },
+          "deadline_after": {
+            "type": "string",
+            "description": "Only deadlines after this date (YYYY-MM-DD)."
+          },
+          "min_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum stated value. Needs currency; values are never converted, and notices without a stated value are excluded."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Three-letter currency for min_value, e.g. EUR, GBP."
+          },
+          "include_unknown_deadline": {
+            "type": "boolean",
+            "description": "Include notices with no stated deadline (default true)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Results per page (default 10)."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "next_cursor from the previous page of the same search."
+          },
+          "us_states": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "description": "US performance state codes; state/local notices can use buyer jurisdiction."
+          },
+          "service_area": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "country": {
+                "type": "string",
+                "enum": [
+                  "US",
+                  "USA"
+                ]
+              },
+              "postal_code": {
+                "type": "string",
+                "pattern": "^\\d{5}(?:-\\d{4})?$"
+              },
+              "postal_codes": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 5,
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\d{5}(?:-\\d{4})?$"
+                }
+              },
+              "radius_miles": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 500,
+                "default": 25
+              },
+              "include_unknown_locations": {
+                "type": "boolean",
+                "default": false
+              },
+              "buyer_types": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "school_district"
+                  ]
+                }
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "postal_code"
+                ]
+              },
+              {
+                "required": [
+                  "postal_codes"
+                ]
+              }
+            ],
+            "description": "US service ZIP areas and straight-line radius. Work-site locations only; buyer offices do not establish proximity."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.tender_alerts_search_tenders.search"
+    },
+    {
       "name": "get_market_coverage",
       "title": "Get market coverage",
       "description": "Check geographic coverage and buyer levels for US federal, state, county and city contracts, plus UK and European tenders from national, regional and local buyers, with open notice counts and data freshness. No account required.",

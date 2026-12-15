@@ -7,7 +7,7 @@
     {
       "name": "search_opportunities",
       "title": "Search Opportunities",
-      "description": "Search active SAM.gov contract opportunity notices: solicitations, combined synopses, presolicitations, sources sought, special notices, award notices, and justifications. All filters combine. Keyword search covers titles and full descriptions. By default, only the latest version of each amended notice is included. Notices whose response deadline has passed are left out, except award notices and justifications; notices with no deadline are also included. Set include_past_deadlines to true to include other past-deadline notices. Results are sorted by soonest deadline, with notices that have no ",
+      "description": "Search SAM.gov contract opportunity notices: solicitations, combined synopses, presolicitations, sources sought, special notices, award notices, and justifications. All filters combine. Keyword search covers titles and full descriptions. By default, searches active notices only, shows only the latest version of each amended notice, and leaves out notices whose response deadline has passed as well as undated notices posted over a year ago (award notices and justifications are always kept). Set include_past_deadlines to true to include other active past-deadline or older undated notices, or set ",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -124,12 +124,17 @@
           "include_past_deadlines": {
             "type": "boolean",
             "default": false,
-            "description": "Include notices whose response deadline has already passed. SAM.gov keeps notices active for a while after the deadline; by default they are left out. Award notices and justifications are always included, even when they list a past deadline, and so are notices with no deadline."
+            "description": "Include notices whose response deadline has already passed and undated active notices posted over a year ago. SAM.gov keeps some notices active indefinitely after closing or without an archive date; by default they are left out. Award notices and justifications are always included, even when they list a past deadline, and so are undated notices posted within the past year."
           },
           "include_earlier_versions": {
             "type": "boolean",
             "default": false,
             "description": "Include earlier versions of amended notices. SAM.gov's file lists every version of a notice as its own row; by default only the latest version of each is included."
+          },
+          "include_archived": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include archived notices from the rolling 6-year history window in addition to active notices. Setting include_archived to true also includes past-deadline notices unless deadline_from is set."
           },
           "sort": {
             "type": "string",
@@ -139,7 +144,7 @@
               "relevance"
             ],
             "default": "deadline",
-            "description": "deadline: soonest response deadline first. newest: most recently posted first. relevance: best keyword match first (needs keywords)."
+            "description": "deadline (default for active-only searches): soonest upcoming response deadline first, with award notices, justifications, and undated notices after by newest posted date. newest (default when include_archived is true without keywords): most recently posted first. relevance (default when include_archived is true with keywords): best keyword match first (needs keywords)."
           },
           "limit": {
             "type": "integer",
@@ -165,7 +170,7 @@
     {
       "name": "summarize_opportunities",
       "title": "Summarize Opportunities",
-      "description": "Count active SAM.gov notices grouped by agency, sub-tier, office, NAICS, PSC, set-aside, notice type, place-of-performance state, contracting office state, or posted month. Accepts the same filters as search_opportunities, e.g. counts of open solicitations under one NAICS by set-aside, or which agencies posted the most sources sought notices this quarter. Counts cover active notices in SAM.gov's public daily file, including notices posted in earlier fiscal years that remain active. This is not a complete historical archive; archived notices are not included.",
+      "description": "Count SAM.gov notices grouped by agency, sub-tier, office, NAICS, PSC, set-aside, notice type, place-of-performance state, contracting office state, or posted month. Accepts the same filters as search_opportunities, e.g. counts of open solicitations under one NAICS by set-aside, or set include_archived to true to count across both active notices and the rolling 6-year archive (e.g. which agencies posted the most sources sought notices or sole-source justifications over the past year or 6 fiscal years).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -298,12 +303,17 @@
           "include_past_deadlines": {
             "type": "boolean",
             "default": false,
-            "description": "Include notices whose response deadline has already passed. SAM.gov keeps notices active for a while after the deadline; by default they are left out. Award notices and justifications are always included, even when they list a past deadline, and so are notices with no deadline."
+            "description": "Include notices whose response deadline has already passed and undated active notices posted over a year ago. SAM.gov keeps some notices active indefinitely after closing or without an archive date; by default they are left out. Award notices and justifications are always included, even when they list a past deadline, and so are undated notices posted within the past year."
           },
           "include_earlier_versions": {
             "type": "boolean",
             "default": false,
             "description": "Include earlier versions of amended notices. SAM.gov's file lists every version of a notice as its own row; by default only the latest version of each is included."
+          },
+          "include_archived": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include archived notices from the rolling 6-year history window in addition to active notices. Setting include_archived to true also includes past-deadline notices unless deadline_from is set."
           },
           "top": {
             "type": "integer",
@@ -327,7 +337,7 @@
     {
       "name": "get_data_status",
       "title": "Get Data Status",
-      "description": "Report source file names and dates, load times, row counts and coverage limitations for public opportunities, entity registrations and exclusions. Includes opportunity counts by type and last-load changes. Use it to judge how current results are.",
+      "description": "Report source file names and dates, load times, row counts, 6-year history and 90-day active attachment coverage, and limitations for public opportunities, entity registrations and exclusions. Includes opportunity counts by type, archived history coverage, and last-load changes. Use it to judge how current results are.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -510,7 +520,7 @@
           "page": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 100000,
+            "maximum": 1000,
             "default": 0
           },
           "size": {

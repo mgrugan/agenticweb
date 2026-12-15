@@ -1,0 +1,12 @@
+# Clinelia · Telemedicina Chile (Zero-PII)
+
+Agenda en vivo, equipo RNPI, aranceles y exámenes de Clinelia (telemedicina Chile, Zero-PII).
+
+Hosted MCP server `https://clinelia.cl/mcp`, listed in the official MCP registry as `cl.clinelia/telemedicina`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Consultar próximas horas disponibles en vivo en Clinelia** (`tools.telemedicina_consultar_disponibilidad_aho.get`): Devuelve en tiempo real (sin caché y sin pedir datos personales) las próximas horas abiertas en Clinelia en todo Chile por especialidad (medicina_general, salud_mental, tdah, psicologia, matroneria, nutricion, kinesiologia, peso_metabolismo), con valores en CLP y enlaces directos de reserva en 1 clic.
+- **Consultar equipo clínico RNPI, aranceles CLP, 15 packs de órdenes y beneficios estudiante** (`tools.telemedicina_consultar_equipo_y_aranceles.get`): Entrega el directorio oficial de profesionales publicados en Clinelia con su RNPI verificado en la Superintendencia de Salud, aranceles transparentes (Particular, Afiliados Fonasa y Estudiantes TNE), los 15 packs de órdenes de exámenes preventivos ($4.990 CLP abonables) y los 6 servicios asíncronos.
+- **Orientar próximos pasos ante exámenes de laboratorio alterados y banderas rojas** (`tools.telemedicina_orientar_examenes_alterados.get`): Entrega orientación educativa estructurada en Chile para marcadores de laboratorio alterados (HOMA-IR, glicemia/HbA1c, colesterol, TSH, transaminasas, ferritina, vitamina D/B12, creatinina, ITS, APE), evalúa banderas rojas de urgencia (131 SAMU / *4141) y entrega enlaces a Informe Médico PDF ($9.990 abonables) o videoconsulta. No enviar RUT ni nombre del paciente.
+- **Simular copago tras reembolso Isapre + Seguro y consultar convenios empresas** (`tools.telemedicina_simular_reembolso_isapre_y_c.get`): Calcula el gasto estimado de bolsillo en CLP tras bonificación referencial en Isapre (6 abiertas habilitadas en reembolso web directo: Banmédica, Vida Tres, Colmena, Nueva Masvida, CruzBlanca y Consalud; Esencial por solicitud en Sucursal Virtual) y Seguro Complementario, y opcionalmente incluye modalidades B2B (Convenio $0 con -15 % y bolsas prepagadas con Factura Exenta SII). Simulación meramente orientativa sin vínculo ni garantía de cobertura; el reembolso efectivo depende de los topes en UF y condiciones del plan contratado.

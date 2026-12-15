@@ -1,8 +1,8 @@
 # MoneyOwed
 
-Ukraine: income tax discount refund (Art. 166), payments the state owes; non-tax payments theory.
+Ukraine: tax discount refund, payments the state owes, court fee refund, claim plans and templates.
 
-Hosted MCP server `https://moneyowed.app/mcp`, listed in the official MCP registry as `app.moneyowed/moneyowed`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://moneyowed.app/mcp`, listed in the official MCP registry as `app.moneyowed/moneyowed`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
@@ -11,4 +11,4 @@ Hosted MCP server `https://moneyowed.app/mcp`, listed in the official MCP regist
 - **Deadline: tax discount or overpayment refund** (`tools.moneyowed_mo_deadline.get`): kind=tax_discount (default): the last day to file the declaration for the discount for a year (31 December of the next year) and days left. kind=overpayment: the last day to apply for a refund of an overpaid tax (1095 days, п. 102.5 Tax Code) from the day it arose.
 - **Tax discount: how to file** (`tools.moneyowed_mo_filing_steps.get`): Steps to file the declaration with the discount in the Electronic cabinet of the taxpayer, the deadline, and the documents for the given categories.
 - **What the state may owe me** (`tools.moneyowed_mo_wallet.get`): Without arguments returns the list of situations (ids with descriptions) to ask the user about. With situation: [ids] returns what the state may owe the person in Ukraine — refunds, compensations and payments — with the legal basis, caveats, deadlines, next steps (including CourtCases for refusals and DoubleTaxation for work abroad) and links.
-- **Ask the monograph: fees and other non-tax payments** (`tools.moneyowed_mo_explain.get`): Answers general questions about mandatory non-tax payments from the monograph by the service's legal expert, Yevhen Marynchak, "The Financial and Legal Mechanism for Mobilising Mandatory Non-Tax Payments into Public Funds" (2026, in English; law as of November 2026): 1131 passages of the book's own text on what fees, charges and contributions are and how they differ from taxes; the court fee, administrative fees and state duty; the single social security contribution; refunds of payments, benefits and martial law; coercion and liability; the payer's legal status; comparative law; the author's 
+- **What the state owes: plan to get it** (`tools.moneyowed_mo_plan.get`): For one claim (an id from mo_wallet) returns where to apply, the channels with links, the steps, the documents, the legal basis, the application template if there is one, what to do if refused, and open_link to the claim page on moneyowed.app.

@@ -1,0 +1,189 @@
+{
+  "name": "com.howmuchcouldiearn/historical-returns",
+  "title": "HowMuchCouldIEarn",
+  "description": "Historical DCA and lump-sum results, comparisons and yearly returns for Bitcoin, S&P 500, gold.",
+  "url": "https://www.howmuchcouldiearn.com/api/mcp",
+  "tools": [
+    {
+      "name": "dca_plan",
+      "title": "Monthly investing (DCA) result",
+      "description": "Answers questions like \"What would $100 a month in Bitcoin since 2020 be worth now?\". Replays a fixed monthly purchase of one asset at each month-end close from the start month to the end month (default: latest captured month), and returns the total invested, today's value, the multiple, the annualised return (IRR) and what the same plan in the S&P 500 became. Historical, US dollars, price returns (no dividends, fees or taxes). Not investment advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string",
+            "enum": [
+              "bitcoin",
+              "ethereum",
+              "sp500",
+              "nasdaq-100",
+              "gold",
+              "apple",
+              "microsoft",
+              "nvidia",
+              "amazon",
+              "alphabet",
+              "meta",
+              "tesla"
+            ],
+            "description": "Asset id. Call list_assets for names, tickers and the first month each asset has data."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000000,
+            "description": "US dollars invested every month. Default 100."
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "Month of the first purchase, YYYY-MM (earliest 2014-12). Default 2020-01. Purchases run to the latest captured month."
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "Last month of the period, YYYY-MM. Default: the latest captured month (see dataThrough)."
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "asset": "bitcoin"
+      },
+      "key": "tools.historical_returns_dca_plan.get"
+    },
+    {
+      "name": "rank_assets",
+      "title": "Rank assets for the same monthly plan",
+      "description": "Ranks all twelve covered assets (Bitcoin, Ethereum, S&P 500, Nasdaq 100, gold and the Magnificent 7 stocks) for the same monthly amount and start month, best result first. Use it for open \"which would have done best\" questions; to compare specific assets or a custom period use compare_assets. Assets that start later than the start month begin at their first month. Historical, US dollars, price returns. Not investment advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000000,
+            "description": "US dollars invested every month. Default 100."
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "Month of the first purchase, YYYY-MM (earliest 2014-12). Default 2020-01. Purchases run to the latest captured month."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.historical_returns_rank_assets.get"
+    },
+    {
+      "name": "lump_sum",
+      "title": "One-time investment result",
+      "description": "Answers questions like \"If I had put $10,000 into Nvidia in January 2020, what would it be worth?\". Buys once at the start month-end close and holds to the end month (default: latest captured month). Returns value, multiple, total and annualised return (CAGR), the deepest month-end drop along the way (max drawdown) and the same amount in the S&P 500. Use dca_plan for monthly investing. Historical, US dollars, price returns (no dividends, fees or taxes). Not investment advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string",
+            "enum": [
+              "bitcoin",
+              "ethereum",
+              "sp500",
+              "nasdaq-100",
+              "gold",
+              "apple",
+              "microsoft",
+              "nvidia",
+              "amazon",
+              "alphabet",
+              "meta",
+              "tesla"
+            ],
+            "description": "Asset id. Call list_assets for names, tickers and the first month each asset has data."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10000000,
+            "description": "US dollars invested once at the start. Default 10000."
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "Month of the first purchase, YYYY-MM (earliest 2014-12). Default 2020-01. Purchases run to the latest captured month."
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "Last month of the period, YYYY-MM. Default: the latest captured month (see dataThrough)."
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "asset": "bitcoin"
+      },
+      "key": "tools.historical_returns_lump_sum.get"
+    },
+    {
+      "name": "yearly_returns",
+      "title": "Calendar-year returns",
+      "description": "Price return of one asset for each complete calendar year from 2015, in US dollars. Use it for \"how did gold do in 2022\" or to show good and bad years.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string",
+            "enum": [
+              "bitcoin",
+              "ethereum",
+              "sp500",
+              "nasdaq-100",
+              "gold",
+              "apple",
+              "microsoft",
+              "nvidia",
+              "amazon",
+              "alphabet",
+              "meta",
+              "tesla"
+            ],
+            "description": "Asset id. Call list_assets for names, tickers and the first month each asset has data."
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "asset": "bitcoin"
+      },
+      "key": "tools.historical_returns_yearly_returns.get"
+    },
+    {
+      "name": "list_assets",
+      "title": "List covered assets",
+      "description": "Lists the twelve assets the other tools accept, with their id, symbol, ticker, type and the first month of data. Call it first if unsure which asset id to use.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.historical_returns_list_assets.get"
+    }
+  ]
+}

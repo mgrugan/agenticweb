@@ -1,17 +1,27 @@
 {
   "name": "ch.calleri/catalog",
-  "title": "Calleri Zürich",
-  "description": "Browse Calleri Zurich's public catalogue, catering offers, prices and enquiry links.",
+  "title": "Cavaliere Calleri",
+  "description": "Italian café and deli in Zürich-Oerlikon. Plan catering, find gifts, BUGAN coffee and opening hours.",
   "url": "https://mcp.calleri.ch/mcp",
   "tools": [
     {
       "name": "list_tavolata_offers",
       "title": "Calleri-Angebote suchen",
-      "description": "Durchsucht die veröffentlichten Partyservice- und Bottega-Angebote von Calleri in Zürich. Gibt Artikelnummern, Verkaufseinheiten, veröffentlichte Preise und Angebotslinks zurück.",
+      "description": "List published offers with IDs, units, CHF prices and links in the guest’s locale. For Bottega products and origins use list_bottega_products, including when there are no priced offers.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
+          "locale": {
+            "description": "Guest language for names, units, notes and links. If omitted, inferred from query, otherwise German. Use this locale on follow-up calls.",
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "it",
+              "fr"
+            ]
+          },
           "section": {
             "description": "Öffentlicher Sortimentsbereich",
             "type": "string",
@@ -53,7 +63,244 @@
       "testedWith": {
         "limit": 3
       },
-      "key": "tools.catalog_list_tavolata_offers.get"
+      "key": "search.catalog_list_tavolata_offers.get"
+    },
+    {
+      "name": "get_specialty_coffee",
+      "title": "Specialty Coffee & Öffnungszeiten bei Cavaliere Calleri",
+      "description": "Cavaliere Calleri in Zürich-Oerlikon: café and shop opening hours (Öffnungszeiten), Google Maps for holiday hours, specialty coffee (Spezialitätenkaffee), BUGAN Coffee Lab beans and subscriptions, and sourced competition results.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "locale": {
+            "description": "Language of the café and bean descriptions. Default: de.",
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "it",
+              "fr"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_get_specialty_coffee.get"
+    },
+    {
+      "name": "list_bottega_products",
+      "title": "Bottega · Spezialitäten entdecken",
+      "description": "Search Calleri’s multilingual product pages by brand, name, origin, production method or pairing. Includes Calleri’s jarred specialities, olive oils, aceto balsamico, Italian wines, panettone and pandoro. Use get_bottega_product with the returned slug and locale for sources, serving suggestions and enquiries. Only describe documented taste and production details. A search match does not guarantee stock or handwork.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "locale": {
+            "description": "Pass the guest language on each call. Otherwise inferred for searches, German for details.",
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "it",
+              "fr"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "olio-balsamico",
+              "wein",
+              "panettone",
+              "hausgemachtes"
+            ],
+            "description": "House-made spreads and seasonings, olive oil and balsamic vinegar, Italian wine, or seasonal panettone and pandoro."
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.catalog_list_bottega_products.get"
+    },
+    {
+      "name": "get_visit_info",
+      "title": "Cavaliere Calleri · Öffnungszeiten, Anfahrt und Kontakt",
+      "description": "Find Cavaliere Calleri in Zürich-Oerlikon, plan directions, check regular shop and café hours today or on a date, call or make a non-binding inquiry. For holidays and exceptions refer to mapsUrl. These are not event booking times.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "locale": {
+            "description": "Language of the response. Default: de.",
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "it",
+              "fr"
+            ]
+          },
+          "date": {
+            "description": "Local date in Zürich (YYYY-MM-DD). Defaults to today in Zürich.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_get_visit_info.get"
+    },
+    {
+      "name": "plan_catering",
+      "title": "Apéro und Catering planen · Cavaliere Calleri",
+      "description": "Plan an Italian apéro, buffet or tavolata. Each call is independent. After an explicit no (e.g. “keine Einschränkungen”), send menuStyle=\"standard\" with known event details on every call for this event. Never assume no. If unanswered, first ask just once about vegetarian, vegan or other dietary needs. On needs_brief check the conversation before asking and follow clientHint. Never retry unchanged. For needs_event complete eventArgs. For strict exclusions or allergies use menuStyle=\"kitchen_review\" with locale alone. Never send personal details or promise safety, availability, a booking or a fi",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "menuStyle": {
+            "description": "After an explicit no (e.g. «keine Einschränkungen»), send menuStyle=\"standard\" on every call for this event. Omission means unanswered. For one shared preference, specify the menu style. Use kitchen_review for allergies, uncertainty, separate menus or multiple restrictions. Never include personal data.",
+            "type": "string",
+            "enum": [
+              "standard",
+              "vegan",
+              "vegetarian",
+              "pescatarian",
+              "no_pork",
+              "no_alcohol",
+              "kitchen_review"
+            ]
+          },
+          "format": {
+            "description": "Light for a short pre-dinner apéro. Classic by default.",
+            "type": "string",
+            "enum": [
+              "light",
+              "classic"
+            ]
+          },
+          "guests": {
+            "description": "Number of guests, as in the online planner.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300
+          },
+          "budgetCHF": {
+            "description": "Total budget in Swiss francs, e.g. 600 for the entire group. Only the net food subtotal can be compared.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 90071992547409.9,
+            "multipleOf": 0.01
+          },
+          "occasion": {
+            "description": "Default apero. Use buffet for a birthday buffet or tavolata for a shared meal.",
+            "type": "string",
+            "enum": [
+              "apero",
+              "buffet",
+              "tavolata"
+            ]
+          },
+          "locale": {
+            "description": "Response language, default de.",
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "it",
+              "fr"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_plan_catering.get"
+    },
+    {
+      "name": "recommend_gift_basket",
+      "title": "Cavaliere Calleri · Geschenkkorb auswählen",
+      "description": "Suggest Italian gift hampers by occasion, CHF budget and quantity. Share the chosen alternative’s inquiryUrl unchanged to prefill its editable form, including any alcohol-free request. Custom requests are welcome. Only Calleri can confirm contents, availability, price and collection.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "locale": {
+            "description": "Response language. Default de.",
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "it",
+              "fr"
+            ]
+          },
+          "budgetCHF": {
+            "description": "Maximum CHF including VAT per hamper, or for all hampers with budgetScope total.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 999999999,
+            "multipleOf": 0.01
+          },
+          "budgetScope": {
+            "description": "Default each, matching the form.",
+            "type": "string",
+            "enum": [
+              "each",
+              "total"
+            ]
+          },
+          "quantity": {
+            "description": "Number of identical gifts. Default 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9999
+          },
+          "occasion": {
+            "type": "string",
+            "enum": [
+              "birthday",
+              "host",
+              "thank-you",
+              "corporate",
+              "christmas",
+              "housewarming"
+            ]
+          },
+          "withoutAlcohol": {
+            "description": "Skip examples featuring wine and preselect the alcohol-free request on the form. Calleri confirms contents.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_recommend_gift_basket.get"
     }
   ]
 }

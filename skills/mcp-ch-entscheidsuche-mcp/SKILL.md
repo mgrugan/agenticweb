@@ -2,7 +2,7 @@
 
 Suche in Schweizer Gerichtsentscheiden aller Instanzen (Bund, Kantone) in DE/FR/IT.
 
-Hosted MCP server `https://mcp.entscheidsuche.ch/mcp`, listed in the official MCP registry as `ch.entscheidsuche/mcp`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.entscheidsuche.ch/mcp`, listed in the official MCP registry as `ch.entscheidsuche/mcp`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
@@ -11,4 +11,4 @@ Hosted MCP server `https://mcp.entscheidsuche.ch/mcp`, listed in the official MC
 - **Keyword search (exact terms)** (`tools.mcp_keyword_search.search`): Exact keyword (full-text) search across Swiss court decisions on entscheidsuche.ch. Finds decisions that contain the given words. Use it for specific terms, statute articles, names, quoted phrases, complete result lists, sorting by date and pagination. For legal questions in natural language prefer `semantic_search`. Search syntax (Lucene query string): - All terms must occur (default operator AND). - Phrase: "dringender Eigenbedarf" (double quotes). - Boolean operators in capitals between terms: AND, OR, NOT. - Wildcards: * and ? — '*' alone matches every decision. - Statute citations work as
 - **List courts with decision counts** (`tools.mcp_list_hierarchy.get`): Returns the hierarchy IDs of Swiss cantons, courts and chambers together with the number of decisions, optionally restricted to the decisions matching a keyword query. Use the IDs in the `hierarchy` filter of the search tools.
 - **Court tree with names (canton / court / chamber)** (`tools.mcp_list_facets.get`): Tree of all cantons, courts and chambers with their names in German, French and Italian. The `id` fields can be used in the `hierarchy` filter of the search tools.
-- **Server info** (`tools.mcp_server_info.get`): Version and configured endpoints of this MCP server for Swiss case law.
+- **Server info** (`tools.mcp_server_info.get`): Name, version, supported languages and tools of this MCP server for Swiss case law.

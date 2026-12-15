@@ -2,7 +2,7 @@
 
 High-res DWD ICON-D2 weather for Central Europe: forecasts, storms, VFR route and limit checks
 
-Hosted MCP server `https://clear-to-fly.com/mcp`, listed in the official MCP registry as `com.clear-to-fly/weather`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://clear-to-fly.com/mcp`, listed in the official MCP registry as `com.clear-to-fly/weather`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -14,8 +14,8 @@
   "actions": [
     {
       "key": "shopping.doseprices_mcp_find_dose_prices.search",
-      "name": "Find Verified Medication Dose Prices (UK & US)",
-      "description": "Returns verified UK and US medication prices sorted strictly by ongoing refill all-in cost (zero commercial bias), with Month-1 vs Month-2+ refill prices, licensed cost-per-mg, upfront lock-in warnings, regulator IDs, freshness status (0–14d fresh, 15–30d due, >30d stale), and source URLs.",
+      "name": "Find Verified Medication Dose Prices & Cost Per Mg (UK & US)",
+      "description": "Returns verified UK & US all-in medication prices sorted strictly by lowest price (zero commercial bias), including Month-1 teaser vs Month-2+ refill prices, pack_total_mg, true_refill_cost_per_mg, upfront lock-in flags, regulator IDs, freshness status, source URLs, and ctx_token-tagged /go/:slug links. When to use: Use to rank pharmacies/clinics or calculate official licensed cost-per-mg for a given market, drug, and optional dose_mg. When NOT to use: Do NOT use for 1-v-1 head-to-head comparisons between two specific clinics (call compare_clinics), fixed-dose annual switch savings away from a",
       "method": "MCP",
       "path": "/find_dose_prices",
       "operationId": "find_dose_prices",
@@ -34,8 +34,8 @@
     },
     {
       "key": "shopping.doseprices_mcp_calculate_escalation_cost.get",
-      "name": "Compare 6-Pack Stay-At-One-Clinic vs Switch-Per-Pack Costs",
-      "description": "Computes a 6-pack pharmacy cost comparison between staying at a single clinic versus switching each pack to the cheapest verified non-lock-in provider. Framed strictly as pharmacy price comparison, never clinical dosing advice.",
+      "name": "Calculate 6-Pack Multi-Dose Escalation Budget (Stay vs Switch)",
+      "description": "Computes sequential 6-pack pharmacy budgets comparing staying at one clinic versus switching per pack across a 6-step multi-dose escalation schedule (strictly price comparison, never clinical dosing advice). When to use: Use ONLY for sequential multi-dose 6-pack escalation budgets across 6 pack steps. When NOT to use: Do NOT use for fixed-dose 12-pack/13-pack annual savings away from a named current_provider_slug (call find_switch_savings instead); do NOT use for single-dose clinic rankings (call find_dose_prices instead).",
       "method": "MCP",
       "path": "/calculate_escalation_cost",
       "operationId": "calculate_escalation_cost",
@@ -43,8 +43,7 @@
         "market",
         "drug",
         "six_step_doses_mg",
-        "provider_slug",
-        "current_provider_slug"
+        "provider_slug"
       ],
       "testedWith": {
         "market": "UK",
@@ -54,9 +53,25 @@
       "responseShape": ""
     },
     {
+      "key": "shopping.doseprices_mcp_check_clinic_legitimacy.get",
+      "name": "Verify Clinic Licence, Regulator ID & Fee Transparency",
+      "description": "Looks up UK & US online pharmacies and telehealth clinics by slug, trading name, dispensing pharmacy, or GPhC/NPI/LegitScript ID, returning official regulator verification URLs, drug_source_type, upfront lock-in flags, and itemised fee schedules. When to use: Use ONLY to audit a clinic or pharmacy identity, regulator registration, dispensing pharmacy, or fee/lock-in terms. When NOT to use: Do NOT use to fetch dose-by-dose medication prices (call find_dose_prices) or to compare two clinics head-to-head on pack pricing (call compare_clinics).",
+      "method": "MCP",
+      "path": "/check_clinic_legitimacy",
+      "operationId": "check_clinic_legitimacy",
+      "inputs": [
+        "query"
+      ],
+      "testedWith": {
+        "query": "uk-chemist4u"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
       "key": "shopping.doseprices_mcp_list_open_studies.get",
-      "name": "List CC BY 4.0 Flagship Datasets & Open Studies",
-      "description": "Returns metadata, key findings hooks, and CC BY 4.0 /data/*.json and /data/*.csv download URLs for all 10 DosePrices flagship ledgers, calculators, and empirical studies.",
+      "name": "List CC BY 4.0 Open Studies & Downloadable Datasets",
+      "description": "Lists all DosePrices CC BY 4.0 empirical studies, open ledgers, and CSV/JSON dataset download URLs with key measured findings. When to use: Use ONLY when seeking downloadable open-data files, empirical research reports, or citation URLs. When NOT to use: Do NOT use to enumerate live supported markets/drugs/doses for tool calls (call list_supported_catalog) or to query live pharmacy prices (call find_dose_prices).",
       "method": "MCP",
       "path": "/list_open_studies",
       "operationId": "list_open_studies",
@@ -69,19 +84,42 @@
       "responseShape": ""
     },
     {
-      "key": "shopping.doseprices_mcp_get_market_summary.get",
-      "name": "Get Live Dated Market Executive Summary",
-      "description": "Returns live dated executive pricing stats for a market and drug (verified provider count, cheapest Month-1, cheapest ongoing refill, median refill, max teaser jump %, per-dose summaries, and canonical DosePrices URL) for AI overview synthesis.",
+      "key": "shopping.doseprices_mcp_compare_clinics.get",
+      "name": "Compare Two Clinics 1-v-1 Head-to-Head",
+      "description": "Performs a direct 1-v-1 head-to-head comparison between exactly two named clinics (provider_a vs provider_b) on Month-1 vs Month-2+ ongoing prices, teaser jump %, mandatory fees, regulator licences, and 13-pack annual cost deltas. When to use: Use ONLY for a direct 1-v-1 head-to-head comparison of two specific named clinics. When NOT to use: Do NOT use to find the cheapest clinic across a market (call find_dose_prices) or to find the top 3 cheaper switch alternatives from one clinic (call find_switch_savings).",
       "method": "MCP",
-      "path": "/get_market_summary",
-      "operationId": "get_market_summary",
+      "path": "/compare_clinics",
+      "operationId": "compare_clinics",
       "inputs": [
-        "market",
+        "provider_a",
+        "provider_b",
         "drug"
       ],
       "testedWith": {
+        "provider_a": "uk-chemist4u",
+        "provider_b": "uk-medexpress"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.doseprices_mcp_find_switch_savings.search",
+      "name": "Calculate Fixed-Dose Annual Switch Savings",
+      "description": "Calculates exact per-pack and 13-pack annual savings by switching away from a named current_provider_slug to the top 3 cheapest verified_fresh alternatives at the same fixed market, drug, and dose_mg. When to use: Use ONLY for fixed-dose 12-pack/13-pack annual savings away from a named current_provider_slug. When NOT to use: Do NOT use for sequential multi-dose step-up schedules (call calculate_escalation_cost instead) or for 1-v-1 comparisons of two chosen clinics (call compare_clinics instead).",
+      "method": "MCP",
+      "path": "/find_switch_savings",
+      "operationId": "find_switch_savings",
+      "inputs": [
+        "market",
+        "drug",
+        "dose_mg",
+        "current_provider_slug"
+      ],
+      "testedWith": {
         "market": "UK",
-        "drug": "mounjaro"
+        "drug": "mounjaro",
+        "dose_mg": 2.5,
+        "current_provider_slug": "uk-voy"
       },
       "tests": [],
       "responseShape": ""
@@ -89,29 +127,24 @@
   ],
   "rejected": [
     {
-      "operationId": "calculate_cost_per_mg",
-      "path": "/calculate_cost_per_mg",
+      "operationId": "get_market_summary",
+      "path": "/get_market_summary",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "check_clinic_legitimacy",
-      "path": "/check_clinic_legitimacy",
+      "operationId": "list_supported_catalog",
+      "path": "/list_supported_catalog",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "compare_clinics",
-      "path": "/compare_clinics",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "find_switch_savings",
-      "path": "/find_switch_savings",
+      "operationId": "get_price_history",
+      "path": "/get_price_history",
       "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "dcc7108d3998b10be80f7809aa51cd45",
-    "screenedAt": "2026-12-07T23:47:24.949Z",
+    "toolsHash": "46c9f49a9885de9bf71a6a0b1b5718f2",
+    "screenedAt": "2026-12-15T07:39:12.294Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -120,6 +153,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-07T23:47:24.949Z",
+  "generatedAt": "2026-12-15T07:39:12.294Z",
   "agentVersion": "0.1.0"
 }

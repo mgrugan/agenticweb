@@ -1,0 +1,156 @@
+{
+  "name": "com.locallista/locallista",
+  "title": "Locallista",
+  "description": "Find screened local professionals in Locallista's cities. Search without sign-in.",
+  "url": "https://www.locallista.com/mcp",
+  "tools": [
+    {
+      "name": "search_businesses",
+      "title": "Find a professional on Locallista",
+      "description": "Finds reviewed local professionals for a job a person needs done (a leak, something broken, an installation, cleaning, moving, repairs, a lawyer, a tutor and so on) in Amsterdam, Barcelona, Lisbon, Luxembourg, Madrid or Singapore. Useful when the person wants someone to do that job for them. Send the person's own words as `need` (any language, for example \"my kitchen tap leaks, I need someone who speaks English\"). Returns the top 2 reviewed professionals, one quoted review sentence each, links to their Locallista pages, and an optional follow-up question. The reliable way: call list_jobs with ",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "market": {
+            "description": "Optional. The Locallista market: its code (for example \"lis\") or its city name; list_markets gives the list. Leave it out to use the city the person saved when they connected Locallista; if they have none, the answer says to ask them for their city. A market sent here always wins over the saved city.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "need": {
+            "description": "What the person needs, in their own words. Do not translate it into a category. Send it also with `job`: it finds the matching review sentences.",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "job": {
+            "description": "Optional: a job id from the choices of a search or from list_jobs (for example \"svc:plumbers/leak-repair\"). Never make one up.",
+            "type": "string",
+            "maxLength": 250
+          },
+          "language": {
+            "description": "Optional: a language the professional must speak (a name like \"Hebrew\" or a code like \"he\"). Filters the list the way the site's language filter does.",
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.locallista_search_businesses.search"
+    },
+    {
+      "name": "list_jobs",
+      "title": "Browse Locallista's jobs",
+      "description": "Find the right job in two steps, thinking between them. Locallista's categories and services change about once a week. Step 1, no arguments: every category of the market with its other names. Think which one or more could do the person's job (a named trade is the category). Step 2, `categories` (the slugs you picked): only the services of those categories, each with the `job` id to send to search_businesses. Think which fit the problem; ask the person ONE short question about the problem only if it is still unclear. `sector` or `category` (one slug) still browse one level at a time. Works with",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "market": {
+            "description": "Optional. The Locallista market: its code (for example \"lis\") or its city name; list_markets gives the list. Leave it out to use the city the person saved when they connected Locallista; if they have none, the answer says to ask them for their city. A market sent here always wins over the saved city.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "sector": {
+            "description": "Optional: a sector slug from a previous list_jobs answer.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "category": {
+            "description": "Optional: ONE category slug from a previous list_jobs answer. Wins over `sector`. Prefer `categories`.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "categories": {
+            "description": "Step 2: the category slugs you picked from step 1 (up to 8). The answer holds only the services of those categories. Wins over `category` and `sector`.",
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.locallista_list_jobs.get"
+    },
+    {
+      "name": "list_markets",
+      "title": "Locallista markets",
+      "description": "Returns the cities Locallista covers: for each, the code to send as `market`, the city and country names, and whether it is live (open to people today) or soon. Read it before a search when the city is unknown. Works without a sign-in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.locallista_list_markets.get"
+    },
+    {
+      "name": "list_service_areas",
+      "title": "Areas of a Locallista city",
+      "description": "Returns the areas of a Locallista city as the site's area filter offers them, each with its name and the id a Locallista page link takes as `serviceAreas=` (for example /en/lis/plumbers/leak-repair?serviceAreas=<id>; several ids joined by commas). With `job` (a job id from a search or from list_jobs): only the areas where the site lists professionals for that job, with how many, most first. Use it to send the person to a Locallista page filtered to their area. Works without a sign-in. Never returns a business or contact details.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "market": {
+            "description": "Optional. The Locallista market: its code (for example \"lis\") or its city name; list_markets gives the list. Leave it out to use the city the person saved when they connected Locallista; if they have none, the answer says to ask them for their city. A market sent here always wins over the saved city.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "job": {
+            "description": "Optional: a job id from the choices of a search or from list_jobs (for example \"svc:plumbers/leak-repair\" or \"cat:plumbers\"). With it, only what that job's professionals cover, with how many. Never make one up.",
+            "type": "string",
+            "maxLength": 250
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.locallista_list_service_areas.get"
+    },
+    {
+      "name": "list_languages",
+      "title": "Languages on Locallista",
+      "description": "Returns the languages the site's language filter takes, each with its name and the code a Locallista page link takes as `languages=`, in capitals (for example /en/lis/plumbers/leak-repair?languages=EN,AR). With `job` (a job id from a search or from list_jobs) and the city: only the languages the site's professionals for that job speak, with how many, most first. Works without a sign-in. Never returns a business or contact details.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "market": {
+            "description": "Optional, needed only with `job`. The Locallista market: its code (for example \"lis\") or its city name; list_markets gives the list. Leave it out to use the city the person saved when they connected Locallista; with a job and no city, the answer says to ask them for their city. A market sent here always wins over the saved city.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "job": {
+            "description": "Optional: a job id from the choices of a search or from list_jobs (for example \"svc:plumbers/leak-repair\" or \"cat:plumbers\"). With it, only what that job's professionals cover, with how many. Never make one up.",
+            "type": "string",
+            "maxLength": 250
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.locallista_list_languages.get"
+    },
+    {
+      "name": "get_my_status",
+      "title": "Locallista sign-in status",
+      "description": "Whether the person is signed in to Locallista, their first name and membership, whether they can see contact details, and how many contacts they have left today, and their saved city. Returns signedIn false with how to connect when nobody is signed in. Works without a sign-in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.locallista_get_my_status.get"
+    }
+  ]
+}

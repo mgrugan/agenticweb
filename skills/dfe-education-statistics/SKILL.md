@@ -6,13 +6,13 @@ Find official Department for Education statistics for England, such as pupil abs
 - **Website:** https://api.education.gov.uk/statistics/docs/
 - **API:** https://api.education.gov.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search official education statistics publications
 
-`government.dfe_education_statis_statistics.search` · `GET /statistics/v1/publications` · passed 3/3 live tests, ~147 ms
+`government.dfe_education_statis_statistics.search` · `GET /statistics/v1/publications` · passed 3/3 live tests, ~151 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Get a data set summary: years covered, geographic levels, measures
 
-`government.dfe_education_statis_statistics.get` · `GET /statistics/v1/data-sets/{dataSetId}` · passed 3/3 live tests, ~114 ms
+`government.dfe_education_statis_statistics.get` · `GET /statistics/v1/data-sets/{dataSetId}` · passed 3/3 live tests, ~153 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### List the filters, measures, places and years available in a data set
 
-`government.dfe_education_statis_statistics2.get` · `GET /statistics/v1/data-sets/{dataSetId}/meta` · passed 3/3 live tests, ~142 ms
+`government.dfe_education_statis_statistics2.get` · `GET /statistics/v1/data-sets/{dataSetId}/meta` · passed 3/3 live tests, ~183 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Example:
 
 ### List the data sets inside a publication
 
-`government.dfe_education_statis_statistics3.get` · `GET /statistics/v1/publications/{publicationId}/data-sets` · passed 3/3 live tests, ~202 ms
+`government.dfe_education_statis_statistics3.get` · `GET /statistics/v1/publications/{publicationId}/data-sets` · passed 3/3 live tests, ~187 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

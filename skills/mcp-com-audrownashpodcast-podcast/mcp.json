@@ -1,0 +1,144 @@
+{
+  "name": "com.audrownashpodcast/podcast",
+  "title": "Audrow Nash Podcast Robotics Knowledge Base",
+  "description": "Search robotics podcast transcripts, verified org dossiers, and trade-off topics with citations.",
+  "url": "https://audrownashpodcast.com/mcp",
+  "tools": [
+    {
+      "name": "list_organizations",
+      "title": "List Organizations",
+      "description": "List all featured robotics Organizations in one unpaginated response, ordered with repeat guests (2+ Episodes) first, then newest appearance date, then alphabetical. Filter by archetype or repeat_guests_only; sets truncated: true if trimmed to 32 KB. Call first to find canonical slugs, then use get_organization_dossier for one Organization's full record or search_claims and search_transcripts to search across Episodes. Errors if the catalog is unavailable.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "archetype": {
+            "type": "string",
+            "enum": [
+              "vertical_deployer",
+              "infra_tooling",
+              "vc_funder",
+              "research_foundation"
+            ],
+            "description": "Optional archetype filter: vertical_deployer (deployers/OEMs), infra_tooling (infra/tooling), vc_funder (investors), or research_foundation (labs/foundations). Omit for all."
+          },
+          "repeat_guests_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, return only Organizations with 2+ Episode appearances (longitudinal arcs). Omit or false for all Organizations."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.podcast_list_organizations.get"
+    },
+    {
+      "name": "search_claims",
+      "title": "Search Verified Claims",
+      "description": "Search transcript-verified, on-the-record claims with verbatim quotes and ?t=<seconds> citation URLs. Provided filters combine with AND; omit query to browse by filters. Ordered by relevance with query or newest-first without, capped at limit (1..20, default 10, no pagination cursor; truncated: true if >32 KB). Use search_transcripts for exact spoken wording, get_topic for curated comparisons, or get_organization_dossier for one Organization; call list_organizations for slugs. Errors on query >200 chars or invalid filters.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Optional full-text query (<= 200 chars; words match with AND). Omit to browse by structured filters."
+          },
+          "organization": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+            "description": "Optional lowercase kebab-case Organization slug filter (from list_organizations)."
+          },
+          "topic": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+            "description": "Optional lowercase kebab-case Topic slug filter (e.g. \"where-humanoids-pay-off-first\", \"business-models\")."
+          },
+          "epistemic": {
+            "type": "string",
+            "enum": [
+              "first_hand_fact",
+              "guest_perspective",
+              "third_party_mention"
+            ],
+            "description": "Optional epistemic tier: first_hand_fact (own Organization fact), guest_perspective (guest opinion/outlook), or third_party_mention (remark about another Organization)."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "metric",
+              "architecture",
+              "business_model",
+              "safety_reg",
+              "deployment",
+              "gtm_lesson"
+            ],
+            "description": "Optional category: metric (benchmarks), architecture (design), business_model (pricing/economics), safety_reg (safety/standards), deployment (rollouts), or gtm_lesson (go-to-market)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Max claims to return (clamped to 1..20, default 10; no pagination cursor)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.podcast_search_claims.search"
+    },
+    {
+      "name": "search_transcripts",
+      "title": "Search Published Transcripts",
+      "description": "Full-text search across published Episode transcripts, returning relevance-ranked excerpts (~420 chars around matches) with speaker names and ?t=<seconds> citation URLs. Optional organization, speaker, and episode_id filters combine with AND. Capped at limit (1..20, default 10, no pagination cursor; truncated: true if >32 KB). Use for verbatim quotes; use search_claims for verified claims, get_episode_excerpt for surrounding dialogue, or list_organizations for slugs. Errors on empty or >200-char query, or invalid filters.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Required full-text query (1..200 chars; words match with AND)."
+          },
+          "organization": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+            "description": "Optional lowercase kebab-case Organization slug filter (from list_organizations)."
+          },
+          "speaker": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional case-insensitive speaker name substring filter (e.g. \"Pras\", \"Audrow\")."
+          },
+          "episode_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{6}$",
+            "description": "Optional 6-character Episode ID filter (e.g. \"mc3faw\")."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Max matching turns to return (clamped to 1..20, default 10; no pagination cursor)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "media.podcast_search_transcripts.search"
+    }
+  ]
+}

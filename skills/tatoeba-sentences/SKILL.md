@@ -6,7 +6,7 @@ Search millions of human-written example sentences with their translations into 
 - **Website:** https://api.tatoeba.org/
 - **API:** https://api.tatoeba.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 

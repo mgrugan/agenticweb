@@ -1,0 +1,662 @@
+{
+  "name": "com.keelterminal/keel",
+  "title": "Keel",
+  "description": "Free crypto market MCP: order book walls, big trades, 150+ indicators, backtests, and chart setups.",
+  "url": "https://keelterminal.com/mcp",
+  "tools": [
+    {
+      "name": "search_markets",
+      "title": "Search markets",
+      "description": "Find Binance markets by coin name or ticker, for example \"solana\" or \"doge\".",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "finance.keel_search_markets.search"
+    },
+    {
+      "name": "list_indicators",
+      "title": "List indicators",
+      "description": "Keel's indicators (over 150) with their settings. Search by name or idea, for example \"trend\", \"volume\" or \"rsi\".",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.keel_list_indicators.get"
+    },
+    {
+      "name": "list_strategies",
+      "title": "List strategies",
+      "description": "Keel's ready-made trading strategies that the backtest tool can test.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.keel_list_strategies.get"
+    },
+    {
+      "name": "screener",
+      "title": "Screener",
+      "description": "Binance's biggest risers, fallers or most traded markets over the last 24 hours.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sort": {
+            "type": "string",
+            "enum": [
+              "gainers",
+              "losers",
+              "volume"
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "enum": [
+              "USDT",
+              "USDC",
+              "BTC",
+              "FDUSD"
+            ]
+          },
+          "minVolume": {
+            "type": "number",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "sort"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "sort": "gainers",
+        "limit": 3
+      },
+      "key": "finance.keel_screener.get"
+    },
+    {
+      "name": "prepare_chart",
+      "title": "Prepare a chart setup",
+      "description": "Change someone's Keel chart: market, candle length, chart type, layout, indicators, horizontal lines, price zones, drawings, price alerts, practice orders (pretend money) and a strategy to load. Returns a link; when they open it, Keel shows what will change and applies it only after they press Apply. Nothing is changed without their click, and nothing is stored on a server.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "symbol": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{2,20}$"
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1s",
+              "5s",
+              "10s",
+              "15s",
+              "30s",
+              "1m",
+              "3m",
+              "5m",
+              "15m",
+              "30m",
+              "1h",
+              "2h",
+              "4h",
+              "6h",
+              "8h",
+              "12h",
+              "1d",
+              "3d",
+              "1w"
+            ]
+          },
+          "chartType": {
+            "type": "string",
+            "enum": [
+              "candles",
+              "hollow",
+              "bars",
+              "heikin-ashi",
+              "highlow",
+              "line",
+              "step",
+              "area",
+              "baseline",
+              "columns",
+              "volcandles",
+              "linemarkers",
+              "hlcarea",
+              "renko",
+              "kagi",
+              "pnf",
+              "range",
+              "linebreak"
+            ]
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "1",
+              "4",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "12",
+              "14",
+              "16",
+              "2h",
+              "2v",
+              "3h",
+              "3v",
+              "1-2",
+              "2-1",
+              "4h",
+              "1-3",
+              "2-1v",
+              "1-2r",
+              "4v",
+              "1-3r",
+              "3-1r",
+              "3-1c",
+              "1-1-2",
+              "2-1-1",
+              "5h",
+              "5v",
+              "1-4r",
+              "1-4c",
+              "2-3",
+              "3-2",
+              "2-3c",
+              "3-2c",
+              "6h",
+              "6v",
+              "6c",
+              "2-4",
+              "4-2",
+              "1-5c",
+              "1-6",
+              "8c",
+              "12c"
+            ]
+          },
+          "clearIndicators": {
+            "type": "boolean"
+          },
+          "indicators": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "sma",
+                    "ema",
+                    "wma",
+                    "hma",
+                    "dema",
+                    "tema",
+                    "bb",
+                    "keltner",
+                    "donchian",
+                    "ichimoku",
+                    "vwap",
+                    "psar",
+                    "supertrend",
+                    "rsi",
+                    "macd",
+                    "stoch",
+                    "stochrsi",
+                    "atr",
+                    "adx",
+                    "cci",
+                    "willr",
+                    "mfi",
+                    "obv",
+                    "roc",
+                    "mom",
+                    "aroon",
+                    "cmf",
+                    "ao",
+                    "vol",
+                    "pivots",
+                    "zigzag",
+                    "alma",
+                    "vwma",
+                    "linreg",
+                    "envelope",
+                    "bbp",
+                    "bbw",
+                    "hv",
+                    "trix",
+                    "uo",
+                    "chaikin",
+                    "fisher",
+                    "smma",
+                    "mcginley",
+                    "kama",
+                    "median",
+                    "ribbon",
+                    "macross",
+                    "alligator",
+                    "fractals",
+                    "pivotshl",
+                    "chandelier",
+                    "ckstop",
+                    "volstop",
+                    "moon",
+                    "adr",
+                    "stdev",
+                    "mass",
+                    "ulcer",
+                    "rvol",
+                    "chop",
+                    "bbtrend",
+                    "cmo",
+                    "dpo",
+                    "kst",
+                    "ppo",
+                    "pvo",
+                    "rvgi",
+                    "smi",
+                    "tsi",
+                    "coppock",
+                    "bop",
+                    "bullbear",
+                    "efi",
+                    "eom",
+                    "vortex",
+                    "aroonosc",
+                    "crsi",
+                    "rci",
+                    "trendstrength",
+                    "klinger",
+                    "pmo",
+                    "ad",
+                    "pvt",
+                    "nvi",
+                    "pvi",
+                    "netvol",
+                    "vol24",
+                    "relvol",
+                    "candlepatterns",
+                    "chartpatterns",
+                    "hilo52",
+                    "avgprice",
+                    "medprice",
+                    "typprice",
+                    "hamming",
+                    "machannel",
+                    "gmma",
+                    "twap",
+                    "autovwap",
+                    "stderrbands",
+                    "mtf",
+                    "powerlaw",
+                    "autofib",
+                    "autofibext",
+                    "autopitch",
+                    "autotrend",
+                    "keylevels",
+                    "accel",
+                    "asi",
+                    "chaikinvol",
+                    "chopzone",
+                    "cvd",
+                    "vdelta",
+                    "updown",
+                    "lrslope",
+                    "stderr",
+                    "majority",
+                    "specialk",
+                    "rciribbon",
+                    "smie",
+                    "woodies",
+                    "volzt",
+                    "volohlc",
+                    "techrating",
+                    "rsidiv",
+                    "oi",
+                    "funding",
+                    "lsratio",
+                    "lspct",
+                    "toplsacc",
+                    "toplspos",
+                    "basis",
+                    "premium",
+                    "markprice",
+                    "indexprice",
+                    "liquidations",
+                    "ratio",
+                    "spread",
+                    "correl",
+                    "hashrate",
+                    "difficulty",
+                    "txcount",
+                    "addresses",
+                    "chainfees",
+                    "mempool",
+                    "blocksize",
+                    "minerrevenue",
+                    "sessions",
+                    "vap",
+                    "knoxville",
+                    "missedpivots",
+                    "reversal",
+                    "adxbox"
+                  ]
+                },
+                "params": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            }
+          },
+          "lines": {
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "price": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1000000000000
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "accent",
+                    "warning",
+                    "positive",
+                    "negative",
+                    "text"
+                  ]
+                }
+              },
+              "required": [
+                "price"
+              ]
+            }
+          },
+          "zones": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1000000000000
+                },
+                "to": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1000000000000
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "accent",
+                    "warning",
+                    "positive",
+                    "negative",
+                    "text"
+                  ]
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          },
+          "drawings": {
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "trend",
+                    "ray",
+                    "extended",
+                    "hray",
+                    "hline",
+                    "vline",
+                    "arrow",
+                    "rect",
+                    "text",
+                    "fib",
+                    "channel",
+                    "long",
+                    "short",
+                    "pricerange",
+                    "daterange"
+                  ]
+                },
+                "points": {
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "time": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "price": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "exclusiveMaximum": 1000000000000
+                      }
+                    },
+                    "required": [
+                      "time",
+                      "price"
+                    ]
+                  }
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "accent",
+                    "warning",
+                    "positive",
+                    "negative",
+                    "text"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "points"
+              ]
+            }
+          },
+          "alerts": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "above",
+                    "below",
+                    "crosses"
+                  ]
+                },
+                "price": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1000000000000
+                }
+              },
+              "required": [
+                "condition",
+                "price"
+              ]
+            }
+          },
+          "orders": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "buy",
+                    "sell"
+                  ]
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "market",
+                    "limit",
+                    "stop"
+                  ]
+                },
+                "quantity": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1000000000
+                },
+                "price": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1000000000000
+                }
+              },
+              "required": [
+                "side",
+                "type",
+                "quantity"
+              ]
+            }
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "Bar up / bar down",
+              "Bollinger Bands",
+              "Bollinger Bands directed",
+              "Channel breakout",
+              "Consecutive up / down",
+              "Greedy",
+              "Inside bar",
+              "Keltner channels",
+              "MACD",
+              "Momentum",
+              "Outside bar",
+              "Parabolic SAR",
+              "Pivot extension",
+              "Pivot reversal",
+              "Price channel",
+              "ADX breakout",
+              "RSI",
+              "Stochastic slow",
+              "Supertrend",
+              "Two moving averages",
+              "Volatility expansion"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.keel_prepare_chart.get"
+    },
+    {
+      "name": "explain",
+      "title": "Explain a term",
+      "description": "A plain-English explanation of a trading word, such as \"order book\", \"wall\", \"candle\" or \"support and resistance\".",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "term"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "term": "coffee"
+      },
+      "key": "finance.keel_explain.get"
+    }
+  ]
+}

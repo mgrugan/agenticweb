@@ -6,8 +6,8 @@
   "tools": [
     {
       "name": "search_zoning_cases",
-      "title": "Search Zoning Cases",
-      "description": "Search live municipal zoning cases, rezoning applications, site plans, moratorium alerts, and distressed rescue leads across Austin, Phoenix, Dallas, Seattle, Denver, Nashville, Columbus, and Boston.",
+      "title": "Search Zoning Filings",
+      "description": "Search recent (last 90 days) public zoning and land-use filings synced from the City of Austin open data portal and from Legistar for Phoenix, Dallas, Seattle, Denver, Nashville, Columbus and Boston. Austin records include the applicant name, firm and phone as published by the city.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -23,11 +23,11 @@
               "columbus",
               "boston"
             ],
-            "description": "Filter cases by metro area."
+            "description": "Metro id."
           },
           "query": {
             "type": "string",
-            "description": "Free-text search across case title, case number, address, owner, or applicant firm."
+            "description": "Free text across title, case number, address, owner and applicant firm."
           },
           "signal": {
             "type": "string",
@@ -37,14 +37,13 @@
               "rezoning",
               "site_plan"
             ],
-            "description": "Filter by GavelMap signal type."
+            "description": "moratorium = text says \"moratorium\"; rescue = status postponed/denied/withdrawn/continued; rezoning = zoning/land-use; site_plan = site plan/subdivision/plat."
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 50,
-            "default": 10,
-            "description": "Maximum number of cases to return (default 10, max 50)."
+            "default": 10
           }
         },
         "additionalProperties": false
@@ -57,8 +56,8 @@
     },
     {
       "name": "list_moratoriums",
-      "title": "List Active Moratoriums",
-      "description": "List active municipal moratoriums and battery energy storage (BESS), data center, or setback regulatory alerts across monitored metros.",
+      "title": "List Moratorium Filings",
+      "description": "Filings whose text literally mentions a moratorium (or whose matter type is an interim ordinance/moratorium). Usually empty.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -74,7 +73,7 @@
               "columbus",
               "boston"
             ],
-            "description": "Optional metro area filter."
+            "description": "Metro id."
           }
         },
         "additionalProperties": false
@@ -84,37 +83,9 @@
       "key": "tools.gavelmap_mcp_list_moratoriums.get"
     },
     {
-      "name": "get_commissioner_scorecard",
-      "title": "Get Commissioner Scorecard",
-      "description": "Retrieve planning & zoning commissioner voting records, approval rates, average delay days, moratorium votes, top recurring objections, and notable quotes.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "metro": {
-            "type": "string",
-            "enum": [
-              "austin",
-              "phoenix",
-              "dallas",
-              "seattle",
-              "denver",
-              "nashville",
-              "columbus",
-              "boston"
-            ],
-            "description": "Optional metro area filter."
-          }
-        },
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "tools.gavelmap_mcp_get_commissioner_scorecard.get"
-    },
-    {
       "name": "get_morning_brief",
-      "title": "Get 7:30 AM Morning Brief",
-      "description": "Retrieve the 7:30 AM AI morning zoning & hearing brief for a monitored metro, with verified case numbers, verbatim hearing quotes, recommended attorney actions, and a forwardable plain-text email brief.",
+      "title": "Get Metro Brief",
+      "description": "The latest AI-written brief of recent filings for a metro (regenerated about twice a day). Verify against the public record links.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -130,7 +101,7 @@
               "columbus",
               "boston"
             ],
-            "description": "Target metro area (e.g., \"austin\", \"phoenix\", \"dallas\", \"seattle\", \"denver\", \"nashville\", \"columbus\", \"boston\")."
+            "description": "Metro id."
           }
         },
         "required": [
@@ -143,6 +114,64 @@
         "metro": "austin"
       },
       "key": "tools.gavelmap_mcp_get_morning_brief.get"
+    },
+    {
+      "name": "list_hearing_recaps",
+      "title": "List Hearing Recaps",
+      "description": "Published, human-reviewed recaps of Austin Planning Commission (pc), Zoning and Platting (zap) and Historic Landmark Commission (hlc) hearings: meeting date, board and case numbers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board": {
+            "type": "string",
+            "enum": [
+              "pc",
+              "zap",
+              "hlc"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.gavelmap_mcp_list_hearing_recaps.get"
+    },
+    {
+      "name": "get_commissioner_scorecard",
+      "title": "Get Commissioner Votes",
+      "description": "Per-commissioner vote counts computed only from published GavelMap hearing recaps (Austin PC, ZAP, HLC). Not a complete voting history; empty until recaps with votes are published.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "metro": {
+            "type": "string",
+            "enum": [
+              "austin",
+              "phoenix",
+              "dallas",
+              "seattle",
+              "denver",
+              "nashville",
+              "columbus",
+              "boston"
+            ],
+            "description": "Metro id."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.gavelmap_mcp_get_commissioner_scorecard.get"
     }
   ]
 }

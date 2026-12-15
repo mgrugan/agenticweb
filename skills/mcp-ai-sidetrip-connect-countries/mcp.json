@@ -5,6 +5,41 @@
   "url": "https://demo-countries.sidetrip.ai/mcp",
   "tools": [
     {
+      "name": "find_country",
+      "title": "find_country",
+      "description": "Look up a country by common name, ISO 3166 alpha-2 or alpha-3 code, or capital city. Returns the name, codes, capital, region, population, area, languages, currencies, and flag. Use this for a single country profile. Population here is the countries.dev figure; use get_indicator with population for the World Bank series.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Country name, ISO code, or capital. Examples: France, FR, FRA, Paris."
+          },
+          "match": {
+            "description": "How to search. auto tries an ISO code first when the query is 2 or 3 letters, otherwise a name.",
+            "type": "string",
+            "enum": [
+              "auto",
+              "name",
+              "code",
+              "capital"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "finance.countries_find_country.search"
+    },
+    {
       "name": "list_common_indicators",
       "title": "list_common_indicators",
       "description": "List the indicator aliases get_indicator accepts, with the World Bank id, name, and unit. Optionally filter by text in the alias, id, or name. This list is local and does not call the network.",
@@ -22,6 +57,37 @@
       "verified": true,
       "testedWith": {},
       "key": "finance.countries_list_common_indicators.get"
+    },
+    {
+      "name": "list_countries",
+      "title": "list_countries",
+      "description": "List countries. The region and currency filters are optional: omit both to return every country. Regions: Africa, Americas, Asia, Europe, Oceania, Antarctic. Pass a region, an ISO 4217 currency, or both to keep only that currency inside the region. Returns a compact roster, not a full profile.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "region": {
+            "description": "Optional UN statistical region. Omit both filters to list every country.",
+            "type": "string",
+            "enum": [
+              "Africa",
+              "Americas",
+              "Asia",
+              "Europe",
+              "Oceania",
+              "Antarctic"
+            ]
+          },
+          "currency": {
+            "description": "Optional ISO 4217 currency code, such as EUR or JPY.",
+            "type": "string",
+            "pattern": "^[A-Za-z]{3}$"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.countries_list_countries.get"
     },
     {
       "name": "fx_rates",

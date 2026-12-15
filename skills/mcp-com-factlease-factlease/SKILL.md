@@ -1,0 +1,11 @@
+# Fact Lease — Houston & Texas Commercial Asking-Rent MCP Server
+
+Dated, source-cited Houston & Texas commercial asking rents by ZIP code and property use class.
+
+Hosted MCP server `https://factlease.com/mcp`, listed in the official MCP registry as `com.factlease/factlease`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search Fact Lease suites** (`developer.factlease_search_suites.search`): Search published Fact Lease suites in Greater Houston or San Antonio, Texas. Pass city as houston (Houston and Houston-area cities such as Katy or Sugar Land) or san-antonio (default san-antonio); a suite's city is the city its public page stated, never a word in the address. submarket is optional: omit it for a city-wide search. When passed, submarket is a stated postal code such as 78216, or a phrase that appears in a stated address, property name, or city. Fact Lease does not assign commercial submarket names and does not map a neighborhood onto postal codes. Every suite returns submarket n
+- **Fact Lease ledger stats** (`developer.factlease_ledger_stats.get`): Counts from the published Fact Lease ledger for one area, Greater Houston or San Antonio, Texas (city, default san-antonio): suites, stated and unknown base rents, area, expense, evidence status, use type, and stated postal codes. market and marketName name the selected city (default market san-antonio, marketName San Antonio). cities lists both San Antonio and Greater Houston with citywide median, n, asOf, confidence, suiteCount, and statsUrl. publishedMedians is the /stats.json document from the same function, on every response including a city filter: both cities, each segment row (citywide
+- **Fact Lease citation URLs** (`developer.factlease_citation_urls.get`): Canonical https://factlease.com URLs to cite for Fact Lease, plus the public https page a fact was read from when one was stored. Optional submarket uses the same stated postal code or address phrase as search_suites, and optional city (houston or san-antonio, default san-antonio) the same stated-city rule. Does not invent rents. submarket on each suite is null.

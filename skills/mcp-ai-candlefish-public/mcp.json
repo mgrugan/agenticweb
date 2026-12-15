@@ -70,23 +70,31 @@
       "key": "tools.public_sounding_begin.get"
     },
     {
-      "name": "soundings_head",
-      "title": "Log checkpoint",
-      "description": "Return the signed checkpoint (cf-log+jwt) of the public log of soundings, and a consistency proof from since_size if given.",
+      "name": "presentation_challenge",
+      "title": "Issue a fresh presentation nonce",
+      "description": "Issue a stateless, short-lived (120 s) HMAC-authenticated cf-nonce+jwt carrying 16 fresh random bytes for descent_begin or sounding_introduce; stateless by design to preserve /privacy.md (reusable within its 120 s window, zero per-nonce server state).",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "since_size": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Optional prior Sounding log size (integer >= 0) to also return an RFC 6962 consistency proof up to the current head."
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "descent_begin",
+              "sounding_introduce"
+            ],
+            "description": "The tool call this fresh nonce binds to."
           }
         },
+        "required": [
+          "purpose"
+        ],
         "additionalProperties": false
       },
       "verified": true,
-      "testedWith": {},
-      "key": "tools.public_soundings_head.get"
+      "testedWith": {
+        "purpose": "descent_begin"
+      },
+      "key": "tools.public_presentation_challenge.get"
     }
   ]
 }

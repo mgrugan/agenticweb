@@ -1,0 +1,179 @@
+{
+  "name": "com.ckellysearchgroup/agent-services",
+  "title": "CKG Agent Services",
+  "description": "Pay-per-call utilities for AI agents (x402/USDC): screening, US/UK/CA lookups, LEI/VAT/IBAN, FX.",
+  "url": "https://ckg-agent-services.fly.dev/mcp",
+  "tools": [
+    {
+      "name": "discover",
+      "title": "discover",
+      "description": "Find who sells a capability across the public x402 catalogs in one call: give a query (optionally max_price_usd and limit); get deduplicated listings from the Coinbase CDP Bazaar, x402-list, and AgentMarketIndex, each price exactly as listed (null when the catalog lists no price) and the source catalog named per result. Unreachable catalogs are reported under catalogs_unavailable with the reason instead of failing the call. Results are cached 15 minutes per query and say so. Price: $0.05 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The capability to find sellers for"
+          },
+          "max_price_usd": {
+            "type": "number",
+            "description": "Optional price cap in USD; unpriced listings are excluded when set"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Optional maximum results, 1-25 (default 10)"
+          },
+          "x_payment": {
+            "type": "string",
+            "description": "Optional x402 payment payload (the X-PAYMENT header value) for this call. Omit it and the tool returns the payment requirements instead of a result. In the service's local test mode the literal value \"test\" is accepted."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.agent_services_discover.get"
+    },
+    {
+      "name": "extract",
+      "title": "extract",
+      "description": "Document extraction: give a public URL, raw HTML, or raw text; get back clean structured text/markdown plus metadata (title, word count). Price: $0.02 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Public http(s) URL to fetch and extract"
+          },
+          "html": {
+            "type": "string",
+            "description": "Raw HTML to extract from"
+          },
+          "text": {
+            "type": "string",
+            "description": "Raw text to normalize and measure"
+          },
+          "x_payment": {
+            "type": "string",
+            "description": "Optional x402 payment payload (the X-PAYMENT header value) for this call. Omit it and the tool returns the payment requirements instead of a result. In the service's local test mode the literal value \"test\" is accepted."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.agent_services_extract.get"
+    },
+    {
+      "name": "fx_rates",
+      "title": "fx_rates",
+      "description": "Foreign exchange reference rates from the European Central Bank's daily file: EUR-based reference rates for about 30 currencies, published once per TARGET business day. Optionally give another base currency (rates are then cross-rated arithmetically from the EUR reference rates and labelled derived) and a symbols list to filter the currencies returned. These are the ECB's reference rates, reproduced from its published daily file — not tradable quotes, dealing rates, or an offer to transact. Price: $0.02 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "type": "string",
+            "description": "Base currency code (default EUR); a non-EUR base is cross-rated arithmetically from the EUR reference rates"
+          },
+          "symbols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional currency codes to return; omit for the full set"
+          },
+          "x_payment": {
+            "type": "string",
+            "description": "Optional x402 payment payload (the X-PAYMENT header value) for this call. Omit it and the tool returns the payment requirements instead of a result. In the service's local test mode the literal value \"test\" is accepted."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.agent_services_fx_rates.get"
+    },
+    {
+      "name": "identity_verify",
+      "title": "identity_verify",
+      "description": "Verify an ERC-8004 agent identity on Base: give an agent_id (token id) or a wallet_address; get the registration's owner, its token URI, and whether the registration file the URI points at actually resolves over HTTP. Reads the ERC-8004 Identity Registry through a public Base RPC endpoint — no keys are held and nothing is signed. An unregistered id or address is reported as not found, and an RPC failure returns an honest 502, never a fabricated result. Price: $0.05 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "integer",
+            "description": "ERC-8004 token id"
+          },
+          "wallet_address": {
+            "type": "string",
+            "description": "Alternatively, a wallet address (0x + 40 hex) to look up"
+          },
+          "x_payment": {
+            "type": "string",
+            "description": "Optional x402 payment payload (the X-PAYMENT header value) for this call. Omit it and the tool returns the payment requirements instead of a result. In the service's local test mode the literal value \"test\" is accepted."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.agent_services_identity_verify.get"
+    },
+    {
+      "name": "lei_lookup",
+      "title": "lei_lookup",
+      "description": "LEI lookup: give a 20-character Legal Entity Identifier for the full GLEIF record (legal name, legal and headquarters addresses, entity status, registration status, next renewal date, and direct parent/children where GLEIF publishes them), or give a company name for a fulltext search returning summary matches (call again with a match's LEI for the full record). Data comes from the GLEIF public API at call time; source and retrieval time are on every response. Price: $0.05 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lei": {
+            "type": "string",
+            "description": "20-character Legal Entity Identifier for a direct record lookup"
+          },
+          "name": {
+            "type": "string",
+            "description": "Company name to search the LEI register for (fulltext); ignored when lei is provided"
+          },
+          "x_payment": {
+            "type": "string",
+            "description": "Optional x402 payment payload (the X-PAYMENT header value) for this call. Omit it and the tool returns the payment requirements instead of a result. In the service's local test mode the literal value \"test\" is accepted."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.agent_services_lei_lookup.search"
+    },
+    {
+      "name": "macro_brief",
+      "title": "macro_brief",
+      "description": "A labeled macro snapshot from free official sources: FRED series (fed funds rate, 2Y/10Y yields, CPI, unemployment, payrolls — needs the operator's FRED_API_KEY; unconfigured series are listed missing with the reason, never faked), BLS latest CPI, unemployment and payroll prints (keyless, cached daily), and total public debt from Treasury FiscalData (keyless). Every figure carries series, period and source. Optionally pass { series: [...] } to choose FRED series. Price: $0.10 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional FRED series ids"
+          },
+          "x_payment": {
+            "type": "string",
+            "description": "Optional x402 payment payload (the X-PAYMENT header value) for this call. Omit it and the tool returns the payment requirements instead of a result. In the service's local test mode the literal value \"test\" is accepted."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.agent_services_macro_brief.get"
+    }
+  ]
+}

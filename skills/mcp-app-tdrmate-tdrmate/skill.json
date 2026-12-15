@@ -1,0 +1,232 @@
+{
+  "slug": "mcp-app-tdrmate-tdrmate",
+  "name": "app.tdrmate/tdrmate",
+  "description": "Tokyo Disney Resort data for AI: wait times, show schedules, menus, products, hotel prices.",
+  "category": "travel",
+  "homepage": null,
+  "apiBase": "https://tdrmate.app/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=app.tdrmate%2Ftdrmate"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "travel.tdrmate_list_facilities.get",
+      "name": "施設一覧",
+      "description": "公式の施設マスタに載っている施設の軽量な一覧。現在のステータスと待ち時間は含まない（それらは get_conditions）。マスタに無い施設は現れない。レストランでは service_type と mobile_order が付き、レストラン詳細が未登録の店では mobile_order は null。mobile_order を指定するとレストランだけが対象になる。",
+      "method": "MCP",
+      "path": "/list_facilities",
+      "operationId": "list_facilities",
+      "inputs": [
+        "park",
+        "category",
+        "mobile_order",
+        "limit",
+        "offset"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.tdrmate_get_conditions.get",
+      "name": "現在のコンディション取得",
+      "description": "施設の現在の運営ステータスとスタンバイ待ち時間（分）。状態が記録されていない施設は status \"unknown\"、待ち時間なしで返る。status と待ち時間は最後に変化した時点の値で、有効期限はない。マスタに無い facility_id はエラーにならず結果から欠ける。今日が施設に日付ノートの紐づく日の場合、その施設には notes（その日専用のノート）が付く。公式ページのリード文に一時的な告知が掲載中の施設には notice が付く（ページの告知そのもので、ノートとは別物。ページから消えれば消える）。",
+      "method": "MCP",
+      "path": "/get_conditions",
+      "operationId": "get_conditions",
+      "inputs": [
+        "park",
+        "category",
+        "facility_ids",
+        "sort_by",
+        "limit",
+        "offset"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.tdrmate_get_forecast.get",
+      "name": "混雑の見通し取得",
+      "description": "日ごとの混み具合の見通しを当日から最大120日先まで返す。各日に index（全体の混み具合。大きいほど混む）と level（1〜5）が付く。今日については施設ごとの見通しも today に入る: hourly は時間ごとの値で、過ぎた時間は実績（is_actual）、残りは開園前の時点で作った見通しを当日の実績で調整したもの。points は5分刻みで 50%・80%・90% の範囲付き。見通しのない日は days に現れない。施設によっては line_cut（その日の受付が終わる時刻。見込みは estimated、終了済みは actual）が付く。",
+      "method": "MCP",
+      "path": "/get_forecast",
+      "operationId": "get_forecast",
+      "inputs": [
+        "park",
+        "from_date",
+        "to_date"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.tdrmate_get_ticket_price_ladders.get",
+      "name": "チケット価格ラダー取得",
+      "description": "大人1デーパスポートの価格ラダー（価格帯と改定履歴）。日付なしでは全レジーム、日付ありではその日（入園日基準）に有効なレジームのみを返す。最初のレジーム（2020-04-01）より前は空。対象は大人1デーパスポートのみ。",
+      "method": "MCP",
+      "path": "/get_ticket_price_ladders",
+      "operationId": "get_ticket_price_ladders",
+      "inputs": [
+        "date"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "travel.tdrmate_get_reservation_windows.get",
+      "name": "予約の受付窓取得",
+      "description": "予約の受付窓を公式ルールから計算して返す。引数は予約日（reservation_date）と利用日（use_date）のどちらか一方だけを指定し、両方指定するとエラーになる。予約日では、その日に予約する場合に取れる利用日の範囲（use_date）と、その後に次に開く窓（next）をサービスごとに返す。予約日はその1日を通して評価し、省略すると今日になる。利用日では、その日を利用日の範囲に含むサービスだけを、範囲は絞らずに返す。対象はプライオリティ・シーティング（パーク内／ディズニーホテル内）、ショーレストラン、ディズニーホテルの客室のみ予約、パークチケット、ボン・ヴォヤージュの来店予約。開始日は「◯ヶ月前の同日」が原則で、同日がない月は翌月1日からとして全サービスで統一している（客室のみ予約とパークチケットは公式にその規則が明記されている）。ボン・ヴォヤージュは来店予約が必要な日が告知で決まるため、判明している要予約の期間はあわせて示す。返すのは受付期間の計算のみで、空きの有無ではない。バケーションパッケージはプランごとに販売期間が告知されるため対象外。",
+      "method": "MCP",
+      "path": "/get_reservation_windows",
+      "operationId": "get_reservation_windows",
+      "inputs": [
+        "reservation_date",
+        "use_date"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_skill",
+      "path": "/get_skill",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_facility",
+      "path": "/get_facility",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_park_day",
+      "path": "/get_park_day",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_park_calendar",
+      "path": "/get_park_calendar",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_forecast_chart",
+      "path": "/get_forecast_chart",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_schedules",
+      "path": "/get_schedules",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_suspensions",
+      "path": "/get_suspensions",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_restaurant",
+      "path": "/get_restaurant",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_menus",
+      "path": "/search_menus",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_menu",
+      "path": "/get_menu",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_products",
+      "path": "/search_products",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_product",
+      "path": "/get_product",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_hotels",
+      "path": "/list_hotels",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_hotel_rooms",
+      "path": "/list_hotel_rooms",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_hotel_room",
+      "path": "/get_hotel_room",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_hotel_room_prices",
+      "path": "/get_hotel_room_prices",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_hotel_search_url",
+      "path": "/get_hotel_search_url",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_news",
+      "path": "/list_news",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_knowledge",
+      "path": "/get_knowledge",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_knowledge",
+      "path": "/search_knowledge",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_by_date",
+      "path": "/search_by_date",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_pass_programs",
+      "path": "/get_pass_programs",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_distances",
+      "path": "/get_distances",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "74517e6c2b595514af71d5b51671e93a",
+    "screenedAt": "2026-12-15T07:30:44.399Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-15T07:30:44.399Z",
+  "agentVersion": "0.1.0"
+}

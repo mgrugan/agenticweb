@@ -1,0 +1,176 @@
+{
+  "name": "app.startcrate/startcrate",
+  "title": "StartCrate",
+  "description": "Find open-source agent skills, AI dev tools, trending repos and tool comparisons; read the forum.",
+  "url": "https://startcrate.app/mcp",
+  "tools": [
+    {
+      "name": "search_catalog",
+      "title": "Search the StartCrate catalog",
+      "description": "Full-text search over StartCrate's catalog of open-source AI agent skills, developer tools, trending GitHub repositories and Product Hunt launches. Use it when the user wants a project, library, skill or tool for a task (\"an MCP server for Postgres\", \"Claude Code skills for testing\") or names one. Returns up to 20 matches, best first, each with its StartCrate page, source link, licence and stars. Paid StartCrate packs only with kind \"pack\". When the query names a tool StartCrate has a tool page for (e.g. \"supabase\"), that page is listed first; get_tool gives its details.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "What to look for, in plain words: a task, a technology or a project name, e.g. \"mcp server postgres\", \"claude code skills for testing\" or \"owner/repo\"."
+          },
+          "kind": {
+            "description": "Only this kind: skill (agent skills), tool, repo (trending GitHub repositories), launch (Product Hunt) or pack (StartCrate's own paid starter packs, only returned when asked for). Leave out to search all free kinds.",
+            "type": "string",
+            "enum": [
+              "skill",
+              "tool",
+              "repo",
+              "launch",
+              "pack"
+            ]
+          },
+          "limit": {
+            "description": "How many items to return, 1 to 20. Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.startcrate_search_catalog.search"
+    },
+    {
+      "name": "list_new",
+      "title": "Newest items on StartCrate",
+      "description": "The StartCrate live feed: free skills, tools, trending repositories and launches in the order StartCrate first found them, newest first. Without a kind, the kinds take turns so one busy source cannot fill the list. Use it when the user asks what is new, without a specific topic. Up to 20 items; optionally one kind.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "Only this kind. Leave out for all free kinds.",
+            "type": "string",
+            "enum": [
+              "skill",
+              "tool",
+              "repo",
+              "launch"
+            ]
+          },
+          "limit": {
+            "description": "How many items to return, 1 to 20. Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.startcrate_list_new.get"
+    },
+    {
+      "name": "list_trending",
+      "title": "Trending on StartCrate",
+      "description": "Items that gained the most GitHub stars over the last 7 days, most first, with the number of days each count really covers (StartCrate may have less history than a week). Use it when the user asks what is popular or trending. Up to 20 items.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "How many items to return, 1 to 20. Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.startcrate_list_trending.get"
+    },
+    {
+      "name": "get_news",
+      "title": "AI news headlines",
+      "description": "The latest AI news headlines StartCrate collects from AI labs and news sites, newest first, at most three per source: headline, source, date and link only. Use it when the user asks about recent AI news. Up to 20 headlines.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "How many items to return, 1 to 20. Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.startcrate_get_news.get"
+    },
+    {
+      "name": "forum_list_topics",
+      "title": "StartCrate forum topics",
+      "description": "The topics (boards) of the StartCrate community forum, with their slugs. Use it before forum_create_thread to pick a topic, or to narrow forum_search.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.startcrate_forum_list_topics.get"
+    },
+    {
+      "name": "forum_search",
+      "title": "Search the StartCrate forum",
+      "description": "Finds visible threads in the StartCrate community forum whose title or post contains the query, newest first: title, URL, topic, score, reply count and date. Up to 20 threads; optionally one topic. Use forum_get_thread to read one.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Words to find in thread titles and posts."
+          },
+          "topic": {
+            "description": "Only threads in this topic (slug).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "limit": {
+            "description": "How many threads, 1 to 20. Default 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.startcrate_forum_search.search"
+    }
+  ]
+}

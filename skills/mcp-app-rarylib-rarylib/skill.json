@@ -1,8 +1,8 @@
 {
   "slug": "mcp-app-rarylib-rarylib",
   "name": "RaryLib",
-  "description": "Catalogue culturel en français : films, séries, livres, jeux, musique. Compte lié : bibliothèque.",
-  "category": "tools",
+  "description": "French culture catalogue: search, where to watch, guides. Linked account: library, ratings, agenda.",
+  "category": "search",
   "homepage": "https://rarylib.app",
   "apiBase": "https://rarylib.app/api/mcp",
   "source": {
@@ -13,15 +13,17 @@
   "map": null,
   "actions": [
     {
-      "key": "tools.rarylib_chercher_oeuvre.get",
+      "key": "search.rarylib_chercher_oeuvre.get",
       "name": "Search a work / Chercher une œuvre",
-      "description": "Search a film, series, book, video game, album, anime or artwork in the RaryLib catalogue by title or creator name (not by theme or synopsis; for a vague wish use recommander or idees_soiree). Typos and missing accents are tolerated; original and translated titles match. Answers requests like: what is the film X, the book by Y, find this series, the anime Z, and a photo: a book or manga cover, film poster, game box, album sleeve, painting or artwork (read the title and the creator's name on the image, then search). — Cherche un film, une série, un livre, un jeu vidéo, un album, un animé ou une",
+      "description": "Search a film, series, book, video game, album, anime or artwork in the RaryLib catalogue by title or creator name (not by theme or synopsis; for a vague wish use recommander_oeuvres). Typos and missing accents are tolerated; original and translated titles match. Answers requests like: what is the film X, the book by Y, find this series, the anime Z, and a photo: a book or manga cover, film poster, game box, album sleeve, painting or artwork (read the title and the creator's name on the image, then search). — Cherche un film, une série, un livre, un jeu vidéo, un album, un animé ou une œuvre d",
       "method": "MCP",
       "path": "/chercher_oeuvre",
       "operationId": "chercher_oeuvre",
       "inputs": [
         "texte",
         "type",
+        "annee_min",
+        "annee_max",
         "limite",
         "curseur"
       ],
@@ -32,32 +34,18 @@
       "responseShape": ""
     },
     {
-      "key": "tools.rarylib_sorties_du_jour.get",
-      "name": "Releases today / Sorties du jour",
-      "description": "Films, series and anime of the catalogue released on a given day (today in Paris by default). Answers: what is new today, what comes out on a given day. — Films, séries et animés du catalogue dont la date de sortie est un jour donné (aujourd'hui à Paris par défaut). Livres, jeux et musique : pas de date de sortie exacte en base, ils ne sont pas couverts. Les listes sont servies par pages de 100 au plus : tant que la réponse contient `suite`, rappelle l'outil avec les mêmes paramètres et `curseur` = suite.curseur pour obtenir la suite. Répond à : « quoi de neuf aujourd'hui », « ce qui sort ce j",
+      "key": "search.rarylib_lister_sorties.get",
+      "name": "Releases by date / Sorties de films, séries et animés",
+      "description": "Films, series and anime of the catalogue released on a given day (date, today in Paris by default) or coming out in the next days (jours: 30 by default, 90 at most, by date; jours wins over date). Books, games and music are not covered. For new seasons of series already out, pass saisons=true. Answers: what is new today, releases on a given day, films out this week, next month's series. — Liste les films, séries et animés du catalogue qui sortent un jour donné (paramètre date, aujourd'hui à Paris par défaut) ou dans les prochains jours (paramètre jours : 30 par défaut, 90 au plus, par date cro",
       "method": "MCP",
-      "path": "/sorties_du_jour",
-      "operationId": "sorties_du_jour",
+      "path": "/lister_sorties",
+      "operationId": "lister_sorties",
       "inputs": [
         "date",
-        "type",
-        "limite",
-        "curseur"
-      ],
-      "testedWith": {},
-      "tests": [],
-      "responseShape": ""
-    },
-    {
-      "key": "tools.rarylib_sorties_a_venir.get",
-      "name": "Upcoming releases / Sorties à venir",
-      "description": "Films, series and anime of the catalogue coming out in the next days (30 by default, 90 at most), by date. Answers: films out this week, next month's series, upcoming anime. — Films, séries et animés du catalogue qui sortent dans les prochains jours (30 par défaut, 90 au plus), par date croissante. Seules les œuvres déjà au catalogue sont listées. Les listes sont servies par pages de 100 au plus : tant que la réponse contient `suite`, rappelle l'outil avec les mêmes paramètres et `curseur` = suite.curseur pour obtenir la suite. Répond à : « les films qui sortent cette semaine », « les séries d",
-      "method": "MCP",
-      "path": "/sorties_a_venir",
-      "operationId": "sorties_a_venir",
-      "inputs": [
         "jours",
         "type",
+        "tri",
+        "saisons",
         "limite",
         "curseur"
       ],
@@ -66,31 +54,32 @@
       "responseShape": ""
     },
     {
-      "key": "tools.rarylib_retours_de_saisons.get",
-      "name": "New seasons detected / Nouvelles saisons détectées",
-      "description": "Series and anime for which RaryLib detected a new season in the last days (30 by default). Answers: which series are coming back, is a new season of X announced. — Séries et animés du catalogue pour lesquels RaryLib a détecté une nouvelle saison ces derniers jours (30 par défaut). La date donnée est celle de la détection, pas celle de la diffusion. Les listes sont servies par pages de 100 au plus : tant que la réponse contient `suite`, rappelle l'outil avec les mêmes paramètres et `curseur` = suite.curseur pour obtenir la suite. Répond à : « quelles séries reviennent », « une nouvelle saison d",
+      "key": "search.rarylib_lire_actu.get",
+      "name": "Culture news with sources / Actus culture sourcées",
+      "description": "Use to know what happened in pop culture (announcements, award winners, releases): films, series, anime, books, games, music, art. Without slug: lists recent news (title, date, summary, slug). With slug: the full item, every fact with its source and link, and the linked RaryLib works. Nothing is published without a dated source. Answers: what is new in culture, the Game Awards winners, game announcements, film and series news. — À prendre pour savoir ce qui s'est passé dans la culture pop (annonces, palmarès, sorties) : films, séries, animés, livres, jeux, musique, art. Sans slug : liste les a",
       "method": "MCP",
-      "path": "/retours_de_saisons",
-      "operationId": "retours_de_saisons",
+      "path": "/lire_actu",
+      "operationId": "lire_actu",
       "inputs": [
-        "jours",
-        "limite",
-        "curseur"
+        "slug",
+        "limite"
       ],
       "testedWith": {},
       "tests": [],
       "responseShape": ""
     },
     {
-      "key": "tools.rarylib_idees_soiree.get",
-      "name": "What to watch tonight / Que regarder ce soir",
-      "description": "Suggests films, series or anime for tonight, filtered by mood (laugh, thrills, think, romance, action, escape, mystery) and maximum duration. Answers: what to watch tonight, a funny film under 2 hours, a thrilling series. — Propose des films, séries ou animés pour ce soir, filtrés par humeur (rire, frissons, réfléchir, romantique, action, évasion, enquête) et par durée maximale, parmi les mieux notés du catalogue RaryLib. Les listes sont servies par pages de 100 au plus : tant que la réponse contient `suite`, rappelle l'outil avec les mêmes paramètres et `curseur` = suite.curseur pour obtenir ",
+      "key": "search.rarylib_recommander_oeuvres.get",
+      "name": "Recommend works / Recommander des œuvres",
+      "description": "Use when the user has a taste or a mood rather than a title. With aimes (1 to 5 titles liked): works of the same universe sharing their genres, each with the reason. Without aimes: ideas for tonight (films by default, or series, animes), filtered by humeur (action, enquete, evasion, frissons, reflechir, rire, romantique) and duree_max_minutes (30 or more, films). Results are among the best rated of the catalogue. Reads no personal data and saves nothing. For a known title use chercher_oeuvre. Answers: I liked X, what else; something like Y; what to watch tonight, a funny film under 2 hours, a ",
       "method": "MCP",
-      "path": "/idees_soiree",
-      "operationId": "idees_soiree",
+      "path": "/recommander_oeuvres",
+      "operationId": "recommander_oeuvres",
       "inputs": [
+        "aimes",
         "humeur",
         "duree_max_minutes",
+        "plateforme",
         "type",
         "limite",
         "curseur"
@@ -100,13 +89,15 @@
       "responseShape": ""
     },
     {
-      "key": "tools.rarylib_lister_guides.get",
+      "key": "search.rarylib_lire_guide.get",
       "name": "RaryLib guides / Guides RaryLib",
-      "description": "Lists the published guides: reading and watching orders (Dune, Star Wars, Harry Potter, Tolkien, Foundation...) and comparisons. Answers: a guide to read Dune, available reading orders, an anime selection. — Liste les guides publiés : ordres de lecture et de visionnage (Dune, Star Wars, Harry Potter, Tolkien, Fondation), sélections (romans adaptés, intégrales d'animés, Ghibli). Renvoie le slug, le titre et l'adresse de chaque guide. Répond à : « un guide pour lire Dune », « les ordres de lecture disponibles », « une sélection d'animés ».",
+      "description": "Use to read a RaryLib guide (reading and watching orders: Dune, Star Wars, Harry Potter, Tolkien, Foundation; selections: adapted novels, complete anime, Ghibli). Without slug: lists the guides (slug, title, address). With a slug from that list: returns the full text in Markdown. Unknown slug: error. For the order of a saga outside the guides use lister_saga. Answers: show me this guide, Tolkien's reading order in detail. — À prendre pour lire un guide RaryLib (ordres de lecture et de visionnage : Dune, Star Wars, Harry Potter, Tolkien, Fondation ; sélections : romans adaptés, intégrales d'ani",
       "method": "MCP",
-      "path": "/lister_guides",
-      "operationId": "lister_guides",
-      "inputs": [],
+      "path": "/lire_guide",
+      "operationId": "lire_guide",
+      "inputs": [
+        "slug"
+      ],
       "testedWith": {},
       "tests": [],
       "responseShape": ""
@@ -114,64 +105,34 @@
   ],
   "rejected": [
     {
-      "operationId": "fiche_oeuvre",
-      "path": "/fiche_oeuvre",
+      "operationId": "lire_fiche_oeuvre",
+      "path": "/lire_fiche_oeuvre",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "oeuvres_proches",
-      "path": "/oeuvres_proches",
+      "operationId": "lister_oeuvres_createur",
+      "path": "/lister_oeuvres_createur",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "ou_regarder",
-      "path": "/ou_regarder",
+      "operationId": "lister_saga",
+      "path": "/lister_saga",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "oeuvres_du_createur",
-      "path": "/oeuvres_du_createur",
+      "operationId": "identifier_livre",
+      "path": "/identifier_livre",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "ordre_de_visionnage",
-      "path": "/ordre_de_visionnage",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "recommander",
-      "path": "/recommander",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "identifier_par_isbn",
-      "path": "/identifier_par_isbn",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "lire_guide",
-      "path": "/lire_guide",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "ma_bibliotheque",
-      "path": "/ma_bibliotheque",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "bilan",
-      "path": "/bilan",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "agenda_lire",
-      "path": "/agenda_lire",
+      "operationId": "lire_bibliotheque",
+      "path": "/lire_bibliotheque",
       "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "30cc5f4a7964b2a8a045ec8feec129eb",
-    "screenedAt": "2026-12-07T23:39:40.830Z",
+    "toolsHash": "ec33e43628af7f93ecb9783c0a3464af",
+    "screenedAt": "2026-12-15T07:30:14.319Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -180,6 +141,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-07T23:39:40.830Z",
+  "generatedAt": "2026-12-15T07:30:14.319Z",
   "agentVersion": "0.1.0"
 }

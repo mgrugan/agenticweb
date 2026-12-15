@@ -7,38 +7,58 @@
     {
       "name": "search_products",
       "title": "Search the Gameshop Enter catalog",
-      "description": "Search the live catalog of Gameshop Enter — original retro Nintendo games, consoles, PlayStation 4/5 games and Pokémon TCG, all personally tested, shipping to all 27 EU countries plus Monaco, to 41 countries outside the EU with their own store (US, CH, AU, NZ, HK, SG, LI, IL, AE, SA, QA, KW, CA, PR, CL, GB, MX, NO, PH, MY, CO, PE, IS, OM, BH, EC, CR, KR, ZA, MA, BR, TW, TH, JP, IN, DO, GT, SV, PA, HN, AR) and to 152 more countries worldwide. Understands abbreviations (\"gba\"), Dutch and English game names, typos, and Pokémon version names in German, French, Italian and Spanish (\"pokemon feuerro",
+      "description": "Search the live catalog of Gameshop Enter — original retro Nintendo games, consoles, PlayStation 4/5 games and Pokémon TCG, all personally tested, shipping to all 27 EU countries plus Monaco, to 50 countries outside the EU with their own store (US, CH, AU, NZ, HK, SG, LI, IL, AE, SA, QA, KW, CA, PR, CL, GB, MX, NO, PH, PK, NP, LK, EG, JO, IQ, NG, KE, BD, MY, CO, PE, IS, OM, BH, EC, CR, KR, ZA, MA, BR, TW, TH, JP, IN, DO, GT, SV, PA, HN, AR) and to 143 more countries worldwide. Understands abbreviations (\"gba\"), Dutch and English game names, typos, and Pokémon version names in German, French, I",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "description": "Game title, character, franchise, console or SKU — pass the buyer's own wording, in any language (pokemon gold and silver, cheap gba games, nintendo ds lite). Results are ordered best match first."
+            "description": "Game title, character, franchise, console or SKU — pass the buyer's own wording, in any language (pokemon gold and silver, cheap gba games, nintendo ds lite). Results are ordered best match first. Optional: without it the tool lists what is for sale within the filters."
           },
           "country": {
             "type": "string",
-            "description": "Optional ISO-2 country of the buyer, e.g. \"SG\", \"US\", \"AU\", \"DE\". A country with its own store (US, CA, AU, NZ, SG, HK, CH, IL, AE, SA …) gets url on that store and, where that store charges in its own currency, local with the price in it (SGD for SG); another country gets url in its own language (German for DE). Where a country has a product page in its own language on top of its store (e.g. TR Turkish, VN Vietnamese, NO Norwegian, HK Chinese), url is that page at the same price, with englishUrl for the same offer in English. Omit for the Dutch product page in EUR."
+            "description": "Optional ISO-2 country of the buyer, e.g. \"SG\", \"US\", \"AU\", \"DE\". A country with its own store (US, CA, AU, NZ, SG, HK, CH, IL, AE, SA …) gets url on that store and, where that store charges in its own currency, local with the price in it (SGD for SG); another country gets url in its own language (German for DE). Where a country has a product page in its own language on top of its store (e.g. TR Turkish, VN Vietnamese, NO Norwegian, HK Chinese), url is that page at the same price, with englishUrl for the same offer in English. When omitted, the country of the user's approximate location is used if the client shares it (the answer then carries countryFrom); otherwise the Dutch product page in EUR."
           },
           "platform": {
             "type": "string",
             "description": "Optional platform filter, e.g. \"Game Boy Advance\", \"N64\", \"Switch\"; abbreviations work too (ds, 3ds, gba, gbc, snes, nes, wii, wii u, gamecube, ps4, ps5, tcg). \"ds\" means Nintendo DS only (not 3DS), \"wii\" means Wii only (not Wii U)."
           },
+          "category": {
+            "type": "string",
+            "description": "Optional kind of product: games, consoles, accessories, cards (cards = Pokémon trading cards)."
+          },
+          "completeness": {
+            "type": "string",
+            "description": "Optional: what comes with the copy — loose (no box: cartridge, disc, console or card only), boxed (opened, with its box), complete (box and manual) or sealed (unopened)."
+          },
+          "minPrice": {
+            "type": "number",
+            "description": "Optional minimum price in EUR"
+          },
           "maxPrice": {
             "type": "number",
             "description": "Optional maximum price in EUR"
           },
+          "sort": {
+            "type": "string",
+            "description": "Optional order: relevance (default), price_asc (cheapest first) or price_desc (most expensive first). With a query, price order covers the best-matching results only; add category to keep e.g. cards out of a game search."
+          },
           "limit": {
             "type": "integer",
             "description": "Max results (default 10, cap 25)"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Optional number of results to skip — pass the nextOffset of the previous answer for the next page."
+          },
+          "onePerTitle": {
+            "type": "boolean",
+            "description": "Optional: return one copy per title — the best-ranked one, or the cheapest or most expensive with a price sort — with copies = how many copies of that title are for sale; total then counts titles. Default: true when browsing without a query, false with a query. The other copies of a title: get_product (otherCopies)."
           }
-        },
-        "required": [
-          "query"
-        ]
+        }
       },
       "verified": true,
       "testedWith": {
-        "query": "coffee",
         "limit": 3
       },
       "key": "shopping.shop_search_products.search"
@@ -46,13 +66,13 @@
     {
       "name": "store_info",
       "title": "Store, shipping, returns and warranty information",
-      "description": "Shipping costs and delivery times per country (EU and 193 non-EU destinations), free-shipping thresholds (EU only), customs rules outside the EU, the return policy (30 days, 14 days on Pokémon cards), the 12-month warranty on every game and console, payment methods, languages and the public profiles where Gameshop Enter can be verified. Pass the buyer's country to get a `country` block with that destination's store, shipping tiers (EUR), delivery time, customs rule, payment methods, currency, return rule, warranty, the market profile in the buyer's language and that market's pages on reviews (",
+      "description": "Shipping costs and delivery times per country (EU and 193 non-EU destinations), free-shipping thresholds (EU only), customs rules outside the EU, the return policy (30 days, 14 days on Pokémon cards), the 12-month warranty on every game and console, payment methods, languages and the public profiles where Gameshop Enter can be verified. Also where a buyer tracks an existing order (orderTracking) and where the store buys games, consoles and cards from sellers (sellToUs); the tools themselves cannot look up an order or make an offer. Pass the buyer's country to get a `country` block with that de",
       "inputSchema": {
         "type": "object",
         "properties": {
           "country": {
             "type": "string",
-            "description": "Optional ISO-2 country of the buyer, e.g. \"AU\", \"DE\", \"US\", \"JP\" — any country we ship to."
+            "description": "Optional ISO-2 country of the buyer, e.g. \"AU\", \"DE\", \"US\", \"JP\" — any country we ship to. Default: the country of the user's approximate location when the client shares it."
           }
         }
       },

@@ -1,0 +1,106 @@
+{
+  "name": "com.firstvendorin/new-business-counts",
+  "title": "FirstVendorIn",
+  "description": "Counts of new business openings, moves, build-outs and inspection warnings by US city and ZIP.",
+  "url": "https://firstvendorin.com/mcp",
+  "tools": [
+    {
+      "name": "covered_cities",
+      "title": "Cities with new business counts",
+      "description": "Lists the US cities that have published new business counts, with each city's slug, 3-digit ZIP area, records in the last 30 and 7 days, new openings and page link, plus totals and the newest data date. Optional state filter (2-letter code, like TX). Use it to find the slug to pass to new_business_counts, or to compare cities.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Optional 2-letter state code, for example TX, to list only that state's cities."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.new_business_counts_covered_cities.get"
+    },
+    {
+      "name": "cleaning_quote_estimate",
+      "title": "Commercial cleaning monthly price estimate",
+      "description": "Estimates a monthly price for recurring commercial cleaning from the facility type, cleanable square feet and visits per week (restrooms, people in the building and cleaner wage are optional). Uses the same math and cost assumptions as the FirstVendorIn quote calculator: wage, payroll costs, supplies, overhead and a profit target. Returns three monthly prices (Good, Better, Best), price per visit, hours per visit and per month, price per square foot and every assumption used. An estimate from stated assumptions, not a survey of market prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "facilityType": {
+            "type": "string",
+            "enum": [
+              "medical-clinic",
+              "dental-office",
+              "general-office",
+              "daycare",
+              "fitness-gym",
+              "retail-showroom",
+              "warehouse-office"
+            ],
+            "description": "medical-clinic (clinic or urgent care), dental-office, general-office, daycare (daycare or school), fitness-gym, retail-showroom (store or auto showroom), warehouse-office (warehouse offices and breakrooms)."
+          },
+          "cleanableSqft": {
+            "type": "integer",
+            "minimum": 500,
+            "maximum": 250000,
+            "description": "Cleanable square feet."
+          },
+          "visitsPerWeek": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7,
+            "description": "Cleaning visits per week."
+          },
+          "restrooms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Optional. Number of restrooms. Leave out to estimate it from the size (1 per 1,200 sq ft, at least 2)."
+          },
+          "staffHeadcount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "Optional. People in the building on a normal day. Leave out to estimate it from the size (1 per 180 sq ft, at least 6)."
+          },
+          "hourlyWage": {
+            "type": "number",
+            "minimum": 12,
+            "maximum": 75,
+            "description": "Optional. Cleaner wage in USD per hour. Default 21."
+          }
+        },
+        "required": [
+          "facilityType",
+          "cleanableSqft",
+          "visitsPerWeek"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "facilityType": "medical-clinic",
+        "cleanableSqft": 500,
+        "visitsPerWeek": 1
+      },
+      "key": "tools.new_business_counts_cleaning_quote_estimate.get"
+    },
+    {
+      "name": "plans_and_pricing",
+      "title": "FirstVendorIn plans and prices",
+      "description": "FirstVendorIn's plans and terms: the free plan, Starter and Growth with monthly and yearly prices in USD, custom plans, how many companies can lock an area, the first-month guarantee, cancellation, what a lead is and the contact email. No arguments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.new_business_counts_plans_and_pricing.get"
+    }
+  ]
+}

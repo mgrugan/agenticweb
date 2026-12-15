@@ -1,0 +1,262 @@
+{
+  "name": "com.carbonlessbooks/mcp",
+  "title": "Carbonless Books Custom NCR Forms MCP",
+  "description": "Configure 2/3/4-part numbered carbonless NCR books, check prepress specs, and calculate quotes.",
+  "url": "https://mcp.carbonlessbooks.com/mcp",
+  "tools": [
+    {
+      "name": "search_ncr_forms",
+      "title": "Search NCR Forms & Envelopes",
+      "description": "Search Carbonless Books' 80 verified US-printed 2-part & 3-part carbonless NCR invoice forms, wraparound cover books, trade editions, and full-color remittance envelopes ($89-$489).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search keywords (e.g. 'hvac', '3-part', 'wraparound', 'remittance', '500')"
+          },
+          "parts": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ],
+            "description": "Filter by 2-part or 3-part NCR plies"
+          },
+          "binding": {
+            "type": "string",
+            "description": "Filter by 'glued', 'wraparound', or 'envelope'"
+          },
+          "numbering": {
+            "type": "boolean",
+            "description": "True for red consecutive numbering (glued sets only); false for unnumbered"
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Maximum price in USD (all standard SKUs are under $500)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Max results (1-25, default 10)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_search_ncr_forms.search"
+    },
+    {
+      "name": "check_prepress_specs",
+      "title": "Check Prepress & Bleed Specs",
+      "description": "Validate artwork resolution, margins, full-bleed rules, color mode, and consecutive numbering eligibility (catching wraparound book numbering restrictions before order).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "binding_type": {
+            "type": "string",
+            "enum": [
+              "glued",
+              "wraparound_book",
+              "remittance_envelope"
+            ]
+          },
+          "wants_numbering": {
+            "type": "boolean"
+          },
+          "dpi": {
+            "type": "number",
+            "minimum": 1
+          },
+          "safe_margin_in": {
+            "type": "number",
+            "minimum": 0
+          },
+          "has_bleed": {
+            "type": "boolean"
+          },
+          "color_mode": {
+            "type": "string",
+            "enum": [
+              "100K",
+              "CMYK",
+              "RGB"
+            ]
+          }
+        },
+        "required": [
+          "binding_type"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "binding_type": "glued"
+      },
+      "key": "tools.mcp_check_prepress_specs.get"
+    },
+    {
+      "name": "get_trade_form_checklist",
+      "title": "Get Trade Compliance Checklist",
+      "description": "Return required field-service compliance, license, EPA 608 / OSHA / VIN / lien fields and recommended NCR form build by US trade.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "trade": {
+            "type": "string",
+            "enum": [
+              "hvac",
+              "plumbing",
+              "auto-towing",
+              "electrical",
+              "contractor",
+              "roofing",
+              "landscaping",
+              "pest-control",
+              "delivery-bol"
+            ],
+            "description": "US field-service trade key"
+          }
+        },
+        "required": [
+          "trade"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "trade": "hvac"
+      },
+      "key": "tools.mcp_get_trade_form_checklist.get"
+    },
+    {
+      "name": "compare_ncr_competitors",
+      "title": "Compare Major NCR Printers",
+      "description": "Compare Carbonless Books pricing, free 1-day PDF proof SLA, and 4-day US turnaround against Vistaprint, Deluxe, NEBS, UPrinting, Staples, and PrintPlace.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_compare_ncr_competitors.get"
+    },
+    {
+      "name": "configure_ncr_form",
+      "title": "Configure Custom NCR Form",
+      "description": "Configure custom 2-part/3-part/4-part carbonless NCR forms with sheet size (5.5x8.5, 8.5x11, 8.5x14), binding (glued_sets, wraparound_books, padded, snap_sets), quantity (100-10000), ink colors, sequential numbering + starting number, artwork/bleed validation, turnaround, quantity-break pricing table, and exact live Shopify SKU + checkout URL or custom-press quote.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "parts": {
+            "type": "integer",
+            "enum": [
+              2,
+              3,
+              4
+            ],
+            "description": "Number of carbonless NCR plies (2, 3, or 4)"
+          },
+          "sheet_size": {
+            "type": "string",
+            "enum": [
+              "5.5x8.5",
+              "8.5x11",
+              "8.5x14"
+            ],
+            "description": "Finished sheet size in inches (default 8.5x11)"
+          },
+          "binding": {
+            "type": "string",
+            "enum": [
+              "glued_sets",
+              "wraparound_books",
+              "padded",
+              "snap_sets"
+            ],
+            "description": "Binding style (default glued_sets)"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 10000,
+            "description": "Total NCR form sets (100 to 10000)"
+          },
+          "ink_colors": {
+            "type": "string",
+            "enum": [
+              "1-color",
+              "2-color",
+              "full-color"
+            ],
+            "description": "Front ink configuration (default 1-color)"
+          },
+          "sequential_numbering": {
+            "type": "boolean",
+            "description": "Bright red consecutive numbering (glued_sets only)"
+          },
+          "starting_number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9999999,
+            "description": "Starting sequence number when sequential_numbering is true"
+          },
+          "trade": {
+            "type": "string",
+            "enum": [
+              "hvac",
+              "plumbing",
+              "auto-towing",
+              "electrical",
+              "contractor"
+            ],
+            "description": "Optional trade edition layout"
+          },
+          "has_bleed": {
+            "type": "boolean",
+            "description": "True if artwork extends to trim edge (flagged because NCR forms require white margins)"
+          },
+          "dpi": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Artwork resolution in DPI (minimum 300)"
+          },
+          "safe_margin_in": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Safe text margin from trim in inches (recommended 0.375)"
+          },
+          "turnaround": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "rush"
+            ],
+            "description": "Standard (4 business days) vs rush quote"
+          },
+          "zip": {
+            "type": "string",
+            "description": "5-digit US destination ZIP code (default 19801)"
+          }
+        },
+        "required": [
+          "parts",
+          "quantity"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "parts": 2,
+        "quantity": 100
+      },
+      "key": "tools.mcp_configure_ncr_form.get"
+    }
+  ]
+}

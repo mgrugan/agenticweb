@@ -60,7 +60,7 @@
     {
       "name": "list_pretrip_topics",
       "title": "List pre-trip topics",
-      "description": "List the China Footnotes \"Before you go\" topics for foreign visitors preparing a trip to China: when to go, visa and entry, arrival card, paying, internet and SIM, apps, booking ahead, getting around, safety. Returns each topic's id, title, one key fact, check date and page link; the full topic comes from get_pretrip_topic.",
+      "description": "List the China Footnotes \"Before you go\" topics for foreign visitors preparing a trip to China: when to go, visa and entry, arrival card, paying, internet and SIM, apps, Amap, booking ahead, getting around, safety, eating and drinking. Returns each topic's id, title, one key fact, check date and page link; the full topic comes from get_pretrip_topic.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -99,6 +99,103 @@
       "verified": true,
       "testedWith": {},
       "key": "travel.china_footnotes_get_current_notices.get"
+    },
+    {
+      "name": "check_china_holidays",
+      "title": "Check China public holidays & workdays",
+      "description": "Check official State Council public holidays, weekend make-up workdays, calculated 15-day rail ticket sale opening dates, and covered-sight holiday closing or opening rules for a date range, year, or covered city.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "year": {
+            "type": "integer",
+            "enum": [
+              2026,
+              2027
+            ],
+            "description": "Official holiday year to inspect when startDate and endDate are omitted (2026 or 2027)."
+          },
+          "startDate": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "Trip arrival date in YYYY-MM-DD (inclusive).",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "endDate": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "Trip departure date in YYYY-MM-DD (inclusive). Defaults to startDate when omitted.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Lowercase city id, as listed in cities when search_places is called with no arguments. Omit for all cities."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.china_footnotes_check_china_holidays.get"
+    },
+    {
+      "name": "check_china_apps",
+      "title": "Check which apps work in China",
+      "description": "Look up whether foreign apps such as WhatsApp, Google Maps, Gmail, Instagram, iMessage, Uber or ChatGPT work on Chinese networks (a Chinese SIM or hotel Wi-Fi): blocked, not offered in mainland China, or working, with the basis of each status (official source, news report or traveler reports), the local replacement, English support, whether a foreign phone number or card works, setup steps before the trip, and every source with its date. Accepts app names or aliases (e.g. \"gaode\", \"xiaohongshu\", \"google map\"), a category or a preset; with no arguments it lists every app checked. Names not chec",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apps": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "description": "App names or aliases to look up, e.g. [\"WhatsApp\", \"Google Maps\", \"Uber\"]."
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only apps in this category.",
+            "enum": [
+              "maps",
+              "messaging",
+              "google",
+              "media",
+              "rides",
+              "local"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only apps with this status.",
+            "enum": [
+              "works",
+              "limited",
+              "blocked",
+              "not_offered"
+            ]
+          },
+          "preset": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "A ready-made list: us-uk-phone (apps common on US and UK phones), sg-my-phone (Singapore and Malaysia), must-install (local apps to install before the trip).",
+            "enum": [
+              "us-uk-phone",
+              "sg-my-phone",
+              "must-install"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.china_footnotes_check_china_apps.get"
     }
   ]
 }

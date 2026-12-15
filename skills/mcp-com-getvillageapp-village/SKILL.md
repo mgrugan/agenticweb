@@ -2,7 +2,7 @@
 
 Pregnancy and postnatal classes in London, NYC and Paris with prices, plus UK maternity pay.
 
-Hosted MCP server `https://getvillageapp.com/village/mcp`, listed in the official MCP registry as `com.getvillageapp/village`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://getvillageapp.com/village/mcp`, listed in the official MCP registry as `com.getvillageapp/village`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

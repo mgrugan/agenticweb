@@ -1,0 +1,113 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Readium Speech Server",
+    "description": "Remote TTS HTTP service for the Readium ecosystem. Exposes voices and synthesis behind a uniform provider interface.",
+    "version": "2026-12-15",
+    "x-generated-by": "site-agent 0.1.0",
+    "x-skill": "speech-server-readium-org"
+  },
+  "servers": [
+    {
+      "url": "https://speech-server.readium.org"
+    }
+  ],
+  "paths": {
+    "/readyz": {
+      "get": {
+        "operationId": "readyz_readyz_get",
+        "summary": "Readiness probe",
+        "description": "Returns 200 when the app is ready (models loaded, deps available). 503 otherwise.",
+        "tags": [
+          "health"
+        ],
+        "x-action-key": "web.speech_server_readiu_health.get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/service": {
+      "get": {
+        "operationId": "get_service_capabilities_service_get",
+        "summary": "Server-wide capabilities",
+        "description": "Server-wide, per-provider **capabilities** — kept separate from `/voices` so this isn't repeated on every voice: supported output formats + default, request limits, and per provider the installed-language summary plus default quality/controls (what the provider CAN do — `controls` includes `false` entries, unlike the enabled-only shape on `/voices`). The voices themselves are on `GET /voices`; ful",
+        "tags": [
+          "service"
+        ],
+        "x-action-key": "web.speech_server_readiu_service.get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/voices": {
+      "get": {
+        "operationId": "list_voices_voices_get",
+        "summary": "List available TTS voices",
+        "description": "The voices **actually installed** on this deployment (realtime) — each voice's `language` and `otherLanguages` reflect what's loaded now, bounded by `LANGUAGES` + `VOICE_LANGUAGES`. Fields left at their default (e.g. no `gender`, no cross-language `otherLanguages`) are omitted from the response. `quality` is the provider's default merged into each voice; `controls` is provider-wide only and lives ",
+        "tags": [
+          "voices"
+        ],
+        "x-action-key": "web.speech_server_readiu_voices.list",
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "provider",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Number of voices to skip",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max voices to return",
+            "schema": {
+              "type": "string"
+            },
+            "example": "5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

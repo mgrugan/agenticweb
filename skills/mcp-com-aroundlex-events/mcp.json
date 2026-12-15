@@ -7,7 +7,7 @@
     {
       "name": "search_events",
       "title": "Search Lexington events",
-      "description": "Use when someone asks what's on in or near Lexington, KY: tonight, today, this weekend, a date or range, a holiday, a kind of event, a nearby town or free admission. Use when=tonight for tonight (from 4 pm, or now if later, until 3 am; with no query words left to match, what starts in it comes first, by start time), when=today or when=this-weekend, or from and to for other dates. A query in plain words is read: time words set the dates, a town after in, near or before KY sets town (Lexington sets none; namedFor: only events named for it), free, kids and age words set those, cheap or under $N s",
+      "description": "Use when someone wants a list of events in or near Lexington, KY: a date or range, today, this weekend or tonight with a filter (free, kids, a kind of event, a town), a holiday, a named show ('is the parade still on') or date night on a given evening. Pass when=today, when=tonight (4 pm, or now if later, to 3 am) or when=this-weekend, or from and to. Put subject words in query, or leave it out for a general list. Time words, a town after in or near (namedFor: only events named for it), free, kids, ages, cheap or under $N (sorts by price; under $N also filters) and a part of town (downtown, the",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -88,7 +88,7 @@
     {
       "name": "search_places",
       "title": "Search Lexington places",
-      "description": "Use for a kind of place or a named place in and around Lexington, KY (parks, venues, museums, libraries, restaurants, bars and shops). Returns 10 places by default (limit, up to 20) with addresses, official websites, check dates, posted opening hours and coming closures (hours, datedHours: from the place's own site, where posted; fetch adds the visit note) and stated facts (free entry, dogs, access, sensory) with their sources, best match first; total counts every match. Plain words are read as on search_events (town, area, namedFor, droppedWords, matched=loose). For what is open on a holiday ",
+      "description": "Use for a kind of place or a named place in and around Lexington, KY (parks, playgrounds, museums, libraries, restaurants, brunch, bars, shops), or its hours. Returns 10 places by default (limit, up to 20) with addresses, official websites, check dates, posted opening hours and coming closures (hours, datedHours: from the place's own site, where posted; fetch adds the visit note) and stated facts (free entry, dogs, access, sensory) with their sources, best match first; total counts every match. No open-now filter: read hours. Plain words are read as on search_events (town, area, namedFor, drop",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -142,7 +142,7 @@
     {
       "name": "get_weekend",
       "title": "This weekend in Lexington",
-      "description": "Use for 'this weekend in Lexington': the coming Friday to Sunday, up to 5 Around Lex picks from aroundlex.com/this-weekend (fewer when the weekend has fewer checked events) and 20 of the weekend's events by default (limit), an equal share per day still to come, spread across the day (evening most, one-offs first), by start time (a pick can be in both lists). total counts the weekend's events at Lexington venues, checked in the last 14 days and not over (no posted end: over at its start), that this tool gives. cut gives a cut day's listed count, sampled (per part of day) and, in rest, the searc",
+      "description": "Use for 'this weekend in Lexington' with no filter: the coming Friday to Sunday, up to 5 Around Lex picks from aroundlex.com/this-weekend (fewer when the weekend has fewer checked events) and 20 of the weekend's events by default (limit), an equal share per day still to come, spread across the day (evening most, one-offs first), by start time (a pick can be in both lists). total counts the weekend's events at Lexington venues, checked in the last 14 days and not over (no posted end: over at its start), that this tool gives. cut gives a cut day's listed count, sampled (per part of day) and, in ",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -170,7 +170,7 @@
     {
       "name": "search",
       "title": "Search Around Lex",
-      "description": "Use when someone asks about anything Around Lex lists in and around Lexington, KY. Returns up to 10 results as { id, title, url } (id is event:, place:, guide:, group: or answer:<slug>; url is the Around Lex page), best match first; another city gets coverageNote and no results. Do not use for dates, free admission, kids, a town or a total: search_events and search_places take those.",
+      "description": "Use for deep research, or when a name could be an event, place or guide in and around Lexington, KY. Returns up to 10 results as { id, title, url } (id is event:, place:, guide:, group: or answer:<slug>; url is the Around Lex page), best match first; another city gets coverageNote and no results. Do not use for dates, tonight, free admission, kids, a town or a total: search_events, tonight and search_places take those.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -191,6 +191,82 @@
         "query": "coffee"
       },
       "key": "tools.events_search.search"
+    },
+    {
+      "name": "plan_day",
+      "title": "Plan a day in Lexington",
+      "description": "Use when someone asks Around Lex to plan a day in or near Lexington, KY, such as a Saturday with the kids. Returns up to 3 events or dated outings picked as the site's planner picks, none overlapping in posted times, and a food stop only where its posted hours cover the suggested hour, in time order, each with posted times, price line, sourceUrl and check date. unknowns names what is not known (travel time, times or hours not posted); nothing is estimated. For rain or cold, pass indoor: picks whose official page says indoors come first; no forecast is read. planUrl opens the day on Around Lex ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "description": "The Lexington date, YYYY-MM-DD; defaults to today.",
+            "type": "string",
+            "format": "date"
+          },
+          "start": {
+            "description": "Leave after, HH:MM Lexington time.",
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "end": {
+            "description": "Be back by, HH:MM Lexington time.",
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "area": {
+            "description": "A part of Lexington, as search_events takes it.",
+            "type": "string",
+            "enum": [
+              "downtown",
+              "distillery-district",
+              "northside",
+              "east-end",
+              "university",
+              "chevy-chase",
+              "hamburg",
+              "south-lexington",
+              "west-lexington",
+              "north-lexington"
+            ]
+          },
+          "kids": {
+            "description": "Only events and outings Around Lex tags as good with kids.",
+            "type": "boolean"
+          },
+          "free": {
+            "description": "Only listings that say admission is free.",
+            "type": "boolean"
+          },
+          "budget": {
+            "description": "Only free or under $20 to get in, from the listed price.",
+            "type": "boolean"
+          },
+          "indoor": {
+            "description": "Rain or cold: picks whose official page says indoors first; unknowns names any whose page does not.",
+            "type": "boolean"
+          },
+          "mustDos": {
+            "description": "Ids or slugs from search, search_events or search_places that the day must hold.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:(event|place|guide|group|answer):)?([a-z0-9][a-z0-9-]{0,159})(?::([a-z0-9][a-z0-9-]{0,80}))?$"
+            }
+          },
+          "city": {
+            "description": "A city the question names; outside coverage, it gets coverageNote and no picks.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.events_plan_day.get"
     }
   ]
 }

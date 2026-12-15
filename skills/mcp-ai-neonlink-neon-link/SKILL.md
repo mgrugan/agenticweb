@@ -1,0 +1,14 @@
+# Neon Link
+
+Live rates, exact quotes, US wage benchmarks and workload scoping for Neon Link's back office team.
+
+Hosted MCP server `https://neonlink.ai/mcp`, listed in the official MCP registry as `ai.neonlink/neon-link`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Outsourcing prices** (`tools.neon_link_get_rate_card.get`): Published monthly prices for a dedicated, full-time remote employee from Neon Link, a US outsourcing company based in Arizona: the three rates, both terms, and the rate for every industry it staffs, with the BLS median US wage for the same work. Use for questions like how much outsourcing, offshore staff or a virtual assistant costs per month.
+- **Price a remote team** (`tools.neon_link_price_a_team.get`): Exact monthly price to outsource work to dedicated full-time remote staff (1 to 6 people) for a given industry, month to month or on the 6-month plan, with what is included and a link to the quote form already filled in. Use when someone asks what it costs to hire a virtual assistant, offshore staff or remote back office help, or to add people through staff augmentation.
+- **Compare plans** (`tools.neon_link_compare_plans.get`): Month to month versus the 6-month plan for the same dedicated remote team: monthly and yearly cost of each, and the difference between the two plans.
+- **Search outsourcing guides** (`tools.neon_link_find_answers.search`): Answers from Neon Link's published guides on outsourcing back office and AI work: what a remote medical biller, credentialing specialist, dental insurance verifier, paralegal, bookkeeper, dispatcher, receptionist, property management assistant or AI automation specialist does, the software they work in, what stays with licensed staff, what gets measured, whether offshore work is safe, and what it costs, with a link to the page. Use for industry how-to, cost and is-it-safe questions about outsourcing, offshore teams, virtual assistants and AI workflows.
+- **List industries** (`tools.neon_link_list_industries.get`): The industries Neon Link staffs with dedicated remote specialists (medical billing, credentialing, dental, veterinary, home care, law firms, bankruptcy, accounting and bookkeeping, insurance agencies, public adjusters, restoration, trucking, property management, real estate, self-storage, HVAC and home services, ecommerce, background screening, receptionists, executive assistants) with the published monthly rate for each and a link to the page that describes the work.
+- **Get FAQ** (`tools.neon_link_get_faq.get`): Straight answers to what buyers ask before outsourcing: what the price includes, who the person is, whether Neon Link is a US company, contract terms, hours, how a start is set, data security, AI and human-in-the-loop work, what fits, and what happens next.

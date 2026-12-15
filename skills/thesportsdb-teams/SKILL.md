@@ -6,13 +6,13 @@ Sports teams and recent results across football, basketball, hockey and more (fr
 - **Website:** https://www.thesportsdb.com/free_sports_api
 - **API:** https://www.thesportsdb.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find a sports team
 
-`sport.thesportsdb_teams_teams.get` · `GET /api/v1/json/123/searchteams.php` · passed 3/3 live tests, ~48 ms
+`sport.thesportsdb_teams_teams.get` · `GET /api/v1/json/123/searchteams.php` · passed 3/3 live tests, ~14 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### A team's most recent results
 
-`sport.thesportsdb_teams_results.get` · `GET /api/v1/json/123/eventslast.php` · passed 3/3 live tests, ~153 ms
+`sport.thesportsdb_teams_results.get` · `GET /api/v1/json/123/eventslast.php` · passed 3/3 live tests, ~45 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

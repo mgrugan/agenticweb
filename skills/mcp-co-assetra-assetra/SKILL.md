@@ -1,0 +1,12 @@
+# Assetra: graded trading card prices & portfolio
+
+PSA/BGS/CGC comps across 8 venues, batch pricing, cert lookup, live auctions & OAuth portfolio.
+
+Hosted MCP server `https://assetra.co/mcp`, listed in the official MCP registry as `co.assetra/assetra`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Find a card** (`search.assetra_search_cards.search`): Find graded trading cards and sealed products in Assetra's catalog by name, set, number or year (e.g. "Charizard base set 1st edition", "Moonbreon", "Luffy OP05-119"). Returns card ids, printings, how many sales Assetra has recorded for each, and a reference sale. Each printing (edition, language, variety) is its own card: check set, year and variety match what the user means, and expect the most-traded printing to have the most recorded sales. Use the id with get_card.
+- **Search sold comps** (`search.assetra_search_sales.search`): Recorded graded-card sales (sold comps) across Assetra's catalog, 20 per page: sale date, card, grade, USD price, venue and source links. Default sort is date_price (newest first); pass sort='price_desc' for highest/top sales, 'price_asc' for lowest, or 'newest' for most recently recorded. Filter by keywords, grader + grade, exact set, year, game, venue, format (auction/buy_now), language, price range or date window. For one exact card's value, prefer get_card.
+- **Search open auctions and listings** (`search.assetra_search_live_listings.search`): Graded cards for sale right now: auctions (format=auction) and fixed-price listings (format=buy_now), 20 per page, with current bid or ask, end time, venue and links. Pass sort='price_high' for highest-bid / most expensive live lots, sort='delta_low' (or deal=true) for best value deals below comps, sort='most_bids' for most active auctions, sort='ending_soon' for soonest closing (default for auctions), sort='price_low' for cheapest, or sort='newest' for newly listed.
+- **Set checklist or set directory** (`search.assetra_get_set.get`): With set_key: that set's checklist (every card number with links to each tracked printing), tracked printings, or detailed PSA specs, plus links to its exact sold and live feeds. Without set_key: the directory of sets ranked by market_cap (or sorted by latest_sale, cards, clusters, population, name, year), filterable by name, game and language.

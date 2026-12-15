@@ -1,0 +1,341 @@
+{
+  "name": "com.alchmate/alchmate",
+  "title": "Alchmate (OSRS & RS3)",
+  "description": "Live OSRS & RS3 GE prices, High Alch margins, skill planners, money makers, and player hiscores.",
+  "url": "https://alchmate.com/mcp",
+  "tools": [
+    {
+      "name": "search_items_by_name",
+      "title": "Search Items By Name",
+      "description": "Search ALL OSRS or RS3 items by name (including expensive PvM/boss gear not in the High Alch table) to resolve item names to numeric `itemid`s and live GE prices (calls GET /items/{game_version}/search).",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Item name or substring to search for across ALL OSRS/RS3 items (e.g. 'Abyssal whip', 'Twisted bow', 'Rune platebody').",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "game_version": {
+            "enum": [
+              "osrs",
+              "rs3"
+            ],
+            "type": "string",
+            "default": "osrs",
+            "description": "Game version: 'osrs' (Old School RuneScape) or 'rs3' (RuneScape 3)."
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of matching items to return (1-50, default 10).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.alchmate_search_items_by_name.search"
+    },
+    {
+      "name": "get_alch_summary",
+      "title": "Get Alch Summary",
+      "description": "Retrieve summary alchemy price data for **High-Alch-viable** items in OSRS or RS3 (calls GET /summary/{game_version}; excludes expensive PvM/boss items far above their alch value). For general item-name lookups (e.g. Abyssal whip, Twisted bow, Bandos), use `search_items_by_name` instead. IMPORTANT: When checking High Alchemy profitability for an item, ALWAYS also call `get_item_price(itemid=561, game_version=...)` to fetch the current Nature Rune price and subtract it from `high_alch_value - buy_price`.",
+      "inputSchema": {
+        "properties": {
+          "game_version": {
+            "enum": [
+              "osrs",
+              "rs3"
+            ],
+            "type": "string",
+            "default": "osrs",
+            "description": "Game version: 'osrs' (Old School RuneScape) or 'rs3' (RuneScape 3)."
+          },
+          "search": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional case-insensitive substring filter applied to item names (max 100 chars)."
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 500,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Maximum number of items to return (1-500; defaults to server config, typically 20)."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.alchmate_get_alch_summary.get"
+    },
+    {
+      "name": "get_top_high_alch_items",
+      "title": "Get Top High Alch Items",
+      "description": "Deterministically rank the most profitable High Alchemy items in OSRS or RS3 using stable (default), live, or official GE pricing. Call ONCE with the user's filters. If `items` is empty, report that no items matched the filters — do NOT retry with different price_type values or fall back to get_alch_summary/get_healthcheck.",
+      "inputSchema": {
+        "properties": {
+          "game_version": {
+            "enum": [
+              "osrs",
+              "rs3"
+            ],
+            "type": "string",
+            "default": "osrs",
+            "description": "Game version: 'osrs' or 'rs3'."
+          },
+          "price_type": {
+            "enum": [
+              "stable",
+              "live",
+              "official"
+            ],
+            "type": "string",
+            "default": "stable",
+            "description": "Which GE buy price to use for profit calculations (default: 'stable'). 'stable' = smoothed average price (most reliable for sustained alching); 'live' = most recent instant-buy price (best for immediate margins, more volatile); 'official' = official Jagex GE guide price (slow-moving baseline)."
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 50,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of top profitable items to return (1-50; defaults to server config, typically 10)."
+          },
+          "sort_by": {
+            "enum": [
+              "profit",
+              "roi",
+              "total_limit_profit"
+            ],
+            "type": "string",
+            "default": "profit",
+            "description": "Sort order: 'profit' (gp per cast), 'roi' (percentage), or 'total_limit_profit' (profit * 4h buy limit)."
+          },
+          "membership": {
+            "enum": [
+              "all",
+              "f2p_only",
+              "members_only"
+            ],
+            "type": "string",
+            "default": "all",
+            "description": "Item membership filter (default: 'all'). Use 'all' for Members players (Members can alch both F2P and P2P items); 'f2p_only' for Free-to-Play accounts; 'members_only' ONLY when specifically asked for P2P-exclusive items."
+          },
+          "min_buy_limit": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional minimum 4-hour GE buy limit (e.g. 70 or 1000 for bulk alching)."
+          },
+          "max_buy_price": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional maximum GE buy price per item in gp."
+          },
+          "min_volume": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional minimum recent trading volume (buy_volume + sell_volume, OSRS only)."
+          },
+          "nature_rune_price": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional override for Nature Rune cost in gp. If omitted, fetched live (item 561)."
+          },
+          "search": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional case-insensitive item-name substring filter (max 100 chars). Leave omitted for general queries; ONLY use when the user explicitly asks to filter to a specific item set or keyword (e.g. 'rune', 'dragon')."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.alchmate_get_top_high_alch_items.get"
+    },
+    {
+      "name": "get_item_details",
+      "title": "Get Item Details",
+      "description": "Retrieve detailed metadata, alchemy values, stats, and requirements for a single item (calls GET /item/{itemid}/{game_version}). IMPORTANT: When checking High Alchemy profitability for this item, ALWAYS also call `get_item_price(itemid=561, game_version=...)` to get the current Nature Rune price rather than assuming or omitting the rune cost.",
+      "inputSchema": {
+        "properties": {
+          "itemid": {
+            "description": "Numeric RuneScape item ID (0-40000).",
+            "maximum": 40000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "game_version": {
+            "enum": [
+              "osrs",
+              "rs3"
+            ],
+            "type": "string",
+            "default": "osrs",
+            "description": "Game version: 'osrs' or 'rs3'."
+          }
+        },
+        "required": [
+          "itemid"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "itemid": 0
+      },
+      "key": "tools.alchmate_get_item_details.get"
+    },
+    {
+      "name": "get_item_price",
+      "title": "Get Item Price",
+      "description": "Retrieve recent prices and historical time-ago price snapshots for an item (calls GET /item/{itemid}/{game_version}/price). TIP: Call with `itemid=561` to check the live Nature Rune price whenever calculating High Alchemy profit.",
+      "inputSchema": {
+        "properties": {
+          "itemid": {
+            "description": "Numeric RuneScape item ID (0-40000).",
+            "maximum": 40000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "game_version": {
+            "enum": [
+              "osrs",
+              "rs3"
+            ],
+            "type": "string",
+            "default": "osrs",
+            "description": "Game version: 'osrs' or 'rs3'."
+          }
+        },
+        "required": [
+          "itemid"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "itemid": 0
+      },
+      "key": "tools.alchmate_get_item_price.get"
+    },
+    {
+      "name": "get_item_price_graph",
+      "title": "Get Item Price Graph",
+      "description": "Retrieve a compact historical price graph series (most recent `days` points) and summary analytics for an item (calls GET /item/{itemid}/{game_version}/price-graph).",
+      "inputSchema": {
+        "properties": {
+          "itemid": {
+            "description": "Numeric RuneScape item ID (0-40000).",
+            "maximum": 40000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "game_version": {
+            "enum": [
+              "osrs",
+              "rs3"
+            ],
+            "type": "string",
+            "default": "osrs",
+            "description": "Game version: 'osrs' or 'rs3'."
+          },
+          "days": {
+            "default": 90,
+            "description": "Maximum number of most recent data points/days to return (7-365, default 90) to keep responses compact.",
+            "maximum": 365,
+            "minimum": 7,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "itemid"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "itemid": 0
+      },
+      "key": "tools.alchmate_get_item_price_graph.get"
+    }
+  ]
+}

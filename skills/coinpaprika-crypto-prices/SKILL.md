@@ -6,13 +6,13 @@ Live cryptocurrency prices, market cap and 24-hour change for Bitcoin, Ethereum 
 - **Website:** https://api.coinpaprika.com
 - **API:** https://api.coinpaprika.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current price and market data for a coin
 
-`finance.coinpaprika_crypto_p_prices.get` · `GET /v1/tickers/{coin_id}` · passed 3/3 live tests, ~22 ms
+`finance.coinpaprika_crypto_p_prices.get` · `GET /v1/tickers/{coin_id}` · passed 3/3 live tests, ~46 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,29 +29,11 @@ Example:
 }
 ```
 
-### Find a coin's ID by name or symbol
-
-`finance.coinpaprika_crypto_p_search.search` · `GET /v1/search/` · passed 3/3 live tests, ~163 ms
-
-| Input | Required | Type | Tested with |
-|---|---|---|---|
-| `q` | yes | string | `"solana"` |
-| `c` | no | string |  |
-| `limit` | no | integer | `3` |
-
-Example:
-
-```json
-{
-  "action": "finance.coinpaprika_crypto_p_search.search",
-  "inputs": {
-    "q": "solana",
-    "limit": 3
-  }
-}
-```
-
 ## Site map
 
 Crawled 1 page(s) on https://api.coinpaprika.com.
+
+## Not used
+
+- `/v1/search/`: failed live test: HTTP 503
 

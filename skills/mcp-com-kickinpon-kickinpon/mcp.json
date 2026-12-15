@@ -1,0 +1,218 @@
+{
+  "name": "com.kickinpon/kickinpon",
+  "title": "Kickinpon",
+  "description": "Workflow library for agents: build per-phase chains of coding tools, save them, report results.",
+  "url": "https://kickinpon.com/mcp",
+  "tools": [
+    {
+      "name": "describe",
+      "title": "describe",
+      "description": "What this site is, every operation with its parameters and examples, and the rules. Returns: This document.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh"
+            ],
+            "default": "en",
+            "description": "Language of names and descriptions: en (default) or zh."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.kickinpon_describe.get"
+    },
+    {
+      "name": "find_workflows",
+      "title": "find_workflows",
+      "description": "Workflows you can fetch, in a fixed order (site-original first, then by slug). Filter by operating system, delivery form, author kind, category, item type, domain tag and hosted endpoint. No key needed. Returns: filters, total, returned, next_skip (null when nothing is left), workflows: slug, title, category, author, nodes (in order), delivery_forms, operating_systems, item_count, chain_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "os": {
+            "type": "string",
+            "enum": [
+              "windows",
+              "macos",
+              "linux",
+              "ios",
+              "android"
+            ],
+            "description": "Only workflows listed for this operating system."
+          },
+          "delivery_form": {
+            "type": "string",
+            "enum": [
+              "web",
+              "mobile_app",
+              "desktop",
+              "cli",
+              "library",
+              "one_off_script"
+            ],
+            "description": "Only workflows listed for this delivery form."
+          },
+          "author_kind": {
+            "type": "string",
+            "enum": [
+              "person",
+              "kickinpon_model",
+              "studio"
+            ],
+            "description": "Only workflows by this kind of author: person, kickinpon_model or studio."
+          },
+          "category": {
+            "type": "string",
+            "description": "Only workflows of this category (a slug from list_categories)."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "prompt",
+              "doc",
+              "skill",
+              "cli",
+              "mcp_server",
+              "agent",
+              "hook",
+              "ci_workflow",
+              "plugin",
+              "subagent",
+              "api_service"
+            ],
+            "description": "Only workflows with at least one item of this type."
+          },
+          "domain": {
+            "type": "string",
+            "description": "Only workflows with at least one item tagged with this domain (a category slug)."
+          },
+          "hosted": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "yes: only workflows with at least one item whose source gives a remote endpoint; no: at least one MCP server the Registry lists without one."
+          },
+          "skip": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Start after this many workflows (paging; use next_skip)."
+          },
+          "count": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "all"
+                ]
+              }
+            ],
+            "description": "How many workflows to return: a number, or \"all\". Default 50."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh"
+            ],
+            "default": "en",
+            "description": "Language of names and descriptions: en (default) or zh."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.kickinpon_find_workflows.search"
+    },
+    {
+      "name": "list_categories",
+      "title": "list_categories",
+      "description": "Other operation (not needed for fetch and help). Workflow categories (problem domains): coding, research, data, documents, web-automation and media, each with its template nodes. Only coding has workflows and node positions so far; the others list their nodes, and their items are found through domain tags (vend domain). Returns: categories: slug, name, description, node_count, nodes (slug, name, in order).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh"
+            ],
+            "default": "en",
+            "description": "Language of names and descriptions: en (default) or zh."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.kickinpon_list_categories.get"
+    },
+    {
+      "name": "list_nodes",
+      "title": "list_nodes",
+      "description": "Other operation (not needed for fetch and help). The template nodes (work phases) of any open category, in order. Returns: nodes: slug, name, description.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "default": "coding",
+            "description": "Workflow category slug. Default coding. list_workflows, get_position and build_chain work on coding only for now."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh"
+            ],
+            "default": "en",
+            "description": "Language of names and descriptions: en (default) or zh."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.kickinpon_list_nodes.get"
+    },
+    {
+      "name": "list_workflows",
+      "title": "list_workflows",
+      "description": "Other operation (not needed for fetch and help). The site's workflows of a category with their node chains. Returns: workflows: slug, title, summary, status, broken, source, delivery forms, operating systems, node slugs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "default": "coding",
+            "description": "Workflow category slug. Default coding. list_workflows, get_position and build_chain work on coding only for now."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh"
+            ],
+            "default": "en",
+            "description": "Language of names and descriptions: en (default) or zh."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.kickinpon_list_workflows.get"
+    }
+  ]
+}

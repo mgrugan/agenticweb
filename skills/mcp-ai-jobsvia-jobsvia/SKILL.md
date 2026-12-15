@@ -1,8 +1,8 @@
 # JobsVia.ai
 
-Get home service businesses found by AI: pricing, case study, and free AI visibility reports.
+Run a free report on whether AI assistants recommend a business. JobsVia.ai pricing, case study.
 
-Hosted MCP server `https://jobsvia.ai/mcp`, listed in the official MCP registry as `ai.jobsvia/jobsvia`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://jobsvia.ai/mcp`, listed in the official MCP registry as `ai.jobsvia/jobsvia`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Open data published by opendata.rdw.nl: search its datasets and read their rows.
 - **Website:** https://opendata.rdw.nl
 - **API:** https://opendata.rdw.nl
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Open Data RDW: Geconstateerde Gebreken
 
-`government.opendata_rdw_nl_data_top1.get` · `GET /resource/a34c-vvps.json` · passed 3/3 live tests, ~344 ms
+`government.opendata_rdw_nl_data_top1.get` · `GET /resource/a34c-vvps.json` · passed 3/3 live tests, ~378 ms
 
 In deze set zijn op kenteken niveau geconstateerde gebreken opgenomen.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Open Data RDW: Gebreken
 
-`government.opendata_rdw_nl_data_top2.get` · `GET /resource/hx2c-gt7k.json` · passed 3/3 live tests, ~335 ms
+`government.opendata_rdw_nl_data_top3.get` · `GET /resource/hx2c-gt7k.json` · passed 3/3 live tests, ~447 ms
 
 Gebreken die bij een voertuig kunnen voorkomen zijn in deze dataset opgenomen.
 
@@ -35,14 +35,14 @@ Example:
 
 ```json
 {
-  "action": "government.opendata_rdw_nl_data_top2.get",
+  "action": "government.opendata_rdw_nl_data_top3.get",
   "inputs": {}
 }
 ```
 
 ### Open Data RDW: Gekentekende_voertuigen_brandstof
 
-`government.opendata_rdw_nl_data_top4.get` · `GET /resource/8ys7-d773.json` · passed 3/3 live tests, ~292 ms
+`government.opendata_rdw_nl_data_top4.get` · `GET /resource/8ys7-d773.json` · passed 3/3 live tests, ~234 ms
 
 Example:
 
@@ -55,7 +55,7 @@ Example:
 
 ### Search the datasets published on opendata.rdw.nl
 
-`government.opendata_rdw_nl_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~129 ms
+`government.opendata_rdw_nl_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~124 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Example:
 
 ### Get rows from any dataset on opendata.rdw.nl
 
-`government.opendata_rdw_nl_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~269 ms
+`government.opendata_rdw_nl_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~326 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

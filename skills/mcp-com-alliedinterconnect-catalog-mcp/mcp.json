@@ -1,0 +1,276 @@
+{
+  "name": "com.alliedinterconnect/catalog-mcp",
+  "title": "Allied Interconnect Connector Catalog & Calculators",
+  "description": "Read-only, zero-auth MCP server (15 tools) for pre-production non-PRC UAV XT30-AS150U connectors.",
+  "url": "https://alliedinterconnect.com/mcp",
+  "tools": [
+    {
+      "name": "list_skus",
+      "title": "list_skus",
+      "description": "Return the full 12-SKU Allied Interconnect pre-production catalog (plus CUSTOM descriptor), connector families, reservation tracks, and pre-launch tooling allocation pool status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "2_PIN_POWER",
+              "SMART_BATTERY",
+              "MOTOR_3_PHASE",
+              "HEAVY_ANTISPARK"
+            ],
+            "description": "Optional filter by connector family category."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.catalog_mcp_list_skus.get"
+    },
+    {
+      "name": "estimate_target_band",
+      "title": "estimate_target_band",
+      "description": "Compute an illustrative, non-binding target unit and annual pricing band pending live supplier RFQs for any of the 12 core SKUs.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "sku",
+          "annual_pairs"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "enum": [
+              "AI-30",
+              "AI-60",
+              "AI-60H",
+              "AI-60I",
+              "AI-90",
+              "AI-90S",
+              "AI-90I",
+              "AI-M30",
+              "AI-M60",
+              "AI-MT30",
+              "AI-MT60",
+              "AI-AS150U"
+            ]
+          },
+          "origin_tier": {
+            "type": "string",
+            "enum": [
+              "USA_MADE",
+              "TAIWAN_TAA"
+            ],
+            "default": "USA_MADE"
+          },
+          "form_factor": {
+            "type": "string",
+            "enum": [
+              "LOOSE_PAIR",
+              "IPC620_PIGTAIL"
+            ],
+            "default": "LOOSE_PAIR"
+          },
+          "annual_pairs": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 50000000
+          },
+          "include_china_comparison": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "sku": "AI-30",
+        "annual_pairs": 100
+      },
+      "key": "shopping.catalog_mcp_estimate_target_band.get"
+    },
+    {
+      "name": "get_compliance_matrix",
+      "title": "get_compliance_matrix",
+      "description": "Return factual procurement and regulatory framing across NDAA FY2020 Sec. 848, ASDA, DCMA US-X Blue UAS, TAA, BAA, DFARS 252.225-7009, FTC Made in USA, and False Claims Act.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.catalog_mcp_get_compliance_matrix.get"
+    },
+    {
+      "name": "get_program_status",
+      "title": "get_program_status",
+      "description": "Return Allied Interconnect current pre-production state, headquarters city, founder attribution, domain check metadata, and UNSET pre-registration identifier fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.catalog_mcp_get_program_status.get"
+    },
+    {
+      "name": "lookup_cross_reference",
+      "title": "lookup_cross_reference",
+      "description": "Search the 52-row legacy-to-Allied connector BOM cross-reference mapping XT, MR, MT, AS150U, QS8-S, XT120, PCB, and panel-mount part codes to Allied AI-US-* (USA-Made) and AI-TW-* (Taiwan TAA) ordering SKUs and orthographic blueprints.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free-text search tokens (for example XT60H-M, MR30, XT90S, AS150U, QS8-S, 12 AWG, panel)."
+          },
+          "family_group": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "XT30",
+              "XT60",
+              "XT90",
+              "MR",
+              "MT",
+              "AS150U",
+              "CUSTOM"
+            ],
+            "default": "ALL"
+          },
+          "sku": {
+            "type": "string",
+            "description": "Optional canonical LOI SKU code (for example AI-60H, AI-M30, AI-AS150U, CUSTOM)."
+          },
+          "anti_spark_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 52,
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.catalog_mcp_lookup_cross_reference.search"
+    },
+    {
+      "name": "calculate_voltage_drop",
+      "title": "calculate_voltage_drop",
+      "description": "Estimate DC wire-harness and mated-connector reference voltage drop, resistance, I^2*R heat loss, and lightest passing AWG (6-20) using IEC 60028 annealed copper (rho_20 = 1.7241e-8 ohm*m, alpha = 0.00393 /C).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "awg": {
+            "type": "integer",
+            "enum": [
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20
+            ],
+            "default": 12,
+            "description": "American Wire Gauge size (6 through 20 even gauges)."
+          },
+          "length_m": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 500,
+            "default": 0.15,
+            "description": "One-way cable run length in meters (e.g., 0.15 for a 150 mm pigtail)."
+          },
+          "current_a": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 500,
+            "default": 30,
+            "description": "DC load current in amperes."
+          },
+          "bus_voltage_v": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 600,
+            "default": 22.2,
+            "description": "Nominal DC bus voltage in volts."
+          },
+          "temp_c": {
+            "type": "number",
+            "minimum": -55,
+            "maximum": 200,
+            "default": 25,
+            "description": "Conductor operating temperature in degrees Celsius."
+          },
+          "sku": {
+            "type": "string",
+            "enum": [
+              "AI-30",
+              "AI-60",
+              "AI-60H",
+              "AI-60I",
+              "AI-90",
+              "AI-90S",
+              "AI-90I",
+              "AI-M30",
+              "AI-M60",
+              "AI-MT30",
+              "AI-MT60",
+              "AI-AS150U",
+              "NONE"
+            ],
+            "default": "AI-60H",
+            "description": "Connector SKU for preliminary per-pole target LLCR reference, or NONE for wire only."
+          },
+          "mated_pairs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 1,
+            "description": "Number of series mated connector pairs in the path."
+          },
+          "conductors_in_loop": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ],
+            "default": 2,
+            "description": "2 for DC round-trip (positive plus return), 1 for a single conductor leg."
+          },
+          "contact_resistance_mohm_override": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50,
+            "description": "Optional override for per-pole mated contact resistance in milliohms."
+          },
+          "max_drop_pct": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 50,
+            "default": 2,
+            "description": "Maximum allowable voltage drop percentage for AWG recommendation."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.catalog_mcp_calculate_voltage_drop.get"
+    }
+  ]
+}

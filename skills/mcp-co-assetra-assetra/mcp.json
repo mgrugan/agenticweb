@@ -1,0 +1,346 @@
+{
+  "name": "co.assetra/assetra",
+  "title": "Assetra: graded trading card prices & portfolio",
+  "description": "PSA/BGS/CGC comps across 8 venues, batch pricing, cert lookup, live auctions & OAuth portfolio.",
+  "url": "https://assetra.co/mcp",
+  "tools": [
+    {
+      "name": "search_cards",
+      "title": "Find a card",
+      "description": "Find graded trading cards and sealed products in Assetra's catalog by name, set, number or year (e.g. \"Charizard base set 1st edition\", \"Moonbreon\", \"Luffy OP05-119\"). Returns card ids, printings, how many sales Assetra has recorded for each, and a reference sale. Each printing (edition, language, variety) is its own card: check set, year and variety match what the user means, and expect the most-traded printing to have the most recorded sales. Use the id with get_card.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Card keywords: name, set, card number, year, variety, language."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Results (default 10)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.assetra_search_cards.search"
+    },
+    {
+      "name": "search_sales",
+      "title": "Search sold comps",
+      "description": "Recorded graded-card sales (sold comps) across Assetra's catalog, 20 per page: sale date, card, grade, USD price, venue and source links. Default sort is date_price (newest first); pass sort='price_desc' for highest/top sales, 'price_asc' for lowest, or 'newest' for most recently recorded. Filter by keywords, grader + grade, exact set, year, game, venue, format (auction/buy_now), language, price range or date window. For one exact card's value, prefer get_card.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Card keywords, e.g. \"Charizard\" or \"Umbreon VMAX alt art\". A grader and grade inside the query (\"PSA 10\") are recognised."
+          },
+          "grader": {
+            "type": "string",
+            "description": "Grading company: PSA, BGS or CGC."
+          },
+          "grade": {
+            "type": "string",
+            "description": "Numeric grade such as 10, 9.5 or 9. For premium tiers use grader BGS with grade \"10 Black Label\", or CGC with \"10 Pristine\"."
+          },
+          "set_key": {
+            "type": "string",
+            "description": "Exact catalog set key from get_set or a /sets/{key} URL, e.g. pokemon-game for Base Set. Limits to that set exactly."
+          },
+          "set": {
+            "type": "string",
+            "description": "Set name as free text (looser than set_key)."
+          },
+          "year": {
+            "type": "string",
+            "description": "Four-digit year."
+          },
+          "brand": {
+            "type": "string",
+            "enum": [
+              "pokemon",
+              "one-piece",
+              "magic-the-gathering",
+              "yu-gi-oh"
+            ],
+            "description": "Game."
+          },
+          "marketplace": {
+            "type": "string",
+            "enum": [
+              "ebay",
+              "goldin",
+              "fanatics",
+              "heritage",
+              "alt",
+              "snkrdunk",
+              "cardova",
+              "pokecolor"
+            ],
+            "description": "Limit to one venue."
+          },
+          "min_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum USD price or bid filter."
+          },
+          "max_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum USD price or bid filter."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Result page, starting at 1. Results link the next page when there is one."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "date_price",
+              "price_desc",
+              "price_asc",
+              "newest"
+            ],
+            "description": "date_price = newest sales first (default); price_desc = highest USD sale price first; price_asc = lowest price; newest = most recently recorded."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "auction",
+              "buy_now"
+            ],
+            "description": "Limit to auction sales or fixed-price (buy_now) sales."
+          },
+          "language": {
+            "type": "string",
+            "description": "Card language, e.g. English, Japanese, Chinese."
+          },
+          "sold_after": {
+            "type": "string",
+            "description": "Only sales on or after YYYY-MM-DD."
+          },
+          "sold_before": {
+            "type": "string",
+            "description": "Only sales on or before YYYY-MM-DD."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.assetra_search_sales.search"
+    },
+    {
+      "name": "search_live_listings",
+      "title": "Search open auctions and listings",
+      "description": "Graded cards for sale right now: auctions (format=auction) and fixed-price listings (format=buy_now), 20 per page, with current bid or ask, end time, venue and links. Pass sort='price_high' for highest-bid / most expensive live lots, sort='delta_low' (or deal=true) for best value deals below comps, sort='most_bids' for most active auctions, sort='ending_soon' for soonest closing (default for auctions), sort='price_low' for cheapest, or sort='newest' for newly listed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Card keywords, e.g. \"Charizard\" or \"Umbreon VMAX alt art\". A grader and grade inside the query (\"PSA 10\") are recognised."
+          },
+          "grader": {
+            "type": "string",
+            "description": "Grading company: PSA, BGS or CGC."
+          },
+          "grade": {
+            "type": "string",
+            "description": "Numeric grade such as 10, 9.5 or 9. For premium tiers use grader BGS with grade \"10 Black Label\", or CGC with \"10 Pristine\"."
+          },
+          "set_key": {
+            "type": "string",
+            "description": "Exact catalog set key from get_set or a /sets/{key} URL, e.g. pokemon-game for Base Set. Limits to that set exactly."
+          },
+          "set": {
+            "type": "string",
+            "description": "Set name as free text (looser than set_key)."
+          },
+          "year": {
+            "type": "string",
+            "description": "Four-digit year."
+          },
+          "brand": {
+            "type": "string",
+            "enum": [
+              "pokemon",
+              "one-piece",
+              "magic-the-gathering",
+              "yu-gi-oh"
+            ],
+            "description": "Game."
+          },
+          "marketplace": {
+            "type": "string",
+            "enum": [
+              "ebay",
+              "goldin",
+              "fanatics",
+              "heritage",
+              "alt",
+              "snkrdunk",
+              "cardova",
+              "pokecolor"
+            ],
+            "description": "Limit to one venue."
+          },
+          "min_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum USD price or bid filter."
+          },
+          "max_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum USD price or bid filter."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Result page, starting at 1. Results link the next page when there is one."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "auction",
+              "buy_now"
+            ],
+            "description": "auction = open auctions; buy_now = fixed price. Omit for both."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "ending_soon",
+              "price_high",
+              "price_low",
+              "delta_low",
+              "most_bids",
+              "newest"
+            ],
+            "description": "price_high = highest bid/price first (use for 'top / most expensive' live auctions); delta_low = best value (% under comps); most_bids = most bids; ending_soon = closing soonest (default for auctions); price_low = lowest price; newest = newly listed."
+          },
+          "ends_within_hours": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Only auctions closing within the next N hours (e.g. 2, 12, 24, 168)."
+          },
+          "deal": {
+            "type": "boolean",
+            "description": "True = only best-value listings priced below recent comps."
+          },
+          "pop_min": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minimum graded population at this grade."
+          },
+          "pop_max": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum graded population at this grade (e.g. 10 for low-pop slabs)."
+          },
+          "autograph": {
+            "type": "boolean",
+            "description": "True = autographed slabs only."
+          },
+          "mba": {
+            "type": "boolean",
+            "description": "True = MBA-verified slabs only."
+          },
+          "authenticity_guarantee": {
+            "type": "boolean",
+            "description": "True = eBay Authenticity Guarantee lots only."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.assetra_search_live_listings.search"
+    },
+    {
+      "name": "get_set",
+      "title": "Set checklist or set directory",
+      "description": "With set_key: that set's checklist (every card number with links to each tracked printing), tracked printings, or detailed PSA specs, plus links to its exact sold and live feeds. Without set_key: the directory of sets ranked by market_cap (or sorted by latest_sale, cards, clusters, population, name, year), filterable by name, game and language.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "set_key": {
+            "type": "string",
+            "description": "Catalog set key, e.g. pokemon-game (Base Set). Omit to list sets."
+          },
+          "query": {
+            "type": "string",
+            "description": "Directory only: set name keywords."
+          },
+          "brand": {
+            "type": "string",
+            "description": "Directory only: game key, e.g. pokemon, one-piece, magic-the-gathering, yu-gi-oh."
+          },
+          "language": {
+            "type": "string",
+            "description": "Directory only: e.g. English, Japanese."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "market_cap",
+              "latest_sale",
+              "cards",
+              "clusters",
+              "population",
+              "name",
+              "year"
+            ],
+            "description": "Directory only: sort order (default market_cap)."
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "checklist",
+              "printings",
+              "specs"
+            ],
+            "description": "Set only: checklist (default, compact), printings (every tracked printing), or specs (detailed grader entries)."
+          },
+          "card": {
+            "type": "string",
+            "description": "Set only: one checklist number, to list that card's printings."
+          },
+          "lang": {
+            "type": "string",
+            "description": "Set specs view only: filter by language."
+          },
+          "variety": {
+            "type": "string",
+            "description": "Set specs view only: filter by variety/edition."
+          },
+          "series": {
+            "type": "string",
+            "description": "Set specs view only: filter by series/subset."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Result page, starting at 1. Results link the next page when there is one."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.assetra_get_set.get"
+    }
+  ]
+}

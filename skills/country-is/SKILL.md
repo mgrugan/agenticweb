@@ -6,13 +6,13 @@ The simplest way to find which country an IP address belongs to.
 - **Website:** https://country.is/
 - **API:** https://api.country.is
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Country of an IP address
 
-`places.country_is_geolocation.get` · `GET /{ip}` · passed 3/3 live tests, ~80 ms
+`places.country_is_geolocation.get` · `GET /{ip}` · passed 3/3 live tests, ~14 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

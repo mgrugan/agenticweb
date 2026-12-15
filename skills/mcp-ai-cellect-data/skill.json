@@ -1,8 +1,8 @@
 {
   "slug": "mcp-ai-cellect-data",
   "name": "Cellect Data — US Real Estate Public Records",
-  "description": "Free US real estate development data: multifamily permits, zoning envelopes & env screens (NJ live).",
-  "category": "data",
+  "description": "Free US real estate MCP & API: permits, tax, zoning, FHA/LIHTC & pro forma across 50 states + DC.",
+  "category": "developer",
   "homepage": "https://www.cellect.ai/data",
   "apiBase": "https://www.cellect.ai/api/data/mcp",
   "source": {
@@ -13,29 +13,127 @@
   "map": null,
   "actions": [
     {
-      "key": "data.data_list_markets.get",
-      "name": "List Live Real Estate Markets",
-      "description": "List US states currently live on Cellect Data with coverage counts, available public record categories, and snapshot dates. Call this first to check which states are supported.",
+      "key": "developer.data_markets_list.get",
+      "name": "List Live US Real Estate Markets",
+      "description": "Use when checking which US states, municipalities, and public real estate datasets are live on Cellect Data. Returns state coverage counts, 2020+ multifamily permit totals, zoning envelope counts, environmental site coverage, and snapshot dates. Strictly zero PII.",
       "method": "MCP",
-      "path": "/list_markets",
-      "operationId": "list_markets",
-      "inputs": [],
+      "path": "/markets_list",
+      "operationId": "markets_list",
+      "inputs": [
+        "intent"
+      ],
       "testedWith": {},
       "tests": [],
       "responseShape": ""
     },
     {
-      "key": "data.data_nj_round4_obligations.get",
-      "name": "NJ Round 4 Affordable Housing Obligations",
-      "description": "New Jersey-specific: query Round 4 (2025–2035) present and prospective affordable housing obligations ranked against 2020+ multi-unit residential deliveries.",
+      "key": "developer.data_markets_screen.get",
+      "name": "Screen US Municipalities Across All 51 Jurisdictions",
+      "description": "Use when a user wants to discover, filter, or rank US municipalities nationwide across all 32,872 municipalities in all 51 live jurisdictions (50 states + DC) by state or US Census region, effective property tax rate %, 2BR HUD Fair Market Rent (FMR), 2020–2025 multifamily permits, curated zoning envelope availability, Opportunity Zones, or population. Supports sorting by permit volume, lowest tax rate, highest 2BR FMR, zoning envelope count, or rent-to-tax ratio. Strictly zero PII.",
       "method": "MCP",
-      "path": "/nj_round4_obligations",
-      "operationId": "nj_round4_obligations",
+      "path": "/markets_screen",
+      "operationId": "markets_screen",
       "inputs": [
+        "states",
+        "state",
+        "region",
+        "max_tax_rate_pct",
+        "min_tax_rate_pct",
+        "min_fmr_2br",
+        "max_fmr_2br",
+        "min_mf_units_2020_2025",
+        "has_zoning_envelopes",
+        "has_qoz",
+        "min_population",
+        "sort_by",
+        "limit",
+        "intent"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "developer.data_housing_obligations_list.get",
+      "name": "List Statutory Affordable Housing Obligations",
+      "description": "Use when a user asks about statutory affordable housing obligations, Mount Laurel / NJ Round 4 (2025–2035) present and prospective need, or municipal housing delivery gaps for rezoning and inclusionary development plays. Currently live for New Jersey (state='NJ').",
+      "method": "MCP",
+      "path": "/housing_obligations_list",
+      "operationId": "housing_obligations_list",
+      "inputs": [
+        "state",
         "county",
         "min_prospective_need",
         "sort_by",
-        "limit"
+        "limit",
+        "intent"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "developer.data_federal_fmr_get.get",
+      "name": "Look Up US HUD Fair Market Rents (FMR) & QOZ Counts",
+      "description": "Search US HUD Fair Market Rents (0BR, 1BR, 2BR, 3BR, 4BR) across all 2,622 HUD metro and county FMR areas by city/metro/county query or two-letter state code, plus Opportunity Zone tract counts. Zero PII.",
+      "method": "MCP",
+      "path": "/federal_fmr_get",
+      "operationId": "federal_fmr_get",
+      "inputs": [
+        "query",
+        "state",
+        "limit",
+        "intent"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "developer.data_federal_lihtc_search.search",
+      "name": "Search HUD LIHTC Projects & FHA Multifamily Loans",
+      "description": "Search zero-PII HUD LIHTC affordable housing projects (units, low-income units, allocation amount, placed-in-service year) or FHA-insured multifamily properties (221(d)(4)/223(f): units, loan amount, latest DSCR, REAC score) across the live states (NJ, NY, PA, CT, TX, FL, IL, CO, WA, OR, DC, MD, CA, GA, NC, AZ, TN, VA, MA, OH, MI, MN, MO, IN, UT, NV, SC, AL, KY, LA, WI, OK, IA, AR, KS, MS, NE, NM, ID, WV, HI, NH, ME, RI, MT, DE, SD, ND, AK, VT, WY).",
+      "method": "MCP",
+      "path": "/federal_lihtc_search",
+      "operationId": "federal_lihtc_search",
+      "inputs": [
+        "dataset",
+        "state",
+        "city",
+        "zip",
+        "min_units",
+        "limit",
+        "intent"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "developer.data_federal_fha_search.search",
+      "name": "Search HUD FHA Multifamily Loans & QOZ Tract Counts",
+      "description": "Search zero-PII HUD FHA-insured multifamily loans nationwide (17,753 loans across all 50 states + DC: 221(d)(4) new construction, 223(f)/223(a)(7) refi/acquisition, 542(c) risk-sharing, 232 healthcare) by state, city/county, program, unit count range, and minimum loan amount, plus state Opportunity Zone (QOZ) tract counts (7,827 tracts). Strictly zero PII.",
+      "method": "MCP",
+      "path": "/federal_fha_search",
+      "operationId": "federal_fha_search",
+      "inputs": [
+        "state",
+        "city",
+        "program",
+        "min_units",
+        "max_units",
+        "min_loan_amount",
+        "sort_by",
+        "limit",
+        "intent"
       ],
       "testedWith": {
         "limit": 3
@@ -46,29 +144,39 @@
   ],
   "rejected": [
     {
-      "operationId": "muni_benchmark",
-      "path": "/muni_benchmark",
+      "operationId": "markets_benchmark_get",
+      "path": "/markets_benchmark_get",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "zoning_envelopes",
-      "path": "/zoning_envelopes",
+      "operationId": "zoning_envelopes_get",
+      "path": "/zoning_envelopes_get",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "env_site_screen",
-      "path": "/env_site_screen",
+      "operationId": "environment_sites_screen",
+      "path": "/environment_sites_screen",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "mf_pipeline_compare",
-      "path": "/mf_pipeline_compare",
+      "operationId": "markets_compare",
+      "path": "/markets_compare",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "pro_forma_quick_screen",
+      "path": "/pro_forma_quick_screen",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "nj_approvals_path",
+      "path": "/nj_approvals_path",
       "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "4d51ce604c524d218a960b7fa4269f90",
-    "screenedAt": "2026-12-07T23:35:33.135Z",
+    "toolsHash": "855f83cd34160e31e74279ed2ba8c048",
+    "screenedAt": "2026-12-15T07:24:59.907Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -77,6 +185,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-07T23:35:33.135Z",
+  "generatedAt": "2026-12-15T07:24:59.907Z",
   "agentVersion": "0.1.0"
 }

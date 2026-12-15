@@ -7,7 +7,7 @@
     {
       "name": "get_snow_report",
       "title": "Global snow report",
-      "description": "Get the global snow report with top-ranked resorts by snow conditions. Returns resorts sorted by SnowSure score, forecast, or recent snowfall. Use this for \"where has the best snow?\" or \"top ski resorts right now\" queries. Each row carries forecast7dCm and forecastHorizonDays; forecast14dCm is present only for a caller entitled to the fortnight (SnowSure Pro, or a resort in a signed-in reader's My Mountains), so read forecastHorizonDays before naming a forecast total. Each row also carries forecast7dBands: the free seven days at base, mid and summit, each with the elevation its run was made at",
+      "description": "The global snow report: resorts ranked by SnowSure score, by forecast, or by recent snowfall. Answers \"where has the best snow?\" and \"top ski resorts right now\". Each row carries forecast7dCm and forecastHorizonDays; forecast14dCm is present only for a caller entitled to the fortnight (SnowSure Pro, or a resort in a signed-in reader's My Mountains), so forecastHorizonDays says which total a row holds. Each row also carries forecast7dBands: the seven days at base, mid and summit, each with the elevation its run was made at, because rain at the base can be snow at the summit.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -41,40 +41,9 @@
       "key": "tools.snow_get_snow_report.get"
     },
     {
-      "name": "get_powder_reels",
-      "title": "Powder Reels storm timelapses",
-      "description": "Powder Reels — SnowSure archived storm timelapses with verified accumulation data burned into the frames (\"Proof of Powder\"). Use for \"how much did it snow at X last night\", \"show me the storm at Alta\", \"biggest powder days this season\", or any request for storm footage / timelapse / receipts. Returns reels newest-first with watch links.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "resort": {
-            "type": "string",
-            "description": "Optional resort slug or name to filter, e.g. \"alta\" or \"Portillo\"."
-          },
-          "slug": {
-            "type": "string",
-            "description": "Same as `resort`: pass either one."
-          },
-          "date": {
-            "type": "string",
-            "description": "Optional storm date (YYYY-MM-DD) — requires resort"
-          },
-          "limit": {
-            "type": "number",
-            "description": "Number of reels to return (default: 5, max: 20)"
-          }
-        }
-      },
-      "verified": true,
-      "testedWith": {
-        "limit": 3
-      },
-      "key": "tools.snow_get_powder_reels.get"
-    },
-    {
       "name": "search_resorts",
       "title": "Search resorts",
-      "description": "Search for ski resorts by name, country, region, or US state / Canadian province (name or code, e.g. \"Idaho\", \"ID\", \"BC\"). Returns matching resorts with basic conditions. Use for \"find resorts in [location]\" or \"search [name]\" queries.",
+      "description": "Finds ski resorts by name, country, region, or US state or Canadian province (name or code, such as \"Idaho\", \"ID\" or \"BC\"). Returns the matching resorts with their slugs and basic conditions.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -97,6 +66,41 @@
         "limit": 3
       },
       "key": "tools.snow_search_resorts.search"
+    },
+    {
+      "name": "find_best_powder",
+      "title": "Find fresh powder",
+      "description": "Resorts with the freshest snow right now, sorted by snowfall in the last 24 hours. Answers \"where is it snowing?\" and \"where is the fresh powder?\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "minSnowfall": {
+            "type": "number",
+            "description": "Minimum 24h snowfall in cm to include (default: 5)"
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "europe",
+              "north-america",
+              "asia",
+              "oceania",
+              "south-america",
+              "africa"
+            ],
+            "description": "Filter by region"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Number of results (default: 10)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.snow_find_best_powder.search"
     }
   ]
 }

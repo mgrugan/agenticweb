@@ -6,7 +6,7 @@ Search City of Los Angeles map datasets: zoning, permits, council districts, inf
 - **Website:** https://geohub.lacity.org/
 - **API:** https://geohub.lacity.org
 - **robots.txt:** 6 rules apply, crawl delay 60s
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 

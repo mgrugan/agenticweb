@@ -1,9 +1,14 @@
-# Calleri Zürich
+# Cavaliere Calleri
 
-Browse Calleri Zurich's public catalogue, catering offers, prices and enquiry links.
+Italian café and deli in Zürich-Oerlikon. Plan catering, find gifts, BUGAN coffee and opening hours.
 
-Hosted MCP server `https://mcp.calleri.ch/mcp`, listed in the official MCP registry as `ch.calleri/catalog`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.calleri.ch/mcp`, listed in the official MCP registry as `ch.calleri/catalog`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
-- **Calleri-Angebote suchen** (`tools.catalog_list_tavolata_offers.get`): Durchsucht die veröffentlichten Partyservice- und Bottega-Angebote von Calleri in Zürich. Gibt Artikelnummern, Verkaufseinheiten, veröffentlichte Preise und Angebotslinks zurück.
+- **Calleri-Angebote suchen** (`search.catalog_list_tavolata_offers.get`): List published offers with IDs, units, CHF prices and links in the guest’s locale. For Bottega products and origins use list_bottega_products, including when there are no priced offers.
+- **Specialty Coffee & Öffnungszeiten bei Cavaliere Calleri** (`search.catalog_get_specialty_coffee.get`): Cavaliere Calleri in Zürich-Oerlikon: café and shop opening hours (Öffnungszeiten), Google Maps for holiday hours, specialty coffee (Spezialitätenkaffee), BUGAN Coffee Lab beans and subscriptions, and sourced competition results.
+- **Bottega · Spezialitäten entdecken** (`search.catalog_list_bottega_products.get`): Search Calleri’s multilingual product pages by brand, name, origin, production method or pairing. Includes Calleri’s jarred specialities, olive oils, aceto balsamico, Italian wines, panettone and pandoro. Use get_bottega_product with the returned slug and locale for sources, serving suggestions and enquiries. Only describe documented taste and production details. A search match does not guarantee stock or handwork.
+- **Cavaliere Calleri · Öffnungszeiten, Anfahrt und Kontakt** (`search.catalog_get_visit_info.get`): Find Cavaliere Calleri in Zürich-Oerlikon, plan directions, check regular shop and café hours today or on a date, call or make a non-binding inquiry. For holidays and exceptions refer to mapsUrl. These are not event booking times.
+- **Apéro und Catering planen · Cavaliere Calleri** (`search.catalog_plan_catering.get`): Plan an Italian apéro, buffet or tavolata. Each call is independent. After an explicit no (e.g. “keine Einschränkungen”), send menuStyle="standard" with known event details on every call for this event. Never assume no. If unanswered, first ask just once about vegetarian, vegan or other dietary needs. On needs_brief check the conversation before asking and follow clientHint. Never retry unchanged. For needs_event complete eventArgs. For strict exclusions or allergies use menuStyle="kitchen_review" with locale alone. Never send personal details or promise safety, availability, a booking or a fi
+- **Cavaliere Calleri · Geschenkkorb auswählen** (`search.catalog_recommend_gift_basket.get`): Suggest Italian gift hampers by occasion, CHF budget and quantity. Share the chosen alternative’s inquiryUrl unchanged to prefill its editable form, including any alcohol-free request. Custom requests are welcome. Only Calleri can confirm contents, availability, price and collection.

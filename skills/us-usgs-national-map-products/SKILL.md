@@ -6,13 +6,13 @@ List the national map datasets (elevation, hydrography, boundaries, imagery) and
 - **Website:** https://tnmaccess.nationalmap.gov/api/v1/docs
 - **API:** https://tnmaccess.nationalmap.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List National Map datasets
 
-`places.us_usgs_national_map_catalogue.list` · `GET /api/v1/datasets` · passed 3/3 live tests, ~356 ms
+`places.us_usgs_national_map_catalogue.list` · `GET /api/v1/datasets` · passed 3/3 live tests, ~258 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Find downloadable products for a dataset and bounding box
 
-`places.us_usgs_national_map_catalogue2.list` · `GET /api/v1/products` · passed 3/3 live tests, ~349 ms
+`places.us_usgs_national_map_catalogue2.list` · `GET /api/v1/products` · passed 3/3 live tests, ~4177 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

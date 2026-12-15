@@ -1,0 +1,213 @@
+{
+  "name": "com.citematerial/citematerial",
+  "title": "CiteMaterial",
+  "description": "Industrial raw-material intelligence: 25 tools — scenarios, BOM exposure, as-of, forecast ledger",
+  "url": "https://citematerial.com/mcp",
+  "tools": [
+    {
+      "name": "list_materials",
+      "title": "list_materials",
+      "description": "List physical materials tracked by CiteMaterial with verified observation counts, entity coverage, disruption counts, and latest benchmark prices. Served from the static /api/v1/materials.json artefact. Results are paginated: pass the returned nextCursor as cursor to fetch the next page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Optional category filter (Metals, Energy, Chemicals, Fertilizers, Industrial fibres)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum records to return in this page (1-100, default 25)"
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination cursor from a previous response (nextCursor); omit for the first page"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.citematerial_list_materials.get"
+    },
+    {
+      "name": "list_disruptions",
+      "title": "list_disruptions",
+      "description": "Retrieve verified supply disruptions from the static /api/v1/disruptions.json artefact. Unverified automated detection signals are excluded unless include_unverified is true. Results are paginated and returned as summary records by default; pass detail=\"full\" for complete dossiers (impact assessments, lifecycle history).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "material": {
+            "type": "string",
+            "description": "Optional material slug filter"
+          },
+          "stage": {
+            "type": "string",
+            "description": "Optional lifecycle stage (detected, under_verification, verified, active, recovering, resolved)"
+          },
+          "include_unverified": {
+            "type": "boolean",
+            "description": "Include the unverified automated detection queue (default false)"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "full"
+            ],
+            "description": "summary (default) returns identity, classification, and provenance fields only; full returns the complete dossier records"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum records to return in this page (1-100, default 25)"
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination cursor from a previous response (nextCursor); omit for the first page"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.citematerial_list_disruptions.get"
+    },
+    {
+      "name": "get_health",
+      "title": "get_health",
+      "description": "Return the CiteMaterial dataset health artefact (/api/v1/health.json): dataset version, pipeline counts, and source freshness summary. Reduced remote equivalent of the local get_source_freshness tool (no live review-queue or conflict counts).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.citematerial_get_health.get"
+    },
+    {
+      "name": "search_entities",
+      "title": "search_entities",
+      "description": "Search normalized industrial companies and production facilities from the static /api/v1/companies.json and /api/v1/facilities.json artefacts, with optional material, country, and facility-status filters. Results are paginated per list: pass the returned nextCursor as cursor to fetch the next page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "material": {
+            "type": "string",
+            "description": "Filter by canonical material slug"
+          },
+          "country": {
+            "type": "string",
+            "description": "Filter by ISO-3166 alpha-3 country code (e.g. USA, CHL, COD, NLD)"
+          },
+          "status": {
+            "type": "string",
+            "description": "Optional facility operating status filter (operating, curtailed, suspended, commissioning, idle, partial-ramp)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum companies and facilities to return each per page (1-100, default 25)"
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination cursor from a previous response (nextCursor); omit for the first page"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.citematerial_search_entities.search"
+    },
+    {
+      "name": "search_materials",
+      "title": "search_materials",
+      "description": "Search tracked materials by free-text query (case-insensitive substring matched against name, slug, symbol, category, and group) with optional exact category or group filters. Returns summary projections with cursor pagination. Served from the static /api/v1/materials.json artefact. Use list_materials for the plain paginated catalogue without text search.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Case-insensitive substring matched against name, material_id, symbol, category, and group"
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional exact category filter (Metals, Energy, Chemicals, Fertilizers, Gases, Minerals, Industrial fibres)"
+          },
+          "group": {
+            "type": "string",
+            "description": "Optional exact group filter (e.g. Base metal, Battery material, Noble gas)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum records to return in this page (1-100, default 25)"
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination cursor from a previous response (nextCursor); omit for the first page"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.citematerial_search_materials.search"
+    },
+    {
+      "name": "get_disruptions",
+      "title": "get_disruptions",
+      "description": "Retrieve verified supply disruptions from the static /api/v1/disruptions.json artefact. Unverified automated detection signals are excluded unless include_unverified is true. Results are paginated and returned as summary records by default; pass detail=\"full\" for complete dossiers (impact assessments, lifecycle history). Canonical successor to list_disruptions, which remains available with identical semantics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "material": {
+            "type": "string",
+            "description": "Optional material slug filter"
+          },
+          "stage": {
+            "type": "string",
+            "description": "Optional lifecycle stage (detected, under_verification, verified, active, recovering, resolved)"
+          },
+          "include_unverified": {
+            "type": "boolean",
+            "description": "Include the unverified automated detection queue (default false)"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "full"
+            ],
+            "description": "summary (default) returns identity, classification, and provenance fields only; full returns the complete dossier records"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum records to return in this page (1-100, default 25)"
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque pagination cursor from a previous response (nextCursor); omit for the first page"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.citematerial_get_disruptions.get"
+    }
+  ]
+}

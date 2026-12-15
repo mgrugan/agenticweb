@@ -1,8 +1,8 @@
 # American Adventurer Camps: National Forest & BLM Camping
 
-National forest and BLM free camping records, weather, posted fire orders, water. No sign-in.
+National forest and BLM free camping, rough roads, 4x4 trails and trip plans. No sign-in.
 
-Hosted MCP server `https://davelalande.com/mcp`, listed in the official MCP registry as `com.davelalande/camps`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://davelalande.com/mcp`, listed in the official MCP registry as `com.davelalande/camps`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

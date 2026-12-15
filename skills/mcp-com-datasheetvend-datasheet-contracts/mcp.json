@@ -351,6 +351,146 @@
             "default": true,
             "description": "Count battery self-discharge.",
             "type": "boolean"
+          },
+          "battery_internal_resistance_ohm": {
+            "description": "Cell's internal resistance, ohms, to check the voltage under the peak. Not checked when missing.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "events": {
+            "default": [],
+            "description": "Things that run on their own schedule, apart from the main cycle.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "What it is, e.g. 'LoRa uplink' or 'Sensor read'."
+                },
+                "every_s": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 31536000,
+                  "description": "Seconds between starts, e.g. 900 for every 15 minutes."
+                },
+                "duration_ms": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 86400000,
+                  "description": "How long it lasts each time, milliseconds."
+                },
+                "current_ua": {
+                  "description": "Current while it runs, uA, on top of the board load.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "max_current_ua": {
+                  "description": "Worst-case current, uA. Default: current_ua.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "charge_uc": {
+                  "description": "Charge per event, uC (uA x s), e.g. from Nordic's Online Power Profiler. Replaces current x duration for the average.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "includes_processor": {
+                  "default": false,
+                  "description": "Add the active (processor) current during the event.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "label",
+                "every_s",
+                "duration_ms"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "target_runtime_years": {
+            "description": "Lifetime the design must reach, years. Adds a budget to the answer.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "battery_temperature_c": {
+            "description": "Temperature the battery runs at, degrees C.",
+            "type": "number",
+            "minimum": -60,
+            "maximum": 150
+          },
+          "battery_capacity_at_temperature_pct": {
+            "description": "What the cell delivers at that temperature, percent of rated, from the maker's curve. Not adjusted when missing.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200
+          },
+          "leakage_paths": {
+            "default": [],
+            "description": "Pull-ups and dividers that draw current in every phase.",
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "What it is, e.g. 'I2C pull-ups' or 'Battery divider'."
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "pullup",
+                    "divider"
+                  ],
+                  "description": "pullup draws only while its line is held low; divider draws all the time."
+                },
+                "resistance_kohm": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1000000,
+                  "description": "Pull-up resistance, or the divider's total (top + bottom), kilohms."
+                },
+                "voltage_v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "Voltage across it: the pull-up's rail, or the rail the divider spans."
+                },
+                "low_share_pct": {
+                  "default": 100,
+                  "description": "Pull-up only: percent of the time the line is held low.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "count": {
+                  "default": 1,
+                  "description": "How many identical paths.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "label",
+                "kind",
+                "resistance_kohm",
+                "voltage_v"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "additionalProperties": false
@@ -358,132 +498,6 @@
       "verified": true,
       "testedWith": {},
       "key": "tools.datasheet_contracts_datasheetvend_estimate_power.get"
-    },
-    {
-      "name": "datasheetvend_check_bootstrap_pins",
-      "title": "Check MCU bootstrap and strapping pin circuits",
-      "description": "Check MCU bootstrap and strapping pin circuits (ESP32 v5.2 and STM32G031K8) using loaded Thevenin voltage intervals across internal pull resistance bounds and external resistor tolerances, exact PDF-verified VIH/VIL thresholds, reset RC rise time, and non-volatile silicon overrides (ESP32 EFUSE_SDIO_FORCE/TIEH, STM32G0 nBOOT_SEL and empty-flash check). Returns an honest 4-state verdict (SAFE_TO_BOOT, CONDITIONAL, UNSAFE, UNKNOWN) with per-pin voltage ranges, formulas, and datasheet page citations. Free, no API key, no model call.",
-      "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
-        "type": "object",
-        "properties": {
-          "part_id": {
-            "type": "string",
-            "enum": [
-              "esp32",
-              "stm32g031k8"
-            ],
-            "description": "Verified MCU specification ID."
-          },
-          "vdd_v": {
-            "default": 3.3,
-            "description": "Supply rail voltage VDD in volts.",
-            "type": "number",
-            "minimum": 1.2,
-            "maximum": 5.5
-          },
-          "pins": {
-            "default": [],
-            "description": "External wiring attached to strapping pins.",
-            "maxItems": 32,
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "pin_id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 32
-                },
-                "wiring": {
-                  "type": "string",
-                  "enum": [
-                    "unconnected",
-                    "pull_up",
-                    "pull_down",
-                    "led_to_gnd",
-                    "led_to_vdd",
-                    "external_ic_or_shifter"
-                  ]
-                },
-                "resistor_kohm": {
-                  "default": 10,
-                  "type": "number",
-                  "minimum": 0.01,
-                  "maximum": 10000
-                },
-                "tolerance_pct": {
-                  "default": 5,
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 50
-                }
-              },
-              "required": [
-                "pin_id",
-                "wiring"
-              ]
-            }
-          },
-          "reset_r_kohm": {
-            "description": "Optional EN/NRST pull-up resistor in kOhm.",
-            "type": "number",
-            "exclusiveMinimum": 0,
-            "maximum": 10000
-          },
-          "reset_c_nf": {
-            "description": "Optional EN/NRST capacitor in nF.",
-            "type": "number",
-            "exclusiveMinimum": 0,
-            "maximum": 1000000
-          },
-          "esp32_flash_voltage_v": {
-            "anyOf": [
-              {
-                "type": "number",
-                "const": 3.3
-              },
-              {
-                "type": "number",
-                "const": 1.8
-              }
-            ]
-          },
-          "esp32_efuse_sdio": {
-            "type": "string",
-            "enum": [
-              "unknown",
-              "unprogrammed",
-              "force_3v3",
-              "force_1v8"
-            ]
-          },
-          "stm32_nboot_sel": {
-            "type": "string",
-            "enum": [
-              "unknown",
-              "boot0_pin_enabled",
-              "option_byte_flash_only"
-            ]
-          },
-          "stm32_flash_state": {
-            "type": "string",
-            "enum": [
-              "unknown",
-              "programmed",
-              "empty"
-            ]
-          }
-        },
-        "required": [
-          "part_id"
-        ]
-      },
-      "verified": true,
-      "testedWith": {
-        "part_id": "esp32"
-      },
-      "key": "tools.datasheet_contracts_datasheetvend_check_bootstra.get"
     }
   ]
 }

@@ -6,13 +6,13 @@ Working papers from the National Bureau of Economic Research, the leading US eco
 - **Website:** https://www.nber.org/papers
 - **API:** https://www.nber.org
 - **robots.txt:** 40 rules apply
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search working papers; newest first when no words are given
 
-`finance.nber_working_papers_research.search` · `GET /api/v1/working_page_listing/contentType/working_paper/_/_/search` · passed 3/3 live tests, ~307 ms
+`finance.nber_working_papers_research.search` · `GET /api/v1/working_page_listing/contentType/working_paper/_/_/search` · passed 3/3 live tests, ~255 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

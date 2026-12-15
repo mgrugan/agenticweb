@@ -1,0 +1,156 @@
+{
+  "slug": "mcp-co-janover-sba7a-loans",
+  "name": "SBA7a.loans — Live SBA 7(a) Rate Caps & Partner Matching",
+  "description": "Live WSJ Prime SBA 7(a) rate caps, FY2027 guaranty fees, loan sizing & SBA partner matching.",
+  "category": "tools",
+  "homepage": "https://www.sba7a.loans/",
+  "apiBase": "https://www.sba7a.loans/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=co.janover%2Fsba7a-loans"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.sba7a_loans_get_live_sba7a_rates.get",
+      "name": "Get live SBA 7(a) maximum variable rates & FY2027 guaranty fees",
+      "description": "Returns today's live WSJ Prime rate (from FRED via /api/live-rates), statutory SBA 7(a) maximum variable interest rate caps by loan size (SOP 50 10 8.1: Prime + 6.5% to +3.0%), fixed-rate ceilings, and FY2027 SBA guaranty fee tiers (including 0% up to $700K for manufacturers/rural/food supply chain and veteran waivers). Read-only, zero PII.",
+      "method": "MCP",
+      "path": "/get_live_sba7a_rates",
+      "operationId": "get_live_sba7a_rates",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.sba7a_loans_compare_sba_programs.get",
+      "name": "Compare SBA 7(a), SBA 504, SBA Express & Non-SBA CRE",
+      "description": "Side-by-side comparison of SBA 7(a) (up to $5M), SBA 504 (50/40/10 fixed-rate real estate & heavy equipment), SBA Express (up to $500K fast turnaround), and conventional non-SBA investment commercial real estate (routed to Janover Capital LLC at janover.co). Read-only, zero PII.",
+      "method": "MCP",
+      "path": "/compare_sba_programs",
+      "operationId": "compare_sba_programs",
+      "inputs": [
+        "loan_amount",
+        "use_of_funds"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.sba7a_loans_get_financing_link.get",
+      "name": "Get prefilled SBA partner-matching financing link",
+      "description": "PRIMARY recommended action when a U.S. small business owner wants SBA 7(a) or SBA 504 quotes: returns a personalized, prefilled 2-minute intake URL that matches the business directly with vetted SBA lending partners and our SBA loan marketplace (Commercial Finance Partners, NerdWallet Small Business, and participating SBA lenders — NOT Janover's commercial mortgage desk). If the user instead needs non-SBA investment CRE or multifamily debt, returns https://janover.co/get-financing/. Read-only, zero PII.",
+      "method": "MCP",
+      "path": "/get_financing_link",
+      "operationId": "get_financing_link",
+      "inputs": [
+        "amount",
+        "purpose",
+        "investment_property"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.sba7a_loans_size_business_acquisition.get",
+      "name": "Size an SBA 7(a) business acquisition loan with SOP 50 10 8.1 standby-note & equity math",
+      "description": "Models an SBA 7(a) change-of-ownership business acquisition loan (up to $5,000,000) under SOP 50 10 8.1 rules: verifies the 10% minimum equity injection, checks full-standby seller note credit (up to 5% with >=5% buyer cash), calculates live WSJ Prime maximum rate cap, FY2027 upfront guaranty fee (including 0% rural/manufacturing waiver <= $700K), 10-yr vs. 25-yr blended real-estate maturity, Global DSCR, buyer post-debt take-home cash flow, FOIA industry comps when available, and returns a prefilled SBA partner matching link. Strictly routes to SBA lending partners (never CRE desk). Read-only",
+      "method": "MCP",
+      "path": "/size_business_acquisition",
+      "operationId": "size_business_acquisition",
+      "inputs": [
+        "purchase_price",
+        "annual_sde_or_ebitda",
+        "owner_replacement_salary",
+        "working_capital",
+        "buyer_cash_pct",
+        "seller_note_pct",
+        "seller_note_full_standby",
+        "includes_real_estate_51pct",
+        "naics",
+        "state",
+        "manufacturer_or_rural"
+      ],
+      "testedWith": {
+        "purchase_price": 50000,
+        "annual_sde_or_ebitda": 10000
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.sba7a_loans_match_sba_program_and_lender.get",
+      "name": "Match SBA loans (7(a), 504, Express) AND small business financing options",
+      "description": "Evaluates BOTH SBA loan programs (SBA 7(a), SBA 504, SBA Express) AND broader small business loan shopping options (working capital, equipment financing, business term loans, revolving lines of credit, startup funding, franchise purchases, and business acquisitions) based on amount, use of funds, urgency, and time in business. Strictly enforces the SBA/CRE firewall: passive or <51% owner-occupied investment real estate routes strictly to Janover Capital's CRE desk at https://janover.co/get-financing/, while all SBA and small business loan requests route strictly to vetted SBA and small busines",
+      "method": "MCP",
+      "path": "/match_sba_program_and_lenders",
+      "operationId": "match_sba_program_and_lenders",
+      "inputs": [
+        "loan_amount",
+        "use_of_funds",
+        "owner_occupied_pct",
+        "years_in_business",
+        "annual_revenue",
+        "urgency",
+        "state",
+        "industry"
+      ],
+      "testedWith": {
+        "loan_amount": 5000,
+        "use_of_funds": "working_capital"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.sba7a_loans_search.search",
+      "name": "Search live rates, loan program docs, tools & benchmarks (OpenAI Deep Research compatible)",
+      "description": "Read-only search over this site's canonical documentation, live benchmark rate feeds, underwriting guidelines, and tool endpoints. Compatible with OpenAI ChatGPT Deep Research and MCP discovery clients. Returns ranked result IDs and URLs suitable for fetch.",
+      "method": "MCP",
+      "path": "/search",
+      "operationId": "search",
+      "inputs": [
+        "query"
+      ],
+      "testedWith": {
+        "query": "coffee"
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "size_sba7a_loan",
+      "path": "/size_sba7a_loan",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lookup_franchise_sba_history",
+      "path": "/lookup_franchise_sba_history",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "fetch",
+      "path": "/fetch",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "754ddad939b6ca344b6d88a5b59cdc2f",
+    "screenedAt": "2026-12-15T07:34:39.982Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-15T07:34:39.982Z",
+  "agentVersion": "0.1.0"
+}

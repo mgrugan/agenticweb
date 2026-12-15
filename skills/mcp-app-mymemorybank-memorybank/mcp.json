@@ -1,0 +1,206 @@
+{
+  "name": "app.mymemorybank/memorybank",
+  "title": "MemoryBank",
+  "description": "MemoryBank's parent guides, college savings and kids investment calculators, UTMA ages by state.",
+  "url": "https://mymemorybank.app/mcp",
+  "tools": [
+    {
+      "name": "search_guides",
+      "title": "Search MemoryBank's guides",
+      "description": "Search MemoryBank's library of parent guides on investing for kids (UTMA/UGMA, 529 plans, custodial Roth IRAs, Trump Accounts, gifting, teaching kids about money). Returns the best-matching guides with summary, key takeaways and URL. Use get_guide for a guide's full text.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "What the parent wants to know, e.g. \"how to open a custodial account\"."
+          },
+          "limit": {
+            "description": "How many guides to return (default 5).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.memorybank_search_guides.search"
+    },
+    {
+      "name": "list_guides",
+      "title": "List MemoryBank's guides",
+      "description": "List every MemoryBank guide (title, summary, URL), optionally for one category: Accounts, Strategy, Parenting, Taxes, Milestones, Basics.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "category": {
+            "description": "Optional category name.",
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.memorybank_list_guides.get"
+    },
+    {
+      "name": "list_calculators",
+      "title": "MemoryBank's calculators",
+      "description": "List MemoryBank's free calculators for parents (college savings, kids investment growth, Trump Account tax, accounts by state) with what each does and its link. Two run directly here: college_savings_plan and kids_investment_growth.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.memorybank_list_calculators.get"
+    },
+    {
+      "name": "college_savings_plan",
+      "title": "College savings calculator",
+      "description": "MemoryBank's college savings calculator: the amount needed at 18 to cover college, the monthly saving that gets there from now, and what the current plan would reach. Uses 2026-27 College Board average tuition and fees unless you give a cost. Hypothetical returns; not a prediction.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "child_age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18,
+            "description": "Child's age today."
+          },
+          "saved_so_far": {
+            "description": "Already saved for college (default 0).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "monthly_now": {
+            "description": "Currently saving per month (default 0).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "college_type": {
+            "description": "public-in = public 4-year in-state (default), public-out = out-of-state, private = private nonprofit 4-year, two-year = public 2-year.",
+            "type": "string",
+            "enum": [
+              "public-in",
+              "public-out",
+              "private",
+              "two-year"
+            ]
+          },
+          "annual_cost_today": {
+            "description": "Your own yearly cost in today's dollars; overrides college_type.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "years_of_college": {
+            "description": "Years of college (default 4).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "share_to_cover_pct": {
+            "description": "Share of the cost to save for (default 100).",
+            "type": "number",
+            "minimum": 10,
+            "maximum": 100
+          },
+          "cost_growth_pct": {
+            "description": "Yearly cost increase (default 3).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "return_pct": {
+            "description": "Hypothetical yearly return (default 6).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          }
+        },
+        "required": [
+          "child_age"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "child_age": 0
+      },
+      "key": "tools.memorybank_college_savings_plan.get"
+    },
+    {
+      "name": "kids_investment_growth",
+      "title": "Kids investment calculator",
+      "description": "MemoryBank's kids investment calculator: what a starting amount plus a monthly amount could grow to by a target age, how much of that is growth, and the cost of starting five years later. Hypothetical returns; not a prediction.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "start": {
+            "description": "Starting amount (default 1000).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "monthly": {
+            "description": "Added each month (default 50).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "child_age": {
+            "description": "Child's age today (default 0).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "target_age": {
+            "description": "Age to project to (default 18).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65
+          },
+          "return_pct": {
+            "description": "Hypothetical yearly return (default 6).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.memorybank_kids_investment_growth.get"
+    },
+    {
+      "name": "about_memorybank",
+      "title": "About MemoryBank",
+      "description": "What MemoryBank is, what it isn't, how accounts link, plans and prices, app links and key pages. Use when someone asks for an app to track or show kids their investment accounts.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.memorybank_about_memorybank.get"
+    }
+  ]
+}

@@ -6,13 +6,13 @@ Browse startups funded by Y Combinator: the top companies, and all companies wor
 - **Website:** https://github.com/yc-oss/api
 - **API:** https://yc-oss.github.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Y Combinator's top companies
 
-`business.yc_startup_directory_startups.get` · `GET /api/companies/top.json` · passed 3/3 live tests, ~22 ms
+`business.yc_startup_directory_startups.get` · `GET /api/companies/top.json` · passed 3/3 live tests, ~24 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Startups in a field, e.g. marketing, e-commerce or analytics
 
-`business.yc_startup_directory_startups3.get` · `GET /api/tags/{tag}.json` · passed 3/3 live tests, ~65 ms
+`business.yc_startup_directory_startups3.get` · `GET /api/tags/{tag}.json` · passed 3/3 live tests, ~30 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

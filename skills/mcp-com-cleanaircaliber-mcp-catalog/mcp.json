@@ -1,0 +1,238 @@
+{
+  "name": "com.cleanaircaliber.mcp/catalog",
+  "title": "Clean Air Caliber Commercial Air Purification MCP",
+  "description": "Search HEPA/VOC air purifiers and dehumidifiers, calculate 4-ACH CFM sizing, and compare specs.",
+  "url": "https://mcp.cleanaircaliber.com/mcp",
+  "tools": [
+    {
+      "name": "search_air_purifiers",
+      "title": "Search Clean Air Caliber Catalog",
+      "description": "Search 249+ active Clean Air Caliber products (303 variants): deep-bed carbon & HEPA purifiers, AlorAir crawlspace/commercial dehumidifiers, HEPA air scrubbers, ventilation fans, air movers, filters, and IAQ lab tests.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keywords, SKU, brand, pollutant, or equipment type (e.g. 'AlorAir HEPA 550', 'crawlspace dehumidifier', 'wildfire smoke')."
+          },
+          "product_type": {
+            "type": "string"
+          },
+          "vendor": {
+            "type": "string",
+            "description": "Filter by brand (e.g. 'AlorAir', 'Airpura', 'AllerAir', 'Austin Air', 'SimpleLab')."
+          },
+          "min_price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "min_cfm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "min_carbon_lbs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "min_aham_ppd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "in_stock_only": {
+            "type": "boolean"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "price_asc",
+              "price_desc",
+              "title"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 12
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.catalog_search_air_purifiers.search"
+    },
+    {
+      "name": "calculate_4ach_cfm",
+      "title": "Air Purifier & HEPA Scrubber 4-ACH / CFM Sizing Engine",
+      "description": "Compute room cubic-foot volume, required 4-ACH / 8-ACH airflow CFM, and deep-bed activated carbon or HEPA air scrubber specs for wildfire smoke, VOCs, formaldehyde, MCS, mold, salons, or restoration, ranking verified SKUs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sqft": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 50000
+          },
+          "ceiling_ft": {
+            "type": "number",
+            "minimum": 6,
+            "maximum": 30,
+            "default": 8
+          },
+          "ach": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 15,
+            "default": 4
+          },
+          "pollutant": {
+            "type": "string",
+            "description": "wildfire_smoke, vocs, formaldehyde, mcs, mold, allergies, nail_salon, tobacco, restoration_dust."
+          },
+          "min_carbon_lbs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "budget_usd": {
+            "type": "number",
+            "minimum": 50
+          }
+        },
+        "required": [
+          "sqft"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "sqft": 30
+      },
+      "key": "search.catalog_calculate_4ach_cfm.get"
+    },
+    {
+      "name": "size_commercial_dehumidifier",
+      "title": "Commercial, Crawlspace & Restoration Dehumidifier Sizing Engine",
+      "description": "Calculate target AHAM pints-per-day (PPD) moisture load from area/volume, environment (crawlspace, basement, water_damage_restoration, commercial_warehouse, whole_house), moisture class, and condensate pump requirement, matching real AlorAir SKUs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sqft": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 100000
+          },
+          "ceiling_ft": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 40
+          },
+          "volume_cuft": {
+            "type": "number",
+            "minimum": 200
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "crawlspace",
+              "basement",
+              "water_damage_restoration",
+              "commercial_warehouse",
+              "whole_house",
+              "grow_room"
+            ]
+          },
+          "moisture_level": {
+            "type": "string",
+            "enum": [
+              "moderate",
+              "damp",
+              "wet_severe",
+              "flood_class1",
+              "flood_class2",
+              "flood_class3"
+            ]
+          },
+          "needs_condensate_pump": {
+            "type": "boolean"
+          },
+          "budget_usd": {
+            "type": "number",
+            "minimum": 100
+          }
+        },
+        "required": [
+          "sqft"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "sqft": 50
+      },
+      "key": "search.catalog_size_commercial_dehumidifier.get"
+    },
+    {
+      "name": "match_air_replacement_filters",
+      "title": "Match Compatible Replacement HEPA, Carbon & MERV-10 Filters",
+      "description": "Find verified replacement HEPA filters, deep-bed carbon canisters, and MERV-10 pre-filters by unit SKU/handle, brand (AlorAir, Airpura, AllerAir, Austin Air), or model (HEPA 550, Max 770, V700, Pro 6).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "unit_sku_or_handle": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.catalog_match_air_replacement_filter.get"
+    },
+    {
+      "name": "get_air_policies_and_faq",
+      "title": "Get Clean Air Caliber Shipping, Return, Warranty & Sizing FAQ",
+      "description": "Read shipping, 30-day returns, sealing rules, CLEAN5 discounts and sizing guidance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "all",
+              "shipping",
+              "returns",
+              "discounts_and_b2b",
+              "faq"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.catalog_get_air_policies_and_faq.get"
+    }
+  ]
+}

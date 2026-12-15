@@ -6,13 +6,13 @@ Open data published by hicscdata.hawaii.gov: search its datasets and read their 
 - **Website:** https://hicscdata.hawaii.gov
 - **API:** https://hicscdata.hawaii.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Campaign Contributions Received By Hawaii State and County Candidates From Ja…
 
-`government.hicscdata_hawaii_dat_top1.get` · `GET /resource/jexd-xbcg.json` · passed 3/3 live tests, ~739 ms
+`government.hicscdata_hawaii_dat_top1.get` · `GET /resource/jexd-xbcg.json` · passed 3/3 live tests, ~511 ms
 
 The data set also includes searchable data from amended reports filed in the last ten years with transactions dated prior to January 1, 2015.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Expenditures Made By Hawaii State and County Candidates From January 1, 2015 …
 
-`government.hicscdata_hawaii_dat_top2.get` · `GET /resource/3maa-4fgr.json` · passed 3/3 live tests, ~776 ms
+`government.hicscdata_hawaii_dat_top2.get` · `GET /resource/3maa-4fgr.json` · passed 3/3 live tests, ~872 ms
 
 The data set also includes searchable data from amended reports filed in the last ten years with transactions dated prior to January 1, 2015.
 
@@ -42,7 +42,7 @@ Example:
 
 ### Campaign Contributions Made To Candidates By Hawaii Noncandidate Committees F…
 
-`government.hicscdata_hawaii_dat_top3.get` · `GET /resource/6huc-dcuw.json` · passed 3/3 live tests, ~1411 ms
+`government.hicscdata_hawaii_dat_top3.get` · `GET /resource/6huc-dcuw.json` · passed 3/3 live tests, ~440 ms
 
 The data set also includes searchable data from amended reports filed in the last ten years with transactions dated prior to January 1, 2015.
 
@@ -57,7 +57,7 @@ Example:
 
 ### Campaign Spending OE Ledger Dataset
 
-`government.hicscdata_hawaii_dat_top4.get` · `GET /resource/bjzn-cicp.json` · passed 3/3 live tests, ~992 ms
+`government.hicscdata_hawaii_dat_top4.get` · `GET /resource/bjzn-cicp.json` · passed 3/3 live tests, ~1551 ms
 
 Example:
 
@@ -70,7 +70,7 @@ Example:
 
 ### Search the datasets published on hicscdata.hawaii.gov
 
-`government.hicscdata_hawaii_dat_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~82 ms
+`government.hicscdata_hawaii_dat_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~58 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Example:
 
 ### Get rows from any dataset on hicscdata.hawaii.gov
 
-`government.hicscdata_hawaii_dat_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~914 ms
+`government.hicscdata_hawaii_dat_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~1106 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

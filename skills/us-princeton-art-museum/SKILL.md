@@ -6,13 +6,13 @@ Search the Princeton University Art Museum's collection and get full object reco
 - **Website:** https://data.artmuseum.princeton.edu
 - **API:** https://data.artmuseum.princeton.edu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one object record
 
-`media.us_princeton_art_mus_art.get` · `GET /objects/{id}` · passed 3/3 live tests, ~139 ms
+`media.us_princeton_art_mus_art.get` · `GET /objects/{id}` · passed 3/3 live tests, ~138 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Search the museum's objects, makers or packages
 
-`media.us_princeton_art_mus_art.search` · `GET /search` · passed 3/3 live tests, ~245 ms
+`media.us_princeton_art_mus_art.search` · `GET /search` · passed 3/3 live tests, ~259 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

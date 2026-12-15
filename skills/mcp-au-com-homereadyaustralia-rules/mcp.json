@@ -1,9 +1,58 @@
 {
   "name": "au.com.homereadyaustralia/rules",
   "title": "HomeReady Australia rules",
-  "description": "Australian stamp duty, first home buyer and grant rules by state, with sources; a duty calculator",
+  "description": "Australian stamp duty, land tax, rental bond, first home buyer and grant rules by state; calculators",
   "url": "https://homereadyaustralia.com.au/mcp/",
   "tools": [
+    {
+      "name": "calculate_land_tax",
+      "title": "Calculate Australian land tax",
+      "description": "Works out one year's land tax for an individual owner in any Australian state or territory from HomeReady Australia's rules file, on the taxable land value the state uses: in most states the combined value of the taxable land the owner holds there, in the ACT the average unimproved value of one property that isn't the owner's home. For a foreign or absentee owner (owner_type foreign) it adds the state's land tax surcharge, and in Queensland uses the absentee rates. Returns the land tax, the surcharge and the total a year, the scale used, notes giving the conditions, any related charge not incl",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "NSW",
+              "VIC",
+              "QLD",
+              "WA",
+              "SA",
+              "TAS",
+              "ACT",
+              "NT"
+            ],
+            "description": "State or territory where the land is"
+          },
+          "taxable_land_value": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000,
+            "description": "Taxable land value in whole Australian dollars, leaving out exempt land such as the owner's home: the total for the owner's land in the state (for NSW the 3-year average of land values), or in the ACT one property's average unimproved value"
+          },
+          "owner_type": {
+            "type": "string",
+            "enum": [
+              "individual",
+              "foreign"
+            ],
+            "description": "individual (default) for an owner who isn't a foreign person or absentee; foreign for one who is, for the state's land tax surcharge (in Queensland an absentee)"
+          }
+        },
+        "required": [
+          "state",
+          "taxable_land_value"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "state": "NSW",
+        "taxable_land_value": 1
+      },
+      "key": "tools.rules_calculate_land_tax.get"
+    },
     {
       "name": "calculate_stamp_duty",
       "title": "Calculate Australian stamp duty",
@@ -58,9 +107,71 @@
       "key": "tools.rules_calculate_stamp_duty.get"
     },
     {
+      "name": "first_home_buyer_summary",
+      "title": "Summarise first home buyer rules for a price",
+      "description": "In one call, for an Australian state or territory, a price and a property type: transfer (stamp) duty with any first home buyer exemption or concession and any foreign buyer surcharge, exactly as calculate_stamp_duty works them out (established homes only; for a new home or vacant land, the state's first home buyer duty entries instead); the foreign buyer surcharge entry; the first home owner grant entry, whether it covers the property type and how the price compares with its value caps; the 5% Deposit Scheme price caps and whether the price is at or under each; and the annual land tax and lan",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "NSW",
+              "VIC",
+              "QLD",
+              "WA",
+              "SA",
+              "TAS",
+              "ACT",
+              "NT"
+            ],
+            "description": "State or territory where the home is"
+          },
+          "price": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000,
+            "description": "Price (or dutiable value) in whole Australian dollars"
+          },
+          "property_type": {
+            "type": "string",
+            "enum": [
+              "established",
+              "new",
+              "vacant_land"
+            ],
+            "description": "established (default), new, or vacant_land. Duty is worked out only for an established home."
+          },
+          "first_home_buyer": {
+            "type": "boolean",
+            "description": "Every buyer is a first home buyer (default true, unlike calculate_stamp_duty: set it to false if any buyer isn't one)"
+          },
+          "live_in": {
+            "type": "boolean",
+            "description": "A buyer will live in it as their home (default: the same as first_home_buyer), as in calculate_stamp_duty"
+          },
+          "foreign_buyer": {
+            "type": "boolean",
+            "description": "Every buyer is a foreign person for the state's surcharge (default false: none is)"
+          }
+        },
+        "required": [
+          "state",
+          "price"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "state": "NSW",
+        "price": 1
+      },
+      "key": "tools.rules_first_home_buyer_summary.get"
+    },
+    {
       "name": "list_rules",
       "title": "List Australian property duty rules",
-      "description": "Lists HomeReady's checked rules for Australian stamp (transfer) duty scales, first home buyer exemptions and concessions, foreign buyer surcharges, first home owner grants, the 5% Deposit Scheme's price caps, Victoria's gas connection rules and Default Market Offer electricity prices, by state or territory, plus national rules (FIRB application fees, the ban on foreign purchases of established dwellings) under AU. Returns each rule's id, title, status and the date its sources were last checked, with the rules file version and terms. General information only.",
+      "description": "Lists HomeReady's checked rules for Australian stamp (transfer) duty scales, first home buyer exemptions and concessions, foreign buyer surcharges, first home owner grants, the 5% Deposit Scheme's price caps, annual land tax and land tax surcharges for foreign or absentee owners, rental bond limits, regulated electricity prices in the states and territories the Default Market Offer doesn't cover (Victoria, Western Australia and Tasmania; for the ACT and the Northern Territory, the cap on price rises), Victoria's gas connection rules and Default Market Offer electricity prices, by state or terr",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -82,6 +193,7 @@
           "topic": {
             "type": "string",
             "enum": [
+              "battery_rebate",
               "deposit_scheme",
               "energy_price_cap",
               "firb_application_fee",
@@ -90,7 +202,12 @@
               "foreign_investment",
               "foreign_purchaser_surcharge",
               "gas_connection",
+              "help_to_buy",
+              "land_tax_scale",
+              "land_tax_surcharge",
               "owner_occupier_concession",
+              "regulated_electricity_price",
+              "rental_bond",
               "transfer_duty_scale"
             ],
             "description": "Optional topic filter"

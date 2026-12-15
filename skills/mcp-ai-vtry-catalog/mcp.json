@@ -1,0 +1,175 @@
+{
+  "name": "ai.vtry/catalog",
+  "title": "Vtry Catalog",
+  "description": "Plan clothing photos, calculate crop and padding, and compare garment and model images.",
+  "url": "https://vtry.ai/mcp",
+  "tools": [
+    {
+      "name": "plan_garment_shoot",
+      "title": "Plan clothing photos for a listing",
+      "description": "Build an ordered, garment-specific shot list with camera direction, file naming, checks, a count across products and a matching downloadable CSV plan. Use for clothing listing, lookbook or resale photography.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "garment": {
+            "type": "string",
+            "enum": [
+              "coat",
+              "jacket",
+              "dress",
+              "top",
+              "trousers",
+              "skirt"
+            ],
+            "description": "Garment type."
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "store",
+              "lookbook",
+              "resale"
+            ],
+            "default": "store",
+            "description": "Store listing, editorial lookbook or second-hand resale listing."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "1:1",
+              "4:5",
+              "2:3",
+              "9:16",
+              "3:4"
+            ],
+            "description": "Target width:height ratio, for example 4:5 for a portrait product card.",
+            "default": "4:5"
+          },
+          "views": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5,
+            "default": 3,
+            "description": "Views per product."
+          },
+          "products": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 1,
+            "description": "Number of products of this same type."
+          }
+        },
+        "required": [
+          "garment"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "garment": "coat"
+      },
+      "key": "shopping.catalog_plan_garment_shoot.get"
+    },
+    {
+      "name": "check_photo_frame",
+      "title": "Check a product photo crop",
+      "description": "Calculate final pixels, centered crop loss, padding and enlargement for a product photo from its dimensions. Use pixels only. This measures the frame, without detecting the item or reading a file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 100000,
+            "description": "Source width in pixels."
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 100000,
+            "description": "Source height in pixels."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "1:1",
+              "4:5",
+              "2:3",
+              "9:16",
+              "3:4"
+            ],
+            "description": "Target width:height ratio, for example 4:5 for a portrait product card."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "fit",
+              "crop"
+            ],
+            "default": "fit",
+            "description": "Fit preserves the whole photo with padding. Crop fills the frame from the center."
+          },
+          "edge": {
+            "type": "integer",
+            "minimum": 160,
+            "maximum": 4096,
+            "default": 1600,
+            "description": "Maximum long edge in pixels. Rounded down for an exact aspect ratio."
+          },
+          "margin": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 0,
+            "description": "Minimum padding on each side as a percent of that side, in Fit mode only."
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "ratio"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "width": 16,
+        "height": 16,
+        "ratio": "1:1"
+      },
+      "key": "shopping.catalog_check_photo_frame.get"
+    },
+    {
+      "name": "compare_garment_views",
+      "title": "Compare garment and model photos",
+      "description": "Return the actual Vtry sample images in order with a visual inspection checklist. Choose a red trench coat, an indigo denim jacket or an emerald wrap dress. These are fixed AI examples, not a custom try-on or size recommendation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "example": {
+            "type": "string",
+            "enum": [
+              "trench",
+              "denim",
+              "emerald"
+            ],
+            "description": "trench = red coat, denim = jacket, emerald = wrap dress"
+          }
+        },
+        "required": [
+          "example"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "example": "trench"
+      },
+      "key": "shopping.catalog_compare_garment_views.get"
+    }
+  ]
+}

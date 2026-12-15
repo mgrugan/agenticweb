@@ -6,15 +6,13 @@ Open data published by performance.cookcountyil.gov: search its datasets and rea
 - **Website:** https://performance.cookcountyil.gov
 - **API:** https://performance.cookcountyil.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
-### ACS - Population by Race
+### EPA - Air Quality
 
-`government.performance_cookcoun_top1.get` · `GET /resource/76zv-hit6.json` · passed 3/3 live tests, ~707 ms
-
-American Community Survey 5-Year Estimates, 2010–2017
+`government.performance_cookcoun_top1.get` · `GET /resource/74m2-e6ax.json` · passed 3/3 live tests, ~139 ms
 
 Example:
 
@@ -25,9 +23,11 @@ Example:
 }
 ```
 
-### EPA - Air Quality
+### ACS - Population by Race
 
-`government.performance_cookcoun_top2.get` · `GET /resource/74m2-e6ax.json` · passed 3/3 live tests, ~158 ms
+`government.performance_cookcoun_top2.get` · `GET /resource/76zv-hit6.json` · passed 3/3 live tests, ~139 ms
+
+American Community Survey 5-Year Estimates, 2010–2017
 
 Example:
 
@@ -38,11 +38,11 @@ Example:
 }
 ```
 
-### ACS - Median Household Income by Race
+### JAC - Monthly CCDOC Population
 
-`government.performance_cookcoun_top3.get` · `GET /resource/j4ak-uawm.json` · passed 3/3 live tests, ~3637 ms
+`government.performance_cookcoun_top3.get` · `GET /resource/ynrw-nv7c.json` · passed 3/3 live tests, ~136 ms
 
-American Community Survey 5-Year Estimates, 2010–2017
+This dataset measures the total of detainees in the Cook County Jail, also known as the "behind the wall" population. This is a monthly average generated from daily population totals provided in a daily public report by the Cook County Sheriff.
 
 Example:
 
@@ -53,11 +53,11 @@ Example:
 }
 ```
 
-### Budget - Historical Preliminary Gaps
+### Medical Examiner Archive URL Import
 
-`government.performance_cookcoun_top4.get` · `GET /resource/r5h8-zgmh.json` · passed 3/3 live tests, ~110 ms
+`government.performance_cookcoun_top4.get` · `GET /resource/76gh-xye3.json` · passed 3/3 live tests, ~799 ms
 
-This dataset measures the gap in expenditures and revenues in the preliminary projected budget for the fiscal year. The preliminary projected budget is calculated mid-way through the fiscal year to gauge whether there will be a budget shortfall.
+This contains information about deaths that occurred in Cook County that were under the Medical Examiner’s jurisdiction. Not all deaths that occur in Cook County are reported to the Medical Examiner or fall under the jurisdiction of the Medical Examiner. The Medical Examiner’s Office determines cause and manner of death for those cases that fall under its jurisdiction. Cause o…
 
 Example:
 
@@ -70,7 +70,7 @@ Example:
 
 ### Search the datasets published on performance.cookcountyil.gov
 
-`government.performance_cookcoun_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~47 ms
+`government.performance_cookcoun_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~60 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -93,11 +93,11 @@ Example:
 
 ### Get rows from any dataset on performance.cookcountyil.gov
 
-`government.performance_cookcoun_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~511 ms
+`government.performance_cookcoun_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~92 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
-| `dataset_id` | yes | string | `"76zv-hit6"` |
+| `dataset_id` | yes | string | `"74m2-e6ax"` |
 
 Example:
 
@@ -105,7 +105,7 @@ Example:
 {
   "action": "government.performance_cookcoun_rows.get",
   "inputs": {
-    "dataset_id": "76zv-hit6"
+    "dataset_id": "74m2-e6ax"
   }
 }
 ```

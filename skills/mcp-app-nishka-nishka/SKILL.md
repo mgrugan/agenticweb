@@ -2,7 +2,7 @@
 
 Checked Bulgarian public-service facts, legal deadlines and official documents, with sources.
 
-Hosted MCP server `https://nishka.app/mcp`, listed in the official MCP registry as `app.nishka/nishka`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://nishka.app/mcp`, listed in the official MCP registry as `app.nishka/nishka`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,7 +6,7 @@ Get the weekly share of the US in each drought category from the official US Dro
 - **Website:** https://droughtmonitor.unl.edu/DmData/DataDownload/WebServiceInfo.aspx
 - **API:** https://usdmdataservices.unl.edu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 

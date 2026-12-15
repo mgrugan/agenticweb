@@ -6,13 +6,33 @@ Search and read NASA's news releases and feature articles about missions, discov
 - **Website:** https://www.nasa.gov/news/
 - **API:** https://www.nasa.gov
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
+### Latest articles with full text
+
+`media.us_nasa_news_news.search` · `GET /wp-json/wp/v2/posts` · passed 3/3 live tests, ~200 ms
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `per_page` | no | integer | `3` |
+| `search` | no | string |  |
+
+Example:
+
+```json
+{
+  "action": "media.us_nasa_news_news.search",
+  "inputs": {
+    "per_page": 3
+  }
+}
+```
+
 ### Search articles by keyword (titles and links)
 
-`media.us_nasa_news_news.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~189 ms
+`media.us_nasa_news_news2.search` · `GET /wp-json/wp/v2/search` · passed 3/3 live tests, ~272 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -24,7 +44,7 @@ Example:
 
 ```json
 {
-  "action": "media.us_nasa_news_news.search",
+  "action": "media.us_nasa_news_news2.search",
   "inputs": {
     "search": "artemis",
     "per_page": 5
@@ -36,8 +56,4 @@ Example:
 
 Crawled 3 page(s) on https://www.nasa.gov.
 Forms found: 10 (6 search).
-
-## Not used
-
-- `/wp-json/wp/v2/posts`: failed live test: empty list
 

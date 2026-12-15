@@ -2,7 +2,7 @@
 
 Search freelance and contract missions published by clients and recruiters in 17 countries.
 
-Hosted MCP server `https://www.freelanceradar.co/mcp`, listed in the official MCP registry as `co.freelanceradar/freelance-radar`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.freelanceradar.co/mcp`, listed in the official MCP registry as `co.freelanceradar/freelance-radar`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

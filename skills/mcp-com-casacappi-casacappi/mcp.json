@@ -1,0 +1,148 @@
+{
+  "name": "com.casacappi/casacappi",
+  "title": "CasaCappi house and pet sitting",
+  "description": "Find house and pet sits, apply and message hosts on CasaCappi. No membership fee.",
+  "url": "https://app.casacappi.com/mcp",
+  "tools": [
+    {
+      "name": "search_sits",
+      "title": "Search open house sits",
+      "description": "Search real, open house and pet sits on CasaCappi (example listings, filled sits, ended sits and sits whose answer-by date has passed are left out). `query` is plain language read the same way as the site search box: pet kinds (\"cats\"), month names (\"February\"), \"first time\", \"easy\"/\"calm\", and any other words must all appear in the place, title, pets or hard parts. Returns public listing details and links; to apply, use apply_to_sit or send the person to apply_url.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Plain language, e.g. \"cats in Lisbon in February\". Every word that is not a pet kind, month or known keyword must appear in the listing."
+          },
+          "pet": {
+            "type": "string",
+            "enum": [
+              "cat",
+              "dog",
+              "rabbit",
+              "bird",
+              "other"
+            ],
+            "description": "Only sits with this kind of pet."
+          },
+          "month": {
+            "type": "string",
+            "maxLength": 9,
+            "description": "Only sits that include this month, e.g. \"feb\" or \"February\"."
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Only sits starting on or after this day (YYYY-MM-DD)."
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Only sits ending on or before this day (YYYY-MM-DD)."
+          },
+          "first_timers": {
+            "type": "boolean",
+            "description": "Only sits open to first-time sitters."
+          },
+          "near": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "A town, e.g. \"Bath, UK\" or \"Lisboa\". With it, only sits within within_km of that town, nearest first, each with distance_km. A place not in CasaCappi's town table is matched as words in the sit's town or country instead."
+          },
+          "within_km": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "With near: how far from it, in km (default 50)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "At most this many results (default 10, max 20)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.casacappi_search_sits.search"
+    },
+    {
+      "name": "search_sitters",
+      "title": "Search the sitter directory",
+      "description": "Search sitters who chose to be listed in the public directory. Returns their first name, town, about text, passport score and self-declared proofs, whether their ID was checked by Didit and their email confirmed, and the months and exact dates (free_dates) they say they are free. With from and to, only sitters free for some or all of those dates, each with how well they fit. An owner invites one with invite_sitter, or keeps them with shortlist_sitter.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "near": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "A town, e.g. \"Porto\" or \"Bath, UK\": only sitters who live within within_km of it, nearest first, each with distance_km. A place not in CasaCappi's town table is read as words that must all appear in the town the sitter gave."
+          },
+          "within_km": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "With near: how far from it, in km (default 50)."
+          },
+          "month": {
+            "type": "string",
+            "maxLength": 9,
+            "description": "Only sitters who say they are free that month, e.g. \"mar\" or \"March\"."
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "With to: the owner's dates (YYYY-MM-DD). Sitters free for all of them come first, then sitters without exact dates who are free in those months, then sitters free for part of them."
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The last day of the owner's dates (YYYY-MM-DD)."
+          },
+          "id_checked": {
+            "type": "boolean",
+            "description": "Only sitters whose identity check by Didit was approved."
+          },
+          "standby": {
+            "type": "boolean",
+            "description": "Only sitters who say they can step in at short notice."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "At most this many (default 10, max 20)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.casacappi_search_sitters.search"
+    },
+    {
+      "name": "about_casacappi",
+      "title": "About CasaCappi",
+      "description": "Facts about CasaCappi: what it is, what is free, what the trust marks mean (and what is only self-declared), how to join or list, what agents can do, what they ask first, what stays with the person, and how a member creates an agent key for the member tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.casacappi_about_casacappi.get"
+    }
+  ]
+}

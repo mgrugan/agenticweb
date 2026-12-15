@@ -1,0 +1,321 @@
+{
+  "slug": "mcp-com-ckellysearchgroup-agent-services",
+  "name": "CKG Agent Services",
+  "description": "Pay-per-call utilities for AI agents (x402/USDC): screening, US/UK/CA lookups, LEI/VAT/IBAN, FX.",
+  "category": "tools",
+  "homepage": "https://ckellysearchgroup.com",
+  "apiBase": "https://ckg-agent-services.fly.dev/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.ckellysearchgroup%2Fagent-services"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.agent_services_discover.get",
+      "name": "discover",
+      "description": "Find who sells a capability across the public x402 catalogs in one call: give a query (optionally max_price_usd and limit); get deduplicated listings from the Coinbase CDP Bazaar, x402-list, and AgentMarketIndex, each price exactly as listed (null when the catalog lists no price) and the source catalog named per result. Unreachable catalogs are reported under catalogs_unavailable with the reason instead of failing the call. Results are cached 15 minutes per query and say so. Price: $0.05 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "method": "MCP",
+      "path": "/discover",
+      "operationId": "discover",
+      "inputs": [
+        "query",
+        "max_price_usd",
+        "limit",
+        "x_payment"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.agent_services_extract.get",
+      "name": "extract",
+      "description": "Document extraction: give a public URL, raw HTML, or raw text; get back clean structured text/markdown plus metadata (title, word count). Price: $0.02 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "method": "MCP",
+      "path": "/extract",
+      "operationId": "extract",
+      "inputs": [
+        "url",
+        "html",
+        "text",
+        "x_payment"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.agent_services_fx_rates.get",
+      "name": "fx_rates",
+      "description": "Foreign exchange reference rates from the European Central Bank's daily file: EUR-based reference rates for about 30 currencies, published once per TARGET business day. Optionally give another base currency (rates are then cross-rated arithmetically from the EUR reference rates and labelled derived) and a symbols list to filter the currencies returned. These are the ECB's reference rates, reproduced from its published daily file — not tradable quotes, dealing rates, or an offer to transact. Price: $0.02 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "method": "MCP",
+      "path": "/fx_rates",
+      "operationId": "fx_rates",
+      "inputs": [
+        "base",
+        "symbols",
+        "x_payment"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.agent_services_identity_verify.get",
+      "name": "identity_verify",
+      "description": "Verify an ERC-8004 agent identity on Base: give an agent_id (token id) or a wallet_address; get the registration's owner, its token URI, and whether the registration file the URI points at actually resolves over HTTP. Reads the ERC-8004 Identity Registry through a public Base RPC endpoint — no keys are held and nothing is signed. An unregistered id or address is reported as not found, and an RPC failure returns an honest 502, never a fabricated result. Price: $0.05 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "method": "MCP",
+      "path": "/identity_verify",
+      "operationId": "identity_verify",
+      "inputs": [
+        "agent_id",
+        "wallet_address",
+        "x_payment"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.agent_services_lei_lookup.search",
+      "name": "lei_lookup",
+      "description": "LEI lookup: give a 20-character Legal Entity Identifier for the full GLEIF record (legal name, legal and headquarters addresses, entity status, registration status, next renewal date, and direct parent/children where GLEIF publishes them), or give a company name for a fulltext search returning summary matches (call again with a match's LEI for the full record). Data comes from the GLEIF public API at call time; source and retrieval time are on every response. Price: $0.05 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "method": "MCP",
+      "path": "/lei_lookup",
+      "operationId": "lei_lookup",
+      "inputs": [
+        "lei",
+        "name",
+        "x_payment"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.agent_services_macro_brief.get",
+      "name": "macro_brief",
+      "description": "A labeled macro snapshot from free official sources: FRED series (fed funds rate, 2Y/10Y yields, CPI, unemployment, payrolls — needs the operator's FRED_API_KEY; unconfigured series are listed missing with the reason, never faked), BLS latest CPI, unemployment and payroll prints (keyless, cached daily), and total public debt from Treasury FiscalData (keyless). Every figure carries series, period and source. Optionally pass { series: [...] } to choose FRED series. Price: $0.10 USDC per call on Base, via x402 (v2; v1 also accepted).",
+      "method": "MCP",
+      "path": "/macro_brief",
+      "operationId": "macro_brief",
+      "inputs": [
+        "series",
+        "x_payment"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "agent_ready",
+      "path": "/agent_ready",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "business_lookup",
+      "path": "/business_lookup",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "ct_business",
+      "path": "/ct_business",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "domain_trust",
+      "path": "/domain_trust",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "enrich",
+      "path": "/enrich",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "enrich_pro",
+      "path": "/enrich_pro",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "iban_check",
+      "path": "/iban_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "license_check",
+      "path": "/license_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "local_density",
+      "path": "/local_density",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "macro_series",
+      "path": "/macro_series",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "mailbox_inbox",
+      "path": "/mailbox_inbox",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "menu_extract",
+      "path": "/menu_extract",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "news_brief",
+      "path": "/news_brief",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "person_enrich",
+      "path": "/person_enrich",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "product_extract",
+      "path": "/product_extract",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "provider_history",
+      "path": "/provider_history",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "research",
+      "path": "/research",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "screen",
+      "path": "/screen",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "screen_plus",
+      "path": "/screen_plus",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "sec_13f",
+      "path": "/sec_13f",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "sec_13f_diff",
+      "path": "/sec_13f_diff",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "sec_actions",
+      "path": "/sec_actions",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "sec_earnings",
+      "path": "/sec_earnings",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "sec_facts",
+      "path": "/sec_facts",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "sec_filings",
+      "path": "/sec_filings",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "sec_insider",
+      "path": "/sec_insider",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "sec_resolve",
+      "path": "/sec_resolve",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "sports_brief",
+      "path": "/sports_brief",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "sports_watch_status",
+      "path": "/sports_watch_status",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "state_economics",
+      "path": "/state_economics",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "token_screen",
+      "path": "/token_screen",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "token_watch_status",
+      "path": "/token_watch_status",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "transcript",
+      "path": "/transcript",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "vat_check",
+      "path": "/vat_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "verify_attestation",
+      "path": "/verify_attestation",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "verify_bundle",
+      "path": "/verify_bundle",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "watch_status",
+      "path": "/watch_status",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "weather_alerts",
+      "path": "/weather_alerts",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "1791ab69b5e58481c4a1dc67360ee610",
+    "screenedAt": "2026-12-15T07:37:51.108Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-15T07:37:51.108Z",
+  "agentVersion": "0.1.0"
+}

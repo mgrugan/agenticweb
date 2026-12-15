@@ -6,13 +6,13 @@ Find free picture symbols for words in many languages, used for visual timetable
 - **Website:** https://arasaac.org/developers/api
 - **API:** https://api.arasaac.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find the best matching picture symbols for a word
 
-`education.arasaac_pictograms_pictograms.search` · `GET /v1/pictograms/{locale}/bestsearch/{text}` · passed 3/3 live tests, ~183 ms
+`education.arasaac_pictograms_pictograms.search` · `GET /v1/pictograms/{locale}/bestsearch/{text}` · passed 3/3 live tests, ~177 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Search all picture symbols related to a word
 
-`education.arasaac_pictograms_pictograms2.search` · `GET /v1/pictograms/{locale}/search/{text}` · passed 3/3 live tests, ~353 ms
+`education.arasaac_pictograms_pictograms2.search` · `GET /v1/pictograms/{locale}/search/{text}` · passed 3/3 live tests, ~231 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### Get the details and keywords of one picture symbol
 
-`education.arasaac_pictograms_pictograms.get` · `GET /v1/pictograms/{locale}/{pictogramId}` · passed 3/3 live tests, ~108 ms
+`education.arasaac_pictograms_pictograms.get` · `GET /v1/pictograms/{locale}/{pictogramId}` · passed 3/3 live tests, ~201 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

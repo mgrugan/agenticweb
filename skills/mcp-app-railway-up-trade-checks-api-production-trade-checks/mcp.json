@@ -1,0 +1,74 @@
+{
+  "name": "app.railway.up.trade-checks-api-production/trade-checks",
+  "title": "Backtest overfitting audit and pre-trade risk gate",
+  "description": "Backtest audit, exit liquidity, break-even after costs, pre-trade risk gate, decision logs. x402",
+  "url": "https://trade-checks-api-production.up.railway.app/mcp",
+  "tools": [
+    {
+      "name": "backtest_audit",
+      "title": "Backtest audit: overfitting, look-ahead and baseline checks",
+      "description": "Audit a backtest or strategy result before trusting it. Checks: candidate vs no-trade, buy-and-hold and a control under the same costs (S1), net of costs (S2), open positions count as UNKNOWN not gains (S3), no look-ahead inputs (S5), out-of-sample blocks with an embargo (S6), evidence collapsed to independent units (days/sessions) with an exact sign test, flagging the trade-rows-look-significant trap (S8/S9), parameter provenance (S10), falsifier written before the test (S11) and minimum sample (S13). Send any subset; unsent rules are reported as not checked. Verdict: FAILS_STANDARD, CODE_CHE",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "object",
+            "description": "{candidate, no_trade, buy_and_hold, control: net returns or P&L, costs_included: true|false}"
+          },
+          "trades": {
+            "type": "array",
+            "description": "[{unit, pnl}] trade rows; unit = independent block (session/day/event id)"
+          },
+          "min_units": {
+            "type": "number",
+            "description": "minimum independent units for evidence (default 30)"
+          },
+          "orders": {
+            "type": "array",
+            "description": "[{side: buy|sell, qty, filled}] to check the position is flat"
+          },
+          "realised_pnl": {
+            "type": "number",
+            "description": "realised P&L of the round trip"
+          },
+          "feature_times": {
+            "type": "array",
+            "description": "ISO UTC times of every input used for one decision"
+          },
+          "decision_time": {
+            "type": "string",
+            "description": "ISO UTC time of that decision"
+          },
+          "train_blocks": {
+            "type": "array",
+            "description": "integer block ids used for fitting"
+          },
+          "test_blocks": {
+            "type": "array",
+            "description": "integer block ids used for testing"
+          },
+          "embargo": {
+            "type": "number",
+            "description": "blocks to keep between train and test (default 1)"
+          },
+          "params": {
+            "type": "object",
+            "description": "{name: {label: published|unknown|ours, value}}"
+          },
+          "falsifier_written_utc": {
+            "type": "string",
+            "description": "ISO UTC time the falsifying result was written down"
+          },
+          "test_run_utc": {
+            "type": "string",
+            "description": "ISO UTC time the test ran"
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.trade_checks_backtest_audit.get"
+    }
+  ]
+}

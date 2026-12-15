@@ -6,13 +6,28 @@ Open data published by data.edmonton.ca: search its datasets and read their rows
 - **Website:** https://data.edmonton.ca
 - **API:** https://data.edmonton.ca
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
+### Property Assessment Data (Current Calendar Year)
+
+`government.data_edmonton_ca_dat_top2.get` · `GET /resource/q7d6-ambg.json` · passed 3/3 live tests, ~397 ms
+
+The City of Edmonton does not warrant or guarantee the completeness and accuracy of the information presented. The City of Edmonton does not assume responsibility nor accept any liability arising from any use of the information other than for property assessment interpretation. This dataset is the assessed value of properties within the City of Edmonton for the current calenda…
+
+Example:
+
+```json
+{
+  "action": "government.data_edmonton_ca_dat_top2.get",
+  "inputs": {}
+}
+```
+
 ### City of Edmonton - Business Licences
 
-`government.data_edmonton_ca_dat_top3.get` · `GET /resource/qhi4-bdpu.json` · passed 3/3 live tests, ~733 ms
+`government.data_edmonton_ca_dat_top3.get` · `GET /resource/qhi4-bdpu.json` · passed 3/3 live tests, ~1385 ms
 
 A list of businesses with a valid licence to operate in Edmonton.
 
@@ -27,7 +42,7 @@ Example:
 
 ### Search the datasets published on data.edmonton.ca
 
-`government.data_edmonton_ca_dat_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~117 ms
+`government.data_edmonton_ca_dat_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~52 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -57,7 +72,6 @@ OpenSearch: https://data.edmonton.ca/opensearch.xml
 ## Not used
 
 - `/resource/24uj-dj8v.json`: failed live test: response exceeds 1000000 bytes
-- `/resource/q7d6-ambg.json`: failed live test: timeout
 - `/resource/8pdx-hfxi.json`: failed live test: response exceeds 1000000 bytes
 - `/resource/{dataset_id}.json`: failed live test: response exceeds 1000000 bytes
 

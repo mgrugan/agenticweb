@@ -6,8 +6,8 @@
   "tools": [
     {
       "name": "pancakeswap_fee_tiers",
-      "title": "pancakeswap_fee_tiers",
-      "description": "Measure which PancakeSwap fee tier of a pair actually pays liquidity providers, to decide WHERE to put liquidity. A first read of a pair reads an hour of swaps in every tier and takes about 8-12 s; a repeat within minutes is faster. Use it before adding liquidity to a pair; once the pool is chosen use pancakeswap_range_plan for the price range, for a position you already hold use pancakeswap_position_look, and for a swap (not liquidity) use pancakeswap_best_route. Pass a token to compare all its pools against its main quote, or a pool address to pin the exact pair. A pair lives in up to five p",
+      "title": "Which PancakeSwap fee tier pays best",
+      "description": "Measure which PancakeSwap fee tier of a pair actually pays liquidity providers, to decide WHERE to put liquidity. Pass a token to compare all its pools against its main quote, or a pool address to pin the exact pair. A pair lives in up to five pools (V2 0.25%, V3 0.01%, 0.05%, 0.25%, 1.00%); this measures each over a live window of about an hour: swaps, turnover, the fees actually paid, and those fees per $1,000 of capital over TWO denominators: everything the pool holds, and the capital standing within 2% of the price, which is what a new dollar competes with. Both rankings are returned; tier",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -32,8 +32,8 @@
     },
     {
       "name": "pancakeswap_range_plan",
-      "title": "pancakeswap_range_plan",
-      "description": "Replay real swaps to compare PRICE RANGE widths for a PancakeSwap V3 position: fees each width would have earned and how long it stayed in range. Use it after the pool is chosen (pancakeswap_fee_tiers picks the tier); for a position you already hold use pancakeswap_position_look. Read-only, free, no key. For a liquidity provider who has picked a PancakeSwap V3 pool and now has to pick a PRICE RANGE - the decision concentrated liquidity actually forces, and the one every interface answers with a preset. This does not model and does not forecast. It replays: the V3 Swap event carries the liquidi",
+      "title": "Compare PancakeSwap V3 range widths",
+      "description": "Replay real swaps to compare PRICE RANGE widths for a PancakeSwap V3 position: fees each width would have earned and how long it stayed in range. Use it after the pool is chosen (pancakeswap_fee_tiers picks the tier); for a position you already hold use pancakeswap_position_look. It does not model and does not forecast: a position of a stated size (capitalUsd) is walked through the swaps that really happened in a live window of about an hour and asked, at each one, whether it was in range and what share of the active liquidity it was. Returns per candidate width the fees it would have collecte",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -66,7 +66,7 @@
     },
     {
       "name": "pancakeswap_best_route",
-      "title": "pancakeswap_best_route",
+      "title": "Best PancakeSwap pool and slippage for a swap",
       "description": "For an agent about to swap on PancakeSwap, and for the two questions it has to answer before signing. FIRST: which of the up-to-five pools the pair lives in actually returns the most AT THIS SIZE, quoted by the venue itself rather than ranked by depth - the deepest pool is regularly not the cheapest one for the trade being made. SECOND: what comes back if the proceeds are sold straight back on the same route, with the transfer tax (measured from executed trades, or simulated on chain when there was no trade to measure: transfer_tax.source says which) applied to the amounts carried between the ",
       "inputSchema": {
         "type": "object",

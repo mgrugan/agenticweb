@@ -1,8 +1,8 @@
 # All Today news
 
-World news for AI agents: latest posts, search, topics, ticker, full articles with sources.
+Free world news for agents: latest posts, search, topics, ticker and full articles with sources.
 
-Hosted MCP server `https://all-today.com/mcp`, listed in the official MCP registry as `com.all-today/news`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://all-today.com/mcp`, listed in the official MCP registry as `com.all-today/news`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
@@ -11,3 +11,4 @@ Hosted MCP server `https://all-today.com/mcp`, listed in the official MCP regist
 - **Topics** (`media.news_list_categories.get`): The topics of All Today with the number of published posts and the address of each topic page.
 - **Find a region** (`media.news_find_region.search`): Look up the code of a country, state/canton/province or city by name (for the region parameter of the other tools). Codes: AT, AT-6, gn:2778067.
 - **News ticker** (`media.news_news_ticker.get`): The day's most important headlines as ultra-short lines (the ticker of the site), with the canonical url of each article. Default today (Vienna time).
+- **Search** (`media.news_search.search`): Search article text, tags and keywords in this edition. Returns up to ten newest matches with id, title and canonical URL. Use fetch to check the sources.

@@ -6,13 +6,13 @@ Browse the newest remote job openings worldwide with company, salary range, seni
 - **Website:** https://himalayas.app/api
 - **API:** https://himalayas.app
 - **robots.txt:** 38 rules apply
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest remote job openings
 
-`business.himalayas_remote_job_jobs.get` · `GET /jobs/api` · passed 3/3 live tests, ~32 ms
+`business.himalayas_remote_job_jobs.get` · `GET /jobs/api` · passed 3/3 live tests, ~23 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

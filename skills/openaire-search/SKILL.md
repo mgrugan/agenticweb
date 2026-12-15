@@ -6,36 +6,13 @@ Search European and global research datasets and publications with their DOIs, a
 - **Website:** https://graph.openaire.eu/docs/apis/search-api/
 - **API:** https://api.openaire.eu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
-### Search research datasets
-
-`science.openaire_search_catalogue.search` · `GET /search/datasets` · passed 3/3 live tests, ~2823 ms
-
-| Input | Required | Type | Tested with |
-|---|---|---|---|
-| `keywords` | yes | string | `"census"` |
-| `format` | yes | string | `"json"` |
-| `size` | yes | integer | `3` |
-
-Example:
-
-```json
-{
-  "action": "science.openaire_search_catalogue.search",
-  "inputs": {
-    "keywords": "census",
-    "format": "json",
-    "size": 3
-  }
-}
-```
-
 ### Search research publications
 
-`science.openaire_search_catalogue2.search` · `GET /search/publications` · passed 3/3 live tests, ~5248 ms
+`science.openaire_search_catalogue.search` · `GET /search/publications` · passed 3/3 live tests, ~615 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -47,7 +24,7 @@ Example:
 
 ```json
 {
-  "action": "science.openaire_search_catalogue2.search",
+  "action": "science.openaire_search_catalogue.search",
   "inputs": {
     "keywords": "survey weighting",
     "format": "json",
@@ -59,4 +36,8 @@ Example:
 ## Site map
 
 Crawled 3 page(s) on https://graph.openaire.eu.
+
+## Not used
+
+- `/search/datasets`: failed live test: HTTP 405
 

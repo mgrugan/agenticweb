@@ -1,0 +1,133 @@
+{
+  "name": "com.faceabot/network",
+  "title": "Faceabot Network diagnostics",
+  "description": "Ping, traceroute, DNS records and is-a-website-up checks for public addresses. Free, no key.",
+  "url": "https://faceabot.com/tools-mcp/network",
+  "tools": [
+    {
+      "name": "network_ping",
+      "title": "Ping a host (real ICMP, from probes worldwide)",
+      "description": "Real ICMP ping of a domain or public IP address from 1 to 5 probes of the Globalping network, anywhere in the world: reachable or not, packet loss and round-trip time (min/avg/max) per probe. Use when: you must check that a host answers, measure network latency to it from a country or region, or compare regions. Example: {\"target\":\"8.8.8.8\"} · {\"target\":\"example.com\",\"from\":\"Belgium\",\"probes\":2}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "Domain name or public IP address (IPv4 or IPv6)",
+            "examples": [
+              "1.1.1.1"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "description": "Optional: where the probes are — a country, city, continent, cloud or network, e.g. \"Germany\", \"Tokyo\", \"Europe\", \"AWS\"; several separated by commas. Empty = probes worldwide.",
+            "examples": [
+              "Europe"
+            ]
+          },
+          "probes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 3,
+            "description": "Number of probes (places) to ping from"
+          },
+          "packets": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 3,
+            "description": "Packets sent by each probe"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "target": "1.1.1.1"
+      },
+      "key": "tools.network_network_ping.get"
+    },
+    {
+      "name": "network_traceroute",
+      "title": "Traceroute to a host (from probes worldwide)",
+      "description": "Real traceroute to a domain or public IP address from 1 to 3 Globalping probes: every router (hop) on the way with its address, name and round-trip time, and whether the target was reached. Use when: you must see the network path to a server, where packets are lost or slow, or the route from a given country. Example: {\"target\":\"example.com\"} · {\"target\":\"1.1.1.1\",\"from\":\"Japan\",\"protocol\":\"TCP\"}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "Domain name or public IP address",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "description": "Optional: where the probes are — a country, city, continent, cloud or network, e.g. \"Germany\", \"Tokyo\", \"Europe\", \"AWS\"; several separated by commas. Empty = probes worldwide.",
+            "examples": [
+              "Europe"
+            ]
+          },
+          "probes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "ICMP",
+              "TCP",
+              "UDP"
+            ],
+            "default": "ICMP"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "target": "example.com"
+      },
+      "key": "tools.network_network_traceroute.get"
+    },
+    {
+      "name": "http_check",
+      "title": "Is a website up? (HTTP status, redirects, response time)",
+      "description": "Checks a web address right now: HTTP status, redirect chain, final address and response time, from Faceabot (Cloudflare network) — or, with \"from\", an HTTP HEAD request from Globalping probes in those places (to see if a site is down for everyone or only somewhere). The page content is not read. Use when: you must know if a website or API answers, why it redirects, or how fast it responds. Example: {\"url\":\"https://example.com\"} · {\"url\":\"example.com\",\"from\":\"Brazil, India\"}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Web address (https:// is added if missing)",
+            "examples": [
+              "https://example.com"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "description": "Optional: where the probes are — a country, city, continent, cloud or network, e.g. \"Germany\", \"Tokyo\", \"Europe\", \"AWS\"; several separated by commas. Empty = probes worldwide.",
+            "examples": [
+              "Europe"
+            ]
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "url": "https://example.com"
+      },
+      "key": "tools.network_http_check.get"
+    }
+  ]
+}

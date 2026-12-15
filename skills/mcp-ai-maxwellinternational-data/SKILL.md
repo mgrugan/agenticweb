@@ -2,7 +2,7 @@
 
 Local providers worldwide, plus travel and public data. Free search; paid answers via x402.
 
-Hosted MCP server `https://api.maxwellinternational.ai/mcp`, listed in the official MCP registry as `ai.maxwellinternational/data`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.maxwellinternational.ai/mcp`, listed in the official MCP registry as `ai.maxwellinternational/data`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
@@ -10,4 +10,4 @@ Hosted MCP server `https://api.maxwellinternational.ai/mcp`, listed in the offic
 - **Free sample** (`travel.data_free_sample.get`): FREE, no wallet needed. The real answer to one fixed example request of a product (a well-known record: Log4Shell, Apple, GDPR, Kitzbuehel...), exactly what a buyer of that request gets. Use it to see the data and its format before paying; any other query of the product is paid.
 - **Service terms** (`travel.data_service_terms.get`): FREE. Charging rules (charged only for a 2xx answer; missing parameters and items with no data on file are free; a search that finds nothing is charged), retention, refunds.
 - **Ski coverage** (`travel.data_ski_coverage.get`): FREE. Ski resorts with lift-ticket prices, by country. With country, lists the resort ids for ski_prices and trip_map.
-- **Food coverage** (`travel.data_food_coverage.get`): FREE. Ski areas with restaurants and menus on file. Without query: countries and area counts. With query (area, resort or country): matching areas, 50 per page.
+- **Trip amenities taxonomy** (`travel.data_trip_amenities.get`): FREE. Canonical 254-slug amenity and policy taxonomy (pets/dogs, accessibility, EV/parking, payments, wellness, ski gear, dining) for filtering ski_trip_step, ski_trip_bundle, and restaurant_menu via amenities, pets=true, or dogs=true. Optional scope and category filters.

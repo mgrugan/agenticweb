@@ -1,0 +1,126 @@
+{
+  "name": "com.everymkr/mcp",
+  "title": "EveryMkr — Custom Manufacturing Specs & Quotes",
+  "description": "Search custom manufacturing blanks, load print/CAD specs, preflight files, and compare quotes.",
+  "url": "https://mcp.everymkr.com/mcp",
+  "tools": [
+    {
+      "name": "search_blanks",
+      "title": "Search Product Blanks",
+      "description": "Search custom-manufacturable blanks across apparel, drinkware, stickers, prints, books, boxes, CNC, PCBs, and 3D parts, returning canonical_blank_id and floor prices in results[]. For a retail URL use analyze_listing_url; for one blank's zones or variants use get_maker_spec. Filters combine with AND (OR within print_methods), and max_landed_usd applies after the min_qty volume discount. include_extended=false stays on core blanks unless query names an extended workwear brand, region keeps local/EU/GLOBAL hubs, and cursor requires identical filters. Multi-word queries match all terms first then",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Product keywords, e.g. 'heavyweight tee', 'mailer box', '4-layer PCB'."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "apparel_tees",
+              "apparel_fleece",
+              "apparel_headwear",
+              "wall_art",
+              "drinkware",
+              "stickers_labels",
+              "jewelry_engraved",
+              "sheet_metal_cnc",
+              "3d_printing",
+              "bags_accessories",
+              "home_textiles",
+              "books_stationery",
+              "electronics_pcb",
+              "packaging"
+            ],
+            "description": "Restrict to one product category."
+          },
+          "region": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "default": "US",
+            "description": "Destination country (ISO 3166-1 alpha-2); keeps blanks with a supplier hub serving it."
+          },
+          "print_methods": {
+            "type": "array",
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "dtg",
+                "dtf",
+                "embroidery",
+                "sublimation",
+                "all_over_print",
+                "giclee_fine_art",
+                "uv_print",
+                "die_cut_vinyl",
+                "laser_engrave",
+                "laser_cut",
+                "cnc_mill",
+                "fdm_3d",
+                "sla_3d",
+                "sls_mjf_3d",
+                "dmls_3d",
+                "offset_digital",
+                "enamel_pin",
+                "pcb_fab"
+              ]
+            },
+            "description": "Decoration or fabrication methods."
+          },
+          "max_landed_usd": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 5000,
+            "description": "Upper bound on the per-unit starting price, USD."
+          },
+          "quality_tier": {
+            "type": "string",
+            "enum": [
+              "budget",
+              "standard",
+              "premium",
+              "industrial"
+            ],
+            "description": "budget=promo, standard=retail, premium=heavyweight/specialty, industrial=CNC/PCB grade."
+          },
+          "min_qty": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50000,
+            "default": 1,
+            "description": "Planned quantity; applies a 5-18% volume discount at 5/10/25/50+ units. Does not filter by supplier MOQ."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "default": 5,
+            "description": "Results per page."
+          },
+          "cursor": {
+            "type": "string",
+            "pattern": "^[0-9]{1,6}$",
+            "description": "next_cursor from the previous page."
+          },
+          "include_extended": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also search the extended corporate/workwear catalog."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.mcp_search_blanks.search"
+    }
+  ]
+}

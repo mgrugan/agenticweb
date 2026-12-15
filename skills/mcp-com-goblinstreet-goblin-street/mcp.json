@@ -22,7 +22,6 @@
             "type": "string"
           }
         },
-        "required": [],
         "type": "object"
       },
       "verified": true,
@@ -36,7 +35,6 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {},
-        "required": [],
         "type": "object"
       },
       "verified": true,
@@ -46,7 +44,7 @@
     {
       "name": "search_items",
       "title": "Search items by name",
-      "description": "Find items by name and get their item id together with the current price on one auction house. Start here when you have a name and need an id. Needs the player's auction house: region, ruleset and faction (ask if you do not know them; prices differ between houses).",
+      "description": "Find items by name and get their item id together with the current price on one auction house. Start here when you have a name and need an id. House filters are optional. Without them compare US and EU, PvP and PvE (normal), Horde and Alliance. Apply any filters the player supplied, answer first, then offer to narrow the results.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -55,7 +53,6 @@
             "type": "boolean"
           },
           "faction": {
-            "default": "horde",
             "description": "Which auction house on those realms. Values: `alliance` (Alliance auction house (5% cut)); `horde` (Horde auction house (5% cut)); `blackwater` (Neutral Blackwater auction house, shared by both factions (15% cut); `neutral`, `goblins` and `booty-bay` are accepted).",
             "enum": [
               "alliance",
@@ -71,12 +68,24 @@
             "minimum": 1,
             "type": "integer"
           },
+          "offset": {
+            "default": 0,
+            "description": "Number of matching rows to skip for pagination (0 to 50,000).",
+            "maximum": 50000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "page": {
+            "description": "1-based page number (ignored when offset is also given).",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
           "q": {
             "description": "Item name or part of one, in English. Every word must appear in the name.",
             "type": "string"
           },
           "region": {
-            "default": "us",
             "description": "Region of the auction house. Values: `us` (Americas); `eu` (Europe); `kr` (Korea); `tw` (Taiwan).",
             "enum": [
               "us",
@@ -87,7 +96,6 @@
             "type": "string"
           },
           "ruleset": {
-            "default": "pvp",
             "description": "Realm ruleset of the auction house. Values: `pvp` (PvP realms); `normal` (Normal (PvE) realms; `pve` is accepted); `rp` (Roleplay realms; `roleplay` is accepted); `rp-pvp` (Roleplay PvP realms; `roleplay-pvp` is accepted).",
             "enum": [
               "pvp",
@@ -99,19 +107,13 @@
           }
         },
         "required": [
-          "q",
-          "region",
-          "ruleset",
-          "faction"
+          "q"
         ],
         "type": "object"
       },
       "verified": true,
       "testedWith": {
         "q": "coffee",
-        "region": "us",
-        "ruleset": "pvp",
-        "faction": "horde",
         "limit": 3
       },
       "key": "tools.goblin_street_search_items.search"
@@ -119,7 +121,7 @@
     {
       "name": "browse_market",
       "title": "Browse and filter the auction house",
-      "description": "The auction house browser: list items on one house filtered by name, category, rarity, level, reagent / new-in-Forever / below-vendor flags or one of the four picks (vendor flips, hot movers, profitable crafts, Forever-new items), in any of the site's sort orders. Needs the player's auction house: region, ruleset and faction (ask if you do not know them; prices differ between houses).",
+      "description": "The auction house browser: list items on one house filtered by name, category, rarity, level, reagent / new-in-Forever / below-vendor flags or one of the four picks (vendor flips, hot movers, profitable crafts, Forever-new items), in any of the site's sort orders. House filters are optional. Without them compare US and EU, PvP and PvE (normal), Horde and Alliance. Apply any filters the player supplied, answer first, then offer to narrow the results.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -136,7 +138,6 @@
             "type": "boolean"
           },
           "faction": {
-            "default": "horde",
             "description": "Which auction house on those realms. Values: `alliance` (Alliance auction house (5% cut)); `horde` (Horde auction house (5% cut)); `blackwater` (Neutral Blackwater auction house, shared by both factions (15% cut); `neutral`, `goblins` and `booty-bay` are accepted).",
             "enum": [
               "alliance",
@@ -168,8 +169,21 @@
             "minimum": 1,
             "type": "integer"
           },
+          "offset": {
+            "default": 0,
+            "description": "Number of matching rows to skip for pagination (0 to 50,000).",
+            "maximum": 50000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "page": {
+            "description": "1-based page number (ignored when offset is also given).",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
           "preset": {
-            "description": "One of the four Goblin Street picks. Sets the filter and the order the matching page uses. Values: `vendor-flips` (Merchant purchases to resell at the house P05 after the house cut, with at least 14 likely unit sales and 10% sell-through in seven days, last profitable within 14 days); `hot-movers` (Biggest 24h price swings among items with at least 5 auctions); `profitable-crafts` (Craftable items that sell for more than their materials cost after the auction cut); `forever-new` (Items that exist only in WoW Forever (new in 1.60)).",
+            "description": "One of the four Goblin Street picks. Sets the filter and the order the matching page uses. Values: `vendor-flips` (Merchant purchases to resell at the house P05 after the house cut, with at least 14 likely unit sales and 10% sell-through in seven days, last profitable within 14 days); `hot-movers` (Biggest 24h price swings among items with at least 5 auctions); `profitable-crafts` (Crafted items with at least 3 output listings and a positive estimated margin after the auction cut); `forever-new` (Items that exist only in WoW Forever (new in 1.60)).",
             "enum": [
               "vendor-flips",
               "hot-movers",
@@ -199,7 +213,7 @@
             "type": "string"
           },
           "rarity": {
-            "description": "Only these item qualities, comma separated. Values: `poor` (grey); `common` (white); `uncommon` (green); `rare` (blue); `epic` (purple); `legendary` (orange).",
+            "description": "Only these item qualities, comma separated. Values: `poor` (grey); `common` (white); `uncommon` (green); `rare` (blue); `epic` (purple); `legendary` (orange); `artifact` (gold).",
             "type": "string"
           },
           "reagents_only": {
@@ -207,7 +221,6 @@
             "type": "boolean"
           },
           "region": {
-            "default": "us",
             "description": "Region of the auction house. Values: `us` (Americas); `eu` (Europe); `kr` (Korea); `tw` (Taiwan).",
             "enum": [
               "us",
@@ -218,7 +231,6 @@
             "type": "string"
           },
           "ruleset": {
-            "default": "pvp",
             "description": "Realm ruleset of the auction house. Values: `pvp` (PvP realms); `normal` (Normal (PvE) realms; `pve` is accepted); `rp` (Roleplay realms; `roleplay` is accepted); `rp-pvp` (Roleplay PvP realms; `roleplay-pvp` is accepted).",
             "enum": [
               "pvp",
@@ -249,18 +261,10 @@
             "type": "string"
           }
         },
-        "required": [
-          "region",
-          "ruleset",
-          "faction"
-        ],
         "type": "object"
       },
       "verified": true,
       "testedWith": {
-        "region": "us",
-        "ruleset": "pvp",
-        "faction": "horde",
         "limit": 3
       },
       "key": "tools.goblin_street_browse_market.get"

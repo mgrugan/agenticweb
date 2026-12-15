@@ -7,20 +7,25 @@
     {
       "name": "browse_projects",
       "title": "Browse projects",
-      "description": "Use this when a user asks what Yonatan has built or wants proof of production AI experience with a given stack. Returns his portfolio projects, each with a name, a one-line description and a link.",
+      "description": "Use this when a user asks what Yonatan has built or wants to see one of his projects. Returns his portfolio projects, each with a name, a one-line description and a link. The optional query matches project names and their published descriptions. When nothing matches, the result carries a message: that is not a no, so ask the same question with ask_yonatan, which answers questions about a stack or a skill. Pass slug to open one project as a case study with its problem, solution and results.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
             "maxLength": 100,
-            "description": "Optional keyword filter matched against project names and descriptions."
+            "description": "Optional keyword matched against project names and their published descriptions. Omit it to list every project."
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 10,
             "description": "Maximum number of projects to return (default: all)."
+          },
+          "slug": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional project slug, as returned in a project's slug field. Returns that one project with a caseStudy object. query and limit are ignored."
           }
         },
         "required": [],
@@ -50,6 +55,129 @@
       "verified": true,
       "testedWith": {},
       "key": "media.yonyon_list_intro_slots.get"
+    },
+    {
+      "name": "read_posts",
+      "title": "Read posts and guides",
+      "description": "Use this when a user wants to browse or read Yonatan's posts, guides and kits. Returns a list, or one post as Markdown with a slug. Guides and kits open on the site.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Match titles, summaries or tags."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "post",
+              "guide",
+              "kit"
+            ],
+            "description": "Filter the list by item type."
+          },
+          "slug": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "Open one item. Ignores query, kind and limit."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Maximum items to return. Omit to list all matches."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "he"
+            ],
+            "description": "Language of the result. Defaults to English."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.yonyon_read_posts.get"
+    },
+    {
+      "name": "explore_offers",
+      "title": "Explore offers",
+      "description": "Use this when a user asks what they can buy or hire from Yonatan or what it costs. Returns descriptions, published prices and site links. It does not charge or book.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "consult",
+              "codeAlong",
+              "pack",
+              "workshop",
+              "consulting"
+            ],
+            "description": "Select an offer in the view. The list still includes the other offers."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "he"
+            ],
+            "description": "Language of the result. Defaults to English."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.yonyon_explore_offers.get"
+    },
+    {
+      "name": "start_checkout",
+      "title": "Start checkout",
+      "description": "Use this when the person has picked one offer and wants to pay for it or order it. Returns the one link to continue on yonyon.ai: the checkout page for a session, the Pack checkout, or the intro call step for work quoted after a call. It never charges, books or stores anything.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "consult",
+              "codeAlong",
+              "pack",
+              "workshop",
+              "consulting"
+            ],
+            "description": "The offer the person picked, as explore_offers lists it."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "he"
+            ],
+            "description": "Language of the result. Defaults to English."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "id": "consult"
+      },
+      "key": "media.yonyon_start_checkout.get"
     }
   ]
 }

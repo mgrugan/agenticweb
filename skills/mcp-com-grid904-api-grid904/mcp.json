@@ -7,7 +7,7 @@
     {
       "name": "list_compute_datasets",
       "title": "Find compute intelligence datasets",
-      "description": "Search the inference, model, hardware, semiconductor, infrastructure and company-financial snapshot catalog. Returns exact grains, coverage, availability, prices and paid URLs; no paid records. Free.",
+      "description": "Find compute snapshot datasets with their grain, coverage, availability, prices and paid page URLs. Use this instead of list_routes when the subject is the compute snapshot (models, inference, hardware, semiconductors, data centers), and instead of list_reviewed_research for tables outside that snapshot. Next use get_compute_schema. Key params: query, category. Price: free. Returns metadata, not dataset rows or live prices.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -31,19 +31,38 @@
     {
       "name": "list_filing_documents",
       "title": "Find ready physical filing documents",
-      "description": "Free, read-only metadata for verified ready physical filings. Returns document IDs, titles, canonical company IDs, dates, byte sizes, media types and paid document paths (purchase_path). Filter by company_id and follow pagination.next_cursor. Does not return file contents or grant paid access; no payments, wallet signatures or downloads are performed. File retrieval requires a separate authorized x402 HTTP request.",
+      "description": "List ready filing documents and their metadata without retrieving file contents. Use this instead of get_route when you need a document ID and purchase_path for an archived file, and instead of search_entities when you already know the filing rather than the company profile. Do not use it to download bytes or to buy a financial dataset. Key params: company_id (cik: plus 10 digits), cursor, order, form (10-K, 10-Q, or 8-K), limit (1-50, default 25). Price: free. Call when you need a document ID; optionally filter by company_id. Results use document_id ascending order, with 25 records by default",
       "inputSchema": {
         "type": "object",
         "properties": {
           "company_id": {
             "type": "string",
-            "pattern": "^cik:(?!0000000000$)[0-9]{10}$",
-            "description": "Exact canonical SEC issuer ID, such as cik:0001318605. Omit to list all ready documents."
+            "pattern": "^cik:[0-9]{10}$",
+            "description": "Exact canonical SEC issuer ID, such as cik:0001318605. The all-zero CIK is rejected at runtime. Omit to list all ready documents."
           },
           "cursor": {
             "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9._-]{1,119}$",
-            "description": "Immutable document ID from pagination.next_cursor; keep the same company filter."
+            "pattern": "^[A-Za-z0-9._-]{2,512}$",
+            "maxLength": 512,
+            "description": "Opaque pagination.next_cursor; retain the same order, company and form. Document-ID mode still uses immutable document IDs."
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "document_id_asc",
+              "filing_date_desc",
+              "filing_date_desc_accession_asc"
+            ],
+            "description": "Default document_id_asc lists physical documents. Both date orders require company_id and sort by filing date descending, then accession ascending. Reuse the returned order with pagination.next_cursor."
+          },
+          "form": {
+            "type": "string",
+            "enum": [
+              "10-K",
+              "10-Q",
+              "8-K"
+            ],
+            "description": "Exact unamended form for either filing date order."
           },
           "limit": {
             "type": "integer",
@@ -64,7 +83,7 @@
     {
       "name": "list_reviewed_report_data",
       "title": "Inspect reviewed report data",
-      "description": "Free inventory of report claims, separately sourced corrections, candidate audit dispositions and evidence sources. Shows verification classifications and paid page URLs, without returning paid records.",
+      "description": "Find reviewed report tables for original claims, sourced corrections, audit dispositions and evidence sources. Use this instead of list_reviewed_research when the question is about audited claims and corrections, and instead of list_routes when you need report-audit tables rather than the full paid catalog. Next use get_reviewed_report_schema. Key params: none. Price: free. Returns a free inventory of reviewed report table metadata and paid page URLs, not paid records.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -77,7 +96,7 @@
     {
       "name": "list_reviewed_research",
       "title": "Inspect reviewed research datasets",
-      "description": "Free metadata for the audited research release: table grains, source qualifications, fact or estimate classifications, page counts, schemas and available paid URLs. Returns no paid records.",
+      "description": "Find reviewed research datasets with their grains, source qualifications, classifications, coverage and paid page URLs. Use this instead of list_reviewed_report_data when the subject is audited research tables rather than report claims, and instead of list_compute_datasets when the table is not in the compute snapshot. Next use get_reviewed_research_schema. Key params: none. Price: free. This inventory returns no paid records.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -89,14 +108,14 @@
     },
     {
       "name": "search_entities",
-      "title": "Find a bank or public company",
-      "description": "Resolve a bank or company name, stock ticker, FDIC certificate, SEC CIK or county name to the identifiers the paid data routes need. Free. Returns matches with the URLs and prices of the routes that hold data for each one.",
+      "title": "Find a bank, public company or county",
+      "description": "Resolve a bank, public company or county to identifiers and available data routes. Use this instead of list_routes when you have a name, ticker, FDIC certificate, SEC CIK, or county, and instead of list_filing_documents when you need the company or bank rather than an archived file. Next use get_route with a returned route id. Key params: query (required), type (bank, company, county, or all), state, active, limit (1-25). Price: free. Returns matching entity identifiers, route URLs and prices, not paid dataset records.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "description": "Name, ticker, FDIC cert or CIK. 2 to 80 characters.",
+            "description": "Name, ticker, FDIC certificate, SEC CIK, county name or FIPS code. 2 to 80 characters.",
             "minLength": 2,
             "maxLength": 80
           },
@@ -140,13 +159,18 @@
     {
       "name": "list_routes",
       "title": "List paid data routes with prices",
-      "description": "List every data route with its price in USD, a one-line summary and a ready-to-call example URL. Free. Optionally filter by category.",
+      "description": "Use this to find data routes by topic, route ID or category. Use search_entities to resolve a named bank, company or county. For specialized research inventories use list_compute_datasets, list_reviewed_research or list_reviewed_report_data. Optional query ranks matches across route IDs, paths, summaries, descriptions, categories, tags and curated synonyms. All keywords must match. Try stock options or GPU rental. Optional category matches a catalog category without regard to case. With no filters, returns the full catalog. Price: free. Returns a count, category names and route summaries with ",
       "inputSchema": {
         "type": "object",
         "properties": {
           "category": {
             "type": "string",
-            "description": "Category to filter by, for example banking or public-companies."
+            "description": "Catalog category, for example banking or Government & Infrastructure. Case-insensitive."
+          },
+          "query": {
+            "type": "string",
+            "description": "Keywords to match against route metadata, for example deposit markets.",
+            "maxLength": 120
           }
         },
         "additionalProperties": false

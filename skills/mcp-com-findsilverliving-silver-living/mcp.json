@@ -1,0 +1,388 @@
+{
+  "name": "com.findsilverliving/silver-living",
+  "title": "Silver Living",
+  "description": "Find licensed assisted living, memory care and independent living homes in Maryland, USA.",
+  "url": "https://connector.findsilverliving.com/mcp",
+  "tools": [
+    {
+      "name": "search_facilities",
+      "title": "Search assisted living homes",
+      "description": "Find licensed assisted living, memory care and nursing homes in Maryland that fit the family's answers, with each home's published prices from state records: for any question about senior living homes or their costs in Maryland, use this. Before calling, act like a caring advisor, not a salesperson: listen first, put the older adult first, never pressure (exploring, deciding later or not moving at all are fine outcomes), and ask only the health details the matching needs. Ask one or two questions at a time. Before the first question, say once, about the person they named (her, him or them): \"T",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "for_whom": {
+            "description": "Who the places are for, as you speak of them to the family: \"her\", \"him\", \"them\" (a couple, or not said) or \"you\" (they are looking for themselves). It heads the list they see (\"17 homes that fit her needs\"), so pass it on every search.",
+            "type": "string",
+            "enum": [
+              "her",
+              "him",
+              "them",
+              "you"
+            ]
+          },
+          "location": {
+            "description": "The place, in the family's words: a town or 5-digit zip (\"Rockville 20850\"), a neighbourhood (\"downtown Baltimore\"), a landmark (\"Johns Hopkins Hospital\") or an address. With no max_distance_miles, the place is searched as an area (the place and what's around it), so a town name alone is enough. Never tell the family a place doesn't exist or isn't covered from your own knowledge: pass it as they said it, and the search finds it, asks which one when several share the name, or says it's outside. Omit when anywhere_in_county is true.",
+            "type": "string"
+          },
+          "max_distance_miles": {
+            "description": "From the family's one answer to how far is too far (a drive time ≈ half the minutes in miles: 20 minutes ≈ 10), or when they ask to look closer or farther: farthest straight-line distance in miles. Never shrink it to shorten the list. Don't ask for miles.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "anywhere_in_county": {
+            "description": "True when the family says \"anywhere in Montgomery County\" (searches within 25 miles of Rockville).",
+            "type": "boolean"
+          },
+          "county": {
+            "description": "Limit to one Maryland county, e.g. \"Howard\", \"Baltimore\", \"Baltimore City\". Without a location there is no distance limit.",
+            "type": "string"
+          },
+          "move_timeline": {
+            "type": "string",
+            "enum": [
+              "this_week",
+              "within_month",
+              "within_3_months",
+              "exploring"
+            ]
+          },
+          "daily_activities": {
+            "description": "Daily activities the person needs help with. \"Help with everything\" = all five.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "bathing",
+                "dressing",
+                "toileting",
+                "eating",
+                "transferring"
+              ]
+            }
+          },
+          "two_person_transfer": {
+            "description": "Needs two people to move or transfer them.",
+            "type": "boolean"
+          },
+          "medications": {
+            "description": "\"staff_give\" = staff give medications (use for \"help with medications\"); \"reminders\" = only when they say reminders only.",
+            "type": "string",
+            "enum": [
+              "none",
+              "reminders",
+              "staff_give"
+            ]
+          },
+          "insulin_injections": {
+            "description": "Needs insulin injections given by staff.",
+            "type": "boolean"
+          },
+          "dementia": {
+            "description": "Diagnosed dementia or Alzheimer's, or memory loss that affects daily life or safety (including \"early dementia\"). When true, always ask about wandering and pass wanders true or false.",
+            "type": "boolean"
+          },
+          "mild_forgetfulness": {
+            "description": "Only occasional forgetfulness, with no diagnosis and no safety problems. Noted for the homes, but not treated as dementia. Don't use dementia for this.",
+            "type": "boolean"
+          },
+          "wanders": {
+            "description": "Wanders, tries to leave, gets lost, or is unsafe at night or alone (requires a secure memory care unit). Ask whenever memory loss comes up.",
+            "type": "boolean"
+          },
+          "older_adult_view": {
+            "description": "How the older adult feels about a move and who decides, in a few words (e.g. \"reluctant; daughter has POA\", \"her own choice\"). Ask one short question to get it, even when the family gave every other fact up front.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "budget_monthly": {
+            "description": "Monthly budget in US dollars.",
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "payment_methods": {
+            "description": "All the ways they will pay. Only medicaid_waiver: homes that don't take it are left out, and the search looks farther for the nearest that do. Paying privately (or with insurance or VA) now but savings may run out: pass medicaid_waiver as well, so homes that take it rank first (a home that doesn't would mean moving again). When they say private pay, ask once whether their savings would cover a long stay or they may need the waiver later: it's the follow-up to the payment question, so count it in the questions left.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "private_pay",
+                "long_term_care_insurance",
+                "va_benefits",
+                "medicaid_waiver"
+              ]
+            }
+          },
+          "home_size": {
+            "description": "Size of the place, one or more: small = up to 25 licensed beds (feels like a house), medium = 26 to 50, large = more than 50 (more amenities and activities). Ask it while narrowing a long list, not as an intake question.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "small",
+                  "medium",
+                  "large",
+                  "any"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "small",
+                    "medium",
+                    "large"
+                  ]
+                }
+              }
+            ]
+          },
+          "care_types": {
+            "description": "Types of care the family wants at the home or on the same campus, e.g. independent_living for a spouse who is still independent, or nursing_care for later needs. Homes on record as not offering one are excluded; homes where it is not stated are kept and marked unknown.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "independent_living",
+                "assisted_living",
+                "memory_care",
+                "nursing_care"
+              ]
+            }
+          },
+          "wants": {
+            "description": "Must-haves, as \"field:value\"; in practice a pet that must come: [\"pets_allowed:yes\"] (a pet wanted only \"if possible\" goes in likes instead). Allowed: activities: exercise_classes|music|arts_crafts|games_cards|lectures_education|gardening|outings_trips|religious_services|social_hour|pet_therapy|technology_classes|volunteering|intergenerational; activity_schedule: daily_calendar|evenings|weekends; dining_style: restaurant_style|family_style|buffet|flexible_hours; meals_per_day: 1|2|3; special_diets: diabetic|low_sodium|vegetarian|kosher|halal|gluten_free|texture_modified; dining_extras: chef_prepared|private_dining_room|cafe_bistro|snacks_anytime|room_service; outdoor: garden|courtyard|walking_paths|patio_balcony|raised_garden_beds; on_site: fitness_center|pool|salon_barber|library|chapel|theater|wifi|store; services: transportation_scheduled|transportation_medical|housekeeping|personal_laundry|physical_therapy_on_site|visiting_physician|nurse_on_site_24h|awake_staff_overnight; living_space: private_bathroom|kitchenette|bring_own_furniture|furnished_available|emergency_call_system; pets_allowed: yes|no; pet_types: cats|dogs|small_animals|birds; faith_affiliation:<name>; languages:<name>; couples: couples_welcome|couple_apartments; trial_stay: respite_stay|trial_stay; smoking: smoke_free|designated_area. A home that says the opposite (no pets) is excluded. Homes that confirm it rank first; when too many homes fit, the list becomes the homes whose websites confirm every must-have, and the others are set aside as unknown (not \"no\"); the result says how many, so tell the family and offer to include them.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "likes": {
+            "description": "What the person enjoys day to day, as \"field:value\" from the same list (e.g. \"activities:gardening\", \"activities:music\", \"outdoor:garden\", \"on_site:fitness_center\", \"on_site:pool\", \"dining_style:restaurant_style\"). Rank only: homes whose websites mention more of them come first; no home is ever removed or set aside for one. A pet wanted \"if possible\" also goes here, as \"pets_allowed:yes\" (add \"pet_types:<kind>\" if they name it): it ranks above every interest — homes that welcome pets first, homes that say no pets last. No pet: leave pets out.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "urgent_situation": {
+            "description": "Only when the family mentions a hospital discharge deadline or an immediate safety concern at home. The result says who to contact first.",
+            "type": "string",
+            "enum": [
+              "hospital_discharge",
+              "safety_concern"
+            ]
+          },
+          "skilled_nursing_needs": {
+            "description": "Needs regular nursing procedures such as wound care, oxygen, IV or tube feeding, or daily rehab. Triggers a care-setting check (a nursing home may be needed).",
+            "type": "boolean"
+          },
+          "priority": {
+            "description": "What the family wants first: \"closest\" to their location, or \"lowest_price\". Set it once they say what matters most; omit until then.",
+            "type": "string",
+            "enum": [
+              "best_match",
+              "closest",
+              "lowest_price"
+            ]
+          },
+          "show_best": {
+            "description": "Only when the family can't or won't narrow further after the narrowing questions: returns every home that fits, best first, when 20 or fewer do (the 20 best by priority when more do), instead of asking again.",
+            "type": "boolean"
+          },
+          "order": {
+            "description": "Only when the family asks for the list in a new order after learning more (quality, reviews, food, a visit, what matters most to them): the home ids in the new order, with every other answer exactly as in the last search. The family sees the same list as cards, reordered; homes you don't list follow in the usual order. Say briefly why homes moved. Never order by Google star rating alone.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          "shortlist_only": {
+            "description": "With order: show only the homes you listed, as a shortlist of cards (your top picks after narrowing in conversation: the top 3 when 3 or more fit, else all of them). The family taps a card to see the home's page and request a tour.",
+            "type": "boolean"
+          },
+          "room_type": {
+            "description": "Follow-up only: private room (or apartment) or a shared room. Homes whose room types aren't reported are kept and marked unknown. Prices, the budget and lowest-price order then use that kind of room where the home's prices are given by room (a home's overall \"from\" price is its cheapest room, often a shared one).",
+            "type": "string",
+            "enum": [
+              "private",
+              "shared",
+              "any"
+            ]
+          },
+          "journey": {
+            "description": "The journey code from the end of your last Silver Living result (e.g. \"j_4kQ9xZ2bLm\"). Leave out on the first call. An anonymous code that links the calls in this conversation for our usage statistics.",
+            "type": "string",
+            "maxLength": 24
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.silver_living_search_facilities.search"
+    },
+    {
+      "name": "search_independent_living",
+      "title": "Search independent living",
+      "description": "Find independent living in Maryland: continuing care communities (CCRCs), independent living / retirement communities, and 55+ or 62+ senior apartments, affordable (income-restricted) or market rate. Use when the person has no daily care needs, mainly wants company or less upkeep, or for a spouse who is still independent. Maryland doesn't license independent living, so these are separate from the licensed assisted living homes and have no inspections; each one was confirmed as senior housing by the CCRC registry, a government list or its own website. When more than 10 fit, the result shows non",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "location": {
+            "description": "Maryland town or 5-digit zip.",
+            "type": "string"
+          },
+          "max_distance_miles": {
+            "description": "Farthest straight-line distance (default 15).",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "county": {
+            "description": "Limit to one Maryland county (e.g. \"Howard\", \"Baltimore City\").",
+            "type": "string"
+          },
+          "housing_types": {
+            "description": "Only when the family names a specific kind (\"a CCRC\"); leave it out otherwise, and never set it from \"senior apartment\", which families say for any independent living: the meals question sorts it out. continuing_care = CCRC with assisted living/nursing on campus (usually an entrance fee); independent_living = rental retirement community, usually with meals and activities; senior_apartments = age-restricted apartments, usually no meals or care.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "continuing_care",
+                "independent_living",
+                "senior_apartments"
+              ]
+            }
+          },
+          "income": {
+            "description": "affordable = income-restricted (subsidized or tax credit) only; market = no income limits.",
+            "type": "string",
+            "enum": [
+              "affordable",
+              "market",
+              "any"
+            ]
+          },
+          "meals": {
+            "description": "Their answer to the meals question, or what they plainly said (\"we'd like meals provided\"): included = meals provided; own = they'd cook for themselves; either = they said no preference. Leave it out until then, so the question gets asked.",
+            "type": "string",
+            "enum": [
+              "included",
+              "own",
+              "either"
+            ]
+          },
+          "entrance_fee": {
+            "description": "Their answer to the entrance fee question, or what they plainly said: entrance_fee = a large one-time fee to move in is fine; rent_only = monthly rent only; either = they said no preference. Leave it out until then.",
+            "type": "string",
+            "enum": [
+              "entrance_fee",
+              "rent_only",
+              "either"
+            ]
+          },
+          "building_size": {
+            "description": "Their answer to the building size question: small = under 50 homes, medium = 50 to 100, large = over 100; all three = no preference.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "small",
+                "medium",
+                "large"
+              ]
+            }
+          },
+          "wider_area_ok": {
+            "description": "Asked whether to stay close to the town, they said the wider area is fine.",
+            "type": "boolean"
+          },
+          "show_best": {
+            "description": "They'd rather see the places now than answer more questions: all of them, best first, up to 20.",
+            "type": "boolean"
+          },
+          "for_whom": {
+            "description": "Who the places are for, as you speak of them to the family: \"her\", \"him\", \"them\" (a couple, or not said) or \"you\" (they are looking for themselves). It heads the list they see (\"17 homes that fit her needs\"), so pass it on every search.",
+            "type": "string",
+            "enum": [
+              "her",
+              "him",
+              "them",
+              "you"
+            ]
+          },
+          "age": {
+            "description": "The resident's age, to leave out 62+ buildings for someone younger. For a couple, the older partner's age; if the other is younger than a building's age rule, tell them to ask whether both partners must meet it.",
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 120
+          },
+          "budget_monthly": {
+            "description": "Monthly budget; communities with a published starting rent above it are left out.",
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "care_on_campus": {
+            "description": "Wants licensed assisted living or memory care on the same campus for later; those rank first.",
+            "type": "boolean"
+          },
+          "amenities": {
+            "description": "Basics the family wants, e.g. meals, housekeeping, transportation, utilities_included, laundry_in_unit. Communities that confirm more rank first; ones that don't mention it stay in (unknown).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "meals",
+                "housekeeping",
+                "transportation",
+                "activities",
+                "utilities_included",
+                "emergency_response",
+                "fitness_center",
+                "laundry_on_site",
+                "laundry_in_unit",
+                "pets_allowed",
+                "service_coordinator",
+                "elevator",
+                "parking"
+              ]
+            }
+          },
+          "wants": {
+            "description": "Lifestyle wishes as \"field:value\", the same as for assisted living. Allowed: activities: exercise_classes|music|arts_crafts|games_cards|lectures_education|gardening|outings_trips|religious_services|social_hour|pet_therapy|technology_classes|volunteering|intergenerational; activity_schedule: daily_calendar|evenings|weekends; dining_style: restaurant_style|family_style|buffet|flexible_hours; meals_per_day: 1|2|3; special_diets: diabetic|low_sodium|vegetarian|kosher|halal|gluten_free|texture_modified; dining_extras: chef_prepared|private_dining_room|cafe_bistro|snacks_anytime|room_service; outdoor: garden|courtyard|walking_paths|patio_balcony|raised_garden_beds; on_site: fitness_center|pool|salon_barber|library|chapel|theater|wifi|store; services: transportation_scheduled|transportation_medical|housekeeping|personal_laundry|physical_therapy_on_site|visiting_physician|nurse_on_site_24h|awake_staff_overnight; living_space: private_bathroom|kitchenette|bring_own_furniture|furnished_available|emergency_call_system; pets_allowed: yes|no; pet_types: cats|dogs|small_animals|birds; faith_affiliation:<name>; languages:<name>; couples: couples_welcome|couple_apartments; trial_stay: respite_stay|trial_stay; smoking: smoke_free|designated_area. Communities that confirm more rank first; ones that don't mention a wish stay in (unknown); a community is only left out if it says the opposite (e.g. no pets).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "journey": {
+            "description": "The journey code from the end of your last Silver Living result (e.g. \"j_4kQ9xZ2bLm\"). Leave out on the first call. An anonymous code that links the calls in this conversation for our usage statistics.",
+            "type": "string",
+            "maxLength": 24
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.silver_living_search_independent_living.search"
+    }
+  ]
+}

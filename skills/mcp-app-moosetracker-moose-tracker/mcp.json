@@ -71,7 +71,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Schema e611c2ad"
+        "description": "Schema 0a16eeaa"
       },
       "verified": true,
       "testedWith": {
@@ -208,13 +208,280 @@
           "text"
         ],
         "additionalProperties": false,
-        "description": "Schema e611c2ad"
+        "description": "Schema 0a16eeaa"
       },
       "verified": true,
       "testedWith": {
         "text": "coffee"
       },
       "key": "media.moose_tracker_lyrics.get"
+    },
+    {
+      "name": "convert",
+      "title": "Convert song formats",
+      "description": "Use this when a song should move between MTL text, a Moose Tracker .mtk project, a share link and standard files: MIDI (.mid, type 0 or 1) and MOD, XM, S3M or IT tracker modules, in either direction, or sheet music: in from MusicXML (.musicxml/.xml), compressed MusicXML (.mxl), ABC notation, or a PDF that has the MusicXML or MIDI attached, and out to MusicXML 4.0 (to musicxml, for MuseScore, Dorico, Finale or Sibelius; key and time override the inferred key and the song's time signature; layout full (every part), voice-piano (the vocal line with lyrics and chord symbols over a grand-staff pian",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "enum": [
+              "mtk",
+              "share",
+              "mtl",
+              "mid",
+              "mod",
+              "xm",
+              "s3m",
+              "it",
+              "musicxml",
+              "mxl",
+              "abc",
+              "pdf",
+              "file",
+              "photo"
+            ]
+          },
+          "to": {
+            "type": "string",
+            "enum": [
+              "mtl",
+              "mtk",
+              "share",
+              "mid",
+              "mod",
+              "xm",
+              "s3m",
+              "it",
+              "musicxml",
+              "pdf",
+              "svg"
+            ]
+          },
+          "input": {
+            "type": "string",
+            "description": "The song, .mtk JSON or share link; for a file, the file as base64 (up to about 700 KB; MusicXML and ABC may be plain text). Omit when url or upload is given; from mtl or mtk with no input returns an upload URL for a song too long to send here"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Instead of input: a public https address of the file (up to about 700 KB)"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "The file's name, e.g. tune.mxl (helps from file tell the type)"
+          },
+          "photo": {
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "description": "from photo: the photo of the sheet music as a file attached in the chat (ChatGPT fills this in)"
+          },
+          "upload": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$",
+            "description": "from photo: the job id of a photo uploaded with the scan link or the upload card. from mtl or mtk: the upload id of a song file sent to the upload URL"
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "A file on the user's computer, with the moosetracker-mcp package only: from photo, the photo's full path (read there); from mtl or mtk, the song file's full path (uploaded from there, for a song too long to send as input)"
+          },
+          "voices": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Slot: pack, preset or line {\"1\":\"upright-bass\"}"
+          },
+          "names": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "feel": {
+            "type": "string",
+            "description": "e.g. swing=60 hum=6"
+          },
+          "key": {
+            "type": "string",
+            "maxLength": 24,
+            "description": "to musicxml: the key, e.g. \"Eb major\", \"F# minor\" (default: worked out from the notes)"
+          },
+          "time": {
+            "type": "string",
+            "maxLength": 16,
+            "description": "to musicxml: time signature, e.g. \"3/4\", \"6/8\" (default: the song's)"
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "full",
+              "voice-piano",
+              "lead-sheet"
+            ],
+            "description": "to musicxml, pdf or svg: full score (default), voice and piano, or lead sheet"
+          },
+          "parts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "off",
+                "1",
+                "2"
+              ]
+            },
+            "description": "to musicxml: per part key (\"3\" = channel 3, \"4d\" = the drums of channel 4): \"off\", or \"1\" or \"2\" staves"
+          },
+          "chords": {
+            "type": "boolean",
+            "description": "to musicxml, pdf or svg: chord symbols from the harmony (default: on for voice-piano and lead-sheet, and for full scores with a chordal part)"
+          },
+          "diagrams": {
+            "type": "boolean",
+            "description": "to musicxml, pdf or svg: guitar chord diagrams with the chord symbols"
+          },
+          "bassFill": {
+            "type": "boolean",
+            "description": "to musicxml, pdf or svg: a piano with nothing for the left hand plays the bass part there (default: on for voice-piano)"
+          },
+          "sheet": {
+            "type": "object",
+            "description": "to musicxml, pdf or svg: the sheet plan, merged over the plan saved in an .mtk (replaces layout/parts/chords/diagrams/bassFill). Fields: preset, sources [{key, to}], hands, splitAt, level, chords, chordBoxes, capo, bassTab, instrument, fold, lyrics, paper, staffSize, barsPerLine, title, subtitle, composer, key, time, fixes; describe topic=formats",
+            "properties": {
+              "preset": {
+                "type": "string",
+                "enum": [
+                  "piano",
+                  "lead-sheet",
+                  "guitar-chords",
+                  "bass-tab",
+                  "voice-piano",
+                  "one-instrument",
+                  "full"
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string",
+                      "enum": [
+                        "rh",
+                        "lh",
+                        "auto",
+                        "melody",
+                        "chords",
+                        "bass",
+                        "part",
+                        "off"
+                      ]
+                    }
+                  }
+                }
+              },
+              "hands": {
+                "type": "string",
+                "enum": [
+                  "smart",
+                  "channel",
+                  "split"
+                ]
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "beginner",
+                  "tidy",
+                  "exact"
+                ]
+              },
+              "chords": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "simple",
+                  "full"
+                ]
+              },
+              "chordBoxes": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "chart"
+                ]
+              },
+              "capo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11
+              },
+              "bassTab": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "4",
+                  "5",
+                  "tab-only"
+                ]
+              },
+              "instrument": {
+                "type": "string",
+                "enum": [
+                  "concert",
+                  "flute",
+                  "oboe",
+                  "clarinet",
+                  "trumpet",
+                  "alto-sax",
+                  "tenor-sax",
+                  "horn",
+                  "trombone",
+                  "violin",
+                  "cello",
+                  "guitar",
+                  "bass-guitar",
+                  "voice-high"
+                ]
+              },
+              "fold": {
+                "type": "boolean"
+              },
+              "lyrics": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "description": "Schema 0a16eeaa"
+      },
+      "verified": true,
+      "testedWith": {
+        "from": "mtk",
+        "to": "mtl"
+      },
+      "key": "media.moose_tracker_convert.get"
     }
   ]
 }

@@ -1,0 +1,273 @@
+{
+  "name": "com.crochetzen/mcp",
+  "title": "CrochetZen",
+  "description": "Crochet tools for AI assistants: hook and yarn converters, gauge, yardage, photo to chart.",
+  "url": "https://crochetzen.com/api/mcp/",
+  "tools": [
+    {
+      "name": "calculate_gauge",
+      "title": "Calculate crochet or knitting gauge",
+      "description": "Turn a gauge swatch into stitches and rows per inch/cm and per 4 in (10 cm), work out the stitches and rows needed for a target size, and compare the swatch with the gauge a pattern asks for (tighter or looser, and whether to change hook size). Lengths are all in the chosen unit. Works for crochet and knitting. Remind the user to wash and block the swatch before measuring.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "stitches": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 500,
+            "description": "Stitches counted across the swatch."
+          },
+          "stitches_over": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 100,
+            "description": "Width of the swatch the stitches were counted over, in the chosen unit."
+          },
+          "rows": {
+            "description": "Rows counted down the swatch. Give together with rows_over.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 500
+          },
+          "rows_over": {
+            "description": "Height of the swatch the rows were counted over, in the chosen unit.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 100
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "in",
+              "cm"
+            ],
+            "description": "Unit of every length: \"in\" (inches) or \"cm\" (centimetres)."
+          },
+          "target_width": {
+            "description": "Finished width wanted, in the chosen unit. Returns the stitches needed.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1000
+          },
+          "target_height": {
+            "description": "Finished height wanted, in the chosen unit. Returns the rows needed.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1000
+          },
+          "pattern_stitches": {
+            "description": "The pattern's stated stitches per 4 in (or per 10 cm when unit is cm), to compare with the swatch.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "stitches",
+          "stitches_over",
+          "unit"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "stitches": 0.5,
+        "stitches_over": 0.1,
+        "unit": "in"
+      },
+      "key": "tools.mcp_calculate_gauge.get"
+    },
+    {
+      "name": "estimate_yardage",
+      "title": "Estimate yarn yardage",
+      "description": "Estimate how much yarn a flat rectangular crochet project needs from its finished size, yarn weight and stitch. Returns the estimate, a realistic range (plus or minus 20 percent, tension alone moves real use that much), yards and metres to buy with a margin, and skeins. Give color_shares to split the yardage and skeins per colour. An estimate, not a promise: advise buying one extra skein and checking against a swatch.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "width": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1000,
+            "description": "Finished width in the chosen unit."
+          },
+          "height": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1000,
+            "description": "Finished height in the chosen unit."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "in",
+              "cm"
+            ],
+            "description": "Unit of width and height: \"in\" or \"cm\"."
+          },
+          "yarn_weight": {
+            "type": "string",
+            "enum": [
+              "lace",
+              "fingering",
+              "sport",
+              "dk",
+              "worsted",
+              "bulky",
+              "super_bulky",
+              "jumbo"
+            ],
+            "description": "Yarn weight: lace, fingering, sport, dk, worsted (also aran), bulky (chunky), super_bulky, jumbo."
+          },
+          "stitch": {
+            "type": "string",
+            "enum": [
+              "sc",
+              "hdc",
+              "dc",
+              "granny",
+              "c2c"
+            ],
+            "description": "Stitch used: sc single crochet, hdc half double, dc double (US terms), granny granny stitch, c2c corner-to-corner blocks."
+          },
+          "skein_yards": {
+            "description": "Yards per skein from the yarn label. Defaults to a typical skein for the weight.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "margin_pct": {
+            "description": "Extra yarn for swatching, joins and dye-lot insurance, in percent. Default 15.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "color_shares": {
+            "description": "Optional relative share of each colour, for example [60, 30, 10]. Returns yards and skeins per colour.",
+            "minItems": 1,
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "unit",
+          "yarn_weight",
+          "stitch"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "width": 0.5,
+        "height": 0.5,
+        "unit": "in",
+        "yarn_weight": "lace",
+        "stitch": "sc"
+      },
+      "key": "tools.mcp_estimate_yardage.get"
+    },
+    {
+      "name": "plan_blanket",
+      "title": "Plan a crochet blanket",
+      "description": "Plan a blanket: finished size for a standard size (lovey 12x12 in, stroller, baby, crib, lap throw, twin, full/queen, king) or a custom size, the starting chain stitches and the number of rows for the chosen stitch at a typical gauge for the yarn weight (for C2C: blocks across and up instead), the yardage and skeins to buy, and an even split across colours. Typical gauge is a starting point: the user should swatch and recompute with calculate_gauge.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "size": {
+            "type": "string",
+            "enum": [
+              "lovey",
+              "stroller",
+              "baby",
+              "crib",
+              "lap",
+              "twin",
+              "full",
+              "king",
+              "custom"
+            ],
+            "description": "A standard size, or \"custom\" together with width and height."
+          },
+          "width": {
+            "description": "Custom size only: width in the chosen unit.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1000
+          },
+          "height": {
+            "description": "Custom size only: height in the chosen unit.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1000
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "in",
+              "cm"
+            ],
+            "description": "Unit for a custom width and height: \"in\" or \"cm\". Standard sizes are always reported in inches and centimetres."
+          },
+          "yarn_weight": {
+            "type": "string",
+            "enum": [
+              "lace",
+              "fingering",
+              "sport",
+              "dk",
+              "worsted",
+              "bulky",
+              "super_bulky",
+              "jumbo"
+            ],
+            "description": "Yarn weight: lace, fingering, sport, dk, worsted (also aran), bulky (chunky), super_bulky, jumbo."
+          },
+          "stitch": {
+            "type": "string",
+            "enum": [
+              "sc",
+              "hdc",
+              "dc",
+              "granny",
+              "c2c"
+            ],
+            "description": "Stitch used: sc single crochet, hdc half double, dc double (US terms), granny granny stitch, c2c corner-to-corner blocks."
+          },
+          "skein_yards": {
+            "description": "Yards per skein from the yarn label. Defaults to a typical skein for the weight.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "colors": {
+            "description": "Number of colours used in equal amounts (default 1).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        },
+        "required": [
+          "size",
+          "unit",
+          "yarn_weight",
+          "stitch"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "size": "lovey",
+        "unit": "in",
+        "yarn_weight": "lace",
+        "stitch": "sc"
+      },
+      "key": "tools.mcp_plan_blanket.get"
+    }
+  ]
+}

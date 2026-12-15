@@ -6,7 +6,7 @@ Hosted layers: New York City's PLUTO tax lot file (owner, building class, assess
 - **Website:** https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change
 - **API:** https://services5.arcgis.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -39,7 +39,7 @@ Example:
 
 ### New Mexico gross receipts tax rate for a location
 
-`government.us_arcgis_nyc_pluto_sales_tax.get` · `GET /f4lpEvI6fkgVYigk/arcgis/rest/services/New_Mexico_gross_receipts_tax_Jan_July_2025_pub/FeatureServer/33/query` · passed 3/3 live tests, ~136 ms
+`government.us_arcgis_nyc_pluto_sales_tax.get` · `GET /f4lpEvI6fkgVYigk/arcgis/rest/services/New_Mexico_gross_receipts_tax_Jan_July_2025_pub/FeatureServer/33/query` · passed 3/3 live tests, ~107 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

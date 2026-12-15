@@ -6,7 +6,7 @@ Free open-source email checker: validates the format, whether the domain exists 
 - **Website:** https://rapid-email-verifier.fly.dev/
 - **API:** https://rapid-email-verifier.fly.dev
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 

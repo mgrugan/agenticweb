@@ -1,0 +1,218 @@
+{
+  "name": "com.comparemsps/mcp",
+  "title": "CompareMSPs US Managed IT Pricing MCP",
+  "description": "Compare 50 audited US MSPs, per-user/month 2026 budgets, co-managed IT costs, and contract checks.",
+  "url": "https://comparemsps.com/mcp",
+  "tools": [
+    {
+      "name": "calculate_msp_budget",
+      "title": "Calculate 2026 US Managed IT (MSP) Budget",
+      "description": "Calculate modeled 2026 US managed IT services (MSP) monthly, Year-1, and 3-year budgets across 4 tiers, 6 compliance scopes, and 50 US metros.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 2500,
+            "description": "Active employees / seats"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "co_managed",
+              "basic",
+              "standard",
+              "security_first"
+            ],
+            "default": "standard"
+          },
+          "compliance": {
+            "type": "string",
+            "enum": [
+              "none",
+              "soc2",
+              "hipaa",
+              "pci",
+              "finra",
+              "cmmc"
+            ],
+            "default": "none"
+          },
+          "metro_slug": {
+            "type": "string",
+            "description": "Optional US metro slug e.g. miami-fl, new-york-ny, dallas-tx"
+          },
+          "include_m365": {
+            "type": "boolean",
+            "default": false
+          },
+          "servers": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "locations": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 1
+          },
+          "include_project_buffer": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "users"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "users": 5
+      },
+      "key": "tools.mcp_calculate_msp_budget.get"
+    },
+    {
+      "name": "audit_msp_proposal",
+      "title": "Audit MSP Proposal for 14 Hidden Fee Traps",
+      "description": "Audit a vendor MSP quote against 14 real cost exclusions and contract traps, returning true effective $/user/mo, hidden annual cost delta, and risk score (0-100).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 2500
+          },
+          "quoted_per_user": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 1000
+          },
+          "flag_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "m365_excluded",
+                "edr_mdr_excluded",
+                "email_sec_excluded",
+                "backup_excluded",
+                "after_hours_excluded",
+                "onsite_excluded",
+                "onboarding_offboarding_fee",
+                "firewall_hw_excluded",
+                "auto_renew_trap",
+                "no_tenant_ownership",
+                "no_exit_sla",
+                "seat_floor_ratchet",
+                "uncapped_cpi_escalator",
+                "response_only_sla"
+              ]
+            },
+            "description": "List of excluded item or contract clause IDs"
+          }
+        },
+        "required": [
+          "users",
+          "quoted_per_user"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "users": 5,
+        "quoted_per_user": 10
+      },
+      "key": "tools.mcp_audit_msp_proposal.get"
+    },
+    {
+      "name": "match_msp_shortlist",
+      "title": "Filter 50 Live-Audited US MSP Providers",
+      "description": "Filter 50 live-verified HTTP-200 US MSPs audited Dec 6, 2026 by region, state, pricing transparency, co-managed listing, or homepage compliance signals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "National",
+              "Northeast",
+              "Southeast",
+              "Midwest",
+              "Southwest",
+              "West"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "description": "2-letter US state code e.g. FL, TX, NY"
+          },
+          "co_managed_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "published_pricing_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "compliance": {
+            "type": "string",
+            "enum": [
+              "HIPAA",
+              "CMMC",
+              "SOC 2"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 8
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_match_msp_shortlist.get"
+    },
+    {
+      "name": "compare_inhouse_vs_msp",
+      "title": "Compare BLS In-House IT vs. MSP Staffing TCO",
+      "description": "Compare U.S. Bureau of Labor Statistics (BLS) May 2025 median IT salaries plus benefits load and retail tools against Fully Managed and Co-Managed MSP costs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 1000
+          },
+          "benefits_load_pct": {
+            "type": "number",
+            "minimum": 15,
+            "maximum": 45,
+            "default": 28
+          },
+          "metro_slug": {
+            "type": "string"
+          },
+          "need_24x7_security": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "users"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "users": 10
+      },
+      "key": "tools.mcp_compare_inhouse_vs_msp.get"
+    }
+  ]
+}

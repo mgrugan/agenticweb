@@ -1,0 +1,177 @@
+{
+  "name": "com.countryswim/country-swim",
+  "title": "Country Swim",
+  "description": "Verified US coast & country stays, dining, architects & clocks (230 dossiers, 20 corridors).",
+  "url": "https://mcp.countryswim.com/mcp",
+  "tools": [
+    {
+      "name": "search_swim_index",
+      "title": "Search Verified Hotels, Dining & Architects",
+      "description": "Search Country Swim's verified registry of 230 boutique hotels, dining rooms, residential architects, landscape architects, interior designers, maritime charters, and cultural institutions across 20 US Coast, Country, Mountain, and Wealth Trade Hub corridors: Hamptons, Charleston, Palm Beach, Savannah, Sea Island, Kiawah, Bluffton, Naples, Boca Grande, Miami, Nantucket, Martha's Vineyard, Newport, Watch Hill, Coastal Maine, 30A Florida, Eastern Shore MD, Vero Beach, Hobe Sound, Hudson Valley, Litchfield, Middleburg VA, Highlands, Cashiers, Berkshires, Southern Vermont, Greenwich, New Canaan, A",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "market": {
+            "description": "Corridor slug or city name (e.g. 'charleston', 'savannah', 'nantucket', 'greenwich', 'alys beach', 'hamptons', 'palm-beach').",
+            "type": "string"
+          },
+          "category": {
+            "description": "Venue or studio category filter.",
+            "type": "string",
+            "enum": [
+              "boutique-hotel",
+              "dining-and-bar",
+              "architect-and-design",
+              "culture-and-institution"
+            ]
+          },
+          "noise_level": {
+            "description": "Acoustic atmosphere filter.",
+            "type": "string",
+            "enum": [
+              "quiet",
+              "conversational",
+              "lively"
+            ]
+          },
+          "price_tier": {
+            "description": "Price tier filter.",
+            "type": "string",
+            "enum": [
+              "$$",
+              "$$$",
+              "$$$$"
+            ]
+          },
+          "query": {
+            "description": "One or more keywords matched across name, submarket, category, permitting board, vibe tags, and verdict (e.g. 'quiet hotel charleston' or 'coastal architect BAR').",
+            "type": "string"
+          },
+          "exclude": {
+            "description": "Comma-separated terms to exclude if matched in skip_if, vibe tags, or noise level (e.g. 'kids, lively, no-pool').",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum results to return (default 12, max 25).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.country_swim_search_swim_index.search"
+    },
+    {
+      "name": "list_issues",
+      "title": "List Country Swim Editorial Issues & Essays",
+      "description": "List published Country Swim long-form editorial essays and principal briefings (covering Route 27 Hamptons dinner math, Charleston 28-day noon FIG clocks, Palm Beach after The Vineta, and vetting coastal architects for BAR/ARCOM fluency) with token estimates and Agent TL;DR summaries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.country_swim_list_issues.get"
+    },
+    {
+      "name": "check_updates",
+      "title": "Check New Dossiers & Upcoming Booking Clocks",
+      "description": "Stateless read-only delta endpoint for recurring agent checks across Country Swim's 20 corridors (Hamptons, Charleston, Palm Beach, Savannah, Sea Island, Kiawah, Bluffton, Naples, Boca Grande, Miami, Nantucket, Martha's Vineyard, Newport, Watch Hill, Coastal Maine, 30A Florida, Eastern Shore MD, Vero Beach, Hobe Sound, Hudson Valley, Litchfield, Middleburg VA, Highlands, Cashiers, Berkshires, Southern Vermont, Greenwich, New Canaan, Atlanta, Charlotte, and Nashville). Given a client-owned ISO date (since) and optional markets/categories filters, returns newly added or re-verified dossiers, upc",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "since": {
+            "description": "Client-owned cutoff date in YYYY-MM-DD (defaults to 14 days ago).",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "markets": {
+            "description": "Optional array of corridor slugs or city names to watch (default ['all']).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "categories": {
+            "description": "Optional category filter.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "boutique-hotel",
+                "dining-and-bar",
+                "architect-and-design",
+                "culture-and-institution"
+              ]
+            }
+          },
+          "include_booking_clocks": {
+            "description": "Include upcoming booking release alarms (default true).",
+            "type": "boolean"
+          },
+          "clock_horizon_days": {
+            "description": "Days ahead to scan for upcoming booking release clocks (default 30, max 90).",
+            "type": "integer",
+            "minimum": 7,
+            "maximum": 90
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.country_swim_check_updates.get"
+    },
+    {
+      "name": "get_subscription_kit",
+      "title": "Generate Corridor Watch Feeds, WebCal & Task Recipes",
+      "description": "Generate tailored, zero-auth, zero-PII subscription artifacts for any subset of Country Swim's 20 corridors (Hamptons, Charleston, Palm Beach, Savannah, Sea Island, Kiawah, Bluffton, Naples, Boca Grande, Miami, Nantucket, Martha's Vineyard, Newport, Watch Hill, Coastal Maine, 30A Florida, Eastern Shore MD, Vero Beach, Hobe Sound, Hudson Valley, Litchfield, Middleburg VA, Highlands, Cashiers, Berkshires, Southern Vermont, Greenwich, New Canaan, Atlanta, Charlotte, and Nashville). Returns a custom filtered JSON Feed 1.1 URL (with ETag/304 support), a live WebCal .ics booking-clocks calendar URL ",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "markets": {
+            "description": "Optional array of corridor slugs or city names to watch (default ['all']).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "categories": {
+            "description": "Optional category filter for the custom JSON feed.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "boutique-hotel",
+                "dining-and-bar",
+                "architect-and-design",
+                "culture-and-institution"
+              ]
+            }
+          },
+          "runtime": {
+            "description": "Optional target runtime to highlight.",
+            "type": "string",
+            "enum": [
+              "claude",
+              "chatgpt",
+              "openclaw",
+              "calendar",
+              "webhook",
+              "email"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.country_swim_get_subscription_kit.get"
+    }
+  ]
+}

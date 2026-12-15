@@ -1,0 +1,166 @@
+{
+  "name": "ai.wem3/wem-price-compare",
+  "title": "WEM Price Compare",
+  "description": "Price comparison across partner retailers. Read-only, 90-day history, disclosed affiliate.",
+  "url": "https://wem3.ai/api/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Search products across retailers",
+      "description": "Searches WEM's catalogue and its connected retailer sources for products matching a query. The query can be a product name or an identifier: a barcode (EAN/UPC/GTIN), an Amazon ASIN, an MPN, a merchant SKU that names one catalogue product, a WEM ID or a wem3.ai/pl/{slug} URL, and several identifiers may be comma-separated. When the query identifies a product WEM holds, a `catalogMatch` block (`catalogMatches` for several) gives that product's retailer offers; a barcode, ASIN, WEM ID or URL match skips the live retailer search, so `products` then holds catalogue offers only. Barcode, ASIN and s",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A product name, or an identifier: barcode (EAN/UPC/GTIN), ASIN, MPN, merchant SKU, WEM ID or wem3.ai/pl URL. Several identifiers may be comma-separated."
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional. Keeps only live retailer listings whose own category name matches this text exactly; catalogue matches ignore it. Leave it out unless the shopper names a retailer's category."
+          },
+          "min_price": {
+            "type": "number",
+            "description": "Lowest price to include, in `currency`. Applies to retailer listings, not to `catalogMatch`."
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Highest price to include, in `currency`. Applies to retailer listings, not to `catalogMatch`."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "price_asc",
+              "price_desc",
+              "rating"
+            ],
+            "description": "Order of the live retailer listings (default relevance). Not applied when the query identifies a product."
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Retailer sources to search live, e.g. [\"amazon\", \"awin\"]. Omit for all. Catalogue matches are not limited by it."
+          },
+          "limit": {
+            "type": "number",
+            "description": "How many listings to request from each retailer source (default 10, max 30). The combined list can hold more."
+          },
+          "gtin": {
+            "type": "string",
+            "description": "A product barcode (EAN/UPC/GTIN) the host already has. When given, retailer sources are searched by this barcode instead of by the query words."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code for the shopper's market. Default GBP. Results and price filters use this currency."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.wem_price_compare_search_products.search"
+    },
+    {
+      "name": "get_categories",
+      "title": "List shopping categories",
+      "description": "Lists the six broad shopping categories WEM covers (electronics, fashion, beauty, home, sports, collectibles), each with example products, the shops WEM has read a price from in the last 14 days (busiest first, with how many shops there are in all) and the default currency (GBP). Use it to help a shopper narrow a vague request. It returns no prices, the category names are labels for the shopper, not filter values, and a shop on the list is not a promise that WEM holds a given product there: compare_offers says which shops WEM has for one product.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.wem_price_compare_get_categories.get"
+    },
+    {
+      "name": "find_lowest_price",
+      "title": "Find the lowest listed price",
+      "description": "Picks one listing for a kind of product within the shopper's constraints, from WEM's catalogue and a live retailer search (a current catalogue match answers without the live search). Candidates are first filtered to plausible matches, so an accessory, another size, an out-of-stock listing or one priced far below the product's other offers is not picked. With no `priorities`, or with `cheapest` first, the lowest price wins; `best_rated`, `free_shipping` and `fastest` (has a delivery estimate) are weighed in the order given, where listings carry ratings or delivery details, and can outrank a low",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "One kind of product or product: a name, barcode, ASIN, WEM ID or wem3.ai/pl URL. A single query, not a list."
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Budget cap, in `currency`."
+          },
+          "priorities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "cheapest",
+                "best_rated",
+                "free_shipping",
+                "fastest"
+              ]
+            },
+            "description": "What matters most, in order. cheapest: lowest price. best_rated: higher rating. free_shipping: free delivery. fastest: states a delivery estimate. Weighed only where listings carry those details."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code to quote in. Default GBP. Offers in other currencies are withheld, never converted. Pass the shopper's market explicitly — WEM does not infer currency or retailer market from IP."
+          },
+          "include_used": {
+            "type": "boolean",
+            "description": "If true, include used and refurbished listings. Default false — a used item is a different good, not a cheaper one."
+          },
+          "condition": {
+            "type": "string",
+            "description": "Same effect as include_used: \"any\", \"used\" or \"refurbished\" also includes used and refurbished listings; any other value means new only."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "shopping.wem_price_compare_find_lowest_price.search"
+    },
+    {
+      "name": "search_promotions",
+      "title": "Find current retailer promotions",
+      "description": "Lists current promotions (sales and offers) that retailers in WEM's Awin affiliate programmes have published, for the shopper's market. Filter by merchant or by words in the offer. Each row gives the offer, its dates and a tracked link. A promotion is not a price, and it is not a discount on a product unless its terms say it covers that product. Checkout codes are shown only where the retailer's programme lets WEM publish them; other matching promotions are counted by reason in `withheld`, and a withheld code may still exist. An empty result covers only these programmes, not every offer a reta",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merchant": {
+            "type": "string",
+            "description": "Retailer name, e.g. \"iHoverboard\". Omit for every retailer."
+          },
+          "query": {
+            "type": "string",
+            "description": "Words that must appear in the offer, e.g. \"hoverboard\" or \"free delivery\"."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code for the shopper's market: GBP (default) or USD. Promotions are regional, so this decides which market's offers are read."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max promotions to return (default 10, max 25)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.wem_price_compare_search_promotions.search"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Fixed all-in prices for transfers, chauffeur, car hire and tours across Africa, with a booking link.
 
-Hosted MCP server `https://www.transfersco.africa/v1/mcp/public`, listed in the official MCP registry as `africa.transfersco/fares`. Screened 2026-12-07: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.transfersco.africa/v1/mcp/public`, listed in the official MCP registry as `africa.transfersco/fares`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Live cryptocurrency prices in Mexican pesos and other Latin American currencies 
 - **Website:** https://docs.bitso.com/bitso-api/docs/ticker
 - **API:** https://api.bitso.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List of available books and their trading rules
 
-`finance.bitso_market_data_market.list` · `GET /v3/available_books/` · passed 3/3 live tests, ~43 ms
+`finance.bitso_market_data_market.list` · `GET /v3/available_books/` · passed 3/3 live tests, ~48 ms
 
 Example:
 
@@ -63,6 +63,6 @@ Example:
 
 ## Site map
 
-Crawled 1 page(s) on https://docs.bitso.com.
+Crawled 3 page(s) on https://docs.bitso.com.
 Publishes llms.txt.
 

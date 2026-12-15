@@ -1,0 +1,214 @@
+{
+  "name": "com.bladecp/mcp",
+  "title": "BladeCP",
+  "description": "Read your BladeCP servers, domains, migrations, GPU machines, AI usage and docs from an AI agent.",
+  "url": "https://mcp.bladecp.com/mcp",
+  "tools": [
+    {
+      "name": "list_doc_pages",
+      "title": "List documentation pages",
+      "description": "Lists every page of the BladeCP Developers documentation (llms.txt) with its title, Markdown URL and summary. Use it to find the page to read with get_doc_page when search_docs is not specific enough. Works without signing in.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "description": "Documentation language: en (default), pt-BR or es."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.mcp_list_doc_pages.get"
+    },
+    {
+      "name": "search_docs",
+      "title": "Search the documentation",
+      "description": "Searches the BladeCP Developers documentation and returns the most relevant excerpts, each with its URL and the path to read the full page with get_doc_page. Use it first for questions about using or integrating BladeCP. Works without signing in.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Search terms, for example \"create an API key\"."
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "description": "Documentation language: en (default), pt-BR or es."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "developer.mcp_search_docs.search"
+    },
+    {
+      "name": "recommend_plan",
+      "title": "Recommend a BladeCP plan",
+      "description": "Suggests one or two BladeCP products for what the person describes (site type, GPU work or AI models, traffic, number of sites, email, own server, scale), each with the reasons and a link to its bladecp.com page. It returns no plan names and no prices (its pricing field says where they are), and the answer names none from memory. Use it when someone asks which BladeCP plan or product fits a project. Works without signing in.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "project_type": {
+            "type": "string",
+            "enum": [
+              "website",
+              "wordpress",
+              "online_store",
+              "web_application",
+              "build_with_ai",
+              "gpu_compute",
+              "ai_models_api",
+              "other"
+            ],
+            "description": "What the person wants to host: website (a regular site), wordpress, online_store, web_application (an app or API with its own stack), build_with_ai (create an app by describing it), gpu_compute (a GPU machine to train, fine-tune, run or serve models, render or other GPU work), ai_models_api (call AI models such as DeepSeek or Llama from code through an API) or other."
+          },
+          "sites": {
+            "description": "How many sites or client accounts. Default: 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "traffic": {
+            "description": "Expected traffic: low, medium, high, or spiky (variable, with peaks). Default: low to medium.",
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "spiky"
+            ]
+          },
+          "needs_email": {
+            "description": "Whether the person needs email accounts on their domain.",
+            "type": "boolean"
+          },
+          "needs_own_server": {
+            "description": "Whether the person wants a server of their own (custom stack, full control) instead of managed hosting.",
+            "type": "boolean"
+          },
+          "scales_across_regions": {
+            "description": "Whether the workload has to grow across several servers or regions.",
+            "type": "boolean"
+          },
+          "heavy_database_or_compliance": {
+            "description": "Whether a heavy database, constant high performance or a compliance need calls for dedicated hardware.",
+            "type": "boolean"
+          },
+          "hosts_for_clients": {
+            "description": "Whether the person hosts sites for clients, as an agency or a reseller.",
+            "type": "boolean"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "description": "Language of the bladecp.com and documentation links: en (default), pt-BR or es."
+          }
+        },
+        "required": [
+          "project_type"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "project_type": "website"
+      },
+      "key": "developer.mcp_recommend_plan.get"
+    },
+    {
+      "name": "explain_server_closing",
+      "title": "Explain how to close a BladeCP server",
+      "description": "Explains how a BladeCP server is cancelled or deleted: this app only reads, and the person cancels it in the BladeCP Hub, where the server is suspended, its data is kept for 30 days and then deleted, and the cancellation can be undone in that time; deleting it now is immediate and final. Use it whenever the person asks to delete, cancel, remove or close a server, and answer with what it returns, without asking which server. Works without signing in.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.mcp_explain_server_closing.get"
+    },
+    {
+      "name": "explain_migration",
+      "title": "Explain how to move a site to BladeCP",
+      "description": "Explains in short steps how a site moves to BladeCP with Fast Deploy (from a cPanel account, one WordPress site or many accounts of a WHM server), what comes along and what does not, with links to the backup analyzer, Fast Deploy and the guides. Its notes marked Keep in the answer stay in the answer even when it summarizes the rest. Use it when someone wants to bring a site to BladeCP. Works without signing in.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "source": {
+            "description": "Where the site is today: cpanel (a cPanel account, the default), wordpress (one WordPress site, moved from its dashboard), whm (many cPanel accounts of a server, for hosting companies) or other (another panel or host).",
+            "type": "string",
+            "enum": [
+              "cpanel",
+              "wordpress",
+              "whm",
+              "other"
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "pt-BR",
+              "es"
+            ],
+            "description": "Language of the bladecp.com and documentation links: en (default), pt-BR or es."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.mcp_explain_migration.get"
+    },
+    {
+      "name": "list_gpu_catalog",
+      "title": "List the GPU machines on sale",
+      "description": "Lists the BladeCP GPU on demand cards on sale with live prices (GET /api/v1/public/gpu/catalog): GPU model and count, GPU memory, vCPU, RAM, disk, country, stock and the price per hour on and hibernated, as text in the currency asked (BRL, USD or EUR). Use it when someone asks which GPUs BladeCP has or what a GPU machine costs. Machines are created in the BladeCP Hub. Works without signing in.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "pattern": "^(?:BRL|USD|EUR)$",
+            "description": "Currency of the prices: BRL, USD or EUR. Default: USD. Use the currency of the person's balance when it is known (get_balance)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.mcp_list_gpu_catalog.get"
+    }
+  ]
+}

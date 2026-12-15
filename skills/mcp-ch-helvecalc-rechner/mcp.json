@@ -1,0 +1,535 @@
+{
+  "name": "ch.helvecalc/rechner",
+  "title": "HelveCalc – Schweizer Rechner",
+  "description": "Swiss calculators: working days, holidays by canton, salary, pillar 3a, budget, car costs.",
+  "url": "https://helvecalc.ch/mcp",
+  "tools": [
+    {
+      "name": "helvecalc_arbeitstage",
+      "title": "Arbeitstage-Rechner Schweiz",
+      "description": "Arbeitstage-Rechner Schweiz: Arbeitstage zwischen zwei Daten oder Datum nach N Arbeitstagen berechnen, mit den Feiertagen aller 26 Kantone. Schweizer Recht und Werte, Stand 2026-12-05. Alle Felder optional; fehlende Werte = Standard wie auf helvecalc.ch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "modus": {
+            "type": "string",
+            "enum": [
+              "zwischen",
+              "plus"
+            ],
+            "description": "Was möchten Sie berechnen?. Standard: \"zwischen\"."
+          },
+          "kanton": {
+            "type": "string",
+            "enum": [
+              "AG",
+              "AR",
+              "AI",
+              "BL",
+              "BS",
+              "BE",
+              "FR",
+              "GE",
+              "GL",
+              "GR",
+              "JU",
+              "LU",
+              "NE",
+              "NW",
+              "OW",
+              "SH",
+              "SZ",
+              "SO",
+              "SG",
+              "TI",
+              "TG",
+              "UR",
+              "VD",
+              "VS",
+              "ZG",
+              "ZH"
+            ],
+            "description": "Kanton. Standard: \"ZH\"."
+          },
+          "von": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Startdatum. Standard: \"2027-01-01\"."
+          },
+          "bis": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Enddatum. Nur relevant, wenn modus = zwischen. Standard: \"2027-12-31\"."
+          },
+          "tage": {
+            "type": "number",
+            "description": "Anzahl Arbeitstage. Einheit: Tage. Negative Zahl rechnet rückwärts. Nur relevant, wenn modus = plus. Standard: 10."
+          },
+          "startMitzaehlen": {
+            "type": "boolean",
+            "description": "Starttag mitzählen. Nur relevant, wenn modus = zwischen. Standard: true."
+          },
+          "samstag": {
+            "type": "boolean",
+            "description": "Samstag ist Arbeitstag (6-Tage-Woche). Standard: false."
+          },
+          "halbtage": {
+            "type": "boolean",
+            "description": "Halbe und übliche Ruhetage als frei zählen. Standard: false."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.rechner_helvecalc_arbeitstage.get"
+    },
+    {
+      "name": "helvecalc_brueckentage",
+      "title": "Brückentage- und Ferienplaner Schweiz",
+      "description": "Brückentage- und Ferienplaner Schweiz: Ferientage mit Brückentagen optimal planen: für alle 26 Kantone, mit Teilzeit, bereits geplanten Ferien, Jahreskalender und Export in den Kalender. Schweizer Recht und Werte, Stand 2026-12-05. Alle Felder optional; fehlende Werte = Standard wie auf helvecalc.ch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jahr": {
+            "type": "number",
+            "enum": [
+              2026,
+              2027,
+              2028
+            ],
+            "description": "Jahr. Standard: 2027."
+          },
+          "kanton": {
+            "type": "string",
+            "enum": [
+              "AG",
+              "AR",
+              "AI",
+              "BL",
+              "BS",
+              "BE",
+              "FR",
+              "GE",
+              "GL",
+              "GR",
+              "JU",
+              "LU",
+              "NE",
+              "NW",
+              "OW",
+              "SH",
+              "SZ",
+              "SO",
+              "SG",
+              "TI",
+              "TG",
+              "UR",
+              "VD",
+              "VS",
+              "ZG",
+              "ZH"
+            ],
+            "description": "Kanton. Standard: \"ZH\"."
+          },
+          "guthaben": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Ferienguthaben im Jahr. Einheit: Tage. Ganzes Jahresguthaben in Arbeitstagen, inklusive bereits geplanter Ferien. Bei Teilzeit in Ihren Arbeitstagen. Standard: 25."
+          },
+          "wochentage": {
+            "type": "array",
+            "maxItems": 7,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "description": "Meine Arbeitstage. Bei Teilzeit nur die Tage, an denen Sie arbeiten. Wochentage als Zahlen: 0 = Sonntag, 1 = Montag … 6 = Samstag. Standard: [1,2,3,4,5]."
+          },
+          "ziel": {
+            "type": "string",
+            "enum": [
+              "ausgewogen",
+              "lang",
+              "wochenenden",
+              "sparen",
+              "verteilt"
+            ],
+            "description": "Ziel. Standard: \"ausgewogen\"."
+          },
+          "von": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Planen ab. Leer = ganzes Jahr."
+          },
+          "bis": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Planen bis."
+          },
+          "minFrei": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Mindestens freie Tage am Stück. Einheit: Tage. Standard: 3."
+          },
+          "maxBlock": {
+            "type": "number",
+            "description": "Höchstens Ferientage pro Block. Einheit: Tage. Leer = keine Grenze (beim Ziel «lange Blöcke» 10, «verteilt» 5). Hinweis: Art. 329c OR verlangt mindestens einmal zwei Wochen am Stück."
+          },
+          "halbtage": {
+            "type": "boolean",
+            "description": "Halbe und übliche Ruhetage als frei zählen. Standard: false."
+          },
+          "geplant": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "von": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "bis": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            },
+            "description": "Bereits geplante Ferien. Werden vom Guthaben abgezogen und bei der Planung berücksichtigt."
+          },
+          "ausgeschlossen": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "von": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "bis": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            },
+            "description": "Keine Ferien möglich. Zum Beispiel Jahresabschluss oder Hochsaison."
+          },
+          "zusatz": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "von": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "bis": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            },
+            "description": "Zusätzliche freie Tage. Betriebsferien, Brückentage des Arbeitgebers oder Gemeindefeiertage. Zählen nicht als Ferientage."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.rechner_helvecalc_brueckentage.get"
+    },
+    {
+      "name": "helvecalc_ferien",
+      "title": "Ferienanspruch-Rechner Schweiz",
+      "description": "Ferienanspruch-Rechner Schweiz: Ferientage pro rata bei Ein- und Austritt, Teilzeit und Kürzung berechnen, mit Ferienzuschlag für Stundenlohn. Schweizer Recht und Werte, Stand 2026-12-05. Alle Felder optional; fehlende Werte = Standard wie auf helvecalc.ch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jahr": {
+            "type": "number",
+            "minimum": 2000,
+            "maximum": 2100,
+            "description": "Kalenderjahr. Standard: 2027."
+          },
+          "wochen": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 10,
+            "description": "Ferien pro Jahr laut Vertrag. Einheit: Wochen. Gesetzliches Minimum: 4 Wochen, bis zum vollendeten 20. Altersjahr 5 Wochen. Standard: 5."
+          },
+          "unter20": {
+            "type": "boolean",
+            "description": "Jünger als 20 Jahre. Standard: false."
+          },
+          "eintritt": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Eintritt (falls im Jahr). Standard: \"2027-04-01\"."
+          },
+          "austritt": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Austritt (falls im Jahr)."
+          },
+          "tageProWoche": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 7,
+            "description": "Arbeitstage pro Woche. Einheit: Tage. Bei Teilzeit Ihre üblichen Arbeitstage, z. B. 3. Standard: 5."
+          },
+          "monateUnverschuldet": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Volle Monate Absenz ohne Verschulden. Einheit: Monate. Krankheit, Unfall, Militär- oder Zivildienst. Gekürzt wird erst ab dem zweiten vollen Monat. Standard: 0."
+          },
+          "monateVerschuldet": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Volle Monate Absenz mit Verschulden. Einheit: Monate. Gekürzt wird erst, wenn die Absenz insgesamt länger als einen Monat dauert. Standard: 0."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.rechner_helvecalc_ferien.get"
+    },
+    {
+      "name": "helvecalc_kalenderwochen",
+      "title": "Kalenderwochen Schweiz",
+      "description": "Kalenderwochen Schweiz: Kalenderwoche eines Datums nachschlagen und alle Kalenderwochen eines Jahres mit Montag, Sonntag, Feiertagen und Arbeitstagen Ihres Kantons. Schweizer Recht und Werte, Stand 2026-12-11. Alle Felder optional; fehlende Werte = Standard wie auf helvecalc.ch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datum": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Datum. Leer lassen für heute."
+          },
+          "jahr": {
+            "type": "number",
+            "minimum": 2025,
+            "maximum": 2032,
+            "description": "Wochenübersicht für das Jahr. Standard: 2027."
+          },
+          "kanton": {
+            "type": "string",
+            "enum": [
+              "AG",
+              "AR",
+              "AI",
+              "BL",
+              "BS",
+              "BE",
+              "FR",
+              "GE",
+              "GL",
+              "GR",
+              "JU",
+              "LU",
+              "NE",
+              "NW",
+              "OW",
+              "SH",
+              "SZ",
+              "SO",
+              "SG",
+              "TI",
+              "TG",
+              "UR",
+              "VD",
+              "VS",
+              "ZG",
+              "ZH"
+            ],
+            "description": "Kanton (für Feiertage). Standard: \"ZH\"."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.rechner_helvecalc_kalenderwochen.get"
+    },
+    {
+      "name": "helvecalc_monatslohn13",
+      "title": "13. Monatslohn-Rechner Schweiz",
+      "description": "13. Monatslohn-Rechner Schweiz: 13. Monatslohn pro rata bei Ein- oder Austritt berechnen, mit Lohnerhöhungen und drei Berechnungsmethoden. Dazu Jahreslohn mit 12 oder 13 Löhnen umrechnen. Schweizer Recht und Werte, Stand 2026-12-05. Alle Felder optional; fehlende Werte = Standard wie auf helvecalc.ch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "modus": {
+            "type": "string",
+            "enum": [
+              "anteil",
+              "jahr"
+            ],
+            "description": "Was möchten Sie berechnen?. Standard: \"anteil\"."
+          },
+          "lohn": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Monatslohn brutto. Einheit: CHF. Vertraglicher Monatslohn ohne 13. Monatslohn, bei Teilzeit der Teilzeitlohn. Nur relevant, wenn modus = anteil. Standard: 6500."
+          },
+          "jahr": {
+            "type": "number",
+            "minimum": 2000,
+            "maximum": 2100,
+            "description": "Kalenderjahr. Nur relevant, wenn modus = anteil. Standard: 2026."
+          },
+          "eintritt": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Eintritt (falls im Jahr). Nur relevant, wenn modus = anteil."
+          },
+          "austritt": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Austritt (falls im Jahr). Nur relevant, wenn modus = anteil. Standard: \"2026-09-30\"."
+          },
+          "bezahlt": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Davon bereits ausbezahlt. Einheit: CHF. Zum Beispiel eine Hälfte im Juni oder monatliche Teilbeträge. Nur relevant, wenn modus = anteil. Standard: 0."
+          },
+          "jahreslohn": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Jahreslohn brutto. Einheit: CHF. Nur relevant, wenn modus = jahr. Standard: 85000."
+          },
+          "anzahl": {
+            "type": "number",
+            "enum": [
+              13,
+              12,
+              14
+            ],
+            "description": "Anzahl Löhne laut Vertrag. Nur relevant, wenn modus = jahr. Standard: \"13\"."
+          },
+          "methode": {
+            "type": "string",
+            "enum": [
+              "lohnsumme",
+              "tage",
+              "monate"
+            ],
+            "description": "Berechnungsmethode. Üblich ist ein Zwölftel der im Jahr verdienten Löhne. Die anderen Methoden kommen in Verträgen vor. Nur relevant, wenn modus = anteil. Standard: \"lohnsumme\"."
+          },
+          "aenderungen": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ab": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "lohn": {
+                  "type": "number"
+                }
+              }
+            },
+            "description": "Lohnänderungen im Jahr. Lohnerhöhung oder Wechsel des Pensums. Der neue Lohn gilt ab dem Datum. Nur relevant, wenn modus = anteil."
+          },
+          "unbezahlt": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Unbezahlter Urlaub. Einheit: Tage. Kalendertage ohne Lohn, zum Beispiel unbezahlter Urlaub. Kürzt anteilig. Nur relevant, wenn modus = anteil. Standard: 0."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.rechner_helvecalc_monatslohn13.get"
+    },
+    {
+      "name": "helvecalc_stundenlohn",
+      "title": "Stundenlohn-Rechner Schweiz",
+      "description": "Stundenlohn-Rechner Schweiz: Monatslohn in Stundenlohn umrechnen und umgekehrt, mit Ferienzuschlag (8.33 %, 10.64 %, 13.04 %), Feiertagsentschädigung und Anteil 13. Monatslohn. Schweizer Recht und Werte, Stand 2026-12-11. Alle Felder optional; fehlende Werte = Standard wie auf helvecalc.ch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "modus": {
+            "type": "string",
+            "enum": [
+              "monat",
+              "stunde",
+              "brutto"
+            ],
+            "description": "Was möchten Sie berechnen?. Standard: \"monat\"."
+          },
+          "monatslohn": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Monatslohn brutto. Einheit: CHF. Vertraglicher Monatslohn ohne 13. Monatslohn. Nur relevant, wenn modus = monat. Standard: 5500."
+          },
+          "stundenlohn": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Stundenlohn. Einheit: CHF. Grundlohn pro Stunde, ohne Ferien- und Feiertagsentschädigung. Nur relevant, wenn modus = stunde. Standard: 30."
+          },
+          "stundenlohnInkl": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Stundenlohn inkl. Zuschläge. Einheit: CHF. Der Betrag, der pro Stunde abgerechnet wird, inklusive Ferien, Feiertage und allenfalls 13. Monatslohn. Nur relevant, wenn modus = brutto. Standard: 30."
+          },
+          "wochenstunden": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Arbeitszeit pro Woche. Einheit: Stunden. Bei einem Vollzeitpensum meist 40 bis 42.5 Stunden. Bei Teilzeit die vereinbarten Stunden. Standard: 42."
+          },
+          "ferienwochen": {
+            "type": "number",
+            "enum": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "description": "Ferien pro Jahr. Gesetzlich mindestens 4 Wochen, bis zum vollendeten 20. Altersjahr 5 Wochen. Standard: \"5\"."
+          },
+          "anzahl": {
+            "type": "number",
+            "enum": [
+              13,
+              12,
+              14
+            ],
+            "description": "13. Monatslohn. Standard: \"13\"."
+          },
+          "feiertage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10,
+            "description": "Feiertagsentschädigung. Einheit: %. Nur wenn vereinbart, etwa in einem Gesamtarbeitsvertrag. Beispiel: 12 bezahlte Feiertage ÷ 260 Arbeitstage = 4.62 %. Standard: 0."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.rechner_helvecalc_stundenlohn.get"
+    }
+  ]
+}

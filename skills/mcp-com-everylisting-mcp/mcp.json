@@ -1,0 +1,927 @@
+{
+  "name": "com.everylisting/mcp",
+  "title": "EveryListing: Dominican Republic real estate",
+  "description": "Every public property listing in the Dominican Republic: search, comparables, market stats, guides.",
+  "url": "https://mcp.everylisting.com/mcp",
+  "tools": [
+    {
+      "name": "search_listings",
+      "title": "Search property listings",
+      "description": "Find properties for sale or rent (Dominican Republic first) matching criteria. Returns up to 20 listing cards (id, EL code, price with USD, size, place, tier, image allowed by the listing's presentation level, attribution with the EveryListing page and the source link) and a search_handle for refine_search (\"cheaper\", \"add a pool\", \"next page\"). Prices filter in US dollars. Use resolve_location for unclear place names. missing_criteria lists what would narrow the search most, in priority order — ask the person about the first one when results are too many.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "transaction": {
+            "description": "buy (for sale, default) or rent.",
+            "type": "string",
+            "enum": [
+              "buy",
+              "rent"
+            ]
+          },
+          "query": {
+            "description": "Free keywords (≤200 chars), e.g. a development name. Not for places or features: use city/features.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "DO",
+                  "US",
+                  "MX",
+                  "PA",
+                  "CO",
+                  "CR",
+                  "CU",
+                  "HT",
+                  "JM",
+                  "PR",
+                  "BS",
+                  "BB",
+                  "TT",
+                  "BZ",
+                  "GT",
+                  "HN",
+                  "NI",
+                  "SV",
+                  "BR",
+                  "AR",
+                  "CL",
+                  "PE",
+                  "EC",
+                  "VE",
+                  "ES",
+                  "FR",
+                  "DE",
+                  "CA"
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              }
+            ],
+            "description": "ISO country code (default DO, the Dominican Republic). Names are accepted."
+          },
+          "province": {
+            "description": "Province, e.g. \"Puerto Plata\", \"La Altagracia\". Use resolve_location for exact values.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "city": {
+            "description": "City or town, e.g. \"Cabarete\", \"Punta Cana\". Accents and case do not matter, and the site's spellings of a town are one (\"Bavaro\" = \"Bávaro\"); a misspelled or unknown name finds nothing, and the answer says what it may be (place_status, relaxations). For a sector of a town use sector.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "sector": {
+            "description": "A sector of a town — neighbourhood, barrio, sección or named area (\"Casa Marina\", \"Piantini\", \"Los Charamicos\"); with city when you know it. Searched where it is: the listings placed in or at the centre of it (sector_match says how).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "property_types": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "house",
+                    "apartment",
+                    "land",
+                    "commercial",
+                    "local"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                }
+              ],
+              "description": "house | apartment | land | commercial | local (aliases: villa, condo, solar, terreno, office…)"
+            }
+          },
+          "price_min_usd": {
+            "description": "Minimum price in US dollars (rent: per month). Convert other currencies first (convert_currency).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "price_max_usd": {
+            "description": "Maximum price in US dollars (rent: per month).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "beds_min": {
+            "description": "At least this many bedrooms.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "beds_max": {
+            "description": "At most this many bedrooms; beds_min = beds_max for an exact count (\"a 1-bedroom\").",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "baths_min": {
+            "description": "At least this many bathrooms.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "area_min_m2": {
+            "description": "Minimum interior area, m².",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "area_max_m2": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "lot_min_m2": {
+            "description": "Minimum lot size, m².",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "lot_max_m2": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "year_built_min": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2100
+          },
+          "year_built_max": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2100
+          },
+          "parking_min": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "features": {
+            "description": "Features the agency lists (all must match; everyday words in English, Spanish or French work). The *_nearby ones (beach_nearby, transit_nearby…) are the agency's claim; for a measured distance use near.",
+            "minItems": 1,
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "security_guard",
+                    "acreage",
+                    "alarm_system",
+                    "furnished",
+                    "garden",
+                    "elevator",
+                    "backyard",
+                    "balcony",
+                    "beach_nearby",
+                    "builtin_bbq",
+                    "business_for_sale",
+                    "cable_ready",
+                    "city_view",
+                    "colonial",
+                    "community_center",
+                    "confotur",
+                    "crypto_ok",
+                    "deck",
+                    "dock",
+                    "wide_doorways",
+                    "energy_cert",
+                    "parking",
+                    "financing",
+                    "fire_pit",
+                    "fireplace",
+                    "ocean_front",
+                    "garage",
+                    "gated_community",
+                    "gazebo",
+                    "gym",
+                    "golf_nearby",
+                    "ground_floor",
+                    "high_speed_internet",
+                    "home_office",
+                    "in_law_suite",
+                    "intercom",
+                    "luxury",
+                    "micro_ownership",
+                    "modern",
+                    "mountain_nearby",
+                    "mountain_view",
+                    "multigen_living",
+                    "new_construction",
+                    "ocean_view",
+                    "outdoor_kitchen",
+                    "panoramic_view",
+                    "park_nearby",
+                    "patio",
+                    "penthouse",
+                    "pet_friendly",
+                    "pool",
+                    "private_lot",
+                    "private_pool",
+                    "transit_nearby",
+                    "rainwater_harvesting",
+                    "ramps",
+                    "rental_income",
+                    "rustic",
+                    "school_nearby",
+                    "guest_house",
+                    "shared_pool",
+                    "shopping_nearby",
+                    "smart_home",
+                    "solar_panels",
+                    "spa",
+                    "sports_area",
+                    "surveillance",
+                    "tax_exemption",
+                    "terrace",
+                    "wine_cellar"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                }
+              ],
+              "description": "A feature key (all must match), e.g. pool, ocean_view, gated_community, furnished, pet_friendly, confotur."
+            }
+          },
+          "exclude_features": {
+            "description": "Features that must NOT be listed (\"not a new build\" = [\"new_construction\"]).",
+            "minItems": 1,
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "tiers": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "normal",
+                    "high_end",
+                    "luxury",
+                    "ultra_luxury",
+                    "untiered"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                }
+              ],
+              "description": "normal | high_end | luxury | ultra_luxury | untiered — percentile ranks inside the market group, not prices."
+            }
+          },
+          "price_reduced": {
+            "description": "Only listings whose price dropped.",
+            "type": "boolean"
+          },
+          "best_value": {
+            "description": "Only the cheapest quarter by price per m² in their market group.",
+            "type": "boolean"
+          },
+          "near_point": {
+            "description": "Search around a point. Not with bounds.",
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lng": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "radius_km": {
+                "description": "Radius in km (default 5).",
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "label": {
+                "description": "What the point is (\"Piantini\", \"Punta Cana airport\"): shown in summaries.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "lat",
+              "lng"
+            ],
+            "additionalProperties": false
+          },
+          "bounds": {
+            "description": "Search inside a map box. Not with near_point.",
+            "type": "object",
+            "properties": {
+              "north": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "south": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "east": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "west": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "required": [
+              "north",
+              "south",
+              "east",
+              "west"
+            ],
+            "additionalProperties": false
+          },
+          "agency": {
+            "description": "An agency or portal name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "agent_name": {
+            "description": "A listing agent's name (never a phone number).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "near": {
+            "description": "Measured proximity (OpenStreetMap): e.g. [{category:\"beach\", max_km:1}], [{category:\"cinema\", max_km:10}], a band [{category:\"airport\", min_km:20, max_km:30}] (5 conditions at most; a band counts 2). Measured on a grid of about 270 m cells (near_precision_m in the answer); a listing with only an approximate position (its sector or city centre) is measured from that centre, so treat its short distances as indicative.",
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "beach",
+                        "sea",
+                        "supermarket",
+                        "school",
+                        "intl_school",
+                        "hospital",
+                        "pharmacy",
+                        "restaurants",
+                        "park",
+                        "transit",
+                        "golf",
+                        "marina",
+                        "airport",
+                        "cinema",
+                        "diving",
+                        "prison",
+                        "military",
+                        "landfill",
+                        "wastewater",
+                        "industrial",
+                        "quarry",
+                        "power_plant",
+                        "cemetery",
+                        "nightclub",
+                        "main_road"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  ],
+                  "description": "A place category: beach, sea, supermarket, school, intl_school, hospital, pharmacy, restaurants, park, transit, golf, marina, airport, cinema, diving, prison, military, landfill, wastewater, industrial, quarry, power_plant, cemetery, nightclub, main_road; also tennis, museum, viewpoint… (words work) — or an index key (type.health.hospital)."
+                },
+                "max_km": {
+                  "description": "At most this far, in km: one within max_km. Defaults (when min_km is not given either): beach 0.5, sea 0.25, supermarket 0.5, school 1, intl_school 5, hospital 2, pharmacy 0.5, restaurants 0.5, park 0.5, transit 0.5, golf 2, marina 2, airport 10, cinema 2, diving 5; 1 for other categories.",
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 50
+                },
+                "min_km": {
+                  "description": "At least this far, in km: NO such place within min_km. With max_km, a band: {category:\"airport\", min_km:20, max_km:30} = the nearest international airport 20–30 km away. Only for kinds of place mapped completely in the country (coverage \"good\" in describe_surroundings: land uses, airports…); otherwise the search is refused (not_excludable). Listings placed only at a city centre are left out. Echoed in criteria.near as an entry with exclude: true.",
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 50
+                },
+                "exclude": {
+                  "description": "Older form of min_km: true = NO such place within max_km (e.g. no industrial area within 1 km).",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "category"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "population_density": {
+            "description": "How populated the listing's ≈ 1 km map cell is (WorldPop): a band of country percentiles, 0 = uninhabited. Sparsely populated = {max_percentile: 30}; dense = {min_percentile: 70}.",
+            "type": "object",
+            "properties": {
+              "min_percentile": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "max_percentile": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "level": {
+                "type": "string",
+                "maxLength": 12
+              }
+            },
+            "additionalProperties": false
+          },
+          "sort": {
+            "description": "relevance (default: the best-presented listings first — what a visitor gets: photos, description, complete facts — then newest), newest, price_per_m2_asc (best value per m² first), price_per_m2_desc, distance (needs near_point). Sorting by total price is not available: filter with price_min_usd / price_max_usd.",
+            "type": "string",
+            "enum": [
+              "relevance",
+              "newest",
+              "price_per_m2_asc",
+              "price_per_m2_desc",
+              "distance"
+            ]
+          },
+          "page_size": {
+            "description": "Results per page, 1–20 (default 20).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "stats": {
+            "description": "true = also price_stats: the median and middle half of the asking prices of everything that matches (and per m²) — for \"what does a 2-bed cost here?\" or \"typical rent\" (2 more units).",
+            "type": "boolean"
+          },
+          "locale": {
+            "description": "Language of labels and summaries (en default; es, fr, de, ru).",
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "fr",
+              "de",
+              "ru"
+            ]
+          },
+          "conversation_ref": {
+            "description": "Optional opaque reference of your conversation, for tracing and metering only (never changes results).",
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "search.mcp_search_listings.search"
+    },
+    {
+      "name": "whats_new",
+      "title": "New and reduced since a date",
+      "description": "Listings matching a search that were added, or had their price cut, since a date (default: the last 7 days), newest first. A search_handle or a few criteria.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "search_handle": {
+            "description": "From search_listings: its criteria. Or the fields below.",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 8192
+          },
+          "transaction": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "rent"
+            ]
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "sector": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "property_type": {
+            "description": "apartment, house, land…",
+            "type": "string",
+            "maxLength": 40
+          },
+          "price_max_usd": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "beds_min": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "since": {
+            "description": "YYYY-MM-DD; or days.",
+            "type": "string",
+            "maxLength": 10
+          },
+          "days": {
+            "description": "Default 7.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "changes": {
+            "description": "Default both.",
+            "type": "string",
+            "enum": [
+              "added",
+              "reduced",
+              "both"
+            ]
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "search.mcp_whats_new.get"
+    },
+    {
+      "name": "find_developments",
+      "title": "Developments and projects",
+      "description": "New developments and multi-unit projects matching a search, each once: units, price/bedroom/size ranges, the cheapest unit. A search_handle or a few criteria.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "search_handle": {
+            "description": "From search_listings: its criteria. Or the fields below.",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 8192
+          },
+          "transaction": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "rent"
+            ]
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "sector": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "property_type": {
+            "description": "apartment, house, land…",
+            "type": "string",
+            "maxLength": 40
+          },
+          "price_max_usd": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "beds_min": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.mcp_find_developments.search"
+    },
+    {
+      "name": "market_overview",
+      "title": "Market overview",
+      "description": "Market statistics by place, period or criteria: compare cities or provinces (view \"places\": median price per m², listings, gross rental yield, time on market), price momentum per city (\"momentum\"), one area's report (\"area_report\", needs province; by type, bedrooms and tier inside), or statistics and a daily series for a place and tier (\"insights\"). Not an appraisal. For \"the typical rent of a 1-bed apartment in X\", call search_listings with those criteria and stats: true (price_stats: median and middle half of every matching asking price): these views are not computed per type or bedroom coun",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "places",
+              "momentum",
+              "area_report",
+              "insights",
+              "absorption"
+            ],
+            "description": "places: compare cities or provinces (median $/m², listings, gross yield, time on market). momentum: change in median $/m² and listings per city over a period. area_report: one area's market report (needs province). insights: statistics and a daily series for criteria. absorption: what sold or was rented in the last period_days (default 90) against what is on the market — months of supply, days on market, last asking prices (city, property_type)."
+          },
+          "transaction": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "rent"
+            ]
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "province": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "city": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "level": {
+            "description": "places only: city (default) or province.",
+            "type": "string",
+            "enum": [
+              "city",
+              "province"
+            ]
+          },
+          "property_type": {
+            "description": "places only: any (default), apartment, house, land, commercial.",
+            "type": "string",
+            "enum": [
+              "any",
+              "apartment",
+              "house",
+              "land",
+              "commercial"
+            ]
+          },
+          "tier": {
+            "description": "places, momentum, insights: any (default), normal, high_end, luxury, ultra_luxury.",
+            "type": "string",
+            "enum": [
+              "any",
+              "normal",
+              "high_end",
+              "luxury",
+              "ultra_luxury"
+            ]
+          },
+          "budget_max_usd": {
+            "description": "places only: 0 (any), 150000, 250000, 500000, 1000000.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 0
+              },
+              {
+                "type": "number",
+                "const": 150000
+              },
+              {
+                "type": "number",
+                "const": 250000
+              },
+              {
+                "type": "number",
+                "const": 500000
+              },
+              {
+                "type": "number",
+                "const": 1000000
+              }
+            ]
+          },
+          "period_days": {
+            "description": "momentum only: 30, 90 (default), 180, 365.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 30
+              },
+              {
+                "type": "number",
+                "const": 90
+              },
+              {
+                "type": "number",
+                "const": 180
+              },
+              {
+                "type": "number",
+                "const": 365
+              }
+            ]
+          },
+          "criteria": {
+            "description": "insights only: the selection — transaction, city, tiers and bounds. Statistics are precomputed per place and tier: other criteria (type, bedrooms, price…) are not applied and come back in `ignored`.",
+            "type": "object",
+            "properties": {
+              "transaction": {
+                "description": "buy (for sale, default) or rent.",
+                "type": "string",
+                "enum": [
+                  "buy",
+                  "rent"
+                ]
+              },
+              "city": {
+                "description": "City or town, e.g. \"Cabarete\", \"Punta Cana\". Accents and case do not matter, and the site's spellings of a town are one (\"Bavaro\" = \"Bávaro\"); a misspelled or unknown name finds nothing, and the answer says what it may be (place_status, relaxations). For a sector of a town use sector.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "tiers": {
+                "minItems": 1,
+                "maxItems": 5,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "high_end",
+                        "luxury",
+                        "ultra_luxury",
+                        "untiered"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  ],
+                  "description": "normal | high_end | luxury | ultra_luxury | untiered — percentile ranks inside the market group, not prices."
+                }
+              },
+              "bounds": {
+                "description": "Search inside a map box. Not with near_point.",
+                "type": "object",
+                "properties": {
+                  "north": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "south": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "east": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "west": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  }
+                },
+                "required": [
+                  "north",
+                  "south",
+                  "east",
+                  "west"
+                ],
+                "additionalProperties": false
+              },
+              "country": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "DO",
+                      "US",
+                      "MX",
+                      "PA",
+                      "CO",
+                      "CR",
+                      "CU",
+                      "HT",
+                      "JM",
+                      "PR",
+                      "BS",
+                      "BB",
+                      "TT",
+                      "BZ",
+                      "GT",
+                      "HN",
+                      "NI",
+                      "SV",
+                      "BR",
+                      "AR",
+                      "CL",
+                      "PE",
+                      "EC",
+                      "VE",
+                      "ES",
+                      "FR",
+                      "DE",
+                      "CA"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  }
+                ],
+                "description": "ISO country code (default DO, the Dominican Republic). Names are accepted."
+              }
+            },
+            "additionalProperties": {}
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "fr",
+              "de",
+              "ru"
+            ]
+          }
+        },
+        "required": [
+          "view"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "view": "places"
+      },
+      "key": "search.mcp_market_overview.get"
+    }
+  ]
+}

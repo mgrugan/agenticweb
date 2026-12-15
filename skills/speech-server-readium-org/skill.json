@@ -1,0 +1,155 @@
+{
+  "slug": "speech-server-readium-org",
+  "name": "Readium Speech Server",
+  "description": "Remote TTS HTTP service for the Readium ecosystem. Exposes voices and synthesis behind a uniform provider interface.",
+  "category": "web",
+  "homepage": "https://speech-server.readium.org",
+  "apiBase": "https://speech-server.readium.org",
+  "source": {
+    "kind": "site",
+    "url": "https://speech-server.readium.org/openapi.json"
+  },
+  "robots": "no robots.txt (allowed)",
+  "map": {
+    "origin": "https://speech-server.readium.org",
+    "pages": [
+      {
+        "path": "/",
+        "status": 404,
+        "title": "",
+        "links": 0
+      }
+    ],
+    "forms": [],
+    "openSearch": [],
+    "apiSpecs": [
+      "https://speech-server.readium.org/openapi.json"
+    ],
+    "llmsTxt": false,
+    "skippedByRobots": []
+  },
+  "actions": [
+    {
+      "key": "web.speech_server_readiu_health.get",
+      "name": "Readiness probe",
+      "description": "Returns 200 when the app is ready (models loaded, deps available). 503 otherwise.",
+      "method": "GET",
+      "path": "/readyz",
+      "operationId": "readyz_readyz_get",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 996,
+          "bytes": 15
+        },
+        {
+          "status": 200,
+          "latencyMs": 859,
+          "bytes": 15
+        },
+        {
+          "status": 200,
+          "latencyMs": 795,
+          "bytes": 15
+        }
+      ],
+      "responseShape": "{status:string}"
+    },
+    {
+      "key": "web.speech_server_readiu_service.get",
+      "name": "Server-wide capabilities",
+      "description": "Server-wide, per-provider **capabilities** — kept separate from `/voices` so this isn't repeated on every voice: supported output formats + default, request limits, and per provider the installed-language summary plus default quality/controls (what the provider CAN do — `controls` includes `false` entries, unlike the enabled-only shape on `/voices`). The voices themselves are on `GET /voices`; ful",
+      "method": "GET",
+      "path": "/service",
+      "operationId": "get_service_capabilities_service_get",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 1320,
+          "bytes": 436
+        },
+        {
+          "status": 200,
+          "latencyMs": 1704,
+          "bytes": 436
+        },
+        {
+          "status": 200,
+          "latencyMs": 1082,
+          "bytes": 436
+        }
+      ],
+      "responseShape": "{limits:{maxConcurrentSyntheses:number,maxTextLength:number},output:{default:string,formats:[string]},providers:[{…}]}"
+    },
+    {
+      "key": "web.speech_server_readiu_voices.list",
+      "name": "List available TTS voices",
+      "description": "The voices **actually installed** on this deployment (realtime) — each voice's `language` and `otherLanguages` reflect what's loaded now, bounded by `LANGUAGES` + `VOICE_LANGUAGES`. Fields left at their default (e.g. no `gender`, no cross-language `otherLanguages`) are omitted from the response. `quality` is the provider's default merged into each voice; `controls` is provider-wide only and lives ",
+      "method": "GET",
+      "path": "/voices",
+      "operationId": "list_voices_voices_get",
+      "inputs": [
+        {
+          "name": "language",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of voices to skip"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Max voices to return"
+        }
+      ],
+      "testedWith": {
+        "limit": "5"
+      },
+      "tests": [
+        {
+          "status": 200,
+          "latencyMs": 948,
+          "bytes": 860
+        },
+        {
+          "status": 200,
+          "latencyMs": 749,
+          "bytes": 860
+        },
+        {
+          "status": 200,
+          "latencyMs": 1009,
+          "bytes": 860
+        }
+      ],
+      "responseShape": "[{gender:string,identifier:string,language:string,name:string,originalName:string,otherLanguages:[string],provider:string,quality:string}]"
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "healthz_healthz_get",
+      "path": "/healthz",
+      "reason": "housekeeping endpoint (health/version), not useful to people"
+    }
+  ],
+  "generatedAt": "2026-12-15T06:47:39.039Z",
+  "agentVersion": "0.1.0"
+}

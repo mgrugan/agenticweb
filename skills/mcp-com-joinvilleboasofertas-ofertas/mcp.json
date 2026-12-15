@@ -5,6 +5,218 @@
   "url": "https://mcp.joinvilleboasofertas.com/mcp",
   "tools": [
     {
+      "name": "search_offers",
+      "title": "Buscar ofertas",
+      "description": "Busca ofertas por produto, categoria, mercado, preço máximo ou vencimento hoje, com paginação; passe o mercado em market, não no texto. Devolve só ofertas vigentes hoje, salvo include_expired=true. sort: relevance (padrão com texto), price (menor preço), savings (maior economia) ou recent (mais recentes). Exemplos: \"ofertas de café\", \"arroz 5 kg até R$ 25 no Fort\", \"o que vence hoje\" Cobertura: só Joinville/SC, Brasil; não serve para outras cidades. Só consulta: não vende, não reserva nem entrega produtos.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Texto da busca (produto).",
+            "title": "Query"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Slug ou nome da categoria (veja list_categories).",
+            "title": "Category"
+          },
+          "market": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "slug, id ou nome do mercado",
+            "title": "Market"
+          },
+          "max_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Preço máximo em reais (maior que zero).",
+            "title": "Max Price"
+          },
+          "ending_today": {
+            "default": false,
+            "description": "Só ofertas que vencem hoje.",
+            "title": "Ending Today",
+            "type": "boolean"
+          },
+          "include_expired": {
+            "default": false,
+            "description": "Inclui ofertas vencidas (marcadas em validity.status).",
+            "title": "Include Expired",
+            "type": "boolean"
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "enum": [
+                  "relevance",
+                  "price",
+                  "savings",
+                  "recent"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Ordem: relevance (relevância), price (menor preço), savings (maior economia) ou recent (mais recentes).",
+            "title": "Sort"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "next_cursor da página anterior, para continuar.",
+            "title": "Cursor"
+          },
+          "page_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "1–30, padrão 10",
+            "title": "Page Size"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "só joinville por enquanto",
+            "title": "Region"
+          }
+        },
+        "type": "object",
+        "title": "search_offersArguments"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.ofertas_search_offers.search"
+    },
+    {
+      "name": "find_cheapest",
+      "title": "Onde está mais barato",
+      "description": "Encontra o menor preço de um produto ou tipo de produto, agrupado por produto, com alternativas em outros mercados. Considera só ofertas vigentes hoje. Exemplos: \"onde comprar carne mais barato hoje\", \"menor preço do leite\" Cobertura: só Joinville/SC, Brasil; não serve para outras cidades. Só consulta: não vende, não reserva nem entrega produtos.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Produto ou tipo de produto.",
+            "title": "Query",
+            "type": "string"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Slug ou nome da categoria (veja list_categories).",
+            "title": "Category"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Quantidade de itens: 1–30, padrão 10",
+            "title": "Limit"
+          },
+          "alternatives": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "0–5, padrão 3: alternativas de outros mercados por produto",
+            "title": "Alternatives"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "só joinville por enquanto",
+            "title": "Region"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "title": "find_cheapestArguments"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.ofertas_find_cheapest.search"
+    },
+    {
       "name": "top_deals",
       "title": "Melhores ofertas",
       "description": "Lista as melhores ofertas pela economia em relação à média, no geral, por categoria ou por mercado. Considera só ofertas vigentes hoje. Exemplos: \"melhores ofertas agora\", \"melhores ofertas de bebidas\", \"o que o Giassi tem de bom hoje\" Cobertura: só Joinville/SC, Brasil; não serve para outras cidades. Só consulta: não vende, não reserva nem entrega produtos.",

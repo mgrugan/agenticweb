@@ -1,0 +1,230 @@
+{
+  "name": "ai.wantmade.www/wantmade",
+  "title": "Wantmade",
+  "description": "Design, quote, preview, buy, and track 1-of-1 heavyweight custom apparel via AI (zero minimums).",
+  "url": "https://www.wantmade.ai/api/mcp",
+  "tools": [
+    {
+      "name": "get_quote",
+      "title": "Get Live Manufacturing Quote",
+      "description": "Calculate exact live delivered USD pricing, manufacturing feasibility, flat-lay measurements, and US/Canada production + shipping business days for any 1-of-1 garment configuration.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "tee",
+              "longsleeve",
+              "crewneck",
+              "hoodie",
+              "raincoat",
+              "jacket"
+            ],
+            "description": "Garment silhouette."
+          },
+          "color": {
+            "type": "string",
+            "maxLength": 40,
+            "default": "Black",
+            "description": "Garment color (e.g. 'Black', 'Cream', 'Navy', 'Washed charcoal')."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "XS",
+              "S",
+              "M",
+              "L",
+              "XL",
+              "2XL",
+              "3XL"
+            ],
+            "default": "M",
+            "description": "Target size."
+          },
+          "decoration": {
+            "type": "string",
+            "enum": [
+              "soft-print",
+              "embroidery",
+              "all-over-print"
+            ],
+            "default": "soft-print",
+            "description": "Decoration craft."
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "front",
+              "back",
+              "left-chest"
+            ],
+            "default": "front",
+            "description": "Decoration placement."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "category": "tee"
+      },
+      "key": "tools.wantmade_get_quote.get"
+    },
+    {
+      "name": "search_catalog",
+      "title": "Search Editable Apparel Catalog",
+      "description": "Search Wantmade's studio-photographed, 1-piece-minimum editable heavyweight apparel catalog by keyword, collection, garment silhouette, or max USD price.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Keyword search across titles, themes, colors, and craft mediums."
+          },
+          "collection": {
+            "type": "string",
+            "enum": [
+              "hoodies",
+              "jackets",
+              "raincoats",
+              "crewnecks",
+              "long-sleeves",
+              "tees",
+              "pets",
+              "motorsport",
+              "food",
+              "coastal",
+              "outdoors",
+              "culture"
+            ],
+            "description": "Optional collection filter: pets, motorsport, food, coastal, outdoors, or culture."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "tee",
+              "longsleeve",
+              "crewneck",
+              "hoodie",
+              "raincoat",
+              "jacket"
+            ],
+            "description": "Optional garment silhouette filter."
+          },
+          "maxPriceUsd": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 500,
+            "description": "Optional maximum delivered USD price."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 8,
+            "description": "Maximum pieces to return (1–20, default 8)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.wantmade_search_catalog.search"
+    },
+    {
+      "name": "calculate_print_dpi",
+      "title": "Calculate Apparel Print DPI & Sharpness",
+      "description": "Check exact effective print DPI, sharpness tier, and max crisp print widths for any photo or Midjourney/ChatGPT/Gemini export before printing on cloth.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "widthPx",
+          "heightPx"
+        ],
+        "properties": {
+          "widthPx": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 30000,
+            "description": "Image width in pixels."
+          },
+          "heightPx": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 30000,
+            "description": "Image height in pixels."
+          },
+          "printWidthInches": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 24,
+            "default": 12,
+            "description": "Desired print width in inches (default 12 in)."
+          },
+          "darkGarment": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true when printing onto black or dark cotton."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "widthPx": 50,
+        "heightPx": 50
+      },
+      "key": "tools.wantmade_calculate_print_dpi.get"
+    },
+    {
+      "name": "match_flat_lay_size",
+      "title": "Match Flat-Lay Garment Size",
+      "description": "Recommend the closest Wantmade size (XS–3XL) from flat-laid pit-to-pit chest width and optional body length measurements.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "chestWidthInches"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "tee",
+              "longsleeve",
+              "crewneck",
+              "hoodie"
+            ],
+            "default": "tee",
+            "description": "Garment silhouette (default 'tee')."
+          },
+          "chestWidthInches": {
+            "type": "number",
+            "minimum": 14,
+            "maximum": 34,
+            "description": "Flat-laid pit-to-pit chest width in inches."
+          },
+          "bodyLengthInches": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 38,
+            "description": "Optional shoulder-to-hem length in inches."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "chestWidthInches": 14
+      },
+      "key": "tools.wantmade_match_flat_lay_size.get"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "name": "com.godetor/detor",
+  "title": "Socials by Detor",
+  "description": "Find and book a seat at a small group dinner, brunch or drinks with new people in your city.",
+  "url": "https://mcp.godetor.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search Socials tables",
+      "description": "Free-text search over upcoming Socials tables (evenings where strangers share one table). Returns one result per table evening, each with a link to book it. Understands a city name and words like \"women\", \"couples\", \"brunch\" or \"speed dating\"; a query with nothing recognisable returns the soonest evenings. Returns nothing about other guests, and books nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 400,
+            "description": "What the person is looking for, in their own words."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "media.detor_search.search"
+    },
+    {
+      "name": "table_search",
+      "title": "Search Socials tables",
+      "description": "Finds upcoming Socials tables that are on sale (evenings where strangers share one table over a meal), with the date, price and a link to book each one on the Socials website. Filters by city, date range, table kind, meal category and who the table is for. Returns nothing about other guests, and books nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "description": "City name or slug, for example \"Amsterdam\". Omit to search every open city.",
+            "type": "string",
+            "maxLength": 80
+          },
+          "from": {
+            "description": "Earliest day to include. Defaults to today.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "to": {
+            "description": "Latest day to include. Defaults to no limit.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "kind": {
+            "description": "STANDARD, COUPLES or SPEED_DATING.",
+            "type": "string",
+            "enum": [
+              "STANDARD",
+              "COUPLES",
+              "SPEED_DATING"
+            ]
+          },
+          "category": {
+            "description": "The meal: COFFEE, BRUNCH, DINNER, WINE or DRINKS.",
+            "type": "string",
+            "enum": [
+              "COFFEE",
+              "BRUNCH",
+              "DINNER",
+              "WINE",
+              "DRINKS"
+            ]
+          },
+          "audience": {
+            "description": "Only tables set aside for this group, for example \"expats\" or \"women\".",
+            "type": "string",
+            "enum": [
+              "women",
+              "lgbtq",
+              "newintown",
+              "language",
+              "couples",
+              "pets",
+              "entrepreneurs",
+              "expats",
+              "newparents",
+              "dating"
+            ]
+          },
+          "openToEveryone": {
+            "description": "True returns only tables with no audience restriction — anybody can book a seat.",
+            "type": "boolean"
+          },
+          "includeSoldOut": {
+            "description": "True also returns evenings with no seats left.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "How many evenings to return. Default 20.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.detor_table_search.search"
+    },
+    {
+      "name": "table_taxonomy",
+      "title": "Socials table vocabulary",
+      "description": "Returns the exact values table_search accepts for kind, category and audience, each with what it means. Use it to turn a phrase like \"a dinner for expats\" into the right filters.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.detor_table_taxonomy.get"
+    },
+    {
+      "name": "city_status",
+      "title": "Where Detor is open",
+      "description": "Lists the cities where Socials runs tables, or answers whether one named city is open. A city that is not on the list has nothing to book.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "city": {
+            "description": "A city name or slug to check. Omit to list them all.",
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.detor_city_status.get"
+    }
+  ]
+}

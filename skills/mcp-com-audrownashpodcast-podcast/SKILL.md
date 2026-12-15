@@ -1,0 +1,11 @@
+# Audrow Nash Podcast Robotics Knowledge Base
+
+Search robotics podcast transcripts, verified org dossiers, and trade-off topics with citations.
+
+Hosted MCP server `https://audrownashpodcast.com/mcp`, listed in the official MCP registry as `com.audrownashpodcast/podcast`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **List Organizations** (`media.podcast_list_organizations.get`): List all featured robotics Organizations in one unpaginated response, ordered with repeat guests (2+ Episodes) first, then newest appearance date, then alphabetical. Filter by archetype or repeat_guests_only; sets truncated: true if trimmed to 32 KB. Call first to find canonical slugs, then use get_organization_dossier for one Organization's full record or search_claims and search_transcripts to search across Episodes. Errors if the catalog is unavailable.
+- **Search Verified Claims** (`media.podcast_search_claims.search`): Search transcript-verified, on-the-record claims with verbatim quotes and ?t=<seconds> citation URLs. Provided filters combine with AND; omit query to browse by filters. Ordered by relevance with query or newest-first without, capped at limit (1..20, default 10, no pagination cursor; truncated: true if >32 KB). Use search_transcripts for exact spoken wording, get_topic for curated comparisons, or get_organization_dossier for one Organization; call list_organizations for slugs. Errors on query >200 chars or invalid filters.
+- **Search Published Transcripts** (`media.podcast_search_transcripts.search`): Full-text search across published Episode transcripts, returning relevance-ranked excerpts (~420 chars around matches) with speaker names and ?t=<seconds> citation URLs. Optional organization, speaker, and episode_id filters combine with AND. Capped at limit (1..20, default 10, no pagination cursor; truncated: true if >32 KB). Use for verbatim quotes; use search_claims for verified claims, get_episode_excerpt for surrounding dialogue, or list_organizations for slugs. Errors on empty or >200-char query, or invalid filters.

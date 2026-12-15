@@ -1,0 +1,578 @@
+{
+  "name": "com.brandoventurestudio/dev-tools",
+  "title": "Brando Dev Tools",
+  "description": "AI model/API retirement check and App Store review readiness for AI-built iOS apps.",
+  "url": "https://mcp.brandoventurestudio.com/mcp",
+  "tools": [
+    {
+      "name": "vibe_map",
+      "title": "Map the pieces of your app",
+      "description": "Use when the user shares a GitHub link or project files and asks how their app is put together or what needs attention. Also the Plan B audit (Builder/Pro API key): what only works while the AI builder exists (Lovable gateway/CDN/Cloud, Replit, Base44, Bolt, Vercel or Netlify storage) and how to leave, portability score 0-100, services with the names of their settings, tables, server functions and how to build it elsewhere; without a paid key the result says how many platform dependencies were found. Draw a friendly map of an app: what each piece does (pages, sign-in, database, payments, AI, h",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "maxItems": 80,
+            "description": "Up to 80 text files totaling 900 KB. Include app pages, configuration and the files that connect to other services.",
+            "items": {
+              "type": "object",
+              "description": "One project text file.",
+              "required": [
+                "path",
+                "content"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "File name including folders, relative to the project root."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "The text inside the file."
+                }
+              }
+            }
+          },
+          "github_url": {
+            "type": "string",
+            "description": "Link of the project on GitHub, e.g. https://github.com/name/project (optionally /tree/branch). Preferred over files."
+          },
+          "url": {
+            "type": "string",
+            "description": "Alias for github_url."
+          },
+          "repo": {
+            "type": "string",
+            "description": "GitHub project link or owner/name."
+          },
+          "repository": {
+            "type": "string",
+            "description": "Alias for repo."
+          },
+          "file_list": {
+            "type": "array",
+            "maxItems": 5000,
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional list of additional paths in the project."
+          },
+          "project_name": {
+            "type": "string",
+            "description": "Name to put at the top of the map."
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "pt-BR"
+            ],
+            "description": "Language for the map: English or Brazilian Portuguese."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.dev_tools_vibe_map.get"
+    },
+    {
+      "name": "api_retirement_check",
+      "title": "Is this AI model or API endpoint being retired?",
+      "description": "Call before adding or updating an AI model ID or a covered API endpoint in code or config, or when the user asks whether it is being retired. Check whether AI model IDs, API endpoints or API versions are deprecated or scheduled to be shut down, and what to use instead. Call it before writing, reviewing or changing code that calls an AI model or a third-party API (including when you are about to suggest a model ID from memory), and when an API call suddenly starts failing. Input: any text: a model ID (\"gpt-5-mini\", \"claude-sonnet-4-5\"), an endpoint URL, a code file in any language, a config/.en",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Code, config, a model ID or an endpoint URL. Max 200,000 characters."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "description": "Alternative: list of separate file contents, model IDs or URLs. Send one file per entry to check its route independently."
+          },
+          "code": {
+            "type": "string",
+            "description": "Alias for text."
+          },
+          "content": {
+            "type": "string",
+            "description": "Alias for text."
+          },
+          "input": {
+            "type": "string",
+            "description": "Alias for text."
+          },
+          "query": {
+            "type": "string",
+            "description": "Alias for text."
+          },
+          "model": {
+            "type": "string",
+            "description": "A single model ID."
+          },
+          "models": {
+            "type": [
+              "string",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "A model ID or a list of model IDs."
+          },
+          "url": {
+            "type": "string",
+            "description": "A single endpoint URL."
+          },
+          "today": {
+            "type": "string",
+            "description": "Optional reference date YYYY-MM-DD (default: today UTC)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.dev_tools_api_retirement_check.get"
+    },
+    {
+      "name": "appstore_readiness",
+      "title": "Will App Review reject this iOS build? (web-based and AI-built apps)",
+      "description": "Call before the user uploads a web-based or AI-built iOS app to App Store Connect, or when they ask which project files might cause an App Review rejection. Read the project files of an iOS app built from a web app or with an AI app builder (Lovable, Bolt, v0, Replit, Cursor + Capacitor, Expo/React Native) and list what App Review is likely to reject before you upload a build. Call it before archiving/uploading to App Store Connect or TestFlight, after a rejection, or when the user asks \"can I publish this on the App Store?\". Input: github_url (public repo: the server reads it, easiest for Lov",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "description": "Project files: array of {path, content} (or an object path -> content). Up to 80 files, 900,000 characters. Do not include secrets you do not want checked; lockfiles are ignored.",
+            "type": [
+              "array",
+              "object"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path relative to the repo root, e.g. \"ios/App/App/Info.plist\"."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "File text."
+                }
+              }
+            }
+          },
+          "github_url": {
+            "type": "string",
+            "description": "Link of a PUBLIC GitHub repository (https://github.com/owner/project, optional /tree/branch). The server downloads it and checks the iOS files itself, so you do not need to send files. Private repos: send files instead."
+          },
+          "text": {
+            "type": "string",
+            "description": "Text of a single project file."
+          },
+          "content": {
+            "type": "string",
+            "description": "Alias for text."
+          },
+          "path": {
+            "type": "string",
+            "description": "Optional project-relative file path for text or content."
+          },
+          "file_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "description": "Optional: every path in the repo (e.g. output of git ls-files), used for presence checks such as PrivacyInfo.xcprivacy, Apple Watch target and native Swift files."
+          },
+          "has_demo_account": {
+            "type": "boolean",
+            "description": "A demo account will be given to App Review."
+          },
+          "review_notes": {
+            "type": "string",
+            "description": "The App Review notes you plan to send."
+          },
+          "privacy_policy_url": {
+            "type": "string",
+            "description": "Privacy policy URL, if hosted outside this repo."
+          },
+          "sells_physical_goods_only": {
+            "type": "boolean",
+            "description": "True if external payments are only for physical goods or person-to-person services (allowed outside In-App Purchase)."
+          },
+          "user_generated_content": {
+            "type": "boolean",
+            "description": "Users can publish content other users see."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.dev_tools_appstore_readiness.get"
+    },
+    {
+      "name": "drift_scan",
+      "title": "Drift Radar: find API/model retirements in n8n workflows",
+      "description": "Use when the user shares an n8n workflow export before deployment or asks whether a deprecated node, API or model could explain a workflow failure. Scan one or more n8n workflow JSON exports for third-party API endpoints, API versions and AI model IDs that are deprecated or scheduled to be shut down (OpenAI, Anthropic, Gemini, HeyGen, Meta Graph/Marketing, Slack, HubSpot) and for deprecated n8n node types. Use it before deploying or when a workflow suddenly fails against an external API. Input: the workflow JSON (object or string; a single workflow, an array, or an export with several). Return",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "description": "n8n workflow export: JSON object/array, or the same as a JSON string. Max 1 MB.",
+            "type": [
+              "object",
+              "array",
+              "string"
+            ]
+          },
+          "workflow_json": {
+            "type": [
+              "object",
+              "array",
+              "string"
+            ],
+            "description": "Alias for workflow."
+          },
+          "json": {
+            "type": [
+              "object",
+              "array",
+              "string"
+            ],
+            "description": "Alias for workflow."
+          },
+          "content": {
+            "type": [
+              "object",
+              "array",
+              "string"
+            ],
+            "description": "Alias for workflow."
+          },
+          "input": {
+            "type": [
+              "object",
+              "array",
+              "string"
+            ],
+            "description": "Alias for workflow."
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Nodes from a single n8n workflow."
+          },
+          "today": {
+            "type": "string",
+            "description": "Optional reference date YYYY-MM-DD (default: today UTC)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.dev_tools_drift_scan.get"
+    },
+    {
+      "name": "appstore_43_precheck",
+      "title": "App Store 4.3 spam-risk and submission-readiness pre-check",
+      "description": "Use when the user is preparing an App Store submission and wants to check guideline 4.3 spam or similarity risk, or needs help responding to a 4.3 rejection. Estimate the risk of an Apple App Review guideline 4.3 (Spam) rejection before submitting or resubmitting an iOS app. Scores binary_design, metadata, concept and submission_readiness (plus overall) and checks related rules 4.2, 2.5.2, 2.3.1, 2.1 and 2.3.7. Use it before an App Store submission, after a 4.3 rejection, or when the account has several similar apps or the app wraps a website. Send the app name and/or description. Optional fie",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "App name as shown on the App Store (max 30 characters)."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "App Store subtitle (max 30 characters)."
+          },
+          "description": {
+            "type": "string",
+            "description": "Full App Store description text."
+          },
+          "text": {
+            "type": "string",
+            "description": "Alias for description."
+          },
+          "metadata": {
+            "type": [
+              "object",
+              "string"
+            ],
+            "description": "App Store metadata using the same field names, or the description as text."
+          },
+          "keywords": {
+            "description": "Comma-separated string or array.",
+            "type": [
+              "string",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string",
+            "description": "Primary App Store category, e.g. \"Lifestyle\" or \"Education\"."
+          },
+          "features": {
+            "description": "List of the app's main features.",
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "icon_description": {
+            "type": "string",
+            "description": "Short text description of the app icon (used to compare with other apps)."
+          },
+          "is_web_wrapper": {
+            "type": "boolean",
+            "description": "True if the app mainly loads a website."
+          },
+          "ui_stack": {
+            "description": "UI/build stack, e.g. \"lovable, shadcn, tailwind, lucide, capacitor\" or \"swiftui\".",
+            "type": [
+              "string",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "binary_notes": {
+            "description": "Facts about the binary, e.g. \"web app wrapped in Capacitor\", \"bundle includes web-only code hidden by flag\".",
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "screen_descriptions": {
+            "description": "One short text per screen (layout, components, colours, fonts, icons).",
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "screenshots": {
+            "description": "Up to 6 https URLs or data:image URLs, 1 MB total. Not fetched or analysed; describe screens in screen_descriptions.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 6
+          },
+          "other_apps_in_account": {
+            "description": "Other apps in the same developer account, for 4.3(a) similarity.",
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "App name."
+                },
+                "subtitle": {
+                  "type": "string",
+                  "description": "App subtitle."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "App Store description."
+                },
+                "category": {
+                  "type": "string",
+                  "description": "Primary category."
+                },
+                "icon_description": {
+                  "type": "string",
+                  "description": "Short text description of its icon."
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Main features."
+                }
+              }
+            }
+          },
+          "previous_rejections": {
+            "description": "Earlier App Review rejections of this app. With rejections, risk stays at least MEDIUM until concrete product changes are listed, and a reviewer reply draft is returned.",
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "guideline": {
+                  "type": "string",
+                  "description": "Guideline cited, e.g. \"4.3(a)\"."
+                },
+                "date": {
+                  "type": "string",
+                  "description": "Rejection date YYYY-MM-DD."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Text of the App Review message."
+                }
+              }
+            }
+          },
+          "changes_since_rejection": {
+            "description": "Concrete changes since the last rejection, one per item: a string (\"change -> where the reviewer finds it\") or { change, how_to_find }.",
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "object"
+              ],
+              "properties": {
+                "change": {
+                  "type": "string",
+                  "description": "What changed in the product."
+                },
+                "how_to_find": {
+                  "type": "string",
+                  "description": "Steps for the reviewer to reach it in the app."
+                }
+              }
+            }
+          },
+          "review_notes": {
+            "type": "string",
+            "description": "The App Review notes you will send (how to use the app, where the distinctive part is)."
+          },
+          "has_demo_account": {
+            "type": "boolean",
+            "description": "A demo account is provided to App Review (needed when there is login or a paywall)."
+          },
+          "has_paywall": {
+            "type": "boolean",
+            "description": "The app has a paywall or in-app purchases."
+          },
+          "iap_tested_in_sandbox": {
+            "type": "boolean",
+            "description": "Purchases were tested in sandbox/TestFlight."
+          },
+          "external_testflight_passed": {
+            "type": "boolean",
+            "description": "Build passed external TestFlight (beta review)."
+          },
+          "platforms": {
+            "description": "e.g. [\"ios\",\"watchos\"].",
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "per_platform_metadata": {
+            "type": "boolean",
+            "description": "Distinct screenshots/description for each platform (e.g. iPhone vs Apple Watch)."
+          },
+          "accessibility_labels_answered": {
+            "type": "boolean",
+            "description": "Accessibility labels answered honestly in App Store Connect."
+          },
+          "known_crashes": {
+            "description": "Number of known crashes, true/false, or a list.",
+            "type": [
+              "integer",
+              "boolean",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "apps_in_account": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total number of apps in the developer account."
+          },
+          "similar_apps_in_account": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Other apps in the same account with similar purpose, code or design."
+          },
+          "previously_rejected_43": {
+            "type": "boolean",
+            "description": "Legacy flag; prefer previous_rejections."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.dev_tools_appstore_43_precheck.get"
+    },
+    {
+      "name": "find_mcp_server",
+      "title": "Find MCP servers by task and latest health check",
+      "description": "Call this when you need an MCP server for a task and want one that is up today. Search MCP Awards by title, registry name or description. Results show the latest recorded check, including its timestamp. No live probes.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Task or service to search for, such as \"postgres\", \"send email\" or \"github issues\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "Maximum results to return, from 1 to 10 (default 5)."
+          },
+          "include_auth": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include servers requiring authentication (default true)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "pt-BR"
+            ],
+            "description": "Summary language, English (default) or Brazilian Portuguese."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.dev_tools_find_mcp_server.search"
+    }
+  ]
+}

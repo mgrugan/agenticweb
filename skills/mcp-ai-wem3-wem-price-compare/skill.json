@@ -1,0 +1,138 @@
+{
+  "slug": "mcp-ai-wem3-wem-price-compare",
+  "name": "WEM Price Compare",
+  "description": "Price comparison across partner retailers. Read-only, 90-day history, disclosed affiliate.",
+  "category": "shopping",
+  "homepage": "https://wem3.ai/extension/ai",
+  "apiBase": "https://wem3.ai/api/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=ai.wem3%2Fwem-price-compare"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "shopping.wem_price_compare_search_products.search",
+      "name": "Search products across retailers",
+      "description": "Searches WEM's catalogue and its connected retailer sources for products matching a query. The query can be a product name or an identifier: a barcode (EAN/UPC/GTIN), an Amazon ASIN, an MPN, a merchant SKU that names one catalogue product, a WEM ID or a wem3.ai/pl/{slug} URL, and several identifiers may be comma-separated. When the query identifies a product WEM holds, a `catalogMatch` block (`catalogMatches` for several) gives that product's retailer offers; a barcode, ASIN, WEM ID or URL match skips the live retailer search, so `products` then holds catalogue offers only. Barcode, ASIN and s",
+      "method": "MCP",
+      "path": "/search_products",
+      "operationId": "search_products",
+      "inputs": [
+        "query",
+        "category",
+        "min_price",
+        "max_price",
+        "sort_by",
+        "providers",
+        "limit",
+        "gtin",
+        "currency"
+      ],
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.wem_price_compare_get_categories.get",
+      "name": "List shopping categories",
+      "description": "Lists the six broad shopping categories WEM covers (electronics, fashion, beauty, home, sports, collectibles), each with example products, the shops WEM has read a price from in the last 14 days (busiest first, with how many shops there are in all) and the default currency (GBP). Use it to help a shopper narrow a vague request. It returns no prices, the category names are labels for the shopper, not filter values, and a shop on the list is not a promise that WEM holds a given product there: compare_offers says which shops WEM has for one product.",
+      "method": "MCP",
+      "path": "/get_categories",
+      "operationId": "get_categories",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.wem_price_compare_find_lowest_price.search",
+      "name": "Find the lowest listed price",
+      "description": "Picks one listing for a kind of product within the shopper's constraints, from WEM's catalogue and a live retailer search (a current catalogue match answers without the live search). Candidates are first filtered to plausible matches, so an accessory, another size, an out-of-stock listing or one priced far below the product's other offers is not picked. With no `priorities`, or with `cheapest` first, the lowest price wins; `best_rated`, `free_shipping` and `fastest` (has a delivery estimate) are weighed in the order given, where listings carry ratings or delivery details, and can outrank a low",
+      "method": "MCP",
+      "path": "/find_lowest_price",
+      "operationId": "find_lowest_price",
+      "inputs": [
+        "query",
+        "max_price",
+        "priorities",
+        "currency",
+        "include_used",
+        "condition"
+      ],
+      "testedWith": {
+        "query": "coffee"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.wem_price_compare_search_promotions.search",
+      "name": "Find current retailer promotions",
+      "description": "Lists current promotions (sales and offers) that retailers in WEM's Awin affiliate programmes have published, for the shopper's market. Filter by merchant or by words in the offer. Each row gives the offer, its dates and a tracked link. A promotion is not a price, and it is not a discount on a product unless its terms say it covers that product. Checkout codes are shown only where the retailer's programme lets WEM publish them; other matching promotions are counted by reason in `withheld`, and a withheld code may still exist. An empty result covers only these programmes, not every offer a reta",
+      "method": "MCP",
+      "path": "/search_promotions",
+      "operationId": "search_promotions",
+      "inputs": [
+        "merchant",
+        "query",
+        "currency",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "semantic_search",
+      "path": "/semantic_search",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_product",
+      "path": "/get_product",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_products",
+      "path": "/compare_products",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_offers",
+      "path": "/compare_offers",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lookup_products",
+      "path": "/lookup_products",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_evidence_receipt",
+      "path": "/get_evidence_receipt",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "feb756b78071a04ef7d8f439a633ccc9",
+    "screenedAt": "2026-12-15T07:28:54.033Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-15T07:28:54.033Z",
+  "agentVersion": "0.1.0"
+}
