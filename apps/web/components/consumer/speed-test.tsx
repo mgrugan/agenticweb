@@ -73,7 +73,7 @@ function MeasuredChart({ t, c }: { t: Measured; c: Measured }) {
   const ratio = a === b ? null : a < b ? `${times(b / Math.max(a, 1e-9))}× ${m.less}` : `${times(a / Math.max(b, 1e-9))}× ${m.more}`;
   const rows = [
     { kind: "engine", name: "Tesseract", small: `${modelName(t.model)} + tested actions`, v: a, color: "#ffffff" },
-    { kind: "frontier", name: modelName(c.model), small: "Anthropic · on its own, web search", v: b, color: BRAND.Anthropic ?? "#fd6e6e" },
+    { kind: "frontier", name: modelName(c.model), small: "Anthropic · on its own, web search", v: b, color: BRAND.Anthropic ?? "#fb3640" },
   ] as const;
   return (
     <figure className={`cc st-cc ${seen ? "seen" : ""}`}>

@@ -7,7 +7,7 @@ import { LiquidGlass } from "@/components/ui/liquid-glass";
  * in Chromium and falls back to frosted glass elsewhere. The parent must be `position: relative`;
  * content sits above it in `.lg-content`.
  */
-export function GlassLayer({ radius = 999, tint = 0.05, scale = 80, aberration = 12, bevelDepth = 26, frost = 0.3, body = "rgb(0 41 65 / 0.28)" }: { radius?: number; tint?: number; scale?: number; aberration?: number; bevelDepth?: number; frost?: number; body?: string }) {
+export function GlassLayer({ radius = 999, tint = 0.05, scale = 80, aberration = 12, bevelDepth = 26, frost = 0.3, body = "rgb(0 15 8 / 0.28)" }: { radius?: number; tint?: number; scale?: number; aberration?: number; bevelDepth?: number; frost?: number; body?: string }) {
   return (
     <LiquidGlass
       aria-hidden
