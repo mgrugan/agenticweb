@@ -80,12 +80,12 @@ export function LiveTally({ stats }: { stats: PublicStats | null }) {
 
 /** Each provider's own brand colour; Tesseract keeps the site's blue → violet. */
 export const BRAND: Record<string, string> = {
-  OpenAI: "#10a37f",
-  Anthropic: "#d97757",
-  Google: "#4285f4",
-  xAI: "#d4d4d8",
-  Mistral: "#fa520f",
-  DeepSeek: "#4d6bfe",
+  OpenAI: "#b6dfed",
+  Anthropic: "#fd6e6e",
+  Google: "#7fc4dc",
+  xAI: "#e6f3f8",
+  Mistral: "#fec5c5",
+  DeepSeek: "#4f9fbf",
 };
 /** Provider logos (public/brand/models), shown inside the round badge on each bar. */
 export const LOGO: Record<string, string> = {
