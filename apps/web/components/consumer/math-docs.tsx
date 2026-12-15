@@ -15,7 +15,7 @@ export function MathDocs() {
       </p>
 
       <h3 className="c-h3">Summary: cost per request</h3>
-      <div className="c-table-wrap">
+      <div className="c-table-wrap" tabIndex={0}>
         <table className="c-table">
           <thead>
             <tr>

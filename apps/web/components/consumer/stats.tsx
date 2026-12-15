@@ -353,7 +353,7 @@ export function Methodology({ stats }: { stats: PublicStats }) {
         <b>Averages.</b> &ldquo;Average model on its own&rdquo; is the mean cost of the {rows.length - 1} models below: {fmtUsd(s.avgFrontierCostUsd)} per
         question. At that rate, every 1,000 questions answered with Tesseract save about {fmtUsd(s.savedPer1000TasksUsd)}.
       </p>
-      <div className="c-table-wrap">
+      <div className="c-table-wrap" tabIndex={0}>
         <table className="c-table">
           <thead>
             <tr>
