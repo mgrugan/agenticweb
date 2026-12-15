@@ -238,7 +238,7 @@ const material = () =>
   new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     uniforms: { uTime: { value: 0 }, uPx: { value: 1 }, uSize: { value: 2.4 }, uFade: { value: 1 } },
     vertexShader: /* glsl */ `
       attribute float aSeed;
@@ -253,7 +253,7 @@ const material = () =>
         gl_PointSize = uSize * s * uPx * (9.0 / -mv.z);
         // Brand gradient across the shape: soft blue across most of it, coral on the right.
         float h = clamp(position.x / 5.0 + position.y / 10.0 + 0.5 + (fract(aSeed * 5.31) - 0.5) * 0.4, 0.0, 1.0);
-        vec3 blue = vec3(0.298, 0.788, 0.941), vio = vec3(0.298, 0.788, 0.941), warm = vec3(0.714, 1.0, 0.231);
+        vec3 blue = vec3(0.047, 0.102, 0.169), vio = vec3(0.03, 0.45, 0.62), warm = vec3(0.36, 0.62, 0.0);
         vCol = h < 0.3 ? blue : mix(vio, warm, clamp((h - 0.3) * 2.2, 0.0, 1.0));
         vCol = mix(vCol, vec3(1.0), step(0.93, fract(aSeed * 13.7)) * 0.65);
         vA = 0.7 + 0.6 * fract(aSeed * 3.7);
@@ -264,7 +264,7 @@ const material = () =>
       void main() {
         float d = length(gl_PointCoord - 0.5);
         float a = smoothstep(0.5, 0.05, d) * vA * uFade;
-        gl_FragColor = vec4(vCol * a * 1.35, a);
+        gl_FragColor = vec4(vCol, a);
       }`,
   });
 

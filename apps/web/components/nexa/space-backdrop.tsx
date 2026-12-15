@@ -37,7 +37,7 @@ export function SpaceBackdrop({ variant = "main" }: { variant?: "main" | "chat" 
         vy: -(0.04 + Math.random() * 0.22),
         a: 0.35 + Math.random() * 0.65,
         tw: Math.random() * Math.PI * 2,
-        hue: 190 + Math.random() * 12,
+        hue: 205 + Math.random() * 12,
       }));
     };
 
@@ -55,14 +55,14 @@ export function SpaceBackdrop({ variant = "main" }: { variant?: "main" | "chat" 
         const alpha = p.a * twinkle;
         if (p.r > 1.5) {
           const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-          g.addColorStop(0, `hsla(${p.hue}, 100%, 75%, ${alpha})`);
-          g.addColorStop(1, `hsla(${p.hue}, 100%, 60%, 0)`);
+          g.addColorStop(0, `hsla(${p.hue}, 70%, 30%, ${alpha})`);
+          g.addColorStop(1, `hsla(${p.hue}, 70%, 30%, 0)`);
           ctx.fillStyle = g;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.fillStyle = `hsla(${p.hue}, 100%, ${p.r > 1.5 ? 88 : 76}%, ${alpha})`;
+        ctx.fillStyle = `hsla(${p.hue}, 100%, ${p.r > 1.5 ? 25 : 35}%, ${alpha})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();

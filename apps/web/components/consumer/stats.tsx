@@ -83,7 +83,7 @@ export const BRAND: Record<string, string> = {
   OpenAI: "#4cc9f0",
   Anthropic: "#b6ff3b",
   Google: "#9adff5",
-  xAI: "#ffffff",
+  xAI: "#0c1a2b",
   Mistral: "#dcff9e",
   DeepSeek: "#2f8fb3",
 };
@@ -221,7 +221,7 @@ function CompareChart({ stats }: { stats: PublicStats }) {
             const base = Math.min(pct, avgPct);
             const over = Math.max(0, pct - avgPct);
             const active = hover === r.id;
-            const color = r.kind === "engine" ? "#ffffff" : BRAND[r.provider] ?? "#ffffff";
+            const color = r.kind === "engine" ? "#0c1a2b" : BRAND[r.provider] ?? "#0c1a2b";
             const ratio = avg > 0 ? Math.round((v / avg) * 100) : 0;
             return (
               <div
