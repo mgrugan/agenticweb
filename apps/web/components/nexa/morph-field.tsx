@@ -251,9 +251,9 @@ const material = () =>
         gl_Position = projectionMatrix * mv;
         float s = mix(0.55, 1.45, fract(aSeed * 7.13));
         gl_PointSize = uSize * s * uPx * (9.0 / -mv.z);
-        // Brand gradient across the shape: blue on the left, violet, warm amber on the right.
+        // Brand gradient across the shape: light violet on the left, the main violet, the green accent on the right.
         float h = clamp(position.x / 5.0 + position.y / 10.0 + 0.5 + (fract(aSeed * 5.31) - 0.5) * 0.4, 0.0, 1.0);
-        vec3 blue = vec3(0.2, 0.45, 1.0), vio = vec3(0.68, 0.38, 1.0), warm = vec3(1.0, 0.52, 0.28);
+        vec3 blue = vec3(0.698, 0.6, 0.812), vio = vec3(0.624, 0.322, 0.969), warm = vec3(0.314, 0.949, 0.424);
         vCol = h < 0.5 ? mix(blue, vio, h * 2.0) : mix(vio, warm, (h - 0.5) * 2.0);
         vCol = mix(vCol, vec3(1.0), step(0.93, fract(aSeed * 13.7)) * 0.65);
         vA = 0.7 + 0.6 * fract(aSeed * 3.7);
