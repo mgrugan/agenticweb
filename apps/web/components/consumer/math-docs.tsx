@@ -4,7 +4,7 @@
  * Example numbers are labelled as examples.
  */
 
-const F = ({ children }: { children: React.ReactNode }) => <pre className="c-code c-formula">{children}</pre>;
+const F = ({ children }: { children: React.ReactNode }) => <pre className="c-code c-formula" tabIndex={0}>{children}</pre>;
 
 export function MathDocs() {
   return (
