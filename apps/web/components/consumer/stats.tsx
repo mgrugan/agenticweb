@@ -279,7 +279,7 @@ function CompareChart({ stats }: { stats: PublicStats }) {
           <span aria-hidden>✦</span> With Tesseract a question is <b>{fmtX(times)}× {measure === "cost" ? "cheaper" : "faster"}</b> than the average model on its own
           {priciest && measure === "cost" ? (
             <>
-              . <b style={{ color: BRAND[priciest.provider] }}>{priciest.label}</b> {measure === "cost" ? "costs" : "takes"} the most at {format(value(priciest))}.
+              . <b>{priciest.label}</b> {measure === "cost" ? "costs" : "takes"} the most at {format(value(priciest))}.
             </>
           ) : (
             "."
