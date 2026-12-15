@@ -37,7 +37,7 @@ export function SpaceBackdrop({ variant = "main" }: { variant?: "main" | "chat" 
         vy: -(0.04 + Math.random() * 0.22),
         a: 0.35 + Math.random() * 0.65,
         tw: Math.random() * Math.PI * 2,
-        hue: 210 + Math.random() * 25,
+        hue: 262 + Math.random() * 12,
       }));
     };
 
