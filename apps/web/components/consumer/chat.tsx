@@ -226,8 +226,7 @@ export function ChatApp() {
               <span className="chat-demo-tag">Demo</span>
               <h1>What do you want to get done?</h1>
               <p>
-                This shows what an AI agent connected to Tesseract gets. Give it a goal: it runs tested actions on real websites and you see the
-                exact information the agent receives back.
+                Give it a goal. It runs tested actions on real websites and shows what the agent gets back.
               </p>
             </div>
           ) : (

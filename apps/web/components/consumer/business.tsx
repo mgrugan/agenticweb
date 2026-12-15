@@ -41,7 +41,7 @@ export function BusinessView({ apiUrl }: { apiUrl: string }) {
     <>
       <h2 className="c-title">Use it in your product</h2>
       <p className="c-muted">
-        Give your AI agent or app access to every tested action on this site. Connect over MCP for AI assistants, or call the REST API directly.
+        Connect over MCP, or call the REST API.
       </p>
 
       <section className="c-step">

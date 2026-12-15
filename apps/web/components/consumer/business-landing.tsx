@@ -13,9 +13,7 @@ export function BusinessLanding() {
       <section className="c-hero">
         <BlurText as="h1" text="Give your agents the web," gradient="already tested." />
         <p className="c-muted">
-          Businesses are becoming discoverable capabilities that AI agents can work with. Our agent maps websites and learns the actions allowed on them. Every
-          action is tested live before it&rsquo;s listed. Your product or agent calls them over MCP or a REST API in milliseconds, without paying an AI model to
-          click through pages.
+          We map websites and test every action live. Your product or agent calls them over MCP or REST, with no AI model clicking through pages.
         </p>
         <LiveTally stats={stats} />
         {error && !stats ? <p className="c-note bad">The numbers are unavailable right now.</p> : null}
@@ -70,9 +68,7 @@ export function BusinessLanding() {
 
       <h2 className="c-h2">Where this is going</h2>
       <p className="c-muted">
-        Next, we want to work with businesses to publish agent-accessible capabilities directly, and over time to support agents that collaborate and complete
-        transactions with permission, spending limits and receipts. This is our roadmap and is not available yet. Today, actions are mostly read-only on public
-        sites, and anything that changes something asks for confirmation.
+        Next: publishing capabilities with businesses directly, and agents that transact with permission and limits. This is roadmap, not available yet.
       </p>
     </>
   );

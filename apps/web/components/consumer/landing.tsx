@@ -16,28 +16,28 @@ const MorphField = dynamic(() => import("@/components/nexa/morph-field").then((m
 const fmtX = (v: number) => (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(1));
 
 const STEPS = [
-  { title: "Find", text: "A daily crawl finds websites that allow automated agents." },
-  { title: "Map", text: "It reads robots.txt, pages, search and API descriptions to see what is allowed." },
-  { title: "Test", text: "Every action runs live, repeatedly. Only the reliable ones are listed." },
-  { title: "Serve", text: "Run tested actions over MCP and REST. Mostly read-only; changes ask first." },
+  { title: "Find", text: "Sites that allow agents." },
+  { title: "Map", text: "What each site allows." },
+  { title: "Test", text: "Every action, live." },
+  { title: "Serve", text: "Over MCP and REST." },
 ];
 
 const ROADMAP = [
-  { title: "Agent–agent", text: "Agents find each other, hand off tasks and show evidence, without sharing credentials or private history." },
-  { title: "Agent–transaction", text: "Approved plans become actions like bookings and orders, within spending limits. Payments use existing providers." },
-  { title: "Agent–human", text: "People see the plan, approve what matters, and can pause or revoke authority at any time." },
+  { title: "Agent–agent", text: "Agents hand off tasks and show evidence." },
+  { title: "Agent–transaction", text: "Approved plans become bookings and orders, within limits." },
+  { title: "Agent–human", text: "People approve, pause or revoke at any time." },
 ];
 
 const WHY_NOW = [
-  { title: "A2A protocol", href: "https://a2a-protocol.org/v0.3.0/specification/", text: "Agents discover each other's capabilities, delegate tasks and exchange results." },
-  { title: "Agent Skills", href: "https://agentskills.io/home", text: "Instructions, scripts and resources bundle into procedures that can be reused." },
-  { title: "Playwright MCP", href: "https://github.com/microsoft/playwright-mcp", text: "Browser tools let agents operate sites that have no agent interface yet." },
+  { title: "A2A protocol", href: "https://a2a-protocol.org/v0.3.0/specification/", text: "Agents discover and delegate to each other." },
+  { title: "Agent Skills", href: "https://agentskills.io/home", text: "Reusable procedures for agents." },
+  { title: "Playwright MCP", href: "https://github.com/microsoft/playwright-mcp", text: "Agents operate sites with no agent interface." },
 ];
 
 const BUSINESS = [
-  { title: "Plug into any agent", text: "Connect Claude and other assistants over MCP, or call the REST API." },
-  { title: "Verified, not guessed", text: "Actions are listed only after passing live tests, and results are checked." },
-  { title: "Predictable cost", text: "Running a tested action spends no model tokens, so cost stays low on any site." },
+  { title: "Plug into any agent", text: "MCP or REST." },
+  { title: "Verified, not guessed", text: "Listed only after live tests." },
+  { title: "Predictable cost", text: "Tested actions spend no model tokens." },
 ];
 
 export function Landing() {
@@ -57,7 +57,7 @@ export function Landing() {
       <section className="m-sec m-hero" data-morph="tesseract" data-place="center" data-y="-0.16" data-scale="0.95">
         <BlurText as="h1" className="n-display" text="A web that" gradient="can act." delay={0.1} />
         <BlurIn as="p" className="n-lede" delay={0.55}>
-          Web4 is a web where AI agents act on your behalf. Tesseract is building its foundation: it maps websites, tests every action live and serves them to agents. That part works today.
+          Tesseract maps websites, tests every action live and serves them to AI agents.
         </BlurIn>
         <BlurIn className="n-cta" delay={0.75}>
           <LiquidMetal href="/app" size="lg">
@@ -73,11 +73,7 @@ export function Landing() {
       <section className="m-sec m-left" data-morph="scatter" data-place="right" data-scale="0.85">
         <div className="m-copy">
           <Head kicker="The problem" h2="Isolated services. People in the middle." />
-          <p className="n-sub">
-            Finishing one goal means several apps, accounts and approvals. AI understands the request, but it still can&rsquo;t reliably find, use and check
-            unfamiliar services.
-          </p>
-          <p className="m-bridge">So we started with the web itself.</p>
+          <p className="n-sub">AI understands the request, but can&rsquo;t reliably use unfamiliar services.</p>
         </div>
       </section>
 
@@ -85,24 +81,24 @@ export function Landing() {
       <section className="m-sec m-center m-tall" data-morph="helix" data-place="center">
         <div className="m-copy m-copy-center">
           <Head kicker="Working today" h2="Map and test the web once." />
-          <p className="n-sub">Tesseract does the slow work in advance, so agents don&rsquo;t have to read and guess page by page.</p>
+          <p className="n-sub">The slow work is done in advance.</p>
         </div>
         <div className="m-helix" aria-live="polite">
           <div className="m-helix-side">
             <Float side={-1} depth={0.8}>
-              <Metric value={stats ? stats.siteCount.toLocaleString() : "–"} label="websites usable · updated daily" />
+              <Metric value={stats ? stats.siteCount.toLocaleString() : "–"} label="websites" />
             </Float>
             <Float side={-1} depth={0.8}>
-              <Metric value={stats ? stats.actionCount.toLocaleString() : "–"} label="tested actions on them" />
+              <Metric value={stats ? stats.actionCount.toLocaleString() : "–"} label="tested actions" />
             </Float>
           </div>
           <div className="m-helix-gap" aria-hidden />
           <div className="m-helix-side">
             <Float side={1} depth={0.8}>
-              <Metric value={stats ? `${fmtX(stats.savings.timesCheaper)}×` : "–"} label="cheaper per question than the average AI model on its own" accent />
+              <Metric value={stats ? `${fmtX(stats.savings.timesCheaper)}×` : "–"} label="cheaper per question" accent />
             </Float>
             <Float side={1} depth={0.8}>
-              <Metric value={stats ? `${fmtX(stats.savings.timesFaster)}×` : "–"} label="faster in our live test" />
+              <Metric value={stats ? `${fmtX(stats.savings.timesFaster)}×` : "–"} label="faster" />
             </Float>
           </div>
         </div>
@@ -116,27 +112,22 @@ export function Landing() {
             </li>
           ))}
         </ol>
-        <p className="m-bridge m-bridge-center">Tested once, run cheaply.</p>
       </section>
 
       {/* COMPUTE · funnel */}
       <section id="savings" className="m-sec m-left" data-morph="funnel" data-place="right" data-scale="0.9">
         <div className="m-copy m-copy-wide">
           <Head kicker="Compute saved" h2="The same task, a fraction of the compute." />
-          <p className="n-sub">
-            From the live test on this site: the same question answered by a model on its own with web search, and with Tesseract. One model is measured; the others are estimated from that run.
-          </p>
+          <p className="n-sub">Same question, with and without Tesseract. One model measured, the rest estimated.</p>
           <div className="m-panel">{stats ? <SavingsCharts stats={stats} /> : !error ? <p className="c-muted">Loading…</p> : null}</div>
           {stats ? (
             <p className="n-footnote">
-              Average model on its own: {fmtUsd(stats.savings.avgFrontierCostUsd)} per question. With Tesseract:{" "}
-              {fmtUsd(stats.comparison.find((c) => c.kind === "engine")?.costUsd ?? 0)}. That&rsquo;s {fmtUsd(stats.savings.savedPer1000TasksUsd)} saved per 1,000 questions.{" "}
+              {fmtUsd(stats.savings.savedPer1000TasksUsd)} saved per 1,000 questions.{" "}
               <Link href="/app/docs#compute" className="c-link">
                 <BookOpen size={15} /> How we measured this
               </Link>
             </p>
           ) : null}
-          <p className="m-bridge">Next: what this makes possible.</p>
         </div>
       </section>
 
@@ -144,14 +135,10 @@ export function Landing() {
       <section id="roadmap" className="m-sec m-center m-tall" data-morph="galaxy" data-place="center">
         <div className="m-copy m-copy-center">
           <Head kicker="Roadmap, not live" h2="From tested actions to delegated outcomes." />
-          <p className="n-sub">
-            People set a goal and limits. Agents coordinate across services and return results people can verify. These three parts are our roadmap, not
-            products available today.
-          </p>
+          <p className="n-sub">People set a goal and limits; agents do the rest. Roadmap, not available today.</p>
         </div>
         <div className="m-spacer" aria-hidden />
         <Items items={ROADMAP} />
-        <p className="m-bridge m-bridge-center">The pieces to build it already exist.</p>
       </section>
 
       {/* WHY NOW · horizon */}
@@ -160,16 +147,13 @@ export function Landing() {
           <Head kicker="Why now" h2="The pieces exist. Few connect them." />
         </div>
         <Items items={WHY_NOW} />
-        <p className="m-bridge">That makes capabilities worth offering.</p>
       </section>
 
       {/* FOR BUSINESSES · black hole */}
       <section className="m-sec m-center m-tall" data-morph="blackhole" data-place="center" data-scale="1.1">
         <div className="m-copy m-copy-center">
           <Head kicker="For businesses" h2="Become a capability agents can use." />
-          <p className="n-sub">
-            Today your actions are mapped, tested and open to any agent. Next, we want to publish agent-ready capabilities with businesses directly.
-          </p>
+          <p className="n-sub">Your actions, mapped, tested and open to any agent.</p>
         </div>
         <div className="m-spacer" aria-hidden />
         <Items items={BUSINESS} />
@@ -187,14 +171,13 @@ export function Landing() {
             </Link>
           </div>
         ) : null}
-        <p className="m-bridge m-bridge-center">Back to where it started.</p>
       </section>
 
       {/* CLOSING · back to the tesseract */}
       <section className="m-sec m-center m-closing" data-morph="tesseract" data-place="center">
         <div className="m-copy m-copy-center">
           <Head kicker="Start now" h2="Build an internet that can act." />
-          <p className="n-sub">Start with the tested web today. Get a key and run your first action.</p>
+          <p className="n-sub">Get a key and run your first action.</p>
           <div className="n-cta center">
             <LiquidMetal href="/app/business#connect" size="lg">
               Get an API key <ArrowRight size={18} />
