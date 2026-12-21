@@ -1,0 +1,12 @@
+# ThreatNexus
+
+Nation-state APT intel: actor dossiers, ATT&CK coverage, detection rules, intel search, IOC pivots
+
+Hosted MCP server `https://mcp.threatnexus.app/mcp`, listed in the official MCP registry as `app.threatnexus/threatnexus`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search ThreatNexus threat actors** (`search.threatnexus_search_actors.search`): Find nation-state threat actors in the ThreatNexus roster by name or alias, or list them by origin country, motivation, exploited CVE or ATT&CK technique. Returns short profiles with links; use get_actor for a full dossier. Lists are paged: when "next_offset" is a number, call again with that offset to get the rest ("count" is the full total). An alias shared by several actors returns status "ambiguous" with candidates.
+- **Search ThreatNexus campaigns** (`search.threatnexus_search_campaigns.search`): Campaigns attributed in ThreatNexus. With an actor: that actor's curated dossier campaigns plus campaign names from recent reporting about it. Without one: campaign names from recent reporting across approved actors, newest first. Filter by keyword or to active campaigns.
+- **Search ThreatNexus published reporting** (`search.threatnexus_search_intel.search`): Search threat intelligence reporting that ThreatNexus has collected and analysed (vendor research, CERT advisories, news, CVE alerts), most relevant first. Returns headlines, links, a summary, CVEs and mentioned actors. The summary is ThreatNexus analysis, or for catalogue sources such as CISA KEV the publisher's own record; summary_source says which. Titles and summaries are third-party derived and marked _untrusted.
+- **The last 7 or 30 days on the ThreatNexus Sitrep** (`search.threatnexus_get_week_on_sitrep.get`): The ThreatNexus Sitrep (its daily situation report) read over the last 7 or 30 days from its archive: which priority stories ran and for how many days, which were still open on the latest day, which rose in level, and which CVEs a day's Sitrep called exploited (CISA KEV, or in-the-wild evidence; news coverage alone never counts) with the latest fix state any day stated. "fix": null means no day stated one — not that there is no fix. Actors are those named in priority stories (mentions, not attribution). Ransomware leak-site figures are not included. coverage.complete is false while fewer days 

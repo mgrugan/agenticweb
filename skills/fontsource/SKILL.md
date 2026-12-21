@@ -6,13 +6,13 @@ Browse more than 1,500 free open-source fonts (including all Google Fonts): find
 - **Website:** https://fontsource.org/docs/api/introduction
 - **API:** https://api.fontsource.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find a font by its family name
 
-`media.fontsource_fonts.list` · `GET /v1/fonts` · passed 3/3 live tests, ~94 ms
+`media.fontsource_fonts.list` · `GET /v1/fonts` · passed 3/3 live tests, ~91 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Weights, styles, licence and file links for a font
 
-`media.fontsource_fonts.get` · `GET /v1/fonts/{id}` · passed 3/3 live tests, ~19 ms
+`media.fontsource_fonts.get` · `GET /v1/fonts/{id}` · passed 3/3 live tests, ~66 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

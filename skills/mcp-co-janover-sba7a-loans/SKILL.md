@@ -2,7 +2,7 @@
 
 Live WSJ Prime SBA 7(a) rate caps, FY2027 guaranty fees, loan sizing & SBA partner matching.
 
-Hosted MCP server `https://www.sba7a.loans/mcp`, listed in the official MCP registry as `co.janover/sba7a-loans`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.sba7a.loans/mcp`, listed in the official MCP registry as `co.janover/sba7a-loans`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

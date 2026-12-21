@@ -6,13 +6,13 @@ Look up scholarly articles and books by title or author and get their DOI and pu
 - **Website:** https://www.crossref.org/documentation/retrieve-metadata/rest-api/
 - **API:** https://api.crossref.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find an article or book by its citation
 
-`books.crossref_works_works.search` · `GET /works` · passed 3/3 live tests, ~2220 ms
+`books.crossref_works_works.search` · `GET /works` · passed 3/3 live tests, ~315 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

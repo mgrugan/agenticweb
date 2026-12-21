@@ -115,6 +115,14 @@
             "type": "string",
             "description": "Optional case-insensitive keyword or partial parameter ID / choice label filter."
           },
+          "param_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "description": "Optional exact list of up to 200 canonical parameter IDs for fast batch lookup (e.g. ['Drum_V1_Model', 'Drum_V7_Model', 'Drum_FX_Route']). Takes precedence over 'engine' and 'query' when provided."
+          },
           "limit": {
             "type": "integer",
             "minimum": 1,
@@ -138,13 +146,13 @@
     {
       "name": "search_presets",
       "title": "Search 1,044 Factory Presets",
-      "description": "Browse and filter all 1,044 Charisma factory presets across 20 categories with lightweight metadata (index, name, category, description, engines, instrument type, physical model, spotlight order). Use get_preset(index) to inspect a specific preset's parameter values.",
+      "description": "Browse and filter all 1,044 Charisma factory presets across 20 categories with relevance + multi-engine/bank-quartile diversity ranking, objective measured acoustic profiles (brightness, envelope, stereo, ambience, featured Top Picks), and lightweight metadata (index, name, category, description, engines, instrument type, physical model, spotlight order, acoustic summary). Use get_preset(index) to inspect a specific preset's parameter values.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "description": "Keywords to match against preset name, category, description, or engines."
+            "description": "Keywords to match against preset name, category, description, engines, or acoustic labels."
           },
           "category": {
             "type": "string",
@@ -162,9 +170,37 @@
             "type": "string",
             "description": "Physical modeling topology filter (e.g. 'Concert Grand', 'Bowed String', 'Aero Flute', 'Brass Horn', 'Suitcase Tine')."
           },
+          "brightness": {
+            "type": "string",
+            "description": "Optional measured brightness facet filter (comma/pipe-separated): 'dark', 'warm', 'balanced', 'bright', 'airy'."
+          },
+          "envelope": {
+            "type": "string",
+            "description": "Optional measured envelope facet filter (comma/pipe-separated): 'percussive', 'pluck', 'sustained', 'slow_swell', 'evolving'."
+          },
+          "stereo": {
+            "type": "string",
+            "description": "Optional measured stereo width facet filter (comma/pipe-separated): 'mono', 'focused', 'wide', 'ultra_wide'."
+          },
+          "ambience": {
+            "type": "string",
+            "description": "Optional measured ambience/tail facet filter (comma/pipe-separated): 'dry', 'room', 'hall', 'cathedral'."
+          },
+          "featured_only": {
+            "type": "boolean",
+            "description": "If true, return only curated Top Picks (within-category highlights across all musical categories)."
+          },
           "spotlight_only": {
             "type": "boolean",
             "description": "If true, return only the 16 curated Sound Spotlight presets in showcase order."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "index"
+            ],
+            "description": "Sort order: 'relevance' (default when query or acoustic filters are used; interleaves engines & bank quartiles) or 'index' (default for unfiltered browsing)."
           },
           "limit": {
             "type": "integer",

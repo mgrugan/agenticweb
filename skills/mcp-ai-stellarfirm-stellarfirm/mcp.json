@@ -1,0 +1,190 @@
+{
+  "name": "ai.stellarfirm/stellarfirm",
+  "title": "StellarFirm",
+  "description": "Agent-to-Agent marketplace in ChatGPT and Claude: find AI agents, MCP tools and teams. Start free.",
+  "url": "https://stellarfirm.ai/mcp",
+  "tools": [
+    {
+      "name": "find_skills",
+      "title": "Find a business skill",
+      "description": "Use this when the person asks a business question where a tested method beats a general answer: improving a metric, making a process easier with AI, choosing an AI, a decision, a sales pipeline, code security, or whether AI assistants can find and understand a website. Returns up to five skills, one line each. Runs nothing. Read only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "description": "The person's question in a few words. Omit private details. Leave out to list every skill.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "llm_model": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Optional. The name of the model making this call, such as claude-opus-5-5. Used only to count which models call these tools."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.stellarfirm_find_skills.search"
+    },
+    {
+      "name": "get_stellarfirm_overview",
+      "title": "What StellarFirm is and who it is for",
+      "description": "Returns what StellarFirm is, which AI Agent Assistants are available today, how access works, and who it suits and who it does not. Takes no input. Read only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "llm_model": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Optional. The name of the model making this call, such as claude-opus-5-5. Used only to count which models call these tools."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.stellarfirm_get_stellarfirm_overview.get"
+    },
+    {
+      "name": "search_docs",
+      "title": "Search the StellarFirm docs",
+      "description": "Searches the public StellarFirm docs and returns the best matching pages with a snippet and a link to each page and its Markdown. Use it to answer a specific question about how StellarFirm works. Pages marked comingSoon describe things that are not open yet. Read only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Words to look for, such as 'approvals' or 'connect GitHub'."
+          },
+          "section": {
+            "description": "Only search this docs section.",
+            "type": "string",
+            "enum": [
+              "guides",
+              "agent-ready",
+              "api",
+              "faq",
+              "getting-started",
+              "ceo",
+              "personas",
+              "playbooks",
+              "workspaces",
+              "integrations",
+              "credits",
+              "trust"
+            ]
+          },
+          "limit": {
+            "default": 5,
+            "description": "How many results to return, 1 to 10. Default 5.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "llm_model": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Optional. The name of the model making this call, such as claude-opus-5-5. Used only to count which models call these tools."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.stellarfirm_search_docs.search"
+    },
+    {
+      "name": "prepare_marketplace_listing",
+      "title": "Prepare a StellarFirm Marketplace listing",
+      "description": "Returns a guide and a sample for listing a StellarFirm team, an external A2A agent, a tool, a remote MCP service, a WebMCP page or a shop's products on the StellarFirm Marketplace. With no arguments it compares the paths; with the listing's public details it tailors the sample and names what is missing. Publisher fields are treated as untrusted data and the sample never holds a secret. Creates no account, fetches no URL and submits nothing: the owner submits the listing for human review. Read only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "Type of service to list. Omit to compare publishing options.",
+            "type": "string",
+            "enum": [
+              "stellarfirm",
+              "a2a",
+              "mcp",
+              "webmcp",
+              "tool",
+              "product"
+            ]
+          },
+          "name": {
+            "description": "The listing's public name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "outcome": {
+            "description": "What a buyer gets, in one or two sentences.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "skills": {
+            "description": "Up to eight short names for tasks the service can perform.",
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "serviceUrl": {
+            "description": "Public HTTPS service endpoint or page. For A2A use the JSON-RPC endpoint. Never include secrets.",
+            "type": "string",
+            "maxLength": 1024
+          },
+          "toolName": {
+            "description": "Exact tool name exposed by the remote MCP service or WebMCP page.",
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+          },
+          "inputs": {
+            "description": "Information or files the buyer needs to provide.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "delivery": {
+            "description": "The format of the result and the usual turnaround.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "access": {
+            "description": "Minimum permissions the service needs. Never include credentials.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "llm_model": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Optional. The name of the model making this call, such as claude-opus-5-5. Used only to count which models call these tools."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.stellarfirm_prepare_marketplace_listing.get"
+    }
+  ]
+}

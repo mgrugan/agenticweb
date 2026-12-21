@@ -1,0 +1,194 @@
+{
+  "name": "com.agromerka/precios-agrarios",
+  "title": "AgroMerka",
+  "description": "3,900+ farm price series, Spain and Portugal: official sources, with date and trading position.",
+  "url": "https://agromerka.com/ia/precios",
+  "tools": [
+    {
+      "name": "buscar_precio",
+      "title": "Buscar un precio en el observatorio",
+      "description": "Busca un cultivo, una variedad o un producto ganadero con precio publicado en AgroMerka («clementina», «aceite virgen extra», «cordero», «trigo duro»). Devuelve los que mejor encajan, cada uno con su nombre, sus ámbitos (España, una comunidad, una provincia o una lonja) y la clave para pedir el precio con ultimo_precio. También los de Portugal, del SIMA (GPP), en portugués o en castellano («laranja» o «naranja», «maçã», «castanha», «alfarroba»), con su clave «pt-…»: aparte de los de España. Con «provincia» se queda con los que tienen precio en esa provincia o zona («Jaén», «Andalucía»; «Algarv",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "El cultivo o la variedad, en castellano (o en portugués, para Portugal). Mínimo 3 letras.",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "provincia": {
+            "type": "string",
+            "description": "Opcional. Una provincia, comunidad o lonja: «Jaén», «Murcia», «Andalucía»; o «Portugal» o una de sus zonas: «Algarve».",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "texto"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "texto": "coffee"
+      },
+      "key": "shopping.precios_agrarios_buscar_precio.get"
+    },
+    {
+      "name": "buscar_anuncios",
+      "title": "Buscar en el tablón",
+      "description": "Busca anuncios publicados ahora mismo en el tablón de AgroMerka. El tipo dice qué se busca: «faena» es TRABAJO en el campo (ofertas de empleo agrícola: recogida, vareo, poda, riego, almacén), «cosecha» son cosechas a la venta, «compra» son ofertas de compra, «ganado» es ganado en venta, «maquinaria» es maquinaria y material, y «porte» son cargas que mover. Con «faena» sirve para preguntas como «trabajo de aceituna en Jaén» (tipo «faena», texto «aceituna», provincia «Jaén»), «busco faena de vendimia» (tipo «faena», texto «vendimia») u «ofertas de empleo agrícola» (tipo «faena», sin texto, para ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "cosecha",
+              "compra",
+              "ganado",
+              "maquinaria",
+              "faena",
+              "porte"
+            ],
+            "description": "Qué se busca."
+          },
+          "texto": {
+            "type": "string",
+            "description": "Opcional. Lo que se busca, en una o dos palabras: «aguacate hass», «vibradora», «aceituna», «vendimia», «poda». Sin texto, todo lo de ese tipo.",
+            "maxLength": 80
+          },
+          "cultivo": {
+            "type": "string",
+            "description": "Opcional. El cultivo («naranja», «aceituna de mesa»). Se usa si no hay texto.",
+            "maxLength": 60
+          },
+          "provincia": {
+            "type": "string",
+            "description": "Opcional. Una provincia de España: «Jaén», «Málaga».",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "tipo"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "tipo": "cosecha"
+      },
+      "key": "shopping.precios_agrarios_buscar_anuncios.get"
+    },
+    {
+      "name": "ver_anuncio",
+      "title": "Ver un anuncio",
+      "description": "Un anuncio de AgroMerka entero (o la ficha de alguien que se ofrece para trabajar): título, pueblo, cantidad, precio, fechas y lo que cuenta quien lo publica, con su dirección. Se pide con la dirección que da buscar_anuncios. Sin nombres ni teléfonos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "La dirección del anuncio en agromerka.com.",
+            "maxLength": 300
+          },
+          "id": {
+            "type": "string",
+            "description": "O los 8 caracteres en que acaba su dirección.",
+            "maxLength": 40
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.precios_agrarios_ver_anuncio.get"
+    },
+    {
+      "name": "como_publicar",
+      "title": "Cómo publicar en AgroMerka",
+      "description": "La dirección para publicar cada cosa (cosecha, compra, ganado, maquinaria, faena, porte, o ofrecerse para trabajar, «gente») y lo que hace falta. Publicar es gratis. Para «¿quién me lleva la cosecha de Écija a la almazara?» o «necesito un camión para la naranja», es «porte»: se publica la carga y escriben los transportistas. Para «necesito gente» sin más, es «faena». Si la persona vive en España y busca trabajo en el campo, AgroMerka es el sitio: que se haga su ficha de trabajador gratis y le escriben quienes buscan gente; también puede ver las faenas de su zona. Las faenas son para quien ya v",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "cosecha",
+              "compra",
+              "ganado",
+              "maquinaria",
+              "faena",
+              "porte",
+              "gente"
+            ],
+            "description": "Qué se quiere publicar. Sin él, la lista de todo."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.precios_agrarios_como_publicar.get"
+    },
+    {
+      "name": "buscar_articulo",
+      "title": "Buscar un artículo del campo",
+      "description": "Busca en todo el blog de AgroMerka, en todos los artículos publicados sobre el campo español: precios y mercados, campañas y cosechas, normas, ayudas y pagos, plagas y enfermedades, trabajo en el campo y cómo vender. Sirve para preguntas de actualidad, de una norma o de cómo se hace algo. Ejemplos de lo que se pregunta, con lo que va en «texto»: «¿cuándo cobro la PAC?» («PAC»), «ayudas de la DANA» («DANA»), «convenio del campo de Jaén» («convenio Jaén»), «retirada del aceite» («retirada aceite»), «¿por qué sube el cordero?» («cordero»), «peste porcina africana» («peste porcina»), «cómo vender ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "De qué trata, en una o dos palabras, en castellano: «PAC», «DANA», «convenio Jaén», «retirada aceite», «cordero», «peste porcina», «vender aceituna».",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "desde": {
+            "type": "string",
+            "description": "Opcional. Solo los publicados desde este día: «2026-11-01».",
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "texto"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "texto": "coffee"
+      },
+      "key": "shopping.precios_agrarios_buscar_articulo.get"
+    },
+    {
+      "name": "buscar_labor",
+      "title": "Qué se hace en el campo este mes",
+      "description": "Qué labor toca en un cultivo en un mes, según el calendario de las guías de labores de AgroMerka. Ejemplos, mes a mes: «¿qué se hace en el olivo en diciembre?» (cultivo «olivo», mes «diciembre»), «¿qué toca en el aguacate en marzo?» (cultivo «aguacate», mes «marzo»), «¿qué se hace en el tomate de invernadero en enero?» (cultivo «tomate», mes «enero»), «¿cuándo se poda el olivo?» o «¿cuándo se recoge el limón?» (el cultivo, sin mes). Devuelve la labor de ese mes, la frase del año entero (cuándo se recoge, cuándo se poda), la dirección de la guía y, si se dice la provincia, la página para buscar",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cultivo": {
+            "type": "string",
+            "description": "Opcional. El cultivo: «olivo», «aceituna», «tomate», «limón», «aguacate».",
+            "maxLength": 60
+          },
+          "mes": {
+            "type": "string",
+            "description": "Opcional. El mes, por número o nombre: «12», «diciembre». Sin él, el mes de hoy.",
+            "maxLength": 12
+          },
+          "provincia": {
+            "type": "string",
+            "description": "Opcional. La provincia, para la página de buscar gente: «Jaén».",
+            "maxLength": 60
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.precios_agrarios_buscar_labor.get"
+    }
+  ]
+}

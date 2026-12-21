@@ -2,7 +2,7 @@
 
 AI front-desk team for dental, vet, medical and pharmacy clinics: what it does, prices, PMS fit.
 
-Hosted MCP server `https://skrypthealth.ai/api/mcp`, listed in the official MCP registry as `ai.skrypthealth/connector`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://skrypthealth.ai/api/mcp`, listed in the official MCP registry as `ai.skrypthealth/connector`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

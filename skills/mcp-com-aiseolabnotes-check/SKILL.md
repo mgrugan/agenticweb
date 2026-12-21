@@ -2,7 +2,7 @@
 
 Check whether ChatGPT, Claude and Perplexity can read a web page, and look up our notes. No sign-in.
 
-Hosted MCP server `https://aiseolabnotes.com/mcp`, listed in the official MCP registry as `com.aiseolabnotes/check`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://aiseolabnotes.com/mcp`, listed in the official MCP registry as `com.aiseolabnotes/check`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

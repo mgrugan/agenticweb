@@ -6,13 +6,13 @@ Search research datasets, figures and papers shared on Figshare and read the ful
 - **Website:** https://docs.figshare.com/
 - **API:** https://api.figshare.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one public item with its files
 
-`science.figshare_catalogue.get` · `GET /v2/articles/{id}` · passed 3/3 live tests, ~159 ms
+`science.figshare_catalogue.get` · `GET /v2/articles/{id}` · passed 3/3 live tests, ~173 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Search public Figshare items
 
-`science.figshare_catalogue.list` · `GET /v2/articles` · passed 3/3 live tests, ~146 ms
+`science.figshare_catalogue.list` · `GET /v2/articles` · passed 3/3 live tests, ~145 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

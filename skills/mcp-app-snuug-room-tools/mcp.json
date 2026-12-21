@@ -7,10 +7,19 @@
     {
       "name": "rug_size",
       "title": "Rug size calculator",
-      "description": "Use when someone asks what size rug fits their living room or goes under or in front of their sofa. Returns the UK and US stock rug sizes that run past each end of the sofa and leave bare floor to the walls.",
+      "description": "Use when someone asks what size rug fits their living room or goes under or in front of their sofa, or what size rug goes under a UK bed (single to super king). Returns the UK and US stock rug sizes that run past each end of the sofa, or past the sides and foot of the bed, and leave bare floor to the walls; for a bed, also the runners to lay each side.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "place": {
+            "type": "string",
+            "description": "sofa (a living-room rug; the sofa inputs are used) or bed (a rug under a UK bed; the bed inputs are used).",
+            "default": "sofa",
+            "enum": [
+              "sofa",
+              "bed"
+            ]
+          },
           "sofa_width_cm": {
             "type": "number",
             "description": "The sofa’s width, arm to arm (cm).",
@@ -57,6 +66,39 @@
               "none",
               "two"
             ]
+          },
+          "bed_size": {
+            "type": "string",
+            "description": "With place bed: the UK mattress size, single (90 × 190), small_double (120 × 190), double (135 × 190), king (150 × 200) or super_king (180 × 200 cm).",
+            "default": "double",
+            "enum": [
+              "single",
+              "small_double",
+              "double",
+              "king",
+              "super_king"
+            ]
+          },
+          "bed_layout": {
+            "type": "string",
+            "description": "With place bed: two_thirds (one rug across the bed under its lower two thirds) or runners (one runner each side).",
+            "default": "two_thirds",
+            "enum": [
+              "two_thirds",
+              "runners"
+            ]
+          },
+          "bedroom_width_cm": {
+            "type": "number",
+            "description": "Optional, with place bed: the width of the wall the bed head stands against (cm).",
+            "minimum": 150,
+            "maximum": 1500
+          },
+          "bedroom_length_cm": {
+            "type": "number",
+            "description": "Optional, with place bed: the room’s length, out from the bed-head wall (cm).",
+            "minimum": 150,
+            "maximum": 1500
           }
         },
         "required": [],
@@ -75,10 +117,21 @@
         "properties": {
           "door_width_cm": {
             "type": "number",
-            "description": "The door’s clear width: the gap with the door open, frame to door edge (cm).",
-            "default": 74,
+            "description": "The door’s width: the clear gap as measured (with door_width_is clear), or the door’s own width (cm).",
+            "default": 71,
             "minimum": 40,
             "maximum": 300
+          },
+          "door_width_is": {
+            "type": "string",
+            "description": "clear (the measured gap, from the stop to the face of the open door), door_on, door_off (lifted off its hinges) or stops_off (door and stop beads off): with the last three a door maker’s figures turn the door’s own width into its clear opening.",
+            "default": "clear",
+            "enum": [
+              "clear",
+              "door_on",
+              "door_off",
+              "stops_off"
+            ]
           },
           "door_height_cm": {
             "type": "number",
@@ -191,6 +244,124 @@
       "verified": true,
       "testedWith": {},
       "key": "tools.room_tools_sofa_fit.get"
+    },
+    {
+      "name": "bed_size",
+      "title": "Bed size calculator",
+      "description": "Use when someone asks what size bed fits a bedroom, whether a double, king or super king fits a room of a given size (a 3 × 3 m or 10 × 10 ft room, a box room), or the smallest room for a UK bed. Tries each UK bed (single, small double, double, king, super king, on a frame) with its head on either wall and grades the space beside it and at its foot: ok at 76 cm or more, tight at 60–76 cm, else no. Two sleepers keep both sides open; one sleeper may push the bed against a wall. Also says what England’s space standard calls the room.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "room_length_cm": {
+            "type": "number",
+            "description": "The room’s length, wall to wall (cm).",
+            "default": 300,
+            "minimum": 150,
+            "maximum": 1500
+          },
+          "room_width_cm": {
+            "type": "number",
+            "description": "The room’s width, wall to wall (cm).",
+            "default": 300,
+            "minimum": 150,
+            "maximum": 1500
+          },
+          "sleepers": {
+            "type": "string",
+            "description": "one or two: who sleeps in the bed. With one, the bed may stand with one side against a wall; with two, both sides stay open (a single always sleeps one).",
+            "default": "two",
+            "enum": [
+              "one",
+              "two"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.room_tools_bed_size.get"
+    },
+    {
+      "name": "sofa_fabric",
+      "title": "Sofa fabric chooser",
+      "description": "Use when someone asks which sofa fabric or material to choose: for dogs, cats with claws, young children or strong sun, or how a material (bouclé, velvet, linen, leather, microfibre, performance fabric) holds up. Ranks 13 materials on wear (Which?’s owner survey), claws, pet hair, spills, sun and pilling, each score from a named source, lists the ones to think twice about, and says what Martindale rub count to ask for. It names materials, never brands or shops.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dogs": {
+            "type": "string",
+            "description": "yes if a dog uses the sofa.",
+            "default": "no",
+            "enum": [
+              "no",
+              "yes"
+            ]
+          },
+          "cats": {
+            "type": "string",
+            "description": "yes if a cat with claws uses the sofa.",
+            "default": "no",
+            "enum": [
+              "no",
+              "yes"
+            ]
+          },
+          "children": {
+            "type": "string",
+            "description": "yes if young children use the sofa.",
+            "default": "no",
+            "enum": [
+              "no",
+              "yes"
+            ]
+          },
+          "sun": {
+            "type": "string",
+            "description": "yes if strong sun falls on the sofa.",
+            "default": "no",
+            "enum": [
+              "no",
+              "yes"
+            ]
+          },
+          "feel": {
+            "type": "string",
+            "description": "The feel wanted: any, soft (velvet, wool, bouclé, microfibre), crisp (cotton, linen, flat weaves) or smooth (leather).",
+            "default": "any",
+            "enum": [
+              "any",
+              "soft",
+              "crisp",
+              "smooth"
+            ]
+          },
+          "care": {
+            "type": "string",
+            "description": "The cleaning wanted: any, wipe (wipe clean), covers (washable loose covers) or professional (happy to pay for cleaning).",
+            "default": "any",
+            "enum": [
+              "any",
+              "wipe",
+              "covers",
+              "professional"
+            ]
+          },
+          "picks": {
+            "type": "integer",
+            "description": "How many materials to recommend, 1 to 4.",
+            "default": 3,
+            "minimum": 1,
+            "maximum": 4
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.room_tools_sofa_fabric.get"
     },
     {
       "name": "tv_height_distance",
@@ -316,210 +487,6 @@
       "verified": true,
       "testedWith": {},
       "key": "tools.room_tools_picture_height.get"
-    },
-    {
-      "name": "room_size",
-      "title": "Room size calculator",
-      "description": "Use when someone asks for a room’s floor area, perimeter, volume or carpet and skirting amounts, or what a size such as 3 × 4 m or 12 × 12 ft means (a box room, a single or double bedroom). Handles L-shaped rooms and bay windows.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "shape": {
-            "type": "string",
-            "description": "rectangle, or l_shape (a second part on the right-hand wall, flush with the far corner).",
-            "default": "rectangle",
-            "enum": [
-              "rectangle",
-              "l_shape"
-            ]
-          },
-          "room_width_cm": {
-            "type": "number",
-            "description": "The room’s width (along the window wall) (cm).",
-            "default": 350,
-            "minimum": 30,
-            "maximum": 5000
-          },
-          "room_length_cm": {
-            "type": "number",
-            "description": "The room’s length (cm).",
-            "default": 400,
-            "minimum": 30,
-            "maximum": 5000
-          },
-          "part2_length_cm": {
-            "type": "number",
-            "description": "An L-shaped room’s second part: its length along the main room (cm).",
-            "default": 200,
-            "minimum": 0,
-            "maximum": 5000
-          },
-          "part2_depth_cm": {
-            "type": "number",
-            "description": "An L-shaped room’s second part: how far it sticks out (cm).",
-            "default": 150,
-            "minimum": 0,
-            "maximum": 5000
-          },
-          "bay": {
-            "type": "string",
-            "description": "A bay window in the front wall: none, square (sides at 90°) or angled (sides at 45°, the usual UK canted bay).",
-            "default": "none",
-            "enum": [
-              "none",
-              "square",
-              "angled"
-            ]
-          },
-          "bay_width_cm": {
-            "type": "number",
-            "description": "The bay’s width at the wall (cm).",
-            "default": 200,
-            "minimum": 0,
-            "maximum": 5000
-          },
-          "bay_depth_cm": {
-            "type": "number",
-            "description": "How far the bay sticks out (cm).",
-            "default": 60,
-            "minimum": 0,
-            "maximum": 500
-          },
-          "ceiling_height_cm": {
-            "type": "number",
-            "description": "The ceiling height, for the volume (cm).",
-            "default": 240,
-            "minimum": 150,
-            "maximum": 1000
-          },
-          "doors": {
-            "type": "integer",
-            "description": "Doorways, left out of the skirting.",
-            "default": 1,
-            "minimum": 0,
-            "maximum": 12
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "tools.room_tools_room_size.get"
-    },
-    {
-      "name": "home_size",
-      "title": "Home size calculator",
-      "description": "Use when someone asks how big a flat or house should be for a number of people or bedrooms, whether a home or bedroom is big enough, or what England’s nationally described space standard requires. England only; it is a planning standard for new homes.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "people": {
-            "type": "integer",
-            "description": "The people the home is for (one bed space each).",
-            "default": 4,
-            "minimum": 1,
-            "maximum": 12
-          },
-          "bedrooms": {
-            "type": "integer",
-            "description": "The number of bedrooms.",
-            "default": 3,
-            "minimum": 1,
-            "maximum": 6
-          },
-          "storeys": {
-            "type": "integer",
-            "description": "The floors the home has (1 for a flat).",
-            "default": 2,
-            "minimum": 1,
-            "maximum": 3
-          },
-          "home_area_m2": {
-            "type": "number",
-            "description": "Optional: the home’s gross internal floor area, to compare with the standard (m²).",
-            "minimum": 10,
-            "maximum": 2000
-          },
-          "bedroom_1_width_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 1's width, with its length. The bedrooms are ranked by floor area before the checks (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_1_length_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 1's length, with its width (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_2_width_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 2's width, with its length. The bedrooms are ranked by floor area before the checks (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_2_length_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 2's length, with its width (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_3_width_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 3's width, with its length. The bedrooms are ranked by floor area before the checks (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_3_length_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 3's length, with its width (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_4_width_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 4's width, with its length. The bedrooms are ranked by floor area before the checks (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_4_length_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 4's length, with its width (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_5_width_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 5's width, with its length. The bedrooms are ranked by floor area before the checks (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_5_length_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 5's length, with its width (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_6_width_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 6's width, with its length. The bedrooms are ranked by floor area before the checks (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          },
-          "bedroom_6_length_cm": {
-            "type": "number",
-            "description": "Optional: bedroom 6's length, with its width (cm).",
-            "minimum": 100,
-            "maximum": 2000
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "tools.room_tools_home_size.get"
     }
   ]
 }

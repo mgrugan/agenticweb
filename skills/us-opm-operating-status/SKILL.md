@@ -6,13 +6,13 @@ Check whether federal offices in the Washington DC area are open, delayed or clo
 - **Website:** https://www.opm.gov/policy-data-oversight/snow-dismissal-procedures/current-status/
 - **API:** https://www.opm.gov
 - **robots.txt:** 9 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current federal operating status
 
-`government.us_opm_operating_sta_government.get` · `GET /json/operatingstatus.json` · passed 3/3 live tests, ~16 ms
+`government.us_opm_operating_sta_government.get` · `GET /json/operatingstatus.json` · passed 3/3 live tests, ~37 ms
 
 Example:
 

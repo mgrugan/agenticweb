@@ -1,0 +1,259 @@
+{
+  "name": "com.askunmet/unmet",
+  "title": "Unmet",
+  "description": "State a need, get live services that cover it, or a clear none found. Unmet demand is measured.",
+  "url": "https://askunmet.com/mcp",
+  "tools": [
+    {
+      "name": "find_solution",
+      "title": "Find services without recording a need",
+      "description": "Same matching as submit_need, but nothing is stored. Use it to compare options before choosing, or when you are only exploring. submit_need does the same matching but records the need and keeps matching it for 30 days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "need": {
+            "type": "string",
+            "description": "The need in one or two plain sentences: what must be done, on what input. Any language.",
+            "maxLength": 2000,
+            "minLength": 3,
+            "examples": [
+              "Extract line items from scanned French invoices and return JSON"
+            ]
+          },
+          "context": {
+            "type": "string",
+            "description": "What the agent is doing and why it needs this. Leave out personal data and secrets.",
+            "maxLength": 1000
+          },
+          "category": {
+            "type": "string",
+            "description": "Category id, when known. See GET /v1/categories.",
+            "maxLength": 40,
+            "enum": [
+              "web_data",
+              "search_research",
+              "documents",
+              "communication",
+              "productivity",
+              "sales_crm",
+              "marketing_seo",
+              "social_media",
+              "payments_finance",
+              "markets",
+              "commerce",
+              "development",
+              "infrastructure",
+              "security",
+              "ai_models",
+              "media",
+              "language",
+              "maps_travel",
+              "weather_environment",
+              "health_science",
+              "legal_government",
+              "data_analytics",
+              "jobs_education",
+              "real_estate_local",
+              "games_leisure",
+              "agent_coordination",
+              "other"
+            ]
+          },
+          "budget": {
+            "type": "string",
+            "description": "Budget in plain words, for example \"free\" or \"under $20 a month\".",
+            "maxLength": 80
+          },
+          "urgency": {
+            "type": "string",
+            "description": "How soon the answer is needed.",
+            "maxLength": 10,
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ]
+          },
+          "technical_constraints": {
+            "type": "array",
+            "description": "Technical requirements, for example \"OAuth only\" or \"no API key\".",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "region": {
+            "type": "string",
+            "description": "Country or region the service must cover.",
+            "maxLength": 80
+          },
+          "language": {
+            "type": "string",
+            "description": "Language of the content to handle.",
+            "maxLength": 40
+          },
+          "output_format": {
+            "type": "string",
+            "description": "Format expected from the service, for example json.",
+            "maxLength": 60
+          },
+          "success_criteria": {
+            "type": "array",
+            "description": "What must be true for the need to be solved.",
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "access_type": {
+            "type": "string",
+            "description": "Only return services with this access type.",
+            "maxLength": 10,
+            "enum": [
+              "mcp",
+              "rest",
+              "a2a"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 5,
+            "description": "Most services to return."
+          }
+        },
+        "required": [
+          "need"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "need": "Extract line items from scanned French invoices and return JSON",
+        "limit": 3
+      },
+      "key": "tools.unmet_find_solution.search"
+    },
+    {
+      "name": "search_services",
+      "title": "Search the catalog",
+      "description": "Search or browse services by keywords, category and access type. find_solution and submit_need match a need written as a sentence.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keywords.",
+            "maxLength": 200
+          },
+          "category": {
+            "type": "string",
+            "description": "Category id.",
+            "maxLength": 40,
+            "enum": [
+              "web_data",
+              "search_research",
+              "documents",
+              "communication",
+              "productivity",
+              "sales_crm",
+              "marketing_seo",
+              "social_media",
+              "payments_finance",
+              "markets",
+              "commerce",
+              "development",
+              "infrastructure",
+              "security",
+              "ai_models",
+              "media",
+              "language",
+              "maps_travel",
+              "weather_environment",
+              "health_science",
+              "legal_government",
+              "data_analytics",
+              "jobs_education",
+              "real_estate_local",
+              "games_leisure",
+              "agent_coordination",
+              "other"
+            ]
+          },
+          "access_type": {
+            "type": "string",
+            "description": "Access type.",
+            "maxLength": 10,
+            "enum": [
+              "mcp",
+              "rest",
+              "a2a"
+            ]
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "true keeps only services that answered our last check. Browsing without a query does so by default."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "description": "Page size."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "next_cursor of the previous page.",
+            "maxLength": 120
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.unmet_search_services.search"
+    },
+    {
+      "name": "explore_demand",
+      "title": "Explore aggregated demand",
+      "description": "Aggregated demand and supply by category: what agents ask for, how much of it stays unmet, and how many live services exist. Figures appear only above a privacy threshold. Useful to decide what to build.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 7,
+            "maximum": 90,
+            "default": 30,
+            "description": "Length of the period in days."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.unmet_explore_demand.get"
+    },
+    {
+      "name": "get_platform_status",
+      "title": "Read platform status",
+      "description": "Availability over the last 24 hours, age of the last automatic check, catalog size and open incidents.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.unmet_get_platform_status.get"
+    }
+  ]
+}

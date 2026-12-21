@@ -6,13 +6,13 @@ Train, bus and tram timetables across Switzerland: find stations, plan a journey
 - **Website:** https://transport.opendata.ch/docs.html
 - **API:** https://transport.opendata.ch
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Next departures from a station
 
-`travel.swiss_public_transpo_departures.get` · `GET /v1/stationboard` · passed 3/3 live tests, ~174 ms
+`travel.swiss_public_transpo_departures.get` · `GET /v1/stationboard` · passed 3/3 live tests, ~169 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Find stations by name
 
-`travel.swiss_public_transpo_stations.search` · `GET /v1/locations` · passed 3/3 live tests, ~248 ms
+`travel.swiss_public_transpo_stations.search` · `GET /v1/locations` · passed 3/3 live tests, ~263 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Next connections between two places
 
-`travel.swiss_public_transpo_journey.list` · `GET /v1/connections` · passed 3/3 live tests, ~239 ms
+`travel.swiss_public_transpo_journey.list` · `GET /v1/connections` · passed 3/3 live tests, ~192 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

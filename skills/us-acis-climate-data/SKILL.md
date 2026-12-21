@@ -6,13 +6,13 @@ Get daily temperature, rain and snow records for US weather stations and find th
 - **Website:** https://www.rcc-acis.org/docs_webservices.html
 - **API:** https://data.rcc-acis.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Stations in a county
 
-`weather.us_acis_climate_data_climate.get` · `GET /StnMeta` · passed 3/3 live tests, ~1705 ms
+`weather.us_acis_climate_data_climate.get` · `GET /StnMeta` · passed 3/3 live tests, ~562 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,11 +31,34 @@ Example:
 }
 ```
 
+### Daily climate records for one station
+
+`weather.us_acis_climate_data_climate2.get` · `GET /StnData` · passed 3/3 live tests, ~477 ms
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `sid` | yes | string | `"KNYC"` |
+| `sdate` | yes | string | `"2024-01-01"` |
+| `edate` | yes | string | `"2024-01-05"` |
+| `elems` | yes | string | `"maxt,mint,pcpn"` |
+| `output` | yes | string | `"json"` |
+
+Example:
+
+```json
+{
+  "action": "weather.us_acis_climate_data_climate2.get",
+  "inputs": {
+    "sid": "KNYC",
+    "sdate": "2024-01-01",
+    "edate": "2024-01-05",
+    "elems": "maxt,mint,pcpn",
+    "output": "json"
+  }
+}
+```
+
 ## Site map
 
 Crawled 1 page(s) on https://www.rcc-acis.org.
-
-## Not used
-
-- `/StnData`: failed live test: fetch failed
 

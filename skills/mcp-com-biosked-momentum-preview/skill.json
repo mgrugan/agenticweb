@@ -1,0 +1,163 @@
+{
+  "slug": "mcp-com-biosked-momentum-preview",
+  "name": "Momentum by BioSked · Physician Scheduling Simulator",
+  "description": "Simulate physician scheduling, on-call handoffs and radiology workload in 15 fictional cases.",
+  "category": "tools",
+  "homepage": "https://biosked.com/integrations/?utm_source=mcp_registry&utm_medium=referral&utm_campaign=momentum_preview#assignment",
+  "apiBase": "https://momentum-mcp-preview.biosked.workers.dev/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.biosked%2Fmomentum-preview"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.momentum_preview_list_scenarios.get",
+      "name": "Browse fictional scheduling cases",
+      "description": "Find the right exercise when you have a scheduling question but no ID. One call returns all 15 cases and their evaluation tools, workflows first. No login or pagination. On HTTP 429, wait 60 seconds before retrying. Pass language=fr for French. Regional tags such as fr-CA fail validation. Only titles change, so reuse each ID across languages. Already know the ID? Skip the catalogue and call open_scenario.",
+      "method": "MCP",
+      "path": "/list_scenarios",
+      "operationId": "list_scenarios",
+      "inputs": [
+        "language"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.momentum_preview_open_scenario.get",
+      "name": "Start or reset a fictional exercise",
+      "description": "Give a learner one unsolved scheduling case, or restart it without revealing the answer. Use scenario=mri for booking capacity and mri_cover for reader credentials. Changing language preserves every option code. Each call starts fresh and returns all choices, with the exact tool and arguments to check each one. If the ID is unknown, use list_scenarios first. To grade one choice or several cases, send the selected report codes to score_rehearsal.",
+      "method": "MCP",
+      "path": "/open_scenario",
+      "operationId": "open_scenario",
+      "inputs": [
+        "scenario",
+        "language"
+      ],
+      "testedWith": {
+        "scenario": "rvu"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.momentum_preview_check_eligibility.get",
+      "name": "Check who qualifies for a shift",
+      "description": "Screen three fictional doctors before assigning one shift. Use open_scenario instead to hide the answer. Choose a staffing ID from list_scenarios. For example, scenario=two_sites checks whether moving a reader leaves CT uncovered. A failed rule returns eligible=false with a reason. A workflow ID fails validation. Candidate letters stay fixed across languages within the same case. Pass the eligible letter to simulate_assignment. No login is required. On HTTP 429, retry after 60 seconds.",
+      "method": "MCP",
+      "path": "/check_eligibility",
+      "operationId": "check_eligibility",
+      "inputs": [
+        "scenario",
+        "language"
+      ],
+      "testedWith": {
+        "scenario": "night_read"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.momentum_preview_simulate_assignment.get",
+      "name": "Assign, replace or withdraw a fictional shift",
+      "description": "Simulate one change to a fictional shift. Choose a staffing ID with list_scenarios and screen candidates with check_eligibility first. For a supervisor swap, pass {\"scenario\":\"resident\",\"current\":\"A\",\"replacement\":\"B\"}. An ineligible replacement returns ready=false and a reason. Set replacement to \"open\" to withdraw. Calls share no state, so carry the draft letter forward as current. To inspect the handoff without editing, use preview_publication. On HTTP 429, retry after 60 seconds.",
+      "method": "MCP",
+      "path": "/simulate_assignment",
+      "operationId": "simulate_assignment",
+      "inputs": [
+        "scenario",
+        "current",
+        "replacement",
+        "language"
+      ],
+      "testedWith": {
+        "scenario": "night_read",
+        "replacement": "A"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.momentum_preview_preview_publication.get",
+      "name": "Preview the receiving team’s roster",
+      "description": "Show the receiving team’s roster after one simulated assignment. Use replay_call_list instead for a repeated delivery. Copy the scenario and draft letter from simulate_assignment, for example {\"scenario\":\"resident\",\"choice\":\"B\"}. Only B sets covered=true in this case. A arrives late and blocks publication. The value \"open\" leaves a vacancy. The response pairs the proposed name with what the team would see. No prior call or login is required. Nothing is sent. On HTTP 429, wait 60 seconds before retrying.",
+      "method": "MCP",
+      "path": "/preview_publication",
+      "operationId": "preview_publication",
+      "inputs": [
+        "scenario",
+        "choice",
+        "language"
+      ],
+      "testedWith": {
+        "scenario": "night_read",
+        "choice": "A"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.momentum_preview_compare_reading_load.get",
+      "name": "Compare radiology workload per reading hour",
+      "description": "Compare three ways to move studies between two radiologists. Each option shows the studies moved, both readers’ work RVUs per available hour and the absolute gap between those rates. Use {\"protect_hour\":true,\"language\":\"fr\"} to model a consultation. Run again with false to see whether the smallest gap occurs at a different transfer count. Language changes the prose only. Do not use this for pay or staffing limits. Use assess_weekend_call for duty frequency. No login is needed. On HTTP 429, retry after 60 seconds.",
+      "method": "MCP",
+      "path": "/compare_reading_load",
+      "operationId": "compare_reading_load",
+      "inputs": [
+        "protect_hour",
+        "language"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "assess_weekend_call",
+      "path": "/assess_weekend_call",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "reconcile_night_allowances",
+      "path": "/reconcile_night_allowances",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "audit_booking_capacity",
+      "path": "/audit_booking_capacity",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "measure_supervision_gap",
+      "path": "/measure_supervision_gap",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "replay_call_list",
+      "path": "/replay_call_list",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "score_rehearsal",
+      "path": "/score_rehearsal",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "2d2f47f08d245dabab5ce31dc4fd7377",
+    "screenedAt": "2026-12-21T19:56:44.237Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-21T19:56:44.237Z",
+  "agentVersion": "0.1.0"
+}

@@ -6,13 +6,13 @@ Official shekel exchange rates and the Bank of Israel's current interest rate.
 - **Website:** https://www.boi.org.il/en/economic-roles/financial-markets/exchange-rates/
 - **API:** https://boi.org.il
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest shekel exchange rates for all published currencies
 
-`finance.bank_of_israel_rates_fx.list` · `GET /PublicApi/GetExchangeRates` · passed 3/3 live tests, ~682 ms
+`finance.bank_of_israel_rates_fx.list` · `GET /PublicApi/GetExchangeRates` · passed 3/3 live tests, ~266 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Current Bank of Israel interest rate and next decision date
 
-`finance.bank_of_israel_rates_rates.get` · `GET /PublicApi/GetInterest` · passed 3/3 live tests, ~507 ms
+`finance.bank_of_israel_rates_rates.get` · `GET /PublicApi/GetInterest` · passed 3/3 live tests, ~506 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Latest shekel exchange rate for one currency
 
-`finance.bank_of_israel_rates_fx.get` · `GET /PublicApi/GetExchangeRate` · passed 3/3 live tests, ~540 ms
+`finance.bank_of_israel_rates_fx.get` · `GET /PublicApi/GetExchangeRate` · passed 3/3 live tests, ~396 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

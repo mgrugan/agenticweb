@@ -128,8 +128,8 @@
     },
     {
       "name": "match_msp_shortlist",
-      "title": "Filter 50 Live-Audited US MSP Providers",
-      "description": "Filter 50 live-verified HTTP-200 US MSPs audited Dec 6, 2026 by region, state, pricing transparency, co-managed listing, or homepage compliance signals.",
+      "title": "Filter 291 Live-Audited US MSP Providers",
+      "description": "Filter 291 live-verified HTTP-200 US MSPs audited Dec 21, 2026 by region, state, pricing transparency, co-managed listing, security stack, or homepage compliance signals.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -161,14 +161,17 @@
             "enum": [
               "HIPAA",
               "CMMC",
-              "SOC 2"
+              "SOC 2",
+              "ISO 27001",
+              "PCI DSS",
+              "NIST"
             ]
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 25,
-            "default": 8
+            "maximum": 50,
+            "default": 10
           }
         }
       },
@@ -213,6 +216,102 @@
         "users": 10
       },
       "key": "tools.mcp_compare_inhouse_vs_msp.get"
+    },
+    {
+      "name": "estimate_siem_soc_cost",
+      "title": "Estimate Managed SIEM & 24/7 SOC Cost (2027)",
+      "description": "Model monthly and annual Managed SIEM and 24/7 SOC/MDR spend by endpoint count, daily GB log ingestion, retention period (90d/365d/7yr), compliance scope, and platform (Microsoft Sentinel, Blumira, Arctic Wolf, CrowdStrike Next-Gen SIEM, Splunk, Rapid7).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "endpoints": {
+            "type": "integer",
+            "minimum": 15,
+            "maximum": 10000,
+            "description": "Monitored endpoints / users"
+          },
+          "daily_gb_ingest": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 2000,
+            "description": "Daily SIEM log volume in GB/day"
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "microsoft_sentinel",
+              "blumira",
+              "arctic_wolf",
+              "crowdstrike_ngsiem",
+              "splunk_cloud",
+              "rapid7_insightidr"
+            ],
+            "default": "microsoft_sentinel"
+          },
+          "retention_days": {
+            "type": "integer",
+            "enum": [
+              90,
+              365,
+              2555
+            ],
+            "default": 365
+          },
+          "compliance": {
+            "type": "string",
+            "enum": [
+              "none",
+              "soc2",
+              "hipaa",
+              "pci",
+              "finra",
+              "cmmc"
+            ],
+            "default": "none"
+          }
+        },
+        "required": [
+          "endpoints"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "endpoints": 15
+      },
+      "key": "tools.mcp_estimate_siem_soc_cost.get"
+    },
+    {
+      "name": "match_mssp_shortlist",
+      "title": "Filter 23 Live-Audited US MSSP & Managed SOC Providers",
+      "description": "Filter 23 live HTTP-200 verified US MSSPs and 24/7 Managed SOC/MDR providers (audited Dec 21, 2026) by SIEM/EDR stack, compliance signal, or published pricing status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "stack": {
+            "type": "string",
+            "description": "Optional stack filter e.g. CrowdStrike, SentinelOne, Microsoft Sentinel, Splunk, Blumira"
+          },
+          "compliance": {
+            "type": "string",
+            "description": "Optional compliance filter e.g. HIPAA, CMMC, SOC 2, PCI DSS"
+          },
+          "published_pricing_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_match_mssp_shortlist.get"
     }
   ]
 }

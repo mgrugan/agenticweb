@@ -6,13 +6,13 @@ Live cryptocurrency prices and 24-hour statistics from the MEXC exchange.
 - **Website:** https://mexcdevelop.github.io/apidocs/spot_v3_en/
 - **API:** https://api.mexc.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### 24-hour price statistics for a pair
 
-`finance.mexc_market_data_market.get` · `GET /api/v3/ticker/24hr` · passed 3/3 live tests, ~51 ms
+`finance.mexc_market_data_market.get` · `GET /api/v3/ticker/24hr` · passed 3/3 live tests, ~162 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Latest price of a pair
 
-`finance.mexc_market_data_market2.get` · `GET /api/v3/ticker/price` · passed 3/3 live tests, ~89 ms
+`finance.mexc_market_data_market2.get` · `GET /api/v3/ticker/price` · passed 3/3 live tests, ~169 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Price candles for a pair
 
-`finance.mexc_market_data_market.list` · `GET /api/v3/klines` · passed 3/3 live tests, ~177 ms
+`finance.mexc_market_data_market.list` · `GET /api/v3/klines` · passed 3/3 live tests, ~203 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

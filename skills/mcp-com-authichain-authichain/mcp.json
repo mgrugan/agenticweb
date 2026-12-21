@@ -7,7 +7,7 @@
     {
       "name": "get_pricing",
       "title": "get_pricing",
-      "description": "Free. Quotes without charging or authorizing payment the live x402 agent rail ($0.05 USDC on Base) and live human Stripe checkouts: $29 Starter Pack (100 generations, paid once) at https://authichain.com/checkout/starter and $299 EU DPP Readiness at https://authichain.com/checkout/dpp_readiness.",
+      "description": "Free. Quotes without charging or authorizing payment the live x402 agent rail ($0.05 USDC on Base) and human Stripe checkouts: $2.99 first-engagement DPP Workspace (one completed purchase in total) at https://buy.stripe.com/cNi8wP87nf7M3a2bDC1NE0l; standard $299 EU DPP Workspace at https://authichain.com/checkout/dpp_readiness; and $29 Starter Pack at https://authichain.com/checkout/starter.",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -15,6 +15,19 @@
       "verified": true,
       "testedWith": {},
       "key": "tools.authichain_get_pricing.get"
+    },
+    {
+      "name": "get_dpp_workspace_checkout",
+      "title": "get_dpp_workspace_checkout",
+      "description": "Free, read-only checkout discovery for the one-completion $2.99 first-engagement EU DPP Workspace offer. Returns the hosted Stripe Payment Link and exact terms. Does not create a Checkout Session, initiate payment, authorize an agent wallet/card, or grant a workspace; a human completes Stripe Checkout and a verified Stripe webhook controls fulfillment.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.authichain_get_dpp_workspace_checkout.get"
     },
     {
       "name": "dpp_readiness_check",
@@ -82,56 +95,62 @@
       "key": "tools.authichain_dpp_readiness_check.get"
     },
     {
-      "name": "negotiate",
-      "title": "negotiate",
-      "description": "Free, read-only, non-binding agent-to-agent capability/price-class quote. Returns available service, free vs separately authorized paid rail, and next step; never accepts terms, creates a commitment, transfers money, or calls an external service. This is NOT MCP initialize version negotiation.",
+      "name": "discover_services",
+      "title": "discover_services",
+      "description": "Free, read-only Agent Store catalog. Lists existing AuthiChain agent services, live x402 availability and terms, free tools, and human-reviewed offers. Does not create an order or authorize payment.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.authichain_discover_services.get"
+    },
+    {
+      "name": "quote_service",
+      "title": "quote_service",
+      "description": "Free, read-only, non-binding Agent Store quote. A maximum budget is not permission to spend. x402 terms must be re-read from the live HTTP 402 challenge and separately authorized by the buyer. Human-reviewed services require written scope acceptance and independently confirmed settled payment before work.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "service": {
+          "service_id": {
             "type": "string",
             "enum": [
-              "get_pricing",
+              "seal.verify",
+              "record.verify",
+              "dpp.readiness",
+              "dpp.workspace.first_engagement",
+              "qron.scan",
+              "mcp.a2a.review.250",
+              "dpp.workspace",
+              "qron.starter"
+            ]
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "ping",
               "verify",
-              "query_provenance",
-              "verify_attestation",
-              "verify_record",
-              "dpp_readiness_check",
-              "scan_living_qr"
-            ],
-            "description": "Existing MCP service the agent wants to discuss."
-          },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "quote_only"
-            ],
-            "description": "Non-binding quote only. Defaults to quote_only."
-          },
-          "currency": {
-            "type": "string",
-            "enum": [
-              "USD"
-            ],
-            "description": "Display denomination only; no FX transaction. Defaults to USD."
+              "evidence"
+            ]
           },
           "max_budget_usd": {
             "type": "number",
             "minimum": 0,
-            "maximum": 1000000,
-            "description": "Optional caller budget ceiling; never authorizes a charge."
+            "maximum": 1000000
           }
         },
         "required": [
-          "service"
+          "service_id"
         ]
       },
       "verified": true,
       "testedWith": {
-        "service": "get_pricing"
+        "service_id": "seal.verify"
       },
-      "key": "tools.authichain_negotiate.get"
+      "key": "tools.authichain_quote_service.get"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 Sanzō Wada's 581 colour palettes, with light and dark interface colours for apps and websites.
 
-Hosted MCP server `https://www.haishokusokan.com/api/mcp`, listed in the official MCP registry as `com.haishokusokan/haishoku-sokan`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.haishokusokan.com/api/mcp`, listed in the official MCP registry as `com.haishokusokan/haishoku-sokan`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

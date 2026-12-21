@@ -6,13 +6,13 @@ Open data published by opendata.cityofmesquite.com: search its datasets and read
 - **Website:** https://opendata.cityofmesquite.com
 - **API:** https://opendata.cityofmesquite.com
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Check Register for Open Checkbook
 
-`government.opendata_cityofmesqu_top1.get` · `GET /resource/6tva-azs5.json` · passed 3/3 live tests, ~487 ms
+`government.opendata_cityofmesqu_top1.get` · `GET /resource/6tva-azs5.json` · passed 3/3 live tests, ~777 ms
 
 Ledger level data for Open Checkbook
 
@@ -25,9 +25,11 @@ Example:
 }
 ```
 
-### Openbudget Expenses
+### Vendor
 
-`government.opendata_cityofmesqu_top2.get` · `GET /resource/m45q-t8wm.json` · passed 3/3 live tests, ~639 ms
+`government.opendata_cityofmesqu_top2.get` · `GET /resource/qnqi-i9bs.json` · passed 3/3 live tests, ~355 ms
+
+Vendor file
 
 Example:
 
@@ -38,24 +40,9 @@ Example:
 }
 ```
 
-### Vendor
-
-`government.opendata_cityofmesqu_top3.get` · `GET /resource/qnqi-i9bs.json` · passed 3/3 live tests, ~174 ms
-
-Vendor file
-
-Example:
-
-```json
-{
-  "action": "government.opendata_cityofmesqu_top3.get",
-  "inputs": {}
-}
-```
-
 ### Search the datasets published on opendata.cityofmesquite.com
 
-`government.opendata_cityofmesqu_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~52 ms
+`government.opendata_cityofmesqu_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~68 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -78,7 +65,7 @@ Example:
 
 ### Get rows from any dataset on opendata.cityofmesquite.com
 
-`government.opendata_cityofmesqu_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~313 ms
+`government.opendata_cityofmesqu_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~352 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -100,8 +87,4 @@ Example:
 Crawled 1 page(s) on https://opendata.cityofmesquite.com.
 Forms found: 2 (2 search).
 OpenSearch: https://opendata.cityofmesquite.com/opensearch.xml
-
-## Not used
-
-- `/resource/knf8-tn36.json`: failed live test: timeout
 

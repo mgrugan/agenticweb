@@ -1,0 +1,323 @@
+{
+  "name": "com.arcede/bdbv-evidence",
+  "title": "BDBV outbreak evidence (LOVS)",
+  "description": "Cited, dated official data and analysis on the 2026 Bundibugyo Ebola outbreak in DR Congo.",
+  "url": "https://bdbv-mcp.arcede.com/mcp",
+  "tools": [
+    {
+      "name": "lovs_compare_sources",
+      "title": "Compare sources that disagree",
+      "description": "Answer 'which sources disagree on the counts?'. Returns the sources plus preserved SourceConflict[] (summary, severity caveat|block, conflicting source ids). Conflicts are preserved, never resolved. Result: An object with sources[] (id, label, publisher, publishedAt, archiveStatus) and conflicts[]: SourceConflict[] (id, summary, severity caveat|block, sourceIds, subjectIds). Conflicts are preserved, never resolved.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.bdbv_evidence_lovs_compare_sources.get"
+    },
+    {
+      "name": "lovs_explain_hypothesis",
+      "title": "Explain open hypotheses",
+      "description": "Use for ANY origin/reservoir/transmission/spillover question. Returns open HypothesisFrames the evidence does NOT resolve, with supporting/contradicting/missing evidence. Frame as open questions, never assert as fact. Omit hypothesisId for all. Result: HypothesisFrame[] (or one frame when hypothesisId is given): id, label, statement, status, supportingEvidence[], contradictingEvidence[], missingEvidence[], confidenceRationale.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "hypothesisId": {
+            "type": "string",
+            "description": "Optional id of a single HypothesisFrame (from the lovs://hypotheses resource). Omit to return all open frames."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.bdbv_evidence_lovs_explain_hypothesis.get"
+    },
+    {
+      "name": "lovs_get_claims",
+      "title": "Get cited figures",
+      "description": "PRIMARY tool for outbreak figures. Returns cited count claims (confirmed/deaths/suspected/recovered, national and per-zone) each with value, dataDate, confidence, citations, limitations. Each claim also carries an `aggregation` label telling you how to read the value across dates: cumulative (the latest IS the running total; never sum) | stock (a point-in-time census; read the latest, never sum) | period_flow (a per-SitRep count; SUM across dates for an outbreak total — e.g. isolation_escapes is per-period, not a running total) | rate (a %, never sum) | static (non-temporal context). For conta",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject id to filter by. Reconciled DRC + Uganda count = 'COD|UGA'; the DRC's own count = 'COD'; SitRep national (counts + operational indicators) = 'COD'; reconciled/display zones = lowercase slugs (e.g. 'bunia', 'mongbwalu'); SitRep per-zone = the raw zone name (e.g. 'Bunia'); province = 'Ituri'/'Nord-Kivu'/'Sud-Kivu'. Omit for all subjects."
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "deaths",
+              "suspected",
+              "recovered",
+              "confirmed_deaths",
+              "new_confirmed",
+              "new_confirmed_deaths",
+              "new_suspected",
+              "community_deaths_24h",
+              "cte_deaths_24h",
+              "probable",
+              "cfr",
+              "population",
+              "population_density",
+              "cumulative_incidence_per_100k",
+              "mortality_per_100k",
+              "contacts_under_followup",
+              "contacts_seen",
+              "contact_followup_rate",
+              "new_contacts_listed",
+              "alerts",
+              "alerts_investigated",
+              "alerts_verified",
+              "alerts_validated",
+              "suspects_investigated",
+              "alert_investigation_rate",
+              "alert_verification_rate",
+              "suspect_investigation_rate",
+              "samples_tested",
+              "samples_positive",
+              "lab_positivity_rate",
+              "patients_in_isolation",
+              "isolation_admissions",
+              "isolation_deaths",
+              "isolation_escapes",
+              "travelers_screened",
+              "travelers_passed",
+              "vaccinated_cumulative",
+              "vaccinated_daily",
+              "vaccine_doses_administered_daily",
+              "vaccine_doses_received",
+              "vaccine_doses_used",
+              "vaccine_doses_remaining",
+              "vaccination_pre_registered",
+              "vaccination_coverage_printed",
+              "vaccination_aefi_nonserious_cumulative",
+              "vaccination_aefi_serious_cumulative",
+              "vaccination_line",
+              "plan_period",
+              "underestimation_drivers",
+              "extraordinary_risk_drivers",
+              "operating_frame",
+              "priority_tiers",
+              "pillar10_objective",
+              "pillar10_actions",
+              "budget_total_updated_usd",
+              "budget_affected_member_states_usd",
+              "budget_high_risk_preparedness_usd",
+              "budget_resource_mobilization_usd",
+              "alert_investigation_24h_target",
+              "cross_border_surveillance_system_target",
+              "lab_capacity_target"
+            ],
+            "description": "Metric to filter by. COUNTS: 'confirmed'/'deaths'/'suspected'/'recovered' (reconciled DRC + Uganda), 'confirmed_deaths' (per-zone deaths). INCIDENCE (daily): 'new_confirmed'/'new_confirmed_deaths'/'new_suspected'; death setting (daily reported flow): 'community_deaths_24h'/'cte_deaths_24h'. BURDEN: 'probable', 'cfr' (published case-fatality %). CONTACT TRACING: 'contacts_under_followup'/'contacts_seen'/'contact_followup_rate' (%) and zone-level 'new_contacts_listed' (period flow, not current roster/coverage). ALERTS: 'alerts'/'alerts_investigated'/'alerts_verified'/'alerts_validated'/'suspects_investigated', plus 'alert_investigation_rate'/'alert_verification_rate'/'suspect_investigation_rate' (%). LABORATORY: 'samples_tested'/'samples_positive'/'lab_positivity_rate' (%). ISOLATION: 'patients_in_isolation'/'isolation_admissions'/'isolation_deaths'/'isolation_escapes'. POINT-OF-ENTRY: 'travelers_screened'/'travelers_passed'. VACCINATION (subjectKind 'province', as INSP prints it, from SitRep 189): 'vaccinated_cumulative'/'vaccinated_daily', 'vaccine_doses_administered_daily'/'vaccine_doses_received'/'vaccine_doses_used'/'vaccine_doses_remaining', 'vaccination_pre_registered', 'vaccination_coverage_printed' (%, INSP's own denominator), 'vaccination_aefi_nonserious_cumulative'/'vaccination_aefi_serious_cumulative', and 'vaccination_line' (value 'not_printed', no figure: the reviewed reading says the edition prints no vaccination line for a province that had one earlier; an edition with no such record and no row for a province printed a line without a count or states nothing about it); the product is not named, provinces count different groups, and there is no national total. CONTINENTAL PLAN: 'priority_tiers', 'pillar10_actions', budget_*_usd, 'alert_investigation_24h_target', 'cross_border_surveillance_system_target', 'lab_capacity_target'. The operational indicators are primary per-SitRep observations (subjectKind 'sitrep_national', 'province' for per-province, or 'sitrep_zone' for partial zone flows); rate metrics carry unit 'percent'. Per-source claims may carry aggregation: 'stock' (latest only), 'period_flow' (per reporting period), 'cumulative' (latest cumulative total), or 'rate' (never additive). contact-follow-up limitations must be preserved: unavailable/not-reported zone data are reporting incompleteness, not proof that contacts were unmonitored. key variants (e.g. confirmed_deaths_total, followup_rate_percent) are normalized. Omit for all metrics."
+          },
+          "subjectKind": {
+            "type": "string",
+            "enum": [
+              "country",
+              "zone",
+              "province",
+              "sitrep_national",
+              "sitrep_zone",
+              "continental_plan",
+              "zone_population"
+            ],
+            "description": "Subject taxonomy: 'country' = reconciled DRC + Uganda count (subject 'COD|UGA') and per-country observed (subject 'COD'/'UGA'); 'sitrep_national' = primary per-SitRep national observations (subject 'COD') — the counts AND all national operational indicators; 'zone' = reconciled/display per-zone (lowercase slug subject, e.g. 'bunia'); 'sitrep_zone' = primary per-SitRep per-zone observations (raw zone name subject, e.g. 'Bunia'); 'province' = per-SitRep provincial distribution (subject 'Ituri'/'Nord-Kivu'/'Sud-Kivu': confirmed, confirmed_deaths, cfr, new_confirmed); 'continental_plan' = WHO AFRO continental plan context. Omit for all kinds."
+          },
+          "include_series": {
+            "type": "boolean",
+            "description": "Opt-in progressive disclosure. When true, each numeric claim includes series: [{t,v}] for same subject + subjectKind + metric peers, sorted by dataDate. Needs a subject or metric filter (refused without one). Default false keeps payloads small."
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "L0",
+              "L1",
+              "L2",
+              "L3"
+            ],
+            "description": "Detail tier (progressive disclosure). DEFAULT L3 = the full record (identity). L0 = the cheapest scan projection (join keys + the load-bearing value/posture spine); L1 = + the trust spine + counts; L2 = + compact citations / provenance ids (long prose bounded, long arrays capped with a trailing {__truncated:{shown,total}} marker). The load-bearing fields (a claim value/unit/dataDate/aggregation/answerability + citations[].sourceId; a change old_value/new_value/change_type/review_state + the promoted/presentedAs/caveat header; a narrative caveat posture + limitations) are NEVER dropped at any tier. Omit (= L3) for the full record."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Page size, 1 to 500. Passing limit or cursor returns one page: the rows plus page {limit, offset, returned, total, nextCursor}. Pass page.nextCursor back (with the same filters) for the next page; no nextCursor means the last page. The public endpoint always pages, 100 rows by default."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Opaque page.nextCursor from the previous page of the same call. Only valid with the same tool, the same filters and the same snapshot. Pages list the newest data first."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.bdbv_evidence_lovs_get_claims.get"
+    },
+    {
+      "name": "lovs_get_daily_change_summary",
+      "title": "Summarize changes by report date",
+      "description": "Summarize the evidence changes for one SitRep report date (data_as_of). If no date is provided, defaults to the LATEST data_as_of in the ledger. Returns the per-date count by change_type, affected-surface tallies, and the presented changes for that date, plus resolvedDate (the actual date used) and a note explaining the default behavior if applicable. Result: An object with date, resolvedDate (the actual data_as_of used), defaulted (true when no date was supplied and the latest data_as_of was chosen), note (explains the resolution / empty ledger), totalChanges, byChangeType (counts), byAffecte",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "ISO date YYYY-MM-DD; matches data_as_of (the SitRep report date) exactly, compared lexicographically."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.bdbv_evidence_lovs_get_daily_change_summar.get"
+    },
+    {
+      "name": "lovs_get_events",
+      "title": "List incident events",
+      "description": "Cross-document EVENT hubs: each links the records describing ONE real-world incident (an isolation_breach, facility_incident, facility_attack, importation, border_response) by id, each carrying an assertionBasis (co_location_inference for a seeded hub; observed for a publisher- reported facility_attack) and a DERIVED corroboration posture (single_source | multiple_sources | multi_source_conflicting) plus an `independence` (single | shared_origin | indeterminate) and the contributing publishers, so multiple sources is never read as independent confirmation. `occurredOn`/`occurredWindow` is the ",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Geography to filter by: a zone slug, a province ('Ituri'), or a country code ('COD'). Matches the event subject or any of its subjectIds."
+          },
+          "eventType": {
+            "type": "string",
+            "description": "Incident kind to filter by: 'isolation_breach' | 'facility_incident' | 'facility_attack' | 'importation' | 'border_response' (or a curated type)."
+          },
+          "since": {
+            "type": "string",
+            "description": "ISO date YYYY-MM-DD; keep events whose occurredOn (or window start) is >= this date."
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "L0",
+              "L1",
+              "L2",
+              "L3"
+            ],
+            "description": "Detail tier: 'L0' (scan: id/type/lifecycle/subject/date/corroboration), 'L1' (DEFAULT: + label, spatial headline, link counts), 'L2'/'L3' (full hub incl. spatialContext/spatialEdges/series). Events keep their L1 default (distinct from the other data tools' L3 default); L3 maps onto the L2 full body. Scan with L0, then drill in with L2 or lovs_explain_event."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.bdbv_evidence_lovs_get_events.get"
+    },
+    {
+      "name": "lovs_get_narrative_observations",
+      "title": "Get operational observations",
+      "description": "Qualitative operational signals — the \"why\" behind the numbers — extracted and SANITIZED from SitRep free-text and other cited sources (official updates, research reports such as DIIS 2026:07; read assetId, dataDate and incidentWindow to tell response-period reporting from pre-response research): access constraints, community response (rumors/reluctance/RCCE), capacity strain (lab/isolation/supplies), safety/security, transmission signals, cross-border. Roles-not-names; motive attributed-not-asserted; REVIEW context (cite with caveat, do not treat as a promoted figure). A record may carry disr",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "access_constraint",
+              "community_response",
+              "capacity_strain",
+              "safety_security",
+              "transmission_signal",
+              "cross_border"
+            ],
+            "description": "Narrative category: 'access_constraint', 'community_response', 'capacity_strain', 'safety_security', 'transmission_signal', 'cross_border'. Omit for all."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "national",
+              "province",
+              "zone"
+            ],
+            "description": "Geographic scope of the observation. Omit for all."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject: zone slug (e.g. 'bunia'), province ('Ituri'/'Nord-Kivu'/'Sud-Kivu'), or 'COD'. Omit for all."
+          },
+          "since": {
+            "type": "string",
+            "description": "ISO date YYYY-MM-DD; matches data_as_of (the SitRep report date), compared lexicographically. Keeps changes whose data_as_of is >= this date."
+          },
+          "disruption_class": {
+            "type": "string",
+            "enum": [
+              "insecurity",
+              "attack_on_responders",
+              "facility_attack_or_closure",
+              "strike_or_non_payment",
+              "access_restriction",
+              "community_resistance",
+              "logistics"
+            ],
+            "description": "Kind of operational disruption the finding reports. Omit for all."
+          },
+          "place_method": {
+            "type": "string",
+            "enum": [
+              "zone",
+              "locality",
+              "axis",
+              "unplaced"
+            ],
+            "description": "Per-place copies only, by how the place was resolved: 'zone', 'locality' (mapped to its zone), 'axis' (a road or corridor), or 'unplaced' (named but not resolved). Omit for all records."
+          },
+          "source_tier": {
+            "type": "string",
+            "enum": [
+              "official",
+              "partner",
+              "media",
+              "research"
+            ],
+            "description": "Source tier of the record (not the presentation tier). Omit for all."
+          },
+          "admitted_since": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Keep records that carry an admittedOn (a UTC calendar day) on or after this date (YYYY-MM-DD). Records extracted before the field existed carry none and never match. Omit for all."
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "L0",
+              "L1",
+              "L2",
+              "L3"
+            ],
+            "description": "Detail tier (progressive disclosure). DEFAULT L3 = the full record (identity). L0 = the cheapest scan projection (join keys + the load-bearing value/posture spine); L1 = + the trust spine + counts; L2 = + compact citations / provenance ids (long prose bounded, long arrays capped with a trailing {__truncated:{shown,total}} marker). The load-bearing fields (a claim value/unit/dataDate/aggregation/answerability + citations[].sourceId; a change old_value/new_value/change_type/review_state + the promoted/presentedAs/caveat header; a narrative caveat posture + limitations) are NEVER dropped at any tier. Omit (= L3) for the full record."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Page size, 1 to 500. Passing limit or cursor returns one page: the rows plus page {limit, offset, returned, total, nextCursor}. Pass page.nextCursor back (with the same filters) for the next page; no nextCursor means the last page. The public endpoint always pages, 100 rows by default."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Opaque page.nextCursor from the previous page of the same call. Only valid with the same tool, the same filters and the same snapshot. Pages list the newest data first."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.bdbv_evidence_lovs_get_narrative_observati.get"
+    }
+  ]
+}

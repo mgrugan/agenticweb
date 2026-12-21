@@ -2,7 +2,7 @@
 
 Read public crypto platform ratings, reviews, coin data, comparisons, and community content.
 
-Hosted MCP server `https://mcp.cryptoli.com/`, listed in the official MCP registry as `com.cryptoli/mcp`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.cryptoli.com/`, listed in the official MCP registry as `com.cryptoli/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

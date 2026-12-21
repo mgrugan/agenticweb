@@ -2,7 +2,7 @@
 
 Pass the 2026 FAA Part 107 commercial drone exam on your first try with live METAR decoding.
 
-Hosted MCP server `https://chart107.com/mcp`, listed in the official MCP registry as `com.chart107/mcp`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://chart107.com/mcp`, listed in the official MCP registry as `com.chart107/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

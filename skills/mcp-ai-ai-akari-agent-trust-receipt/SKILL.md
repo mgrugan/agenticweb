@@ -2,7 +2,7 @@
 
 Read-only Remote MCP for externally grounded AI agent trust receipts.
 
-Hosted MCP server `https://ai-akari.ai/mcp-trust`, listed in the official MCP registry as `ai.ai-akari/agent-trust-receipt`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ai-akari.ai/mcp-trust`, listed in the official MCP registry as `ai.ai-akari/agent-trust-receipt`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

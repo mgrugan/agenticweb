@@ -5,14 +5,14 @@ Latest Dutch public procurement notices with buyer, deadline and description.
 - **Category:** government
 - **Website:** https://www.tenderned.nl/info/nl/over-tenderned/open-data
 - **API:** https://www.tenderned.nl
-- **robots.txt:** 70 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **robots.txt:** no robots.txt (allowed)
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one publication by id
 
-`government.nl_tenderned_procurement.get` · `GET /papi/tenderned-rs-tns/v2/publicaties/{publicatieId}` · passed 3/3 live tests, ~148 ms
+`government.nl_tenderned_procurement.get` · `GET /papi/tenderned-rs-tns/v2/publicaties/{publicatieId}` · passed 3/3 live tests, ~171 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### List recent tender publications
 
-`government.nl_tenderned_procurement.list` · `GET /papi/tenderned-rs-tns/v2/publicaties` · passed 3/3 live tests, ~133 ms
+`government.nl_tenderned_procurement.list` · `GET /papi/tenderned-rs-tns/v2/publicaties` · passed 3/3 live tests, ~161 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

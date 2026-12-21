@@ -7,12 +7,12 @@
     {
       "name": "ai_project_estimator",
       "title": "AI Project Estimator",
-      "description": "Interactive AI project estimation tool.",
+      "description": "Rough, rule-based effort estimate for a software/AI project. Infers the project type and features from keywords in the description (or uses the given projectType/features) and returns an effort class (S/M/L/XL), total timeline in weeks, a phase breakdown that sums to that total, per-feature effort impact and a suggested tech stack. Indicative only: no prices, not a quote. Renders an interactive estimate view in hosts that support MCP Apps.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "projectDescription": {
-            "description": "Natural-language description of the project, workflow, product idea, or AI use case to estimate.",
+            "description": "Free-text description of the project (keywords like 'login', 'payments', 'chat', 'dashboard' are detected as features)",
             "minLength": 10,
             "examples": [
               "Build an AI support agent that answers customer questions from our help center and escalates edge cases."
@@ -20,7 +20,7 @@
             "type": "string"
           },
           "projectType": {
-            "description": "Project archetype used by the estimator.",
+            "description": "Optional; inferred from the description when omitted (fallback: web-app)",
             "examples": [
               "mvp",
               "ai-agent",
@@ -37,6 +37,13 @@
               "ai-agent",
               "data-pipeline"
             ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional explicit feature list (e.g. authentication, payments, ai-chat, multilingual, analytics); replaces keyword detection"
           }
         },
         "required": [
@@ -52,7 +59,7 @@
     {
       "name": "blog_explorer",
       "title": "Blog Explorer",
-      "description": "Interactive blog browsing interface.",
+      "description": "Browse published Context Studios blog posts, optionally filtered by search query, tag and language. Returns a short post list (title, excerpt, URL) and renders an interactive list view in hosts that support MCP Apps. Use fetch with a post URL for the full text.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -98,7 +105,7 @@
     {
       "name": "find_local_ai_recipes",
       "title": "Find Local AI Recipes for Hardware",
-      "description": "Recommend local-AI setups for a given hardware: platform + device count, optional goal (quality | balance | speed). Returns the editorial picks for that setup first (with the reason and the recipe's numbers), then all matching recipes by rank (category → value) or by AA intelligence. Every number has category, condition and source_url.",
+      "description": "Recommend local-AI setups for a given hardware: platform + device count, optional goal (quality | balance | speed). Returns the editorial picks for that setup first (with the reason and the recipe's headline number), then the matching recipes by rank (category → value) or by AA intelligence, paginated (limit default 10, max 25; offset/next_offset). Compact rows — call get_local_ai_recipe(slug) for all numbers, weights and sources. Every number has category, condition and source_url.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -136,9 +143,9 @@
             "default": "rank"
           },
           "limit": {
-            "description": "Max recipes after the picks (default 20, max 100)",
+            "description": "Recipes per page after the picks (default 10, max 25)",
             "minimum": 1,
-            "maximum": 50,
+            "maximum": 25,
             "default": 10,
             "examples": [
               5,
@@ -146,6 +153,12 @@
               20
             ],
             "type": "number"
+          },
+          "offset": {
+            "type": "number",
+            "default": 0,
+            "minimum": 0,
+            "description": "Skip this many results; pass next_offset from the previous page (default 0)"
           },
           "locale": {
             "description": "Page locale for returned URLs (default en)",
@@ -179,7 +192,7 @@
     {
       "name": "get_blog_posts",
       "title": "Get Blog Posts",
-      "description": "Search and retrieve published blog posts.",
+      "description": "List published Context Studios blog posts (title, excerpt, tags, URL), optionally filtered by keyword query, tag and language. Default 5 results. Use fetch with a post URL for the full text.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -217,7 +230,7 @@
             "type": "string"
           },
           "limit": {
-            "description": "Maximum number of results to return.",
+            "description": "Number of posts (default 5, max 50)",
             "minimum": 1,
             "maximum": 50,
             "default": 5,

@@ -1,0 +1,11 @@
+# RecoDeals EUR Price, Tax & APR Oracle (17 Markets)
+
+EUR price valuations, 2027 car import taxes, rental yields & Omnibus discounts across 17 markets.
+
+Hosted MCP server `https://recodeals.app/mcp/public`, listed in the official MCP registry as `app.recodeals/price-oracle`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Check a Fair Price** (`shopping.price_oracle_check_fair_price.get`): Looks up current market prices or checks a seller's asking price for a phone, laptop, appliance, car, motorcycle or tyre set across 17 markets (MD, RO, BG, IE, AE, DE, AT, NL, PL, LT, IT, EE, LV, PT, AM, SK, CZ; excludes real estate). Returns prices in EUR as a range (25th, 50th and 75th percentile of comparable listings), reporting used listings, new sealed items on classifieds sites and new items in stores separately because their prices differ. When asking_price is omitted, returns an open price lookup; when asking_price is provided, returns a verdict for each channel (verdict_by_channel). 
+- **Search Catalog Models & Batch-Evaluate Candidate Offers** (`shopping.price_oracle_search_catalog_and_batch_che.search`): Searches catalog models with verified EUR market corridors and evaluates up to 10 candidate offers in a single request across 17 markets (MD, RO, BG, IE, AE, DE, AT, NL, PL, LT, IT, EE, LV, PT, AM, SK, CZ), ranking candidate listings by percentage delta versus observed market medians while enforcing cohort disclosure thresholds. General market information only; not professional advice.
+- **Inspect Country Vehicle, Parallel-Import & Statutory Tire Rules** (`shopping.price_oracle_inspect_vehicle_and_tire_com.get`): Inspects country-specific vehicle, motorcycle, quad, and tyre regulatory flags across 17 markets (MD, RO, BG, IE, AE, DE, AT, NL, PL, LT, IT, EE, LV, PT, AM, SK, CZ), including Chinese parallel-import GB/T charging and WVTA type-approval status, mandatory 3PMSF alpine versus M+S winter tyre rules, UAE 5-year DOT age limits, and off-road ATV road-homologation checks. General regulatory and market reference only; not legal advice and not professional advice.

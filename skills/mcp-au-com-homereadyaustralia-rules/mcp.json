@@ -107,9 +107,46 @@
       "key": "tools.rules_calculate_stamp_duty.get"
     },
     {
-      "name": "first_home_buyer_summary",
-      "title": "Summarise first home buyer rules for a price",
-      "description": "In one call, for an Australian state or territory, a price and a property type: transfer (stamp) duty with any first home buyer exemption or concession and any foreign buyer surcharge, exactly as calculate_stamp_duty works them out (established homes only; for a new home or vacant land, the state's first home buyer duty entries instead); the foreign buyer surcharge entry; the first home owner grant entry, whether it covers the property type and how the price compares with its value caps; the 5% Deposit Scheme price caps and whether the price is at or under each; and the annual land tax and lan",
+      "name": "compare_stamp_duty_states",
+      "title": "Compare stamp duty across Australian states",
+      "description": "Works out transfer (stamp) duty, any foreign buyer surcharge and the total on one price in all eight Australian states and territories, exactly as calculate_stamp_duty does for each, and lists them from the lowest total to the highest. Returns, for each state, the figures, the rate or concession used, exact=false where a lower amount may apply that isn't worked out, notes giving the conditions, and the rules used; and the states with the lowest total. The same price buys different homes in different places, so this compares the rules, not what a buyer in each place would pay. Covers establishe",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "price": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000,
+            "description": "Price (or dutiable value) in whole Australian dollars"
+          },
+          "first_home_buyer": {
+            "type": "boolean",
+            "description": "Every buyer is a first home buyer (default false)"
+          },
+          "live_in": {
+            "type": "boolean",
+            "description": "A buyer will live in it as their home (default: the same as first_home_buyer), as in calculate_stamp_duty"
+          },
+          "foreign_buyer": {
+            "type": "boolean",
+            "description": "Every buyer is a foreign person for each state's surcharge (default false: none is)"
+          }
+        },
+        "required": [
+          "price"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "price": 1
+      },
+      "key": "tools.rules_compare_stamp_duty_states.get"
+    },
+    {
+      "name": "cooling_off_period",
+      "title": "Check the cooling-off period on a home purchase",
+      "description": "Says whether a buyer of a home in an Australian state or territory has a cooling-off period, from HomeReady Australia's cooling-off entries ({state}.cooling_off, read from each state's consumer affairs or government page): how many days (and which kind: business, clear business or clear working days), when the count starts, what the buyer pays or loses if they pull out (worked out on price where the rule gives a percentage), how the buyer can waive it, and the rule used. sale_type private_sale (default), auction or off_the_plan: no state gives a cooling-off period on a purchase at auction, and",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -127,97 +164,95 @@
             ],
             "description": "State or territory where the home is"
           },
+          "sale_type": {
+            "type": "string",
+            "enum": [
+              "private_sale",
+              "auction",
+              "off_the_plan"
+            ],
+            "description": "How the home is bought: private_sale (default), auction, or off_the_plan (a contract for a home not yet built)"
+          },
           "price": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100000000,
-            "description": "Price (or dutiable value) in whole Australian dollars"
-          },
-          "property_type": {
-            "type": "string",
-            "enum": [
-              "established",
-              "new",
-              "vacant_land"
-            ],
-            "description": "established (default), new, or vacant_land. Duty is worked out only for an established home."
-          },
-          "first_home_buyer": {
-            "type": "boolean",
-            "description": "Every buyer is a first home buyer (default true, unlike calculate_stamp_duty: set it to false if any buyer isn't one)"
-          },
-          "live_in": {
-            "type": "boolean",
-            "description": "A buyer will live in it as their home (default: the same as first_home_buyer), as in calculate_stamp_duty"
-          },
-          "foreign_buyer": {
-            "type": "boolean",
-            "description": "Every buyer is a foreign person for the state's surcharge (default false: none is)"
+            "description": "Optional purchase price in whole Australian dollars, to work out the cost of pulling out where the rule gives a percentage"
           }
         },
         "required": [
-          "state",
-          "price"
+          "state"
         ],
         "additionalProperties": false
       },
       "verified": true,
       "testedWith": {
-        "state": "NSW",
-        "price": 1
+        "state": "NSW"
       },
-      "key": "tools.rules_first_home_buyer_summary.get"
+      "key": "tools.rules_cooling_off_period.get"
     },
     {
-      "name": "list_rules",
-      "title": "List Australian property duty rules",
-      "description": "Lists HomeReady's checked rules for Australian stamp (transfer) duty scales, first home buyer exemptions and concessions, foreign buyer surcharges, first home owner grants, the 5% Deposit Scheme's price caps, annual land tax and land tax surcharges for foreign or absentee owners, rental bond limits, regulated electricity prices in the states and territories the Default Market Offer doesn't cover (Victoria, Western Australia and Tasmania; for the ACT and the Northern Territory, the cap on price rises), Victoria's gas connection rules and Default Market Offer electricity prices, by state or terr",
+      "name": "council_rates_estimate",
+      "title": "Estimate council rates for a capital city or growth council",
+      "description": "Works out a year's council general rate on a home for 2026–27 in one of the eight capital cities or ten councils where many first home buyers are buying, from HomeReady Australia's council rates entries (each council's own budget, rates resolution, revenue statement or declaration: City of Sydney, City of Melbourne, Brisbane City Council, City of Perth, City of Adelaide, City of Hobart, the ACT's territory rates for Canberra and City of Darwin; and Blacktown, Penrith and Liverpool in Sydney, Wyndham, Casey and Melton around Melbourne, Moreton Bay, Logan and Ipswich around Brisbane, and Wannero",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "jurisdiction": {
+          "city": {
             "type": "string",
             "enum": [
-              "NSW",
-              "VIC",
-              "QLD",
-              "WA",
-              "SA",
-              "TAS",
-              "ACT",
-              "NT",
-              "AU"
+              "sydney",
+              "melbourne",
+              "brisbane",
+              "perth",
+              "adelaide",
+              "hobart",
+              "canberra",
+              "darwin",
+              "blacktown",
+              "penrith",
+              "liverpool",
+              "wyndham",
+              "casey",
+              "melton",
+              "moreton_bay",
+              "logan",
+              "ipswich",
+              "wanneroo"
             ],
-            "description": "Optional state or territory filter; AU for national rules (FIRB fees, the established-dwelling ban)"
+            "description": "The capital city (canberra for the ACT's rates) or growth council (moreton_bay for the City of Moreton Bay)"
           },
-          "topic": {
+          "value": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "Optional value of the property on the council's own basis (value_basis), in whole dollars, from the rates notice or the valuer; not the price"
+          },
+          "zone": {
             "type": "string",
             "enum": [
-              "battery_rebate",
-              "deposit_scheme",
-              "energy_price_cap",
-              "firb_application_fee",
-              "first_home_buyer",
-              "first_home_owner_grant",
-              "foreign_investment",
-              "foreign_purchaser_surcharge",
-              "gas_connection",
-              "help_to_buy",
-              "land_tax_scale",
-              "land_tax_surcharge",
-              "owner_occupier_concession",
-              "regulated_electricity_price",
-              "rental_bond",
-              "transfer_duty_scale"
+              "low_density",
+              "medium_density"
             ],
-            "description": "Optional topic filter"
+            "description": "Darwin only: low_density (zones LR, RR, R and RL, the default) or medium_density (zones LMR, MR and HR), which sets the minimum"
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Darwin only: the number of separate parts or units on the allotment (default 1); the minimum is multiplied by it"
           }
         },
+        "required": [
+          "city"
+        ],
         "additionalProperties": false
       },
       "verified": true,
-      "testedWith": {},
-      "key": "tools.rules_list_rules.get"
+      "testedWith": {
+        "city": "sydney"
+      },
+      "key": "tools.rules_council_rates_estimate.get"
     }
   ]
 }

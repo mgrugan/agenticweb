@@ -99,7 +99,7 @@
     {
       "name": "get_top_high_alch_items",
       "title": "Get Top High Alch Items",
-      "description": "Deterministically rank the most profitable High Alchemy items in OSRS or RS3 using stable (default), live, or official GE pricing. Call ONCE with the user's filters. If `items` is empty, report that no items matched the filters — do NOT retry with different price_type values or fall back to get_alch_summary/get_healthcheck.",
+      "description": "Deterministically rank the most profitable High Alchemy items in OSRS or RS3 using stable (default), live, or official GE pricing. For low-budget / \"small pockets\" / starter-cash queries (or when the user states a small total GP stack): set `sort_by=\"roi\"`, `max_buy_price=5000` (or an explicit per-item cap if given), and `min_buy_limit=100` so results focus on affordable, high-ROI items rather than expensive 38k–150k+ gp items. Call ONCE with the user's filters. If `items` is empty, report that no items matched the filters — do NOT retry with different price_type values or fall back to get_alc",
       "inputSchema": {
         "properties": {
           "game_version": {
@@ -143,7 +143,7 @@
             ],
             "type": "string",
             "default": "profit",
-            "description": "Sort order: 'profit' (gp per cast), 'roi' (percentage), or 'total_limit_profit' (profit * 4h buy limit)."
+            "description": "Sort order: 'profit' (gp per cast, default), 'roi' (percentage return — best for low-budget / 'small pockets' queries), or 'total_limit_profit' (profit * 4h buy limit)."
           },
           "membership": {
             "enum": [
@@ -166,7 +166,7 @@
               }
             ],
             "default": null,
-            "description": "Optional minimum 4-hour GE buy limit (e.g. 70 or 1000 for bulk alching)."
+            "description": "Optional minimum 4-hour GE buy limit (e.g. 70 or 1000 for bulk alching; use >= 100 for low-budget bulk/cycling)."
           },
           "max_buy_price": {
             "anyOf": [
@@ -179,7 +179,7 @@
               }
             ],
             "default": null,
-            "description": "Optional maximum GE buy price per item in gp."
+            "description": "Optional maximum GE buy price per item in gp (e.g. 5000 for 'small pockets' / low-budget queries)."
           },
           "min_volume": {
             "anyOf": [
@@ -227,40 +227,6 @@
       "verified": true,
       "testedWith": {},
       "key": "tools.alchmate_get_top_high_alch_items.get"
-    },
-    {
-      "name": "get_item_details",
-      "title": "Get Item Details",
-      "description": "Retrieve detailed metadata, alchemy values, stats, and requirements for a single item (calls GET /item/{itemid}/{game_version}). IMPORTANT: When checking High Alchemy profitability for this item, ALWAYS also call `get_item_price(itemid=561, game_version=...)` to get the current Nature Rune price rather than assuming or omitting the rune cost.",
-      "inputSchema": {
-        "properties": {
-          "itemid": {
-            "description": "Numeric RuneScape item ID (0-40000).",
-            "maximum": 40000,
-            "minimum": 0,
-            "type": "integer"
-          },
-          "game_version": {
-            "enum": [
-              "osrs",
-              "rs3"
-            ],
-            "type": "string",
-            "default": "osrs",
-            "description": "Game version: 'osrs' or 'rs3'."
-          }
-        },
-        "required": [
-          "itemid"
-        ],
-        "type": "object",
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {
-        "itemid": 0
-      },
-      "key": "tools.alchmate_get_item_details.get"
     },
     {
       "name": "get_item_price",

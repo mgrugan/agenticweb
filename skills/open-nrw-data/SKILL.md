@@ -6,13 +6,13 @@ Open data published by open NRW: search its datasets, see their details and down
 - **Website:** https://open.nrw
 - **API:** https://open.nrw/api/3/action
 - **robots.txt:** 57 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the datasets published on open NRW
 
-`government.open_nrw_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~591 ms
+`government.open_nrw_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~1029 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,11 +32,11 @@ Example:
 
 ### Get a dataset's details and download links on open NRW
 
-`government.open_nrw_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~757 ms
+`government.open_nrw_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~419 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
-| `id` | yes | string | `"_1667820142"` |
+| `id` | yes | string | `"geburtenbuch-koln-2019-k"` |
 
 Example:
 
@@ -44,7 +44,7 @@ Example:
 {
   "action": "government.open_nrw_data_dataset.get",
   "inputs": {
-    "id": "_1667820142"
+    "id": "geburtenbuch-koln-2019-k"
   }
 }
 ```

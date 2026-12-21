@@ -1,8 +1,8 @@
-# com.787daily/mcp
+# 787daily — Puerto Rico
 
-Puerto Rico news summaries and live island conditions from 787daily, read-only over MCP.
+Puerto Rico news, live power, water, ferry and storm status, and the On the Water guide. Read-only.
 
-Hosted MCP server `https://mcp.787daily.com/mcp`, listed in the official MCP registry as `com.787daily/mcp`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.787daily.com/mcp`, listed in the official MCP registry as `com.787daily/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

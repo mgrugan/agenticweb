@@ -6,7 +6,7 @@ Jewish holidays and Hebrew dates for any year, for planning school calendars and
 - **Website:** https://www.hebcal.com/home/developer-apis
 - **API:** https://www.hebcal.com
 - **robots.txt:** 6 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -35,7 +35,7 @@ Example:
 
 ### Jewish holidays in a year
 
-`data.hebcal_calendar2.get` · `GET /hebcal` · passed 3/3 live tests, ~101 ms
+`data.hebcal_calendar2.get` · `GET /hebcal` · passed 3/3 live tests, ~218 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

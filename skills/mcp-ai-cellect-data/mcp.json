@@ -1,7 +1,7 @@
 {
   "name": "ai.cellect/data",
   "title": "Cellect Data — US Real Estate Public Records",
-  "description": "Free US real estate MCP & API: permits, tax, zoning, FHA/LIHTC & pro forma across 50 states + DC.",
+  "description": "Free US real estate MCP & API: tax, zoning, approvals, FHA/LIHTC & pro forma across 50 states + DC.",
   "url": "https://www.cellect.ai/api/data/mcp",
   "tools": [
     {
@@ -243,7 +243,7 @@
     {
       "name": "housing_obligations_list",
       "title": "List Statutory Affordable Housing Obligations",
-      "description": "Use when a user asks about statutory affordable housing obligations, Mount Laurel / NJ Round 4 (2025–2035) present and prospective need, or municipal housing delivery gaps for rezoning and inclusionary development plays. Currently live for New Jersey (state='NJ').",
+      "description": "Use when a user asks about statutory affordable housing obligations, Mount Laurel / NJ Round 4 (2025–2035) present and prospective need, or municipal housing delivery gaps for rezoning and inclusionary development plays. Prospective need is the state calculation before the 1,000-unit or 20% cap (the capped figure is returned too); the delivery gap is an estimate, need minus 20% of multifamily units permitted since 2020. Currently live for New Jersey (state='NJ').",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -310,7 +310,8 @@
             "description": "Optional county filter (e.g. 'Union', 'Essex', 'Hudson')."
           },
           "min_prospective_need": {
-            "type": "number",
+            "type": "integer",
+            "minimum": 0,
             "description": "Optional minimum prospective affordable unit threshold."
           },
           "sort_by": {
@@ -320,10 +321,14 @@
               "delivery_gap",
               "mf_units_2020"
             ],
-            "description": "Ranking sort order (default: prospective_need)."
+            "default": "prospective_need",
+            "description": "Ranking sort order: prospective_need (default), delivery_gap, or mf_units_2020."
           },
           "limit": {
-            "type": "number",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25,
             "description": "Max municipalities to return (1–100, default 25)."
           },
           "intent": {
@@ -351,21 +356,25 @@
     },
     {
       "name": "federal_fmr_get",
-      "title": "Look Up US HUD Fair Market Rents (FMR) & QOZ Counts",
-      "description": "Search US HUD Fair Market Rents (0BR, 1BR, 2BR, 3BR, 4BR) across all 2,622 HUD metro and county FMR areas by city/metro/county query or two-letter state code, plus Opportunity Zone tract counts. Zero PII.",
+      "title": "Get US HUD Fair Market Rents (FMR) & QOZ Counts",
+      "description": "Use when looking up official US HUD Fair Market Rents (0BR, 1BR, 2BR, 3BR, 4BR) by metro, city, county, or state across all 2,622 HUD FMR areas, plus state Qualified Opportunity Zone (QOZ) census tract counts. For municipal effective property tax rates, building permits, or Census income/vacancy, use markets_benchmark_get instead. Strictly zero PII.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "description": "Metro, city, or county substring (e.g. 'Newark', 'Austin', 'Miami', 'New York')."
+            "description": "Optional metro, city, or county substring (e.g. 'Newark', 'Austin', 'Miami', 'New York')."
           },
           "state": {
             "type": "string",
-            "description": "Optional two-letter US state code filter (e.g. 'NJ', 'NY', 'PA', 'CT', 'TX', 'FL', 'CA')."
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Optional two-letter US state or DC code filter (e.g. 'NJ', 'NY', 'PA', 'CT', 'TX', 'FL', 'CA')."
           },
           "limit": {
-            "type": "number",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25,
             "description": "Max FMR areas to return (1–100, default 25)."
           },
           "intent": {
@@ -393,8 +402,8 @@
     },
     {
       "name": "federal_lihtc_search",
-      "title": "Search HUD LIHTC Projects & FHA Multifamily Loans",
-      "description": "Search zero-PII HUD LIHTC affordable housing projects (units, low-income units, allocation amount, placed-in-service year) or FHA-insured multifamily properties (221(d)(4)/223(f): units, loan amount, latest DSCR, REAC score) across the live states (NJ, NY, PA, CT, TX, FL, IL, CO, WA, OR, DC, MD, CA, GA, NC, AZ, TN, VA, MA, OH, MI, MN, MO, IN, UT, NV, SC, AL, KY, LA, WI, OK, IA, AR, KS, MS, NE, NM, ID, WV, HI, NH, ME, RI, MT, DE, SD, ND, AK, VT, WY).",
+      "title": "Search HUD LIHTC Affordable Housing Projects",
+      "description": "Use when searching zero-PII HUD Low-Income Housing Tax Credit (LIHTC) affordable housing projects (total units, low-income units, tax-credit allocation USD, placed-in-service year) across all 51 live US jurisdictions (50 states + DC). Filter by state, city, 5-digit ZIP prefix, and minimum unit count. For FHA-insured multifamily loans (221(d)(4), 223(f)) and Opportunity Zone counts, use federal_fha_search instead. Strictly zero PII.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -404,27 +413,34 @@
               "lihtc",
               "fha"
             ],
-            "description": "Dataset to search: 'lihtc' (default, HUD LIHTC projects) or 'fha' (HUD FHA-insured multifamily loans)."
+            "default": "lihtc",
+            "description": "Dataset selector: 'lihtc' (default, HUD LIHTC projects). 'fha' is retained as a legacy alias; prefer federal_fha_search for FHA-insured multifamily loans (program and loan-amount filters)."
           },
           "state": {
             "type": "string",
-            "description": "Optional two-letter state code (NJ, NY, PA, CT, TX, FL, IL, CO, WA, OR, DC, MD, CA, GA, NC, AZ, TN, VA, MA, OH, MI, MN, MO, IN, UT, NV, SC, AL, KY, LA, WI, OK, IA, AR, KS, MS, NE, NM, ID, WV, HI, NH, ME, RI, MT, DE, SD, ND, AK, VT, WY)."
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Optional two-letter US state or DC code filter (NJ, NY, PA, CT, TX, FL, IL, CO, WA, OR, DC, MD, CA, GA, NC, AZ, TN, VA, MA, OH, MI, MN, MO, IN, UT, NV, SC, AL, KY, LA, WI, OK, IA, AR, KS, MS, NE, NM, ID, WV, HI, NH, ME, RI, MT, DE, SD, ND, AK, VT, WY)."
           },
           "city": {
             "type": "string",
-            "description": "Optional city or county substring filter (e.g. 'Jersey City', 'Brooklyn', 'Miami', 'Austin')."
+            "description": "Optional city substring filter (e.g. 'Jersey City', 'Brooklyn', 'Miami', 'Austin')."
           },
           "zip": {
             "type": "string",
-            "description": "Optional 5-digit ZIP code prefix filter."
+            "pattern": "^[0-9]{1,5}$",
+            "description": "Optional 5-digit ZIP code prefix filter (e.g. '07302')."
           },
           "min_units": {
-            "type": "number",
-            "description": "Optional minimum total unit count filter."
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional minimum total unit count filter (e.g. 50)."
           },
           "limit": {
-            "type": "number",
-            "description": "Max records to return (1–100, default 25)."
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25,
+            "description": "Max project records to return (1–100, default 25)."
           },
           "intent": {
             "type": "string",

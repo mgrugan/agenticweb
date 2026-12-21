@@ -6,13 +6,13 @@ Day-ahead wholesale electricity prices for European bidding zones, from Fraunhof
 - **Website:** https://api.energy-charts.info/
 - **API:** https://api.energy-charts.info
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Hourly day-ahead electricity prices for a zone
 
-`finance.energy_charts_power_power.get` · `GET /price` · passed 3/3 live tests, ~513 ms
+`finance.energy_charts_power_power.get` · `GET /price` · passed 3/3 live tests, ~465 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -34,5 +34,4 @@ Example:
 ## Site map
 
 Crawled 1 page(s) on https://api.energy-charts.info.
-Publishes llms.txt.
 

@@ -6,13 +6,13 @@ Open data published by Open Data Pakistan: search its datasets, see their detail
 - **Website:** https://opendata.com.pk
 - **API:** https://opendata.com.pk/api/3/action
 - **robots.txt:** 5 rules apply, crawl delay 10s
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the datasets published on Open Data Pakistan
 
-`government.opendata_pk_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~750 ms
+`government.opendata_pk_data_datasets.search` · `GET /package_search` · passed 3/3 live tests, ~403 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Get a dataset's details and download links on Open Data Pakistan
 
-`government.opendata_pk_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~938 ms
+`government.opendata_pk_data_dataset.get` · `GET /package_show` · passed 3/3 live tests, ~303 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,11 +51,11 @@ Example:
 
 ### Get rows from any data table on Open Data Pakistan
 
-`government.opendata_pk_data_rows.search` · `GET /datastore_search` · passed 3/3 live tests, ~634 ms
+`government.opendata_pk_data_rows.search` · `GET /datastore_search` · passed 3/3 live tests, ~347 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
-| `resource_id` | yes | string | `"62edc0ad-f1e2-426d-944e-e3442c9e12a9"` |
+| `resource_id` | yes | string | `"b243de3d-2de8-409a-9cb6-a0ccecdb9079"` |
 | `q` | no | string |  |
 | `limit` | no | integer | `10` |
 
@@ -65,7 +65,7 @@ Example:
 {
   "action": "government.opendata_pk_data_rows.search",
   "inputs": {
-    "resource_id": "62edc0ad-f1e2-426d-944e-e3442c9e12a9",
+    "resource_id": "b243de3d-2de8-409a-9cb6-a0ccecdb9079",
     "limit": 10
   }
 }

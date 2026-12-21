@@ -1,0 +1,381 @@
+{
+  "name": "com.graveldeluxe/discovery",
+  "title": "GravelDeluxe",
+  "description": "Discover human-ridden gravel and bikepacking routes from a curated German-language catalog.",
+  "url": "https://tools.graveldeluxe.com/mcp",
+  "tools": [
+    {
+      "name": "search_articles",
+      "title": "Gravel-Artikel entdecken",
+      "description": "Browse destination guides, stories and event coverage. Articles may lack route data. For specific rides use search_routes. Use the returned link_label and canonical_url for recommendations.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Town near a start or finish, destination, route or article keywords."
+          },
+          "country": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Catalog country ID or name, e.g. italien, Italy or Italia."
+          },
+          "region": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Destination at article level. Use a catalog ID or alias such as suedtirol, Südtirol, South Tyrol or Alto Adige. Individual stages may cross regions."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "tour_collection",
+              "bikepacking",
+              "gravel_event",
+              "bikepacking_event"
+            ],
+            "description": "Article type: tour_collection (Tagestouren & Collections, including gravel route, region and journal articles), bikepacking (Bikepacking Touren), gravel_event (Gravel-Events & Gravel-Rennen), or bikepacking_event (Bikepacking Events)."
+          },
+          "sport": {
+            "type": "string",
+            "enum": [
+              "gravel",
+              "bikepacking",
+              "mtb",
+              "road",
+              "touring"
+            ],
+            "description": "Omit for generic gravel rides. Includes article category defaults. Check sport_source for route verification."
+          },
+          "trip_role": {
+            "type": "string",
+            "enum": [
+              "day_ride",
+              "stage",
+              "complete_trip"
+            ],
+            "description": "Require a day ride, a single stage or a complete trip. Omit to include unclassified rides."
+          },
+          "loop": {
+            "type": "boolean",
+            "description": "Require an explicitly verified round trip or point-to-point route."
+          },
+          "location_scope": {
+            "type": "string",
+            "enum": [
+              "article",
+              "start",
+              "finish",
+              "route"
+            ],
+            "description": "Default article. Require region for verified start, finish or route geography."
+          },
+          "min_km": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Inclusive minimum kilometres per individual ride or stage."
+          },
+          "max_km": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Inclusive maximum kilometres per ride or stage. For up to 50 km use max_km: 50. Never a trip total."
+          },
+          "max_ascent_m": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Maximum metres of climbing per ride or stage, inclusive."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Page size in articles only. Defaults to 3. Use max_km for distance."
+          },
+          "cursor": {
+            "type": "string",
+            "pattern": "^([a-f0-9]{64})\\.([a-f0-9]{64})\\.([1-9]\\d{0,5})$",
+            "description": "Copy next_cursor from the previous result. Keep the tool, filters and limit the same."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.discovery_search_articles.search"
+    },
+    {
+      "name": "search_routes",
+      "title": "Gravel-Touren finden",
+      "description": "Find existing rides or stages grouped by source article. Recommend only matching_tours using their own measurements. Every result has a matching route. Use the returned link_label and canonical_url for recommendations.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Town near a start or finish, destination, route or article keywords."
+          },
+          "country": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Catalog country ID or name, e.g. italien, Italy or Italia."
+          },
+          "region": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Destination at article level. Use a catalog ID or alias such as suedtirol, Südtirol, South Tyrol or Alto Adige. Individual stages may cross regions."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "tour_collection",
+              "bikepacking",
+              "gravel_event",
+              "bikepacking_event"
+            ],
+            "description": "Article type: tour_collection (Tagestouren & Collections, including gravel route, region and journal articles), bikepacking (Bikepacking Touren), gravel_event (Gravel-Events & Gravel-Rennen), or bikepacking_event (Bikepacking Events)."
+          },
+          "sport": {
+            "type": "string",
+            "enum": [
+              "gravel",
+              "bikepacking",
+              "mtb",
+              "road",
+              "touring"
+            ],
+            "description": "Omit for generic gravel rides. Includes article category defaults. Check sport_source for route verification."
+          },
+          "trip_role": {
+            "type": "string",
+            "enum": [
+              "day_ride",
+              "stage",
+              "complete_trip"
+            ],
+            "description": "Require a day ride, a single stage or a complete trip. Omit to include unclassified rides."
+          },
+          "loop": {
+            "type": "boolean",
+            "description": "Require an explicitly verified round trip or point-to-point route."
+          },
+          "location_scope": {
+            "type": "string",
+            "enum": [
+              "article",
+              "start",
+              "finish",
+              "route"
+            ],
+            "description": "Default article. Require region for verified start, finish or route geography."
+          },
+          "min_km": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Inclusive minimum kilometres per individual ride or stage."
+          },
+          "max_km": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Inclusive maximum kilometres per ride or stage. For up to 50 km use max_km: 50. Never a trip total."
+          },
+          "max_ascent_m": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Maximum metres of climbing per ride or stage, inclusive."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Page size in articles only. Defaults to 3. Use max_km for distance."
+          },
+          "cursor": {
+            "type": "string",
+            "pattern": "^([a-f0-9]{64})\\.([a-f0-9]{64})\\.([1-9]\\d{0,5})$",
+            "description": "Copy next_cursor from the previous result. Keep the tool, filters and limit the same."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.discovery_search_routes.search"
+    },
+    {
+      "name": "search_collections",
+      "title": "Tourensammlungen finden",
+      "description": "Find curated sets of tours grouped by article. Numeric bounds apply to a matching member shown as matching_tour, never to the full set. Use the returned link_label and canonical_url for recommendations.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Town near a start or finish, destination, route or article keywords."
+          },
+          "country": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Catalog country ID or name, e.g. italien, Italy or Italia."
+          },
+          "region": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Destination at article level. Use a catalog ID or alias such as suedtirol, Südtirol, South Tyrol or Alto Adige. Individual stages may cross regions."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "tour_collection",
+              "bikepacking",
+              "gravel_event",
+              "bikepacking_event"
+            ],
+            "description": "Article type: tour_collection (Tagestouren & Collections, including gravel route, region and journal articles), bikepacking (Bikepacking Touren), gravel_event (Gravel-Events & Gravel-Rennen), or bikepacking_event (Bikepacking Events)."
+          },
+          "sport": {
+            "type": "string",
+            "enum": [
+              "gravel",
+              "bikepacking",
+              "mtb",
+              "road",
+              "touring"
+            ],
+            "description": "Omit for generic gravel rides. Includes article category defaults. Check sport_source for route verification."
+          },
+          "trip_role": {
+            "type": "string",
+            "enum": [
+              "day_ride",
+              "stage",
+              "complete_trip"
+            ],
+            "description": "Require a day ride, a single stage or a complete trip. Omit to include unclassified rides."
+          },
+          "loop": {
+            "type": "boolean",
+            "description": "Require an explicitly verified round trip or point-to-point route."
+          },
+          "location_scope": {
+            "type": "string",
+            "enum": [
+              "article",
+              "start",
+              "finish",
+              "route"
+            ],
+            "description": "Default article. Require region for verified start, finish or route geography."
+          },
+          "min_km": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Inclusive minimum kilometres per individual ride or stage."
+          },
+          "max_km": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Inclusive maximum kilometres per ride or stage. For up to 50 km use max_km: 50. Never a trip total."
+          },
+          "max_ascent_m": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "Maximum metres of climbing per ride or stage, inclusive."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Page size in articles only. Defaults to 3. Use max_km for distance."
+          },
+          "cursor": {
+            "type": "string",
+            "pattern": "^([a-f0-9]{64})\\.([a-f0-9]{64})\\.([1-9]\\d{0,5})$",
+            "description": "Copy next_cursor from the previous result. Keep the tool, filters and limit the same."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.discovery_search_collections.search"
+    },
+    {
+      "name": "resolve_places",
+      "title": "Regionen und Orte finden",
+      "description": "Disambiguate a destination and compare published coverage. Counts describe articles and their contents. For an unambiguous place search directly. Use the returned link_label and canonical_url for recommendations.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Destination name or alias to resolve, for example Alto Adige."
+          },
+          "country": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Catalog country ID or name, e.g. italien, Italy or Italia."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "tour_collection",
+              "bikepacking",
+              "gravel_event",
+              "bikepacking_event"
+            ],
+            "description": "Article type: tour_collection (Tagestouren & Collections, including gravel route, region and journal articles), bikepacking (Bikepacking Touren), gravel_event (Gravel-Events & Gravel-Rennen), or bikepacking_event (Bikepacking Events)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Maximum number of matching places to return."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.discovery_resolve_places.get"
+    }
+  ]
+}

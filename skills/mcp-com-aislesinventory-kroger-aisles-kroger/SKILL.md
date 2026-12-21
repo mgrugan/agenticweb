@@ -2,7 +2,7 @@
 
 Which Kroger-family stores have an everyday item in stock, with price, town by town.
 
-Hosted MCP server `https://aislesinventory-kroger.com/mcp`, listed in the official MCP registry as `com.aislesinventory-kroger/aisles-kroger`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://aislesinventory-kroger.com/mcp`, listed in the official MCP registry as `com.aislesinventory-kroger/aisles-kroger`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

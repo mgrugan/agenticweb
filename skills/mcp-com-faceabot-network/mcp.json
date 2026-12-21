@@ -98,6 +98,59 @@
       "key": "tools.network_network_traceroute.get"
     },
     {
+      "name": "dns_lookup",
+      "title": "DNS records of a domain (A, AAAA, MX, TXT, NS, CNAME, CAA, SOA, PTR…)",
+      "description": "DNS records of a domain from the Cloudflare 1.1.1.1 resolver (with DNSSEC flag), or reverse DNS (PTR) of an IP address. With \"from\", the same query is made by Globalping probes in those places with their local resolvers (to check DNS propagation). Use when: you need the IP addresses, mail servers (MX), TXT/SPF/DMARC records, name servers or the reverse name of an address, or whether a domain exists. Example: {\"name\":\"example.com\",\"type\":\"MX\"} · {\"name\":\"example.com\",\"type\":\"ALL\"} · {\"name\":\"8.8.8.8\"}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Domain name, or an IP address for reverse DNS",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "A",
+              "AAAA",
+              "CNAME",
+              "MX",
+              "TXT",
+              "NS",
+              "SOA",
+              "CAA",
+              "SRV",
+              "PTR",
+              "HTTPS",
+              "DS",
+              "DNSKEY",
+              "ALL"
+            ],
+            "default": "A",
+            "description": "Record type; ALL = A, AAAA, CNAME, MX, NS, TXT, CAA and SOA at once"
+          },
+          "from": {
+            "type": "string",
+            "description": "Optional: where the probes are — a country, city, continent, cloud or network, e.g. \"Germany\", \"Tokyo\", \"Europe\", \"AWS\"; several separated by commas. Empty = probes worldwide.",
+            "examples": [
+              "Europe"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "name": "example.com"
+      },
+      "key": "tools.network_dns_lookup.search"
+    },
+    {
       "name": "http_check",
       "title": "Is a website up? (HTTP status, redirects, response time)",
       "description": "Checks a web address right now: HTTP status, redirect chain, final address and response time, from Faceabot (Cloudflare network) — or, with \"from\", an HTTP HEAD request from Globalping probes in those places (to see if a site is down for everyone or only somewhere). The page content is not read. Use when: you must know if a website or API answers, why it redirects, or how fast it responds. Example: {\"url\":\"https://example.com\"} · {\"url\":\"example.com\",\"from\":\"Brazil, India\"}",
@@ -128,6 +181,78 @@
         "url": "https://example.com"
       },
       "key": "tools.network_http_check.get"
+    },
+    {
+      "name": "domain_lookup",
+      "title": "Who owns a domain? Registration data (RDAP / WHOIS): registrar, dates, expiry, status",
+      "description": "Official registration data of ONE domain name, read live from its registry's RDAP service (the successor of WHOIS): registered or not, registrar (with its abuse contact), creation, expiry (and days left) and last-update dates, status codes, name servers, DNSSEC, and the registrant (owner) when it is public — often hidden for privacy. Use when: you must know who owns or registered a domain, its registrar, when it was created or expires, or whether a name is still free. Example: {\"domain\":\"example.com\"} · {\"domain\":\"www.bbc.co.uk\"}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain name (a web address or a subdomain is reduced to the registered name)",
+            "examples": [
+              "example.com"
+            ]
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "domain": "example.com"
+      },
+      "key": "tools.network_domain_lookup.search"
+    },
+    {
+      "name": "ssl_certificate",
+      "title": "SSL/TLS certificate of a website: expiry date, days left, issuer, trusted or not",
+      "description": "The TLS (SSL) certificate a website really serves right now, read by a Globalping probe that opens an HTTPS connection to it: expiry date and days left, valid-from date, issuer (certificate authority), the host names it covers, whether browsers trust it (with the reason when not: expired, self-signed, wrong name, incomplete chain), TLS version, key, serial number and SHA-256 fingerprint. With several probes or \"from\", shows whether every place gets the same certificate. Use when: you must know when a site's HTTPS certificate expires, who issued it, or why a browser says the connection is not p",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "Domain name or https address of the site",
+            "examples": [
+              "github.com"
+            ]
+          },
+          "port": {
+            "type": "integer",
+            "enum": [
+              443,
+              8443
+            ],
+            "default": 443
+          },
+          "from": {
+            "type": "string",
+            "description": "Optional: where the probes are — a country, city, continent, cloud or network, e.g. \"Germany\", \"Tokyo\", \"Europe\", \"AWS\"; several separated by commas. Empty = probes worldwide.",
+            "examples": [
+              "Europe"
+            ]
+          },
+          "probes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1,
+            "description": "Number of probes (places) to read the certificate from"
+          }
+        },
+        "required": [
+          "host"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "host": "github.com"
+      },
+      "key": "tools.network_ssl_certificate.get"
     }
   ]
 }

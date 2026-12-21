@@ -6,13 +6,13 @@ Live crypto derivatives data from Deribit, the largest crypto options exchange: 
 - **Website:** https://docs.deribit.com/
 - **API:** https://www.deribit.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current index price
 
-`finance.deribit_derivatives_index.get` · `GET /api/v2/public/get_index_price` · passed 3/3 live tests, ~114 ms
+`finance.deribit_derivatives_index.get` · `GET /api/v2/public/get_index_price` · passed 3/3 live tests, ~144 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Quote, mark price, open interest and funding for an instrument
 
-`finance.deribit_derivatives_derivatives.get` · `GET /api/v2/public/ticker` · passed 3/3 live tests, ~104 ms
+`finance.deribit_derivatives_derivatives.get` · `GET /api/v2/public/ticker` · passed 3/3 live tests, ~133 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Hourly realised volatility of a currency over the past two weeks
 
-`finance.deribit_derivatives_volatility.get` · `GET /api/v2/public/get_historical_volatility` · passed 3/3 live tests, ~139 ms
+`finance.deribit_derivatives_volatility.get` · `GET /api/v2/public/get_historical_volatility` · passed 3/3 live tests, ~123 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

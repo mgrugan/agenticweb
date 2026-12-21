@@ -6,13 +6,13 @@ Get the status of every Chicago 'L' and bus route and current service alerts for
 - **Website:** https://www.transitchicago.com/developers/alerts/
 - **API:** https://www.transitchicago.com
 - **robots.txt:** 18 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Status of all routes
 
-`travel.us_cta_customer_aler_transit.get` · `GET /api/1.0/routes.aspx` · passed 3/3 live tests, ~133 ms
+`travel.us_cta_customer_aler_transit.get` · `GET /api/1.0/routes.aspx` · passed 3/3 live tests, ~149 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Service alerts for a route
 
-`travel.us_cta_customer_aler_transit2.get` · `GET /api/1.0/alerts.aspx` · passed 3/3 live tests, ~71 ms
+`travel.us_cta_customer_aler_transit2.get` · `GET /api/1.0/alerts.aspx` · passed 3/3 live tests, ~85 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

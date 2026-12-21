@@ -1,8 +1,8 @@
-# Gami Lab: European Public Tenders (30 Countries)
+# Gami Lab: European Public Tenders Feed (30 Countries: 27 EU + NO + CH + UK)
 
-Daily live European public tenders across 30 countries & 20 industries. Read-only, 0% PII.
+Public read-only MCP server for European tenders across 30 countries. 0% PII, no login.
 
-Hosted MCP server `https://mcp.gamilab.ai/tenders/mcp`, listed in the official MCP registry as `ai.gamilab/gamilab-eu-tenders`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.gamilab.ai/tenders/mcp`, listed in the official MCP registry as `ai.gamilab/gamilab-eu-tenders`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

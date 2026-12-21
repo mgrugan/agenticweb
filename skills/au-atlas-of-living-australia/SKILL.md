@@ -6,13 +6,13 @@ Search Australia's national biodiversity database for any species by common or s
 - **Website:** https://docs.ala.org.au
 - **API:** https://api.ala.org.au
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Australian species
 
-`science.au_atlas_of_living_a_biodiversity.search` · `GET /species/search` · passed 3/3 live tests, ~300 ms
+`science.au_atlas_of_living_a_biodiversity.search` · `GET /species/search` · passed 3/3 live tests, ~506 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

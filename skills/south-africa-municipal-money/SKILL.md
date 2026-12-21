@@ -6,13 +6,13 @@ National Treasury's audited and budgeted finances of every South African municip
 - **Website:** https://municipaldata.treasury.gov.za/docs
 - **API:** https://municipaldata.treasury.gov.za
 - **robots.txt:** 1 rules apply, crawl delay 120s
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the available data sets
 
-`government.south_africa_municip_municipal_finance.list` · `GET /api/cubes` · passed 3/3 live tests, ~953 ms
+`government.south_africa_municip_municipal_finance.list` · `GET /api/cubes` · passed 3/3 live tests, ~725 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Financial line items for a municipality
 
-`government.south_africa_municip_municipal_finance.get` · `GET /api/cubes/{cube}/facts` · passed 3/3 live tests, ~3537 ms
+`government.south_africa_municip_municipal_finance.get` · `GET /api/cubes/{cube}/facts` · passed 3/3 live tests, ~1541 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

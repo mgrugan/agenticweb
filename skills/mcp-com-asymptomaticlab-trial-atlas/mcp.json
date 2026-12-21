@@ -1,0 +1,197 @@
+{
+  "name": "com.asymptomaticlab/trial-atlas",
+  "title": "Asymptomatic Lab — Trial Failure Autopsy Atlas",
+  "description": "3,217 AI-adjudicated trial autopsies across 7 mechanism pillars with Open Targets & OpenFDA FAERS",
+  "url": "https://asymptomaticlab.com/mcp",
+  "tools": [
+    {
+      "name": "search_trial_autopsies",
+      "title": "Search Trial Autopsies",
+      "description": "Search the AI-adjudicated trial-autopsy atlas across all seven mechanism pillars (GLP-1, SGLT2, senolytic, metabolic insulin-sensitizer, vascular-neuro, neuroinflammation/microglia and mitochondrial/synaptic neuroprotection trials in Alzheimer's disease and vascular aging) by full text and fixed-schema classification axes. Returns trial summaries with outcome driver, hypothesis status and model-generated design note (not advice).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Full-text terms matched against NCT id, title, conditions, interventions, model rationales, model-generated design note (not advice) and evidence quotes (all terms must match)."
+          },
+          "mechanism_class": {
+            "type": "string",
+            "enum": [
+              "GLP1_INCRETIN",
+              "SGLT2_INHIBITOR",
+              "SENOLYTIC_AGING",
+              "METABOLIC_INSULIN_SENSITIZER",
+              "VASCULAR_NEURO_REPURPOSING",
+              "NEUROINFLAMMATION_MICROGLIA",
+              "MITOCHONDRIAL_SYNAPTIC_NEUROPROTECTION"
+            ],
+            "description": "Mechanism pillar."
+          },
+          "disease_focus": {
+            "type": "string",
+            "enum": [
+              "ALZHEIMER_NEURO",
+              "VASCULAR_AGING",
+              "OUT_OF_SCOPE_INDICATION"
+            ],
+            "description": "Disease focus of the trial."
+          },
+          "indication_relevance": {
+            "type": "string",
+            "enum": [
+              "IN_SCOPE_PRIMARY",
+              "BORDERLINE_METABOLIC_VASCULAR",
+              "OUT_OF_SCOPE_INDICATION"
+            ],
+            "description": "IN_SCOPE_PRIMARY restricts to Alzheimer/neuro and vascular-aging trials."
+          },
+          "primary_driver": {
+            "type": "string",
+            "enum": [
+              "POSITIVE_EFFICACY_SIGNAL",
+              "INSUFFICIENT_EVIDENCE",
+              "OPERATIONAL_NON_BIOLOGICAL_STOP",
+              "TRIAL_DESIGN_OR_ENDPOINT_INSENSITIVITY",
+              "INADEQUATE_DOSING_OR_BBB_EXPOSURE",
+              "DOSE_LIMITING_TOXICITY_OR_INTOLERANCE",
+              "LATE_STAGE_DISEASE_INTERVENTION",
+              "BIOLOGICAL_TARGET_FAILURE"
+            ],
+            "description": "Adjudicated primary root-cause driver of the outcome."
+          },
+          "biological_hypothesis_status": {
+            "type": "string",
+            "enum": [
+              "SUPPORTED_BY_POSITIVE_SIGNAL",
+              "VIABLE_WITH_TRIAL_REDESIGN",
+              "REQUIRES_PK_OR_BIOMARKER_BRIDGE",
+              "FALSIFIED_DO_NOT_REPEAT"
+            ],
+            "description": "Adjudicated status of the biological hypothesis."
+          },
+          "cns_exposure_adequacy": {
+            "type": "string",
+            "enum": [
+              "ADEQUATE",
+              "INADEQUATE",
+              "UNKNOWN",
+              "NOT_APPLICABLE"
+            ],
+            "description": "CNS / CSF exposure adequacy."
+          },
+          "human_genetic_evidence_tier": {
+            "type": "string",
+            "enum": [
+              "STRONG",
+              "MODERATE",
+              "WEAK",
+              "NONE",
+              "NOT_AVAILABLE"
+            ],
+            "description": "Open Targets genetic tier (inflated by the cardiovascular-disease umbrella; see caveats)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.trial_atlas_search_trial_autopsies.search"
+    },
+    {
+      "name": "find_salvageable_trials",
+      "title": "List trials flagged as stopped or design-limited",
+      "description": "List trials that software classified as design-limited (VIABLE_WITH_TRIAL_REDESIGN rows) and, optionally, as operational (non-biological) stops, ordered by indication relevance and classification confidence, each with its model-generated design note (not advice). Labels are software-assigned; not a recommendation to run a trial. Falsified rows, off-pillar rows, extension studies and rows stopped because a parent study failed are excluded.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mechanism_class": {
+            "type": "string",
+            "enum": [
+              "GLP1_INCRETIN",
+              "SGLT2_INHIBITOR",
+              "SENOLYTIC_AGING",
+              "METABOLIC_INSULIN_SENSITIZER",
+              "VASCULAR_NEURO_REPURPOSING",
+              "NEUROINFLAMMATION_MICROGLIA",
+              "MITOCHONDRIAL_SYNAPTIC_NEUROPROTECTION"
+            ],
+            "description": "Restrict to one mechanism pillar."
+          },
+          "indication_relevance": {
+            "type": "string",
+            "enum": [
+              "IN_SCOPE_PRIMARY",
+              "BORDERLINE_METABOLIC_VASCULAR",
+              "OUT_OF_SCOPE_INDICATION",
+              "ALL"
+            ],
+            "default": "IN_SCOPE_PRIMARY",
+            "description": "Relevance stratum; ALL disables the filter."
+          },
+          "include_operational_stops": {
+            "type": "boolean",
+            "default": true
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.trial_atlas_find_salvageable_trials.search"
+    },
+    {
+      "name": "get_mechanism_scorecard",
+      "title": "Get Mechanism Scorecard",
+      "description": "Cross-tabulated scorecard per mechanism pillar (hypothesis status, primary driver, outcome category, target verdict, CNS exposure, genetic tier) with software-generated pillar summaries and methodology caveats.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mechanism_class": {
+            "type": "string",
+            "enum": [
+              "GLP1_INCRETIN",
+              "SGLT2_INHIBITOR",
+              "SENOLYTIC_AGING",
+              "METABOLIC_INSULIN_SENSITIZER",
+              "VASCULAR_NEURO_REPURPOSING",
+              "NEUROINFLAMMATION_MICROGLIA",
+              "MITOCHONDRIAL_SYNAPTIC_NEUROPROTECTION"
+            ],
+            "description": "Restrict to one pillar; omit for all seven."
+          },
+          "indication_relevance": {
+            "type": "string",
+            "enum": [
+              "IN_SCOPE_PRIMARY",
+              "BORDERLINE_METABOLIC_VASCULAR",
+              "OUT_OF_SCOPE_INDICATION"
+            ],
+            "description": "Stratify by relevance; omit for all rows."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.trial_atlas_get_mechanism_scorecard.get"
+    }
+  ]
+}

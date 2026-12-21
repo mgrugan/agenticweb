@@ -1,8 +1,8 @@
 # GribStream Weather MCP
 
-NOAA and ECMWF weather forecast MCP for discovery, validation, and GribStream OAuth queries.
+Find weather datasets, compare archived forecast runs and query NOAA and ECMWF models with OAuth.
 
-Hosted MCP server `https://gribstream.com/mcp`, listed in the official MCP registry as `com.gribstream/mcp`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://gribstream.com/mcp`, listed in the official MCP registry as `com.gribstream/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

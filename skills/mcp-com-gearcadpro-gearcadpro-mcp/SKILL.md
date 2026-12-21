@@ -2,7 +2,7 @@
 
 ISO 53 involute spur gear undercut/profile-shift & ANSI B29.1 sprocket geometry engine.
 
-Hosted MCP server `https://gearcadpro.com/mcp`, listed in the official MCP registry as `com.gearcadpro/gearcadpro-mcp`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://gearcadpro.com/mcp`, listed in the official MCP registry as `com.gearcadpro/gearcadpro-mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

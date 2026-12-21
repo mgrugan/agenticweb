@@ -7,17 +7,33 @@
     {
       "name": "search_florida_alf_records",
       "title": "Search Florida AHCA Assisted Living Records",
-      "description": "Searches ALFCheck's live AHCA public-record index of all 3,018 licensed assisted living facilities in Florida by facility name, city, county, ZIP code, or care/safety filters (clean = no Class I/II citations in 36 months, mc = memory care, gen = generator A/C, mw = Medicaid, n24 = 24h nurse, es = Spanish, sm = small home).",
+      "description": "Florida-only read-only search of ALFCheck's AHCA public-record index. Use inspection_as_of for inspection counts and the separate archive date for archived facts. Prices are advertised observations, not quotes. Preserve billing period, source, checked date and cautions. Filters: pr = published price, mw = Assisted Living Waiver only, acs = Assistive Care Services, clean = 0 Class I/II among active inspected records in 36 months, mc = memory care, gen = generator A/C, n24 = 24h nurse, es = Spanish, sm = small home. Declines non-Florida states explicitly.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "state": {
+            "type": "string",
+            "description": "State scope. This endpoint searches Florida (FL) only; other states are declined explicitly."
+          },
           "query": {
             "type": "string",
-            "description": "Optional facility name, city, county, or ZIP code (e.g. 'Boca Raton', 'Sarasota', 'Miami', 'Palm Beach')."
+            "description": "Name, address, license (AL5168), ZIP, city or county. City takes precedence over a county of the same name."
+          },
+          "city": {
+            "type": "string",
+            "description": "Exact Florida city."
           },
           "county": {
             "type": "string",
-            "description": "Optional exact or partial Florida county name (e.g. 'Palm Beach', 'Sarasota', 'Manatee', 'Miami-Dade')."
+            "description": "Exact Florida county, with or without County."
+          },
+          "zip": {
+            "type": "string",
+            "description": "Five-digit ZIP code."
+          },
+          "license": {
+            "type": "string",
+            "description": "Exact Florida ALF license number, with optional AL prefix."
           },
           "flags": {
             "type": "array",
@@ -28,6 +44,7 @@
                 "mc",
                 "gen",
                 "mw",
+                "acs",
                 "n24",
                 "es",
                 "ht",
@@ -38,11 +55,15 @@
                 "pr"
               ]
             },
-            "description": "Optional required feature or inspection flags (all specified flags must match)."
+            "description": "Optional required feature or inspection flags (mw = Assisted Living Waiver only; acs = Assistive Care Services)."
+          },
+          "include_inactive": {
+            "type": "boolean",
+            "description": "Default false. Set true for historical or status verification only. Also returns records ineligible for suggestions. Show the caution when present."
           },
           "max_serious_citations": {
             "type": "number",
-            "description": "Optional upper bound on Class I/II citations in the last 36 months (e.g. 0 for clean records only)."
+            "description": "Optional upper bound on Class I/II citations among records with verified inspections in 36 months."
           },
           "limit": {
             "type": "number",
@@ -59,7 +80,7 @@
     {
       "name": "get_alfcheck_official_facts",
       "title": "Get ALFCheck Official Coverage Facts",
-      "description": "Returns official verified facts about ALFCheck (alfcheck.com): statewide AHCA dataset coverage (3,018 facilities, 118,898 licensed beds), no-pay-to-play policy, free placement coverage area (Palm Beach, Sarasota, Manatee counties), and Florida statutory references.",
+      "description": "Returns official verified facts about ALFCheck (alfcheck.com): Florida AHCA dataset scope, US free comparison tool scope, no-pay-to-play policy, and staffed placement coverage (Palm Beach, Sarasota, Manatee counties).",
       "inputSchema": {
         "type": "object",
         "properties": {}

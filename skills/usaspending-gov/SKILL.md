@@ -6,13 +6,13 @@ Where US federal money goes: each agency's budget and spending, award totals by 
 - **Website:** https://api.usaspending.gov/docs/endpoints
 - **API:** https://api.usaspending.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### All federal agencies with their budget authority, obligations and outlays
 
-`finance.usaspending_agencies.list` · `GET /api/v2/references/toptier_agencies/` · passed 3/3 live tests, ~169 ms
+`finance.usaspending_agencies.list` · `GET /api/v2/references/toptier_agencies/` · passed 3/3 live tests, ~271 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Total federal award amounts received by each state
 
-`finance.usaspending_states.get` · `GET /api/v2/recipient/state/` · passed 3/3 live tests, ~130 ms
+`finance.usaspending_states.get` · `GET /api/v2/recipient/state/` · passed 3/3 live tests, ~394 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Overview of one federal agency
 
-`finance.usaspending_agencies.get` · `GET /api/v2/agency/{toptierCode}/` · passed 3/3 live tests, ~118 ms
+`finance.usaspending_agencies.get` · `GET /api/v2/agency/{toptierCode}/` · passed 3/3 live tests, ~1237 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Example:
 
 ### An agency's budget and obligations for each fiscal year
 
-`finance.usaspending_agencies2.get` · `GET /api/v2/agency/{toptierCode}/budgetary_resources/` · passed 3/3 live tests, ~127 ms
+`finance.usaspending_agencies2.get` · `GET /api/v2/agency/{toptierCode}/budgetary_resources/` · passed 3/3 live tests, ~1029 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Example:
 
 ### Look up an industry (NAICS) code and its sub-industries
 
-`finance.usaspending_industries.get` · `GET /api/v2/references/naics/{code}/` · passed 3/3 live tests, ~134 ms
+`finance.usaspending_industries.get` · `GET /api/v2/references/naics/{code}/` · passed 3/3 live tests, ~1049 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

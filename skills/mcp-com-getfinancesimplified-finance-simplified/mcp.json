@@ -1,0 +1,289 @@
+{
+  "name": "com.getfinancesimplified/finance-simplified",
+  "title": "Finance Simplified",
+  "description": "Public SEC Form 4, 13F, STOCK Act Congress trades, and overlap analytics.",
+  "url": "https://getfinancesimplified.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_filings",
+      "title": "Search filings, people, funds and companies",
+      "description": "Find a company, insider, member of Congress, fund or guide by name, and the latest matching filings. Use it first when you only have a name. Returns entity pages plus recent Form 4 and House PTR lines whose person or asset name matches.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Name or phrase to search, e.g. 'Pelosi', 'Berkshire', 'Jensen Huang', or 'nvidia'"
+          },
+          "limit": {
+            "default": 8,
+            "description": "Maximum number of rows to return (1-20, default 8)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "finance.finance_simplified_search_filings.search"
+    },
+    {
+      "name": "insider_buys",
+      "title": "Insider open-market buys and sells (Form 4)",
+      "description": "Open-market purchases (code P) or sales (code S) by company officers, directors and 10% owners, newest filing first, from SEC Form 4. Grants, option exercises and tax withholding are not included. Set cluster_only to keep only companies where 2+ different insiders bought in the window.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9.\\-]{0,9}$",
+            "description": "US-listed stock or ETF ticker, e.g. NVDA or IBIT"
+          },
+          "side": {
+            "default": "buy",
+            "description": "Which Form 4 open-market trades to return: buy (code P) or sell (code S). Default buy.",
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "days": {
+            "default": 30,
+            "description": "Look-back window in days, counted by filing date (1-365, default 30)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "min_value_usd": {
+            "default": 0,
+            "description": "Minimum transaction value in US dollars. Default 0 (no minimum).",
+            "type": "number",
+            "minimum": 0
+          },
+          "cluster_only": {
+            "default": false,
+            "description": "When true, keep only tickers where 2 or more distinct insiders bought in the window. Default false.",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 20,
+            "description": "Maximum number of rows to return (1-100, default 20)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.finance_simplified_insider_buys.get"
+    },
+    {
+      "name": "congress_trades",
+      "title": "Congress stock trades (House PTRs)",
+      "description": "Trades disclosed by members of the US House in periodic transaction reports, newest filing first, with the official PDF link. Amounts are ranges, not exact. Senate trades are shown on the website but are not returned by this tool.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9.\\-]{0,9}$",
+            "description": "US-listed stock or ETF ticker, e.g. NVDA or IBIT"
+          },
+          "member": {
+            "description": "Part of a House member's name, e.g. 'Pelosi'. Omit to include every member.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "side": {
+            "description": "Optional filter: buy for House purchases, sell for full or partial sales. Omit to return both.",
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "days": {
+            "default": 90,
+            "description": "Look-back window in days, counted by filing date (1-730, default 90)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 730
+          },
+          "limit": {
+            "default": 20,
+            "description": "Maximum number of rows to return (1-100, default 20)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.finance_simplified_congress_trades.get"
+    },
+    {
+      "name": "fund_holdings",
+      "title": "A tracked fund's holdings, or which funds hold a stock (13F)",
+      "description": "Pass `fund` (id or name, e.g. 'berkshire') for that fund's largest positions and sector mix from its latest 13F, or pass `ticker` for the tracked funds that hold it. About 39 hedge funds, investors, sovereign and pension funds are tracked. 13F shows long US positions at quarter end only.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fund": {
+            "description": "Tracked fund id or name, e.g. berkshire. Pass fund to list that fund's holdings, or pass ticker instead to see which funds hold a stock.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "ticker": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9.\\-]{0,9}$",
+            "description": "US-listed stock or ETF ticker, e.g. NVDA or IBIT"
+          },
+          "limit": {
+            "default": 15,
+            "description": "Maximum number of rows to return (1-60, default 15)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.finance_simplified_fund_holdings.get"
+    },
+    {
+      "name": "fund_changes",
+      "title": "What tracked funds bought and sold last quarter (13F)",
+      "description": "New, added, trimmed and exited positions between a fund's last two 13F filings. Pass `fund` for one fund, `ticker` for the funds that moved in a stock, or neither for the stocks most tracked funds bought and sold (index giants excluded). Trade values are estimates: change in shares x the quarter-end value per share in the filing.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fund": {
+            "description": "Tracked fund id or name, e.g. berkshire. Pass fund, ticker, or neither for the stocks most tracked funds bought and sold.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "ticker": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9.\\-]{0,9}$",
+            "description": "US-listed stock or ETF ticker, e.g. NVDA or IBIT"
+          },
+          "action": {
+            "description": "Optional 13F move filter: new (opened), added, trimmed, or exit (fully sold). Omit to return every action.",
+            "type": "string",
+            "enum": [
+              "new",
+              "added",
+              "trimmed",
+              "exit"
+            ]
+          },
+          "limit": {
+            "default": 12,
+            "description": "Maximum number of rows to return (1-40, default 12)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.finance_simplified_fund_changes.get"
+    },
+    {
+      "name": "crypto_disclosures",
+      "title": "Crypto buys and sells by insiders, Congress and funds",
+      "description": "Disclosed buys and sells of crypto-related securities (Bitcoin and Ether ETFs, treasury companies, miners, exchanges, coins) by corporate insiders (Form 4), members of Congress (House PTRs) and tracked funds (13F), with the filing link. Index giants like Vanguard and BlackRock are excluded from fund counts by default.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "days": {
+            "default": 90,
+            "description": "Look-back window in days, counted by filing date (1-730, default 90)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 730
+          },
+          "who": {
+            "description": "Optional filer type: insider (Form 4), congress (House PTR), or fund (13F). Omit for all three.",
+            "type": "string",
+            "enum": [
+              "insider",
+              "congress",
+              "fund"
+            ]
+          },
+          "side": {
+            "description": "Optional filter: buy or sell. Omit to return both.",
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "asset": {
+            "description": "Optional asset key from the crypto-disclosure universe, e.g. ibit, mstr, bmnr, or coin.",
+            "type": "string",
+            "pattern": "^[a-z0-9:\\-]{1,20}$"
+          },
+          "group": {
+            "description": "Optional asset group: btc-etf, eth-etf, alt-etf, treasury, miner, exchange, linked, or coin.",
+            "type": "string",
+            "enum": [
+              "btc-etf",
+              "eth-etf",
+              "alt-etf",
+              "treasury",
+              "miner",
+              "exchange",
+              "linked",
+              "coin"
+            ]
+          },
+          "limit": {
+            "default": 15,
+            "description": "Maximum number of rows to return (1-60, default 15)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.finance_simplified_crypto_disclosures.get"
+    }
+  ]
+}

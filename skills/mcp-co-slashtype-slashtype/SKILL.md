@@ -1,8 +1,8 @@
 # Slashtype Mac & Team Snippet Packs
 
-35 Mac & team snippet packs (436 shortcuts), CSV importer, and text-expander comparisons.
+35 Mac & team snippet packs (436 shortcuts), converter, conflict checker & 2027 Mac comparisons.
 
-Hosted MCP server `https://slashtype.co/api/mcp`, listed in the official MCP registry as `co.slashtype/slashtype`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://slashtype.co/api/mcp`, listed in the official MCP registry as `co.slashtype/slashtype`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

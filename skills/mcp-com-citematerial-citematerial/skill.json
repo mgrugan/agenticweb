@@ -1,8 +1,8 @@
 {
   "slug": "mcp-com-citematerial-citematerial",
   "name": "CiteMaterial",
-  "description": "Industrial raw-material intelligence: 25 tools — scenarios, BOM exposure, as-of, forecast ledger",
-  "category": "travel",
+  "description": "Primary-sourced supply risk, what changed, disruptions and dependency chains. Free, no key.",
+  "category": "tools",
   "homepage": "https://citematerial.com",
   "apiBase": "https://citematerial.com/mcp",
   "source": {
@@ -13,14 +13,15 @@
   "map": null,
   "actions": [
     {
-      "key": "travel.citematerial_list_materials.get",
-      "name": "list_materials",
-      "description": "List physical materials tracked by CiteMaterial with verified observation counts, entity coverage, disruption counts, and latest benchmark prices. Served from the static /api/v1/materials.json artefact. Results are paginated: pass the returned nextCursor as cursor to fetch the next page.",
+      "key": "tools.citematerial_list_materials.get",
+      "name": "List tracked materials",
+      "description": "Tracked materials with coverage counts, disruption counts, latest benchmark price and curation tier (core/supporting/archive; tier is curation scope, never risk). Optional tier/category filters; omit tier for the whole catalogue, returned whole by default. Paginated (nextCursor) only when limit cuts it. Free text: search_materials. One profile: get_material_profile.",
       "method": "MCP",
       "path": "/list_materials",
       "operationId": "list_materials",
       "inputs": [
         "category",
+        "tier",
         "limit",
         "cursor"
       ],
@@ -31,9 +32,9 @@
       "responseShape": ""
     },
     {
-      "key": "travel.citematerial_list_disruptions.get",
-      "name": "list_disruptions",
-      "description": "Retrieve verified supply disruptions from the static /api/v1/disruptions.json artefact. Unverified automated detection signals are excluded unless include_unverified is true. Results are paginated and returned as summary records by default; pass detail=\"full\" for complete dossiers (impact assessments, lifecycle history).",
+      "key": "tools.citematerial_list_disruptions.get",
+      "name": "List disruptions",
+      "description": "Primary-sourced event dossiers — physical disruptions, restrictions, announcements, investigations, recoveries and guidance revisions, classified separately. A dossier count is never a disruption count and stage=\"active\" is not an active physical disruption: activePhysicalDisruptions / activeRestrictions and each row counts_as_active_* govern. Unverified excluded unless include_unverified. Paginated summaries; detail=\"full\" for complete dossiers.",
       "method": "MCP",
       "path": "/list_disruptions",
       "operationId": "list_disruptions",
@@ -52,9 +53,9 @@
       "responseShape": ""
     },
     {
-      "key": "travel.citematerial_get_health.get",
-      "name": "get_health",
-      "description": "Return the CiteMaterial dataset health artefact (/api/v1/health.json): dataset version, pipeline counts, and source freshness summary. Reduced remote equivalent of the local get_source_freshness tool (no live review-queue or conflict counts).",
+      "key": "tools.citematerial_get_health.get",
+      "name": "Pipeline health",
+      "description": "Pipeline health: release, automated-source freshness and pipeline counts as the run found them at checkedAt (review-queue and conflict counts included, at that instant), run timestamps, schedule, and request-time freshness (current/due/delayed/stale/unknown). Status reads stale past staleAfter with the export verdict kept as statusAtExport; cause is always null — the Worker cannot see GitHub Actions, so this is clock arithmetic, never a live probe or a failure claim.",
       "method": "MCP",
       "path": "/get_health",
       "operationId": "get_health",
@@ -64,9 +65,9 @@
       "responseShape": ""
     },
     {
-      "key": "travel.citematerial_search_entities.search",
-      "name": "search_entities",
-      "description": "Search normalized industrial companies and production facilities from the static /api/v1/companies.json and /api/v1/facilities.json artefacts, with optional material, country, and facility-status filters. Results are paginated per list: pass the returned nextCursor as cursor to fetch the next page.",
+      "key": "tools.citematerial_search_entities.search",
+      "name": "Search entities",
+      "description": "Search companies and facilities, with material, country and facility-status filters. Compact directory rows by default, detail=\"full\" for complete records (in a full facility record, read coordinate_precision before any latitude/longitude: municipality/regional is a named-place reference, never the plant). Paginated per list. Alternative producers with compatibility classes: find_suppliers. One facility record: get_facility.",
       "method": "MCP",
       "path": "/search_entities",
       "operationId": "search_entities",
@@ -74,6 +75,7 @@
         "material",
         "country",
         "status",
+        "detail",
         "limit",
         "cursor"
       ],
@@ -84,9 +86,9 @@
       "responseShape": ""
     },
     {
-      "key": "travel.citematerial_search_materials.search",
-      "name": "search_materials",
-      "description": "Search tracked materials by free-text query (case-insensitive substring matched against name, slug, symbol, category, and group) with optional exact category or group filters. Returns summary projections with cursor pagination. Served from the static /api/v1/materials.json artefact. Use list_materials for the plain paginated catalogue without text search.",
+      "key": "tools.citematerial_search_materials.search",
+      "name": "Search materials",
+      "description": "Free-text material search over name, slug, symbol, category, group and catalogue aliases (helium/krypton/xenon/WF6 are findable as semiconductor); aliases are search text, not reclassification. Optional category/group filters. Paginated summaries. Plain catalogue: list_materials.",
       "method": "MCP",
       "path": "/search_materials",
       "operationId": "search_materials",
@@ -94,6 +96,7 @@
         "query",
         "category",
         "group",
+        "tier",
         "limit",
         "cursor"
       ],
@@ -104,9 +107,9 @@
       "responseShape": ""
     },
     {
-      "key": "travel.citematerial_get_disruptions.get",
-      "name": "get_disruptions",
-      "description": "Retrieve verified supply disruptions from the static /api/v1/disruptions.json artefact. Unverified automated detection signals are excluded unless include_unverified is true. Results are paginated and returned as summary records by default; pass detail=\"full\" for complete dossiers (impact assessments, lifecycle history). Canonical successor to list_disruptions, which remains available with identical semantics.",
+      "key": "tools.citematerial_get_disruptions.get",
+      "name": "Get disruptions for a material",
+      "description": "Primary-sourced event dossiers, classified separately (disruptions, restrictions, announcements, investigations, recoveries, guidance revisions). stage=\"active\" is a lifecycle stage, NOT the active-disruption count — use activePhysicalDisruptions / activeRestrictions and row counts_as_active_*; \"recovering\" is its own stage. Unverified excluded unless include_unverified. Paginated summaries; detail=\"full\" for dossiers. Recent change: get_recent_changes. Future dates: get_upcoming_risks.",
       "method": "MCP",
       "path": "/get_disruptions",
       "operationId": "get_disruptions",
@@ -275,11 +278,81 @@
       "operationId": "get_simulation",
       "path": "/get_simulation",
       "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "find_qualified_alternatives",
+      "path": "/find_qualified_alternatives",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_optimisation",
+      "path": "/get_optimisation",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_twin",
+      "path": "/get_twin",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_twin_changes",
+      "path": "/get_twin_changes",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_material_outlook",
+      "path": "/get_material_outlook",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_recent_changes",
+      "path": "/get_recent_changes",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_upcoming_risks",
+      "path": "/get_upcoming_risks",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_country_exposure",
+      "path": "/get_country_exposure",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_alternative_materials",
+      "path": "/get_alternative_materials",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_historical_assessment",
+      "path": "/get_historical_assessment",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_assessment_performance",
+      "path": "/get_assessment_performance",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_supply_dependencies",
+      "path": "/get_supply_dependencies",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_downstream_exposure",
+      "path": "/get_downstream_exposure",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_supply_risk",
+      "path": "/list_supply_risk",
+      "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "40873b81ce3017076c038c903f6c51b0",
-    "screenedAt": "2026-12-15T07:37:51.263Z",
+    "toolsHash": "1b47c15c92b689a97458bbb2ee923868",
+    "screenedAt": "2026-12-21T19:58:07.456Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -288,6 +361,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-15T07:37:51.263Z",
+  "generatedAt": "2026-12-21T19:58:07.456Z",
   "agentVersion": "0.1.0"
 }

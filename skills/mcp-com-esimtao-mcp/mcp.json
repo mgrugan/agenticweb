@@ -5,67 +5,172 @@
   "url": "https://esimtao.com/api/mcp",
   "tools": [
     {
-      "name": "lookup_esim_regional_coverage",
-      "title": "Multi-Country Regional Travel eSIM Coverage Resolver",
-      "description": "Resolve regional travel eSIM bundles (Europe 33, Southeast Asia 8, Latin America, North America, Global) to determine included countries, border-crossing roaming handoffs, and shared GB pools.",
+      "name": "check_fup_hotspot",
+      "title": "Check FUP Throttling & Hotspot Policies",
+      "description": "Inspect Fair Usage Policy (FUP) daily high-speed caps, post-cap throttle speeds, and hotspot/tethering support by destination and/or provider across live EsimTao plans. Explicitly counts and labels undisclosed unlimited FUP rules as \"Unverified\".",
       "inputSchema": {
         "type": "object",
+        "additionalProperties": false,
         "properties": {
+          "destination": {
+            "type": "string",
+            "description": "Optional destination filter (e.g. \"Japan\", \"Europe\", \"US\")."
+          },
+          "provider": {
+            "type": "string",
+            "description": "Optional provider name filter (e.g. \"Simbye\", \"Yesim\", \"eTravelSim\", \"Airalo\")."
+          },
+          "unlimitedOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, restrict inspection to unlimited plans only."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 12,
+            "description": "Maximum number of provider summaries to return (default 12, max 30)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.mcp_check_fup_hotspot.get"
+    },
+    {
+      "name": "get_verified_promo_codes",
+      "title": "Get Verified Promo Codes & eSIM Deals",
+      "description": "Retrieve verified active eSIM promo codes, free trials, keep-alive offers, and removable eUICC hardware deals from EsimTao DEALS_DATA, including coupon codes, discount terms, minimum spend conditions, and canonical /deals URLs.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "all",
+              "promo",
+              "free_trial",
+              "keep_alive",
+              "hardware"
+            ],
+            "default": "all",
+            "description": "Deal category filter (default \"all\")."
+          },
+          "provider": {
+            "type": "string",
+            "description": "Optional provider name substring filter (e.g. \"Simbye\", \"Jetpac\", \"Eskimo\")."
+          },
+          "orderAmountUsd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional checkout order total in USD to flag minimum-spend eligibility."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40,
+            "default": 15,
+            "description": "Maximum number of deals to return (default 15, max 40)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.mcp_get_verified_promo_codes.get"
+    },
+    {
+      "name": "check_device_esim",
+      "title": "Check Smartphone/Tablet/Laptop eSIM Compatibility",
+      "description": "Check native eSIM hardware compatibility against EsimTao device compatibility dataset (iPhone, Samsung Galaxy, Google Pixel, Xiaomi, Oppo, Huawei, Honor, Sony, Motorola, iPads, Windows WWAN laptops, MacBooks), including honest Mainland China dual-SIM, regional SKU, and carrier-lock caveats.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Device model or query string (e.g. \"iPhone 16\", \"Pixel 9\", \"Galaxy S24\", \"China iPhone\")."
+          },
           "region": {
             "type": "string",
             "enum": [
-              "Europe 33",
-              "Southeast Asia 8",
-              "North America (US/CA/MX)",
-              "Asia 18",
-              "Global 130"
+              "global",
+              "cn_mainland",
+              "hk_mo",
+              "us"
             ],
-            "description": "Multi-country travel region"
+            "description": "Optional purchase region for SKU-specific caveats."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "default": 6,
+            "description": "Maximum matched device rows to return (default 6, max 15)."
           }
-        },
-        "required": [
-          "region"
-        ]
+        }
       },
       "verified": true,
       "testedWith": {
-        "region": "Europe 33"
+        "query": "coffee",
+        "limit": 3
       },
-      "key": "travel.mcp_lookup_esim_regional_coverag.search"
+      "key": "travel.mcp_check_device_esim.get"
     },
     {
-      "name": "get_esim_installation_guide",
-      "title": "iOS & Android Travel eSIM Installation & APN Setup Guide",
-      "description": "Provide step-by-step QR code scanning, manual SM-DP+ Address / Activation Code entry, and Data Roaming switch settings for iOS (Settings -> Cellular) and Android (Settings -> Network).",
+      "name": "find_keepalive_sim",
+      "title": "Find Low-Cost Long-Term Keep-Alive & SMS-OTP SIMs",
+      "description": "Find verified low-cost long-term overseas keep-alive / SMS-OTP eSIM & SIM options (Club SIM, Tello, Ultra Mobile PayGo, 3HK, CSL, Skinny, Saily US +1, AIS, eSIM.gg, etc.) with annual keep-alive costs, Wi-Fi Calling, KYC rules, and official EsimTao guide URLs.",
       "inputSchema": {
         "type": "object",
+        "additionalProperties": false,
         "properties": {
-          "operatingSystem": {
+          "query": {
             "type": "string",
-            "enum": [
-              "iOS",
-              "Android"
-            ],
-            "description": "Target smartphone operating system"
+            "description": "Optional filter by country, dialing prefix, or carrier (e.g. \"US\", \"+1\", \"+852\", \"Tello\", \"Ultra Mobile\", \"Skinny\")."
           },
-          "activationMethod": {
-            "type": "string",
-            "enum": [
-              "qr_code",
-              "manual_smdp"
-            ],
-            "description": "Installation method: camera QR scan or manual SM-DP+ text string"
+          "maxAnnualCostUsd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional maximum estimated annual keep-alive cost in USD."
+          },
+          "requireWifiCalling": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, include only carriers supporting Wi-Fi Calling (VoWiFi)."
+          },
+          "noKycOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, include only zero-KYC / no-passport options."
+          },
+          "includeWarnings": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, include carriers with active crackdown/ban warnings (e.g. giffgaff)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "Maximum options to return (default 10, max 25)."
           }
-        },
-        "required": [
-          "operatingSystem"
-        ]
+        }
       },
       "verified": true,
       "testedWith": {
-        "operatingSystem": "iOS"
+        "limit": 3
       },
-      "key": "travel.mcp_get_esim_installation_guide.get"
+      "key": "travel.mcp_find_keepalive_sim.search"
     }
   ]
 }

@@ -6,13 +6,13 @@ Current dollar price of any token on Solana from Jupiter, the network's main tra
 - **Website:** https://dev.jup.ag/docs/price-api/
 - **API:** https://lite-api.jup.ag
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Dollar price and 24-hour change for one or more tokens
 
-`finance.jupiter_solana_price_prices.get` · `GET /price/v3` · passed 3/3 live tests, ~66 ms
+`finance.jupiter_solana_price_prices.get` · `GET /price/v3` · passed 3/3 live tests, ~67 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

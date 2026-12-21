@@ -2,13 +2,13 @@
 
 Free AI news for agents: latest posts, search, topics, ticker and full articles with sources.
 
-Hosted MCP server `https://ai-today.com/mcp`, listed in the official MCP registry as `com.ai-today/news`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ai-today.com/mcp`, listed in the official MCP registry as `com.ai-today/news`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
+- **Submit a product or report for free** (`media.news_community_submission_guide.get`): Get Community eligibility, author form, submission schema and partner MCP instructions. No write or key required.
 - **Latest news** (`media.news_latest_news.get`): AI Today posts, newest first unless you choose another sort: title, key points, summary, canonical article url, ready-made visible link (attribution), source links, evidence level. Every setting of the reader is available: topics, kinds, tags, date range, minimum ratings per criterion, minimum upvotes, evidence levels, content labels, emojis, sort and weights.
 - **Search news** (`media.news_search_news.search`): Full-text search over AI Today posts (title, key points, text, tags), newest first unless you choose another sort. Same filters and fields as latest_news.
 - **Topics** (`media.news_list_categories.get`): The topics of AI Today with the number of published posts and the address of each topic page.
 - **Find a region** (`media.news_find_region.search`): Look up the code of a country, state/canton/province or city by name (for the region parameter of the other tools). Codes: AT, AT-6, gn:2778067.
 - **News ticker** (`media.news_news_ticker.get`): The day's most important headlines as ultra-short lines (the ticker of the site), with the canonical url of each article. Default today (Vienna time).
-- **Search** (`media.news_search.search`): Search article text, tags and keywords in this edition. Returns up to ten newest matches with id, title and canonical URL. Use fetch to check the sources.

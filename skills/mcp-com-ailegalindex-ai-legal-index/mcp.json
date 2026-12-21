@@ -1,0 +1,296 @@
+{
+  "name": "com.ailegalindex/ai-legal-index",
+  "title": "AI Legal Index",
+  "description": "Search and compare legal AI vendors, each graded A to D on fifteen axes, with legal signals.",
+  "url": "https://ailegalindex.com/api/functions/mcp",
+  "tools": [
+    {
+      "name": "search_vendors",
+      "title": "Search AI Legal Index vendors",
+      "description": "Searches the AI Legal Index for a name, alias or plain description of a need that you supply, across every category or within one you name, and ranks the matches by fit. It needs a query and returns no grades; for one category's full list in the page's order, with grades on an axis, use list_category_vendors. Use this tool when you have a name you are unsure of, or a need to fill such as \"contract review for in-house legal teams\", and once you have a vendor's slug use get_vendor for its profile. Names match most strongly; descriptive queries also match what each profile says the vendor does, s",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "A vendor name, alias or short plain description of the need, up to 200 characters, for example \"Harvey\" or \"contract review for in-house legal teams\". Two or fewer letters or digits are looked up as a name only."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "general-legal-assistants",
+              "contract-review-and-drafting",
+              "legal-research",
+              "litigation-and-ediscovery",
+              "plaintiff-and-claims",
+              "ip-and-patents",
+              "regulatory-and-compliance-counsel",
+              "legal-ops-and-spend",
+              "legal-intake-and-client-development"
+            ],
+            "description": "Optional category slug, from list_categories, to search within, for example \"contract-review-and-drafting\". Counts a vendor's primary and secondary categories. Leave it out to search the whole index."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "How many matches to return, a whole number from 1 to 25, for example 5. Defaults to 10. A larger number counts as 25, with a note."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.ai_legal_index_search_vendors.search"
+    },
+    {
+      "name": "list_category_vendors",
+      "title": "List the vendors in a category",
+      "description": "Lists the vendors in one AI Legal Index category as its category page does: primary members only (search_vendors with this category also finds secondary ones), A to Z, each with its primary category, summary and URL. Name an axis to add each vendor's grade on it; the list then sorts A first, then B, C, D and Not Rated, A to Z within each grade, which is the page's sort button, not a ranking. Add min_grade to keep only vendors at that grade or better. The answer also names the guides the category page links. To find one vendor, or vendors that fit a need across every category, use search_vendor",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "general-legal-assistants",
+              "contract-review-and-drafting",
+              "legal-research",
+              "litigation-and-ediscovery",
+              "plaintiff-and-claims",
+              "ip-and-patents",
+              "regulatory-and-compliance-counsel",
+              "legal-ops-and-spend",
+              "legal-intake-and-client-development"
+            ],
+            "description": "Category slug, from list_categories, for example \"contract-review-and-drafting\"."
+          },
+          "axis": {
+            "type": "string",
+            "enum": [
+              "AI Centrality",
+              "Citation Accuracy and Hallucination Disclosure",
+              "Autonomy and Oversight Model",
+              "Operational and Outcome Evidence",
+              "Privilege and Confidentiality Posture",
+              "UPL and Professional Responsibility Posture",
+              "AI Governance and Bias Disclosure",
+              "AI Safety and Data Stewardship",
+              "AI Liability and Recourse",
+              "Practice Systems Integration Depth",
+              "Deployment Model and Data Residency",
+              "Security Certifications and Trust Center",
+              "Model Supply Chain Disclosure",
+              "Commercial Transparency",
+              "Firm and Practice Coverage"
+            ],
+            "description": "Optional axis name exactly as list_axes gives it, for example \"Citation Accuracy and Hallucination Disclosure\". Adds each vendor's grade on that axis and orders the list A first."
+          },
+          "min_grade": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "description": "Optional, and needs axis. The lowest grade to keep, for example \"B\": A keeps only A, B keeps A and B, C keeps A to C, D keeps every vendor graded A to D."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many vendors to return, a whole number from 1 to 100, for example 50. Defaults to 25. A larger number counts as 100, with a note."
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "category": "general-legal-assistants",
+        "limit": 3
+      },
+      "key": "search.ai_legal_index_list_category_vendors.get"
+    },
+    {
+      "name": "search_changes",
+      "title": "Search the change log",
+      "description": "Searches the AI Legal Index change log, the dated and sourced record of what published vendors ship and change, such as new capabilities, privilege and confidentiality terms, court and bar guidance, integrations, pricing and acquisitions. Use it for anything recent or anything a vendor has changed; for a vendor's standing grades and pricing use get_vendor. Combine a keyword (for example \"SOC 2\") with filters for vendor, category, change type, impact and date range. To see what a set of competitors shipped, pass them as vendors (get_alternatives lists a vendor's competitors): their entries come",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Optional keywords to find in the entry, up to 200 characters, for example \"SOC 2\". Every keyword must appear. One letter words are not searched, so a query needs a word of two or more letters or digits."
+          },
+          "vendor": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Optional vendor slug, exact name or alias, for example \"harvey\", to keep only that vendor's entries."
+          },
+          "vendors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "minItems": 1,
+            "maxItems": 11,
+            "description": "Optional list of 1 to 11 vendor slugs, exact names or aliases, for example [\"harvey\",\"legora\"], to keep entries from any of them, newest first. For a vendor's competitors, pass the alternatives get_alternatives returns (up to 10) and leave the vendor itself out. Repeats are ignored, and it combines with vendor. With a list, limit defaults to 50 and vendorsSearched counts each vendor's entries."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "general-legal-assistants",
+              "contract-review-and-drafting",
+              "legal-research",
+              "litigation-and-ediscovery",
+              "plaintiff-and-claims",
+              "ip-and-patents",
+              "regulatory-and-compliance-counsel",
+              "legal-ops-and-spend",
+              "legal-intake-and-client-development"
+            ],
+            "description": "Optional category slug, from list_categories, for example \"contract-review-and-drafting\", to keep entries for vendors in that category (primary or secondary)."
+          },
+          "change_type": {
+            "type": "string",
+            "enum": [
+              "Product / capability",
+              "Model / architecture",
+              "Performance evidence",
+              "Regulatory / guideline",
+              "Privilege / confidentiality",
+              "Security / compliance",
+              "Integration / interoperability",
+              "Pricing / packaging",
+              "Safety / governance",
+              "Acquisition / corporate",
+              "Product sunset"
+            ],
+            "description": "Optional type of change to keep, for example \"Security / compliance\"."
+          },
+          "impact": {
+            "type": "string",
+            "enum": [
+              "High",
+              "Medium",
+              "Low"
+            ],
+            "description": "Optional impact level the index assigned, to keep only that level, for example \"High\"."
+          },
+          "since": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Optional earliest date to include, a real date as YYYY-MM-DD, for example \"2026-12-01\"."
+          },
+          "until": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Optional latest date to include, a real date as YYYY-MM-DD, for example \"2026-12-31\". Must not be before since."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many entries to return, a whole number from 1 to 50, for example 10. Defaults to 15, or 50 with a vendors list. A larger number counts as 50, with a note."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.ai_legal_index_search_changes.search"
+    },
+    {
+      "name": "list_categories",
+      "title": "List categories",
+      "description": "Lists the 9 AI Legal Index categories themselves, not the vendors in them, with their slugs, vendor counts and page URLs, plus the total number of vendors and the names of the fifteen grading axes. Call it to get valid category slugs and axis names before using list_category_vendors (the vendors in one category), search_vendors or search_changes. For what each axis measures and what each grade means on it, use list_axes; for the site's guides, use list_guides. Takes no arguments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.ai_legal_index_list_categories.get"
+    },
+    {
+      "name": "list_axes",
+      "title": "Explain the grading axes",
+      "description": "Explains the fifteen axes every AI Legal Index vendor is graded on: what each axis measures, its group, and what an A, B, C and D mean on that specific axis, in the index's own published wording. Use it to interpret a grade from get_vendor, compare_vendors or list_category_vendors, or to choose the right axis for a list_category_vendors filter. Pass one axis name to get only that axis; leave it out for all of them, together with the twelve legal signals as the /signals page defines them: the question each asks, why it matters, what each of its values means, and each group's introduction. An un",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "axis": {
+            "type": "string",
+            "enum": [
+              "AI Centrality",
+              "Citation Accuracy and Hallucination Disclosure",
+              "Autonomy and Oversight Model",
+              "Operational and Outcome Evidence",
+              "Privilege and Confidentiality Posture",
+              "UPL and Professional Responsibility Posture",
+              "AI Governance and Bias Disclosure",
+              "AI Safety and Data Stewardship",
+              "AI Liability and Recourse",
+              "Practice Systems Integration Depth",
+              "Deployment Model and Data Residency",
+              "Security Certifications and Trust Center",
+              "Model Supply Chain Disclosure",
+              "Commercial Transparency",
+              "Firm and Practice Coverage"
+            ],
+            "description": "Optional axis name, for example \"Citation Accuracy and Hallucination Disclosure\", to return only that axis."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.ai_legal_index_list_axes.get"
+    },
+    {
+      "name": "list_guides",
+      "title": "List AI Legal Index guides",
+      "description": "Lists the guides the AI Legal Index publishes beyond its vendor, category and comparison pages: pages that each answer one question a lawyer asks about legal AI, such as which tools publish accuracy rates, train on client data or deploy on premise, and a guide to AI for lawyers. Each comes with its title and one line summary exactly as the page itself states them, its URL, and the categories whose pages link to it. Use it to find the page that answers a buyer's question across many vendors, and cite that page. Name a category to get only the guides its category page links. For the vendors them",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "general-legal-assistants",
+              "contract-review-and-drafting",
+              "legal-research",
+              "litigation-and-ediscovery",
+              "plaintiff-and-claims",
+              "ip-and-patents",
+              "regulatory-and-compliance-counsel",
+              "legal-ops-and-spend",
+              "legal-intake-and-client-development"
+            ],
+            "description": "Optional category slug, from list_categories, for example \"contract-review-and-drafting\", to keep only the guides that category's page links. Leave it out for every guide."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.ai_legal_index_list_guides.get"
+    }
+  ]
+}

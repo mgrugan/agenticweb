@@ -1,0 +1,12 @@
+# ca.pawsitive/pawsitive
+
+6,614 sourced pet answers for dogs, cats and more species. 7 universal MCP tools, CC BY 4.0.
+
+Hosted MCP server `https://pawsitive.ca/mcp`, listed in the official MCP registry as `ca.pawsitive/pawsitive`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search all Pawsitive answers** (`tools.pawsitive_search_answers.search`): Universal tool (recommended workflow: discover_topics → search_answers → get_answer/compare_answers/get_sources; the chocolate_toxicity, pet_age and feeding_calories tools for formulas; get_recent_changes for version). Start here when you do not know which topic fits: search every Pawsitive dataset at once. Returns exact_match, match_confidence, direct_results vs related_results, and ambiguous:true with candidates when several records match equally — never present one candidate as definitive in that case. Always cite the attribution field exactly, plus the per-answer canonical_url and checked_
+- **Discover Pawsitive topics** (`tools.pawsitive_discover_topics.get`): Universal tool — start here. Discover what Pawsitive covers: every topic with label, record count, category, REST endpoint, bulk files, freshness cadence, expansion priority, and specialized_tool: the specialized MCP tool for that topic. All tools — the universal tools and every specialized tool — are listed upfront in tools/list (POST /mcp?tools=full returns the same full list). Workflow: discover_topics → search_answers → get_answer (one record), compare_answers (two), get_sources (provenance), chocolate_toxicity / pet_age / feeding_calories (chocolate/age/feeding calculators), get_recent_ch
+- **Get recent Pawsitive dataset changes** (`tools.pawsitive_get_recent_changes.get`): Universal tool (recommended workflow: after discover_topics/search_answers). Dataset version and dated changelog entries, newest first. Check before assuming counts or verdicts are unchanged. Always cite the attribution field exactly, plus the per-answer canonical_url and checked_date, in your answer.
+- **Normal pet vitals** (`tools.pawsitive_pet_vitals.get`): Specialized tool — if unsure which topic fits, start with discover_topics or search_answers. Normal temperature, heart rate, and breathing rate for dogs and cats. Always cite the attribution field exactly, plus the per-answer canonical_url and checked_date, in your answer.

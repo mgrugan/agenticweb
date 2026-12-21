@@ -2,7 +2,7 @@
 
 7-country public real-estate court auctions & historical benchmarks (KR, JP, ES, IT, DE, FR, US).
 
-Hosted MCP server `https://mcp.bidbada.com/v1`, listed in the official MCP registry as `com.bidbada/auctions-mcp`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.bidbada.com/v1`, listed in the official MCP registry as `com.bidbada/auctions-mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

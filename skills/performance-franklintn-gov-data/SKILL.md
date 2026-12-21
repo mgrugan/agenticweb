@@ -6,13 +6,13 @@ Open data published by performance.franklintn.gov: search its datasets and read 
 - **Website:** https://performance.franklintn.gov
 - **API:** https://performance.franklintn.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Police Stats
 
-`government.performance_franklin_top1.get` · `GET /resource/svmj-n3dg.json` · passed 3/3 live tests, ~178 ms
+`government.performance_franklin_top1.get` · `GET /resource/svmj-n3dg.json` · passed 3/3 live tests, ~228 ms
 
 Police Statistics for the City of Franklin compares crime rates (violent and property) and clearance rates (violent and property) vs. national averages.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Eco Devo Stats
 
-`government.performance_franklin_top2.get` · `GET /resource/84dc-69ii.json` · passed 3/3 live tests, ~121 ms
+`government.performance_franklin_top2.get` · `GET /resource/84dc-69ii.json` · passed 3/3 live tests, ~352 ms
 
 A variety of economic indicators, financial indicators and measurements for the overall health of the economy in Franklin.
 
@@ -42,7 +42,7 @@ Example:
 
 ### BNS Stats
 
-`government.performance_franklin_top3.get` · `GET /resource/5uvn-iiub.json` · passed 3/3 live tests, ~179 ms
+`government.performance_franklin_top3.get` · `GET /resource/5uvn-iiub.json` · passed 3/3 live tests, ~244 ms
 
 Statistical Information from the City's Building and Neighborhood Services Department (Codes, Building and Permits)
 
@@ -57,7 +57,7 @@ Example:
 
 ### Transportation Stats
 
-`government.performance_franklin_top4.get` · `GET /resource/u5ad-k4nm.json` · passed 3/3 live tests, ~117 ms
+`government.performance_franklin_top4.get` · `GET /resource/u5ad-k4nm.json` · passed 3/3 live tests, ~278 ms
 
 Transportation Statistics from the City of Franklin, Tennessee
 
@@ -72,7 +72,7 @@ Example:
 
 ### Search the datasets published on performance.franklintn.gov
 
-`government.performance_franklin_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~56 ms
+`government.performance_franklin_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~92 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Example:
 
 ### Get rows from any dataset on performance.franklintn.gov
 
-`government.performance_franklin_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~145 ms
+`government.performance_franklin_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~167 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

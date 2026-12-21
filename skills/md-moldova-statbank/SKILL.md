@@ -6,13 +6,13 @@ Browse the National Bureau of Statistics of Moldova's databases and their subjec
 - **Website:** https://statbank.statistica.md/
 - **API:** https://statbank.statistica.md
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List databases
 
-`data.md_moldova_statbank_pxweb.get` · `GET /PxWeb/api/v1/en/` · passed 3/3 live tests, ~1113 ms
+`data.md_moldova_statbank_pxweb.get` · `GET /PxWeb/api/v1/en/` · passed 3/3 live tests, ~564 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Folders in a database
 
-`data.md_moldova_statbank_pxweb2.get` · `GET /PxWeb/api/v1/en/{database}` · passed 3/3 live tests, ~689 ms
+`data.md_moldova_statbank_pxweb2.get` · `GET /PxWeb/api/v1/en/{database}` · passed 3/3 live tests, ~597 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

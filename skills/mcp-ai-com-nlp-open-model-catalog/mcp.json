@@ -13,9 +13,14 @@
         "properties": {
           "query": {
             "type": "string",
-            "minLength": 1,
             "maxLength": 200,
-            "description": "Words that every matching record must contain."
+            "examples": [
+              "Qwen",
+              "DeepSeek",
+              "MoE",
+              "MIT"
+            ],
+            "description": "Optional keywords that every matching record must contain. Omit or pass an empty string to return the newest model releases."
           },
           "limit": {
             "type": "integer",
@@ -24,14 +29,10 @@
             "default": 10
           }
         },
-        "required": [
-          "query"
-        ],
         "additionalProperties": false
       },
       "verified": true,
       "testedWith": {
-        "query": "coffee",
         "limit": 3
       },
       "key": "shopping.open_model_catalog_search_models.search"
@@ -64,6 +65,29 @@
       "key": "shopping.open_model_catalog_recent_models.get"
     },
     {
+      "name": "get_model",
+      "title": "Get a complete open-weight model record",
+      "description": "Return the complete curated record for one model or model-family release, addressed by the slug returned from search_models or recent_models.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "maxLength": 255,
+            "examples": [
+              "deepseek-v41-flash-1214",
+              "glm-53-flash"
+            ],
+            "description": "Canonical model slug (or exact model name) returned from search_models or recent_models. Omit to return the newest model release."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.open_model_catalog_get_model.get"
+    },
+    {
       "name": "list_research",
       "title": "List empirical multi-agent & model research monographs",
       "description": "List NLP.COM.AI empirical research articles (AI Worlds & Agent Factories series on parallel coding swarms, Ultracode workflows, skill distillation, and open-weight model evaluations), optionally filtered by keyword query.",
@@ -81,6 +105,47 @@
       "verified": true,
       "testedWith": {},
       "key": "shopping.open_model_catalog_list_research.search"
+    },
+    {
+      "name": "get_research",
+      "title": "Get a complete empirical research monograph (Markdown & telemetry)",
+      "description": "Return the complete Markdown text and/or structured JSON experiment telemetry for an NLP.COM.AI research monograph addressed by slug (for example 'threnody', 'claude-of-duty-gauntlet', or 'kaiju-copter').",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "maxLength": 255,
+            "examples": [
+              "threnody",
+              "claude-of-duty-gauntlet",
+              "kaiju-copter"
+            ],
+            "description": "Research monograph slug or shortlink (for example 'threnody', 'claude-of-duty-gauntlet', 'gauntlet', 'kaiju-copter', or 'kaiju'). Omit to return the newest published monograph."
+          },
+          "include_markdown": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include the clean agent-readable blog_post.md body."
+          },
+          "include_telemetry": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include parsed experiment_telemetry.json data."
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 300000,
+            "default": 250000,
+            "description": "Maximum Markdown characters to return before truncation."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.open_model_catalog_get_research.search"
     }
   ]
 }

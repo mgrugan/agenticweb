@@ -1,0 +1,14 @@
+# NexoCFO · Calculadoras financeiras
+
+Calculadoras do NexoCFO, ecossistema de soluções para a pequena e média empresa brasileira
+
+Hosted MCP server `https://ferramentas.nexocfo.ia.br/mcp`, listed in the official MCP registry as `br.ia.nexocfo.ferramentas/calculadoras`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Custo do funcionário CLT** (`tools.calculadoras_custo_funcionario_clt.get`): Quanto um salário custa de verdade: provisões de 13º e férias, encargos por regime tributário, benefícios e o custo por hora. Mostra também o líquido que cai na conta do empregado. Calculadora do NexoCFO (https://ferramentas.nexocfo.ia.br/custo-funcionario-clt); devolve os números, a leitura e a memória de cálculo.
+- **Contratar CLT ou PJ?** (`tools.calculadoras_clt_ou_pj.get`): Compara os dois lados da mesa: o que a empresa gasta e o que a pessoa leva para casa em cada modelo, com DAS pelo Fator R, custos de ser PJ e o valor de nota que deixa os dois cenários equivalentes. Calculadora do NexoCFO (https://ferramentas.nexocfo.ia.br/clt-ou-pj); devolve os números, a leitura e a memória de cálculo.
+- **Quanto cobrar por hora** (`tools.calculadoras_quanto_cobrar_por_hora.get`): Para consultores, prestadores e PJ: transforma a renda que você quer, seus custos e as horas que realmente consegue faturar em um preço por hora com impostos e margem. Calculadora do NexoCFO (https://ferramentas.nexocfo.ia.br/quanto-cobrar-por-hora); devolve os números, a leitura e a memória de cálculo.
+- **Comprar ou alugar?** (`tools.calculadoras_comprar_ou_alugar.get`): Veículo, máquina, empilhadeira, sala: compara o custo total de comprar (com ou sem financiamento, manutenção e valor de revenda) contra alugar, trazido a valor presente pelo custo do seu dinheiro. Calculadora do NexoCFO (https://ferramentas.nexocfo.ia.br/comprar-ou-alugar); devolve os números, a leitura e a memória de cálculo.
+- **Viabilidade de projeto: ROI, payback, VPL e TIR** (`tools.calculadoras_viabilidade_de_projeto.get`): Vale investir? Informe o desembolso e o que o projeto gera (ou economiza) por mês e veja payback simples e descontado, ROI, VPL, TIR e índice de lucratividade contra a taxa mínima que você exige. Calculadora do NexoCFO (https://ferramentas.nexocfo.ia.br/viabilidade-de-projeto-roi-payback-vpl-tir); devolve os números, a leitura e a memória de cálculo.
+- **Preço de venda e margem** (`tools.calculadoras_preco_de_venda_e_margem.get`): Monta o preço a partir do custo, dos tributos e das taxas que saem de cada venda, ou avalia a margem real de um preço que você já pratica. Markup não é margem; aqui os dois aparecem. Calculadora do NexoCFO (https://ferramentas.nexocfo.ia.br/preco-de-venda-e-margem); devolve os números, a leitura e a memória de cálculo.

@@ -1,0 +1,180 @@
+{
+  "name": "com.ipjimap/ipjimap",
+  "title": "입지맵 상권 예보 (Ipjimap)",
+  "description": "Ipjimap(입지맵): Korean street-level commercial district facts from public data",
+  "url": "https://ipjimap.com/mcp",
+  "tools": [
+    {
+      "name": "search_road",
+      "title": "입지맵 길 검색",
+      "description": "Search Korean commercial streets by road name on Ipjimap(입지맵) and get each road's quarterly facts from public data: store count, quarter-over-quarter store change (%), district type. Ipjimap scores, grades and HOT values are not included. Use the returned code with get_road. 길 이름(도로명)으로 입지맵 상권 예보를 찾습니다. 예: \"동교로38길\", \"마포구 양화로\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Road name or part of it, 1-40 chars (길 이름 일부). e.g. 양화로, 마포구 양화로"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10,
+            "description": "Max results (최대 건수)"
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "data.ipjimap_search_road.search"
+    },
+    {
+      "name": "rank_roads",
+      "title": "입지맵 길 순위",
+      "description": "입지맵 상권 예보(Ipjimap) 도구. List Korean roads on Ipjimap(입지맵) by store change last quarter (up to 10). mode: growth = largest store increase, decline = largest store decrease. Other mode values (hot, top, supply, quality, act) are score-based and are answered with the growth list. Only facts are returned (stores, change %), no scores or grades. Narrow with sido (서울, 경기, 부산 …) and sgg (마포구 …). 입지맵 길 순위 목록.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "hot",
+              "top",
+              "growth",
+              "decline",
+              "supply",
+              "quality",
+              "act"
+            ],
+            "default": "hot",
+            "description": "Ranking type (순위 종류)"
+          },
+          "sido": {
+            "type": "string",
+            "description": "Short province name, e.g. 서울, 경기 (시도)"
+          },
+          "sgg": {
+            "type": "string",
+            "description": "District, e.g. 마포구 (시군구)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 10,
+            "description": "Max results (최대 건수)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.ipjimap_rank_roads.get"
+    },
+    {
+      "name": "list_regions",
+      "title": "입지맵 지역 목록",
+      "description": "입지맵 상권 예보(Ipjimap) 도구. List the Korean provinces (sido) and districts (sgg) covered by Ipjimap(입지맵), with road counts. Pass sido to list only its districts. 자료가 있는 시도와 시군구 목록.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sido": {
+            "type": "string",
+            "description": "Optional short province name, e.g. 서울 (시도)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.ipjimap_list_regions.get"
+    },
+    {
+      "name": "nearby_roads",
+      "title": "입지맵 주변 길 상권",
+      "description": "입지맵 상권 예보(Ipjimap) 도구. Find commercial streets near a location in Korea on Ipjimap(입지맵) and describe them: nearest road, distance, store count, quarter-over-quarter store change, district type, and the road with the most stores within the radius. No scores or grades. Pass latitude and longitude (WGS84). If the user names a place (e.g. 강남역), use its coordinates. 위치(위도·경도) 주변의 도로명 상권을 설명합니다. 예: \"여기 상권 어때?\"",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "minimum": 33,
+            "maximum": 39,
+            "description": "Latitude, e.g. 37.4979 (위도)"
+          },
+          "lon": {
+            "type": "number",
+            "minimum": 124,
+            "maximum": 132,
+            "description": "Longitude, e.g. 127.0276 (경도)"
+          },
+          "radius_m": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 3000,
+            "default": 500,
+            "description": "Search radius in meters (반경, 미터)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "Max roads (최대 건수)"
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": 33,
+        "lon": 124,
+        "limit": 3
+      },
+      "key": "data.ipjimap_nearby_roads.get"
+    },
+    {
+      "name": "search_brand",
+      "title": "입지맵 프랜차이즈 브랜드 찾기",
+      "description": "입지맵 프랜차이즈 정보(Ipjimap) 도구. Find Korean franchise brands on Ipjimap(입지맵) by name, even with typos or short names (e.g. 메가커피 → 메가엠지씨커피). Returns brand name, business type, franchisor company and franchise store count from the Korea Fair Trade Commission franchise disclosure documents (공정위 가맹사업 정보공개서), plus a link to the brand page on Ipjimap. 프랜차이즈 브랜드 이름으로 찾기. 예: \"메가커피 가맹점 몇 개야?\", \"교촌 본사 어디야?\" Keywords: 프랜차이즈, 가맹점, 가맹점 수, 창업비용, 가맹비, 가입비, 교육비, 보증금, 평균 매출, 폐점, 계약 해지, 정보공개서, 가맹본부, 본사, 브랜드 비교, franchise, franchise fee, store count, startup cost.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Brand name or part of it, typos allowed (브랜드 이름 일부). e.g. 메가커피, 교촌, bbq"
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional business type to narrow, e.g. 커피, 치킨, 편의점 (업종)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 10,
+            "description": "Max results (최대 10)"
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee",
+        "limit": 3
+      },
+      "key": "data.ipjimap_search_brand.search"
+    }
+  ]
+}

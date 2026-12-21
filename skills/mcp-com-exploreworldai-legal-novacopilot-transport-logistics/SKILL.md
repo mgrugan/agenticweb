@@ -1,0 +1,12 @@
+# NovaCopilot Transport, mobility & logistics
+
+Deterministic transport compliance: obligations, risks, sanctions and actions.
+
+Hosted MCP server `https://legal.exploreworldai.com/api/public/mcp/transport-logistics`, listed in the official MCP registry as `com.exploreworldai.legal/novacopilot-transport-logistics`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Analyse transport, mobility & logistics compliance** (`tools.novacopilot_transpor_novacopilot_check_transport.get`): NovaCopilot Risk Changes for Transport, mobility & logistics: obligations, deadlines, sanctions and change status across NIS2, CRA, AI Act, CSRD and CSDDD, with SHA-256 receipts. Always send business_activity (plain text); nothing else is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {"ref":"mcp:transport-logistics"}. Use when the bus
+- **Verify a NovaCopilot SHA-256 receipt** (`tools.novacopilot_transpor_novacopilot_verify_receipt.get`): Verifies a saved NovaCopilot answer_sha256 or block hash after triage or fetch against the current register and returns status, read date and freshness without claiming source verification. hash: 64-char hex or 'sha256:'-prefixed answer_sha256 or core_sha256.
+- **Search legal register** (`tools.novacopilot_transpor_search.search`): Find registered legal sources by free text, statute number, case reference or CELEX across EU, Swedish, Nordic and US law; never guess an id. Read one returned id with fetch, then keep its source and available hash for novacopilot_verify_receipt.
+- **Fetch register node** (`tools.novacopilot_transpor_fetch.get`): Read the exact layer:id returned by search and receive the registered node, primary source, reading date and available provenance hash. Check a saved answer hash with novacopilot_verify_receipt. Deep relations and change watch are HTTP REST API endpoints on https://legal.exploreworldai.com, not MCP tools in tools/list: GET /api/public/v1/compliance-chain and GET /api/public/v1/risk-changes, called with header x-partner-key from novacopilot_get_trial_key.

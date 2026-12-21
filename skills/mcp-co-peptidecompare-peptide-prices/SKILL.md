@@ -1,8 +1,8 @@
-# PeptideCompare.co: US peptide and NAD+ clinic prices
+# PeptideCompare.co: 2027 US Peptide, NAD+ & Lab Prices
 
-Prescribed peptide and NAD+ prices at US online clinics, per 30 days, with FDA standing and codes.
+2027 cash prices across 450+ US peptide & NAD+ clinics and 12 blood tests, FDA status & codes.
 
-Hosted MCP server `https://peptidecompare.co/mcp`, listed in the official MCP registry as `co.peptidecompare/peptide-prices`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://peptidecompare.co/mcp`, listed in the official MCP registry as `co.peptidecompare/peptide-prices`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Arkansas county assessor parcels gathered by the state GIS office: owner, addres
 - **Website:** https://gis.arkansas.gov/
 - **API:** https://gis.arkansas.gov
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find Arkansas parcels
 
-`government.us_arkansas_statewid_property_tax.get` · `GET /arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6/query` · passed 3/3 live tests, ~467 ms
+`government.us_arkansas_statewid_property_tax.get` · `GET /arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6/query` · passed 3/3 live tests, ~456 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

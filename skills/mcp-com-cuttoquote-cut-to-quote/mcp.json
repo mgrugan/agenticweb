@@ -1,0 +1,484 @@
+{
+  "name": "com.cuttoquote/cut-to-quote",
+  "title": "Cut-to-Quote",
+  "description": "2D/1D cut list optimizer, edge banding, board-foot & woodworking quote calculator with share links.",
+  "url": "https://cuttoquote.com/mcp",
+  "tools": [
+    {
+      "name": "calculate_project_quote",
+      "title": "Calculate Woodshop Quote & Margin",
+      "description": "Compute a penny-exact integer-cent woodworking job quote using Cut-to-Quote’s margin-protected pricing engine. Combines solved sheet/linear material costs, edge banding, rough hardwood board feet, hardware/finishing/supply items, labor phases, shop hourly rate, overhead %, target gross margin % (0–85%, distinct from markup), and sales tax %.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Optional project title displayed on the quote summary."
+          },
+          "units": {
+            "type": "string",
+            "enum": [
+              "imperial",
+              "metric"
+            ],
+            "description": "Default: \"imperial\"."
+          },
+          "edgeBandingMode": {
+            "type": "string",
+            "enum": [
+              "raw_cut",
+              "finished_deduct"
+            ],
+            "description": "\"raw_cut\" packs entered sizes (default); \"finished_deduct\" deducts tape thickness per banded edge."
+          },
+          "materialGroups": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "kind",
+                "stock",
+                "parts"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Material name (e.g., \"3/4\\\" Maple Plywood\" or \"2x4 SPF\")"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "2d",
+                    "1d"
+                  ],
+                  "description": "\"2d\" for sheet goods (plywood, MDF, melamine); \"1d\" for linear stock (lumber, trim, pipe)."
+                },
+                "nominalThickness": {
+                  "type": "string",
+                  "description": "Optional nominal thickness label (e.g., \"3/4\\\"\" or \"18 mm\")."
+                },
+                "actualThickness": {
+                  "type": "string",
+                  "description": "Optional actual caliper thickness label (e.g., \"23/32\\\"\")."
+                },
+                "kerf": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "description": "Saw blade kerf (default: \"1/8\" for imperial, \"3.2 mm\" for metric)."
+                },
+                "trimLeftRight": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "description": "Factory edge trim per left/right end (default: \"1/4\" for 2D imperial, \"5 mm\" for 2D metric, 0 for 1D)."
+                },
+                "trimTopBottom": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "description": "Factory edge trim per top/bottom edge (2D only; default: \"1/4\" imperial, \"5 mm\" metric)."
+                },
+                "cuttingStyle": {
+                  "type": "string",
+                  "enum": [
+                    "table_saw",
+                    "panel_saw"
+                  ],
+                  "description": "Cut-step sequence style for 2D guillotine planning (default: \"table_saw\")."
+                },
+                "billByUsedArea": {
+                  "type": "boolean",
+                  "description": "Charge quote for used area ratio instead of full sheets consumed (default: false)."
+                },
+                "bandingEnabled": {
+                  "type": "boolean",
+                  "description": "Enable edge banding calculations for this 2D group (default: false)."
+                },
+                "bandingTapeLabel": {
+                  "type": "string",
+                  "description": "Edge banding tape description (e.g., \"2 mm PVC White\")."
+                },
+                "bandingTapeThickness": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "description": "Tape thickness deducted per banded edge in finished_deduct mode (default: \"1/16\" imperial, \"2 mm\" metric)."
+                },
+                "bandingOverhang": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "description": "Extra trim overhang per banded edge (default: \"2\" imperial, \"50 mm\" metric)."
+                },
+                "bandingRollLength": {
+                  "type": "number",
+                  "minimum": 1,
+                  "description": "Tape roll length in ft (imperial) or m (metric). Default: 50."
+                },
+                "bandingRollCostUsd": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Cost per roll in USD."
+                },
+                "bandingCostPerUnitUsd": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Cost per linear ft/m in USD (used when bandingRoundUpRolls is false)."
+                },
+                "bandingRoundUpRolls": {
+                  "type": "boolean",
+                  "description": "Bill whole rolls rounded up instead of per linear ft/m (default: true)."
+                },
+                "stock": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "length"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "Stock label (e.g., \"4x8 Maple Ply\" or \"8 ft 2x4\")"
+                      },
+                      "length": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "description": "Dimension in active units. Accepts imperial fractions (\"23 3/8\", \"2' 6 1/2\\\"\", \"3/4\"), decimals (23.375), or metric (\"594\", \"594.5 mm\", \"2.44 m\")."
+                      },
+                      "width": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "description": "Sheet width across grain (required for 2D sheets; omit or 0 for 1D linear stock)."
+                      },
+                      "qty": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "Available quantity. 0 means unlimited (default: 0)."
+                      },
+                      "unitCostUsd": {
+                        "type": "number",
+                        "minimum": 0,
+                        "description": "Cost per sheet or board in USD (e.g., 85.00)."
+                      },
+                      "unitCostCents": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "Optional cost in integer cents (overrides unitCostUsd if both provided)."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "description": "Available stock sheets (2D) or linear boards/bars (1D) for this material group."
+                },
+                "parts": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 60,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "length"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "Part name (e.g., \"Side Panel\", \"Shelf\", \"Stud\")"
+                      },
+                      "length": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "description": "Dimension in active units. Accepts imperial fractions (\"23 3/8\", \"2' 6 1/2\\\"\", \"3/4\"), decimals (23.375), or metric (\"594\", \"594.5 mm\", \"2.44 m\")."
+                      },
+                      "width": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "description": "Part width across grain (required for 2D sheets; omit or 0 for 1D linear parts)."
+                      },
+                      "qty": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 500,
+                        "description": "Quantity required (default: 1)."
+                      },
+                      "grainLock": {
+                        "type": "boolean",
+                        "description": "Prevent 90° rotation to preserve face grain direction (default: true for 2D)."
+                      },
+                      "banding": {
+                        "type": "object",
+                        "description": "Which edges receive edge banding tape (2D sheets only).",
+                        "properties": {
+                          "l1": {
+                            "type": "boolean",
+                            "description": "Top/front along-grain edge"
+                          },
+                          "l2": {
+                            "type": "boolean",
+                            "description": "Bottom/back along-grain edge"
+                          },
+                          "w1": {
+                            "type": "boolean",
+                            "description": "Left across-grain edge"
+                          },
+                          "w2": {
+                            "type": "boolean",
+                            "description": "Right across-grain edge"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "notes": {
+                        "type": "string",
+                        "description": "Optional shop note for this part (e.g., grain match or dado location)."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "description": "Parts to cut from this material group."
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Optional material groups to auto-solve and include in material cost."
+          },
+          "hardwood": {
+            "type": "array",
+            "description": "Optional rough hardwood lumber items priced by waste-adjusted board feet.",
+            "items": {
+              "type": "object",
+              "required": [
+                "species",
+                "thicknessInches",
+                "widthInches",
+                "lengthFeet",
+                "qty",
+                "costPerBoardFootUsd"
+              ],
+              "properties": {
+                "species": {
+                  "type": "string",
+                  "description": "Hardwood species name (e.g., \"Walnut 4/4\", \"White Oak\")."
+                },
+                "thicknessInches": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "description": "Nominal thickness in inches (e.g., 1 for 4/4, 1.5 for 6/4, 2 for 8/4)."
+                },
+                "widthInches": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "description": "Average board width in inches."
+                },
+                "lengthFeet": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "description": "Board length in feet."
+                },
+                "qty": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Number of boards."
+                },
+                "wasteFactorPct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "Waste allowance % added to net board feet (default: 15%)."
+                },
+                "costPerBoardFootUsd": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Price per board foot in USD."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "lineItems": {
+            "type": "array",
+            "description": "Additional hardware, finishing, or supply line items.",
+            "items": {
+              "type": "object",
+              "required": [
+                "category",
+                "label",
+                "qty",
+                "unitCostUsd"
+              ],
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "hardware",
+                    "finishing",
+                    "supply"
+                  ],
+                  "description": "Cost category for quote grouping."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Line item description (e.g., \"Soft-close hinges\")."
+                },
+                "qty": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Quantity required."
+                },
+                "unit": {
+                  "type": "string",
+                  "description": "Unit label (e.g., \"pair\", \"gal\", \"ea\")."
+                },
+                "unitCostUsd": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Cost per unit in USD."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "laborPhases": {
+            "type": "array",
+            "description": "Optional shop labor phases billed at shopRateUsd.",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "hours"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "Labor phase name (e.g., \"Milling & Joinery\", \"Finishing\")."
+                },
+                "hours": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Estimated hours for this phase."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "shopRateUsd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Shop hourly labor rate in USD (default: 85)."
+          },
+          "beginnerHourBuffer": {
+            "type": "boolean",
+            "description": "Add a +25% labor hour buffer (default: false)."
+          },
+          "overheadPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200,
+            "description": "Shop overhead % applied to direct cost (default: 15)."
+          },
+          "targetGrossMarginPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 85,
+            "description": "Target gross margin % (0–85, default: 35). Note: 35% margin = 53.8% markup."
+          },
+          "salesTaxPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30,
+            "description": "Sales tax % applied to pre-tax client price (default: 0)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.cut_to_quote_calculate_project_quote.get"
+    },
+    {
+      "name": "list_stock_and_saw_presets",
+      "title": "List Stock, Kerf & Waste Presets",
+      "description": "Return standard woodworking stock sheet/lumber presets (4×8 ply, 5×5 Baltic birch, 49×97 MDF, 2440×1220 melamine, 8/10/12 ft lumber), saw blade kerf presets, and rough hardwood waste factor presets, plus nominal-vs-actual thickness guidance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "units": {
+            "type": "string",
+            "enum": [
+              "imperial",
+              "metric"
+            ],
+            "description": "Optional filter by unit system."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "1d"
+            ],
+            "description": "Optional filter by 2D sheets or 1D linear stock."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.cut_to_quote_list_stock_and_saw_presets.get"
+    }
+  ]
+}

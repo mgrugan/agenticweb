@@ -6,13 +6,13 @@ Turn a UK postcode into every official area code it sits in (ward, local authori
 - **Website:** https://findthatpostcode.uk/
 - **API:** https://findthatpostcode.uk
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get all statistical and administrative areas for a UK postcode
 
-`places.findthatpostcode_postcode.get` · `GET /postcodes/{postcode}.json` · passed 3/3 live tests, ~1090 ms
+`places.findthatpostcode_postcode.get` · `GET /postcodes/{postcode}.json` · passed 3/3 live tests, ~922 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Look up a UK area by its ONS GSS code
 
-`places.findthatpostcode_areas.get` · `GET /areas/{code}.json` · passed 3/3 live tests, ~617 ms
+`places.findthatpostcode_areas.get` · `GET /areas/{code}.json` · passed 3/3 live tests, ~605 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

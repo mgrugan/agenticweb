@@ -2,7 +2,7 @@
 
 Find Canadian mortgage lenders by what they publish. Read-only, with sources. No rates.
 
-Hosted MCP server `https://whichlender.ca/mcp`, listed in the official MCP registry as `ca.whichlender/lenders`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://whichlender.ca/mcp`, listed in the official MCP registry as `ca.whichlender/lenders`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

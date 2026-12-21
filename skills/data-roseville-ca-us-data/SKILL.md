@@ -6,13 +6,13 @@ Open data published by data.roseville.ca.us: search its datasets and read their 
 - **Website:** https://data.roseville.ca.us
 - **API:** https://data.roseville.ca.us
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Catalog of Enterprise Systems
 
-`government.data_roseville_ca_us_top1.get` · `GET /resource/rvhx-gmk2.json` · passed 3/3 live tests, ~124 ms
+`government.data_roseville_ca_us_top1.get` · `GET /resource/rvhx-gmk2.json` · passed 3/3 live tests, ~398 ms
 
 SB272 requires that local agencies create a catalog of enterprise systems used and that information be made publicly available on the agency’s website. This dataset serves as a repository of such data and will be updated annually.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Building Permits Issued
 
-`government.data_roseville_ca_us_top2.get` · `GET /resource/buxi-gsvq.json` · passed 3/3 live tests, ~235 ms
+`government.data_roseville_ca_us_top2.get` · `GET /resource/buxi-gsvq.json` · passed 3/3 live tests, ~406 ms
 
 Example:
 
@@ -40,7 +40,7 @@ Example:
 
 ### % Signalized Intersections
 
-`government.data_roseville_ca_us_top3.get` · `GET /resource/iseh-jzzb.json` · passed 3/3 live tests, ~104 ms
+`government.data_roseville_ca_us_top3.get` · `GET /resource/iseh-jzzb.json` · passed 3/3 live tests, ~337 ms
 
 % Signalized Intersections Meeting City's Efficiency Policy
 
@@ -55,9 +55,9 @@ Example:
 
 ### Stale Dated Checks
 
-`government.data_roseville_ca_us_top4.get` · `GET /resource/vtyn-52t8.json` · passed 3/3 live tests, ~238 ms
+`government.data_roseville_ca_us_top4.get` · `GET /resource/vtyn-52t8.json` · passed 3/3 live tests, ~262 ms
 
-Roseville's Stale Dated Checks (UNCL) as of August, 2026.
+Roseville's Stale Dated Checks (UNCL) as of December, 2026.
 
 Example:
 
@@ -70,7 +70,7 @@ Example:
 
 ### Search the datasets published on data.roseville.ca.us
 
-`government.data_roseville_ca_us_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~57 ms
+`government.data_roseville_ca_us_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~60 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Example:
 
 ### Get rows from any dataset on data.roseville.ca.us
 
-`government.data_roseville_ca_us_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~159 ms
+`government.data_roseville_ca_us_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~250 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

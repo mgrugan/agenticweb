@@ -6,13 +6,13 @@ Argentine reference data: monthly inflation, the UVA index, fixed-term deposit r
 - **Website:** https://argentinadatos.com/docs/
 - **API:** https://api.argentinadatos.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Monthly inflation in Argentina since 1943
 
-`finance.argentina_datos_inflation.get` · `GET /v1/finanzas/indices/inflacion` · passed 3/3 live tests, ~138 ms
+`finance.argentina_datos_inflation.get` · `GET /v1/finanzas/indices/inflacion` · passed 3/3 live tests, ~153 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Daily UVA index values
 
-`finance.argentina_datos_indices.get` · `GET /v1/finanzas/indices/uva` · passed 3/3 live tests, ~198 ms
+`finance.argentina_datos_indices.get` · `GET /v1/finanzas/indices/uva` · passed 3/3 live tests, ~166 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Fixed-term deposit rates by bank
 
-`finance.argentina_datos_rates.get` · `GET /v1/finanzas/tasas/plazoFijo` · passed 3/3 live tests, ~169 ms
+`finance.argentina_datos_rates.get` · `GET /v1/finanzas/tasas/plazoFijo` · passed 3/3 live tests, ~151 ms
 
 Example:
 
@@ -51,7 +51,7 @@ Example:
 
 ### Argentine public holidays for a year
 
-`finance.argentina_datos_holidays.get` · `GET /v1/feriados/{year}` · passed 3/3 live tests, ~196 ms
+`finance.argentina_datos_holidays.get` · `GET /v1/feriados/{year}` · passed 3/3 live tests, ~227 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

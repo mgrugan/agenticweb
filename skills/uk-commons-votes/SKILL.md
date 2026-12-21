@@ -6,13 +6,13 @@ Results of votes (divisions) in the House of Commons: the latest votes with tota
 - **Website:** https://commonsvotes-api.parliament.uk/swagger/ui/index
 - **API:** https://commonsvotes-api.parliament.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the most recent Commons votes with their totals
 
-`government.uk_commons_votes_parliament.get` · `GET /data/divisions.json/search` · passed 3/3 live tests, ~249 ms
+`government.uk_commons_votes_parliament.get` · `GET /data/divisions.json/search` · passed 3/3 live tests, ~455 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get one vote with how each MP voted
 
-`government.uk_commons_votes_parliament2.get` · `GET /data/division/{divisionId}.json` · passed 3/3 live tests, ~105 ms
+`government.uk_commons_votes_parliament2.get` · `GET /data/division/{divisionId}.json` · passed 3/3 live tests, ~143 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,5 +44,5 @@ Example:
 
 ## Site map
 
-Crawled 2 page(s) on https://commonsvotes-api.parliament.uk.
+Crawled 3 page(s) on https://commonsvotes-api.parliament.uk.
 

@@ -1,0 +1,491 @@
+{
+  "name": "com.cambio-uruguay.antojo/antojo",
+  "title": "Antojo",
+  "description": "Dish and drink prices at restaurants across Uruguay: find a dish, compare where it costs less.",
+  "url": "https://menuapi.digitalshopuy.com/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Search dishes and drinks",
+      "description": "Search menu items (dishes, drinks) across food places in Uruguay with their price, place and photo. Use sort=price_asc for the cheapest, distance with a zone or point for the nearest. One row per place with per_vendor=1.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "What to look for, at least 2 characters, e.g. \"milanesa napolitana\", \"ramen\", \"cerveza ipa\"."
+          },
+          "match": {
+            "type": "string",
+            "description": "\"name\" = product name only (most precise), \"menu\" = name or section (default), \"full\" = also the description.",
+            "enum": [
+              "name",
+              "menu",
+              "full"
+            ]
+          },
+          "city": {
+            "type": "string",
+            "description": "City slug, e.g. \"montevideo\", \"salto\", \"maldonado\" (list_cities gives them)."
+          },
+          "zone": {
+            "type": "string",
+            "description": "Neighbourhood or town, e.g. \"pocitos\" or \"montevideo/pocitos\" (list_zones). Searches around its centre."
+          },
+          "lat": {
+            "type": "number",
+            "description": "Latitude of a point (with lng). Searches around it."
+          },
+          "lng": {
+            "type": "number",
+            "description": "Longitude of a point (with lat)."
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "Radius around zone or lat/lng, 0.1-50 km (default 2 for a zone, 3 for a point)."
+          },
+          "min_price": {
+            "type": "number",
+            "description": "Minimum price in UYU."
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Maximum price in UYU."
+          },
+          "exclude": {
+            "type": "string",
+            "description": "Comma-separated words that drop look-alikes, e.g. \"canela\" for sushi rolls."
+          },
+          "on_sale": {
+            "type": "boolean",
+            "description": "Only discounted items."
+          },
+          "with_image": {
+            "type": "boolean",
+            "description": "Only items with a photo."
+          },
+          "per_vendor": {
+            "type": "integer",
+            "description": "At most this many rows per place (1 = one row per place).",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "sort": {
+            "type": "string",
+            "description": "Order of the rows.",
+            "enum": [
+              "price_asc",
+              "price_desc",
+              "unit_price_asc",
+              "unit_price_desc",
+              "distance",
+              "discount",
+              "newest"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number, from 1.",
+            "minimum": 1
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Rows per page, 1-100 (default 24).",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.antojo_search_products.search"
+    },
+    {
+      "name": "price_stats",
+      "title": "Price statistics",
+      "description": "Minimum, median and maximum price and number of places for a search, overall or grouped by city or vendor. Best tool to compare prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "What to price, e.g. \"chivito\", \"pizza muzzarella\"."
+          },
+          "match": {
+            "type": "string",
+            "description": "\"name\", \"menu\" (default) or \"full\".",
+            "enum": [
+              "name",
+              "menu",
+              "full"
+            ]
+          },
+          "city": {
+            "type": "string",
+            "description": "City slug, e.g. \"montevideo\", \"salto\", \"maldonado\" (list_cities gives them)."
+          },
+          "zone": {
+            "type": "string",
+            "description": "Neighbourhood or town, e.g. \"pocitos\" or \"montevideo/pocitos\" (list_zones). Searches around its centre."
+          },
+          "lat": {
+            "type": "number",
+            "description": "Latitude of a point (with lng). Searches around it."
+          },
+          "lng": {
+            "type": "number",
+            "description": "Longitude of a point (with lat)."
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "Radius around zone or lat/lng, 0.1-50 km (default 2 for a zone, 3 for a point)."
+          },
+          "min_price": {
+            "type": "number",
+            "description": "Minimum price in UYU."
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Maximum price in UYU."
+          },
+          "exclude": {
+            "type": "string",
+            "description": "Comma-separated words to exclude."
+          },
+          "group_by": {
+            "type": "string",
+            "description": "Group the numbers by city or by vendor.",
+            "enum": [
+              "none",
+              "city",
+              "vendor"
+            ]
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee"
+      },
+      "key": "search.antojo_price_stats.get"
+    },
+    {
+      "name": "search_vendors",
+      "title": "Search places (branches)",
+      "description": "Search food places that sell on PedidosYa: by name, city, neighbourhood or distance, with rating and menu size.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Name of the place, e.g. \"La Pasiva\"."
+          },
+          "city": {
+            "type": "string",
+            "description": "City slug, e.g. \"montevideo\", \"salto\", \"maldonado\" (list_cities gives them)."
+          },
+          "zone": {
+            "type": "string",
+            "description": "Neighbourhood or town, e.g. \"pocitos\" or \"montevideo/pocitos\" (list_zones). Searches around its centre."
+          },
+          "lat": {
+            "type": "number",
+            "description": "Latitude of a point (with lng). Searches around it."
+          },
+          "lng": {
+            "type": "number",
+            "description": "Longitude of a point (with lat)."
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "Radius around zone or lat/lng, 0.1-50 km (default 2 for a zone, 3 for a point)."
+          },
+          "cuisine": {
+            "type": "string",
+            "description": "Food category of the place, e.g. \"pizzas\", \"sushi\", \"cafetería\"."
+          },
+          "payment": {
+            "type": "string",
+            "description": "Payment method or card the place lists, e.g. \"efectivo\", \"edenred\", \"visa débito\" (known for places read since 2026-12-17)."
+          },
+          "delivery_method": {
+            "type": "string",
+            "description": "own_fleet = the place delivers itself, pickup = takeaway.",
+            "enum": [
+              "own_fleet",
+              "pickup"
+            ]
+          },
+          "min_rating": {
+            "type": "number",
+            "description": "Minimum rating, 0-5."
+          },
+          "has_menu": {
+            "type": "boolean",
+            "description": "Only places whose menu was read in the last 30 days (default true)."
+          },
+          "sort": {
+            "type": "string",
+            "description": "Order of the rows.",
+            "enum": [
+              "distance",
+              "name",
+              "rating",
+              "products",
+              "newest"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number, from 1.",
+            "minimum": 1
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Rows per page, 1-100 (default 24).",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.antojo_search_vendors.search"
+    },
+    {
+      "name": "price_changes",
+      "title": "Price changes",
+      "description": "Feed of menu price changes (rises, drops, new items) by city or place. Many first readings compare with old menus: check previousObservedAt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City slug, e.g. \"montevideo\", \"salto\", \"maldonado\" (list_cities gives them)."
+          },
+          "vendor_id": {
+            "type": "string",
+            "description": "Branch id."
+          },
+          "kind": {
+            "type": "string",
+            "description": "Comma list of price, added, removed."
+          },
+          "since": {
+            "type": "string",
+            "description": "ISO date, e.g. 2026-12-01 (default: 30 days ago)."
+          },
+          "until": {
+            "type": "string",
+            "description": "ISO date."
+          },
+          "min_change_pct": {
+            "type": "number",
+            "description": "Minimum absolute change in percent."
+          },
+          "sort": {
+            "type": "string",
+            "description": "Order of the rows.",
+            "enum": [
+              "newest",
+              "increase",
+              "decrease"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number, from 1.",
+            "minimum": 1
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Rows per page, 1-100 (default 24).",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.antojo_price_changes.get"
+    },
+    {
+      "name": "search_places",
+      "title": "Search restaurants (Google Maps)",
+      "description": "Every place to eat Google Maps lists in Uruguay, on PedidosYa or not, with rating, hours and phone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Name or kind of place."
+          },
+          "city": {
+            "type": "string",
+            "description": "City slug, e.g. \"montevideo\", \"salto\", \"maldonado\" (list_cities gives them)."
+          },
+          "zone": {
+            "type": "string",
+            "description": "Neighbourhood or town, e.g. \"pocitos\" or \"montevideo/pocitos\" (list_zones). Searches around its centre."
+          },
+          "lat": {
+            "type": "number",
+            "description": "Latitude of a point (with lng). Searches around it."
+          },
+          "lng": {
+            "type": "number",
+            "description": "Longitude of a point (with lat)."
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "Radius around zone or lat/lng, 0.1-50 km (default 2 for a zone, 3 for a point)."
+          },
+          "department": {
+            "type": "string",
+            "description": "Department, e.g. \"Canelones\"."
+          },
+          "on_pedidosya": {
+            "type": "boolean",
+            "description": "true = only places on PedidosYa, false = only places that are not."
+          },
+          "has_phone": {
+            "type": "boolean",
+            "description": "Only places with a phone."
+          },
+          "has_menu": {
+            "type": "boolean",
+            "description": "Only places whose own website's menu was read."
+          },
+          "min_rating": {
+            "type": "number",
+            "description": "Minimum Google rating, 0-5."
+          },
+          "sort": {
+            "type": "string",
+            "description": "Order of the rows.",
+            "enum": [
+              "score",
+              "rating",
+              "reviews",
+              "name",
+              "distance"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number, from 1.",
+            "minimum": 1
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Rows per page, 1-100 (default 24).",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.antojo_search_places.search"
+    },
+    {
+      "name": "search_place_products",
+      "title": "Search restaurants' own menus",
+      "description": "Dishes from the menus restaurants publish on their own websites (dine-in prices, places not on PedidosYa).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Dish to look for."
+          },
+          "match": {
+            "type": "string",
+            "description": "\"name\", \"menu\" (default) or \"full\".",
+            "enum": [
+              "name",
+              "menu",
+              "full"
+            ]
+          },
+          "exclude": {
+            "type": "string",
+            "description": "Comma-separated words to exclude."
+          },
+          "city": {
+            "type": "string",
+            "description": "City slug, e.g. \"montevideo\", \"salto\", \"maldonado\" (list_cities gives them)."
+          },
+          "zone": {
+            "type": "string",
+            "description": "Neighbourhood or town, e.g. \"pocitos\" or \"montevideo/pocitos\" (list_zones). Searches around its centre."
+          },
+          "lat": {
+            "type": "number",
+            "description": "Latitude of a point (with lng). Searches around it."
+          },
+          "lng": {
+            "type": "number",
+            "description": "Longitude of a point (with lat)."
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "Radius around zone or lat/lng, 0.1-50 km (default 2 for a zone, 3 for a point)."
+          },
+          "min_price": {
+            "type": "number",
+            "description": "Minimum price in UYU."
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Maximum price in UYU."
+          },
+          "sort": {
+            "type": "string",
+            "description": "Order of the rows.",
+            "enum": [
+              "price_asc",
+              "price_desc",
+              "unit_price_asc",
+              "unit_price_desc",
+              "distance"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number, from 1.",
+            "minimum": 1
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Rows per page, 1-100 (default 24).",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.antojo_search_place_products.search"
+    }
+  ]
+}

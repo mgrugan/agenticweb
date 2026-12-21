@@ -6,13 +6,13 @@ UN ECLAC statistics for Latin American and Caribbean countries: prices, exchange
 - **Website:** https://statistics.cepal.org/portal/cepalstat/open-data.html
 - **API:** https://api-cepalstat.cepal.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Data for an indicator
 
-`data.cepalstat_latin_amer_indicators.get` · `GET /cepalstat/api/v1/indicator/{indicator}/data` · passed 3/3 live tests, ~745 ms
+`data.cepalstat_latin_amer_indicators.get` · `GET /cepalstat/api/v1/indicator/{indicator}/data` · passed 3/3 live tests, ~793 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

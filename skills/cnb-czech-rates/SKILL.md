@@ -6,13 +6,13 @@ Official Czech koruna exchange rates and the PRIBOR and CZEONIA interbank intere
 - **Website:** https://api.cnb.cz/cnbapi/swagger-ui.html
 - **API:** https://api.cnb.cz
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Koruna exchange rates for main currencies, today or on a past date
 
-`finance.cnb_czech_rates_fx.get` · `GET /cnbapi/exrates/daily` · passed 3/3 live tests, ~328 ms
+`finance.cnb_czech_rates_fx.get` · `GET /cnbapi/exrates/daily` · passed 3/3 live tests, ~413 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Example:
 
 ### PRIBOR interbank rates by tenor
 
-`finance.cnb_czech_rates_rates.get` · `GET /cnbapi/pribor/daily` · passed 3/3 live tests, ~561 ms
+`finance.cnb_czech_rates_rates.get` · `GET /cnbapi/pribor/daily` · passed 3/3 live tests, ~323 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Example:
 
 ### CZEONIA overnight rate
 
-`finance.cnb_czech_rates_rates2.get` · `GET /cnbapi/czeonia/daily` · passed 3/3 live tests, ~452 ms
+`finance.cnb_czech_rates_rates2.get` · `GET /cnbapi/czeonia/daily` · passed 3/3 live tests, ~502 ms
 
 Example:
 
@@ -60,7 +60,7 @@ Example:
 
 ### Month-end koruna rates for less common currencies
 
-`finance.cnb_czech_rates_fx2.get` · `GET /cnbapi/fxrates/daily-month` · passed 3/3 live tests, ~450 ms
+`finance.cnb_czech_rates_fx2.get` · `GET /cnbapi/fxrates/daily-month` · passed 3/3 live tests, ~154 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Example:
 
 ### Daily koruna rate of one currency during a month
 
-`finance.cnb_czech_rates_fx3.get` · `GET /cnbapi/exrates/daily-currency-month` · passed 3/3 live tests, ~571 ms
+`finance.cnb_czech_rates_fx3.get` · `GET /cnbapi/exrates/daily-currency-month` · passed 3/3 live tests, ~234 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

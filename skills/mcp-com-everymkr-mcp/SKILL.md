@@ -2,7 +2,7 @@
 
 Search custom manufacturing blanks, load print/CAD specs, preflight files, and compare quotes.
 
-Hosted MCP server `https://mcp.everymkr.com/mcp`, listed in the official MCP registry as `com.everymkr/mcp`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.everymkr.com/mcp`, listed in the official MCP registry as `com.everymkr/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

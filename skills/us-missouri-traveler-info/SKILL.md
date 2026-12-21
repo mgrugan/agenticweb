@@ -6,13 +6,13 @@ Get current work zones, closures and incidents on Missouri highways.
 - **Website:** https://traveler.modot.org/map/
 - **API:** https://traveler.modot.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current work zones and incidents
 
-`travel.us_missouri_traveler_traffic.get` · `GET /timconfig/feed/desktop/message.v2.json` · passed 3/3 live tests, ~67 ms
+`travel.us_missouri_traveler_traffic.get` · `GET /timconfig/feed/desktop/message.v2.json` · passed 3/3 live tests, ~257 ms
 
 Example:
 

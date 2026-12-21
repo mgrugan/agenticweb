@@ -1,0 +1,229 @@
+{
+  "name": "com.copypumpfun/mcp",
+  "title": "copypump: pump.fun MCP server",
+  "description": "pump.fun MCP server: top traders PnL, live trades, alerts, smart money flow, backtests and bags.",
+  "url": "https://www.copypumpfun.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search pump.fun traders",
+      "description": "find pump.fun traders by name, @x handle, pump.fun username or wallet address. call this first when the user names a trader; the other tools take the wallet it returns.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "a name, @x handle, pump.fun username or wallet (1 to 64 characters)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "max results, default 8."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.mcp_search.search"
+    },
+    {
+      "name": "get_leaderboard",
+      "title": "pump.fun PnL leaderboard",
+      "description": "the pump.fun pnl leaderboard: top traders ranked by usd profit over 24h, 7d or 30d, with their x handle, followers, page and copy link. use it to answer \"who are the best pump.fun traders\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "window": {
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d",
+              "30d"
+            ],
+            "description": "leaderboard window: 24h, 7d or 30d. default 7d."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "rows, 1 to 30, default 10."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_get_leaderboard.get"
+    },
+    {
+      "name": "get_live_trades",
+      "title": "Live trades of top pump.fun traders",
+      "description": "the live tape: every buy and sell the top pump.fun traders make, newest first, with trader, coin, size and transaction. filter by traders, coin, side or minimum size. pass the returned cursor back as since to get only new trades.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "traders": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "optional: only these traders (wallets, @x handles or names), up to 10."
+          },
+          "mint": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 44,
+            "description": "optional: only trades of this coin (mint address)."
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "description": "optional: buy or sell."
+          },
+          "min_usd": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "optional: minimum trade size in usd."
+          },
+          "since": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "optional: the cursor from the previous call; only newer trades come back."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "trades, 1 to 50, default 20."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_get_live_trades.get"
+    },
+    {
+      "name": "get_alerts",
+      "title": "pump.fun smart money alerts",
+      "description": "alerts from the top pump.fun traders' trades: clusters (2, 3, then 5 top traders buying the same coin within 60 min) and big buys and sells (from $2,000). poll it with the returned cursor as since: once a minute is plenty.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "optional: the cursor from the previous call; only newer alerts come back."
+          },
+          "types": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "enum": [
+                "cluster",
+                "big_buy",
+                "big_sell"
+              ]
+            },
+            "description": "optional: only these alert types."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "alerts, 1 to 50, default 20."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_get_alerts.get"
+    },
+    {
+      "name": "get_money_flow",
+      "title": "pump.fun smart money flow",
+      "description": "where the top pump.fun traders put their money over the last 1 to 24 hours: coins with the biggest net buys, the biggest net sells and the most distinct buyers. use it for \"what is smart money buying / selling on pump.fun\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24,
+            "description": "window in hours, 1 to 24, default 24."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "coins per list, 1 to 25, default 10."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_get_money_flow.get"
+    },
+    {
+      "name": "get_hot_coins",
+      "title": "Coins top traders hold",
+      "description": "the coins the current top 15 pump.fun traders (24h) hold right now, sorted by how many of them hold each coin, with who holds it and how much. use it for \"what are top traders holding on pump.fun\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40,
+            "description": "coins, 1 to 40, default 15."
+          },
+          "min_holders": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "description": "only coins held by at least this many top traders, default 1."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_get_hot_coins.get"
+    }
+  ]
+}

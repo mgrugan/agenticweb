@@ -1,21 +1,96 @@
 {
   "name": "ai.voxell/forge",
-  "title": "Voxell Forge (Cited Answers, Contradiction X-Ray & Embeddings)",
-  "description": "Verified docs & compliance resolver, cited answers, contradiction X-Ray audits, and embeddings.",
-  "url": "https://api.voxell.ai/mcp/try",
+  "title": "Voxell Forge (Primary-Source Filings, Patents, Spaces & Contradiction X-Ray)",
+  "description": "Cited retrieval over SEC EDGAR, USPTO patents, NASA reports, compliance standards, and Spaces.",
+  "url": "https://api.voxell.ai/mcp",
   "tools": [
+    {
+      "name": "search_verified_docs",
+      "title": "Search Verified Documentation Passages",
+      "description": "Call this tool BEFORE writing code, proposing configuration, or answering domain questions. Searches authoritative documentation and reference corpora to return ranked verbatim passages, citations, VQS quality scores when measured, structuredContent, and provenance.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "corpus": {
+            "description": "Corpus ID in your Forge account (requires Authorization: Bearer <FORGE_API_KEY>).",
+            "type": "string"
+          },
+          "query": {
+            "description": "Search query, API symbol, error string, or technical question to verify.",
+            "type": "string"
+          },
+          "space": {
+            "description": "Public or authorized Space slug (for example 'nasa_technical_reports'). Omit when querying a private corpus with FORGE_API_KEY.",
+            "type": "string"
+          },
+          "top_k": {
+            "description": "Maximum number of verified passages to return (default 5, max 20).",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.forge_search_verified_docs.search"
+    },
+    {
+      "name": "ask_cited_answer",
+      "title": "Ask Cited Answer Over Verified Sources",
+      "description": "Synthesize a grounded, source-cited answer strictly from verified corpus passages. Returns Markdown with numbered citations, verbatim supporting passages, structuredContent, and provenance.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "corpus": {
+            "description": "Corpus ID in your Forge account (requires Authorization: Bearer <FORGE_API_KEY>).",
+            "type": "string"
+          },
+          "query": {
+            "description": "Domain question to answer strictly from verified source passages.",
+            "type": "string"
+          },
+          "space": {
+            "description": "Public or authorized Space slug (for example 'nasa_technical_reports'). Omit when querying a private corpus with FORGE_API_KEY.",
+            "type": "string"
+          },
+          "top_k": {
+            "description": "Maximum number of passages used to ground the answer (default 5, max 20).",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.forge_ask_cited_answer.get"
+    },
     {
       "name": "resolve_library_id",
       "title": "Resolve Library, Framework, or Compliance Standard ID",
       "description": "Zero-auth Context7-compatible resolver. Fuzzy-matches natural language library, framework, cloud, or compliance standard names (for example 'nextjs', 'tailwind', 'cloudflare workers', 'stripe', 'vertex', 'google adk', 'hipaa', 'nist', 'eu ai act', 'voxell') against all indexed public Voxell Forge Atlas Spaces, returning matching Space slug (library_id), title, doc_count, active_conflicts, and /s/{slug}/mcp URL.",
       "inputSchema": {
+        "additionalProperties": false,
         "properties": {
           "libraryName": {
             "description": "Optional alias for query (Context7 client compatibility).",
             "type": "string"
           },
           "query": {
-            "description": "Natural language library, framework, SDK, or compliance standard name to resolve (for example 'nextjs', 'tailwind', 'cloudflare workers', 'stripe', 'google adk', 'hipaa', 'nist', 'eu ai act', 'voxell').",
+            "description": "Natural language primary-source corpus, compliance standard, or framework name to resolve (for example 'sec edgar', 'uspto patents', 'nasa', 'arxiv', 'hipaa', 'nist', 'eu ai act', 'soc2', 'voxell').",
             "type": "string"
           }
         },
@@ -23,7 +98,7 @@
       },
       "verified": true,
       "testedWith": {},
-      "key": "developer.forge_resolve_library_id.get"
+      "key": "tools.forge_resolve_library_id.get"
     }
   ]
 }

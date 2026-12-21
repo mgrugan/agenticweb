@@ -7,7 +7,7 @@
     {
       "name": "search_tools",
       "title": "Search Tools",
-      "description": "Find available Almirall MCP tools by name, purpose, or input. Supply a non-empty query describing the tool or task, for example {\"query\":\"search indexed content\"}. Returns matching tool definitions. Use the MCP tools/list method to discover the complete catalog.",
+      "description": "Find MCP tools by matching all supplied words against names, descriptions and schemas. Use for tool discovery; use tools/list for the complete catalog. This is keyword matching, not semantic search.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -30,7 +30,7 @@
     {
       "name": "search_content",
       "title": "Search Content",
-      "description": "Primary tool for answering natural-language questions over indexed website and landing-page content. Use this whenever the user asks what a brand, product, or site says about ingredients, plant extracts, composition, contraindications, usage, benefits, claims, FAQs, or evidence. This includes questions that only mention a brand or product name, for example 'What ingredients or plant extracts does Physio Relax mention?'. Call this tool directly with the question even if domain or sourceId are unknown; those fields are optional narrowing filters, not required inputs. If you need to discover or d",
+      "description": "Primary tool for questions about indexed Almirall products, brands and websites, such as ingredients, usage, benefits or claims. Search directly with the user's question; sourceId and domain are optional filters. Returns evidence chunks with uid, documentId, url and source metadata. Use get_chunk for an exact fragment, get_page for a page, compare_content for multiple named items, and find_product_mentions to enumerate products. If no results are returned, use the provided no-results message as the entire answer and avoid unsupported claims. If contenidoMinimo is present and the answer mention",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -100,7 +100,7 @@
     {
       "name": "get_source_map",
       "title": "Get Source Map",
-      "description": "Build a navigable map of an indexed source or domain with pages, documents, headings, and chunk ranges.",
+      "description": "Inspect the structure of an indexed source, domain, page or document: pages, headings and chunk ranges. Results cover at most the inspected chunks and may be partial; check truncated. Use list_pages for a simple page list.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -146,7 +146,7 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 30,
-            "description": "Maximum chunks to inspect for the map. Defaults to 30."
+            "description": "Maximum chunks to inspect, not the number of pages; defaults to 30. Check truncated."
           }
         }
       },
@@ -157,7 +157,7 @@
     {
       "name": "list_pages",
       "title": "List Pages",
-      "description": "List indexed pages available within a sourceId or domain. Each page has a url and may have documentIds; reuse a returned url or an entry from documentIds unchanged with get_page. This lists pages, not chunk uids.",
+      "description": "List pages found in the inspected chunks of an indexed source or domain, optionally matching a query. This is not a complete inventory when truncated. Each page has a url and may have documentIds; reuse these with get_page. Use get_source_map for headings.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -199,7 +199,7 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 30,
-            "description": "Maximum chunks to inspect for page discovery. Defaults to 30."
+            "description": "Maximum chunks to inspect, not the number of pages; defaults to 30. Check truncated."
           }
         }
       },

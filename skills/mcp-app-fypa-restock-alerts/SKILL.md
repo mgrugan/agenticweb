@@ -2,7 +2,7 @@
 
 Restock history and free alerts for sold-out items: when it's back, usual time, one-tap alert link.
 
-Hosted MCP server `https://fypa.app/mcp/public`, listed in the official MCP registry as `app.fypa/restock-alerts`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://fypa.app/mcp/public`, listed in the official MCP registry as `app.fypa/restock-alerts`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

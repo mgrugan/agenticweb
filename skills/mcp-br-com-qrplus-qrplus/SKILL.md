@@ -2,7 +2,7 @@
 
 Create styled QR codes for URLs, Pix, WhatsApp and Wi-Fi. Check scan quality and export SVG/PNG/JPG.
 
-Hosted MCP server `https://mcp.qrplus.com.br/`, listed in the official MCP registry as `br.com.qrplus/qrplus`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.qrplus.com.br/`, listed in the official MCP registry as `br.com.qrplus/qrplus`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -1,7 +1,7 @@
 {
   "slug": "mcp-cc-cryptomarkets-exchange-listings",
   "name": "CryptoMarkets: exchange listings and delistings",
-  "description": "Crypto exchange listings, delistings, delisting warnings and official announcements. No key.",
+  "description": "Crypto exchange listings, delistings, warnings and notices, history since 2017, new perps. No key.",
   "category": "finance",
   "homepage": "https://cryptomarkets.cc/developers",
   "apiBase": "https://cryptomarkets.cc/mcp",
@@ -15,7 +15,7 @@
     {
       "key": "finance.exchange_listings_crypto_listings.get",
       "name": "Crypto exchange listings, delistings and warnings",
-      "description": "Listing, delisting and warning notices that crypto exchanges (Binance, OKX, Bybit, Bitget, MEXC, KuCoin, Upbit, Bithumb, Gate, Coinbase, Kraken, Robinhood, WhiteBIT, Bitstamp) announced in the last 30 days, newest first. Each item has the exchange, the event, the market (spot, futures, margin, convert, tradfi), the assets (tickers) named in the announcement, the time it takes effect when the exchange states it, the publication time (UTC), the measured delay until CryptoMarkets saw it, the announcement's title and the exchange's own URL. Use it for questions like: what did exchanges list or del",
+      "description": "Listing, delisting and warning notices that crypto exchanges (Binance, OKX, Bybit, Bitget, MEXC, KuCoin, Upbit, Bithumb, Gate, XT.COM, BingX, Crypto.com, Coinbase, Kraken, Robinhood, WhiteBIT, Bitstamp) announced, newest first: the last 30 days by default, up to the last 365 days with days. Each item has the exchange, the event, the market (spot, futures, margin, convert, tradfi), the assets (tickers) named in the announcement, the time it takes effect when the exchange states it, the publication time (UTC), the measured delay until CryptoMarkets saw it, the announcement's title and the exchan",
       "method": "MCP",
       "path": "/crypto_listings",
       "operationId": "crypto_listings",
@@ -26,7 +26,9 @@
         "market",
         "upcoming",
         "days",
-        "limit"
+        "limit",
+        "history",
+        "year"
       ],
       "testedWith": {
         "limit": 3
@@ -54,8 +56,8 @@
     },
     {
       "key": "finance.exchange_listings_exchange_notices.get",
-      "name": "Exchange wallet, upgrade, futures-rule and stock corporate-action notices",
-      "description": "Notices of crypto exchanges from the last 30 days that list or remove nothing but change what a holder can do, newest first: deposits and withdrawals suspended, resumed or under maintenance (kind wallets); network upgrades, token swaps, migrations and rebrands (kind upgrades); leverage, funding rate, tick size, position limit and fee changes of futures (kind futures); splits, dividends and balance adjustments of tokenized stocks and stock futures (kind stocks). Each item has the exchange, the kind, what the title says happened, the assets (tickers) it names, the time it takes effect when the t",
+      "name": "Exchange wallet, upgrade, futures-rule, stock, tag, pre-market and collateral notices",
+      "description": "Notices of crypto exchanges from the last 30 days (up to 365 days with days, from the notice archive that starts in late November 2026) that change what a holder can do, newest first: deposits and withdrawals suspended, resumed or under maintenance, or a network's support ended for good (kind wallets); network upgrades, token swaps, migrations and rebrands (kind upgrades); leverage, funding interval, funding rate, tick size, position limit, margin tier, contract size, price protection and fee changes of futures (kind futures); splits, dividends and balance adjustments of tokenized stocks and s",
       "method": "MCP",
       "path": "/exchange_notices",
       "operationId": "exchange_notices",
@@ -71,6 +73,54 @@
       },
       "tests": [],
       "responseShape": ""
+    },
+    {
+      "key": "finance.exchange_listings_perp_markets.get",
+      "name": "New and delisted perpetual futures markets",
+      "description": "Perpetual futures markets that appeared on or left the public market lists of 19 venues, among them Hyperliquid, Bybit, Aster, Lighter, GMX and dYdX in the last 60 days, newest first, found by reading each list regularly and comparing it with the last one. Each event has the venue, the asset, the venue's symbol, the event (listed, pre_market_opened, delisted, disappeared, relisted, converted, bulk_listed, bulk_disappeared), the time CryptoMarkets first saw it (first_seen: when the poll noticed, not when the venue made the change), the settlement time when the venue states one, and the venue fi",
+      "method": "MCP",
+      "path": "/perp_markets",
+      "operationId": "perp_markets",
+      "inputs": [
+        "venue",
+        "event",
+        "asset",
+        "days",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "finance.exchange_listings_exchange_stats.get",
+      "name": "Announcement counts and medians per exchange",
+      "description": "Per exchange, from the CryptoMarkets archive of exchange announcements: the number of listing, delisting and warning notices, how many listing notices are stock or TradFi listings, and, only where there are enough notices, the share of stock and TradFi listings, the median days from a delisting notice to the effective date its title states, and the median seconds until CryptoMarkets saw an announcement. A median carries its n and is null below its minimum sample (share from 30 listing notices, days from 10 dated delisting notices, delay from 15 measured announcements). The answer gives the arc",
+      "method": "MCP",
+      "path": "/exchange_stats",
+      "operationId": "exchange_stats",
+      "inputs": [
+        "exchange"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "finance.exchange_listings_glossary_term.get",
+      "name": "Glossary of terms in crypto exchange notices",
+      "description": "Terms that appear in exchange notices (Delisting, Investment warning (Upbit), MEXC Assessment Zone and ST warning, Monitoring Tag (Binance), Seed Tag (Binance), Funding rate, Deposit and withdrawal suspension (wallet maintenance), Perpetual futures (perps), Token swap, migration and redenomination), each written from the exchanges' own pages that were opened on the reviewed date given with it. Without a slug it lists the terms: slug, title, one-sentence definition, URL and reviewed date. With a slug it returns that term: the definition, what the exchanges' notices say in practice, the source p",
+      "method": "MCP",
+      "path": "/glossary_term",
+      "operationId": "glossary_term",
+      "inputs": [
+        "slug"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
     }
   ],
   "rejected": [
@@ -78,11 +128,26 @@
       "operationId": "asset_markets",
       "path": "/asset_markets",
       "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "agent_directory",
+      "path": "/agent_directory",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "coin_events",
+      "path": "/coin_events",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "crypto_calendar",
+      "path": "/crypto_calendar",
+      "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "641d2ec8b81dd90bd99c3c71c22804af",
-    "screenedAt": "2026-12-15T07:33:05.540Z",
+    "toolsHash": "52b91fc15f7a8ee57fb7bd5656bed2fd",
+    "screenedAt": "2026-12-21T19:52:21.742Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -91,6 +156,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-15T07:33:05.540Z",
+  "generatedAt": "2026-12-21T19:52:21.742Z",
   "agentVersion": "0.1.0"
 }

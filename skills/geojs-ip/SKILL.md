@@ -6,13 +6,13 @@ Free IP address lookup: country, city, coordinates, timezone and network owner.
 - **Website:** https://www.geojs.io/docs/v1/endpoints/geo/
 - **API:** https://get.geojs.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### City, region, country, timezone and network of an IP address
 
-`places.geojs_ip_geolocation.get` · `GET /v1/ip/geo/{ip}.json` · passed 3/3 live tests, ~32 ms
+`places.geojs_ip_geolocation.get` · `GET /v1/ip/geo/{ip}.json` · passed 3/3 live tests, ~47 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Country of an IP address
 
-`places.geojs_ip_geolocation2.get` · `GET /v1/ip/country/{ip}.json` · passed 3/3 live tests, ~33 ms
+`places.geojs_ip_geolocation2.get` · `GET /v1/ip/country/{ip}.json` · passed 3/3 live tests, ~45 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

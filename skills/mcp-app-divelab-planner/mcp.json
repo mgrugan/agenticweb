@@ -1,0 +1,284 @@
+{
+  "name": "app.divelab/planner",
+  "title": "DiveLab Planner",
+  "description": "Decompression plans and gas figures for scuba divers, from a tested Bühlmann engine. Free, no key.",
+  "url": "https://api.divelab.app/mcp/planner",
+  "tools": [
+    {
+      "name": "check_gas",
+      "title": "Check a gas",
+      "description": "Reads a breathing gas: how deep it can be breathed (maximum operating depth at ppO2 1.4 and 1.6), where it reaches the narcosis and density limits, how shallow it can be breathed, and, with a depth, its ppO2, equivalent narcotic depth and density there with anything outside the limits. At sea level in salt water. Units are metric: metres, bar, litres, minutes; gas fractions are whole percent of oxygen and helium, the rest nitrogen. The figures come from DiveLab Planner's engine (Bühlmann ZHL-16C with gradient factors), the same that runs at https://divelab.app/planner/. No account is involved.",
+      "inputSchema": {
+        "properties": {
+          "densityTarget": {
+            "description": "Gas density aimed for at depth, in grams per litre; 5.2 by default. 6.2 is the hard limit and cannot be changed",
+            "maximum": 6.2,
+            "minimum": 4,
+            "type": "number"
+          },
+          "depth": {
+            "description": "A depth to read the gas at, metres; optional",
+            "maximum": 120,
+            "minimum": 3,
+            "type": "number"
+          },
+          "he": {
+            "description": "Helium, percent; 0 by default. o2 + he is at most 100",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxEND": {
+            "description": "Deepest equivalent narcotic depth accepted, in metres; 30 by default",
+            "maximum": 45,
+            "minimum": 20,
+            "type": "number"
+          },
+          "maxPpO2": {
+            "description": "Highest oxygen partial pressure accepted at depth, in bar; 1.4 by default",
+            "maximum": 1.6,
+            "minimum": 1,
+            "type": "number"
+          },
+          "o2": {
+            "description": "Oxygen, percent",
+            "maximum": 100,
+            "minimum": 5,
+            "type": "integer"
+          },
+          "oxygenNarcotic": {
+            "description": "Count oxygen as narcotic in the END, as nitrogen is; true by default",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "o2"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "o2": 5
+      },
+      "key": "tools.planner_check_gas.get"
+    },
+    {
+      "name": "best_mix",
+      "title": "Best gas for a depth",
+      "description": "Chooses the breathing gas for a depth: the most oxygen the ppO2 limit allows, and the least helium that keeps narcosis (END) and gas density inside their limits. Gives the mix, what set its helium, its figures at the depth, and the nearest standard mix that also meets the limits. At sea level in salt water. Units are metric: metres, bar, litres, minutes; gas fractions are whole percent of oxygen and helium, the rest nitrogen. The figures come from DiveLab Planner's engine (Bühlmann ZHL-16C with gradient factors), the same that runs at https://divelab.app/planner/. No account is involved. The a",
+      "inputSchema": {
+        "properties": {
+          "densityTarget": {
+            "description": "Gas density aimed for at depth, in grams per litre; 5.2 by default. 6.2 is the hard limit and cannot be changed",
+            "maximum": 6.2,
+            "minimum": 4,
+            "type": "number"
+          },
+          "depth": {
+            "description": "The depth the gas is for, metres",
+            "maximum": 120,
+            "minimum": 6,
+            "type": "number"
+          },
+          "maxEND": {
+            "description": "Deepest equivalent narcotic depth accepted, in metres; 30 by default",
+            "maximum": 45,
+            "minimum": 20,
+            "type": "number"
+          },
+          "maxPpO2": {
+            "description": "Highest oxygen partial pressure accepted at depth, in bar; 1.4 by default",
+            "maximum": 1.6,
+            "minimum": 1,
+            "type": "number"
+          },
+          "oxygenNarcotic": {
+            "description": "Count oxygen as narcotic in the END, as nitrogen is; true by default",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "depth"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "depth": 6
+      },
+      "key": "tools.planner_best_mix.get"
+    },
+    {
+      "name": "top_up",
+      "title": "Top up a cylinder",
+      "description": "Works out the mix a part-full cylinder becomes when it is topped up with air, with or without helium added first: the resulting oxygen and helium, the fill steps with the pressure after each, and how deep the new mix can go. Ideal-gas partial pressures: a real fill holds a little less helium, so the cylinder must be analysed before it is dived. Units are metric: metres, bar, litres, minutes; gas fractions are whole percent of oxygen and helium, the rest nitrogen. The figures come from DiveLab Planner's engine (Bühlmann ZHL-16C with gradient factors), the same that runs at https://divelab.app/p",
+      "inputSchema": {
+        "properties": {
+          "densityTarget": {
+            "description": "Gas density aimed for at depth, in grams per litre; 5.2 by default. 6.2 is the hard limit and cannot be changed",
+            "maximum": 6.2,
+            "minimum": 4,
+            "type": "number"
+          },
+          "fillPressure": {
+            "description": "Pressure the cylinder is filled to, bar",
+            "maximum": 300,
+            "minimum": 5,
+            "type": "number"
+          },
+          "heliumAdded": {
+            "description": "Helium added before the air, bar; 0 by default",
+            "maximum": 200,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxEND": {
+            "description": "Deepest equivalent narcotic depth accepted, in metres; 30 by default",
+            "maximum": 45,
+            "minimum": 20,
+            "type": "number"
+          },
+          "maxPpO2": {
+            "description": "Highest oxygen partial pressure accepted at depth, in bar; 1.4 by default",
+            "maximum": 1.6,
+            "minimum": 1,
+            "type": "number"
+          },
+          "oxygenNarcotic": {
+            "description": "Count oxygen as narcotic in the END, as nitrogen is; true by default",
+            "type": "boolean"
+          },
+          "startHe": {
+            "description": "Helium in what is left, percent; 0 by default",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "startO2": {
+            "description": "Oxygen in what is left, percent",
+            "maximum": 100,
+            "minimum": 5,
+            "type": "integer"
+          },
+          "startPressure": {
+            "description": "Pressure left in the cylinder, bar",
+            "maximum": 300,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "startPressure",
+          "startO2",
+          "fillPressure"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "startPressure": 0,
+        "startO2": 5,
+        "fillPressure": 5
+      },
+      "key": "tools.planner_top_up.get"
+    },
+    {
+      "name": "mix_for_two_dives",
+      "title": "Two dives on an air top-up",
+      "description": "For two dives on one set of cylinders with only an air top-up in between: the mix to fill for the first dive so that topping what is left up with air gives a mix that suits the second. Gives the mix, each dive's figures on its gas, the top-up, the lowest pressure that may be left for it to work, and the fill from empty (helium, oxygen, air) with the helium it takes. Give o2 and he to judge a mix of your own in place of the one worked out. Ideal-gas partial pressures: analyse the cylinders after each fill. Units are metric: metres, bar, litres, minutes; gas fractions are whole percent of oxygen",
+      "inputSchema": {
+        "properties": {
+          "cylinderCount": {
+            "description": "How many such cylinders; 1 by default. Needs cylinderLiters",
+            "maximum": 6,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "cylinderLiters": {
+            "description": "Water volume of one cylinder, litres; with it the helium is given in litres too",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "number"
+          },
+          "densityTarget": {
+            "description": "Gas density aimed for at depth, in grams per litre; 5.2 by default. 6.2 is the hard limit and cannot be changed",
+            "maximum": 6.2,
+            "minimum": 4,
+            "type": "number"
+          },
+          "fillPressure": {
+            "description": "Pressure of the first fill, bar; 200 by default",
+            "maximum": 300,
+            "minimum": 5,
+            "type": "number"
+          },
+          "firstDepth": {
+            "description": "Depth of the first dive, metres",
+            "maximum": 120,
+            "minimum": 6,
+            "type": "number"
+          },
+          "he": {
+            "description": "Helium of that mix, percent; only with o2",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxEND": {
+            "description": "Deepest equivalent narcotic depth accepted, in metres; 30 by default",
+            "maximum": 45,
+            "minimum": 20,
+            "type": "number"
+          },
+          "maxPpO2": {
+            "description": "Highest oxygen partial pressure accepted at depth, in bar; 1.4 by default",
+            "maximum": 1.6,
+            "minimum": 1,
+            "type": "number"
+          },
+          "o2": {
+            "description": "Oxygen of a mix to judge in place of the best one, percent; give it alone or with he",
+            "maximum": 100,
+            "minimum": 5,
+            "type": "integer"
+          },
+          "oxygenNarcotic": {
+            "description": "Count oxygen as narcotic in the END, as nitrogen is; true by default",
+            "type": "boolean"
+          },
+          "pressureLeft": {
+            "description": "Pressure left in the cylinders after the first dive, bar",
+            "maximum": 300,
+            "minimum": 0,
+            "type": "number"
+          },
+          "secondDepth": {
+            "description": "Depth of the second dive, metres",
+            "maximum": 120,
+            "minimum": 6,
+            "type": "number"
+          },
+          "topUpPressure": {
+            "description": "Pressure after the air top-up, bar; 200 by default",
+            "maximum": 300,
+            "minimum": 5,
+            "type": "number"
+          }
+        },
+        "required": [
+          "firstDepth",
+          "secondDepth",
+          "pressureLeft"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "firstDepth": 6,
+        "secondDepth": 6,
+        "pressureLeft": 0
+      },
+      "key": "tools.planner_mix_for_two_dives.get"
+    }
+  ]
+}

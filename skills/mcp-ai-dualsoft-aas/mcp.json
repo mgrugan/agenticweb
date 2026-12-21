@@ -139,10 +139,28 @@
           },
           "limit": {
             "type": "integer",
-            "description": "Maximum number of matching sections to return (default: 15, max: 50)",
+            "description": "Maximum number of matching sections per page to return (default: 15, max: 50; use offset/page with hasMore/nextOffset to paginate beyond 50)",
             "minimum": 1,
             "maximum": 50,
             "default": 15
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Optional 0-based result offset into totalMatches (0..10000, default: 0) for paginating beyond the 50-item limit",
+            "minimum": 0,
+            "maximum": 10000,
+            "examples": [
+              0
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "description": "Optional 1-based page number (1..10000, equivalent to offset = (page - 1) * limit; must agree with offset if both are provided)",
+            "minimum": 1,
+            "maximum": 10000,
+            "examples": [
+              1
+            ]
           },
           "view": {
             "type": "string",
@@ -153,10 +171,28 @@
               "full"
             ]
           },
+          "resultView": {
+            "type": "string",
+            "description": "Alias for view ('summary' | 'full')",
+            "examples": [
+              "full"
+            ],
+            "enum": [
+              "summary",
+              "full"
+            ]
+          },
           "includeCategories": {
             "type": "boolean",
             "description": "Include Diataxis category descriptors (default: false in summary view)",
-            "default": true
+            "examples": [
+              true
+            ]
+          },
+          "strict": {
+            "type": "boolean",
+            "description": "When true, reject empty-string ('') optional filter/selector arguments (query/category/version/view/resultView) with HOST-E422_INVALID_ARGUMENT and reject zero-match filtered searches (totalMatches=0) fail-closed with HOST-E422_INVALID_ENUM_VALUE + supportedCategories/supportedVersions/fixHint (default: false)",
+            "default": false
           }
         }
       },
@@ -165,231 +201,6 @@
         "limit": 3
       },
       "key": "developer.aas_docs_search.search"
-    },
-    {
-      "name": "docs_read",
-      "title": "docs_read",
-      "description": "Read one known DS Platform document (full text or a single heading section) with TOC, code examples, sourceUrl, specVersion, and buildCommit. Pass document_id (equivalent aliases: id, doc_id, docId, documentId, path, file; conflicting aliases are rejected with HOST-E422_CONFLICTING_DOCUMENT_ID), optional section, and view ('full' default for body text or 'summary' for metadata/TOC); unknown IDs return an error listing valid document_id values. Use after docs_search when you know the document_id; use docs_search instead when discovering documents by keyword. Omitting document_id on public /mcp ",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [],
-        "properties": {
-          "document_id": {
-            "type": "string",
-            "description": "Canonical document ID or relative path (e.g. 'SPEC-00', 'SPEC-04', 'ST-EXPR-SPEC', 'AI-ST-KIT', 'AI-KIT', 'AI-IMAGE-KIT', 'STUDIO-3D-KIT', 'DS2-LANG-SPEC', 'grammar/ds2-v1.ebnf', 'grammar/ds2-v2.ebnf', 'contracts/diagnostics.json', 'examples/01_chain.ds2', 'wiki/home'). Required (or alias: documentId, docId, name, id, document, doc_id, path, file, title); validated server-side.",
-            "examples": [
-              "AI-ST-KIT",
-              "SPEC-00",
-              "STUDIO-3D-KIT"
-            ]
-          },
-          "documentId": {
-            "type": "string",
-            "description": "CamelCase alias for document_id",
-            "examples": [
-              "AI-ST-KIT",
-              "SPEC-00",
-              "STUDIO-3D-KIT"
-            ]
-          },
-          "docId": {
-            "type": "string",
-            "description": "Short alias for document_id; provide the same identifier if combining aliases",
-            "examples": [
-              "AI-ST-KIT",
-              "SPEC-00",
-              "STUDIO-3D-KIT"
-            ]
-          },
-          "name": {
-            "type": "string",
-            "description": "Alias for document_id",
-            "examples": [
-              "AI-ST-KIT",
-              "SPEC-00",
-              "STUDIO-3D-KIT"
-            ]
-          },
-          "id": {
-            "type": "string",
-            "description": "Alias for document_id",
-            "examples": [
-              "AI-ST-KIT",
-              "SPEC-00",
-              "STUDIO-3D-KIT"
-            ]
-          },
-          "document": {
-            "type": "string",
-            "description": "Alias for document_id",
-            "examples": [
-              "AI-ST-KIT",
-              "SPEC-00",
-              "STUDIO-3D-KIT"
-            ]
-          },
-          "doc_id": {
-            "type": "string",
-            "description": "Alias for document_id",
-            "examples": [
-              "AI-ST-KIT",
-              "SPEC-00",
-              "STUDIO-3D-KIT"
-            ]
-          },
-          "path": {
-            "type": "string",
-            "description": "Alias for document_id",
-            "examples": [
-              "AI-ST-KIT",
-              "SPEC-00",
-              "STUDIO-3D-KIT"
-            ]
-          },
-          "file": {
-            "type": "string",
-            "description": "Alias for document_id",
-            "examples": [
-              "AI-ST-KIT",
-              "SPEC-00",
-              "STUDIO-3D-KIT"
-            ]
-          },
-          "title": {
-            "type": "string",
-            "description": "Alias for document_id",
-            "examples": [
-              "AI-ST-KIT",
-              "SPEC-00",
-              "STUDIO-3D-KIT"
-            ]
-          },
-          "section": {
-            "type": "string",
-            "description": "Optional section heading number, title, or anchor to read (omit or '' for full document)",
-            "default": "",
-            "examples": [
-              ""
-            ]
-          },
-          "sec": {
-            "type": "string",
-            "description": "Alias for section",
-            "default": "",
-            "examples": [
-              ""
-            ]
-          },
-          "heading": {
-            "type": "string",
-            "description": "Alias for section",
-            "default": "",
-            "examples": [
-              ""
-            ]
-          },
-          "anchor": {
-            "type": "string",
-            "description": "Alias for section",
-            "default": "",
-            "examples": [
-              ""
-            ]
-          },
-          "section_id": {
-            "type": "string",
-            "description": "Alias for section",
-            "default": "",
-            "examples": [
-              ""
-            ]
-          },
-          "sectionId": {
-            "type": "string",
-            "description": "Alias for section",
-            "default": "",
-            "examples": [
-              ""
-            ]
-          },
-          "version": {
-            "type": "string",
-            "description": "Target documentation/language version ('DS2-SPEC-V1.1' / 'ds2/v1' or 'DS2-SPEC-V2.0' / 'ds2/v2')",
-            "examples": [
-              "DS2-SPEC-V2.0",
-              "DS2-SPEC-V1.1"
-            ]
-          },
-          "ver": {
-            "type": "string",
-            "description": "Alias for version",
-            "examples": [
-              "DS2-SPEC-V2.0",
-              "DS2-SPEC-V1.1"
-            ]
-          },
-          "targetVersion": {
-            "type": "string",
-            "description": "Alias for version",
-            "examples": [
-              "DS2-SPEC-V2.0",
-              "DS2-SPEC-V1.1"
-            ]
-          },
-          "specVersion": {
-            "type": "string",
-            "description": "Alias for version",
-            "examples": [
-              "DS2-SPEC-V2.0",
-              "DS2-SPEC-V1.1"
-            ]
-          },
-          "profile": {
-            "type": "string",
-            "description": "Alias for version",
-            "examples": [
-              "DS2-SPEC-V2.0",
-              "DS2-SPEC-V1.1"
-            ]
-          },
-          "view": {
-            "type": "string",
-            "description": "Optional view mode ('summary' | 'full')",
-            "enum": [
-              "summary",
-              "full"
-            ]
-          },
-          "resultView": {
-            "type": "string",
-            "description": "Alias for view",
-            "enum": [
-              "summary",
-              "full"
-            ]
-          },
-          "includeExamples": {
-            "type": "boolean",
-            "description": "Whether to include starter and preset .ds2 examples"
-          },
-          "includeExampleSource": {
-            "type": "boolean",
-            "description": "Whether to include full .ds2 source text for examples even in summary view"
-          },
-          "exampleId": {
-            "type": "string",
-            "description": "Optional specific example filename or ID to retrieve with source",
-            "default": "",
-            "examples": [
-              ""
-            ]
-          }
-        }
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "developer.aas_docs_read.get"
     },
     {
       "name": "dsdx.examples.list",
@@ -403,6 +214,16 @@
           "lang": {
             "type": "string",
             "description": "Preferred localized language: 'ko' (default) | 'en' | 'de' | 'ja'",
+            "enum": [
+              "ko",
+              "en",
+              "de",
+              "ja"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "description": "Alias for lang ('ko' | 'en' | 'de' | 'ja')",
             "enum": [
               "ko",
               "en",
@@ -434,6 +255,10 @@
           "q": {
             "type": "string",
             "description": "Alias for query"
+          },
+          "strict": {
+            "type": "boolean",
+            "description": "When true, reject empty-string ('') optional filters with HOST-E422_INVALID_ARGUMENT and reject zero-match filter combinations (count=0) with HOST-E422_INVALID_ENUM_VALUE + supportedLanguageVersions/supportedCategories (default: false)"
           }
         }
       },
@@ -557,6 +382,19 @@
           "lang": {
             "type": "string",
             "description": "Preferred localized language: 'ko' (default) | 'en' | 'de' | 'ja'",
+            "examples": [
+              "ko"
+            ],
+            "enum": [
+              "ko",
+              "en",
+              "de",
+              "ja"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "description": "Alias for lang ('ko' | 'en' | 'de' | 'ja')",
             "default": "ko",
             "enum": [
               "ko",
@@ -575,7 +413,201 @@
           },
           "buildShowOptions": {
             "type": "object",
-            "description": "Optional dsdx-build-show/1.0 configuration object when buildShow is true"
+            "description": "Optional dsdx-build-show/1.0 configuration object when buildShow is true (supports width, height, bpm, durationSeconds, aspectPreset, cleanShortsMode, subPartAssembly, fx, compareModes, audioSfx, etc.)",
+            "properties": {
+              "schema": {
+                "type": "string",
+                "description": "Build Show schema version ('dsdx-build-show/1.0')",
+                "enum": [
+                  "dsdx-build-show/1.0"
+                ],
+                "default": "dsdx-build-show/1.0"
+              },
+              "enabled": {
+                "type": "boolean",
+                "description": "Enable 3D Build Show timeline controller (default: true)",
+                "default": true
+              },
+              "autoPlayQuery": {
+                "type": "boolean",
+                "description": "Auto-start playback when ?build=1 or ?shorts=1 query parameter is set (default: true)",
+                "default": true
+              },
+              "cleanShortsMode": {
+                "type": "boolean",
+                "description": "Hide UI chrome in ?shorts=1 clean shorts mode (default: true)",
+                "default": true
+              },
+              "subPartAssembly": {
+                "type": "boolean",
+                "description": "Animate precision sub-part assembly sequence (default: true)",
+                "default": true
+              },
+              "aspectPreset": {
+                "type": "string",
+                "description": "Viewport aspect preset ('landscape-16x9' | 'shorts-9x16' | 'square-1x1')",
+                "enum": [
+                  "landscape-16x9",
+                  "shorts-9x16",
+                  "square-1x1"
+                ],
+                "default": "landscape-16x9"
+              },
+              "width": {
+                "type": "integer",
+                "description": "Canvas width in pixels (320..3840; derived from aspectPreset when omitted; must match top-level width and aspectPreset orientation if supplied)",
+                "minimum": 320,
+                "maximum": 3840,
+                "examples": [
+                  1280
+                ]
+              },
+              "height": {
+                "type": "integer",
+                "description": "Canvas height in pixels (180..3840; derived from aspectPreset when omitted; must match top-level height and aspectPreset orientation if supplied)",
+                "minimum": 180,
+                "maximum": 3840,
+                "examples": [
+                  720
+                ]
+              },
+              "durationSeconds": {
+                "type": "number",
+                "description": "Timeline duration in seconds (3..300; must match top-level durationSeconds if both are supplied)",
+                "minimum": 3,
+                "maximum": 300,
+                "default": 32
+              },
+              "bpm": {
+                "type": "number",
+                "description": "Timeline tempo BPM (40..220; must match top-level bpm if both are supplied)",
+                "minimum": 40,
+                "maximum": 220,
+                "default": 140
+              },
+              "aasBadgesAtSec": {
+                "type": "number",
+                "description": "Timestamp in seconds [0..durationSeconds] to reveal AAS badges (auto-scaled proportionally to durationSeconds when omitted; 26.8s at 32s)",
+                "minimum": 0,
+                "maximum": 300,
+                "examples": [
+                  26.8
+                ]
+              },
+              "liveFlowStartAtSec": {
+                "type": "number",
+                "description": "Timestamp in seconds [0..durationSeconds] to begin live SCAN-1 flow animation (auto-scaled proportionally to durationSeconds when omitted; 23.2s at 32s)",
+                "minimum": 0,
+                "maximum": 300,
+                "examples": [
+                  23.2
+                ]
+              },
+              "audioSfx": {
+                "type": "boolean",
+                "description": "Enable synthesized WebAudio mechanical SFX (default: true)",
+                "default": true
+              },
+              "tobeAmrAssist": {
+                "type": "boolean",
+                "description": "Show TO-BE AMR assist overlay when compareModes is enabled",
+                "default": true
+              },
+              "overheadConduit": {
+                "type": "boolean",
+                "description": "Render overhead pneumatic/electrical conduit framing (default: true)",
+                "default": true
+              },
+              "maxAasBadges": {
+                "type": "integer",
+                "description": "Maximum simultaneous AAS badges displayed (1..32, default: 12)",
+                "minimum": 1,
+                "maximum": 32,
+                "default": 12
+              },
+              "syntheticConveyor": {
+                "type": "boolean",
+                "description": "Render synthetic conveyor framing when no physical conveyor is declared",
+                "default": true
+              },
+              "circulationPallets": {
+                "type": "boolean",
+                "description": "Render circulating carrier pallets when applicable",
+                "default": true
+              },
+              "fx": {
+                "type": "object",
+                "description": "Visual build-show FX toggles and wave timing",
+                "properties": {
+                  "blueprintLaserScan": {
+                    "type": "boolean",
+                    "description": "Enable blueprint laser scan sweep (default: true)",
+                    "default": true
+                  },
+                  "targetReticle": {
+                    "type": "boolean",
+                    "description": "Enable station target reticle overlay (default: true)",
+                    "default": true
+                  },
+                  "dropBeams": {
+                    "type": "boolean",
+                    "description": "Enable component drop beam markers (default: true)",
+                    "default": true
+                  },
+                  "shockwaveRings": {
+                    "type": "boolean",
+                    "description": "Enable assembly impact shockwave rings (default: true)",
+                    "default": true
+                  },
+                  "optimizeWaveAtSec": {
+                    "type": "number",
+                    "description": "Timestamp in seconds [0..durationSeconds] for optimization wave (auto-scaled proportionally to durationSeconds when omitted; 21.7s at 32s)",
+                    "minimum": 0,
+                    "maximum": 300,
+                    "examples": [
+                      21.7
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "compareModes": {
+                "type": "object",
+                "description": "AS-IS / TO-BE comparison mode configuration",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean",
+                    "description": "Enable AS-IS/TO-BE comparison transition (default: true)",
+                    "default": true
+                  },
+                  "asisLabel": {
+                    "type": "string",
+                    "description": "AS-IS badge label (1..40 non-whitespace chars)",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "default": "AS-IS"
+                  },
+                  "tobeLabel": {
+                    "type": "string",
+                    "description": "TO-BE badge label (1..40 non-whitespace chars)",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "default": "TO-BE"
+                  },
+                  "switchAtSec": {
+                    "type": "number",
+                    "description": "Timestamp in seconds [0..durationSeconds] to switch from AS-IS to TO-BE (auto-scaled proportionally to durationSeconds when omitted; 22.35s at 32s)",
+                    "minimum": 0,
+                    "maximum": 300,
+                    "examples": [
+                      22.35
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
           },
           "dsSils": {
             "type": "object",
@@ -584,17 +616,23 @@
           "cleanShortsMode": {
             "type": "boolean",
             "description": "Hide all chrome in ?shorts=1 mode when buildShow is true (default: true)",
-            "default": true
+            "examples": [
+              true
+            ]
           },
           "subPartAssembly": {
             "type": "boolean",
             "description": "Animate sub-part assembly sequence when buildShow is true (default: true)",
-            "default": true
+            "examples": [
+              true
+            ]
           },
           "aspectPreset": {
             "type": "string",
             "description": "Optional 3D Build Show viewport preset when buildShow is true: 'landscape-16x9' | 'shorts-9x16' | 'square-1x1'",
-            "default": "landscape-16x9",
+            "examples": [
+              "landscape-16x9"
+            ],
             "enum": [
               "landscape-16x9",
               "shorts-9x16",
@@ -606,37 +644,47 @@
             "description": "Canvas width in pixels when buildShow is true (320..3840)",
             "minimum": 320,
             "maximum": 3840,
-            "default": 1280
+            "examples": [
+              1280
+            ]
           },
           "height": {
             "type": "integer",
             "description": "Canvas height in pixels when buildShow is true (180..3840)",
             "minimum": 180,
             "maximum": 3840,
-            "default": 720
+            "examples": [
+              720
+            ]
           },
           "durationSeconds": {
             "type": "number",
             "description": "Build Show timeline duration in seconds when buildShow is true (3..300, default: 32.0)",
             "minimum": 3,
             "maximum": 300,
-            "default": 32
+            "examples": [
+              32
+            ]
           },
           "bpm": {
             "type": "number",
             "description": "Timeline tempo BPM when buildShow is true (40..220, default: 140.0)",
             "minimum": 40,
             "maximum": 220,
-            "default": 140
+            "examples": [
+              140
+            ]
           },
           "includeHtml": {
             "type": "boolean",
             "description": "Whether to inline UTF-8 HTML text in artifacts when buildShow is true (default: false)",
-            "default": false
+            "examples": [
+              false
+            ]
           },
           "strict": {
             "type": "boolean",
-            "description": "When true, reject omitted/blank/unknown example IDs fail-closed with HOST-E422_MISSING_REQUIRED_ARGUMENT / HOST-E404_EXAMPLE_NOT_FOUND instead of falling back to a starter example (default: false)"
+            "description": "When true, reject omitted/blank/unknown example IDs fail-closed with HOST-E422_MISSING_REQUIRED_ARGUMENT / HOST-E404_EXAMPLE_NOT_FOUND and reject empty-string ('') optional selector/enum arguments (lang/language, aspectPreset) with HOST-E422_INVALID_ARGUMENT instead of falling back (default: false)"
           }
         }
       },

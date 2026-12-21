@@ -6,13 +6,13 @@ List Philippine regions, provinces and cities with their official PSGC codes.
 - **Website:** https://psgc.cloud/
 - **API:** https://psgc.cloud
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### All regions
 
-`places.ph_psgc_cloud_philippines.list` · `GET /api/regions` · passed 3/3 live tests, ~361 ms
+`places.ph_psgc_cloud_philippines.list` · `GET /api/regions` · passed 3/3 live tests, ~468 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Provinces in a region
 
-`places.ph_psgc_cloud_philippines.get` · `GET /api/regions/{code}/provinces` · passed 3/3 live tests, ~358 ms
+`places.ph_psgc_cloud_philippines.get` · `GET /api/regions/{code}/provinces` · passed 3/3 live tests, ~443 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

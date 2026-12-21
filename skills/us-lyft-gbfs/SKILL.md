@@ -6,13 +6,13 @@ Get system details, regions and station lists for the big US bike-share systems 
 - **Website:** https://gbfs.org/
 - **API:** https://gbfs.lyft.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### System name, operator and time zone
 
-`travel.us_lyft_gbfs_gbfs.get` · `GET /gbfs/2.3/{system}/en/system_information.json` · passed 3/3 live tests, ~53 ms
+`travel.us_lyft_gbfs_gbfs.get` · `GET /gbfs/2.3/{system}/en/system_information.json` · passed 3/3 live tests, ~54 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Regions within a system
 
-`travel.us_lyft_gbfs_gbfs2.get` · `GET /gbfs/2.3/{system}/en/system_regions.json` · passed 3/3 live tests, ~39 ms
+`travel.us_lyft_gbfs_gbfs2.get` · `GET /gbfs/2.3/{system}/en/system_regions.json` · passed 3/3 live tests, ~43 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Station names, locations and capacity
 
-`travel.us_lyft_gbfs_gbfs3.get` · `GET /gbfs/2.3/{system}/en/station_information.json` · passed 3/3 live tests, ~50 ms
+`travel.us_lyft_gbfs_gbfs3.get` · `GET /gbfs/2.3/{system}/en/station_information.json` · passed 3/3 live tests, ~31 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

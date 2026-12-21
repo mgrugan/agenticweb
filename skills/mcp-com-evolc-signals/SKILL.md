@@ -2,7 +2,7 @@
 
 Find companies in Europe hiring, raising money or winning contracts, with proof
 
-Hosted MCP server `https://companies.evolc.com/mcp`, listed in the official MCP registry as `com.evolc/signals`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://companies.evolc.com/mcp`, listed in the official MCP registry as `com.evolc/signals`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

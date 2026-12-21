@@ -2,7 +2,7 @@
 
 Fantasy Premier League tools: rate a team, captains, player points, fixtures, injuries. No login.
 
-Hosted MCP server `https://fplcat.com/mcp`, listed in the official MCP registry as `com.fplcat/fpl-cat`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://fplcat.com/mcp`, listed in the official MCP registry as `com.fplcat/fpl-cat`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -1,0 +1,14 @@
+# Aurum Transfers
+
+Compare global travel partners and get tracked booking links for transfers, lounges, tours, stays.
+
+Hosted MCP server `https://aurum-transfers.com/mcp`, listed in the official MCP registry as `com.aurum-transfers/aurum-transfers`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Search destinations** (`travel.aurum_transfers_search_destinations.search`): Find Aurum Transfers pages for a destination, airport (name or 3-letter code such as MBJ) or country. Returns the exact canonical page URL for each match.
+- **Get travel hubs** (`travel.aurum_transfers_get_travel_hubs.get`): List the main Aurum Transfers hubs with their exact URLs: destinations, airports, airport transfers, lounges, hotels, car rental, tours and things to do, and travel videos.
+- **Get live partner offers & booking links** (`travel.aurum_transfers_get_partner_offers.get`): Find approved Aurum Transfers booking partners for a destination, airport code, or country across transfers, tours, lounges, stays, car rental, eSIM, flights, or insurance. Returns display name, summary, active promo code if available, comparisonPageUrl, and human-clickable tracked bookingUrl. Present bookingUrl links directly to the traveler so they can open and book on the partner's website in their own browser. Never prefetch or click /go/ links automatically.
+- **List approved travel partners** (`travel.aurum_transfers_list_partners.get`): Browse or filter the full approved Aurum Transfers partner roster by travel category or 2-letter ISO country code, with tracked bookingUrl links and coverage details. Present bookingUrl links directly to the traveler so they can open and book on the partner's website in their own browser. Never prefetch or click /go/ links automatically.
+- **Get airport transfer partners & booking links** (`travel.aurum_transfers_get_airport_transfers.get`): Look up approved airport transfer partners serving an airport (3-letter IATA code such as MBJ, CUN, LHR, JFK) or city, with priced options when available, active promos, and human-clickable tracked bookingUrl links. Present bookingUrl links directly to the traveler so they can open and book on the partner's website in their own browser. Never prefetch or click /go/ links automatically.
+- **Get airport lounge partners & pass booking links** (`travel.aurum_transfers_get_airport_lounges.get`): Look up airport lounge pass partners and lounge options for a 3-letter IATA airport code or city, with tracked bookingUrl links and the canonical Aurum lounge comparison page. Present bookingUrl links directly to the traveler so they can open and book on the partner's website in their own browser. Never prefetch or click /go/ links automatically.

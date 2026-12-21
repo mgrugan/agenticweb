@@ -6,13 +6,13 @@ The UK government's customs tariff: find the commodity code for a product, see i
 - **Website:** https://api.trade-tariff.service.gov.uk/
 - **API:** https://www.trade-tariff.service.gov.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### The 21 sections of the tariff and the chapters each covers
 
-`business.uk_trade_tariff_tariff.list` · `GET /api/v2/sections` · passed 3/3 live tests, ~234 ms
+`business.uk_trade_tariff_tariff.list` · `GET /api/v2/sections` · passed 3/3 live tests, ~106 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Find commodity codes that match a product description
 
-`business.uk_trade_tariff_tariff.search` · `GET /api/v2/search` · passed 3/3 live tests, ~640 ms
+`business.uk_trade_tariff_tariff.search` · `GET /api/v2/search` · passed 3/3 live tests, ~559 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Duties, VAT and import controls for a 10-digit commodity code
 
-`business.uk_trade_tariff_tariff.get` · `GET /api/v2/commodities/{code}` · passed 3/3 live tests, ~400 ms
+`business.uk_trade_tariff_tariff.get` · `GET /api/v2/commodities/{code}` · passed 3/3 live tests, ~83 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Example:
 
 ### A 4-digit tariff heading and the commodities under it
 
-`business.uk_trade_tariff_tariff2.get` · `GET /api/v2/headings/{code}` · passed 3/3 live tests, ~225 ms
+`business.uk_trade_tariff_tariff2.get` · `GET /api/v2/headings/{code}` · passed 3/3 live tests, ~85 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

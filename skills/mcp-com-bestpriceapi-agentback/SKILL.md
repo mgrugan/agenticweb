@@ -2,7 +2,7 @@
 
 Read-only Korean shopping sandbox for synthetic prices, coupon expiry and evidence. No checkout.
 
-Hosted MCP server `https://bestpriceapi.com/mcp`, listed in the official MCP registry as `com.bestpriceapi/agentback`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://bestpriceapi.com/mcp`, listed in the official MCP registry as `com.bestpriceapi/agentback`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

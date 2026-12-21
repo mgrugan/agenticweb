@@ -1,0 +1,12 @@
+# NovaCopilot Public sector & GovTech
+
+Deterministic public sector compliance: obligations, risks, sanctions and actions.
+
+Hosted MCP server `https://legal.exploreworldai.com/api/public/mcp/public-sector`, listed in the official MCP registry as `com.exploreworldai.legal/novacopilot-public-sector`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Analyse public sector & govtech compliance** (`tools.novacopilot_public_s_novacopilot_check_public_sec.get`): NovaCopilot Risk Changes for Public sector & GovTech: obligations, deadlines, sanctions and change status across AI Act, NIS2, GDPR and accessibility, with SHA-256 receipts. Always send business_activity (plain text); nothing else is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {"ref":"mcp:public-sector"}. Use when the business activ
+- **List EU articles** (`tools.novacopilot_public_s_novacopilot_list_eu_articles.get`): Browse article numbers, headings and permanent NC-IDs across 35 EU acts with stored article text and open receipt checks. Receipt coverage varies by article and language; unverified content stays marked not verified yet. Use the returned act and article for a source-bound follow-up. For a full register node, find its id with search and read it with fetch.
+- **Search legal register** (`tools.novacopilot_public_s_search.search`): Find registered legal sources by free text, statute number, case reference or CELEX across EU, Swedish, Nordic and US law; never guess an id. Read one returned id with fetch, then keep its source and available hash for novacopilot_verify_receipt.
+- **Fetch register node** (`tools.novacopilot_public_s_fetch.get`): Read the exact layer:id returned by search and receive the registered node, primary source, reading date and available provenance hash. Check a saved answer hash with novacopilot_verify_receipt. Deep relations and change watch are HTTP REST API endpoints on https://legal.exploreworldai.com, not MCP tools in tools/list: GET /api/public/v1/compliance-chain and GET /api/public/v1/risk-changes, called with header x-partner-key from novacopilot_get_trial_key.

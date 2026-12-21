@@ -6,13 +6,13 @@ Look up US tax-exempt organisations and the finances they report to the IRS on F
 - **Website:** https://projects.propublica.org/nonprofits/api
 - **API:** https://projects.propublica.org
 - **robots.txt:** 21 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find nonprofits by name
 
-`finance.propublica_nonprofit_nonprofits.search` · `GET /nonprofits/api/v2/search.json` · passed 3/3 live tests, ~62 ms
+`finance.propublica_nonprofit_nonprofits.search` · `GET /nonprofits/api/v2/search.json` · passed 3/3 live tests, ~120 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### A nonprofit's profile and yearly Form 990 financials
 
-`finance.propublica_nonprofit_nonprofits.get` · `GET /nonprofits/api/v2/organizations/{ein}.json` · passed 3/3 live tests, ~103 ms
+`finance.propublica_nonprofit_nonprofits.get` · `GET /nonprofits/api/v2/organizations/{ein}.json` · passed 3/3 live tests, ~92 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

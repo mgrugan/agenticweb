@@ -1,0 +1,100 @@
+{
+  "name": "com.exploreworldai.legal/novacopilot-fintech-crypto",
+  "title": "NovaCopilot Fintech, payments & crypto",
+  "description": "Deterministic fintech and crypto compliance: obligations, risks, sanctions and actions.",
+  "url": "https://legal.exploreworldai.com/api/public/mcp/fintech-crypto",
+  "tools": [
+    {
+      "name": "novacopilot_verify_receipt",
+      "title": "Verify a NovaCopilot SHA-256 receipt",
+      "description": "Verifies a saved NovaCopilot answer_sha256 or block hash after triage or fetch against the current register and returns status, read date and freshness without claiming source verification. hash: 64-char hex or 'sha256:'-prefixed answer_sha256 or core_sha256.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "hash": {
+            "type": "string",
+            "pattern": "^(sha256:)?[0-9a-fA-F]{16,64}$",
+            "description": "answer_sha256 or block hash from an earlier NovaCopilot answer, optionally prefixed sha256:.",
+            "examples": [
+              "sha256:0123456789abcdef"
+            ]
+          }
+        },
+        "required": [
+          "hash"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "hash": "sha256:0123456789abcdef"
+      },
+      "key": "finance.novacopilot_fintech_novacopilot_verify_receipt.get"
+    },
+    {
+      "name": "search",
+      "title": "Search legal register",
+      "description": "Find registered legal sources by free text, statute number, case reference or CELEX across EU, Swedish, Nordic and US law; never guess an id. Read one returned id with fetch, then keep its source and available hash for novacopilot_verify_receipt.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Search term, statute number, case reference or CELEX id.",
+            "examples": [
+              "GDPR"
+            ]
+          },
+          "industry": {
+            "description": "Optional industry scope.",
+            "type": "string",
+            "enum": [
+              "saas",
+              "finance",
+              "crypto",
+              "aml",
+              "industry"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "GDPR"
+      },
+      "key": "finance.novacopilot_fintech_search.search"
+    },
+    {
+      "name": "fetch",
+      "title": "Fetch register node",
+      "description": "Read the exact layer:id returned by search and receive the registered node, primary source, reading date and available provenance hash. Check a saved answer hash with novacopilot_verify_receipt. Deep relations and change watch are HTTP REST API endpoints on https://legal.exploreworldai.com, not MCP tools in tools/list: GET /api/public/v1/compliance-chain and GET /api/public/v1/risk-changes, called with header x-partner-key from novacopilot_get_trial_key.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Node id in the form `layer:id`, for example `se:gdpr` or `praxis:nja-2019-4`.",
+            "examples": [
+              "eu:gdpr"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "id": "eu:gdpr"
+      },
+      "key": "finance.novacopilot_fintech_fetch.get"
+    }
+  ]
+}

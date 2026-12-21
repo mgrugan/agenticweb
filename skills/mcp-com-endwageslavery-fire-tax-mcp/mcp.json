@@ -1,0 +1,410 @@
+{
+  "name": "com.endwageslavery/fire-tax-mcp",
+  "title": "EndWageSlavery retirement scenarios",
+  "description": "Free retirement estimates and up to 1,000 simulations per MCP request. Website plans from $9.",
+  "url": "https://endwageslavery.com/api/mcp",
+  "tools": [
+    {
+      "name": "calculate_rule_72t_sepp",
+      "title": "calculate_rule_72t_sepp",
+      "description": "Estimate periodic withdrawals under three Rule 72(t) methods. The preview shows up to six years.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "number",
+            "description": "Traditional IRA or eligible retirement account balance in USD (e.g. 500000)",
+            "minimum": 1,
+            "maximum": 10000000000
+          },
+          "age": {
+            "type": "integer",
+            "description": "Owner attained age in the first distribution year (18-70)",
+            "minimum": 18,
+            "maximum": 70
+          },
+          "table": {
+            "type": "string",
+            "enum": [
+              "single",
+              "uniform",
+              "joint"
+            ],
+            "description": "IRS life expectancy table (default: single)"
+          },
+          "beneficiaryAge": {
+            "type": "integer",
+            "description": "Designated beneficiary age (only required when table=joint)",
+            "minimum": 0,
+            "maximum": 120
+          },
+          "interestRatePct": {
+            "type": "number",
+            "description": "Chosen annual interest rate % up to Notice 2022-6 ceiling (greater of 5.0% or 120% federal mid-term AFR; December 2026 start, October–November lookback maximum 6.11%)",
+            "minimum": 0,
+            "maximum": 6.11
+          },
+          "targetAnnualWithdrawal": {
+            "type": "number",
+            "description": "Optional target annual SEPP withdrawal in USD for an illustrative IRA split",
+            "minimum": 1,
+            "maximum": 10000000000
+          }
+        },
+        "required": [
+          "balance",
+          "age"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "balance": 1,
+        "age": 18
+      },
+      "key": "tools.fire_tax_mcp_calculate_rule_72t_sepp.get"
+    },
+    {
+      "name": "compare_early_retirement_access",
+      "title": "compare_early_retirement_access",
+      "description": "Compare four paths for early retirement withdrawals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "age": {
+            "type": "integer",
+            "description": "Current or planned retirement age (22-58)",
+            "minimum": 22,
+            "maximum": 58
+          },
+          "traditionalIra401k": {
+            "type": "number",
+            "description": "Traditional IRA / rollover 401(k) balance in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "taxableBrokerage": {
+            "type": "number",
+            "description": "Taxable brokerage balance in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "rothContributions": {
+            "type": "number",
+            "description": "Direct Roth IRA contributions available penalty-free in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "currentEmployer401k": {
+            "type": "number",
+            "description": "Current employer 401(k) balance eligible for Rule of 55 in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "annualSpending": {
+            "type": "number",
+            "description": "Target annual retirement spending in USD",
+            "minimum": 12000,
+            "maximum": 10000000000
+          },
+          "baristaAnnualIncome": {
+            "type": "number",
+            "description": "Optional Barista-FIRE or staggered working spouse annual bridge income in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "filingStatus": {
+            "type": "string",
+            "enum": [
+              "single",
+              "mfj",
+              "hoh"
+            ],
+            "description": "2026 federal tax filing status"
+          },
+          "householdSize": {
+            "type": "integer",
+            "description": "ACA tax household size (1-8)",
+            "minimum": 1,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "age",
+          "annualSpending"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "age": 22,
+        "annualSpending": 12000
+      },
+      "key": "tools.fire_tax_mcp_compare_early_retirement_acc.get"
+    },
+    {
+      "name": "calculate_aca_magi_cliff",
+      "title": "calculate_aca_magi_cliff",
+      "description": "Estimate how household income affects ACA premium tax credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "magi": {
+            "type": "number",
+            "description": "Projected annual household Modified Adjusted Gross Income (MAGI) in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "householdSize": {
+            "type": "integer",
+            "description": "Household size (1-8)",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "age": {
+            "type": "integer",
+            "description": "Primary adult age (21-64)",
+            "minimum": 21,
+            "maximum": 64
+          },
+          "spouseAge": {
+            "type": "integer",
+            "description": "Optional spouse age when householdSize >= 2",
+            "minimum": 20,
+            "maximum": 75
+          },
+          "planYear": {
+            "type": "integer",
+            "enum": [
+              2026,
+              2027
+            ],
+            "description": "ACA coverage year (2026 uses 2025 FPL, 2027 uses 2026 FPL)"
+          }
+        },
+        "required": [
+          "magi",
+          "householdSize"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "magi": 0,
+        "householdSize": 1
+      },
+      "key": "tools.fire_tax_mcp_calculate_aca_magi_cliff.get"
+    },
+    {
+      "name": "calculate_fire_and_coast_fire",
+      "title": "calculate_fire_and_coast_fire",
+      "description": "Estimate FIRE and Coast FIRE targets and timelines.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "currentAge": {
+            "type": "integer",
+            "description": "Current age",
+            "minimum": 18,
+            "maximum": 75
+          },
+          "currentPortfolio": {
+            "type": "number",
+            "description": "Current invested portfolio in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "monthlyContribution": {
+            "type": "number",
+            "description": "Monthly investment contribution in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "annualSpending": {
+            "type": "number",
+            "description": "Target annual retirement spending in USD",
+            "minimum": 12000,
+            "maximum": 10000000000
+          },
+          "swrPct": {
+            "type": "number",
+            "description": "Safe withdrawal rate % (default 3.75)",
+            "minimum": 2,
+            "maximum": 6
+          },
+          "realReturnPct": {
+            "type": "number",
+            "description": "Expected real annualized return % after inflation (default 6.5)",
+            "minimum": 0.5,
+            "maximum": 12
+          }
+        },
+        "required": [
+          "currentAge",
+          "currentPortfolio",
+          "annualSpending"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "currentAge": 18,
+        "currentPortfolio": 0,
+        "annualSpending": 12000
+      },
+      "key": "tools.fire_tax_mcp_calculate_fire_and_coast_fir.get"
+    },
+    {
+      "name": "solve_irs_72t_afr_lookback_and_tax_stack",
+      "title": "solve_irs_72t_afr_lookback_and_tax_stack",
+      "description": "Review rate assumptions and an illustrative 2026 tax calculation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "startYm": {
+            "type": "string",
+            "description": "First distribution month in YYYY-MM format, with both preceding months in the archive. Defaults to 2026-12.",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+          },
+          "ordinaryIncome": {
+            "type": "number",
+            "description": "Annual ordinary income (72t SEPP + Roth conversion) in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "ltcgIncome": {
+            "type": "number",
+            "description": "Realized long-term capital gains in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "filingStatus": {
+            "type": "string",
+            "enum": [
+              "single",
+              "mfj",
+              "hoh"
+            ],
+            "description": "2026 federal tax filing status"
+          },
+          "householdSize": {
+            "type": "integer",
+            "description": "ACA tax household size (1-8)",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "currentPortfolio": {
+            "type": "number",
+            "description": "Current portfolio in USD for 1% AUM fee drag audit",
+            "minimum": 0,
+            "maximum": 10000000000
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fire_tax_mcp_solve_irs_72t_afr_lookback_a.get"
+    },
+    {
+      "name": "simulate_fire_monte_carlo",
+      "title": "simulate_fire_monte_carlo",
+      "description": "Run 500 to 1,000 simulations using historical returns and optional income. Defaults to 1,000.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "portfolio": {
+            "type": "number",
+            "description": "Total invested portfolio in USD (default 1250000)",
+            "minimum": 10000,
+            "maximum": 10000000000
+          },
+          "annualWithdrawal": {
+            "type": "number",
+            "description": "Gross annual retirement spending in USD (default 50000)",
+            "minimum": 1000,
+            "maximum": 10000000000
+          },
+          "horizonYears": {
+            "type": "integer",
+            "description": "Retirement horizon in years (5-60, default 40)",
+            "minimum": 5,
+            "maximum": 60
+          },
+          "stockWeightPct": {
+            "type": "number",
+            "description": "US stock allocation percentage 0-100 (default 80)",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "startAge": {
+            "type": "integer",
+            "description": "Primary adult starting retirement age (default 46)",
+            "minimum": 20,
+            "maximum": 75
+          },
+          "baristaAnnualIncome": {
+            "type": "number",
+            "description": "Annual part-time / Barista or staggered spouse bridge income in USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "baristaYears": {
+            "type": "integer",
+            "description": "Number of bridge years with Barista income (0-30)",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "socialSecurityAge": {
+            "type": "integer",
+            "description": "Primary Social Security claiming age (62-70)",
+            "minimum": 62,
+            "maximum": 70
+          },
+          "socialSecurityAnnual": {
+            "type": "number",
+            "description": "Primary annual Social Security benefit in today USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "spouseAge": {
+            "type": "integer",
+            "description": "Spouse starting age when modeling a couple",
+            "minimum": 20,
+            "maximum": 75
+          },
+          "spouseSocialSecurityAge": {
+            "type": "integer",
+            "description": "Spouse Social Security claiming age (62-70)",
+            "minimum": 62,
+            "maximum": 70
+          },
+          "spouseSocialSecurityAnnual": {
+            "type": "number",
+            "description": "Spouse annual Social Security benefit in today USD",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "simulations": {
+            "type": "integer",
+            "description": "Simulations per request (500–1,000, default 1,000)",
+            "minimum": 500,
+            "maximum": 1000,
+            "default": 1000
+          }
+        },
+        "required": [
+          "portfolio",
+          "annualWithdrawal"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "portfolio": 10000,
+        "annualWithdrawal": 1000
+      },
+      "key": "tools.fire_tax_mcp_simulate_fire_monte_carlo.get"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "name": "com.gaents/api",
+  "title": "gaents",
+  "description": "Agent marketplace and model API, curated on our own task tests; every call gets a signed proof.",
+  "url": "https://api.gaents.com/mcp",
+  "tools": [
+    {
+      "name": "catalogue",
+      "title": "List everything callable here: jobs, seller listings and the chat router",
+      "description": "Lists everything this server sells, answering 'what can I call here, and at what price?': the chat model router (one summary entry), every paid job and every seller listing, each with its path, the MCP tool and arguments that call it (mcp_tool, mcp_arguments), price, unit, params and whether it is available now. Free; q and limit narrow it. Use this when you need the whole menu of jobs and listings, or a job's price or availability before a paid call. Use models_list instead when choosing between chat models: it lists each model's token prices and test verdicts, which this list folds into one ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Words to match: keeps entries where every word starts a word of the kind, path, title, description or tool name.",
+            "maxLength": 100,
+            "minLength": 1,
+            "examples": [
+              "transcribe"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "description": "Only entries of this kind, e.g. job, dataset, model_router, recommend or listing.",
+            "maxLength": 40,
+            "minLength": 1,
+            "examples": [
+              "job"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "At most this many entries; without it MCP returns a default window; 'more' says how many matched.",
+            "minimum": 0,
+            "maximum": 500,
+            "examples": [
+              10
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "description": "compact (default): one row per entry with id, a one-line verdict, price and whether you can call it; full: every field (evidence, curation, params).",
+            "minLength": 1,
+            "enum": [
+              "compact",
+              "full"
+            ],
+            "examples": [
+              "full"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.api_catalogue.get"
+    },
+    {
+      "name": "models_list",
+      "title": "List the chat models with prices and curation verdicts",
+      "description": "Lists the chat models this server serves, answering 'which chat model, at what token price?': each gaents/<family> alias with its price per prompt and completion token, context length and the curation verdict from our own task tests (best for, superseded on, untested). Free; q and limit narrow it. Use this when you will call chat and need to pick a model or check its token price. Use catalogue instead when you need jobs or seller listings too, not only chat models. Use recommend instead when you want the measured best model for one named task, with its score and cost per correct output. Use sh",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Words to match against the model id, e.g. glm or best (every word must start a word of the id).",
+            "maxLength": 100,
+            "minLength": 1,
+            "examples": [
+              "glm"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "At most this many models; without it MCP returns a default window; 'more' says how many matched.",
+            "minimum": 0,
+            "maximum": 500,
+            "examples": [
+              10
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "description": "compact (default): one row per entry with id, a one-line verdict, price and whether you can call it; full: every field (evidence, curation, params).",
+            "minLength": 1,
+            "enum": [
+              "compact",
+              "full"
+            ],
+            "examples": [
+              "full"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.api_models_list.get"
+    },
+    {
+      "name": "shelf_search",
+      "title": "Search the results shelf for already-produced results",
+      "description": "Searches the results shelf, answering 'has this result already been produced, and can I buy it?': results we already produced (datasets, transcripts, scored trials, research) sold with their full recipe, measured original cost and hashes. Matches every word of q against titles, summaries, tags and recipe fields; no q lists every item. Use this when you want a finished output, before paying a job or model to produce it again. Use catalogue instead when you need a job or listing that produces a new result. Use recommend instead when you need to choose which model or job to run for a task. Use mo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Words to match (all must match, case-insensitive) in title, summary, tags and recipe fields; omit to list everything.",
+            "maxLength": 200,
+            "minLength": 1,
+            "examples": [
+              "transcripts"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "description": "compact (default): one row per entry with id, a one-line verdict, price and whether you can call it; full: every field (evidence, curation, params).",
+            "minLength": 1,
+            "enum": [
+              "compact",
+              "full"
+            ],
+            "examples": [
+              "full"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.api_shelf_search.search"
+    },
+    {
+      "name": "shelf_lookup",
+      "title": "Look up a shared answer by its exact recipe key",
+      "description": "Looks up the results shelf by recipe key: says whether an opted-in account has shared one answer to this exact recipe (the sha256 of the canonical messages, context hashes, reported model, provider, requested model and every request setting; spec at GET /v1/shelf/recipe), and if so its price, model, date, grade and the buy paths. It never returns the request or the answer. Use it when you hold the one exact chat request you are about to pay for: compute its recipe key and look it up first. It matches that exact key only, never words or topics. Use shelf_search instead when you have words or a ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The recipe key: 64 lowercase hex, sha256 of the canonical key document (spec at GET /v1/shelf/recipe).",
+            "pattern": "^(?:[0-9a-f]{64})$",
+            "maxLength": 64,
+            "minLength": 1,
+            "examples": [
+              "0000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "key": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "key": "shopping.api_shelf_lookup.search"
+    }
+  ]
+}

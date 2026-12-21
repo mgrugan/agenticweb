@@ -1,0 +1,204 @@
+{
+  "name": "br.com.cnewyork/catalog",
+  "title": "CNEWYORK.COM.BR",
+  "description": "Read-only catalog of New York tours, tickets and passes: prices, dates, deals and booking links.",
+  "url": "https://www.cnewyork.com.br/mcp",
+  "tools": [
+    {
+      "name": "site_info",
+      "title": "About this site",
+      "description": "Use this when the traveller asks who runs this site, how to contact customer service, which language, market or currency it uses, or whether it is a registered travel agency. Returns the brand, language, market, default and accepted currencies, support contact, legal details and how booking works.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.catalog_site_info.get"
+    },
+    {
+      "name": "search_site",
+      "title": "Search the site",
+      "description": "Use this when the traveller asks a question about New York (a sight, a neighbourhood, an activity, practical tips) or describes what they want in their own words, and you want this site's own articles or product pages on it. The query can be a full sentence, in the site language or in English (\"I want to see The Lion King on December 23 for 2 adults\"): the bookable products that match come first, with their from-price and booking URL, then up to 20 pages with title, URL, short excerpt and type (product or article). The date and the party size found in the sentence are returned in understood.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Keywords or a full sentence, in the site language or in English."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Maximum number of results."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.catalog_search_site.search"
+    },
+    {
+      "name": "list_products",
+      "title": "List bookable products",
+      "description": "Use this when the traveller asks which tours, tickets, passes, cruises, shows or sports events can be booked, optionally in one category or matching a keyword (French or English names both work: \"The Lion King\" finds \"Le Roi Lion\"). Returns products, best-sellers first, with name, URL, booking URL, public from-price and currency, and rating when there are reviews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "landmark",
+              "museum",
+              "guided-tour",
+              "cruise",
+              "helicopter",
+              "broadway-musical",
+              "day-trip",
+              "sports",
+              "transfer",
+              "pass",
+              "opera",
+              "gift-card",
+              "travel-planning"
+            ],
+            "description": "Only products of this category."
+          },
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Only products matching these words, in their name in any language or their category; all words first, otherwise the closest products."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 0
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD",
+              "CHF",
+              "GBP",
+              "CAD",
+              "BRL"
+            ],
+            "description": "ISO 4217 currency for prices. Defaults to the currency the site shows to the caller."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.catalog_list_products.get"
+    },
+    {
+      "name": "search_sessions",
+      "title": "Compare show sessions by date, time and budget",
+      "description": "Use this when the traveller asks what show to see on a date or during a stay, optionally after or before a time or within a budget per ticket (e.g. \"what can we see on December 23 after 6 pm for 100 euros max?\"). One call compares every Broadway and New York show booked through this site: returns each bookable session with its time (New York time) and the public price of its seat categories, cheapest shows first. Prices are public and indicative, not a quote: the final price is shown on the booking page. For tours, monuments and passes, use get_availability on the product page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date",
+            "description": "First day (YYYY-MM-DD, New York calendar). Defaults to today."
+          },
+          "to": {
+            "type": "string",
+            "format": "date",
+            "description": "Last day (YYYY-MM-DD), at most 31 days after from. Defaults to from (a single day)."
+          },
+          "earliest_time": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "examples": [
+              "18:00"
+            ],
+            "description": "Only sessions starting at or after this New York time (HH:MM, 24 h)."
+          },
+          "latest_time": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "examples": [
+              "15:00"
+            ],
+            "description": "Only sessions starting at or before this New York time (HH:MM, 24 h)."
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Budget per ticket in the requested currency: only sessions with a seat category at or under it, and only those categories."
+          },
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Only shows whose name contains these words (e.g. \"lion king\")."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 60,
+            "description": "Maximum number of sessions returned, all shows together."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD",
+              "CHF",
+              "GBP",
+              "CAD",
+              "BRL"
+            ],
+            "description": "ISO 4217 currency for prices. Defaults to the currency the site shows to the caller."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.catalog_search_sessions.search"
+    },
+    {
+      "name": "get_current_offers",
+      "title": "Current deals",
+      "description": "Use this when the traveller asks about deals, discounts, promo codes or special offers. Returns the site's public offers page as Markdown, with the public promo codes it lists.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.catalog_get_current_offers.get"
+    }
+  ]
+}

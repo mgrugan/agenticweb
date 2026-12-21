@@ -1,0 +1,124 @@
+{
+  "name": "co.cocoagent/coco",
+  "title": "Coco Agent",
+  "description": "Coco, the AI employee: find customers, catch sales and ad drops, watch competitors, answer email.",
+  "url": "https://cocoagent.co/v1/mcp",
+  "tools": [
+    {
+      "name": "find_coco_leads",
+      "title": "Find prospects with current evidence",
+      "description": "Search TED procurement notices by public topic. Returns dated evidence, source links and coverage.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 64,
+            "description": "One public product, service, brand or job phrase. Sent to the selected public sources. No personal or confidential details."
+          },
+          "sources": {
+            "description": "Defaults to tenders.",
+            "minItems": 1,
+            "maxItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "tenders"
+              ]
+            }
+          },
+          "days": {
+            "description": "Include this many UTC calendar dates through today. Defaults to 30.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90
+          },
+          "require": {
+            "description": "Each phrase must be present in the title, account name or reported location. Use short phrases.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "exclude": {
+            "description": "Exclude matches for any of these account names or phrases. Applied in Coco only.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "skipIds": {
+            "description": "Skip previously seen account or discussion IDs before filling the result limit.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{24}$"
+            }
+          },
+          "limit": {
+            "description": "How many leads to return, 1 to 15. Defaults to 10.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "coffee",
+        "limit": 3
+      },
+      "key": "search.coco_find_coco_leads.search"
+    },
+    {
+      "name": "get_coco_capabilities",
+      "title": "Explore Coco's capabilities",
+      "description": "List what Coco can do: find customers, catch drops in sales and ads, watch competitors, answer customer email, check finances and servers, and run scheduled work. Filter by service, team or task. Shows supported services and ready-made playbooks. Starts no work and shows no account data.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "service": {
+            "description": "Filter integrations by service name, such as Google, Stripe, LinkedIn or GitHub. Separate from playbook filters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "team": {
+            "description": "Filter playbooks by the team responsible for the work.",
+            "type": "string",
+            "enum": [
+              "growth",
+              "customer-operations",
+              "finance"
+            ]
+          },
+          "task": {
+            "description": "Playbook keywords, such as cash flow, churn, SEO or competitor pricing.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.coco_get_coco_capabilities.get"
+    }
+  ]
+}

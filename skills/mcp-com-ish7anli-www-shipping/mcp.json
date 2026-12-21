@@ -1,0 +1,190 @@
+{
+  "name": "com.ish7anli.www/shipping",
+  "title": "Ish7anli: shipping to Syria",
+  "description": "Shipping prices to Syria, shop search with delivered prices, what can be shipped, order links.",
+  "url": "https://www.ish7anli.com/mcp",
+  "tools": [
+    {
+      "name": "get_price_list",
+      "title": "Price list by weight",
+      "description": "The price list: what a parcel costs from each country to Lebanon or Syria at 0.5, 1, 2, 3, 5, 10, 20, 30 and 50 kg, for every speed. Made for comparing countries or speeds. For one parcel, get_shipping_price also counts the size, the goods and their value.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "to": {
+            "description": "Where it is delivered: SY (Syria) or LB (Lebanon). Default: SY.",
+            "type": "string",
+            "enum": [
+              "LB",
+              "SY"
+            ]
+          },
+          "from": {
+            "description": "Only this country (name or two-letter code). Leave out for all.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.shipping_get_price_list.get"
+    },
+    {
+      "name": "search_products",
+      "title": "Search our shop",
+      "description": "Searches the products in our own shop (from Amazon USA, Amazon UAE, eBay, IKEA and others). Each price is the delivered price: product, shipping and fees together. Returns a link to each product, and live_search_link, which searches the shops themselves.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120,
+            "description": "What to look for, in English or Arabic, e.g. 'lego', 'coffee machine'."
+          },
+          "to": {
+            "description": "Where it is delivered: SY (Syria) or LB (Lebanon). Default: SY.",
+            "type": "string",
+            "enum": [
+              "LB",
+              "SY"
+            ]
+          },
+          "max_price_usd": {
+            "description": "Highest delivered price in US dollars.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000
+          },
+          "cheapest_first": {
+            "description": "Order by price, lowest first. Default: best rated first.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "How many products. Default 6.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.shipping_search_products.search"
+    },
+    {
+      "name": "list_shops",
+      "title": "Shops we order from",
+      "description": "The shops we order from, the smallest order for each, and how to order. We also buy from shops that are not in the list: our team prices those from the product's link.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Only shops whose name or address contains this, e.g. 'shein'.",
+            "type": "string",
+            "maxLength": 60
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.shipping_list_shops.get"
+    },
+    {
+      "name": "get_order_link",
+      "title": "Link to order, book, track or talk to us",
+      "description": "The page of our site, already filled in, for what the person wants to do: buy a product, ship, send from Lebanon, follow an order, sell, or talk to our team. Nothing is ordered or sent by this tool: the person opens the link, checks and confirms it there.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "need": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "ship",
+              "export",
+              "track",
+              "sell",
+              "card_payments",
+              "business",
+              "talk"
+            ],
+            "description": "buy: we buy a product for them. ship: they bought it, we ship it. export: send from Lebanon. track: follow an order. sell: sell abroad through us. card_payments: take cards on their own website. business: import in quantity. talk: a person on WhatsApp."
+          },
+          "product_link": {
+            "description": "For 'buy': the product's own page on the shop's site.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "country": {
+            "description": "For 'export': the country it goes to.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "code": {
+            "description": "For 'track': the order number or tracking number.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "message": {
+            "description": "For 'talk': what the person wants, in their own words. It is put in the chat box; they press send.",
+            "type": "string",
+            "maxLength": 600
+          }
+        },
+        "required": [
+          "need"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "need": "buy"
+      },
+      "key": "shopping.shipping_get_order_link.get"
+    },
+    {
+      "name": "search",
+      "title": "Search our answers and guides",
+      "description": "Searches our published answers, guides and pages: how it works, delivery times, customs, payment, returns, selling, our offices, phone numbers and opening hours, each shop and its smallest order. English, Arabic or French questions. `fetch` with an id gives the full text.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 300,
+            "description": "The question or a few words."
+          },
+          "limit": {
+            "description": "How many results. Default 5.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.shipping_search.search"
+    }
+  ]
+}

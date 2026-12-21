@@ -6,13 +6,13 @@ Stack Overflow activity as a gauge of technology adoption: how many questions a 
 - **Website:** https://api.stackexchange.com/docs
 - **API:** https://api.stackexchange.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the most used technology tags
 
-`developer.stack_exchange_technology.list` · `GET /2.3/tags` · passed 3/3 live tests, ~44 ms
+`developer.stack_exchange_technology.list` · `GET /2.3/tags` · passed 3/3 live tests, ~120 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Example:
 
 ### Get the number of questions for a technology tag
 
-`developer.stack_exchange_technology.get` · `GET /2.3/tags/{tag}/info` · passed 3/3 live tests, ~53 ms
+`developer.stack_exchange_technology.get` · `GET /2.3/tags/{tag}/info` · passed 3/3 live tests, ~88 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Example:
 
 ### List technologies most often used together with a tag
 
-`developer.stack_exchange_technology2.get` · `GET /2.3/tags/{tag}/related` · passed 3/3 live tests, ~44 ms
+`developer.stack_exchange_technology2.get` · `GET /2.3/tags/{tag}/related` · passed 3/3 live tests, ~101 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -79,7 +79,7 @@ Example:
 
 ### Search questions on a topic, most voted first
 
-`developer.stack_exchange_technology.search` · `GET /2.3/search/advanced` · passed 3/3 live tests, ~95 ms
+`developer.stack_exchange_technology.search` · `GET /2.3/search/advanced` · passed 3/3 live tests, ~137 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

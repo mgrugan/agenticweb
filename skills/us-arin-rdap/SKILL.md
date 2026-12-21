@@ -6,7 +6,7 @@ Find which organisation holds a North American IP address block or network numbe
 - **Website:** https://www.arin.net/resources/registry/whois/rdap/
 - **API:** https://rdap.arin.net
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -31,7 +31,7 @@ Example:
 
 ### Registration of an autonomous system number
 
-`developer.us_arin_rdap_internet2.get` · `GET /registry/autnum/{asn}` · passed 3/3 live tests, ~51 ms
+`developer.us_arin_rdap_internet2.get` · `GET /registry/autnum/{asn}` · passed 3/3 live tests, ~50 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -1,8 +1,8 @@
 # The Deploy Log
 
-AI deployments that shipped and are available now, each sourced to the publisher's own page.
+AI deployments and releases by word, company, lane or week, each row sourced. Free, no key.
 
-Hosted MCP server `https://deployedbyai.com/log/mcp`, listed in the official MCP registry as `com.deployedbyai/the-deploy-log`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://deployedbyai.com/log/mcp`, listed in the official MCP registry as `com.deployedbyai/the-deploy-log`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

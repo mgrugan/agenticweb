@@ -1,0 +1,362 @@
+{
+  "name": "com.autos-xchange/autosxchange-mcp",
+  "title": "AutosXchange Automotive & Motorcycle Marketplace MCP",
+  "description": "Live US, UK & France cars & bikes, VIN price history, OTD quotes & local dealer AI agents.",
+  "url": "https://autos-xchange.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_listings",
+      "title": "Search vehicle listings",
+      "description": "Search current AutosXchange vehicle listings across the U.S. (autos, motorcycles & powersports), United Kingdom (market GB, GBP), and France (market FR, EUR, autos + motorcycles/scooters). Each result includes deal_tier (great | good | fair | high: asking price vs market value; null with fewer than 3 comparable prices, call for price, or flagged data), market_value, delta_usd / delta_pct, comparable_n, cuts_30d, and last_price_cut, plus canonical listing and VIN history URLs. Filters: market (US, GB, FR), vehicle_type (auto or motorcycle), make, model, year range, price range, max miles/km, co",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "make": {
+            "type": "string",
+            "description": "Make, e.g. \"Toyota\" or \"Harley-Davidson\""
+          },
+          "model": {
+            "type": "string",
+            "description": "Model, e.g. \"RAV4\" or \"Street Glide\""
+          },
+          "year_min": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "year_max": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "price_min": {
+            "type": "number",
+            "minimum": 0
+          },
+          "price_max": {
+            "type": "number",
+            "minimum": 0
+          },
+          "miles_max": {
+            "type": "number",
+            "minimum": 0
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "new",
+              "used",
+              "demo"
+            ],
+            "description": "new or used; demo (a demonstration vehicle): France only"
+          },
+          "vehicle_type": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "motorcycle"
+            ],
+            "description": "Segment filter: auto (cars/SUVs/trucks/vans) or motorcycle (motorcycles, scooters & powersports across US and FR)"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body type, e.g. suv, truck, sedan, coupe, motorcycle, powersports"
+          },
+          "state": {
+            "type": "string",
+            "description": "Two-letter U.S. state code (e.g. CA)"
+          },
+          "city": {
+            "type": "string",
+            "description": "Optional U.S. city name (e.g. \"Sacramento\", \"San Jose\")"
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "norcal",
+              "sacramento",
+              "bay-area"
+            ],
+            "description": "Optional metro shortcut (Northern California, Greater Sacramento, or SF Bay Area)"
+          },
+          "dealer": {
+            "type": "string",
+            "description": "Optional AutosXchange dealership slug to restrict results to one dealership"
+          },
+          "dealer_id": {
+            "type": "string",
+            "description": "Optional AutosXchange dealership slug alias for dealer-scoped MCP queries"
+          },
+          "zip": {
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          },
+          "radius_mi": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 250,
+            "default": 50
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "price_asc",
+              "price_desc",
+              "miles",
+              "nearest"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 1
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "US",
+              "GB",
+              "UK",
+              "FR"
+            ],
+            "default": "US",
+            "description": "US (default), GB (United Kingdom; UK is accepted too) or FR (France)"
+          },
+          "postcode": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9 ]{2,8}$",
+            "description": "GB or FR only: a UK postcode (e.g. \"LS1 4DY\") or a French code postal (e.g. \"69003\") to search around"
+          },
+          "km_max": {
+            "type": "number",
+            "minimum": 0,
+            "description": "FR only: most kilometres on the odometer"
+          },
+          "radius_km": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 500,
+            "description": "FR only: radius in km around the code postal"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.autosxchange_mcp_search_listings.search"
+    },
+    {
+      "name": "find_local_dealer_agents",
+      "title": "Find local dealership AI agents",
+      "description": "Discover local dealerships and their public agent cards across the US, UK (market GB), or France (market FR) for autos and motorcycles. Returns each dealership's agent card URL (/dealers/{id}/agent.json, /uk/dealers/{id}/agent.json, or /fr/concessionnaires/{id}/agent.json), dealership-scoped MCP endpoint (/api/mcp?dealer={id}), matching live vehicle count, price range, and distance.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "market": {
+            "type": "string",
+            "enum": [
+              "US",
+              "GB",
+              "UK",
+              "FR"
+            ],
+            "default": "US",
+            "description": "US (default), GB (UK) or FR (France)"
+          },
+          "vehicle_type": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "motorcycle"
+            ],
+            "description": "Optional segment filter: auto or motorcycle (US & FR)"
+          },
+          "zip": {
+            "type": "string",
+            "pattern": "^\\d{5}$",
+            "description": "Buyer 5-digit U.S. ZIP code"
+          },
+          "postcode": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9 ]{2,8}$",
+            "description": "GB or FR postcode (e.g. \"LS1 4DY\" or \"75008\")"
+          },
+          "radius_mi": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 250,
+            "default": 50,
+            "description": "Search radius in miles (US & GB)"
+          },
+          "radius_km": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 500,
+            "default": 50,
+            "description": "Search radius in km (FR)"
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "norcal",
+              "sacramento",
+              "bay-area"
+            ],
+            "description": "Named U.S. metro shortcut (Northern California, Greater Sacramento, or SF Bay Area)"
+          },
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "2-letter U.S. state code (e.g. CA)"
+          },
+          "city": {
+            "type": "string",
+            "description": "City name (e.g. Sacramento)"
+          },
+          "make": {
+            "type": "string",
+            "description": "Optional vehicle make filter (e.g. Toyota)"
+          },
+          "model": {
+            "type": "string",
+            "description": "Optional vehicle model filter (e.g. RAV4)"
+          },
+          "body": {
+            "type": "string",
+            "enum": [
+              "car",
+              "suv",
+              "truck",
+              "van",
+              "coupe",
+              "motorcycle",
+              "powersports",
+              "rv"
+            ],
+            "description": "Optional body style filter"
+          },
+          "price_max": {
+            "type": "integer",
+            "minimum": 500,
+            "description": "Optional maximum asking price"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 12
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.autosxchange_mcp_find_local_dealer_agents.search"
+    },
+    {
+      "name": "local_market_inventory",
+      "title": "Local ZIP, city, state or metro inventory snapshot",
+      "description": "Complete live local automotive & motorcycle inventory packet across the US, UK (market GB, GBP), or France (market FR, EUR). Returns total live vehicles and dealerships, median asking price, top local makes & body styles, active price drops, and local dealership AI agents. Built for AI search, shopping conversations, and commercial apps.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "market": {
+            "type": "string",
+            "enum": [
+              "US",
+              "GB",
+              "UK",
+              "FR"
+            ],
+            "default": "US",
+            "description": "US (default), GB (UK) or FR (France)"
+          },
+          "vehicle_type": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "motorcycle"
+            ],
+            "description": "Optional segment filter: auto or motorcycle (US & FR)"
+          },
+          "zip": {
+            "type": "string",
+            "pattern": "^\\d{5}$",
+            "description": "5-digit U.S. ZIP code"
+          },
+          "postcode": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9 ]{2,8}$",
+            "description": "GB or FR postcode (e.g. \"SW1A 1AA\" or \"69003\")"
+          },
+          "radius_mi": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 250,
+            "default": 35,
+            "description": "Search radius in miles (US & GB)"
+          },
+          "radius_km": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 500,
+            "default": 50,
+            "description": "Search radius in km (FR)"
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "norcal",
+              "sacramento",
+              "bay-area"
+            ],
+            "description": "Named U.S. metro shortcut"
+          },
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "2-letter U.S. state code (e.g. CA)"
+          },
+          "city": {
+            "type": "string",
+            "description": "City name (e.g. Sacramento)"
+          },
+          "make": {
+            "type": "string",
+            "description": "Optional make filter"
+          },
+          "body": {
+            "type": "string",
+            "enum": [
+              "car",
+              "suv",
+              "truck",
+              "van",
+              "coupe",
+              "motorcycle",
+              "powersports",
+              "rv"
+            ],
+            "description": "Optional body style filter"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.autosxchange_mcp_local_market_inventory.get"
+    }
+  ]
+}

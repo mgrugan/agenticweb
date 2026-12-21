@@ -6,13 +6,13 @@ bitbank, a Japanese crypto exchange: prices in yen, order books and recent trade
 - **Website:** https://github.com/bitbankinc/bitbank-api-docs/blob/master/public-api.md
 - **API:** https://public.bitbank.cc
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest price of every pair quoted in yen
 
-`finance.bitbank_japan_market_prices.get` · `GET /tickers_jpy` · passed 3/3 live tests, ~256 ms
+`finance.bitbank_japan_market_prices.get` · `GET /tickers_jpy` · passed 3/3 live tests, ~235 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Latest price, bid, ask, daily high, low and volume
 
-`finance.bitbank_japan_market_prices2.get` · `GET /{pair}/ticker` · passed 3/3 live tests, ~494 ms
+`finance.bitbank_japan_market_prices2.get` · `GET /{pair}/ticker` · passed 3/3 live tests, ~496 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### Most recent trades
 
-`finance.bitbank_japan_market_trades.get` · `GET /{pair}/transactions` · passed 3/3 live tests, ~411 ms
+`finance.bitbank_japan_market_trades.get` · `GET /{pair}/transactions` · passed 3/3 live tests, ~291 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

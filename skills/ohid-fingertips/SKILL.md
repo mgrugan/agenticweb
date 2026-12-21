@@ -6,13 +6,13 @@ Public health indicators for English areas: list area types and areas, read what
 - **Website:** https://fingertips.phe.org.uk/api
 - **API:** https://fingertips.phe.org.uk
 - **robots.txt:** 2 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List area types
 
-`health.ohid_fingertips_areas.list` · `GET /api/area_types` · passed 3/3 live tests, ~260 ms
+`health.ohid_fingertips_areas.list` · `GET /api/area_types` · passed 3/3 live tests, ~287 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List health profiles and their indicator groups
 
-`health.ohid_fingertips_indicators.list` · `GET /api/profiles` · passed 3/3 live tests, ~498 ms
+`health.ohid_fingertips_indicators.list` · `GET /api/profiles` · passed 3/3 live tests, ~373 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Get the definition and source of indicators
 
-`health.ohid_fingertips_indicators.get` · `GET /api/indicator_metadata/by_indicator_id` · passed 3/3 live tests, ~143 ms
+`health.ohid_fingertips_indicators.get` · `GET /api/indicator_metadata/by_indicator_id` · passed 3/3 live tests, ~170 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Example:
 
 ### List the areas of an area type
 
-`health.ohid_fingertips_areas.get` · `GET /api/areas/by_area_type` · passed 3/3 live tests, ~132 ms
+`health.ohid_fingertips_areas.get` · `GET /api/areas/by_area_type` · passed 3/3 live tests, ~134 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Example:
 
 ### Get the latest values of a profile's indicators for all areas
 
-`health.ohid_fingertips_indicators2.list` · `GET /api/latest_data/all_indicators_in_profile_group_for_child_areas` · passed 3/3 live tests, ~427 ms
+`health.ohid_fingertips_indicators2.list` · `GET /api/latest_data/all_indicators_in_profile_group_for_child_areas` · passed 3/3 live tests, ~549 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

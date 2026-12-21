@@ -2,7 +2,7 @@
 
 Check an invoice or PO against agreed prices, exact dollars off. Free to try, no key. TV logs too.
 
-Hosted MCP server `https://spotproof-production.up.railway.app/mcp`, listed in the official MCP registry as `app.spotproof/invoice-check`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://spotproof-production.up.railway.app/mcp`, listed in the official MCP registry as `app.spotproof/invoice-check`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

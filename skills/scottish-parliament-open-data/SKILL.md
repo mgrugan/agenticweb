@@ -6,13 +6,13 @@ Scottish Parliament data: all bills introduced, MSPs past and present, and the p
 - **Website:** https://data.parliament.scot/
 - **API:** https://data.parliament.scot
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List all bills introduced in the Scottish Parliament
 
-`government.scottish_parliament_legislation.list` · `GET /api/Bills` · passed 3/3 live tests, ~159 ms
+`government.scottish_parliament_legislation.list` · `GET /api/Bills` · passed 3/3 live tests, ~172 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### List Members of the Scottish Parliament, past and present
 
-`government.scottish_parliament_parliament.list` · `GET /api/members` · passed 3/3 live tests, ~130 ms
+`government.scottish_parliament_parliament.list` · `GET /api/members` · passed 3/3 live tests, ~156 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### List political parties in the Scottish Parliament
 
-`government.scottish_parliament_parliament2.list` · `GET /api/parties` · passed 3/3 live tests, ~120 ms
+`government.scottish_parliament_parliament2.list` · `GET /api/parties` · passed 3/3 live tests, ~151 ms
 
 Example:
 

@@ -1,0 +1,262 @@
+{
+  "name": "com.begapunk/rotary-union-selector",
+  "title": "Begapunk Rotary Union Selector",
+  "description": "Find and compare pneumatic rotary unions, get CAD drawings and STEP files, and draft RFQs.",
+  "url": "https://www.begapunk.com/mcp",
+  "tools": [
+    {
+      "name": "get_supplier_profile",
+      "title": "get_supplier_profile",
+      "description": "Return Begapunk legal entity identifiers (USCC, Customs code), factory address, business hours, commercial/warranty/testing policies, and verification portals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeChannels": {
+            "type": "boolean",
+            "description": "Include official social channels and B2B marketplace directory profiles."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.rotary_union_selecto_get_supplier_profile.get"
+    },
+    {
+      "name": "search_rotary_unions",
+      "title": "search_rotary_unions",
+      "description": "Filter Begapunk 23 standard rotary unions by medium, passages, pressure, speed, through-bore, radial envelope (OD or hex max width), seal principle, hybrid electrical leads, bulk price availability, port threads, or keywords. Routes hydraulic-oil / >5 MPa requests to custom hydraulic capability and warns on vacuum.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "medium": {
+            "type": "string",
+            "enum": [
+              "air",
+              "oil",
+              "water",
+              "vacuum",
+              "hydraulic-oil"
+            ]
+          },
+          "minPassages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "maxPassages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "minPressureMPa": {
+            "type": "number",
+            "minimum": -0.1
+          },
+          "minSpeedRpm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minThroughBoreMm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maxOuterDiameterMm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "sealPrinciple": {
+            "type": "string",
+            "enum": [
+              "any",
+              "contact",
+              "non-contact-clearance"
+            ]
+          },
+          "electricalHybrid": {
+            "type": "boolean"
+          },
+          "hasPublicBulkPrice": {
+            "type": "boolean"
+          },
+          "threadKeyword": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 23,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.rotary_union_selecto_search_rotary_unions.search"
+    },
+    {
+      "name": "check_custom_capability",
+      "title": "check_custom_capability",
+      "description": "Evaluate whether operating conditions fit standard catalog models, standard-model customization (MOQ 1), custom hydraulic oil (up to 30 MPa, 2-12 passages, <=30 calendar days), or require manual engineering review.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "medium"
+        ],
+        "properties": {
+          "medium": {
+            "type": "string",
+            "enum": [
+              "air",
+              "oil",
+              "water",
+              "hydraulic-oil",
+              "vacuum",
+              "coolant",
+              "mixed"
+            ]
+          },
+          "pressureMPa": {
+            "type": "number"
+          },
+          "speedRpm": {
+            "type": "number"
+          },
+          "passages": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "threadStandard": {
+            "type": "string"
+          },
+          "electricalCircuits": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "medium": "air"
+      },
+      "key": "search.rotary_union_selecto_check_custom_capability.get"
+    },
+    {
+      "name": "search_engineering_guides",
+      "title": "search_engineering_guides",
+      "description": "Search Begapunk engineering selection guides, installation instructions, sealing technology articles, application pages, and clearance-seal overview in 5 locales.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "fr",
+              "ja",
+              "ru"
+            ],
+            "default": "en"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "all",
+              "application",
+              "blog",
+              "core",
+              "page"
+            ],
+            "default": "all"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.rotary_union_selecto_search_engineering_guides.search"
+    },
+    {
+      "name": "prepare_rfq_brief",
+      "title": "prepare_rfq_brief",
+      "description": "Read-only RFQ preparation helper: checks engineering conflicts, lists missing questions, builds a copy-ready technical brief, and returns a whitelisted contact.html URL. Does NOT send email or persist PII.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "targetModel": {
+            "type": "string"
+          },
+          "medium": {
+            "type": "string"
+          },
+          "passages": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "operatingPressureMPa": {
+            "type": "number"
+          },
+          "operatingSpeedRpm": {
+            "type": "number"
+          },
+          "temperatureC": {
+            "type": "number"
+          },
+          "mountingOrSpaceNotes": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "string"
+          },
+          "threadPreference": {
+            "type": "string"
+          },
+          "dutyCycle": {
+            "type": "string"
+          },
+          "buyerNotes": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "fr",
+              "ja",
+              "ru"
+            ],
+            "default": "en"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.rotary_union_selecto_prepare_rfq_brief.get"
+    }
+  ]
+}

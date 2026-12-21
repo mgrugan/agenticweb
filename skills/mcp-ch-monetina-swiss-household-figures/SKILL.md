@@ -2,7 +2,7 @@
 
 Swiss household figures 2027 with official sources: premiums, 3a, AHV, tax deadlines, budgets
 
-Hosted MCP server `https://monetina.ch/mcp`, listed in the official MCP registry as `ch.monetina/swiss-household-figures`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://monetina.ch/mcp`, listed in the official MCP registry as `ch.monetina/swiss-household-figures`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

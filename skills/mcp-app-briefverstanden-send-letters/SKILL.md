@@ -2,7 +2,7 @@
 
 Have your letter written in the chat and send it as a real letter by post.
 
-Hosted MCP server `https://briefverstanden.app/mcp`, listed in the official MCP registry as `app.briefverstanden/send-letters`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://briefverstanden.app/mcp`, listed in the official MCP registry as `app.briefverstanden/send-letters`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

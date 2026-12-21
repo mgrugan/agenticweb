@@ -6,7 +6,7 @@ The many dollar exchange rates used in Argentina (official, blue, MEP, CCL, cryp
 - **Website:** https://dolarapi.com/docs/
 - **API:** https://dolarapi.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -25,7 +25,7 @@ Example:
 
 ### Other currencies against the Argentine peso
 
-`finance.dolarapi_argentina_fx2.list` · `GET /v1/cotizaciones` · passed 3/3 live tests, ~64 ms
+`finance.dolarapi_argentina_fx2.list` · `GET /v1/cotizaciones` · passed 3/3 live tests, ~53 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### One dollar rate
 
-`finance.dolarapi_argentina_fx.get` · `GET /v1/dolares/{type}` · passed 3/3 live tests, ~47 ms
+`finance.dolarapi_argentina_fx.get` · `GET /v1/dolares/{type}` · passed 3/3 live tests, ~49 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

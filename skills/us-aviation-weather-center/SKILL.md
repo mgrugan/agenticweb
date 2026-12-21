@@ -6,13 +6,13 @@ Get current airport weather observations (METAR), forecasts (TAF) and airport de
 - **Website:** https://aviationweather.gov/data/api/
 - **API:** https://aviationweather.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest weather observation for airports
 
-`weather.us_aviation_weather_metar.get` · `GET /api/data/metar` · passed 3/3 live tests, ~28 ms
+`weather.us_aviation_weather_metar.get` · `GET /api/data/metar` · passed 3/3 live tests, ~3987 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Terminal forecast for airports
 
-`weather.us_aviation_weather_taf.get` · `GET /api/data/taf` · passed 3/3 live tests, ~28 ms
+`weather.us_aviation_weather_taf.get` · `GET /api/data/taf` · passed 3/3 live tests, ~40 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### Airport details (location, runways, frequencies)
 
-`weather.us_aviation_weather_airports.get` · `GET /api/data/airport` · passed 3/3 live tests, ~3559 ms
+`weather.us_aviation_weather_airports.get` · `GET /api/data/airport` · passed 3/3 live tests, ~93 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Live HUD 223(f), 221(d)(4), 223(a)(7) (25bp MIP) & Sec. 232 rates, sizing & quote intake.
 
-Hosted MCP server `https://www.hud.loans/mcp`, listed in the official MCP registry as `co.janover/hud-loans`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.hud.loans/mcp`, listed in the official MCP registry as `co.janover/hud-loans`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

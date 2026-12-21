@@ -6,13 +6,13 @@ Ready-made sample data for mock-ups and demos: fake products with prices and rev
 - **Website:** https://dummyjson.com/docs
 - **API:** https://dummyjson.com
 - **robots.txt:** 3 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Sample user profiles
 
-`tools.dummyjson_mockups.list` · `GET /users` · passed 3/3 live tests, ~233 ms
+`tools.dummyjson_mockups.list` · `GET /users` · passed 3/3 live tests, ~279 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### A random quote
 
-`tools.dummyjson_quotes.get` · `GET /quotes/random` · passed 3/3 live tests, ~134 ms
+`tools.dummyjson_quotes.get` · `GET /quotes/random` · passed 3/3 live tests, ~237 ms
 
 Example:
 

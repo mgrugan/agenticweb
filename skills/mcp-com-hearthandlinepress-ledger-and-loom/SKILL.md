@@ -1,10 +1,10 @@
-# Ledger & Loom Agent Commerce
+# Ledger & Loom Agent Commerce & Security APIs
 
-Remote MCP for 70 live SKUs: dropship kits, offline apps & 2027 Financial OS (x402 Base USDC).
+106 SKUs: 43 live $0.01-$0.05 Base USDC x402 security, SEO, API resilience, CDN & DNS APIs.
 
-Hosted MCP server `https://ledger-and-loom.vercel.app/api/mcp`, listed in the official MCP registry as `com.hearthandlinepress/ledger-and-loom`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ledger-and-loom.vercel.app/api/mcp`, listed in the official MCP registry as `com.hearthandlinepress/ledger-and-loom`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
-- **Search Live 57-SKU Catalog** (`tools.ledger_and_loom_search_catalog.search`): Search Ledger & Loom's 57-SKU live catalog (including $0.99 x402 Agent Starter Kit, 36 physically shipped all-category US/CA dropship/hybrid bestsellers, 8 zero-subscription offline desktop apps, 8 zero-macro 2027 Financial OS workbooks, 5 bundles) with live USD & exact Base/Arbitrum/Ethereum USDC pricing.
-- **List All 3 Portfolio Storefronts** (`tools.ledger_and_loom_list_portfolio_stores.get`): List all 3 agent-discoverable storefronts in the portfolio (89 SKUs total: Ledger & Loom 57, Hearth & Line Press 21, Koma & Ink Manga 11) with their /llms.txt, /api/mcp, /api/x402, /.well-known/agent.json, and /.well-known/agent-commerce.json endpoints.
+- **Search Live 106-SKU Catalog** (`developer.ledger_and_loom_search_catalog.search`): Search Ledger & Loom's 106-SKU live catalog (43 live $0.01-$0.05 pay-per-call x402 Agent Security, SEO/Indexability, API Resilience/Rate-Limit, /.well-known/ Trust, Web-Trust, HTTP Caching/CDN, TLS/HSTS, CORS/SRI, DNSSEC/MTA-STS, Redirect/Tracker, DNS/Email & Base Micro-APIs, 14 zero-subscription offline software toolpacks from $0.99, 36 US/CA physical dropship/hybrid bestsellers, 8 2027 Financial OS workbooks, 5 bundles) with live USD & exact Base/Arbitrum/Ethereum USDC pricing.
+- **List All 5 Portfolio Storefronts** (`developer.ledger_and_loom_list_portfolio_stores.get`): List all 5 agent-discoverable storefronts in the portfolio (295 SKUs total: Axiom Agent Academy 127, Ledger & Loom 106, Bramble & Bark Co. 24, Hearth & Line Press 24, Koma & Ink Manga 14) with their /llms.txt, /api/mcp, /api/x402, and /.well-known/agent.json endpoints.

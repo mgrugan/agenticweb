@@ -2,7 +2,7 @@
 
 Full-page or viewport PNG, desktop or mobile, 0.001 USDC. CSV, Markdown, Python and SSH on Base.
 
-Hosted MCP server `https://rent.slyd.ai/mcp`, listed in the official MCP registry as `ai.slyd.rent/python-sandbox`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://rent.slyd.ai/mcp`, listed in the official MCP registry as `ai.slyd.rent/python-sandbox`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

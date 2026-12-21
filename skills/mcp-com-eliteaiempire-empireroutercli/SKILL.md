@@ -2,7 +2,7 @@
 
 Find product information for the Lumen agent runtime, connectors and model routing.
 
-Hosted MCP server `https://empireroutercli.eliteaiempire.com/mcp`, listed in the official MCP registry as `com.eliteaiempire/empireroutercli`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://empireroutercli.eliteaiempire.com/mcp`, listed in the official MCP registry as `com.eliteaiempire/empireroutercli`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

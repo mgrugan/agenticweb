@@ -1,42 +1,52 @@
 {
   "name": "com.citematerial/citematerial",
   "title": "CiteMaterial",
-  "description": "Industrial raw-material intelligence: 25 tools — scenarios, BOM exposure, as-of, forecast ledger",
+  "description": "Primary-sourced supply risk, what changed, disruptions and dependency chains. Free, no key.",
   "url": "https://citematerial.com/mcp",
   "tools": [
     {
       "name": "list_materials",
-      "title": "list_materials",
-      "description": "List physical materials tracked by CiteMaterial with verified observation counts, entity coverage, disruption counts, and latest benchmark prices. Served from the static /api/v1/materials.json artefact. Results are paginated: pass the returned nextCursor as cursor to fetch the next page.",
+      "title": "List tracked materials",
+      "description": "Tracked materials with coverage counts, disruption counts, latest benchmark price and curation tier (core/supporting/archive; tier is curation scope, never risk). Optional tier/category filters; omit tier for the whole catalogue, returned whole by default. Paginated (nextCursor) only when limit cuts it. Free text: search_materials. One profile: get_material_profile.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "category": {
             "type": "string",
-            "description": "Optional category filter (Metals, Energy, Chemicals, Fertilizers, Industrial fibres)"
+            "description": "Optional exact category filter, case-insensitive (Metals, Energy, Chemicals, Fertilizers, Gases, Minerals, Industrial fibres). An unknown category is refused with the published list, never an empty catalogue"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "core",
+              "supporting",
+              "archive"
+            ],
+            "description": "Optional curation-tier filter (material-tiers/1.0.0, 2026-12-19: core full curation, supporting events only, archive no routine curation). Omit for every material — the default is unchanged. Tier is curation scope, never a risk level or evidence class"
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "description": "Maximum records to return in this page (1-100, default 25)"
+            "description": "Maximum records to return in this page (1-100, default 100: the whole catalogue is smaller than one page, so the default never truncates it)"
           },
           "cursor": {
             "type": "string",
             "description": "Opaque pagination cursor from a previous response (nextCursor); omit for the first page"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {
         "limit": 3
       },
-      "key": "travel.citematerial_list_materials.get"
+      "key": "tools.citematerial_list_materials.get"
     },
     {
       "name": "list_disruptions",
-      "title": "list_disruptions",
-      "description": "Retrieve verified supply disruptions from the static /api/v1/disruptions.json artefact. Unverified automated detection signals are excluded unless include_unverified is true. Results are paginated and returned as summary records by default; pass detail=\"full\" for complete dossiers (impact assessments, lifecycle history).",
+      "title": "List disruptions",
+      "description": "Primary-sourced event dossiers — physical disruptions, restrictions, announcements, investigations, recoveries and guidance revisions, classified separately. A dossier count is never a disruption count and stage=\"active\" is not an active physical disruption: activePhysicalDisruptions / activeRestrictions and each row counts_as_active_* govern. Unverified excluded unless include_unverified. Paginated summaries; detail=\"full\" for complete dossiers.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -46,11 +56,19 @@
           },
           "stage": {
             "type": "string",
-            "description": "Optional lifecycle stage (detected, under_verification, verified, active, recovering, resolved)"
+            "enum": [
+              "detected",
+              "under_verification",
+              "verified",
+              "active",
+              "recovering",
+              "resolved"
+            ],
+            "description": "Optional lifecycle stage, exactly as published. detected/under_verification are never public facts, so they return an honest empty public set unless include_unverified applies; an unknown stage is refused, never zero"
           },
           "include_unverified": {
             "type": "boolean",
-            "description": "Include the unverified automated detection queue (default false)"
+            "description": "Also include unverified_report dossiers and the unconfirmed automated detection queue, under the same material and stage filters (default false). Never confirmed, whatever else the row says"
           },
           "detail": {
             "type": "string",
@@ -70,30 +88,32 @@
             "type": "string",
             "description": "Opaque pagination cursor from a previous response (nextCursor); omit for the first page"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {
         "limit": 3
       },
-      "key": "travel.citematerial_list_disruptions.get"
+      "key": "tools.citematerial_list_disruptions.get"
     },
     {
       "name": "get_health",
-      "title": "get_health",
-      "description": "Return the CiteMaterial dataset health artefact (/api/v1/health.json): dataset version, pipeline counts, and source freshness summary. Reduced remote equivalent of the local get_source_freshness tool (no live review-queue or conflict counts).",
+      "title": "Pipeline health",
+      "description": "Pipeline health: release, automated-source freshness and pipeline counts as the run found them at checkedAt (review-queue and conflict counts included, at that instant), run timestamps, schedule, and request-time freshness (current/due/delayed/stale/unknown). Status reads stale past staleAfter with the export verdict kept as statusAtExport; cause is always null — the Worker cannot see GitHub Actions, so this is clock arithmetic, never a live probe or a failure claim.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {},
-      "key": "travel.citematerial_get_health.get"
+      "key": "tools.citematerial_get_health.get"
     },
     {
       "name": "search_entities",
-      "title": "search_entities",
-      "description": "Search normalized industrial companies and production facilities from the static /api/v1/companies.json and /api/v1/facilities.json artefacts, with optional material, country, and facility-status filters. Results are paginated per list: pass the returned nextCursor as cursor to fetch the next page.",
+      "title": "Search entities",
+      "description": "Search companies and facilities, with material, country and facility-status filters. Compact directory rows by default, detail=\"full\" for complete records (in a full facility record, read coordinate_precision before any latitude/longitude: municipality/regional is a named-place reference, never the plant). Paginated per list. Alternative producers with compatibility classes: find_suppliers. One facility record: get_facility.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -107,7 +127,30 @@
           },
           "status": {
             "type": "string",
-            "description": "Optional facility operating status filter (operating, curtailed, suspended, commissioning, idle, partial-ramp)"
+            "enum": [
+              "operating",
+              "curtailed",
+              "suspended",
+              "commissioning",
+              "idle",
+              "partial-ramp",
+              "stop-scheduled",
+              "partially-operating",
+              "care-and-maintenance",
+              "under-construction",
+              "permanently-closed",
+              "decommissioned",
+              "unknown"
+            ],
+            "description": "Optional facility operating status filter, exactly as published. Facilities only — companies carry no operating status and are not filtered by it. An unknown status is refused, never zero"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "full"
+            ],
+            "description": "summary (default) returns directory fields only (ids, names, country, materials, status, designed capacity with unit, source and permanent URLs); full returns the complete company and facility records exactly as before this default existed (121 KB for copper at the default limit, measured 2026-12-20)"
           },
           "limit": {
             "type": "integer",
@@ -119,18 +162,19 @@
             "type": "string",
             "description": "Opaque pagination cursor from a previous response (nextCursor); omit for the first page"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {
         "limit": 3
       },
-      "key": "travel.citematerial_search_entities.search"
+      "key": "tools.citematerial_search_entities.search"
     },
     {
       "name": "search_materials",
-      "title": "search_materials",
-      "description": "Search tracked materials by free-text query (case-insensitive substring matched against name, slug, symbol, category, and group) with optional exact category or group filters. Returns summary projections with cursor pagination. Served from the static /api/v1/materials.json artefact. Use list_materials for the plain paginated catalogue without text search.",
+      "title": "Search materials",
+      "description": "Free-text material search over name, slug, symbol, category, group and catalogue aliases (helium/krypton/xenon/WF6 are findable as semiconductor); aliases are search text, not reclassification. Optional category/group filters. Paginated summaries. Plain catalogue: list_materials.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -140,11 +184,20 @@
           },
           "category": {
             "type": "string",
-            "description": "Optional exact category filter (Metals, Energy, Chemicals, Fertilizers, Gases, Minerals, Industrial fibres)"
+            "description": "Optional category filter: an exact published category (Metals, Energy, Chemicals, Fertilizers, Gases, Minerals, Industrial fibres), or a word carried by the group (e.g. Semiconductor)"
           },
           "group": {
             "type": "string",
-            "description": "Optional exact group filter (e.g. Base metal, Battery material, Noble gas)"
+            "description": "Optional group substring filter (e.g. Base metal, Battery, Noble gas, Semiconductor)"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "core",
+              "supporting",
+              "archive"
+            ],
+            "description": "Optional curation-tier filter (material-tiers/1.0.0, 2026-12-19: core full curation, supporting events only, archive no routine curation). Omit for every material — the default is unchanged. Tier is curation scope, never a risk level or evidence class"
           },
           "limit": {
             "type": "integer",
@@ -156,18 +209,19 @@
             "type": "string",
             "description": "Opaque pagination cursor from a previous response (nextCursor); omit for the first page"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {
         "limit": 3
       },
-      "key": "travel.citematerial_search_materials.search"
+      "key": "tools.citematerial_search_materials.search"
     },
     {
       "name": "get_disruptions",
-      "title": "get_disruptions",
-      "description": "Retrieve verified supply disruptions from the static /api/v1/disruptions.json artefact. Unverified automated detection signals are excluded unless include_unverified is true. Results are paginated and returned as summary records by default; pass detail=\"full\" for complete dossiers (impact assessments, lifecycle history). Canonical successor to list_disruptions, which remains available with identical semantics.",
+      "title": "Get disruptions for a material",
+      "description": "Primary-sourced event dossiers, classified separately (disruptions, restrictions, announcements, investigations, recoveries, guidance revisions). stage=\"active\" is a lifecycle stage, NOT the active-disruption count — use activePhysicalDisruptions / activeRestrictions and row counts_as_active_*; \"recovering\" is its own stage. Unverified excluded unless include_unverified. Paginated summaries; detail=\"full\" for dossiers. Recent change: get_recent_changes. Future dates: get_upcoming_risks.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -177,11 +231,19 @@
           },
           "stage": {
             "type": "string",
-            "description": "Optional lifecycle stage (detected, under_verification, verified, active, recovering, resolved)"
+            "enum": [
+              "detected",
+              "under_verification",
+              "verified",
+              "active",
+              "recovering",
+              "resolved"
+            ],
+            "description": "Optional lifecycle stage, exactly as published. detected/under_verification are never public facts, so they return an honest empty public set unless include_unverified applies; an unknown stage is refused, never zero"
           },
           "include_unverified": {
             "type": "boolean",
-            "description": "Include the unverified automated detection queue (default false)"
+            "description": "Also include unverified_report dossiers and the unconfirmed automated detection queue, under the same material and stage filters (default false). Never confirmed, whatever else the row says"
           },
           "detail": {
             "type": "string",
@@ -201,13 +263,14 @@
             "type": "string",
             "description": "Opaque pagination cursor from a previous response (nextCursor); omit for the first page"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {
         "limit": 3
       },
-      "key": "travel.citematerial_get_disruptions.get"
+      "key": "tools.citematerial_get_disruptions.get"
     }
   ]
 }

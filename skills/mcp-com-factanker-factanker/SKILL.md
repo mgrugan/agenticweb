@@ -1,8 +1,8 @@
 # com.factanker/factanker
 
-The fact layer for AI: 6B+ numbers from 100+ sources, 200+ countries, each with source and licence.
+The fact layer for AI: 145B+ sourced numbers, 100+ sources, plus 6.6M US business websites.
 
-Hosted MCP server `https://factanker.com/mcp`, listed in the official MCP registry as `com.factanker/factanker`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://factanker.com/mcp`, listed in the official MCP registry as `com.factanker/factanker`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
@@ -11,3 +11,4 @@ Hosted MCP server `https://factanker.com/mcp`, listed in the official MCP regist
 - **Search facts** (`tools.factanker_search_facts.search`): Full-text search across entity names and predicates; returns the most recent matching evidence-backed facts incl. provenance. Suited to imprecise input such as a trade name, a misspelling or a partial phrase. For a known organization, lookup_entity plus get_facts is exact; this search is ranked by text similarity, so a hit's entity name may differ from what was asked.
 - **Verify a number** (`tools.factanker_verify_claim.get`): Concrete figures from company filings, bank reports, tax returns, government awards and official registers; each value carries the filing it came from and a citable URL. Checks a stated number against the official record. Takes the entity, the metric, the value and the period, and returns match, mismatch or insufficient_evidence together with the registry's own value and its evidence URL. Suited to a generate-verify-revise loop for company, bank, nonprofit or government-spending figures. The three verdicts are distinct: 'mismatch' means the registry disagrees and includes the recorded value; '
 - **Get source details** (`tools.factanker_get_source.get`): Publisher, licence, access method, fact count, covered period and a ready-made citation for one data source — or the list of all of them when called without arguments. Every fact names its source only by id ('dol_ndcp'); this turns that id into something citable. Answers where a number comes from, whether it may be reused and how current it is. Fact counts and fact counts and coverage dates come from a precomputed summary; the retrieval timestamp on an individual fact is the authoritative freshness signal.
+- **Find US business websites by name, place or category (FACTANKER Business)** (`tools.factanker_business_search.search`): Search 6.6 million US business websites by business name, city, state or category, e.g. 'auto dealer Austin' or 'self storage Tampa'. Returns domains with name, category and place; use business_lookup for the full record.

@@ -1,0 +1,364 @@
+{
+  "name": "com.exemptback/homestead",
+  "title": "ExemptBack",
+  "description": "Free homestead exemption answers, savings estimates and deadlines for TX, IL, MI and NY counties.",
+  "url": "https://exemptback.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search ExemptBack guides",
+      "description": "Search ExemptBack’s homestead exemption answers, guides, FAQ, glossary, exemption rules and county filing instructions for Texas, Illinois, Michigan and New York. Returns matching documents with an id, title, short text and URL. Use fetch with the id to read the whole document. Good for questions like \"how far back can I get a homestead refund in Texas\" or \"how do I file in Collin County\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the homeowner wants to know, in plain words."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.homestead_search.search"
+    },
+    {
+      "name": "estimate_homestead_savings",
+      "title": "Estimate homestead exemption savings and refunds (Texas, Illinois, Michigan, New York)",
+      "description": "Run ExemptBack’s free calculator (the same engine as exemptback.com/check) for a home in Texas, Illinois, Michigan or New York — every county. Estimates back-year money that can still be claimed, this year’s savings and yearly savings. Texas (default): homestead exemption — needs appraisedValue, schoolRate and moveInYear. Illinois: General Homestead, Senior, Persons with Disabilities and Veterans exemptions — needs appraisedValue (the EAV on the tax bill), taxRate and moveInYear. Michigan: Principal Residence Exemption — needs appraisedValue (the taxable value) and moveInYear. New York: STAR —",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "TX",
+              "IL",
+              "MI",
+              "NY"
+            ],
+            "description": "State: TX (default), IL, MI or NY."
+          },
+          "county": {
+            "type": "string",
+            "description": "County name in that state, for example \"Harris\", \"Cook County\" or \"Erie County, NY\". Every county in the four states works."
+          },
+          "appraisedValue": {
+            "type": "number",
+            "minimum": 500,
+            "description": "Texas: appraised (market) value from the appraisal district record. Illinois: equalized assessed value (EAV) from the tax bill. Michigan: taxable value from the tax bill. Not used for New York."
+          },
+          "schoolRate": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 5,
+            "description": "Texas only. School district tax rate per $100 of value, from the tax statement (for example 1.0123)."
+          },
+          "taxRate": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 40,
+            "description": "Illinois only. Total tax rate on the property tax bill, as a percent (for example 8.513)."
+          },
+          "mills": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 18,
+            "description": "Michigan only. School operating mills (default 18)."
+          },
+          "annualTax": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Michigan only, for a qualifying disabled veteran: total property tax for the year (summer plus winter bills)."
+          },
+          "starBasic": {
+            "type": "number",
+            "minimum": 1,
+            "description": "New York only. Basic STAR amount in dollars for the home’s school district, from the state’s list."
+          },
+          "starEnhanced": {
+            "type": "number",
+            "minimum": 1,
+            "description": "New York only. Enhanced STAR amount for the school district (owners 65+ within the income limit)."
+          },
+          "starType": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "enhanced"
+            ],
+            "description": "New York only. Which STAR the owner already gets, if any."
+          },
+          "incomeOk": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "New York only. Is the owners’ combined income $500,000 or less? Default yes."
+          },
+          "incomeEnhanced": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "New York only. Is income within the Enhanced STAR limit ($110,750 for 2026 benefits)?"
+          },
+          "hasDisabled": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Illinois only. Is a Persons with Disabilities exemption already on the bill?"
+          },
+          "otherRate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 6,
+            "description": "Optional. Combined city + county + other non-school rates per $100 (for example 0.75). Used only for local percentage and veteran exemptions."
+          },
+          "localPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "Optional. Local percentage homestead exemption offered by the city or county (0–20)."
+          },
+          "moveInYear": {
+            "type": "integer",
+            "minimum": 1950,
+            "description": "Year the owner bought the home and moved in."
+          },
+          "moveInMonth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Optional. Month moved in (1–12). Default 1."
+          },
+          "hasHomestead": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Does the county record already show a homestead exemption? yes, no or unsure (default unsure)."
+          },
+          "birthYear": {
+            "type": "integer",
+            "minimum": 1900,
+            "description": "Optional. Owner’s birth year, for the 65+ exemption."
+          },
+          "has65": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Optional. Is the 65+ exemption already on the record?"
+          },
+          "disabled": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Optional. Is the owner disabled under the Social Security standard?"
+          },
+          "disabledSinceYear": {
+            "type": "integer",
+            "minimum": 1950,
+            "description": "Required if disabled is yes. Year the disability started."
+          },
+          "dvRating": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Optional. VA disability rating percent for a disabled veteran (0 if none)."
+          },
+          "dvSinceYear": {
+            "type": "integer",
+            "minimum": 1950,
+            "description": "Required if dvRating is 10 or more. Year the VA rating started."
+          },
+          "dvUnemployable": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Optional. VA individual unemployability (counts as 100%)."
+          },
+          "hasDv": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Optional. Is a disabled veteran exemption already on the record?"
+          },
+          "primaryResidence": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Optional. Is this the owner’s primary home? Default yes."
+          },
+          "otherHomestead": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Optional. Does the owner claim a homestead on another home? Default no."
+          },
+          "idMatches": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ],
+            "description": "Optional. Does the owner’s Texas driver license or ID show this address? Default yes."
+          }
+        },
+        "required": [
+          "moveInYear"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "moveInYear": 1950
+      },
+      "key": "tools.homestead_estimate_homestead_savings.get"
+    },
+    {
+      "name": "late_filing_deadlines",
+      "title": "Texas late homestead filing deadlines",
+      "description": "List which past Texas tax years can still be filed late for a homestead exemption refund, with the last day for each. Homestead and 65+/disabled exemptions: 2 years after the delinquency date (Tax Code §11.431). Disabled veteran exemptions: 5 years (§11.439). Dates are computed for today in Central time.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "taxYear": {
+            "type": "integer",
+            "minimum": 2000,
+            "maximum": 2100,
+            "description": "Optional. One tax year to check. Omit to list the last seven years."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.homestead_late_filing_deadlines.get"
+    },
+    {
+      "name": "disabled_veteran_exemption",
+      "title": "Texas disabled veteran property tax exemption",
+      "description": "Look up the Texas disabled veteran property tax exemption for a VA disability rating: $5,000 (10–29%), $7,500 (30–49%), $10,000 (50–69%), $12,000 (70–100%, or any rating at 65+) under Tax Code §11.22, and the total homestead exemption at 100% or individual unemployability (§11.131). Includes the form and the 5-year late window.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "rating": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "VA disability rating percent."
+          },
+          "unemployable": {
+            "type": "boolean",
+            "description": "Optional. VA individual unemployability."
+          },
+          "age65": {
+            "type": "boolean",
+            "description": "Optional. Veteran is 65 or older."
+          }
+        },
+        "required": [
+          "rating"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "rating": 0
+      },
+      "key": "tools.homestead_disabled_veteran_exemption.get"
+    },
+    {
+      "name": "state_exemption_rules",
+      "title": "Homestead exemption rules for a state (Texas, Illinois, Michigan, New York)",
+      "description": "Return the plain-English rules ExemptBack’s calculator uses for one state: what the main owner-occupied exemption is worth, who decides it, filing deadlines, how many past years can still be claimed, and the official links. Use it to answer \"how far back can I claim my missed exemption in Michigan\" or \"what is the Illinois general homestead exemption in Cook County\".",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "TX",
+              "IL",
+              "MI",
+              "NY"
+            ],
+            "description": "State code."
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "state": "TX"
+      },
+      "key": "tools.homestead_state_exemption_rules.get"
+    },
+    {
+      "name": "list_counties",
+      "title": "List the counties ExemptBack covers in a state",
+      "description": "List every county ExemptBack covers in Texas (254), Illinois (102), Michigan (83) or New York (62), each with the office that takes the exemption and ExemptBack’s page for that county.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "TX",
+              "IL",
+              "MI",
+              "NY"
+            ],
+            "description": "State code."
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "state": "TX"
+      },
+      "key": "tools.homestead_list_counties.get"
+    }
+  ]
+}

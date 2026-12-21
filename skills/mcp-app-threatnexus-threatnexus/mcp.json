@@ -1,0 +1,177 @@
+{
+  "name": "app.threatnexus/threatnexus",
+  "title": "ThreatNexus",
+  "description": "Nation-state APT intel: actor dossiers, ATT&CK coverage, detection rules, intel search, IOC pivots",
+  "url": "https://mcp.threatnexus.app/mcp",
+  "tools": [
+    {
+      "name": "search_actors",
+      "title": "Search ThreatNexus threat actors",
+      "description": "Find nation-state threat actors in the ThreatNexus roster by name or alias, or list them by origin country, motivation, exploited CVE or ATT&CK technique. Returns short profiles with links; use get_actor for a full dossier. Lists are paged: when \"next_offset\" is a number, call again with that offset to get the rest (\"count\" is the full total). An alias shared by several actors returns status \"ambiguous\" with candidates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Name or alias, e.g. \"APT34\", \"OilRig\". Optional when a filter is given."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Origin country as ThreatNexus records it, e.g. \"Iran\", \"Russia\", \"North Korea\"."
+          },
+          "motivation": {
+            "type": "string",
+            "enum": [
+              "espionage",
+              "financial",
+              "destructive",
+              "mixed"
+            ],
+            "description": "Primary motivation."
+          },
+          "cve": {
+            "type": "string",
+            "pattern": "^[Cc][Vv][Ee]-\\d{4}-\\d{4,7}$",
+            "maxLength": 20,
+            "description": "Only actors whose dossier lists this CVE, e.g. \"CVE-2023-23397\"."
+          },
+          "technique": {
+            "type": "string",
+            "pattern": "^[Tt]\\d{4}(?:\\.\\d{3})?$",
+            "maxLength": 9,
+            "description": "Only actors whose dossier lists this ATT&CK technique; a base id (T1566) also matches its sub-techniques."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum results per page (default 10)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500,
+            "description": "Skip this many results — pass the previous page's next_offset."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.threatnexus_search_actors.search"
+    },
+    {
+      "name": "search_campaigns",
+      "title": "Search ThreatNexus campaigns",
+      "description": "Campaigns attributed in ThreatNexus. With an actor: that actor's curated dossier campaigns plus campaign names from recent reporting about it. Without one: campaign names from recent reporting across approved actors, newest first. Filter by keyword or to active campaigns.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Actor name, alias or ThreatNexus slug, for example \"MuddyWater\", \"Seedworm\" or \"muddywater\"."
+          },
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Keyword matched against campaign names."
+          },
+          "active_only": {
+            "type": "boolean",
+            "description": "Only campaigns reported inside the active window (reporting) or with no end date (curated)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum campaigns per group (default 10)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.threatnexus_search_campaigns.search"
+    },
+    {
+      "name": "search_intel",
+      "title": "Search ThreatNexus published reporting",
+      "description": "Search threat intelligence reporting that ThreatNexus has collected and analysed (vendor research, CERT advisories, news, CVE alerts), most relevant first. Returns headlines, links, a summary, CVEs and mentioned actors. The summary is ThreatNexus analysis, or for catalogue sources such as CISA KEV the publisher's own record; summary_source says which. Titles and summaries are third-party derived and marked _untrusted.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Keywords, an actor or malware name, a CVE id or an indicator."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ],
+            "description": "Only items of this severity."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum results (default 10)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.threatnexus_search_intel.search"
+    },
+    {
+      "name": "get_week_on_sitrep",
+      "title": "The last 7 or 30 days on the ThreatNexus Sitrep",
+      "description": "The ThreatNexus Sitrep (its daily situation report) read over the last 7 or 30 days from its archive: which priority stories ran and for how many days, which were still open on the latest day, which rose in level, and which CVEs a day's Sitrep called exploited (CISA KEV, or in-the-wild evidence; news coverage alone never counts) with the latest fix state any day stated. \"fix\": null means no day stated one — not that there is no fix. Actors are those named in priority stories (mentions, not attribution). Ransomware leak-site figures are not included. coverage.complete is false while fewer days ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "string",
+            "enum": [
+              "7",
+              "30"
+            ],
+            "description": "The period: \"7\" or \"30\" days."
+          }
+        },
+        "required": [
+          "days"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "days": "7"
+      },
+      "key": "search.threatnexus_get_week_on_sitrep.get"
+    }
+  ]
+}

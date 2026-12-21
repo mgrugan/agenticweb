@@ -7,29 +7,30 @@
     {
       "name": "find_trips",
       "title": "Find package trips",
-      "description": "Package holidays (flight + hotel) that Hiholi’s comparison of Nordic travel companies holds from searches in the last 12 hours, cheapest first, one per hotel, as cards with dates, the price per person and in total for the party, when the price was seen, the company and links. Use for \"find me a trip to …\", \"cheap all inclusive in …\", \"a week in February from Gothenburg\". Every argument is optional. A party or question nobody searched lately returns no trips plus a link where the traveller can search; that is not \"sold out\".",
+      "description": "Use this when the traveller wants package holidays (flight + hotel) to choose from: \"find me a trip to …\", \"cheap all inclusive on Crete for a family\", \"a week in February from Gothenburg\", \"resor till Gran Canaria i februari\", \"rejser til Mallorca fra Billund\". Returns the trips Hiholi holds from searches in the last 12 hours across Nordic travel companies, cheapest first, one per hotel, as cards with dates, nights, departure airport, meals, the price per person and in total for the party, when the price was seen, the company, a link to the trip on Hiholi and one to book with the company. Eve",
       "inputSchema": {
         "type": "object",
         "properties": {
           "where": {
             "type": "string",
-            "description": "Where to, as the traveller said it: a place, island, region or country (for example \"Gran Canaria\", \"Kreta\", \"Spanien\"), in Swedish, Danish or English."
+            "description": "Where to, as the traveller said it: a place, island, region or country (for example \"Gran Canaria\", \"Kreta\", \"Spanien\", \"Kanarieøerne\"), in Swedish, Danish or English."
           },
           "from": {
             "type": "string",
-            "description": "The departure airport or city, as the traveller said it (\"Arlanda\", \"Göteborg\", \"Köpenhamn\")."
+            "description": "The departure airport or city, as the traveller said it (\"Arlanda\", \"Göteborg\", \"Köpenhamn\", \"Billund\")."
           },
           "month": {
             "type": "string",
-            "description": "Departure month, YYYY-MM."
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+            "description": "Departure month as YYYY-MM, for example \"2027-02\" for February 2027: the coming one when the traveller names a month without a year."
           },
           "departFrom": {
             "type": "string",
-            "description": "Earliest departure day, YYYY-MM-DD."
+            "description": "Earliest departure day as YYYY-MM-DD, for example \"2027-02-14\"."
           },
           "departTo": {
             "type": "string",
-            "description": "Latest departure day, YYYY-MM-DD."
+            "description": "Latest departure day as YYYY-MM-DD, for example \"2027-02-28\"."
           },
           "nightsMin": {
             "type": "integer",
@@ -58,11 +59,23 @@
             "description": "Each child’s age on the day home."
           },
           "allInclusive": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Only trips with all inclusive."
           },
           "directOnly": {
             "type": "boolean",
             "description": "Only non-stop flights."
+          },
+          "minStars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Hotels with at least this many stars, for \"a 4-star hotel\" or \"a nice hotel\" (4). A hotel whose stars are unknown is left out."
+          },
+          "budget": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The most per person, flight and hotel, in the market’s currency (SEK in Sweden, DKK in Denmark), for a question like \"trips under N kronor per person\". Only trips at or under it are returned."
           },
           "limit": {
             "type": "integer",
@@ -76,7 +89,7 @@
               "se",
               "dk"
             ],
-            "description": "The traveller’s market: se (Sweden, default) or dk (Denmark)."
+            "description": "The traveller’s market, which sets the answer’s language, currency, departure airports and companies: \"se\" (Sweden, SEK, the default) or \"dk\" (Denmark, DKK). Use \"dk\" when the traveller writes Danish, lives in Denmark, gives prices in DKK or flies from Billund, Aalborg or Aarhus; a Danish-only airport in \"from\" picks \"dk\" by itself."
           }
         },
         "additionalProperties": false
@@ -88,15 +101,84 @@
       "key": "travel.trips_find_trips.search"
     },
     {
-      "name": "deals",
-      "title": "Today’s deals",
-      "description": "Trips kept in the last 12 hours that cost at least 15% less than the same company’s usual price for that place in the coming weeks (two adults, about a week), with how much under and how the usual price is worked out. Optionally for one place, region or country. Use when the traveller asks for deals, bargains or what is unusually cheap right now, without a fixed date.",
+      "name": "ski_trips",
+      "title": "Ski trips",
+      "description": "Use this when the traveller asks any ski holiday question: \"skidresa\", \"skiferie\", \"ski trip\", \"skidor i februari\", a resort such as Zell am See or Chamonix, \"Alperna\". Returns the ski holidays (flight + hotel) at the Alpine resorts Hiholi covers that searches in the last 12 hours held for the party, in the ski season (December to April), cheapest first, one per hotel, as cards; and each resort with its hotels, airport, where its lift pass is sold, and the lowest price seen for two adults. Optionally one resort, country or region. Do not use for lift-pass, ski-rental or ski-school prices: they",
       "inputSchema": {
         "type": "object",
         "properties": {
           "where": {
             "type": "string",
-            "description": "Where to, as the traveller said it: a place, island, region or country (for example \"Gran Canaria\", \"Kreta\", \"Spanien\"), in Swedish, Danish or English."
+            "description": "A ski resort, country or region as the traveller said it (\"Zell am See\", \"Österrike\", \"Chamonix\"); leave out for every resort."
+          },
+          "from": {
+            "type": "string",
+            "description": "The departure airport or city, as the traveller said it (\"Arlanda\", \"Göteborg\", \"Köpenhamn\", \"Billund\")."
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+            "description": "Departure month as YYYY-MM, December to April, for example \"2027-02\"."
+          },
+          "nightsMin": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "nightsMax": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "adults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9,
+            "description": "Default 2."
+          },
+          "childAges": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 17
+            },
+            "maxItems": 6,
+            "description": "Each child’s age on the day home."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Default 6."
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "se",
+              "dk"
+            ],
+            "description": "The traveller’s market, which sets the answer’s language, currency, departure airports and companies: \"se\" (Sweden, SEK, the default) or \"dk\" (Denmark, DKK). Use \"dk\" when the traveller writes Danish, lives in Denmark, gives prices in DKK or flies from Billund, Aalborg or Aarhus; a Danish-only airport in \"from\" picks \"dk\" by itself."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.trips_ski_trips.get"
+    },
+    {
+      "name": "deals",
+      "title": "Today’s deals",
+      "description": "Use this when the traveller asks what is unusually cheap right now, without a fixed date (\"good deals this week\", \"dagens fynd\", \"dagens fund\"). Returns trips kept in the last 12 hours that cost at least 15% less than the same company’s usual price for that place in the coming weeks (two adults, about a week), with how much under and how the usual price is worked out. Optionally for one place, region or country. Do not use for a fixed date or party (use find_trips) or to judge one trip (use price_verdict).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "where": {
+            "type": "string",
+            "description": "Where to, as the traveller said it: a place, island, region or country (for example \"Gran Canaria\", \"Kreta\", \"Spanien\", \"Kanarieøerne\"), in Swedish, Danish or English."
           },
           "limit": {
             "type": "integer",
@@ -109,7 +191,7 @@
               "se",
               "dk"
             ],
-            "description": "The traveller’s market: se (Sweden, default) or dk (Denmark)."
+            "description": "The traveller’s market, which sets the answer’s language, currency, departure airports and companies: \"se\" (Sweden, SEK, the default) or \"dk\" (Denmark, DKK). Use \"dk\" when the traveller writes Danish, lives in Denmark, gives prices in DKK or flies from Billund, Aalborg or Aarhus; a Danish-only airport in \"from\" picks \"dk\" by itself."
           }
         },
         "additionalProperties": false
@@ -123,17 +205,17 @@
     {
       "name": "last_minute",
       "title": "Last-minute trips",
-      "description": "Last-minute package holidays (\"sista minuten\", \"afbudsrejser\"): the cheapest trips departing in the next three weeks that Hiholi holds from searches in the last 12 hours, for two adults and about a week, up to three hotels per place, cheapest first, each dated, with the company and links. Optionally for one place, region or country, or from one departure airport. Use when the traveller wants to leave soon (this week, the next few weeks) or asks for last-minute trips.",
+      "description": "Use this when the traveller wants to leave soon (this week, the next few weeks) or asks for last-minute trips (\"sista minuten\", \"afbudsrejser\", \"last minute\"). Returns the cheapest package holidays departing in the next three weeks that Hiholi holds from searches in the last 12 hours, for two adults and about a week, up to three hotels per place, cheapest first, each dated, with the company and links. Optionally for one place, region or country, or from one departure airport. Do not use for trips more than three weeks ahead (use find_trips).",
       "inputSchema": {
         "type": "object",
         "properties": {
           "where": {
             "type": "string",
-            "description": "Where to, as the traveller said it: a place, island, region or country (for example \"Gran Canaria\", \"Kreta\", \"Spanien\"), in Swedish, Danish or English."
+            "description": "Where to, as the traveller said it: a place, island, region or country (for example \"Gran Canaria\", \"Kreta\", \"Spanien\", \"Kanarieøerne\"), in Swedish, Danish or English."
           },
           "from": {
             "type": "string",
-            "description": "The departure airport or city, as the traveller said it (\"Arlanda\", \"Göteborg\", \"Köpenhamn\")."
+            "description": "The departure airport or city, as the traveller said it (\"Arlanda\", \"Göteborg\", \"Köpenhamn\", \"Billund\")."
           },
           "limit": {
             "type": "integer",
@@ -147,7 +229,7 @@
               "se",
               "dk"
             ],
-            "description": "The traveller’s market: se (Sweden, default) or dk (Denmark)."
+            "description": "The traveller’s market, which sets the answer’s language, currency, departure airports and companies: \"se\" (Sweden, SEK, the default) or \"dk\" (Denmark, DKK). Use \"dk\" when the traveller writes Danish, lives in Denmark, gives prices in DKK or flies from Billund, Aalborg or Aarhus; a Danish-only airport in \"from\" picks \"dk\" by itself."
           }
         },
         "additionalProperties": false
@@ -161,7 +243,7 @@
     {
       "name": "where_in_month",
       "title": "Where to go in a month",
-      "description": "Places to travel to in a given month, compared by usual temperature, sea temperature, flight time and the lowest price seen for departures that month, sorted by warmth, sea or price. Use when the traveller knows when but not where (\"where is it warm in March?\").",
+      "description": "Use this when the traveller knows when but not where (\"where is it warm in March?\", \"vart ska man resa i februari?\", \"hvor er der varmt i marts?\"). Returns places to travel to in that month, compared by usual temperature, sea temperature, flight time and the lowest price seen for departures that month, sorted by warmth, sea or price. Do not use when the place is already chosen (use when_to_go).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -177,7 +259,8 @@
               "warm",
               "sea",
               "price"
-            ]
+            ],
+            "description": "warm (the default): warmest days first; sea: warmest sea first; price: lowest price seen first."
           },
           "limit": {
             "type": "integer",
@@ -190,7 +273,7 @@
               "se",
               "dk"
             ],
-            "description": "The traveller’s market: se (Sweden, default) or dk (Denmark)."
+            "description": "The traveller’s market, which sets the answer’s language, currency, departure airports and companies: \"se\" (Sweden, SEK, the default) or \"dk\" (Denmark, DKK). Use \"dk\" when the traveller writes Danish, lives in Denmark, gives prices in DKK or flies from Billund, Aalborg or Aarhus; a Danish-only airport in \"from\" picks \"dk\" by itself."
           }
         },
         "required": [
@@ -208,7 +291,7 @@
     {
       "name": "companies",
       "title": "Companies compared",
-      "description": "The travel companies Hiholi compares right now. Hiholi sells no trips itself: a trip is booked with the company. Use when the traveller asks which companies Hiholi covers or who they would book with.",
+      "description": "Use this when the traveller asks which travel companies Hiholi compares or who they would book with. Returns the companies Hiholi compares right now in the market. Hiholi sells no trips itself: a trip is booked with the company.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -218,7 +301,7 @@
               "se",
               "dk"
             ],
-            "description": "The traveller’s market: se (Sweden, default) or dk (Denmark)."
+            "description": "The traveller’s market, which sets the answer’s language, currency, departure airports and companies: \"se\" (Sweden, SEK, the default) or \"dk\" (Denmark, DKK). Use \"dk\" when the traveller writes Danish, lives in Denmark, gives prices in DKK or flies from Billund, Aalborg or Aarhus; a Danish-only airport in \"from\" picks \"dk\" by itself."
           }
         },
         "additionalProperties": false

@@ -6,13 +6,13 @@ The current committees and subcommittees of the US House and Senate, with names,
 - **Website:** https://github.com/unitedstates/congress-legislators
 - **API:** https://unitedstates.github.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List current House, Senate and joint committees
 
-`government.us_congress_committe_congress.get` · `GET /congress-legislators/committees-current.json` · passed 3/3 live tests, ~5 ms
+`government.us_congress_committe_congress.get` · `GET /congress-legislators/committees-current.json` · passed 3/3 live tests, ~23 ms
 
 Example:
 

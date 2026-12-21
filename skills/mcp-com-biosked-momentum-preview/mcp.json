@@ -1,0 +1,290 @@
+{
+  "name": "com.biosked/momentum-preview",
+  "title": "Momentum by BioSked · Physician Scheduling Simulator",
+  "description": "Simulate physician scheduling, on-call handoffs and radiology workload in 15 fictional cases.",
+  "url": "https://momentum-mcp-preview.biosked.workers.dev/mcp",
+  "tools": [
+    {
+      "name": "list_scenarios",
+      "title": "Browse fictional scheduling cases",
+      "description": "Find the right exercise when you have a scheduling question but no ID. One call returns all 15 cases and their evaluation tools, workflows first. No login or pagination. On HTTP 429, wait 60 seconds before retrying. Pass language=fr for French. Regional tags such as fr-CA fail validation. Only titles change, so reuse each ID across languages. Already know the ID? Skip the catalogue and call open_scenario.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "default": "en",
+            "description": "Response language, independent of the exercise. Use en for English, fr for French, nl for Dutch, de for German or it for Italian.",
+            "type": "string",
+            "enum": [
+              "en",
+              "fr",
+              "nl",
+              "de",
+              "it"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.momentum_preview_list_scenarios.get"
+    },
+    {
+      "name": "open_scenario",
+      "title": "Start or reset a fictional exercise",
+      "description": "Give a learner one unsolved scheduling case, or restart it without revealing the answer. Use scenario=mri for booking capacity and mri_cover for reader credentials. Changing language preserves every option code. Each call starts fresh and returns all choices, with the exact tool and arguments to check each one. If the ID is unknown, use list_scenarios first. To grade one choice or several cases, send the selected report codes to score_rehearsal.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "rvu",
+              "weekend",
+              "pay",
+              "mri",
+              "or",
+              "handoff",
+              "night_read",
+              "mri_cover",
+              "emergency",
+              "ultrasound",
+              "resident",
+              "overnight",
+              "pediatric",
+              "callback",
+              "two_sites"
+            ],
+            "description": "The exact case ID. It determines the situation and available choices. Use the same ID to restart the case from its original facts."
+          },
+          "language": {
+            "default": "en",
+            "description": "Response language, independent of the exercise. Use en for English, fr for French, nl for Dutch, de for German or it for Italian.",
+            "type": "string",
+            "enum": [
+              "en",
+              "fr",
+              "nl",
+              "de",
+              "it"
+            ]
+          }
+        },
+        "required": [
+          "scenario"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "scenario": "rvu"
+      },
+      "key": "tools.momentum_preview_open_scenario.get"
+    },
+    {
+      "name": "check_eligibility",
+      "title": "Check who qualifies for a shift",
+      "description": "Screen three fictional doctors before assigning one shift. Use open_scenario instead to hide the answer. Choose a staffing ID from list_scenarios. For example, scenario=two_sites checks whether moving a reader leaves CT uncovered. A failed rule returns eligible=false with a reason. A workflow ID fails validation. Candidate letters stay fixed across languages within the same case. Pass the eligible letter to simulate_assignment. No login is required. On HTTP 429, retry after 60 seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "night_read",
+              "mri_cover",
+              "emergency",
+              "ultrasound",
+              "resident",
+              "overnight",
+              "pediatric",
+              "callback",
+              "two_sites"
+            ],
+            "description": "Fictional staffing case ID from list_scenarios, e.g. night_read for CT and MRI. Keep it unchanged when comparing a draft with the handoff."
+          },
+          "language": {
+            "default": "en",
+            "description": "Response language, independent of the exercise. Use en for English, fr for French, nl for Dutch, de for German or it for Italian.",
+            "type": "string",
+            "enum": [
+              "en",
+              "fr",
+              "nl",
+              "de",
+              "it"
+            ]
+          }
+        },
+        "required": [
+          "scenario"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "scenario": "night_read"
+      },
+      "key": "tools.momentum_preview_check_eligibility.get"
+    },
+    {
+      "name": "simulate_assignment",
+      "title": "Assign, replace or withdraw a fictional shift",
+      "description": "Simulate one change to a fictional shift. Choose a staffing ID with list_scenarios and screen candidates with check_eligibility first. For a supervisor swap, pass {\"scenario\":\"resident\",\"current\":\"A\",\"replacement\":\"B\"}. An ineligible replacement returns ready=false and a reason. Set replacement to \"open\" to withdraw. Calls share no state, so carry the draft letter forward as current. To inspect the handoff without editing, use preview_publication. On HTTP 429, retry after 60 seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "night_read",
+              "mri_cover",
+              "emergency",
+              "ultrasound",
+              "resident",
+              "overnight",
+              "pediatric",
+              "callback",
+              "two_sites"
+            ],
+            "description": "Fictional staffing case ID from list_scenarios, e.g. night_read for CT and MRI. Keep it unchanged when comparing a draft with the handoff."
+          },
+          "current": {
+            "default": "open",
+            "description": "Starting draft, using a candidate letter or open for an unfilled shift.",
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "open"
+            ]
+          },
+          "replacement": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "open"
+            ],
+            "description": "New candidate letter, or open to withdraw the current assignment. For example, A to C replaces A with C."
+          },
+          "language": {
+            "default": "en",
+            "description": "Response language, independent of the exercise. Use en for English, fr for French, nl for Dutch, de for German or it for Italian.",
+            "type": "string",
+            "enum": [
+              "en",
+              "fr",
+              "nl",
+              "de",
+              "it"
+            ]
+          }
+        },
+        "required": [
+          "scenario",
+          "replacement"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "scenario": "night_read",
+        "replacement": "A"
+      },
+      "key": "tools.momentum_preview_simulate_assignment.get"
+    },
+    {
+      "name": "preview_publication",
+      "title": "Preview the receiving team’s roster",
+      "description": "Show the receiving team’s roster after one simulated assignment. Use replay_call_list instead for a repeated delivery. Copy the scenario and draft letter from simulate_assignment, for example {\"scenario\":\"resident\",\"choice\":\"B\"}. Only B sets covered=true in this case. A arrives late and blocks publication. The value \"open\" leaves a vacancy. The response pairs the proposed name with what the team would see. No prior call or login is required. Nothing is sent. On HTTP 429, wait 60 seconds before retrying.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "night_read",
+              "mri_cover",
+              "emergency",
+              "ultrasound",
+              "resident",
+              "overnight",
+              "pediatric",
+              "callback",
+              "two_sites"
+            ],
+            "description": "Fictional staffing case ID from list_scenarios, e.g. night_read for CT and MRI. Keep it unchanged when comparing a draft with the handoff."
+          },
+          "choice": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "open"
+            ],
+            "description": "Proposed draft letter A, B or C for this shift. Use open to inspect the result of a withdrawal."
+          },
+          "language": {
+            "default": "en",
+            "description": "Response language, independent of the exercise. Use en for English, fr for French, nl for Dutch, de for German or it for Italian.",
+            "type": "string",
+            "enum": [
+              "en",
+              "fr",
+              "nl",
+              "de",
+              "it"
+            ]
+          }
+        },
+        "required": [
+          "scenario",
+          "choice"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "scenario": "night_read",
+        "choice": "A"
+      },
+      "key": "tools.momentum_preview_preview_publication.get"
+    },
+    {
+      "name": "compare_reading_load",
+      "title": "Compare radiology workload per reading hour",
+      "description": "Compare three ways to move studies between two radiologists. Each option shows the studies moved, both readers’ work RVUs per available hour and the absolute gap between those rates. Use {\"protect_hour\":true,\"language\":\"fr\"} to model a consultation. Run again with false to see whether the smallest gap occurs at a different transfer count. Language changes the prose only. Do not use this for pay or staffing limits. Use assess_weekend_call for duty frequency. No login is needed. On HTTP 429, retry after 60 seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "protect_hour": {
+            "default": true,
+            "description": "Reserve one of reader A’s four hours for consultations. Set false to see the effect of counting it as reading time.",
+            "type": "boolean"
+          },
+          "language": {
+            "default": "en",
+            "description": "Response language, independent of the exercise. Use en for English, fr for French, nl for Dutch, de for German or it for Italian.",
+            "type": "string",
+            "enum": [
+              "en",
+              "fr",
+              "nl",
+              "de",
+              "it"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.momentum_preview_compare_reading_load.get"
+    }
+  ]
+}

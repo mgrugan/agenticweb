@@ -1,0 +1,97 @@
+{
+  "name": "com.citecache/citecache",
+  "title": "Citecache",
+  "description": "Sourced, graded and dated evidence briefs: a knowledge cache to ground agents before web search.",
+  "url": "https://citecache.com/mcp",
+  "tools": [
+    {
+      "name": "search_evidence",
+      "title": "Search cached evidence briefs",
+      "description": "Find cached, sourced evidence briefs on a topic before doing your own web search. Returns graded and dated evidence with peer review, theory, POC status, consensus and dissent: for each candidate a one-line answer, consensus standing (consensus/emerging/contested/refuted/unclear), confidence, freshness (as_of, age_days, stale) and the top claims with evidence_kind, peer_review level and POC status. No full body: call get_evidence with an id for that. Call it when the user asks for evidence, references, sources, 'is it true that', the state of research, benchmarks, adoption or the current state",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Topic or question, e.g. 'does chain-of-thought improve LLM reasoning'"
+          },
+          "limit": {
+            "description": "Max candidates (default 5)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "max_age_days": {
+            "description": "Treat briefs older than this as stale",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3650
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.citecache_search_evidence.search"
+    },
+    {
+      "name": "list_evidence",
+      "title": "Browse cached evidence briefs",
+      "description": "Browse cached evidence briefs when you do not have a precise query or need an overview of what exists. Returns a bounded page of ids, titles, families, consensus standing, confidence, as_of, age_days, stale and sources_count. Filters: family, standing, max_age_days. Paginate with limit and cursor; pass the returned next_cursor back as cursor. No full body: call get_evidence with an id. Do not use this for a specific evidence question: call search_evidence. Read-only; counts toward the hosted daily quota.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "family": {
+            "description": "Filter by brief family, e.g. 'ai-research'",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "standing": {
+            "description": "Filter by consensus standing",
+            "type": "string",
+            "enum": [
+              "consensus",
+              "emerging",
+              "contested",
+              "refuted",
+              "unclear"
+            ]
+          },
+          "max_age_days": {
+            "description": "Only return briefs no older than this many days",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3650
+          },
+          "limit": {
+            "description": "Max items per page (default 20)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "next_cursor from the previous page",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.citecache_list_evidence.get"
+    }
+  ]
+}

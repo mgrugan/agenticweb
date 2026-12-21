@@ -6,17 +6,30 @@
   "tools": [
     {
       "name": "search_settlements",
-      "title": "search_settlements",
-      "description": "Search open U.S. class action settlements currently tracked by Class Action Hero by keyword (matches name, eligibility text, and administrator). Returns matching settlements with deadlines, funds, and official claim links.",
+      "title": "Search open settlements",
+      "description": "Search open U.S. class action settlements currently tracked by Class Action Hero by keyword (matches name, eligibility text, and administrator). Returns matching settlements with deadlines, funds, and official claim links. Example: {\"query\": \"data breach\", \"limit\": 5}.",
       "inputSchema": {
         "type": "object",
+        "additionalProperties": false,
         "properties": {
           "query": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "examples": [
+              "data breach",
+              "Equifax"
+            ],
             "description": "Keyword or phrase to search for."
           },
           "limit": {
             "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "examples": [
+              5
+            ],
             "description": "Max results (default 10, max 50)."
           }
         },
@@ -26,24 +39,37 @@
       },
       "verified": true,
       "testedWith": {
-        "query": "coffee",
+        "query": "data breach",
         "limit": 3
       },
       "key": "tools.mcp_search_settlements.search"
     },
     {
       "name": "list_closing_soon",
-      "title": "list_closing_soon",
-      "description": "List open settlements whose claim deadline falls within the next N days (Pacific time), soonest first. Only settlements with a dated deadline are included.",
+      "title": "List settlements closing soon",
+      "description": "List open settlements whose claim deadline falls within the next N days (Pacific time), soonest first. Only settlements with a dated deadline are included. Example: {\"days\": 14, \"limit\": 20}.",
       "inputSchema": {
         "type": "object",
+        "additionalProperties": false,
         "properties": {
           "days": {
             "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "default": 30,
+            "examples": [
+              14
+            ],
             "description": "Window in days (default 30, max 365)."
           },
           "limit": {
             "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "examples": [
+              20
+            ],
             "description": "Max results (default 20, max 100)."
           }
         }
@@ -56,17 +82,28 @@
     },
     {
       "name": "list_closed_settlements",
-      "title": "list_closed_settlements",
-      "description": "List closed settlements from the Class Action Hero archive, optionally filtered by keyword. Each result includes the payment stage from Payment Watch when the case is tracked there. A payment stage of 'unknown' or a missing payment date means no distribution has been announced that we have found — it does not prove no payment occurred.",
+      "title": "List closed settlements",
+      "description": "List closed settlements from the Class Action Hero archive, optionally filtered by keyword. Each result includes the payment stage from Payment Watch when the case is tracked there. A payment stage of 'unknown' or a missing payment date means no distribution has been announced that we have found — it does not prove no payment occurred. Example: {\"query\": \"equifax\", \"limit\": 10}.",
       "inputSchema": {
         "type": "object",
+        "additionalProperties": false,
         "properties": {
           "query": {
             "type": "string",
+            "maxLength": 200,
+            "examples": [
+              "equifax"
+            ],
             "description": "Optional keyword filter."
           },
           "limit": {
             "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "examples": [
+              20
+            ],
             "description": "Max results (default 20, max 100)."
           }
         }
@@ -76,6 +113,45 @@
         "limit": 3
       },
       "key": "tools.mcp_list_closed_settlements.get"
+    },
+    {
+      "name": "check_breach",
+      "title": "Check a company for breach settlements",
+      "description": "Find open data-breach class action settlements for a company or organization (for example, a company that sent the user a breach notification letter). Returns the matching open breach settlements with claim deadlines and official claim links. A count of 0 means Class Action Hero has not verified an open breach settlement for that company — it does not prove none exists. Example: {\"company\": \"Equifax\"}.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "company": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "examples": [
+              "Equifax"
+            ],
+            "description": "Company or organization name, e.g. 'Equifax'."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "examples": [
+              5
+            ],
+            "description": "Max results (default 10, max 50)."
+          }
+        },
+        "required": [
+          "company"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "company": "Equifax",
+        "limit": 3
+      },
+      "key": "tools.mcp_check_breach.get"
     }
   ]
 }

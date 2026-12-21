@@ -2,7 +2,7 @@
 
 Read-only cash prices for GLP-1 weight loss programs at 68 US telehealth providers, with sources.
 
-Hosted MCP server `https://clearmetabolic.com/api/mcp/`, listed in the official MCP registry as `com.clearmetabolic/glp1-prices`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://clearmetabolic.com/api/mcp/`, listed in the official MCP registry as `com.clearmetabolic/glp1-prices`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

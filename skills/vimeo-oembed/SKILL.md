@@ -6,13 +6,13 @@ Get the title, author, duration, thumbnail and embed code for any public Vimeo v
 - **Website:** https://developer.vimeo.com/api/oembed/videos
 - **API:** https://vimeo.com
 - **robots.txt:** 626 rules apply, crawl delay 2s
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Title, author, duration, thumbnail and embed code for a Vimeo video
 
-`media.vimeo_oembed_embed.get` · `GET /api/oembed.json` · passed 3/3 live tests, ~30 ms
+`media.vimeo_oembed_embed.get` · `GET /api/oembed.json` · passed 3/3 live tests, ~74 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

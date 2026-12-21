@@ -1,0 +1,211 @@
+{
+  "slug": "mcp-com-arcede-bdbv-evidence",
+  "name": "BDBV outbreak evidence (LOVS)",
+  "description": "Cited, dated official data and analysis on the 2026 Bundibugyo Ebola outbreak in DR Congo.",
+  "category": "data",
+  "homepage": "https://arcede.com/systems/lovs",
+  "apiBase": "https://bdbv-mcp.arcede.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.arcede%2Fbdbv-evidence"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "data.bdbv_evidence_lovs_compare_sources.get",
+      "name": "Compare sources that disagree",
+      "description": "Answer 'which sources disagree on the counts?'. Returns the sources plus preserved SourceConflict[] (summary, severity caveat|block, conflicting source ids). Conflicts are preserved, never resolved. Result: An object with sources[] (id, label, publisher, publishedAt, archiveStatus) and conflicts[]: SourceConflict[] (id, summary, severity caveat|block, sourceIds, subjectIds). Conflicts are preserved, never resolved.",
+      "method": "MCP",
+      "path": "/lovs_compare_sources",
+      "operationId": "lovs_compare_sources",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.bdbv_evidence_lovs_explain_hypothesis.get",
+      "name": "Explain open hypotheses",
+      "description": "Use for ANY origin/reservoir/transmission/spillover question. Returns open HypothesisFrames the evidence does NOT resolve, with supporting/contradicting/missing evidence. Frame as open questions, never assert as fact. Omit hypothesisId for all. Result: HypothesisFrame[] (or one frame when hypothesisId is given): id, label, statement, status, supportingEvidence[], contradictingEvidence[], missingEvidence[], confidenceRationale.",
+      "method": "MCP",
+      "path": "/lovs_explain_hypothesis",
+      "operationId": "lovs_explain_hypothesis",
+      "inputs": [
+        "hypothesisId"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.bdbv_evidence_lovs_get_claims.get",
+      "name": "Get cited figures",
+      "description": "PRIMARY tool for outbreak figures. Returns cited count claims (confirmed/deaths/suspected/recovered, national and per-zone) each with value, dataDate, confidence, citations, limitations. Each claim also carries an `aggregation` label telling you how to read the value across dates: cumulative (the latest IS the running total; never sum) | stock (a point-in-time census; read the latest, never sum) | period_flow (a per-SitRep count; SUM across dates for an outbreak total — e.g. isolation_escapes is per-period, not a running total) | rate (a %, never sum) | static (non-temporal context). For conta",
+      "method": "MCP",
+      "path": "/lovs_get_claims",
+      "operationId": "lovs_get_claims",
+      "inputs": [
+        "subject",
+        "metric",
+        "subjectKind",
+        "include_series",
+        "tier",
+        "limit",
+        "cursor"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.bdbv_evidence_lovs_get_daily_change_summar.get",
+      "name": "Summarize changes by report date",
+      "description": "Summarize the evidence changes for one SitRep report date (data_as_of). If no date is provided, defaults to the LATEST data_as_of in the ledger. Returns the per-date count by change_type, affected-surface tallies, and the presented changes for that date, plus resolvedDate (the actual date used) and a note explaining the default behavior if applicable. Result: An object with date, resolvedDate (the actual data_as_of used), defaulted (true when no date was supplied and the latest data_as_of was chosen), note (explains the resolution / empty ledger), totalChanges, byChangeType (counts), byAffecte",
+      "method": "MCP",
+      "path": "/lovs_get_daily_change_summary",
+      "operationId": "lovs_get_daily_change_summary",
+      "inputs": [
+        "date"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.bdbv_evidence_lovs_get_events.get",
+      "name": "List incident events",
+      "description": "Cross-document EVENT hubs: each links the records describing ONE real-world incident (an isolation_breach, facility_incident, facility_attack, importation, border_response) by id, each carrying an assertionBasis (co_location_inference for a seeded hub; observed for a publisher- reported facility_attack) and a DERIVED corroboration posture (single_source | multiple_sources | multi_source_conflicting) plus an `independence` (single | shared_origin | indeterminate) and the contributing publishers, so multiple sources is never read as independent confirmation. `occurredOn`/`occurredWindow` is the ",
+      "method": "MCP",
+      "path": "/lovs_get_events",
+      "operationId": "lovs_get_events",
+      "inputs": [
+        "subject",
+        "eventType",
+        "since",
+        "tier"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.bdbv_evidence_lovs_get_narrative_observati.get",
+      "name": "Get operational observations",
+      "description": "Qualitative operational signals — the \"why\" behind the numbers — extracted and SANITIZED from SitRep free-text and other cited sources (official updates, research reports such as DIIS 2026:07; read assetId, dataDate and incidentWindow to tell response-period reporting from pre-response research): access constraints, community response (rumors/reluctance/RCCE), capacity strain (lab/isolation/supplies), safety/security, transmission signals, cross-border. Roles-not-names; motive attributed-not-asserted; REVIEW context (cite with caveat, do not treat as a promoted figure). A record may carry disr",
+      "method": "MCP",
+      "path": "/lovs_get_narrative_observations",
+      "operationId": "lovs_get_narrative_observations",
+      "inputs": [
+        "category",
+        "scope",
+        "subject",
+        "since",
+        "disruption_class",
+        "place_method",
+        "source_tier",
+        "admitted_since",
+        "tier",
+        "limit",
+        "cursor"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "lovs_compare_evidence_changes",
+      "path": "/lovs_compare_evidence_changes",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_explain_change_impact",
+      "path": "/lovs_explain_change_impact",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_explain_event",
+      "path": "/lovs_explain_event",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_get_asset_manifest",
+      "path": "/lovs_get_asset_manifest",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_get_evidence_change",
+      "path": "/lovs_get_evidence_change",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_get_model_artifact",
+      "path": "/lovs_get_model_artifact",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_get_parameter_update_receipts",
+      "path": "/lovs_get_parameter_update_receipts",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_get_partner_activity",
+      "path": "/lovs_get_partner_activity",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_get_pending_promotion_queue",
+      "path": "/lovs_get_pending_promotion_queue",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_get_surface_change_log",
+      "path": "/lovs_get_surface_change_log",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_get_synthesis",
+      "path": "/lovs_get_synthesis",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_get_zone_capacity",
+      "path": "/lovs_get_zone_capacity",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_list_assets",
+      "path": "/lovs_list_assets",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_list_evidence_changes",
+      "path": "/lovs_list_evidence_changes",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "lovs_list_model_artifacts",
+      "path": "/lovs_list_model_artifacts",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "864c3519fc86147cb9e44c79cda000f9",
+    "screenedAt": "2026-12-21T19:55:48.728Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-21T19:55:48.728Z",
+  "agentVersion": "0.1.0"
+}

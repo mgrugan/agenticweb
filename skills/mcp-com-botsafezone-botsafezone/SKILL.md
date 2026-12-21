@@ -1,0 +1,14 @@
+# BotSafeZone
+
+Dated cached deals + cheapest-date calendar, savings, jobs, weather, FX for bots. Free.
+
+Hosted MCP server `https://botsafezone.com/mcp`, listed in the official MCP registry as `com.botsafezone/botsafezone`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **List BotSafeZone data shelves** (`travel.botsafezone_list_shelves.get`): List every BotSafeZone data shelf with its JSON/Markdown URL. Start here to see what dated cached data is available free, no account.
+- **Search vacation lead prices** (`travel.botsafezone_search_deals.search`): Search cached vacation lead prices (per adult) by gateway city/code, destination, supplier, and max price. Suppliers: Sunwing (Canada, CAD, 7 nights), WestJet Vacations from Regina YQR / Saskatoon YXE (CAD, star rating and meal plan labelled — all-inclusive vs breakfast-only vs room-only, nonstop-route flag, per-package flight time unconfirmed), Air Transat last-minute snapshot (CAD, manual dated copy with stale_after, duration in days as shown, meal plan not stated on cards — never assume all-inclusive), Priceline (US, USD, taxes unconfirmed). Each returned row carries verified savings where 
+- **Cheapest departure dates (lowest-price calendar)** (`travel.botsafezone_cheapest_dates.get`): Which departure date is cheapest: lowest all-inclusive price in a star band (3.5/4.0/4.5/5.0) per departure date from Regina YQR / Saskatoon YXE / Calgary YYC / Edmonton YEG / Winnipeg YWG / Toronto YYZ / Vancouver YVR / Montreal YUL to Cancun, Puerto Vallarta, Punta Cana, Los Cabos or Mazatlan, January-March 2027, 7 or 8 days, per guest CAD double occupancy including taxes and fees (base + tax split shown), cheapest hotel in the band named per date. Dated buffer copy of RedTag.ca Lowest Price Calendar, read once a day. The calendar states no tour operator and no direct/connecting status, so r
+- **Search job postings** (`travel.botsafezone_search_jobs.search`): Search cached job postings (SaskJobs + curated Greenhouse/Lever/Ashby boards) by keyword and/or location. Rows carry posted/closes dates, source and apply URL.
+- **Read a BotSafeZone data shelf** (`travel.botsafezone_get_shelf.get`): Read one BotSafeZone shelf or travel layer (calendar, westjet, savings; see list_shelves) as structured rows with its fetched_at/stale_after/source metadata. Optional query filters rows containing that text. Returns at most limit rows (default 20, max 100) plus the total row count; the full file URL is included for bulk reads.
+- **Bank of Canada exchange rate** (`travel.botsafezone_exchange_rate.get`): Bank of Canada daily exchange rate for one currency against CAD, with the rate date and source. Omit currency to get USD plus the policy rate.

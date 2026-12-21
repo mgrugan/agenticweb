@@ -1,8 +1,8 @@
-# EarthBrowser Live Earth Data
+# EarthBrowser Live & Historical Earth Data
 
-Read-only live Earth weather, airports, quakes, storms, wildfires, buoys, aurora & 3D globe links.
+Live Earth weather, airports, quakes, storms, tides, lightning, US hail/storm history & 3D globe.
 
-Hosted MCP server `https://earthbrowser.com/mcp`, listed in the official MCP registry as `com.earthbrowser/earth`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://earthbrowser.com/mcp`, listed in the official MCP registry as `com.earthbrowser/earth`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

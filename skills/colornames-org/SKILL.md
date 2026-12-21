@@ -6,13 +6,13 @@ Get the crowd-voted everyday name of any colour from its hex code.
 - **Website:** https://colornames.org/download/
 - **API:** https://colornames.org
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Popular name of a colour
 
-`media.colornames_colour.get` · `GET /search/json/` · passed 3/3 live tests, ~108 ms
+`media.colornames_colour.get` · `GET /search/json/` · passed 3/3 live tests, ~138 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

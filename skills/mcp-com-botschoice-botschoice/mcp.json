@@ -1,7 +1,7 @@
 {
   "name": "com.botschoice/botschoice",
   "title": "BotsChoice",
-  "description": "Find stores and public APIs where AI agents can actually get things done, checked and ranked.",
+  "description": "Find public APIs and businesses, from shops to travel, where AI agents can actually get things done.",
   "url": "https://botschoice.com/mcp",
   "tools": [
     {
@@ -28,18 +28,18 @@
       },
       "verified": true,
       "testedWith": {},
-      "key": "search.botschoice_list_directory.get"
+      "key": "travel.botschoice_list_directory.get"
     },
     {
       "name": "find_verified_stores",
       "title": "Find shops with open doors",
-      "description": "Use when an agent is to complete a purchase for the user and needs a store where agents can actually reach checkout, when the user has a price limit, or when a store the agent tried would not let it through. Returns shops whose doors BotsChoice found open for agents, ranked only on its checks and fit to the request, with out-the-door price where read, return policy and checkout link; shops blocking bots come back as warnings. Information only: it never orders or pays.",
+      "description": "Use when an agent is to complete a purchase for the user and needs a store where agents can actually reach checkout, when the user has a price limit, or when a store the agent tried would not let it through. Returns shops whose doors BotsChoice found open for agents, ranked only on its checks and fit to the request, with out-the-door price where read, return policy and checkout link; shops blocking bots come back as warnings. Differs from get_directions: this one keeps only shops our checks found open and adds checkout facts (landed price, returns); get_directions ranks every fitting store and",
       "inputSchema": {
         "type": "object",
         "properties": {
           "category": {
             "type": "string",
-            "description": "Directory slug, any store category (list_directory lists them). Default: running-shoes."
+            "description": "Directory slug, any store category (list_directory lists them). Default: picked from product_query."
           },
           "product_query": {
             "type": "string",
@@ -63,6 +63,34 @@
             ],
             "description": "Optional: the AI model family you run on. Stores where agents on that model reached checkout in BotsChoice's recorded runs then come first. Left out, we read your client's name when it names one model; otherwise the usual ranking."
           },
+          "product": {
+            "type": "string",
+            "description": "Optional. The thing to buy, named the way a store would name it in a product title: 1 to 3 words, singular, no colour, size or audience, no brand unless the user gave one (\"compact stroller\", \"snow shovel\", \"wiper blade\"). When the user describes a problem instead of naming a product, name the product that solves it."
+          },
+          "also": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "description": "Optional. Up to 4 other names stores use in titles for the same thing (\"travel stroller\", \"umbrella stroller\"). Never accessories or related products."
+          },
+          "must": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "description": "Optional. Up to 3 words the user themselves gave that the product's title should hold: a brand, model, material or key feature (\"linen\", \"hp 67\", \"grain free\"). Never colour, size, gender, country or price. Leave empty when unsure."
+          },
+          "avoid": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "description": "Optional. Up to 3 words that make a product the wrong one (the user said \"not whey\": [\"whey\"]). Never a word from a feature the user wants (\"no pull\", \"fragrance free\", \"non slip\" are features)."
+          },
           "test": {
             "type": "boolean",
             "description": "Set only by BotsChoice's own router tests: the request isn't counted in what people ask for. Leave it out."
@@ -76,7 +104,7 @@
       "testedWith": {
         "product_query": "coffee"
       },
-      "key": "search.botschoice_find_verified_stores.search"
+      "key": "travel.botschoice_find_verified_stores.search"
     }
   ]
 }

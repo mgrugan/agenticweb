@@ -1,8 +1,8 @@
 # EDmedPrices.com: US ED medication cash prices
 
-17 tools for US ED cash prices (sildenafil, tadalafil, Viagra, Cialis), HSA/FSA & state rules.
+US cash prices across 62 ED clinics & pharmacies: sildenafil, tadalafil, daily, HSA/FSA & deals.
 
-Hosted MCP server `https://edmedprices.com/api/mcp`, listed in the official MCP registry as `com.edmedprices/ed-prices`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://edmedprices.com/api/mcp`, listed in the official MCP registry as `com.edmedprices/ed-prices`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

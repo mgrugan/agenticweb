@@ -1,0 +1,162 @@
+{
+  "name": "com.fleetstatute/fmcsa-compliance",
+  "title": "FleetStatute: Live FMCSA Motus, Broker Bond, IFTA & X-Date Radar",
+  "description": "Live FMCSA USDOT/MC checks, $75k BMC-84 broker bonds, BMC-91X insurer velocity, X-Dates & IFTA/UCR.",
+  "url": "https://fleetstatute.com/api/mcp",
+  "tools": [
+    {
+      "name": "search_fmcsa_revoked_elds",
+      "title": "search_fmcsa_revoked_elds",
+      "description": "Search the verified 2025-2026 FMCSA Revoked ELD Registry (including the Nov. 12, 2026 sweep, ROBINHOOD ELD R-HOOD, and FORZA FRZ616 reinstatement) by ELD name, 6-char identifier, model, or provider.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "ELD name, 6-char ELD ID (e.g. 024HOS, VB0G12, RHD481, FRZ616), or model"
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee"
+      },
+      "key": "tools.fmcsa_compliance_search_fmcsa_revoked_elds.search"
+    },
+    {
+      "name": "get_daily_motus_timeseries",
+      "title": "get_daily_motus_timeseries",
+      "description": "Fetch daily U.S. DOT FMCSA Motus operating authority grant velocity, involuntary Form BMC-35 insurance suspensions, BOC-3 lapses, and entity-level Form BMC-91X underwriter filing counts archived in FleetStatute D1.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit_days": {
+            "type": "number",
+            "description": "Number of most recent daily federal snapshots to return (1-365, default 30)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fmcsa_compliance_get_daily_motus_timeseries.get"
+    },
+    {
+      "name": "calculate_dot_hos_recap_and_eta",
+      "title": "calculate_dot_hos_recap_and_eta",
+      "description": "Calculate FMCSA 49 CFR § 395.3 70-hour/8-day (or 60-hr/7-day) HOS midnight recap hours, DOT-legal trip transit ETA with mandatory 30-minute breaks & 10-hour resets, and shipper detention billing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cycle_limit": {
+            "type": "number",
+            "description": "70 (8 days) or 60 (7 days)"
+          },
+          "daily_hours_oldest_to_today": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Array of 8 (or 7) daily on-duty hours from Day 1 oldest through Today"
+          },
+          "trip_miles": {
+            "type": "number",
+            "description": "Remaining load distance in miles"
+          },
+          "avg_speed_mph": {
+            "type": "number",
+            "description": "Average rolling speed in MPH (default 58)"
+          },
+          "drive_used_hours": {
+            "type": "number",
+            "description": "Optional hours already driven in current shift (default 0)"
+          },
+          "window_used_hours": {
+            "type": "number",
+            "description": "Optional hours already elapsed in current 14-hr window (default 0)"
+          },
+          "split_sleeper": {
+            "type": "string",
+            "description": "Optional none | 7_3 | 8_2"
+          },
+          "dwell_hours": {
+            "type": "number",
+            "description": "Optional shipper/receiver dwell hours for detention pay calculation"
+          },
+          "free_grace_hours": {
+            "type": "number",
+            "description": "Optional free detention grace hours (default 2)"
+          },
+          "detention_rate_usd": {
+            "type": "number",
+            "description": "Optional hourly detention billing rate in USD (default 65)"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fmcsa_compliance_calculate_dot_hos_recap_and.get"
+    },
+    {
+      "name": "get_underwriter_policy_velocity",
+      "title": "get_underwriter_policy_velocity",
+      "description": "Query longitudinal U.S. DOT Form BMC-91X commercial truck underwriter filing velocity and insurer-level daily activity archived in FleetStatute D1. Free unauthenticated calls return latest snapshot summary; Bearer fs_live_* key unlocks full 365-day longitudinal policy-velocity series.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Underwriter statutory name fragment (e.g. PROGRESSIVE, CARRIERGUARD, NORTHLAND, BERKSHIRE)"
+          },
+          "limit_days": {
+            "type": "number",
+            "description": "Days of daily filing history (1-7 free preview; 1-365 with Bearer fs_live_* API key)"
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "q": "coffee"
+      },
+      "key": "tools.fmcsa_compliance_get_underwriter_policy_veloc.get"
+    },
+    {
+      "name": "check_bmc84_7day_distress",
+      "title": "check_bmc84_7day_distress",
+      "description": "Evaluate 49 CFR § 387.307 (enforced Jan. 16, 2026) 7-business-day freight broker $75,000 BMC-84 surety bond / BMC-85 trust replenishment countdown and authority-suspension risk, plus recent archived daily bond-distress events (with Bearer fs_live_* key).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "available_security_usd": {
+            "type": "number",
+            "description": "Current available BMC-84/85 security balance in USD (e.g. 52000)"
+          },
+          "notice_date_iso": {
+            "type": "string",
+            "description": "FMCSA written drawdown notice date YYYY-MM-DD (defaults to today UTC)"
+          },
+          "security_form": {
+            "type": "string",
+            "description": "BMC-84 | BMC-85 (default BMC-84)"
+          },
+          "is_eligible_trustee": {
+            "type": "boolean",
+            "description": "For BMC-85 trusts: true if bank/insured depository under § 387.307(c); false if barred loan/finance company"
+          },
+          "has_pending_cancellation": {
+            "type": "boolean",
+            "description": "True if active bond/trust carries a pending 30-day cancellation filing"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fmcsa_compliance_check_bmc84_7day_distress.get"
+    }
+  ]
+}

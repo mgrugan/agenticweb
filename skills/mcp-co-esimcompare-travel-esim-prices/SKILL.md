@@ -1,10 +1,12 @@
-# eSIMCompare: travel eSIM prices
+# eSIMCompare: Travel eSIM Prices & Promo Codes
 
-Cheapest travel eSIM plans for a trip from every provider eSIMCompare tracks, plus a price index.
+Compare 177,884 live travel eSIMs across 107 providers, verified promo codes & roaming savings.
 
-Hosted MCP server `https://esimcompare.co/mcp`, listed in the official MCP registry as `co.esimcompare/travel-esim-prices`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://esimcompare.co/mcp`, listed in the official MCP registry as `co.esimcompare/travel-esim-prices`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
-- **Compare travel eSIMs for a trip** (`travel.travel_esim_prices_compare_travel_esims.get`): Compare live travel eSIM plans across 88 providers for a destination, trip length in days, and estimated data in GB. Returns top recommended picks with verified reader discount codes, live prices, tracked /go/ buy URLs, carrier roaming bill-shock comparisons, and travel medical insurance options. Give buy_url links directly to the traveler rather than fetching them.
+- **Compare holiday eSIMs, winter trips and current promo codes** (`travel.travel_esim_prices_get_holiday_esim_deals.get`): Return ski, winter sun, Lunar New Year and February half-term comparisons for January and February 2027, Christmas and New Year eSIM picks across 114 providers, current reader codes, carrier roaming bill-shock savings, and no-card free-trial eSIMs. For one trip use countries with nights, gb and phones. This prices one fixed plan per phone across every stop, including the return day. For general deals use destination instead. Give the traveler the comparison and buy links.
+- **Compare travel eSIMs for a trip** (`travel.travel_esim_prices_compare_travel_esims.get`): Compare live travel eSIM plans across 114 providers for a destination, trip length in days, and estimated data in GB. Returns top recommended picks with verified reader discount codes, live prices, tracked /go/ buy URLs, carrier roaming bill-shock comparisons, and travel medical insurance options. Give buy_url links directly to the traveler rather than fetching them.
+- **Travel eSIM price index** (`travel.travel_esim_prices_esim_price_index.get`): What a week of mobile data costs a traveler: the cheapest eSIM with at least 5 GB valid for at least 7 days, per country, from eSIMCompare's price index of 218 countries. With a country: its price, the plan behind it, the cheapest price per GB, the cheapest unlimited week and its rank among all countries. Without one: the median, the cheapest and dearest countries, and which providers are cheapest most often.
 - **Compare travel eSIM providers** (`travel.travel_esim_prices_compare_esim_providers.get`): How travel eSIM providers stand against each other on eSIMCompare's data: plans and destinations covered, entry price, best price per GB, share of unlimited plans, an independent verdict, and links to the full review and head-to-head pages. Pass one to four providers, or none for all of them.

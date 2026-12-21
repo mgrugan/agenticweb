@@ -2,7 +2,7 @@
 
 Find IT-certification practice packs, read exam facts, and make order links people open to pay.
 
-Hosted MCP server `https://examsdigest.com/api/mcp/`, listed in the official MCP registry as `com.examsdigest/examsdigest`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://examsdigest.com/api/mcp/`, listed in the official MCP registry as `com.examsdigest/examsdigest`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Geocode and autocomplete New York City addresses, returning borough, block and l
 - **Website:** https://geosearch.planninglabs.nyc/docs/
 - **API:** https://geosearch.planninglabs.nyc
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Geocode a New York City address
 
-`places.us_nyc_geosearch_geocoding.search` · `GET /v2/search` · passed 3/3 live tests, ~214 ms
+`places.us_nyc_geosearch_geocoding.search` · `GET /v2/search` · passed 3/3 live tests, ~303 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Autocomplete a partial address
 
-`places.us_nyc_geosearch_geocoding2.search` · `GET /v2/autocomplete` · passed 3/3 live tests, ~348 ms
+`places.us_nyc_geosearch_geocoding2.search` · `GET /v2/autocomplete` · passed 3/3 live tests, ~227 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

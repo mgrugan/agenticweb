@@ -1,0 +1,14 @@
+# FormFiller Test Data
+
+Test data for AI agents: addresses with real postcodes, people, valid IBANs and test card numbers.
+
+Hosted MCP server `https://formfillerapp.com/mcp`, listed in the official MCP registry as `com.formfillerapp/test-data`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Generate addresses** (`data.test_data_generate_addresses.get`): Fake street addresses for a country, in that country's postal format. The town, region, postal code and coordinates are real and belong together; only the street and number are invented. Exceptions: Nigeria, Saudi Arabia and Egypt (real town, region and district, format-only postcode), the UAE (no postcodes) and Vietnam (the 34 provinces of 2025 with the right postcode prefix). Saudi, UAE and Egyptian addresses are in English, as most forms there want them, with `formattedArabic` alongside. Each address has a `postalCodeQuality` field saying how far the postal code can be trusted.
+- **Generate people** (`data.test_data_generate_people.get`): Fake people for user, customer or contact fixtures in one country. Each person has firstName, lastName and fullName in the local script (with latinFirstName/latinLastName for JP, CN, KR and RU; in English with arabicFullName for SA, AE and EG, where full names include the father's name and UAE residents include expatriates), an email and username built from that name, a mobile number in the national format (area code matching the address in the US, Canada and Brazil; the range reserved for fiction in the US, Canada and UK), an adult birthDate (YYYY-MM-DD, age 18-80) and an address with the sam
+- **Generate real postal codes** (`data.test_data_generate_postcodes.get`): Distinct real postal codes with the town and region they belong to, optionally within one region. Every country except Nigeria, Saudi Arabia and Egypt (no public postcode data), the UAE (no postcodes) and Vietnam (province prefix only).
+- **List regions** (`data.test_data_list_regions.get`): The values accepted by the `region` parameter of generate_addresses and generate_postcodes for one country (states, provinces, départements...).
+- **Generate test IBANs** (`data.test_data_generate_ibans.get`): Fake IBANs with the right length and structure for the country and valid mod-97 check digits. They pass IBAN validation but belong to no real account; bank codes are random.
+- **Generate test card numbers** (`data.test_data_generate_test_cards.get`): Card numbers with the right prefix and length for the network and a valid Luhn check digit, plus expiry and CVV. For form validation and UI tests only: they are not real cards and will not work at a payment provider. For payment provider sandboxes use the provider's own published test cards.

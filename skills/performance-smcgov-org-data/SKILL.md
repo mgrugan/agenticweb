@@ -6,13 +6,13 @@ Open data published by performance.smcgov.org: search its datasets and read thei
 - **Website:** https://performance.smcgov.org
 - **API:** https://performance.smcgov.org
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-07 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### San Mateo County And California Crime Rates 2000-2014
 
-`government.performance_smcgov_d_top1.get` · `GET /resource/ejv8-n6ca.json` · passed 3/3 live tests, ~105 ms
+`government.performance_smcgov_d_top1.get` · `GET /resource/ejv8-n6ca.json` · passed 3/3 live tests, ~193 ms
 
 Violent and property crime rates per 100,000 population for San Mateo County and the State of California. The total crimes used to calculate the rates for San Mateo County include data from: Sheriff's Department Unincorporated, Atherton, Belmont, Brisbane, Broadmoor, Burlingame, Colma, Daly City, East Palo Alto, Foster City, Half Moon Bay, Hillsborough, Menlo Park, Millbrae, P…
 
@@ -27,7 +27,7 @@ Example:
 
 ### Public Transit Ridership San Mateo County
 
-`government.performance_smcgov_d_top2.get` · `GET /resource/vfpi-4yek.json` · passed 3/3 live tests, ~129 ms
+`government.performance_smcgov_d_top2.get` · `GET /resource/vfpi-4yek.json` · passed 3/3 live tests, ~287 ms
 
 Example:
 
@@ -40,7 +40,7 @@ Example:
 
 ### Traditional Housing Affordability Index
 
-`government.performance_smcgov_d_top3.get` · `GET /resource/u77h-e6k9.json` · passed 3/3 live tests, ~116 ms
+`government.performance_smcgov_d_top3.get` · `GET /resource/u77h-e6k9.json` · passed 3/3 live tests, ~407 ms
 
 The California Association of Realtors (C.A.R) Traditional Housing Affordability Index (HAI) measures the percentage of households that can afford to purchase the median priced home in the state and regions of California based on traditional assumptions. C.A.R. also reports its traditional and first-time buyer indexes for regions and select counties within the state. The HAI i…
 
@@ -55,7 +55,7 @@ Example:
 
 ### San Mateo County Library Locations
 
-`government.performance_smcgov_d_top4.get` · `GET /resource/t937-nrb6.json` · passed 3/3 live tests, ~113 ms
+`government.performance_smcgov_d_top4.get` · `GET /resource/t937-nrb6.json` · passed 3/3 live tests, ~255 ms
 
 Library locations, phone numbers, number of days open per week, and total hours open per week for all San Mateo County libraries.
 
@@ -70,7 +70,7 @@ Example:
 
 ### Search the datasets published on performance.smcgov.org
 
-`government.performance_smcgov_d_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~52 ms
+`government.performance_smcgov_d_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~76 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Example:
 
 ### Get rows from any dataset on performance.smcgov.org
 
-`government.performance_smcgov_d_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~82 ms
+`government.performance_smcgov_d_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~197 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -5,6 +5,118 @@
   "url": "https://d26supply.com/mcp",
   "tools": [
     {
+      "name": "search_listed_units",
+      "title": "Search equipment listings",
+      "description": "Count matching public sale listings and listed quantities in North America. Get asking prices and up to 5 sample listings. Covers generator sets (250 kW to 4 MW), pad-mounted transformers (750 to 5,000 kVA), substation transformers (5 to 20 MVA) and medium-voltage switchgear. Record refreshed daily. Filter by equipment, rating, state, condition and asking price. Fuel is shown where recorded, for generators of 1 MW and up. If nothing matches, see which filters to relax. A listing does not confirm stock. Sellers are not named.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "equipment"
+        ],
+        "properties": {
+          "equipment": {
+            "type": "string",
+            "enum": [
+              "generator",
+              "pad_mount_transformer",
+              "substation_transformer",
+              "mv_switchgear"
+            ]
+          },
+          "min_size": {
+            "type": "number",
+            "description": "Lowest rating. kW for generator, kVA for transformers (5 MVA = 5000), kV class for mv_switchgear."
+          },
+          "max_size": {
+            "type": "number",
+            "description": "Highest rating, same unit as min_size. Give both for a band, for example 1750 and 2250 for a 2 MW generator."
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "any",
+              "new_unused",
+              "used"
+            ],
+            "description": "new_unused = the listing says new, unused or surplus unused."
+          },
+          "state": {
+            "type": "string",
+            "description": "Two-letter US state or Canadian province where the unit sits, for example TX."
+          },
+          "fuel": {
+            "type": "string",
+            "enum": [
+              "diesel",
+              "natural gas"
+            ],
+            "description": "Generators of 1 MW and up only."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "description": "Highest asking price per unit. Keeps only listings that show a price."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Sample units to return. Default 5."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "equipment": "generator",
+        "limit": 3
+      },
+      "key": "tools.quotes_search_listed_units.search"
+    },
+    {
+      "name": "get_new_listings",
+      "title": "Find recently seen new or unused equipment",
+      "description": "Find listings D26 first saw in the past 14 days that describe the equipment as new or unused. Returns the count and up to 25 results, newest first. Shows maker, model, rating, state and asking price where listed. Covers generators of 1 MW and up, pad-mounts of 750 kVA and up, substation transformers of 5 MVA and up, and medium-voltage switchgear.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "equipment": {
+            "type": "string",
+            "enum": [
+              "generator",
+              "pad_mount_transformer",
+              "substation_transformer",
+              "mv_switchgear"
+            ]
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14,
+            "description": "Look-back window. Default 14."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.quotes_get_new_listings.get"
+    },
+    {
+      "name": "get_lead_times",
+      "title": "Get factory lead times",
+      "description": "Get low and high estimates for new-build factory lead times, in weeks, with dated sources. Covers generators, pad-mount and substation transformers, switchgear, switchboards, transfer switches, UPS, breakers, bushings and tap changers. If no row matches the equipment term, returns all rows and says so.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "equipment": {
+            "type": "string",
+            "description": "Optional key word, for example: generator, pad-mount, switchgear, UPS, transfer switch."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.quotes_get_lead_times.get"
+    },
+    {
       "name": "list_equipment",
       "title": "List equipment",
       "description": "List the Division 26 equipment categories D26 Supply quotes, with rating ranges, CSI spec sections and lead-time notes.",
@@ -18,8 +130,8 @@
     },
     {
       "name": "get_spec_checklist",
-      "title": "Get spec checklist",
-      "description": "Get the list of ratings and options a buyer should give for a fast, exact quote in one equipment category.",
+      "title": "Get quote requirements",
+      "description": "List the ratings and options to provide for a quote in one equipment category.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -50,7 +162,7 @@
     {
       "name": "get_company_profile",
       "title": "Get company profile",
-      "description": "How D26 Supply works: who pays, how listings are verified, how buyers order, and contact details.",
+      "description": "Explain who pays D26, how buyers order, how D26 checks equipment and how to contact D26.",
       "inputSchema": {
         "type": "object",
         "properties": {}

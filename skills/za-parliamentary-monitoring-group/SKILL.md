@@ -6,13 +6,13 @@ South African bills and parliamentary committees.
 - **Website:** https://api.pmg.org.za/
 - **API:** https://api.pmg.org.za
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List bills
 
-`government.za_parliamentary_mon_parliament.get` · `GET /bill/` · passed 3/3 live tests, ~438 ms
+`government.za_parliamentary_mon_parliament.get` · `GET /bill/` · passed 3/3 live tests, ~449 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### List parliamentary committees
 
-`government.za_parliamentary_mon_parliament2.get` · `GET /committee/` · passed 3/3 live tests, ~361 ms
+`government.za_parliamentary_mon_parliament2.get` · `GET /committee/` · passed 3/3 live tests, ~370 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

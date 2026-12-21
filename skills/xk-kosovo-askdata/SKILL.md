@@ -6,13 +6,13 @@ Browse and search statistics tables from the Kosovo Agency of Statistics.
 - **Website:** https://askdata.rks-gov.net/pxweb/en/ASKdata/
 - **API:** https://askdata.rks-gov.net
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List subject areas
 
-`data.xk_kosovo_askdata_pxweb.get` · `GET /api/v1/en/ASKdata/` · passed 3/3 live tests, ~748 ms
+`data.xk_kosovo_askdata_pxweb.get` · `GET /api/v1/en/ASKdata/` · passed 3/3 live tests, ~554 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Search tables by word
 
-`data.xk_kosovo_askdata_pxweb.search` · `GET /api/v1/en/ASKdata` · passed 3/3 live tests, ~835 ms
+`data.xk_kosovo_askdata_pxweb.search` · `GET /api/v1/en/ASKdata` · passed 3/3 live tests, ~628 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

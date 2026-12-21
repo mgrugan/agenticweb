@@ -6,13 +6,13 @@ Search the National Gallery of Denmark's artworks, many with free public-domain 
 - **Website:** https://www.smk.dk/en/article/smk-api/
 - **API:** https://api.smk.dk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search artworks by keyword
 
-`media.dk_smk_open_art.get` · `GET /api/v1/art/search/` · passed 3/3 live tests, ~458 ms
+`media.dk_smk_open_art.get` · `GET /api/v1/art/search/` · passed 3/3 live tests, ~342 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Free China SME transfer and M&A matching platform. Public listings searchable without login.
 
-Hosted MCP server `https://deallink.com.cn/.well-known/mcp`, listed in the official MCP registry as `cn.com.deallink/deallink`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://deallink.com.cn/.well-known/mcp`, listed in the official MCP registry as `cn.com.deallink/deallink`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,13 +6,13 @@ Search over a million historical music manuscripts and printed scores held in li
 - **Website:** https://rism.online
 - **API:** https://rism.online
 - **robots.txt:** 17 rules apply, crawl delay 5s
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search music sources by keyword
 
-`media.rism_online_music.search` · `GET /search` · passed 3/3 live tests, ~785 ms
+`media.rism_online_music.search` · `GET /search` · passed 3/3 live tests, ~475 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

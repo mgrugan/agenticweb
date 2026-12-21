@@ -6,13 +6,13 @@ Official Polish zloty exchange rates and gold prices from Narodowy Bank Polski, 
 - **Website:** https://api.nbp.pl/en.html
 - **API:** https://api.nbp.pl
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current exchange rates of all currencies against the zloty
 
-`finance.nbp_poland_rates_fx.get` · `GET /api/exchangerates/tables/{table}/` · passed 3/3 live tests, ~305 ms
+`finance.nbp_poland_rates_fx.get` · `GET /api/exchangerates/tables/{table}/` · passed 3/3 live tests, ~1022 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Most recent NBP gold prices (zloty per gram)
 
-`finance.nbp_poland_rates_gold.get` · `GET /api/cenyzlota/last/{count}/` · passed 3/3 live tests, ~290 ms
+`finance.nbp_poland_rates_gold.get` · `GET /api/cenyzlota/last/{count}/` · passed 3/3 live tests, ~314 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

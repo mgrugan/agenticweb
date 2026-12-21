@@ -1,7 +1,7 @@
 {
   "name": "ch.calleri/catalog",
   "title": "Cavaliere Calleri",
-  "description": "Italian café and deli in Zürich-Oerlikon. Plan catering, find gifts, BUGAN coffee and opening hours.",
+  "description": "Italian café and deli in Zürich-Oerlikon. Catering, gifts, pasta recipes, BUGAN coffee and hours.",
   "url": "https://mcp.calleri.ch/mcp",
   "tools": [
     {
@@ -63,7 +63,7 @@
       "testedWith": {
         "limit": 3
       },
-      "key": "search.catalog_list_tavolata_offers.get"
+      "key": "tools.catalog_list_tavolata_offers.get"
     },
     {
       "name": "get_specialty_coffee",
@@ -88,12 +88,12 @@
       },
       "verified": true,
       "testedWith": {},
-      "key": "search.catalog_get_specialty_coffee.get"
+      "key": "tools.catalog_get_specialty_coffee.get"
     },
     {
       "name": "list_bottega_products",
       "title": "Bottega · Spezialitäten entdecken",
-      "description": "Search Calleri’s multilingual product pages by brand, name, origin, production method or pairing. Includes Calleri’s jarred specialities, olive oils, aceto balsamico, Italian wines, panettone and pandoro. Use get_bottega_product with the returned slug and locale for sources, serving suggestions and enquiries. Only describe documented taste and production details. A search match does not guarantee stock or handwork.",
+      "description": "Search Calleri’s multilingual product pages by brand, name, origin, production method or pairing. Includes Astorino pasta boxes, gift hampers, Calleri’s jarred specialities, olive oils, aceto balsamico, Italian wines, panettone and pandoro. Use get_bottega_product with the returned slug and locale for contents, sources, serving suggestions and enquiries. A match does not guarantee stock or handwork.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -114,9 +114,11 @@
               "olio-balsamico",
               "wein",
               "panettone",
-              "hausgemachtes"
+              "hausgemachtes",
+              "geschenkkoerbe",
+              "pasta"
             ],
-            "description": "House-made spreads and seasonings, olive oil and balsamic vinegar, Italian wine, or seasonal panettone and pandoro."
+            "description": "House-made spreads and seasonings, olive oil and balsamic vinegar, Italian wine, seasonal panettone and pandoro, gift baskets, or Astorino pasta boxes."
           },
           "query": {
             "type": "string",
@@ -140,7 +142,76 @@
       "testedWith": {
         "limit": 3
       },
-      "key": "search.catalog_list_bottega_products.get"
+      "key": "tools.catalog_list_bottega_products.get"
+    },
+    {
+      "name": "find_recipes",
+      "title": "Astorino pasta recipes",
+      "description": "Find published recipes for Astorino pasta gift boxes. Filter by box, evening, ingredients or time. Return the recipe link, shopping list and steps for two or four. No allergen or stock guarantees. No account required.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "locale": {
+            "description": "Guest language. Use on every call, including follow-ups. Defaults to German.",
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "it",
+              "fr"
+            ]
+          },
+          "box": {
+            "description": "Exact Astorino box name or returned boxSlug, e.g. Due agrumi. Omit to search all boxes.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "query": {
+            "description": "Ingredient, pasta or dish keywords in the chosen language. No personal data, health details or dietary exclusions.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "evening": {
+            "description": "First or second recipe in a box. Omit for both.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              }
+            ]
+          },
+          "servings": {
+            "description": "Diners per evening, 2 (default) or 4. Changes cooking quantities only.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 4
+              }
+            ]
+          },
+          "maxMinutes": {
+            "description": "Maximum preparation and cooking time in minutes.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 1440
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.catalog_find_recipes.search"
     },
     {
       "name": "get_visit_info",
@@ -171,7 +242,7 @@
       },
       "verified": true,
       "testedWith": {},
-      "key": "search.catalog_get_visit_info.get"
+      "key": "tools.catalog_get_visit_info.get"
     },
     {
       "name": "plan_catering",
@@ -239,68 +310,7 @@
       },
       "verified": true,
       "testedWith": {},
-      "key": "search.catalog_plan_catering.get"
-    },
-    {
-      "name": "recommend_gift_basket",
-      "title": "Cavaliere Calleri · Geschenkkorb auswählen",
-      "description": "Suggest Italian gift hampers by occasion, CHF budget and quantity. Share the chosen alternative’s inquiryUrl unchanged to prefill its editable form, including any alcohol-free request. Custom requests are welcome. Only Calleri can confirm contents, availability, price and collection.",
-      "inputSchema": {
-        "type": "object",
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "locale": {
-            "description": "Response language. Default de.",
-            "type": "string",
-            "enum": [
-              "de",
-              "en",
-              "it",
-              "fr"
-            ]
-          },
-          "budgetCHF": {
-            "description": "Maximum CHF including VAT per hamper, or for all hampers with budgetScope total.",
-            "type": "number",
-            "exclusiveMinimum": 0,
-            "maximum": 999999999,
-            "multipleOf": 0.01
-          },
-          "budgetScope": {
-            "description": "Default each, matching the form.",
-            "type": "string",
-            "enum": [
-              "each",
-              "total"
-            ]
-          },
-          "quantity": {
-            "description": "Number of identical gifts. Default 1.",
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 9999
-          },
-          "occasion": {
-            "type": "string",
-            "enum": [
-              "birthday",
-              "host",
-              "thank-you",
-              "corporate",
-              "christmas",
-              "housewarming"
-            ]
-          },
-          "withoutAlcohol": {
-            "description": "Skip examples featuring wine and preselect the alcohol-free request on the form. Calleri confirms contents.",
-            "type": "boolean"
-          }
-        },
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "search.catalog_recommend_gift_basket.get"
+      "key": "tools.catalog_plan_catering.get"
     }
   ]
 }

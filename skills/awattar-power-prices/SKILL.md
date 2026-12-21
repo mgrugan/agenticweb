@@ -6,13 +6,13 @@ Hourly day-ahead electricity exchange prices for Germany (EPEX spot) for today a
 - **Website:** https://www.awattar.de/services/api
 - **API:** https://api.awattar.de
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Hourly electricity prices for the next 24 hours
 
-`finance.awattar_power_prices_power.get` · `GET /v1/marketdata` · passed 3/3 live tests, ~276 ms
+`finance.awattar_power_prices_power.get` · `GET /v1/marketdata` · passed 3/3 live tests, ~233 ms
 
 Example:
 

@@ -6,13 +6,13 @@ Turn a postal code into a place name and coordinates, for 60 countries.
 - **Website:** https://www.zippopotam.us
 - **API:** https://api.zippopotam.us
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Look up a postal code
 
-`places.zippopotam_postcode.get` · `GET /{country}/{postcode}` · passed 3/3 live tests, ~18 ms
+`places.zippopotam_postcode.get` · `GET /{country}/{postcode}` · passed 3/3 live tests, ~46 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

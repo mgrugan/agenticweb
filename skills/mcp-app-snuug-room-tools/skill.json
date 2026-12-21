@@ -15,17 +15,22 @@
     {
       "key": "tools.room_tools_rug_size.get",
       "name": "Rug size calculator",
-      "description": "Use when someone asks what size rug fits their living room or goes under or in front of their sofa. Returns the UK and US stock rug sizes that run past each end of the sofa and leave bare floor to the walls.",
+      "description": "Use when someone asks what size rug fits their living room or goes under or in front of their sofa, or what size rug goes under a UK bed (single to super king). Returns the UK and US stock rug sizes that run past each end of the sofa, or past the sides and foot of the bed, and leave bare floor to the walls; for a bed, also the runners to lay each side.",
       "method": "MCP",
       "path": "/rug_size",
       "operationId": "rug_size",
       "inputs": [
+        "place",
         "sofa_width_cm",
         "sofa_depth_cm",
         "room_width_cm",
         "room_length_cm",
         "legs_on_rug",
-        "armchairs"
+        "armchairs",
+        "bed_size",
+        "bed_layout",
+        "bedroom_width_cm",
+        "bedroom_length_cm"
       ],
       "testedWith": {},
       "tests": [],
@@ -40,6 +45,7 @@
       "operationId": "sofa_fit",
       "inputs": [
         "door_width_cm",
+        "door_width_is",
         "door_height_cm",
         "hall_width_cm",
         "route",
@@ -54,6 +60,42 @@
         "wall_cm",
         "room_depth_cm",
         "front_used_cm"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.room_tools_bed_size.get",
+      "name": "Bed size calculator",
+      "description": "Use when someone asks what size bed fits a bedroom, whether a double, king or super king fits a room of a given size (a 3 × 3 m or 10 × 10 ft room, a box room), or the smallest room for a UK bed. Tries each UK bed (single, small double, double, king, super king, on a frame) with its head on either wall and grades the space beside it and at its foot: ok at 76 cm or more, tight at 60–76 cm, else no. Two sleepers keep both sides open; one sleeper may push the bed against a wall. Also says what England’s space standard calls the room.",
+      "method": "MCP",
+      "path": "/bed_size",
+      "operationId": "bed_size",
+      "inputs": [
+        "room_length_cm",
+        "room_width_cm",
+        "sleepers"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.room_tools_sofa_fabric.get",
+      "name": "Sofa fabric chooser",
+      "description": "Use when someone asks which sofa fabric or material to choose: for dogs, cats with claws, young children or strong sun, or how a material (bouclé, velvet, linen, leather, microfibre, performance fabric) holds up. Ranks 13 materials on wear (Which?’s owner survey), claws, pet hair, spills, sun and pilling, each score from a named source, lists the ones to think twice about, and says what Martindale rub count to ask for. It names materials, never brands or shops.",
+      "method": "MCP",
+      "path": "/sofa_fabric",
+      "operationId": "sofa_fabric",
+      "inputs": [
+        "dogs",
+        "cats",
+        "children",
+        "sun",
+        "feel",
+        "care",
+        "picks"
       ],
       "testedWith": {},
       "tests": [],
@@ -97,61 +139,19 @@
       "testedWith": {},
       "tests": [],
       "responseShape": ""
-    },
-    {
-      "key": "tools.room_tools_room_size.get",
-      "name": "Room size calculator",
-      "description": "Use when someone asks for a room’s floor area, perimeter, volume or carpet and skirting amounts, or what a size such as 3 × 4 m or 12 × 12 ft means (a box room, a single or double bedroom). Handles L-shaped rooms and bay windows.",
-      "method": "MCP",
-      "path": "/room_size",
-      "operationId": "room_size",
-      "inputs": [
-        "shape",
-        "room_width_cm",
-        "room_length_cm",
-        "part2_length_cm",
-        "part2_depth_cm",
-        "bay",
-        "bay_width_cm",
-        "bay_depth_cm",
-        "ceiling_height_cm",
-        "doors"
-      ],
-      "testedWith": {},
-      "tests": [],
-      "responseShape": ""
-    },
-    {
-      "key": "tools.room_tools_home_size.get",
-      "name": "Home size calculator",
-      "description": "Use when someone asks how big a flat or house should be for a number of people or bedrooms, whether a home or bedroom is big enough, or what England’s nationally described space standard requires. England only; it is a planning standard for new homes.",
-      "method": "MCP",
-      "path": "/home_size",
-      "operationId": "home_size",
-      "inputs": [
-        "people",
-        "bedrooms",
-        "storeys",
-        "home_area_m2",
-        "bedroom_1_width_cm",
-        "bedroom_1_length_cm",
-        "bedroom_2_width_cm",
-        "bedroom_2_length_cm",
-        "bedroom_3_width_cm",
-        "bedroom_3_length_cm",
-        "bedroom_4_width_cm",
-        "bedroom_4_length_cm",
-        "bedroom_5_width_cm",
-        "bedroom_5_length_cm",
-        "bedroom_6_width_cm",
-        "bedroom_6_length_cm"
-      ],
-      "testedWith": {},
-      "tests": [],
-      "responseShape": ""
     }
   ],
   "rejected": [
+    {
+      "operationId": "room_size",
+      "path": "/room_size",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "home_size",
+      "path": "/home_size",
+      "reason": "no harmless sample inputs to test with"
+    },
     {
       "operationId": "curtain_size",
       "path": "/curtain_size",
@@ -194,8 +194,8 @@
     }
   ],
   "screening": {
-    "toolsHash": "1bfdb7d32886e1628027e35ec19b37fc",
-    "screenedAt": "2026-12-15T07:30:23.367Z",
+    "toolsHash": "24e34979375da5e56a1f33fcc5c28542",
+    "screenedAt": "2026-12-21T19:49:30.357Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -204,6 +204,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-15T07:30:23.367Z",
+  "generatedAt": "2026-12-21T19:49:30.357Z",
   "agentVersion": "0.1.0"
 }

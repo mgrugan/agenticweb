@@ -6,13 +6,13 @@ Look up Scratch projects, studios and users, and search shared projects by topic
 - **Website:** https://en.scratch-wiki.info/wiki/Scratch_API
 - **API:** https://api.scratch.mit.edu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a project's title, instructions, author and statistics
 
-`education.scratch_projects_coding.get` · `GET /projects/{projectId}` · passed 3/3 live tests, ~65 ms
+`education.scratch_projects_coding.get` · `GET /projects/{projectId}` · passed 3/3 live tests, ~88 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get a Scratch user's profile
 
-`education.scratch_projects_coding2.get` · `GET /users/{username}` · passed 3/3 live tests, ~41 ms
+`education.scratch_projects_coding2.get` · `GET /users/{username}` · passed 3/3 live tests, ~62 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Get a studio (a shared collection of projects)
 
-`education.scratch_projects_coding3.get` · `GET /studios/{studioId}` · passed 3/3 live tests, ~26 ms
+`education.scratch_projects_coding3.get` · `GET /studios/{studioId}` · passed 3/3 live tests, ~312 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Example:
 
 ### Search shared Scratch projects
 
-`education.scratch_projects_coding.search` · `GET /search/projects` · passed 3/3 live tests, ~31 ms
+`education.scratch_projects_coding.search` · `GET /search/projects` · passed 3/3 live tests, ~77 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Example:
 
 ### List the projects a user has shared
 
-`education.scratch_projects_coding4.get` · `GET /users/{username}/projects` · passed 3/3 live tests, ~49 ms
+`education.scratch_projects_coding4.get` · `GET /users/{username}/projects` · passed 3/3 live tests, ~99 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -112,6 +112,6 @@ Example:
 ## Site map
 
 Crawled 3 page(s) on https://en.scratch-wiki.info.
-Forms found: 9 (4 search).
+Forms found: 8 (3 search).
 OpenSearch: https://en.scratch-wiki.info/w/rest.php/v1/search
 

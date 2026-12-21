@@ -6,13 +6,13 @@ Look up US hydrologic units (watershed regions and their HUC codes) by state or 
 - **Website:** https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer
 - **API:** https://hydro.nationalmap.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Query 2-digit hydrologic regions
 
-`science.us_usgs_watershed_bo_watersheds.get` · `GET /arcgis/rest/services/wbd/MapServer/1/query` · passed 3/3 live tests, ~239 ms
+`science.us_usgs_watershed_bo_watersheds.get` · `GET /arcgis/rest/services/wbd/MapServer/1/query` · passed 3/3 live tests, ~233 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

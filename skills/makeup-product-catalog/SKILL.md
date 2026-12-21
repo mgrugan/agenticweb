@@ -6,13 +6,13 @@ Browse cosmetics by brand and product type (lipstick, mascara, foundation and mo
 - **Website:** https://makeup-api.herokuapp.com/
 - **API:** https://makeup-api.herokuapp.com
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Cosmetics by brand and product type
 
-`shopping.makeup_product_catal_products.get` · `GET /api/v1/products.json` · passed 3/3 live tests, ~467 ms
+`shopping.makeup_product_catal_products.get` · `GET /api/v1/products.json` · passed 3/3 live tests, ~478 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Inspirational quotes with authors: a quote of the day, a random quote, or a batc
 - **Website:** https://docs.zenquotes.io/zenquotes-documentation/
 - **API:** https://zenquotes.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Quote of the day
 
-`text.zenquotes_quotes.get` · `GET /api/today` · passed 3/3 live tests, ~236 ms
+`text.zenquotes_quotes.get` · `GET /api/today` · passed 3/3 live tests, ~373 ms
 
 Example:
 

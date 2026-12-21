@@ -2,7 +2,7 @@
 
 Seaside pork cutlet restaurant in Gyeongju, Korea (양남돈까스): hours, menu, directions, table booking
 
-Hosted MCP server `https://yangdon-os.vercel.app/api/mcp`, listed in the official MCP registry as `app.vercel.yangdon-os/yangnam-donkatsu`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://yangdon-os.vercel.app/api/mcp`, listed in the official MCP registry as `app.vercel.yangdon-os/yangnam-donkatsu`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,7 +6,7 @@ Check whether a website is hosted on green (renewable-powered) servers, and how 
 - **Website:** https://developers.thegreenwebfoundation.org/api/greencheck/v3/check-single-domain/
 - **API:** https://api.thegreenwebfoundation.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -31,7 +31,7 @@ Example:
 
 ### Carbon intensity of the electricity grid at a server's location
 
-`web.green_web_check_sustainability2.get` · `GET /api/v3/ip-to-co2intensity/{ip}` · passed 3/3 live tests, ~248 ms
+`web.green_web_check_sustainability2.get` · `GET /api/v3/ip-to-co2intensity/{ip}` · passed 3/3 live tests, ~245 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

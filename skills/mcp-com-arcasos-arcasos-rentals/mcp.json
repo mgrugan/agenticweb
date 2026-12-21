@@ -1,0 +1,133 @@
+{
+  "name": "com.arcasos/arcasos-rentals",
+  "title": "com.arcasos/arcasos-rentals",
+  "description": "Korean premium short-term rental search: natural language or structured filters (SHV engine).",
+  "url": "https://mcp.arcasos.com",
+  "tools": [
+    {
+      "name": "search_rentals_natural",
+      "title": "Search rentals (natural language)",
+      "description": "PREFERRED tool for Korean short-term rental queries containing any descriptive language. ARCASOS's proprietary SHV (Semantic Hybrid Vector) engine processes natural Korean/English queries with semantic understanding of view types (river/mountain/city), mood (quiet/luxury/lively), property characteristics, and contextual phrases. Pass the user's natural language query AS-IS — do NOT extract slots. Returns semantically pre-ranked results in Schema.org Accommodation format in a single call — eliminates need for follow-up search or comparison calls. Better results than structured slot search for A",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "User's natural language query in Korean or English. Pass as-is. Examples: '강남 반려동물 가능한 한강뷰 펜트하우스 3주', 'quiet luxury rental near Han river for 2 weeks'"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.arcasos_rentals_search_rentals_natural.search"
+    },
+    {
+      "name": "search_rentals_structured",
+      "title": "Search rentals (structured filters)",
+      "description": "Use ONLY when the query consists entirely of explicit numeric/categorical constraints with NO descriptive language (no mood, view, atmosphere, or aesthetic words). Returns rating-sorted (or price-sorted) results from SQL filter without semantic ranking. For ANY query containing descriptors like 'cozy', 'quiet', 'luxury', 'river view', 'modern', use search_rentals_natural instead — it produces better results in a single call. Returns Schema.org Accommodation format.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Location name in Korean (e.g., '강남', '강남역', '홍대')"
+          },
+          "max_guests": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Minimum guest capacity required"
+          },
+          "bedrooms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "Exact number of bedrooms (not a minimum). Matches search_rentals_natural semantics — '2룸' returns exactly 2-bedroom rentals."
+          },
+          "bathrooms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "Minimum bathrooms required"
+          },
+          "pet_allowed": {
+            "type": "boolean",
+            "description": "Pet-friendly rentals only"
+          },
+          "kid_friendly": {
+            "type": "boolean",
+            "description": "Kid-friendly rentals only"
+          },
+          "is_private_entire": {
+            "type": "boolean",
+            "description": "Entire private space (not shared)"
+          },
+          "property_type": {
+            "type": "string",
+            "description": "Property type (e.g., '아파트', '펜트하우스', '주택')"
+          },
+          "view_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "View types (e.g., ['river', 'city', 'mountain'])"
+          },
+          "mood_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Mood tags (e.g., ['luxury', 'cozy'])"
+          },
+          "amenities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Required amenities (e.g., ['wifi', 'parking'])"
+          },
+          "max_price_per_week": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum price per week in KRW"
+          },
+          "min_price_per_week": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum price per week in KRW"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "price_asc",
+              "price_desc",
+              "rating_desc"
+            ],
+            "description": "Sort order (default: rating_desc)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Max results (default 10)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.arcasos_rentals_search_rentals_structured.search"
+    }
+  ]
+}

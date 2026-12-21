@@ -13,18 +13,20 @@
   "map": null,
   "actions": [
     {
-      "key": "tools.novacopilot_novacopilot_legal_compliance.get",
+      "key": "tools.novacopilot_novacopilot_check_compliance.get",
       "name": "Route and analyse compliance",
-      "description": "Routes business_activity to one sector tool and returns deterministic AI Act, GDPR, DORA, NIS2, MiCA and AML obligations. Only business_activity is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {\"ref\":\"mcp:entry\"}. Use as default router when the sector is unspecified or outside the 14 dedicated industry tools; use novacopilot_cross_se",
+      "description": "Use for deterministic multi-sector triage: sector auto handles overlapping industries and language auto accepts EN, SV, DE, FR, DA, FI and IT for presentation. Returns registered obligations, primary sources when available and answer_sha256, with links to 35 EU acts with article text and receipt checks. Official quotations and source text keep their source language. Always send business_activity (plain text); nothing else is required. sector auto handles one or several sectors. language auto selects presentation, default English if unclear. jurisdiction: EU or ISO-2 (SE, DE); default EU. summa",
       "method": "MCP",
-      "path": "/novacopilot_legal_compliance",
-      "operationId": "novacopilot_legal_compliance",
+      "path": "/novacopilot_check_compliance",
+      "operationId": "novacopilot_check_compliance",
       "inputs": [
         "business_activity",
         "jurisdiction",
         "detail_level",
         "missing",
-        "node_id"
+        "node_id",
+        "sector",
+        "language"
       ],
       "testedWith": {
         "business_activity": "AI screening of job applicants"
@@ -33,106 +35,34 @@
       "responseShape": ""
     },
     {
-      "key": "tools.novacopilot_novacopilot_bank_legal_compl.get",
-      "name": "Analyse banking & credit institutions compliance",
-      "description": "NovaCopilot Risk Changes for Banking & credit institutions: obligations, deadlines, sanctions and change status across DORA, AML, PSD2, AI Act and GDPR, with SHA-256 receipts. Only business_activity is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {\"ref\":\"mcp:bank\"}. Use when the business activity is clearly within Banking & credit in",
+      "key": "tools.novacopilot_novacopilot_verify_receipt.get",
+      "name": "Verify a NovaCopilot SHA-256 receipt",
+      "description": "Verifies a saved NovaCopilot answer_sha256 or block hash after triage or fetch against the current register and returns status, read date and freshness without claiming source verification. hash: 64-char hex or 'sha256:'-prefixed answer_sha256 or core_sha256.",
       "method": "MCP",
-      "path": "/novacopilot_bank_legal_compliance",
-      "operationId": "novacopilot_bank_legal_compliance",
+      "path": "/novacopilot_verify_receipt",
+      "operationId": "novacopilot_verify_receipt",
       "inputs": [
-        "business_activity",
-        "jurisdiction",
-        "detail_level",
-        "missing",
-        "node_id",
-        "focus"
+        "hash"
       ],
       "testedWith": {
-        "business_activity": "outsourcing core banking to a cloud provider"
+        "hash": "sha256:0123456789abcdef"
       },
       "tests": [],
       "responseShape": ""
     },
     {
-      "key": "tools.novacopilot_novacopilot_insurance_legal.get",
-      "name": "Analyse insurance & pensions compliance",
-      "description": "NovaCopilot Risk Changes for Insurance & pensions: obligations, deadlines, sanctions and change status across DORA, AI Act and GDPR, with SHA-256 receipts. Only business_activity is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {\"ref\":\"mcp:insurance\"}. Use when the business activity is clearly within Insurance & pensions; otherwise us",
+      "key": "tools.novacopilot_search.search",
+      "name": "Search legal register",
+      "description": "Find registered legal sources by free text, statute number, case reference or CELEX across EU, Swedish, Nordic and US law; never guess an id. Read one returned id with fetch, then keep its source and available hash for novacopilot_verify_receipt.",
       "method": "MCP",
-      "path": "/novacopilot_insurance_legal_compliance",
-      "operationId": "novacopilot_insurance_legal_compliance",
+      "path": "/search",
+      "operationId": "search",
       "inputs": [
-        "business_activity",
-        "jurisdiction",
-        "detail_level",
-        "missing",
-        "node_id",
-        "focus"
+        "query",
+        "industry"
       ],
       "testedWith": {
-        "business_activity": "automated claims assessment"
-      },
-      "tests": [],
-      "responseShape": ""
-    },
-    {
-      "key": "tools.novacopilot_novacopilot_fintech_crypto_l.get",
-      "name": "Analyse fintech, payments & crypto compliance",
-      "description": "NovaCopilot Risk Changes for Fintech, payments & crypto: obligations, deadlines, sanctions and change status across MiCA, DORA, AML and PSD2, with SHA-256 receipts. Only business_activity is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {\"ref\":\"mcp:fintech-crypto\"}. Use when the business activity is clearly within Fintech, payments & ",
-      "method": "MCP",
-      "path": "/novacopilot_fintech_crypto_legal_compliance",
-      "operationId": "novacopilot_fintech_crypto_legal_compliance",
-      "inputs": [
-        "business_activity",
-        "jurisdiction",
-        "detail_level",
-        "missing",
-        "node_id",
-        "focus"
-      ],
-      "testedWith": {
-        "business_activity": "crypto custody wallet"
-      },
-      "tests": [],
-      "responseShape": ""
-    },
-    {
-      "key": "tools.novacopilot_novacopilot_healthcare_legal.get",
-      "name": "Analyse healthcare, medtech & pharma compliance",
-      "description": "NovaCopilot Risk Changes for Healthcare, MedTech & pharma: obligations, deadlines, sanctions and change status across AI Act, EHDS, GDPR and NIS2, with SHA-256 receipts. Only business_activity is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {\"ref\":\"mcp:healthcare\"}. Use when the business activity is clearly within Healthcare, MedTech",
-      "method": "MCP",
-      "path": "/novacopilot_healthcare_legal_compliance",
-      "operationId": "novacopilot_healthcare_legal_compliance",
-      "inputs": [
-        "business_activity",
-        "jurisdiction",
-        "detail_level",
-        "missing",
-        "node_id",
-        "focus"
-      ],
-      "testedWith": {
-        "business_activity": "patient data in a telehealth app"
-      },
-      "tests": [],
-      "responseShape": ""
-    },
-    {
-      "key": "tools.novacopilot_novacopilot_saas_legal_compl.get",
-      "name": "Analyse saas, cloud & ai companies compliance",
-      "description": "NovaCopilot Risk Changes for SaaS, cloud & AI companies: obligations, deadlines, sanctions and change status across AI Act, GDPR, Data Act, CRA and NIS2, with SHA-256 receipts. Only business_activity is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {\"ref\":\"mcp:saas\"}. Use when the business activity is clearly within SaaS, cloud & AI c",
-      "method": "MCP",
-      "path": "/novacopilot_saas_legal_compliance",
-      "operationId": "novacopilot_saas_legal_compliance",
-      "inputs": [
-        "business_activity",
-        "jurisdiction",
-        "detail_level",
-        "missing",
-        "node_id",
-        "focus"
-      ],
-      "testedWith": {
-        "business_activity": "storing customer data in the US"
+        "query": "GDPR"
       },
       "tests": [],
       "responseShape": ""
@@ -140,63 +70,8 @@
   ],
   "rejected": [
     {
-      "operationId": "novacopilot_ecommerce_legal_compliance",
-      "path": "/novacopilot_ecommerce_legal_compliance",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "novacopilot_advertising_marketing_legal_compliance",
-      "path": "/novacopilot_advertising_marketing_legal_compliance",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "novacopilot_hr_recruitment_legal_compliance",
-      "path": "/novacopilot_hr_recruitment_legal_compliance",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "novacopilot_transport_logistics_legal_compliance",
-      "path": "/novacopilot_transport_logistics_legal_compliance",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "novacopilot_real_estate_legal_compliance",
-      "path": "/novacopilot_real_estate_legal_compliance",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "novacopilot_public_sector_legal_compliance",
-      "path": "/novacopilot_public_sector_legal_compliance",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "novacopilot_manufacturing_legal_compliance",
-      "path": "/novacopilot_manufacturing_legal_compliance",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "novacopilot_education_legal_compliance",
-      "path": "/novacopilot_education_legal_compliance",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "novacopilot_telecom_energy_legal_compliance",
-      "path": "/novacopilot_telecom_energy_legal_compliance",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "novacopilot_cross_sector_legal_compliance",
-      "path": "/novacopilot_cross_sector_legal_compliance",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "novacopilot_verify_receipt",
-      "path": "/novacopilot_verify_receipt",
-      "reason": "no harmless sample inputs to test with"
-    },
-    {
-      "operationId": "search",
-      "path": "/search",
+      "operationId": "novacopilot_list_eu_articles",
+      "path": "/novacopilot_list_eu_articles",
       "reason": "no harmless sample inputs to test with"
     },
     {
@@ -206,8 +81,8 @@
     }
   ],
   "screening": {
-    "toolsHash": "b48d7ce4f6bfe70c706e927fa29bddc3",
-    "screenedAt": "2026-12-15T07:40:13.367Z",
+    "toolsHash": "a405a6e05e257f245446774465a67ba6",
+    "screenedAt": "2026-12-21T20:01:25.249Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -216,6 +91,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-15T07:40:13.367Z",
+  "generatedAt": "2026-12-21T20:01:25.249Z",
   "agentVersion": "0.1.0"
 }

@@ -6,13 +6,13 @@ Search Texas statewide map data collections: lidar, imagery, parcels, addresses,
 - **Website:** https://data.geographic.texas.gov/
 - **API:** https://api.tnris.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search Texas data collections
 
-`places.us_texas_geographic_texas.search` · `GET /api/v1/collections` · passed 3/3 live tests, ~99 ms
+`places.us_texas_geographic_texas.search` · `GET /api/v1/collections` · passed 3/3 live tests, ~126 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

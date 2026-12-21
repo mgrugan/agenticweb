@@ -5,14 +5,14 @@ Normalise and geocode Argentine addresses and look up official provinces and mun
 - **Category:** places
 - **Website:** https://datosgobar.github.io/georef-ar-api/
 - **API:** https://apis.datos.gob.ar
-- **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **robots.txt:** no robots.txt (allowed)
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List Argentine provinces with their official codes
 
-`places.argentina_georef_reference.list` · `GET /georef/api/provincias` · passed 3/3 live tests, ~216 ms
+`places.argentina_georef_reference.list` · `GET /georef/api/provincias` · passed 3/3 live tests, ~236 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Example:
 
 ### Normalise and geocode an Argentine address
 
-`places.argentina_georef_geocoding.list` · `GET /georef/api/direcciones` · passed 3/3 live tests, ~250 ms
+`places.argentina_georef_geocoding.list` · `GET /georef/api/direcciones` · passed 3/3 live tests, ~346 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Find municipalities by name
 
-`places.argentina_georef_reference2.list` · `GET /georef/api/municipios` · passed 3/3 live tests, ~470 ms
+`places.argentina_georef_reference2.list` · `GET /georef/api/municipios` · passed 3/3 live tests, ~336 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Example:
 
 ### Find the province, department and municipality at a point
 
-`places.argentina_georef_geocoding.get` · `GET /georef/api/ubicacion` · passed 3/3 live tests, ~226 ms
+`places.argentina_georef_geocoding.get` · `GET /georef/api/ubicacion` · passed 3/3 live tests, ~272 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

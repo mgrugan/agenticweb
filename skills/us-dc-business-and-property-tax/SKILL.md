@@ -6,13 +6,13 @@ District of Columbia records: corporate registrations, liquor licences, real pro
 - **Website:** https://opendata.dc.gov/
 - **API:** https://maps2.dcgis.dc.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find DC corporate registrations
 
-`government.us_dc_business_and_p_companies.get` · `GET /dcgis/rest/services/DCGIS_DATA/Business_Licensing_and_Grants_WebMercator/MapServer/0/query` · passed 3/3 live tests, ~573 ms
+`government.us_dc_business_and_p_companies.get` · `GET /dcgis/rest/services/DCGIS_DATA/Business_Licensing_and_Grants_WebMercator/MapServer/0/query` · passed 3/3 live tests, ~230 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Find DC liquor licences
 
-`government.us_dc_business_and_p_licences.get` · `GET /dcgis/rest/services/DCGIS_DATA/Business_Licensing_and_Grants_WebMercator/MapServer/5/query` · passed 3/3 live tests, ~87 ms
+`government.us_dc_business_and_p_licences.get` · `GET /dcgis/rest/services/DCGIS_DATA/Business_Licensing_and_Grants_WebMercator/MapServer/5/query` · passed 3/3 live tests, ~98 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -66,7 +66,7 @@ Example:
 
 ### DC real property assessment and owner by square-suffix-lot
 
-`government.us_dc_business_and_p_property_tax.get` · `GET /dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/53/query` · passed 3/3 live tests, ~127 ms
+`government.us_dc_business_and_p_property_tax.get` · `GET /dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/53/query` · passed 3/3 live tests, ~134 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Example:
 
 ### DC recorded property sales
 
-`government.us_dc_business_and_p_property_sales.get` · `GET /dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/57/query` · passed 3/3 live tests, ~84 ms
+`government.us_dc_business_and_p_property_sales.get` · `GET /dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/57/query` · passed 3/3 live tests, ~209 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -120,7 +120,7 @@ Example:
 
 ### DC real property tax rates by class
 
-`government.us_dc_business_and_p_property_tax2.get` · `GET /dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/64/query` · passed 3/3 live tests, ~79 ms
+`government.us_dc_business_and_p_property_tax2.get` · `GET /dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/64/query` · passed 3/3 live tests, ~87 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

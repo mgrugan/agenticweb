@@ -2,7 +2,7 @@
 
 California RCFE senior care licensing, Title 22 citations, PostGIS search & Medi-Cal ALW data.
 
-Hosted MCP server `https://californiaresidentialcarefacility.com/mcp`, listed in the official MCP registry as `com.californiaresidentialcarefacility/california-rcfe-catalog`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://californiaresidentialcarefacility.com/mcp`, listed in the official MCP registry as `com.californiaresidentialcarefacility/california-rcfe-catalog`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

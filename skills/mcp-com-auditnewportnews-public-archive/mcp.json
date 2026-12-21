@@ -5,9 +5,43 @@
   "url": "https://www.auditnewportnews.com/data/mcp/",
   "tools": [
     {
+      "name": "cross_reference_spending",
+      "title": "cross_reference_spending",
+      "description": "Connect reviewed payments to cited entities, purchase orders, agreements or Council actions in two cases. Keep payer legs and financial stages separate. This is a selection of public evidence.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "description": "Case slug from the reviewed Warwick or NOODLE payment crosswalk.",
+            "type": "string",
+            "enum": [
+              "12618-warwick-demolition",
+              "noodle-event-accounting"
+            ]
+          },
+          "release": {
+            "description": "Current archive release ID from archive_manifest. Historical releases are not directly queryable through this argument; use get_changes for release history.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "case_id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "case_id": "12618-warwick-demolition"
+      },
+      "key": "media.public_archive_cross_reference_spending.get"
+    },
+    {
       "name": "archive_manifest",
       "title": "archive_manifest",
-      "description": "Get the current release ID, coverage, reuse terms and checksums for JSON and SQLite downloads. Start here before release-pinned lookups. This does not search records.",
+      "description": "Get the current release ID, coverage and reuse terms. Start here before release-pinned lookups. This does not search records.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -21,7 +55,7 @@
     {
       "name": "search_archive",
       "title": "search_archive",
-      "description": "Search the dated archive by keyword or phrase. Pass query and optionally collection, release and page. Unfiltered searches also resolve typed SCC IDs and parcel numbers, find exact UPCs, and separately cite reviewed financial evidence for an exact solicitation ID or supported Trail757, Warwick, NOODLE, or Menchville question. Set include_passages to search approved passages and replay their locator_args. Unfiltered or claims searches also find published timeline events by event or case wording; copy their next_args to get_evidence. For an exact title, ID or URL in the live library, use lookup_",
+      "description": "Search the dated archive by keyword or phrase. Pass query and optionally collection, release and page. Unfiltered searches also resolve typed SCC IDs and parcel numbers, find exact UPCs or City project numbers such as City Project 116, and separately cite reviewed financial evidence for an exact solicitation ID or supported Trail757, Warwick, NOODLE, or Menchville question. Set include_live on page one for separate matches in current document titles and dates outside this edition. Set include_passages to search approved passages and replay their locator_args. Unfiltered or claims searches also",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -44,6 +78,10 @@
               "parcels"
             ],
             "description": "Optional collection to search; omit to search all public archive collections."
+          },
+          "include_live": {
+            "description": "Search approved titles and dates outside the dated edition. Use page one with documents or no collection. Live results change independently.",
+            "type": "boolean"
           },
           "include_passages": {
             "description": "On page one, include up to five reviewed passages with exact locators. Use documents or omit collection. Maximum 160 characters and 20 distinct words.",
@@ -85,7 +123,7 @@
     {
       "name": "resolve_entity",
       "title": "resolve_entity",
-      "description": "Find candidate IDs for a person, business, organization or place by name, address or exact ID. Use SCC S5539087 or Parcel 050000380 for exact dated identifier lookup, or Vendor account 28431 to open an exact published City account, not its company. Exact archive case IDs, reviewed payment IDs and their exact reviewed City register IDs also resolve. Vendor results include a canonical_id and ready-to-use next_args. Preserve ambiguous matches; a name alone is not proof of identity. Pass a selected collection and ID to get_profile or a graph ID to get_entity_network.",
+      "description": "Find candidate IDs for a person, business, organization or place by name, address or exact ID. Use UPC 119824, City Project 116 or an exact project ID for profile_url, source_url and network next_args. Use SCC S5539087 or Parcel 050000380 for exact dated identifier lookup, or Vendor account 28431 to open an exact published City account, not its company. Exact archive case IDs, reviewed payment IDs and their exact reviewed City register IDs also resolve. Vendor results include a canonical_id and ready-to-use next_args. Preserve ambiguous matches; a name alone is not proof of identity. Pass a se",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -94,7 +132,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "description": "Entity ID, exact name, reviewed alias, or canonical ANN employee profile URL."
+            "description": "Entity ID, project UPC, exact name, reviewed alias, or canonical ANN employee profile URL."
           },
           "kind": {
             "type": "string",
@@ -103,7 +141,8 @@
               "organization",
               "department",
               "parcel",
-              "place"
+              "place",
+              "project"
             ],
             "description": "Optional entity kind to narrow matching. Omit to search all supported kinds."
           },
@@ -144,71 +183,6 @@
       "verified": true,
       "testedWith": {},
       "key": "media.public_archive_list_police_categories.get"
-    },
-    {
-      "name": "query_police_reports",
-      "title": "query_police_reports",
-      "description": "Find reports by occurrence date, category ID, exact offense or precinct. Returns distinct report and mapped counts, including reports without a map point. Group counts overlap and omit the group filter itself. Follow next_offset when present.",
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "type": "object",
-        "properties": {
-          "group": {
-            "description": "Stable general category ID from list_police_categories.",
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 200
-          },
-          "offense": {
-            "description": "Exact specific label from list_police_categories, e.g. Shoplifting.",
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 200
-          },
-          "precinct": {
-            "type": "string",
-            "enum": [
-              "north",
-              "central",
-              "south",
-              "unknown"
-            ],
-            "description": "Optional police precinct filter using the published precinct identifier."
-          },
-          "start": {
-            "type": "string",
-            "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-            "description": "First inclusive occurrence date, in YYYY-MM-DD format."
-          },
-          "end": {
-            "type": "string",
-            "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-            "description": "Last inclusive occurrence date, in YYYY-MM-DD format."
-          },
-          "limit": {
-            "default": 10,
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 25,
-            "description": "Maximum police reports to return on this page."
-          },
-          "offset": {
-            "default": 0,
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 9007199254740991,
-            "description": "Zero-based offset in the filtered report results."
-          }
-        },
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {
-        "limit": 3
-      },
-      "key": "media.public_archive_query_police_reports.search"
     }
   ]
 }

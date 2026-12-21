@@ -2,7 +2,7 @@
 
 Precios de productos para la casa y la reforma en España, por tienda y con fecha.
 
-Hosted MCP server `https://ziafpznxjewhtvmkzeke.supabase.co/functions/v1/comparamaterial-ia/mcp`, listed in the official MCP registry as `com.comparamaterial/precios`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ziafpznxjewhtvmkzeke.supabase.co/functions/v1/comparamaterial-ia/mcp`, listed in the official MCP registry as `com.comparamaterial/precios`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 How rare a birth chart was over 2,000 years, a birthday's U.S. rank, and search of canopyastro.com.
 
-Hosted MCP server `https://canopyastro.com/api/birthday-rarity/mcp`, listed in the official MCP registry as `com.canopyastro/birthday-rarity`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://canopyastro.com/api/birthday-rarity/mcp`, listed in the official MCP registry as `com.canopyastro/birthday-rarity`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

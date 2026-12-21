@@ -2,7 +2,7 @@
 
 Search live job vacancies in the United Arab Emirates, each with a link to apply.
 
-Hosted MCP server `https://gulfjobsites.com/uae/mcp/`, listed in the official MCP registry as `com.gulfjobsites/jobs`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://gulfjobsites.com/uae/mcp/`, listed in the official MCP registry as `com.gulfjobsites/jobs`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

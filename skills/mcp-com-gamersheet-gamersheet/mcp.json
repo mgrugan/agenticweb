@@ -1,0 +1,201 @@
+{
+  "name": "com.gamersheet/gamersheet",
+  "title": "GamerSheet",
+  "description": "AI-built games with step-by-step build guides, agent starter kits and live game market trends.",
+  "url": "https://gamersheet.com/mcp",
+  "tools": [
+    {
+      "name": "search_games",
+      "title": "Search games built with AI",
+      "description": "Search the GamerSheet directory of games built with AI and return short cards, best match first. Use it to find a game similar to an idea, or every game made with a given tool, engine, model, genre or source. Use get_game for one game's full step-by-step guide, list_latest_games to poll for new additions, and list_tools / list_engines / list_categories to find exact filter values. All filters are optional and combine with AND; tool, engine, category and difficulty match case-insensitively on the exact name, model matches a substring, and query requires every keyword (title matches rank higher)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keywords; every word must appear in the title, summary, genre, engine, creator, tools or models. Examples: \"kart racer\", \"multiplayer\", \"roblox obby\". Omit to filter only."
+          },
+          "tool": {
+            "type": "string",
+            "description": "Exact AI tool name as list_tools returns it, e.g. \"Claude Code\", \"Codex\", \"Cursor\", \"Blender MCP\". Case-insensitive."
+          },
+          "engine": {
+            "type": "string",
+            "description": "Exact engine name as list_engines returns it, e.g. \"Unity\", \"Unreal Engine\", \"Godot\". Case-insensitive."
+          },
+          "category": {
+            "type": "string",
+            "description": "Exact genre name as list_categories returns it, e.g. \"Platformer\", \"3D & Simulation\". Case-insensitive."
+          },
+          "model": {
+            "type": "string",
+            "description": "AI model; substring match, so \"Astra\" finds \"GPT-6.3 Astra\"."
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": [
+              "Beginner",
+              "Intermediate",
+              "Advanced"
+            ],
+            "description": "Build difficulty for a newcomer."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "youtube",
+              "tiktok",
+              "x",
+              "reddit"
+            ],
+            "description": "Where the build was shared: a YouTube video, a TikTok video, an X (Twitter) post or thread, or a Reddit thread."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "newest",
+              "market_fit",
+              "profitability"
+            ],
+            "default": "relevance",
+            "description": "relevance = keyword score (catalog order without a query); newest = most recently added; market_fit = best match to what the real game market plays and buys now; profitability = kinds of game that tend to pay back best (estimate). Unscored games sort last."
+          },
+          "min_market_fit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Keep only games with a Market fit score at or above this; unscored games are dropped."
+          },
+          "min_profitability": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Keep only games with a Profitability score (estimate) at or above this; unscored games are dropped."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Max cards returned (1-50, default 10)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.gamersheet_search_games.search"
+    },
+    {
+      "name": "list_latest_games",
+      "title": "Latest additions",
+      "description": "List the games most recently added to GamerSheet, newest first. Use it to see what is new, or to poll: store the date of your last check and pass it as since. Use search_games instead to find games by topic, tool or engine, and get_game for a full guide. Returns {updated (catalog build date), total (matches before limit), results[]}. Each card: slug, title, game, summary, source_type, category (genre), engine, tools, models, difficulty, added (YYYY-MM-DD), url, claimed, market_fit {score 0-100 or null, demand, value, momentum, fit, matched_tags, why}, profitability {score 0-100 or null, estima",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Only games added on or after this date (YYYY-MM-DD, inclusive). Omit for the newest overall."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Max cards returned (1-50, default 10)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.gamersheet_list_latest_games.get"
+    },
+    {
+      "name": "list_tools",
+      "title": "List AI tools",
+      "description": "List every AI tool used by GamerSheet games, grouped by kind, with how many games use each. Use it to get exact tool names for the search_games tool filter, or to see which tools are most used. Use list_engines for game engines as a facet and list_categories for genres. Groups: AI agents, AI chat & models, AI app & game builders, Game engines, MCP servers, 3D, AI images, AI video & animation, AI music, AI sound & voice, Code & libraries, Publish & host. Returns {groups[] {name, url, description, tools[] {name, slug, kind, games (count), url, website, blurb}}}.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "Return only groups whose name contains this text (case-insensitive), e.g. \"3D\", \"MCP servers\", \"music\". Omit for all groups."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.gamersheet_list_tools.get"
+    },
+    {
+      "name": "list_engines",
+      "title": "List game engines",
+      "description": "List the game engines (e.g. Unity, Unreal Engine, Godot, Bevy) that have AI build guides on GamerSheet, with game counts and page links. Use it to get exact names for the search_games engine filter. Use list_tools for AI tools and list_categories for genres. Returns {engines[] {name, language, games (count), url, website, blurb}}. Takes no parameters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.gamersheet_list_engines.get"
+    },
+    {
+      "name": "list_categories",
+      "title": "List genres",
+      "description": "List the game genres on GamerSheet with game counts and page links. Use it to get exact names for the search_games category filter or to see which genres have the most AI-built games. Use get_market_trends for which genres the real market plays. Returns {categories[] {name, games (count), url}}. Takes no parameters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.gamersheet_list_categories.get"
+    },
+    {
+      "name": "get_market_trends",
+      "title": "Live game market trends",
+      "description": "Get what the traditional game market plays and buys right now, and which genres tend to pay back, to judge whether a game idea is worth building. Use it before building (section=insights for the short answer, section=profitability for money). Use get_trend_history instead to see whether a signal is lasting or a one-day spike, and search_games with sort=market_fit or sort=profitability for AI-built games that fit. Without section it returns a compact overview: insights, Steam most-played (live and peak players), paid top sellers (prices), genres by player share, profitability (top genres by typ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "enum": [
+              "trending",
+              "most_played",
+              "top_sellers",
+              "top_sellers_paid",
+              "genres",
+              "new_and_rising",
+              "roblox",
+              "itch",
+              "insights",
+              "sources",
+              "profitability",
+              "top_market_fit",
+              "top_profitability"
+            ],
+            "description": "Return one section in full: insights (what to build), trending, most_played, top_sellers, top_sellers_paid, genres, new_and_rising, roblox, itch, profitability (genre estimates), sources, top_market_fit or top_profitability. Omit for the overview."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 15,
+            "description": "Max rows per list (1-100, default 15)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.gamersheet_get_market_trends.get"
+    }
+  ]
+}

@@ -6,13 +6,13 @@ Official UK economic statistics from the ONS: inflation, GDP growth, unemploymen
 - **Website:** https://developer.ons.gov.uk/
 - **API:** https://api.beta.ons.gov.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Full history of a headline time series
 
-`finance.uk_ons_statistics_series.get` · `GET /v1/data` · passed 3/3 live tests, ~151 ms
+`finance.uk_ons_statistics_series.get` · `GET /v1/data` · passed 3/3 live tests, ~157 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Search ONS publications and data
 
-`finance.uk_ons_statistics_search.search` · `GET /v1/search` · passed 3/3 live tests, ~136 ms
+`finance.uk_ons_statistics_search.search` · `GET /v1/search` · passed 3/3 live tests, ~175 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

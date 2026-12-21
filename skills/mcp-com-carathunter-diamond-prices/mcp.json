@@ -1,13 +1,13 @@
 {
   "name": "com.carathunter/diamond-prices",
   "title": "Carat Hunter",
-  "description": "Latest prices for one certified diamond across 100+ retailers: search, cert lookup, market prices.",
+  "description": "Latest dated prices for one diamond across retailers: search, stone records, typical prices.",
   "url": "https://carathunter.com/mcp",
   "tools": [
     {
       "name": "search_diamonds",
       "title": "Search diamonds",
-      "description": "Search certified diamonds listed by retailers worldwide, with the latest cross-retailer prices we have seen. Returns up to 10 stones with specs, the lowest and highest confirmed price for that exact stone with the date we last saw them, how many retailers list it and a Carat Hunter grade. Prices in US dollars. Retailer names are shown on carathunter.com after a free sign-up; always give the user the link.",
+      "description": "Search certified diamonds listed by retailers worldwide, with the latest cross-retailer prices we have seen. Returns up to 10 stones with specs, the cheapest confirmed price for that exact stone and how much less it is than a typical retailer's, with the date we last saw them, how many retailers list it and a Carat Hunter grade. Prices in US dollars; give region for the shopper's currency, only stones that retailers selling to that region list, and how many of each stone's retailers sell there, and language for the answer's words. Stones with no recently confirmed price are left out. Filters: ",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -87,10 +87,75 @@
             "type": "number",
             "minimum": 0
           },
+          "min_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional: the lowest price, in the region's currency (US dollars without a region). Give this or min_price_usd."
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional: the highest price, in the region's currency (US dollars without a region). Give this or max_price_usd."
+          },
+          "cut": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ID",
+                "EX",
+                "VG",
+                "GD",
+                "FR"
+              ]
+            },
+            "description": "Cut grades to keep: ID ideal, EX excellent, VG very good, GD good, FR fair; e.g. [\"EX\"]"
+          },
+          "lab": {
+            "type": "string",
+            "enum": [
+              "GIA",
+              "IGI",
+              "AGS",
+              "HRD",
+              "GCAL"
+            ],
+            "description": "The grading lab of the report"
+          },
+          "fluorescence": {
+            "type": "string",
+            "enum": [
+              "NON",
+              "FNT",
+              "MED",
+              "STR",
+              "VST"
+            ],
+            "description": "NON none, FNT faint, MED medium, STR strong, VST very strong"
+          },
+          "polish": {
+            "type": "string",
+            "enum": [
+              "EX",
+              "VG",
+              "GD"
+            ],
+            "description": "EX excellent, VG very good, GD good"
+          },
+          "symmetry": {
+            "type": "string",
+            "enum": [
+              "EX",
+              "VG",
+              "GD"
+            ],
+            "description": "EX excellent, VG very good, GD good"
+          },
           "sort": {
             "type": "string",
             "enum": [
               "best",
+              "value",
               "price_low",
               "price_high"
             ],
@@ -101,6 +166,40 @@
             "minimum": 1,
             "maximum": 3,
             "default": 1
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "us",
+              "uk",
+              "au",
+              "ca",
+              "nz",
+              "ie",
+              "sg",
+              "hk",
+              "in",
+              "jp",
+              "fr",
+              "de",
+              "kr",
+              "ae",
+              "mena",
+              "eu"
+            ],
+            "description": "Optional: the shopper's Carat Hunter region (us, uk, au, ca, nz, ie, sg, hk, in, jp, fr, de, kr, ae, mena, eu). Every price is then still every retailer's, the same as the stone's page, in the region's currency, converted from US dollars at a recent exchange rate, so approximate. For a stone with at least three retailers with a recently confirmed price, the answer also says how many of them sell to the region (based there, or whose published shipping covers it); a search lists only stones that at least three of the retailers that sell there list now, and the links open the region's pages. Without it: US dollars."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "fr",
+              "ja",
+              "ko",
+              "ar"
+            ],
+            "description": "Optional: the language of the answer (en, de, fr, ja, ko, ar). Without it: the region's own language, or English."
           }
         },
         "additionalProperties": false
@@ -112,7 +211,7 @@
     {
       "name": "price_check",
       "title": "Market price for a diamond spec",
-      "description": "Typical listed prices for a spec (carat size, colour, clarity, shape, origin) across all retailers Carat Hunter tracks, with the day they were measured, as its insights page shows them: stones with a recently confirmed price, their median and typical range (10th to 90th percentile), how many retailers list them, and how much the same certified stone typically varies between retailers. Carat sizes: 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5 (each the start of a range: 1 covers 1.00 to 1.49ct).",
+      "description": "Typical listed prices for a spec (carat size, colour, clarity, shape, origin) across all retailers Carat Hunter tracks, with the day they were measured, as its insights page shows them: stones with a recently confirmed price, their median and typical range (10th to 90th percentile), how many retailers list them, and how much the same certified stone typically varies between retailers. Carat sizes: 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5. The answer leads with the size itself, as the page does: A \"1 ct\" price is for stones of 0.95 to 1.05 ct, the size the spec pages lead with. The wider band that follo",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -176,6 +275,50 @@
               "natural",
               "lab-grown"
             ]
+          },
+          "quoted_price_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Optional: a price the user was quoted, in US dollars. The answer says how far above or below the typical price it is."
+          },
+          "quoted_price": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Optional: a price the user was quoted, in the region's currency (US dollars without a region). Give this or quoted_price_usd."
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "us",
+              "uk",
+              "au",
+              "ca",
+              "nz",
+              "ie",
+              "sg",
+              "hk",
+              "in",
+              "jp",
+              "fr",
+              "de",
+              "kr",
+              "ae",
+              "mena",
+              "eu"
+            ],
+            "description": "Optional: the shopper's Carat Hunter region. The figures, which cover every retailer as the page does, are then in its currency, converted from US dollars at a recent exchange rate, and the link opens the region's page. Without it: US dollars."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "fr",
+              "ja",
+              "ko",
+              "ar"
+            ],
+            "description": "Optional: the language of the answer (en, de, fr, ja, ko, ar). Without it: the region's own language, or English."
           }
         },
         "required": [
@@ -200,7 +343,7 @@
     {
       "name": "market_overview",
       "title": "Diamond market overview",
-      "description": "How many diamonds and retailers Carat Hunter currently tracks, from its latest weekly market report.",
+      "description": "How many certified diamonds are for sale now and from how many retailers, the figures Carat Hunter states everywhere, with a link to the latest weekly market report.",
       "inputSchema": {
         "type": "object",
         "properties": {},

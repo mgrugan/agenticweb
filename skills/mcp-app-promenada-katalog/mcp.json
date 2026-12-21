@@ -1,0 +1,181 @@
+{
+  "name": "app.promenada/katalog",
+  "title": "Promenada",
+  "description": "Fashion, shoes and accessories from Serbian online stores: search, verified deals, prices in RSD.",
+  "url": "https://promenada.app/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Pretraga proizvoda",
+      "description": "Pretražuje proizvode brendova u ponudi prodavnica u Srbiji (odeća, obuća, satovi, nakit, lepota, tehnika, kuća…). Upit je prirodnim rečima, na srpskom ili engleskom (npr. „crna kožna torba“, „muški sat do 20000“). Cene su u RSD. Svaki proizvod ima `url`: svoju stranicu na Promenadi, sa koje kupac ide u prodavnicu.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Šta kupac traži, prirodnim rečima"
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "muski",
+              "zenski",
+              "deca"
+            ],
+            "description": "Za koga: muški, ženski ili dečiji proizvodi"
+          },
+          "color": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "Boja na srpskom ili engleskom („crna“, „navy“)"
+          },
+          "category": {
+            "type": "string",
+            "description": "Ključ kategorije (npr. „obuca“) ili njen naziv"
+          },
+          "brand": {
+            "type": "string",
+            "description": "Slug ili naziv brenda (npr. „fossil“)"
+          },
+          "min_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Najniža cena u RSD"
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Najviša cena u RSD"
+          },
+          "on_sale": {
+            "type": "boolean",
+            "description": "Samo proizvodi na popustu"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Najviše rezultata (1–20, podrazumevano 10)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.katalog_search_products.search"
+    },
+    {
+      "name": "list_brands",
+      "title": "Brendovi",
+      "description": "Brendovi koje Promenada ima u ponudi, sa kratkim opisom na srpskom i brojem proizvoda. Bez parametara: najveći brendovi; `query` traži po imenu; `category` daje najveće brendove u kategoriji.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Deo imena brenda"
+          },
+          "category": {
+            "type": "string",
+            "description": "Ključ ili naziv kategorije"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Najviše rezultata (1–20, podrazumevano 10)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.katalog_list_brands.get"
+    },
+    {
+      "name": "list_deals",
+      "title": "Provereni popusti",
+      "description": "Proizvodi na popustu, samo provereni: cena je stvarno pala u odnosu na najnižu cenu u 30 dana pre sniženja. Najveći popusti prvi, najviše 3 po brendu. Pokriva akcije, sniženja, popuste i rasprodaje.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Ključ ili naziv kategorije"
+          },
+          "brand": {
+            "type": "string",
+            "description": "Slug ili naziv brenda"
+          },
+          "min_discount": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 80,
+            "description": "Najmanji popust u % (podrazumevano 20)"
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Najviša cena u RSD"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Najviše rezultata (1–20, podrazumevano 10)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.katalog_list_deals.get"
+    },
+    {
+      "name": "list_categories",
+      "title": "Kategorije",
+      "description": "Sve kategorije kataloga sa brojem proizvoda i linkom. Ključ kategorije je vrednost filtera `category`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.katalog_list_categories.get"
+    },
+    {
+      "name": "search",
+      "title": "Pretraga (za deep research)",
+      "description": "Pretraga proizvoda u obliku za istraživanje (deep research): vraća {results: [{id, title, url}]}.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Šta kupac traži"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.katalog_search.search"
+    }
+  ]
+}

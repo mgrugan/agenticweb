@@ -1,8 +1,8 @@
 # Maxwell Directory (x402 + MCP)
 
-Local providers worldwide, plus travel and public data. Free search; paid answers via x402.
+Ski-trip plans, lift prices, 700+ live feeds, 300k+ restaurants & menus, public records via x402.
 
-Hosted MCP server `https://api.maxwellinternational.ai/mcp`, listed in the official MCP registry as `ai.maxwellinternational/data`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://api.maxwellinternational.ai/mcp`, listed in the official MCP registry as `ai.maxwellinternational/data`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

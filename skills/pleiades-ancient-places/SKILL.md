@@ -6,13 +6,13 @@ Get the names, location, time periods and references for places of the ancient G
 - **Website:** https://pleiades.stoa.org/help/api
 - **API:** https://pleiades.stoa.org
 - **robots.txt:** 9 rules apply, crawl delay 3s
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one ancient place
 
-`education.pleiades_ancient_pla_history.get` · `GET /places/{id}/json` · passed 3/3 live tests, ~342 ms
+`education.pleiades_ancient_pla_history.get` · `GET /places/{id}/json` · passed 3/3 live tests, ~358 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

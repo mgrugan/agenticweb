@@ -1,0 +1,221 @@
+{
+  "name": "br.com.emitta/nfse",
+  "title": "Emitta: NFS-e e orçamento de serviço",
+  "description": "NFS-e e impostos do serviço no Brasil, grátis e sem login: ISS, Simples, CNPJ, retenções e XML.",
+  "url": "https://mcp.emitta.com.br/mcp",
+  "tools": [
+    {
+      "name": "prazos_e_regras_nfse",
+      "title": "Prazos e regras da NFS-e",
+      "description": "Explica como emitir nota de serviço no padrão nacional: Emissor Nacional, gov.br prata ou ouro, quando precisa de certificado, a regra em vigor desde 01/11/2026 para ME e EPP do Simples, IBS e CBS no Simples em 2027, as notas de locação, condomínio e bens imateriais a partir de 01/01/2027 e os guias com o passo a passo.",
+      "inputSchema": {
+        "properties": {
+          "municipio_ou_uf": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Cidade ou UF (ex.: Campinas, SP, Bahia). Vazio = Brasil.",
+            "title": "Municipio Ou Uf"
+          }
+        },
+        "title": "prazos_e_regras_nfseArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.nfse_prazos_e_regras_nfse.get"
+    },
+    {
+      "name": "comecar_no_emitta",
+      "title": "Como emitir uma NFS-e pelo Emitta",
+      "description": "Diz como emitir uma NFS-e pelo Emitta, passo a passo. Este conector não emite nota. A resposta mostra antes o Emissor Nacional, gratuito, do governo, a nota do MEI para pessoa física a partir de 2027 e o Emissor Nacional obrigatório para ME e EPP do Simples.",
+      "inputSchema": {
+        "properties": {},
+        "title": "comecar_no_emittaArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.nfse_comecar_no_emitta.get"
+    },
+    {
+      "name": "duvida_de_imposto_do_servico",
+      "title": "Dúvidas de imposto do serviço",
+      "description": "Responde dúvidas de imposto de quem presta serviço no Brasil, com dados oficiais e a data de cada base: (1) a alíquota de ISS de um serviço num município (arquivo de alíquotas do Portal da NFS-e); (2) o Simples Nacional de serviço, Anexos III, IV e V: anexo (III ou V pelo fator r; IV para advocacia, limpeza, conservação, vigilância, obras e construção, paisagismo e decoração de interiores), faixa e alíquota efetiva a partir do faturamento de 12 meses (LC 123/2006), e o DAS do mês quando há a receita do mês; no MEI, dá o limite de faturamento e de empregados do ano e a regra da nota para pessoa",
+      "inputSchema": {
+        "properties": {
+          "municipio": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Município (ex.: Campinas, Campinas/SP) ou código IBGE de 7 dígitos.",
+            "title": "Municipio"
+          },
+          "uf": {
+            "anyOf": [
+              {
+                "maxLength": 30,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "UF do município, sigla ou nome (ex.: SP). Precisa quando o nome se repete.",
+            "title": "Uf"
+          },
+          "servico": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "O serviço prestado, em palavras (ex.: psicologia, consultoria em informática) ou o código de tributação nacional cTribNac (04.16.01 ou 041601) ou o subitem da LC 116 (4.16).",
+            "title": "Servico"
+          },
+          "faturamento_12_meses": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Faturamento (receita bruta) dos últimos 12 meses, em reais, para o Simples Nacional.",
+            "title": "Faturamento 12 Meses"
+          },
+          "folha_12_meses": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Folha de salários dos últimos 12 meses, com pró-labore e encargos, em reais, para o fator r.",
+            "title": "Folha 12 Meses"
+          },
+          "receita_do_mes": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Receita do mês, em reais, para estimar o DAS do mês. Opcional.",
+            "title": "Receita Do Mes"
+          },
+          "atividade": {
+            "default": "fator_r",
+            "description": "fator_r (padrão: o anexo sai do fator r; saúde e arquitetura do § 5º-B, programas e sites do § 5º-D, engenharia, consultoria, publicidade e outras do § 5º-I), anexo_iii (atividades do § 5º-B que vão direto ao Anexo III, sem fator r, como escolas, agências de viagem, instalação e manutenção) ou contabilidade (escritório de contabilidade).",
+            "enum": [
+              "fator_r",
+              "anexo_iii",
+              "contabilidade"
+            ],
+            "title": "Atividade",
+            "type": "string"
+          },
+          "mei": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "true quando a pessoa é MEI hoje (ou quer ser). Vazio = não informado. A ocupação na lista do MEI é conferida pelo serviço informado no campo servico.",
+            "title": "Mei"
+          },
+          "pergunta": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A pergunta da pessoa, curta. Não volta na resposta e não muda a conta: o MEI vem do campo mei e o serviço do campo servico. Pergunta sobre IBS, CBS, reforma ou de 2027 em diante traz o detalhe da reforma tributária.",
+            "title": "Pergunta"
+          },
+          "ano": {
+            "anyOf": [
+              {
+                "maximum": 2033,
+                "minimum": 2026,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Ano da competência, de 2026 a 2033, quando a pessoa pergunta por um ano (ex.: 2027). Vazio = o ano de hoje em Brasília.",
+            "title": "Ano"
+          },
+          "regime": {
+            "anyOf": [
+              {
+                "enum": [
+                  "simples",
+                  "lucro_presumido",
+                  "lucro_real"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "simples, lucro_presumido ou lucro_real. Vazio = não informado. O MEI fica no campo mei. Com lucro_presumido ou lucro_real não há conta do Simples, e a reforma tributária sai para quem está fora do Simples.",
+            "title": "Regime"
+          }
+        },
+        "title": "duvida_de_imposto_do_servicoArguments",
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.nfse_duvida_de_imposto_do_servico.get"
+    }
+  ]
+}

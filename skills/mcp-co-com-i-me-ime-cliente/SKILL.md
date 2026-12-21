@@ -2,7 +2,7 @@
 
 Search the I-ME medical equipment catalog (Colombia), get datasheets and request quotes.
 
-Hosted MCP server `https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/mcp-cliente`, listed in the official MCP registry as `co.com.i-me/ime-cliente`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://nnfbucwiasuggyfoyydo.supabase.co/functions/v1/mcp-cliente`, listed in the official MCP registry as `co.com.i-me/ime-cliente`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

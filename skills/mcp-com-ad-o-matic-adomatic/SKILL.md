@@ -1,8 +1,8 @@
-# Ad-o-matic Free Mobile App Cross-Promotion
+# Ad-o-matic Free Cross-Promotion (Apps & Websites)
 
-Free 1-line P2P mobile app cross-promotion (Android, iOS, Flutter, React Native). Zero tracking.
+Free 1-line cross-promotion for mobile apps and verified websites via AI agents. Zero tracking.
 
-Hosted MCP server `https://ad-o-matic.com/mcp`, listed in the official MCP registry as `com.ad-o-matic/adomatic`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ad-o-matic.com/mcp`, listed in the official MCP registry as `com.ad-o-matic/adomatic`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

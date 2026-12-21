@@ -6,13 +6,13 @@ BtcTurk, Turkey's largest crypto exchange: prices in Turkish lira and USDT, orde
 - **Website:** https://docs.btcturk.com/
 - **API:** https://api.btcturk.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest price, bid, ask, daily high, low and volume for a pair
 
-`finance.btcturk_market_data_prices.get` · `GET /api/v2/ticker` · passed 3/3 live tests, ~209 ms
+`finance.btcturk_market_data_prices.get` · `GET /api/v2/ticker` · passed 3/3 live tests, ~213 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Order book for a pair
 
-`finance.btcturk_market_data_orderbook.get` · `GET /api/v2/orderbook` · passed 3/3 live tests, ~222 ms
+`finance.btcturk_market_data_orderbook.get` · `GET /api/v2/orderbook` · passed 3/3 live tests, ~198 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Example:
 
 ### Most recent trades for a pair
 
-`finance.btcturk_market_data_trades.list` · `GET /api/v2/trades` · passed 3/3 live tests, ~221 ms
+`finance.btcturk_market_data_trades.list` · `GET /api/v2/trades` · passed 3/3 live tests, ~285 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

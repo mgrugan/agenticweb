@@ -6,13 +6,32 @@ Read and compare national constitutions, including the US Constitution: find a c
 - **Website:** https://www.constituteproject.org
 - **API:** https://www.constituteproject.org
 - **robots.txt:** 9 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
+### Find the constitutions of a country
+
+`government.constitute_project_constitutions.list` · `GET /service/constitutions` · passed 3/3 live tests, ~197 ms
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `country` | yes | string | `"United_States_of_America"` |
+
+Example:
+
+```json
+{
+  "action": "government.constitute_project_constitutions.list",
+  "inputs": {
+    "country": "United_States_of_America"
+  }
+}
+```
+
 ### Get the full text of a constitution
 
-`government.constitute_project_constitutions.get` · `GET /service/html` · passed 3/3 live tests, ~1901 ms
+`government.constitute_project_constitutions.get` · `GET /service/html` · passed 3/3 live tests, ~462 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +50,7 @@ Example:
 
 ### List the topics used to compare constitutions
 
-`government.constitute_project_constitutions.list` · `GET /service/topics` · passed 3/3 live tests, ~60 ms
+`government.constitute_project_constitutions2.list` · `GET /service/topics` · passed 3/3 live tests, ~135 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -41,7 +60,7 @@ Example:
 
 ```json
 {
-  "action": "government.constitute_project_constitutions.list",
+  "action": "government.constitute_project_constitutions2.list",
   "inputs": {
     "lang": "en"
   }
@@ -52,8 +71,4 @@ Example:
 
 Crawled 3 page(s) on https://www.constituteproject.org.
 Forms found: 1 (0 search).
-
-## Not used
-
-- `/service/constitutions`: failed live test: empty list
 

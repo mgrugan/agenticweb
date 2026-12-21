@@ -6,13 +6,13 @@ Open data published by data.mo.gov: search its datasets and read their rows.
 - **Website:** https://data.mo.gov
 - **API:** https://data.mo.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Solicitor Product List with Assigned Wholesaler
 
-`government.data_mo_data_top1.get` · `GET /resource/gfq7-aa86.json` · passed 3/3 live tests, ~386 ms
+`government.data_mo_data_top1.get` · `GET /resource/gfq7-aa86.json` · passed 3/3 live tests, ~604 ms
 
 Active list of products sold by the associated solicitor to the wholesaler.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Missouri Active Alcohol License Data
 
-`government.data_mo_data_top2.get` · `GET /resource/yyhn-562y.json` · passed 3/3 live tests, ~279 ms
+`government.data_mo_data_top2.get` · `GET /resource/yyhn-562y.json` · passed 3/3 live tests, ~599 ms
 
 Current license information of businesses involved in the manufacture, shipping, and/or sale of alcohol in the State of Missouri
 
@@ -42,7 +42,7 @@ Example:
 
 ### Missouri Beer, Wine and Liquor Wholesaler List with Zip Code
 
-`government.data_mo_data_top3.get` · `GET /resource/fkt2-8smh.json` · passed 3/3 live tests, ~138 ms
+`government.data_mo_data_top3.get` · `GET /resource/fkt2-8smh.json` · passed 3/3 live tests, ~625 ms
 
 Listing of current Missouri beer, wine and liquor wholesalers with their associated zip codes. This listing is updated daily.
 
@@ -55,22 +55,9 @@ Example:
 }
 ```
 
-### Child Support Lien List
-
-`government.data_mo_data_top4.get` · `GET /resource/7t5a-79ri.json` · passed 3/3 live tests, ~172 ms
-
-Example:
-
-```json
-{
-  "action": "government.data_mo_data_top4.get",
-  "inputs": {}
-}
-```
-
 ### Search the datasets published on data.mo.gov
 
-`government.data_mo_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~60 ms
+`government.data_mo_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~67 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -93,7 +80,7 @@ Example:
 
 ### Get rows from any dataset on data.mo.gov
 
-`government.data_mo_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~224 ms
+`government.data_mo_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~436 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -115,4 +102,8 @@ Example:
 Crawled 1 page(s) on https://data.mo.gov.
 Forms found: 2 (2 search).
 OpenSearch: https://data.mo.gov/opensearch.xml
+
+## Not used
+
+- `/resource/7t5a-79ri.json`: failed live test: timeout
 

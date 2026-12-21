@@ -6,13 +6,13 @@ Search Western Australian government datasets.
 - **Website:** https://catalogue.data.wa.gov.au/
 - **API:** https://catalogue.data.wa.gov.au
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search datasets
 
-`data.au_western_australia_catalog.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~500 ms
+`data.au_western_australia_catalog.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~518 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -7,16 +7,16 @@
     {
       "name": "search_cbtc_projects",
       "title": "Search CBTC projects",
-      "description": "Find metro projects by line, city, supplier or evidence status. Returns stable IDs, city coordinates, public sources and dated milestones. 查询全球 CBTC 项目。",
+      "description": "Find projects by city, supplier, product or line. For product guides use view=suppliers. For iframe code use view=embeds. 查询项目、供应商、嵌入代码。",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "query": {
-            "description": "Keywords in English or Chinese, e.g. Beijing 10 or 北京10号线. All terms must match.",
+            "description": "Keywords in English or Chinese, e.g. Beijing 10 or 北京10号线. Exact IDs, route names and CBTCBook profile URLs are supported.",
             "type": "string",
             "minLength": 1,
-            "maxLength": 90
+            "maxLength": 160
           },
           "country": {
             "description": "Exact country or area, e.g. China, US, Japan, South Korea. Hong Kong is listed separately.",
@@ -37,24 +37,30 @@
             "maxLength": 90
           },
           "limit": {
-            "default": 5,
             "type": "integer",
             "minimum": 1,
             "maximum": 12
           },
           "offset": {
-            "default": 0,
             "type": "integer",
             "minimum": 0,
             "maximum": 100000
           },
           "language": {
-            "default": "en",
             "description": "Language for summaries and guidance. Source names and notes keep original wording.",
             "type": "string",
             "enum": [
               "en",
               "zh"
+            ]
+          },
+          "view": {
+            "description": "Default projects. For suppliers or embeds use only query, e.g. SelTrac or headway. Omit query to list the whole guide.",
+            "type": "string",
+            "enum": [
+              "projects",
+              "suppliers",
+              "embeds"
             ]
           },
           "id": {
@@ -82,14 +88,14 @@
       "title": "Find public contract prices",
       "description": "Find nominal CBTC prices, winning bids and supplier shares by project or location. Returns original currency, boundary and sources. 查询公开合同与中标价。",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "query": {
-            "description": "Keywords in English or Chinese, e.g. Beijing 10 or 北京10号线. All terms must match.",
+            "description": "Keywords in English or Chinese, e.g. Beijing 10 or 北京10号线. Exact IDs, route names and CBTCBook profile URLs are supported.",
             "type": "string",
             "minLength": 1,
-            "maxLength": 90
+            "maxLength": 160
           },
           "country": {
             "description": "Exact country or area, e.g. China, US, Japan, South Korea. Hong Kong is listed separately.",
@@ -110,19 +116,16 @@
             "maxLength": 90
           },
           "limit": {
-            "default": 5,
             "type": "integer",
             "minimum": 1,
             "maximum": 12
           },
           "offset": {
-            "default": 0,
             "type": "integer",
             "minimum": 0,
             "maximum": 100000
           },
           "language": {
-            "default": "en",
             "description": "Language for summaries and guidance. Source names and notes keep original wording.",
             "type": "string",
             "enum": [
@@ -136,7 +139,9 @@
           },
           "project_id": {
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,48}$"
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Prefer records[].id, e.g. seven. A unique city + route or a CBTCBook profile or map record URL also works."
           },
           "currency": {
             "type": "string",
@@ -169,41 +174,40 @@
       "title": "Calculate planning headway",
       "description": "Estimate interval and trains per hour from one-direction line, station and terminal constraints plus margin. For planning examples only. 计算计划行车间隔。",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "line_seconds": {
+            "description": "Line interval (s, 1–3600)",
             "type": "number",
             "minimum": 1,
-            "maximum": 3600,
-            "description": "Line interval (s)"
+            "maximum": 3600
           },
           "dwell_seconds": {
+            "description": "Station dwell (s, 0–3600)",
             "type": "number",
             "minimum": 0,
-            "maximum": 3600,
-            "description": "Station dwell (s)"
+            "maximum": 3600
           },
           "clearance_seconds": {
+            "description": "Station clearance (s, 0–3600)",
             "type": "number",
             "minimum": 0,
-            "maximum": 3600,
-            "description": "Station clearance (s)"
+            "maximum": 3600
           },
           "terminal_seconds": {
+            "description": "Terminal interval (s, 1–3600)",
             "type": "number",
             "minimum": 1,
-            "maximum": 3600,
-            "description": "Terminal interval (s)"
+            "maximum": 3600
           },
           "margin_seconds": {
+            "description": "Recovery margin (s, 0–3600)",
             "type": "number",
             "minimum": 0,
-            "maximum": 3600,
-            "description": "Recovery margin (s)"
+            "maximum": 3600
           },
           "language": {
-            "default": "en",
             "description": "Language for summaries and guidance. Source names and notes keep original wording.",
             "type": "string",
             "enum": [
@@ -236,35 +240,34 @@
       "title": "Calculate passenger capacity",
       "description": "Estimate directional hourly throughput from headway, train size and loading. Enter 85 for 85 percent. Uniform service planning example. 计算单向小时运能。",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "headway_seconds": {
+            "description": "Train headway (s, 1–7200)",
             "type": "number",
             "minimum": 1,
-            "maximum": 7200,
-            "description": "Train headway (s)"
+            "maximum": 7200
           },
           "cars_per_train": {
+            "description": "Cars per train (cars, 1–50)",
             "type": "integer",
             "minimum": 1,
-            "maximum": 50,
-            "description": "Cars per train (cars)"
+            "maximum": 50
           },
           "rated_passengers_per_car": {
+            "description": "Rated passengers per car (pax, 1–1000)",
             "type": "integer",
             "minimum": 1,
-            "maximum": 1000,
-            "description": "Rated passengers per car (pax)"
+            "maximum": 1000
           },
           "load_percent": {
+            "description": "Target load (%, 0–100)",
             "type": "number",
             "minimum": 0,
-            "maximum": 100,
-            "description": "Target load (%)"
+            "maximum": 100
           },
           "language": {
-            "default": "en",
             "description": "Language for summaries and guidance. Source names and notes keep original wording.",
             "type": "string",
             "enum": [

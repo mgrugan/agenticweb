@@ -6,13 +6,13 @@ Hosted federal and state layers: Opportunity Zone tracts, Low-Income Housing Tax
 - **Website:** https://hudgis-hud.opendata.arcgis.com/
 - **API:** https://services.arcgis.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Check whether a census tract is a federal Opportunity Zone
 
-`government.us_arcgis_hud_treasu_tax_incentives.get` · `GET /VTyQ9soqVukalItT/arcgis/rest/services/Opportunity_Zones/FeatureServer/13/query` · passed 3/3 live tests, ~34 ms
+`government.us_arcgis_hud_treasu_tax_incentives.get` · `GET /VTyQ9soqVukalItT/arcgis/rest/services/Opportunity_Zones/FeatureServer/13/query` · passed 3/3 live tests, ~68 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Example:
 
 ### Low-Income Housing Tax Credit properties
 
-`government.us_arcgis_hud_treasu_tax_incentives2.get` · `GET /VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0/query` · passed 3/3 live tests, ~32 ms
+`government.us_arcgis_hud_treasu_tax_incentives2.get` · `GET /VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0/query` · passed 3/3 live tests, ~30 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -66,7 +66,7 @@ Example:
 
 ### Check whether a tract is a LIHTC Qualified Census Tract
 
-`government.us_arcgis_hud_treasu_tax_incentives3.get` · `GET /VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0/query` · passed 3/3 live tests, ~44 ms
+`government.us_arcgis_hud_treasu_tax_incentives3.get` · `GET /VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0/query` · passed 3/3 live tests, ~87 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Example:
 
 ### FDIC minority depository institutions
 
-`government.us_arcgis_hud_treasu_banks.get` · `GET /VTyQ9soqVukalItT/arcgis/rest/services/FDIC_Minority_Depositories/FeatureServer/0/query` · passed 3/3 live tests, ~119 ms
+`government.us_arcgis_hud_treasu_banks.get` · `GET /VTyQ9soqVukalItT/arcgis/rest/services/FDIC_Minority_Depositories/FeatureServer/0/query` · passed 3/3 live tests, ~83 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -120,7 +120,7 @@ Example:
 
 ### Texas cities that collect local sales tax
 
-`government.us_arcgis_hud_treasu_sales_tax.get` · `GET /8BKVd7DzccTE7TwW/arcgis/rest/services/Sales_Tax_Boundaries/FeatureServer/1/query` · passed 3/3 live tests, ~66 ms
+`government.us_arcgis_hud_treasu_sales_tax.get` · `GET /8BKVd7DzccTE7TwW/arcgis/rest/services/Sales_Tax_Boundaries/FeatureServer/1/query` · passed 3/3 live tests, ~35 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

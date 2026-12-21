@@ -6,13 +6,13 @@ Clean, standardise and geocode street addresses in British Columbia, Canada, wit
 - **Website:** https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder
 - **API:** https://geocoder.api.gov.bc.ca
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Standardise and geocode a BC address
 
-`places.bc_address_geocoder_geocoding.get` · `GET /addresses.json` · passed 3/3 live tests, ~255 ms
+`places.bc_address_geocoder_geocoding.get` · `GET /addresses.json` · passed 3/3 live tests, ~307 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Search the joint catalogue of Swedish research and public libraries for books an
 - **Website:** https://libris.kb.se/help/xsearch_eng.jsp
 - **API:** https://libris.kb.se
 - **robots.txt:** 3 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the Swedish library catalogue
 
-`education.se_libris_library.search` · `GET /xsearch` · passed 3/3 live tests, ~215 ms
+`education.se_libris_library.search` · `GET /xsearch` · passed 3/3 live tests, ~193 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -6,13 +6,13 @@ Norwegian parliament data: sessions, parties, committees and representatives for
 - **Website:** https://data.stortinget.no/
 - **API:** https://data.stortinget.no
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List parliamentary sessions with their dates
 
-`government.stortinget_norway_pa_parliament.get` · `GET /eksport/sesjoner` · passed 3/3 live tests, ~581 ms
+`government.stortinget_norway_pa_parliament.get` · `GET /eksport/sesjoner` · passed 3/3 live tests, ~280 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### List parties represented in a session
 
-`government.stortinget_norway_pa_parliament2.get` · `GET /eksport/partier` · passed 3/3 live tests, ~517 ms
+`government.stortinget_norway_pa_parliament2.get` · `GET /eksport/partier` · passed 3/3 live tests, ~505 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Example:
 
 ### List standing committees in a session
 
-`government.stortinget_norway_pa_parliament3.get` · `GET /eksport/komiteer` · passed 3/3 live tests, ~612 ms
+`government.stortinget_norway_pa_parliament3.get` · `GET /eksport/komiteer` · passed 3/3 live tests, ~256 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Example:
 
 ### List members of parliament for a parliamentary period
 
-`government.stortinget_norway_pa_parliament4.get` · `GET /eksport/representanter` · passed 3/3 live tests, ~483 ms
+`government.stortinget_norway_pa_parliament4.get` · `GET /eksport/representanter` · passed 3/3 live tests, ~355 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

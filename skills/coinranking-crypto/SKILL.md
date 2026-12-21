@@ -6,13 +6,13 @@ Cryptocurrency rankings with prices, market caps and 24-hour changes.
 - **Website:** https://developers.coinranking.com/api/documentation
 - **API:** https://api.coinranking.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Coins ranked by market cap
 
-`finance.coinranking_crypto_prices.list` · `GET /v2/coins` · passed 3/3 live tests, ~141 ms
+`finance.coinranking_crypto_prices.list` · `GET /v2/coins` · passed 3/3 live tests, ~165 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

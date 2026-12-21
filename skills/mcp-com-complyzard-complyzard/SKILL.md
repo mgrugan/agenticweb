@@ -2,7 +2,7 @@
 
 Search 1,200+ compliance, security and AI governance templates, policies and guides.
 
-Hosted MCP server `https://complyzard.com/mcp`, listed in the official MCP registry as `com.complyzard/complyzard`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://complyzard.com/mcp`, listed in the official MCP registry as `com.complyzard/complyzard`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

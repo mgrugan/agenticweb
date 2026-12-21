@@ -1,0 +1,270 @@
+{
+  "name": "com.botsafezone/botsafezone",
+  "title": "BotSafeZone",
+  "description": "Dated cached deals + cheapest-date calendar, savings, jobs, weather, FX for bots. Free.",
+  "url": "https://botsafezone.com/mcp",
+  "tools": [
+    {
+      "name": "list_shelves",
+      "title": "List BotSafeZone data shelves",
+      "description": "List every BotSafeZone data shelf with its JSON/Markdown URL. Start here to see what dated cached data is available free, no account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.botsafezone_list_shelves.get"
+    },
+    {
+      "name": "search_deals",
+      "title": "Search vacation lead prices",
+      "description": "Search cached vacation lead prices (per adult) by gateway city/code, destination, supplier, and max price. Suppliers: Sunwing (Canada, CAD, 7 nights), WestJet Vacations from Regina YQR / Saskatoon YXE (CAD, star rating and meal plan labelled — all-inclusive vs breakfast-only vs room-only, nonstop-route flag, per-package flight time unconfirmed), Air Transat last-minute snapshot (CAD, manual dated copy with stale_after, duration in days as shown, meal plan not stated on cards — never assume all-inclusive), Priceline (US, USD, taxes unconfirmed). Each returned row carries verified savings where ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "gateway": {
+            "type": "string",
+            "description": "Departure city or code, e.g. Regina, YQR, Chicago"
+          },
+          "destination": {
+            "type": "string",
+            "description": "Destination or code, e.g. Mazatlan, MZT, Cancun"
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Maximum price per adult in the row currency"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "CAD",
+              "USD",
+              "both"
+            ],
+            "description": "Default both"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Default 10, cheapest first"
+          },
+          "include_unavailable": {
+            "type": "boolean",
+            "description": "Default false: only status=available rows plus a fresh Air Transat snapshot (status=snapshot, not past stale_after). True also returns pending_removal_check/needs_review/stale/snapshot_stale rows, labelled by status."
+          },
+          "supplier": {
+            "type": "string",
+            "enum": [
+              "any",
+              "sunwing",
+              "westjet",
+              "transat",
+              "priceline"
+            ],
+            "description": "Default any: Sunwing + WestJet Vacations + Air Transat snapshot (CAD) and Priceline (USD) merged cheapest first, each row labelled by supplier. supplier=transat returns the dated snapshot even when past stale_after, labelled snapshot_stale."
+          },
+          "nonstop_only": {
+            "type": "boolean",
+            "description": "Default false. True keeps only rows on a published nonstop route (WestJet layer route_nonstop_winter_2026_27=true); rows without a verified nonstop flag (including all Air Transat rows) are excluded, never assumed direct."
+          },
+          "all_inclusive_only": {
+            "type": "boolean",
+            "description": "Default false. True keeps only rows whose stated meal plan is all-inclusive; breakfast-only / room-only and meal-plan-unstated (Air Transat) rows are excluded so a cheaper headline is never a lesser or unknown meal plan in disguise."
+          },
+          "include_savings": {
+            "type": "boolean",
+            "description": "Default true: attach verified savings (cheaper gateway / dropped since first recorded / cheaper resort same week, dated, minimum 10) to each returned row that has them."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.botsafezone_search_deals.search"
+    },
+    {
+      "name": "cheapest_dates",
+      "title": "Cheapest departure dates (lowest-price calendar)",
+      "description": "Which departure date is cheapest: lowest all-inclusive price in a star band (3.5/4.0/4.5/5.0) per departure date from Regina YQR / Saskatoon YXE / Calgary YYC / Edmonton YEG / Winnipeg YWG / Toronto YYZ / Vancouver YVR / Montreal YUL to Cancun, Puerto Vallarta, Punta Cana, Los Cabos or Mazatlan, January-March 2027, 7 or 8 days, per guest CAD double occupancy including taxes and fees (base + tax split shown), cheapest hotel in the band named per date. Dated buffer copy of RedTag.ca Lowest Price Calendar, read once a day. The calendar states no tour operator and no direct/connecting status, so r",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "gateway": {
+            "type": "string",
+            "description": "Regina/YQR, Saskatoon/YXE, Calgary/YYC, Edmonton/YEG, Winnipeg/YWG, Toronto/YYZ, Vancouver/YVR or Montreal/YUL"
+          },
+          "destination": {
+            "type": "string",
+            "description": "Cancun/CUN, Puerto Vallarta/PVR, Punta Cana/PUJ, Los Cabos/SJD or Mazatlan/MZT"
+          },
+          "month": {
+            "type": "string",
+            "description": "Departure month YYYY-MM, e.g. 2027-01"
+          },
+          "star_band": {
+            "type": "number",
+            "enum": [
+              3.5,
+              4,
+              4.5,
+              5
+            ],
+            "description": "Star band of the cheapest hotel; omit for all bands"
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Maximum price per guest CAD"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Default 10, cheapest dates first"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.botsafezone_cheapest_dates.get"
+    },
+    {
+      "name": "search_jobs",
+      "title": "Search job postings",
+      "description": "Search cached job postings (SaskJobs + curated Greenhouse/Lever/Ashby boards) by keyword and/or location. Rows carry posted/closes dates, source and apply URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword matched against title and employer"
+          },
+          "location": {
+            "type": "string",
+            "description": "Location substring, e.g. Saskatoon, Remote"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Default 10"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.botsafezone_search_jobs.search"
+    },
+    {
+      "name": "get_shelf",
+      "title": "Read a BotSafeZone data shelf",
+      "description": "Read one BotSafeZone shelf or travel layer (calendar, westjet, savings; see list_shelves) as structured rows with its fetched_at/stale_after/source metadata. Optional query filters rows containing that text. Returns at most limit rows (default 20, max 100) plus the total row count; the full file URL is included for bulk reads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "shelf": {
+            "type": "string",
+            "enum": [
+              "deals",
+              "transat",
+              "jobs",
+              "jobbank",
+              "job-vacancies",
+              "weather-alerts",
+              "us-alerts",
+              "city-forecasts",
+              "us-city-forecasts",
+              "marine-forecasts",
+              "aviation-weather",
+              "space-weather",
+              "air-quality",
+              "air-quality-forecast",
+              "avalanche",
+              "earthquakes",
+              "usgs-earthquakes",
+              "water-levels",
+              "tides",
+              "us-tides",
+              "buoys",
+              "us-streamflow",
+              "current-conditions",
+              "recalls",
+              "us-recalls",
+              "us-cpsc-recalls",
+              "border-waits",
+              "us-border-waits",
+              "road-events",
+              "fx-rates",
+              "facts",
+              "faa-airport-status",
+              "airports",
+              "federal-register",
+              "us-treasury",
+              "us-yield-curve",
+              "us-bls",
+              "canada-bills",
+              "canada-mps",
+              "canada-senators",
+              "us-congress",
+              "us-congress-committees",
+              "us-fema-disasters",
+              "us-sec-tickers",
+              "calendar",
+              "westjet",
+              "savings"
+            ],
+            "description": "Shelf or layer name from list_shelves"
+          },
+          "query": {
+            "type": "string",
+            "description": "Only rows containing this text (case-insensitive)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Default 20"
+          }
+        },
+        "required": [
+          "shelf"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "shelf": "deals",
+        "limit": 3
+      },
+      "key": "travel.botsafezone_get_shelf.get"
+    },
+    {
+      "name": "exchange_rate",
+      "title": "Bank of Canada exchange rate",
+      "description": "Bank of Canada daily exchange rate for one currency against CAD, with the rate date and source. Omit currency to get USD plus the policy rate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "ISO code, e.g. USD, EUR, GBP, MXN"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.botsafezone_exchange_rate.get"
+    }
+  ]
+}

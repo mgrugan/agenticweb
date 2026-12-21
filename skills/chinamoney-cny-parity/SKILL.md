@@ -6,13 +6,13 @@ The official daily central parity rates of the Chinese yuan (renminbi) against m
 - **Website:** https://www.chinamoney.com.cn/english/bmkcpr/
 - **API:** https://www.chinamoney.com.cn
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Today's yuan central parity rates
 
-`finance.chinamoney_cny_parit_fx.get` · `GET /r/cms/www/chinamoney/data/fx/ccpr.json` · passed 3/3 live tests, ~486 ms
+`finance.chinamoney_cny_parit_fx.get` · `GET /r/cms/www/chinamoney/data/fx/ccpr.json` · passed 3/3 live tests, ~180 ms
 
 Example:
 

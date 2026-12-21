@@ -5,14 +5,14 @@ Search the digital collections of the Ohio History Connection and State Library 
 - **Category:** education
 - **Website:** https://ohiomemory.org
 - **API:** https://ohiomemory.org
-- **robots.txt:** 224 rules apply, crawl delay 1s
-- **Learned:** 2026-12-08 by site-agent 0.1.0. No login or API key needed.
+- **robots.txt:** 225 rules apply, crawl delay 1s
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search the digital collections by keyword
 
-`education.us_ohio_memory_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~725 ms
+`education.us_ohio_memory_archives.search` · `GET /digital/api/search/searchterm/{term}/maxRecords/{maxRecords}` · passed 3/3 live tests, ~1465 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

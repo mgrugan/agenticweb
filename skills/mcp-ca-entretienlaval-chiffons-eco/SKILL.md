@@ -2,7 +2,7 @@
 
 Recycled cotton wiping rags (shop rags, guenilles) in 25 lb bags, Québec: prices, delivery, quotes.
 
-Hosted MCP server `https://entretienlaval.ca/mcp`, listed in the official MCP registry as `ca.entretienlaval/chiffons-eco`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://entretienlaval.ca/mcp`, listed in the official MCP registry as `ca.entretienlaval/chiffons-eco`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

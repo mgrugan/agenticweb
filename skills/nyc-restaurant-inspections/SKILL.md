@@ -6,13 +6,13 @@ Health inspection results and letter grades for New York City restaurants.
 - **Website:** https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j
 - **API:** https://data.cityofnewyork.us
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-05 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Inspection results for a NYC restaurant or cuisine
 
-`food.nyc_restaurant_inspe_inspections.get` · `GET /resource/43nn-pn8j.json` · passed 3/3 live tests, ~3014 ms
+`food.nyc_restaurant_inspe_inspections.get` · `GET /resource/43nn-pn8j.json` · passed 3/3 live tests, ~440 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

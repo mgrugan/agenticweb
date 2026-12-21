@@ -13,7 +13,10 @@
         "properties": {
           "text": {
             "type": "string",
-            "description": "The JSON text to check (up to 1,000,000 characters)"
+            "description": "The JSON text to check (up to 1,000,000 characters)",
+            "examples": [
+              "{\"name\":\"Ada\",\"age\":36}"
+            ]
           }
         },
         "required": [
@@ -23,9 +26,135 @@
       },
       "verified": true,
       "testedWith": {
-        "text": "coffee"
+        "text": "{\"name\":\"Ada\",\"age\":36}"
       },
       "key": "tools.json_json_validate.get"
+    },
+    {
+      "name": "json_format",
+      "title": "Pretty-print or minify JSON",
+      "description": "Reformats valid JSON: pretty-print with an indent of your choice, optional sorted keys, or minify to one line. Invalid JSON returns the exact line and column of the error. Use when: you need readable (pretty-printed) or compact JSON. Example: {\"text\":\"{\\\"b\\\":2,\\\"a\\\":1}\",\"indent\":2,\"sort_keys\":true}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The JSON text (up to 1,000,000 characters)",
+            "examples": [
+              "{\"name\":\"Ada\",\"age\":36}"
+            ]
+          },
+          "indent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8,
+            "default": 2,
+            "description": "Spaces per level; 0 = minify"
+          },
+          "sort_keys": {
+            "type": "boolean",
+            "default": false,
+            "description": "Sort object keys alphabetically (at every level)"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "{\"name\":\"Ada\",\"age\":36}"
+      },
+      "key": "tools.json_json_format.get"
+    },
+    {
+      "name": "json_fingerprint",
+      "title": "Fingerprint (hash) a JSON document",
+      "description": "Computes a stable fingerprint of a JSON document: the RFC 8785 canonical form (keys sorted, no spaces) hashed with SHA-256 (or SHA-1, SHA-384, SHA-512), so the same data always gives the same fingerprint whatever the key order or spacing. Give `expected` to verify that a document was not modified (matches true/false). Warns about duplicate keys and integers too large to keep exactly. Use when: you must hash JSON, prove later that it did not change, deduplicate documents, or check an integrity value. Example: {\"text\":\"{\\\"b\\\":2,\\\"a\\\":1}\",\"expected\":\"sha256:43258cff783fe7036d8a43033f830adfc60ec03",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The JSON text (up to 1,000,000 characters)",
+            "examples": [
+              "{\"name\":\"Ada\",\"age\":36}"
+            ]
+          },
+          "algorithm": {
+            "type": "string",
+            "enum": [
+              "sha256",
+              "sha384",
+              "sha512",
+              "sha1"
+            ],
+            "default": "sha256",
+            "description": "Hash function (sha1 only for old systems)"
+          },
+          "expected": {
+            "type": "string",
+            "description": "Optional fingerprint to check against: 'sha256:<hex>', plain hex, or SRI 'sha256-<base64>'"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "{\"name\":\"Ada\",\"age\":36}"
+      },
+      "key": "tools.json_json_fingerprint.get"
+    },
+    {
+      "name": "json_compare",
+      "title": "Compare two JSON documents (diff)",
+      "description": "Compares two JSON documents by their data, not their text: key order and spacing do not count. Says whether they are equal and lists every difference with its exact path (JSON Pointer, e.g. /users/0/email): value changed, type changed, only in a, only in b. Arrays are compared position by position, or as unordered lists with ignore_array_order. Use when: you must know if two JSON files, API responses or configs are the same, or what changed between two versions. Example: {\"a\":\"{\\\"name\\\":\\\"Ann\\\",\\\"age\\\":30}\",\"b\":\"{\\\"age\\\":31,\\\"name\\\":\\\"Ann\\\"}\"}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "description": "The first JSON text (up to 1,000,000 characters)",
+            "examples": [
+              "{\"a\":1,\"b\":2}"
+            ]
+          },
+          "b": {
+            "type": "string",
+            "description": "The second JSON text (up to 1,000,000 characters)",
+            "examples": [
+              "{\"b\":2,\"a\":1}"
+            ]
+          },
+          "ignore_array_order": {
+            "type": "boolean",
+            "default": false,
+            "description": "Treat arrays as unordered lists (same items in any order are equal)"
+          },
+          "max_differences": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50,
+            "description": "Most differences to list (all are counted)"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "a": "{\"a\":1,\"b\":2}",
+        "b": "{\"b\":2,\"a\":1}"
+      },
+      "key": "tools.json_json_compare.get"
     }
   ]
 }

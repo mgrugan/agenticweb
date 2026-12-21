@@ -6,13 +6,13 @@ Live cryptocurrency market data from the Bitfinex exchange: tickers, price candl
 - **Website:** https://docs.bitfinex.com/reference/rest-public-ticker
 - **API:** https://api-pub.bitfinex.com
 - **robots.txt:** 1 rules apply
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Bid, ask, last price, daily change and volume for a pair
 
-`finance.bitfinex_market_data_market.get` · `GET /v2/ticker/{symbol}` · passed 3/3 live tests, ~62 ms
+`finance.bitfinex_market_data_market.get` · `GET /v2/ticker/{symbol}` · passed 3/3 live tests, ~60 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Tickers for several pairs at once
 
-`finance.bitfinex_market_data_market.list` · `GET /v2/tickers` · passed 3/3 live tests, ~97 ms
+`finance.bitfinex_market_data_market.list` · `GET /v2/tickers` · passed 3/3 live tests, ~136 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Order book for a pair
 
-`finance.bitfinex_market_data_market2.get` · `GET /v2/book/{symbol}/P0` · passed 3/3 live tests, ~228 ms
+`finance.bitfinex_market_data_market2.get` · `GET /v2/book/{symbol}/P0` · passed 3/3 live tests, ~139 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Example:
 
 ### Price candles for a pair
 
-`finance.bitfinex_market_data_market3.get` · `GET /v2/candles/trade:{timeframe}:{symbol}/hist` · passed 3/3 live tests, ~72 ms
+`finance.bitfinex_market_data_market3.get` · `GET /v2/candles/trade:{timeframe}:{symbol}/hist` · passed 3/3 live tests, ~98 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

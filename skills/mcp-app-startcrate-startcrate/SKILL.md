@@ -2,7 +2,7 @@
 
 Find open-source agent skills, AI dev tools, trending repos and tool comparisons; read the forum.
 
-Hosted MCP server `https://startcrate.app/mcp`, listed in the official MCP registry as `app.startcrate/startcrate`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://startcrate.app/mcp`, listed in the official MCP registry as `app.startcrate/startcrate`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

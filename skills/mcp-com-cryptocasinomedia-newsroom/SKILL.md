@@ -2,7 +2,7 @@
 
 Live crypto casino & iGaming news search, article metadata, and newsroom metrics via MCP.
 
-Hosted MCP server `https://cryptocasinomedia.com/api/mcp/`, listed in the official MCP registry as `com.cryptocasinomedia/newsroom`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://cryptocasinomedia.com/api/mcp/`, listed in the official MCP registry as `com.cryptocasinomedia/newsroom`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
@@ -11,3 +11,4 @@ Hosted MCP server `https://cryptocasinomedia.com/api/mcp/`, listed in the offici
 - **Get First-Party Industry Statistics & Benchmarks** (`finance.newsroom_get_industry_statistics.get`): Retrieve empirical B2B crypto casino & iGaming statistics computed from 30,000+ indexed articles (monthly trends, crypto payment rails adoption, regulatory jurisdiction coverage, and operator coverage momentum).
 - **Get US State Local Market & Wire News Synergy** (`finance.newsroom_get_local_market_intelligenc.get`): Retrieve unified US 51-jurisdiction regulatory status (casino, sportsbook, sweepstakes) paired with state-matched press releases from the 30,011-article corpus and /local/<state>/ hub URLs.
 - **Get Company & Entity Intelligence Hub** (`finance.newsroom_get_company_intelligence.get`): Retrieve first-party coverage analytics, quarterly mention velocity, vertical mix, FAQs, and chronological press release timelines for 101 tracked iGaming & crypto companies, assets, and regulators (e.g., draftkings, polymarket, kalshi, stake, coinbase, bitcoin, cftc, ukgc). Omit slug to list all 101 entities.
+- **Query 65,000-Article B2B Intelligence Databases & 13-Year Pulse Index** (`finance.newsroom_query_b2b_intelligence.search`): Query CryptoCasinoMedia's proprietary structured B2B databases mined from 65,000+ articles (2014-2026): M&A/funding deals (deals), regulatory fines & lawsuits (enforcement), C-suite appointments (exec_moves), B2B partnerships (partnerships), 13-year longitudinal topic share (pulse_index), and entity co-occurrence graph (cooccurrence).

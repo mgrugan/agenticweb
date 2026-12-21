@@ -6,13 +6,13 @@ Find MPs and Lords, their party and constituency, and who represents a constitue
 - **Website:** https://members-api.parliament.uk/index.html
 - **API:** https://members-api.parliament.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Find an MP or Lord by name
 
-`government.uk_parliament_member_members.get` · `GET /api/Members/Search` · passed 3/3 live tests, ~136 ms
+`government.uk_parliament_member_members.get` · `GET /api/Members/Search` · passed 3/3 live tests, ~110 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Find a constituency and its current MP
 
-`government.uk_parliament_member_constituencies.get` · `GET /api/Location/Constituency/Search` · passed 3/3 live tests, ~78 ms
+`government.uk_parliament_member_constituencies.get` · `GET /api/Location/Constituency/Search` · passed 3/3 live tests, ~107 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,5 +52,5 @@ Example:
 
 ## Site map
 
-Crawled 1 page(s) on https://members-api.parliament.uk.
+Crawled 2 page(s) on https://members-api.parliament.uk.
 

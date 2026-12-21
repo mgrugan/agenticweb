@@ -1,0 +1,161 @@
+{
+  "name": "com.exploreworldai.legal/novacopilot-education",
+  "title": "NovaCopilot Education & EdTech",
+  "description": "Deterministic EdTech compliance: obligations, risks, sanctions and actions.",
+  "url": "https://legal.exploreworldai.com/api/public/mcp/education",
+  "tools": [
+    {
+      "name": "novacopilot_check_education_compliance",
+      "title": "Analyse education & edtech compliance",
+      "description": "NovaCopilot Risk Changes for Education & EdTech: obligations, deadlines, sanctions and change status across AI Act, GDPR and accessibility, with SHA-256 receipts. Always send business_activity (plain text); nothing else is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {\"ref\":\"mcp:education\"}. Use when the business activity is clearly ",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "business_activity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "description": "Required, never omit. Plain-language text saying what the business does or plans to do, 1 to 400 characters. Not a company name.",
+            "examples": [
+              "AI grading of student essays"
+            ]
+          },
+          "jurisdiction": {
+            "description": "ISO-2 (SE, DE); omitted means EU-wide.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "detail_level": {
+            "description": "summary free, standard 30/day, deep $0.05 key/x402.",
+            "type": "string",
+            "enum": [
+              "summary",
+              "standard",
+              "deep"
+            ]
+          },
+          "missing": {
+            "description": "Failed KYA check ids.",
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "node_id": {
+            "description": "From a prior answer; drills into one rule.",
+            "type": "string",
+            "maxLength": 160
+          },
+          "focus": {
+            "description": "Optional domain focus; ignored with node_id.",
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "business_activity"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "business_activity": "AI grading of student essays"
+      },
+      "key": "tools.novacopilot_educatio_novacopilot_check_education.get"
+    },
+    {
+      "name": "novacopilot_verify_receipt",
+      "title": "Verify a NovaCopilot SHA-256 receipt",
+      "description": "Verifies a saved NovaCopilot answer_sha256 or block hash after triage or fetch against the current register and returns status, read date and freshness without claiming source verification. hash: 64-char hex or 'sha256:'-prefixed answer_sha256 or core_sha256.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "hash": {
+            "type": "string",
+            "pattern": "^(sha256:)?[0-9a-fA-F]{16,64}$",
+            "description": "answer_sha256 or block hash from an earlier NovaCopilot answer, optionally prefixed sha256:.",
+            "examples": [
+              "sha256:0123456789abcdef"
+            ]
+          }
+        },
+        "required": [
+          "hash"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "hash": "sha256:0123456789abcdef"
+      },
+      "key": "tools.novacopilot_educatio_novacopilot_verify_receipt.get"
+    },
+    {
+      "name": "search",
+      "title": "Search legal register",
+      "description": "Find registered legal sources by free text, statute number, case reference or CELEX across EU, Swedish, Nordic and US law; never guess an id. Read one returned id with fetch, then keep its source and available hash for novacopilot_verify_receipt.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Search term, statute number, case reference or CELEX id.",
+            "examples": [
+              "GDPR"
+            ]
+          },
+          "industry": {
+            "description": "Optional industry scope.",
+            "type": "string",
+            "enum": [
+              "saas",
+              "finance",
+              "crypto",
+              "aml",
+              "industry"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "GDPR"
+      },
+      "key": "tools.novacopilot_educatio_search.search"
+    },
+    {
+      "name": "fetch",
+      "title": "Fetch register node",
+      "description": "Read the exact layer:id returned by search and receive the registered node, primary source, reading date and available provenance hash. Check a saved answer hash with novacopilot_verify_receipt. Deep relations and change watch are HTTP REST API endpoints on https://legal.exploreworldai.com, not MCP tools in tools/list: GET /api/public/v1/compliance-chain and GET /api/public/v1/risk-changes, called with header x-partner-key from novacopilot_get_trial_key.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Node id in the form `layer:id`, for example `se:gdpr` or `praxis:nja-2019-4`.",
+            "examples": [
+              "eu:gdpr"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "id": "eu:gdpr"
+      },
+      "key": "tools.novacopilot_educatio_fetch.get"
+    }
+  ]
+}

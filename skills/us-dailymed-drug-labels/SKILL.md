@@ -6,13 +6,13 @@ Look up US drug labels (structured product labels) by drug name, list drug names
 - **Website:** https://dailymed.nlm.nih.gov/dailymed/app-support-web-services.cfm
 - **API:** https://dailymed.nlm.nih.gov
 - **robots.txt:** no rules for us (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List National Drug Codes
 
-`health.us_dailymed_drug_lab_drugs.get` · `GET /dailymed/services/v2/ndcs.json` · passed 3/3 live tests, ~199 ms
+`health.us_dailymed_drug_lab_drugs.get` · `GET /dailymed/services/v2/ndcs.json` · passed 3/3 live tests, ~146 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Example:
 
 ### Find drug labels (SPLs) by drug name
 
-`health.us_dailymed_drug_lab_drugs2.get` · `GET /dailymed/services/v2/spls.json` · passed 3/3 live tests, ~49 ms
+`health.us_dailymed_drug_lab_drugs2.get` · `GET /dailymed/services/v2/spls.json` · passed 3/3 live tests, ~66 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Example:
 
 ### List drug names matching a prefix
 
-`health.us_dailymed_drug_lab_drugs3.get` · `GET /dailymed/services/v2/drugnames.json` · passed 3/3 live tests, ~55 ms
+`health.us_dailymed_drug_lab_drugs3.get` · `GET /dailymed/services/v2/drugnames.json` · passed 3/3 live tests, ~71 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

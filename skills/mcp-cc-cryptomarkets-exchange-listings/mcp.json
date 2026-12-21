@@ -1,13 +1,13 @@
 {
   "name": "cc.cryptomarkets/exchange-listings",
   "title": "CryptoMarkets: exchange listings and delistings",
-  "description": "Crypto exchange listings, delistings, delisting warnings and official announcements. No key.",
+  "description": "Crypto exchange listings, delistings, warnings and notices, history since 2017, new perps. No key.",
   "url": "https://cryptomarkets.cc/mcp",
   "tools": [
     {
       "name": "crypto_listings",
       "title": "Crypto exchange listings, delistings and warnings",
-      "description": "Listing, delisting and warning notices that crypto exchanges (Binance, OKX, Bybit, Bitget, MEXC, KuCoin, Upbit, Bithumb, Gate, Coinbase, Kraken, Robinhood, WhiteBIT, Bitstamp) announced in the last 30 days, newest first. Each item has the exchange, the event, the market (spot, futures, margin, convert, tradfi), the assets (tickers) named in the announcement, the time it takes effect when the exchange states it, the publication time (UTC), the measured delay until CryptoMarkets saw it, the announcement's title and the exchange's own URL. Use it for questions like: what did exchanges list or del",
+      "description": "Listing, delisting and warning notices that crypto exchanges (Binance, OKX, Bybit, Bitget, MEXC, KuCoin, Upbit, Bithumb, Gate, XT.COM, BingX, Crypto.com, Coinbase, Kraken, Robinhood, WhiteBIT, Bitstamp) announced, newest first: the last 30 days by default, up to the last 365 days with days. Each item has the exchange, the event, the market (spot, futures, margin, convert, tradfi), the assets (tickers) named in the announcement, the time it takes effect when the exchange states it, the publication time (UTC), the measured delay until CryptoMarkets saw it, the announcement's title and the exchan",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -32,6 +32,9 @@
               "upbit",
               "bithumb",
               "gate",
+              "xt",
+              "bingx",
+              "cryptocom",
               "coinbase",
               "kraken",
               "robinhood",
@@ -62,14 +65,24 @@
           "days": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 30,
-            "description": "Only notices published in the last N days (1-30)."
+            "maximum": 365,
+            "description": "Only notices published in the last N days (1-365, default 30). Beyond 30 days the answer adds the announcements archive, and its exchangeCoverage says from when each exchange is held (for most exchanges from late 2026, for Binance, OKX and Coinbase since 2017-2018, with gaps and partial flags named there). A long window with a busy exchange can hold more than limit: matched counts them all, narrow it with exchange, event or asset."
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 200,
-            "description": "Most items returned (default 50)."
+            "description": "Most items returned (default 25)."
+          },
+          "history": {
+            "type": "boolean",
+            "description": "true: search the listing history (back to 2017, continuing to today; how far each exchange goes is in the answer's coverage) instead of the last days, with asset, exchange, event, year and market. days and upcoming do not apply to it. Give asset, exchange or year; without one the answer counts the announcements per year."
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2009,
+            "maximum": 2099,
+            "description": "Only announcements of this calendar year (UTC); implies history."
           }
         },
         "additionalProperties": false
@@ -99,6 +112,9 @@
               "upbit",
               "bithumb",
               "gate",
+              "xt",
+              "bingx",
+              "cryptocom",
               "coinbase",
               "kraken",
               "robinhood",
@@ -135,8 +151,8 @@
     },
     {
       "name": "exchange_notices",
-      "title": "Exchange wallet, upgrade, futures-rule and stock corporate-action notices",
-      "description": "Notices of crypto exchanges from the last 30 days that list or remove nothing but change what a holder can do, newest first: deposits and withdrawals suspended, resumed or under maintenance (kind wallets); network upgrades, token swaps, migrations and rebrands (kind upgrades); leverage, funding rate, tick size, position limit and fee changes of futures (kind futures); splits, dividends and balance adjustments of tokenized stocks and stock futures (kind stocks). Each item has the exchange, the kind, what the title says happened, the assets (tickers) it names, the time it takes effect when the t",
+      "title": "Exchange wallet, upgrade, futures-rule, stock, tag, pre-market and collateral notices",
+      "description": "Notices of crypto exchanges from the last 30 days (up to 365 days with days, from the notice archive that starts in late November 2026) that change what a holder can do, newest first: deposits and withdrawals suspended, resumed or under maintenance, or a network's support ended for good (kind wallets); network upgrades, token swaps, migrations and rebrands (kind upgrades); leverage, funding interval, funding rate, tick size, position limit, margin tier, contract size, price protection and fee changes of futures (kind futures); splits, dividends and balance adjustments of tokenized stocks and s",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -146,7 +162,10 @@
               "wallets",
               "upgrades",
               "futures",
-              "stocks"
+              "stocks",
+              "tags",
+              "premarket",
+              "collateral"
             ],
             "description": "Only this kind of notice."
           },
@@ -162,6 +181,9 @@
               "upbit",
               "bithumb",
               "gate",
+              "xt",
+              "bingx",
+              "cryptocom",
               "coinbase",
               "kraken",
               "robinhood",
@@ -177,8 +199,83 @@
           "days": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 30,
-            "description": "Only notices published in the last N days (1-30)."
+            "maximum": 365,
+            "description": "Only notices published in the last N days (1-365, default 30). Past 30 days the answer adds the notice archive; coverage.noticesFrom says from when it holds every notice the filters let in."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Most items returned (default 25)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.exchange_listings_exchange_notices.get"
+    },
+    {
+      "name": "perp_markets",
+      "title": "New and delisted perpetual futures markets",
+      "description": "Perpetual futures markets that appeared on or left the public market lists of 19 venues, among them Hyperliquid, Bybit, Aster, Lighter, GMX and dYdX in the last 60 days, newest first, found by reading each list regularly and comparing it with the last one. Each event has the venue, the asset, the venue's symbol, the event (listed, pre_market_opened, delisted, disappeared, relisted, converted, bulk_listed, bulk_disappeared), the time CryptoMarkets first saw it (first_seen: when the poll noticed, not when the venue made the change), the settlement time when the venue states one, and the venue fi",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "venue": {
+            "type": "string",
+            "enum": [
+              "hyperliquid",
+              "bybit",
+              "aster",
+              "lighter",
+              "gmx",
+              "dydx",
+              "okx",
+              "gate",
+              "kucoin",
+              "paradex",
+              "aevo",
+              "pacifica",
+              "bitget",
+              "bingx",
+              "deribit",
+              "orderly",
+              "cryptocom",
+              "grvt",
+              "edgex",
+              "variational",
+              "woox",
+              "kraken",
+              "binance"
+            ],
+            "description": "Only this venue (id). The 23 ids are every venue CryptoMarkets knows: the 19 it reads and 4 it does not read (status not_read, no events). Which of the read ones answered at the last poll is each venue's status in the answer."
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "listed",
+              "pre_market_opened",
+              "delisted",
+              "disappeared",
+              "relisted",
+              "converted",
+              "bulk_listed",
+              "bulk_disappeared"
+            ],
+            "description": "Only this kind of event. delisted = the venue's own flag says the market no longer trades or is being settled; disappeared = missing from several reads with no flag."
+          },
+          "asset": {
+            "type": "string",
+            "description": "Only this asset (ticker), for example PEPE."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Only events first seen in the last N days (1-60)."
           },
           "limit": {
             "type": "integer",
@@ -193,7 +290,73 @@
       "testedWith": {
         "limit": 3
       },
-      "key": "finance.exchange_listings_exchange_notices.get"
+      "key": "finance.exchange_listings_perp_markets.get"
+    },
+    {
+      "name": "exchange_stats",
+      "title": "Announcement counts and medians per exchange",
+      "description": "Per exchange, from the CryptoMarkets archive of exchange announcements: the number of listing, delisting and warning notices, how many listing notices are stock or TradFi listings, and, only where there are enough notices, the share of stock and TradFi listings, the median days from a delisting notice to the effective date its title states, and the median seconds until CryptoMarkets saw an announcement. A median carries its n and is null below its minimum sample (share from 30 listing notices, days from 10 dated delisting notices, delay from 15 measured announcements). The answer gives the arc",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "binance",
+              "okx",
+              "bybit",
+              "bitget",
+              "mexc",
+              "kucoin",
+              "upbit",
+              "bithumb",
+              "gate",
+              "xt",
+              "bingx",
+              "cryptocom",
+              "coinbase",
+              "kraken",
+              "robinhood",
+              "whitebit",
+              "bitstamp"
+            ],
+            "description": "Only this exchange (id). An exchange with no row in the archive answers with no items."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.exchange_listings_exchange_stats.get"
+    },
+    {
+      "name": "glossary_term",
+      "title": "Glossary of terms in crypto exchange notices",
+      "description": "Terms that appear in exchange notices (Delisting, Investment warning (Upbit), MEXC Assessment Zone and ST warning, Monitoring Tag (Binance), Seed Tag (Binance), Funding rate, Deposit and withdrawal suspension (wallet maintenance), Perpetual futures (perps), Token swap, migration and redenomination), each written from the exchanges' own pages that were opened on the reviewed date given with it. Without a slug it lists the terms: slug, title, one-sentence definition, URL and reviewed date. With a slug it returns that term: the definition, what the exchanges' notices say in practice, the source p",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "enum": [
+              "delisting",
+              "investment-warning",
+              "mexc-assessment-zone-st",
+              "monitoring-tag",
+              "seed-tag",
+              "funding-rate",
+              "deposit-withdrawal-suspension",
+              "perpetual-futures",
+              "token-swap"
+            ],
+            "description": "The term (slug). Leave it out to list all terms."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.exchange_listings_glossary_term.get"
     }
   ]
 }

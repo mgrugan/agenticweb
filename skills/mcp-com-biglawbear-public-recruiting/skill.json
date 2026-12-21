@@ -31,16 +31,19 @@
     {
       "key": "data.public_recruiting_search_firms.search",
       "name": "Search BigLaw Firms",
-      "description": "Search and filter BigLaw firms in BigLaw Bear's public directory by firm name, office city, practice area, Vault rank ceiling, or Am Law rank ceiling. Returns canonical biglawbear.com/firms/<slug> links, sourced pay, rankings, and offices.",
+      "description": "Search and filter BigLaw firms in BigLaw Bear's public directory by firm name, office city, practice area, Vault rank ceiling, Am Law rank ceiling, or H-1B visa sponsorship, with optional sorting by Vault, Am Law, PPP, or headcount. Returns canonical biglawbear.com/firms/<slug> links, sourced pay, rankings, and offices. Profits Per Partner and the PPP sort need a signed-in BigLaw Bear account; signed-out headcount sorts stop at 15 firms. firstYearSalaryStatus says how far a first-year salary can be relied on: firm_announced, reported_by_third_party, unconfirmed (a market rate or estimate the f",
       "method": "MCP",
       "path": "/search_firms",
       "operationId": "search_firms",
       "inputs": [
+        "days_in_office",
         "query",
         "city",
         "practice_area",
         "max_vault_rank",
         "max_amlaw_rank",
+        "h1b_sponsors",
+        "sort_by",
         "limit"
       ],
       "testedWith": {
@@ -51,16 +54,86 @@
     },
     {
       "key": "data.public_recruiting_search_openings.search",
-      "name": "Search Summer Associate and 1L/2L/3L Openings",
-      "description": "Search BigLaw Bear's live public Job Board (/docket) for 1L summer, 2L summer, 3L entry-level, and 1L diversity fellowship openings, with opening dates, deadlines, office cities, and check dates.",
+      "name": "Search 1L/2L/3L Openings",
+      "description": "Search BigLaw Bear's live public Job Board (/docket) for 1L summer, 2L summer, 3L entry-level, and 1L diversity fellowship openings, with opening dates, deadlines, closing window filter, office cities, and check dates.",
       "method": "MCP",
       "path": "/search_openings",
       "operationId": "search_openings",
       "inputs": [
         "firm",
+        "firm_name",
+        "company",
+        "employer",
+        "location",
         "position_type",
         "status",
         "city",
+        "closing_within_days",
+        "class_year",
+        "summer_year",
+        "verified_only",
+        "limit"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.public_recruiting_get_recruiting_changes.get",
+      "name": "Check Recruiting Changes",
+      "description": "Find observed changes for currently public listings. Use since with an absolute date and time zone or a returned bookmark to refresh. Continue the same snapshot with cursor. Cite publicPage, distinguish first seen from newly opened, and report coverage gaps. Excludes private, removed and no longer listed jobs. Does not save preferences or send alerts.",
+      "method": "MCP",
+      "path": "/get_recruiting_changes",
+      "operationId": "get_recruiting_changes",
+      "inputs": [
+        "since",
+        "until",
+        "timezone",
+        "position_type",
+        "track",
+        "summer_year",
+        "program_year",
+        "graduation_year",
+        "class_year",
+        "firm",
+        "firms",
+        "office",
+        "offices",
+        "event_types",
+        "sort",
+        "limit",
+        "cursor",
+        "bookmark"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "data.public_recruiting_check_application_readiness.get",
+      "name": "Check Application Readiness",
+      "description": "For open or upcoming BigLaw programs, compare what each application asks for (cover letter, writing sample, law and undergraduate transcripts, references, supplemental questions, LSAT, GPA, class rank, LinkedIn) with the document TYPES you say you have. Each program separates required, optional, not accepted (do not send), missing, unknown, disputed and blocked-until-grades items, and lists offices and the BigLaw Bear listing to open. For a work session, use time_plan with a minute budget and any student-supplied estimates. Each program is a separate alternative. Send document types only, neve",
+      "method": "MCP",
+      "path": "/check_application_readiness",
+      "operationId": "check_application_readiness",
+      "inputs": [
+        "firm",
+        "time_plan",
+        "opening_ref",
+        "summer_year",
+        "class_year",
+        "position_type",
+        "office",
+        "status",
+        "available_documents",
+        "grades_status",
+        "grades_available_on",
+        "without_requirement",
+        "include_unknown",
         "limit"
       ],
       "testedWith": {
@@ -71,7 +144,7 @@
     },
     {
       "key": "data.public_recruiting_get_application_requirements.get",
-      "name": "Get Firm Application Requirements",
+      "name": "Get Application Requirements",
       "description": "Check whether BigLaw firms require, make optional, or do not accept a cover letter, writing sample, law school transcript, undergraduate transcript, or references, with canonical biglawbear.com links and check dates.",
       "method": "MCP",
       "path": "/get_application_requirements",
@@ -106,6 +179,11 @@
       "reason": "no harmless sample inputs to test with"
     },
     {
+      "operationId": "get_recruiting_calendar",
+      "path": "/get_recruiting_calendar",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
       "operationId": "calculate_biglaw_pay",
       "path": "/calculate_biglaw_pay",
       "reason": "no harmless sample inputs to test with"
@@ -114,11 +192,31 @@
       "operationId": "get_school_outcomes",
       "path": "/get_school_outcomes",
       "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_market_openings",
+      "path": "/search_market_openings",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_market_pulse",
+      "path": "/get_market_pulse",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_rankings",
+      "path": "/get_rankings",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_community_recruiting",
+      "path": "/search_community_recruiting",
+      "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "6f725041771a841205a132eaf9073fff",
-    "screenedAt": "2026-12-15T07:36:52.680Z",
+    "toolsHash": "a92da9592f324bbc043ee37c7200a1be",
+    "screenedAt": "2026-12-21T19:56:45.393Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -127,6 +225,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-15T07:36:52.680Z",
+  "generatedAt": "2026-12-21T19:56:45.393Z",
   "agentVersion": "0.1.0"
 }

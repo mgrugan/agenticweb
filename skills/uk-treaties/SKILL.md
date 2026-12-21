@@ -6,13 +6,13 @@ International treaties laid before the UK Parliament, with the lead department, 
 - **Website:** https://treaties-api.parliament.uk/index.html
 - **API:** https://treaties-api.parliament.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search treaties by keyword
 
-`government.uk_treaties_treaties.get` · `GET /api/Treaty` · passed 3/3 live tests, ~511 ms
+`government.uk_treaties_treaties.get` · `GET /api/Treaty` · passed 3/3 live tests, ~1067 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -32,5 +32,5 @@ Example:
 
 ## Site map
 
-Crawled 1 page(s) on https://treaties-api.parliament.uk.
+Crawled 2 page(s) on https://treaties-api.parliament.uk.
 

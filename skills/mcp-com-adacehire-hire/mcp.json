@@ -1,0 +1,249 @@
+{
+  "name": "com.adacehire/hire",
+  "title": "AdAce Hire",
+  "description": "Truck driver hiring numbers from real campaigns, pay and cost-per-hire calculators, job ad tools.",
+  "url": "https://mcp.adacehire.com/mcp",
+  "tools": [
+    {
+      "name": "get_driver_hiring_benchmarks",
+      "title": "Get driver hiring benchmarks",
+      "description": "Use this when someone asks what a driver applicant or lead costs, or how soon the first applicant comes. Returns median cost per lead for CDL and no-CDL driver jobs, each campaign with its dates and sample size, time to first applicant, and ad messages with their own numbers, from real trucking hiring campaigns. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_type": {
+            "type": "string",
+            "enum": [
+              "cdl_driver",
+              "non_cdl_driver",
+              "mechanic",
+              "technician",
+              "office_staff",
+              "other"
+            ],
+            "description": "Optional filter. cdl_driver = CDL drivers (CDL-A OTR, reefer, flatbed, heavy haul, car hauler); non_cdl_driver = box truck, Sprinter van and no-CDL car hauler drivers; mechanic = truck and trailer mechanics; technician = field and repair technicians; office_staff = office roles such as a safety manager; other = other jobs (barbers)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.hire_get_driver_hiring_benchmarks.get"
+    },
+    {
+      "name": "list_hiring_cases",
+      "title": "List hiring cases",
+      "description": "Use this to find real hiring cases of trucking companies and other employers by job type, equipment or US state. Returns a short summary per case with its headline numbers and a link to the case page. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_type": {
+            "type": "string",
+            "enum": [
+              "cdl_driver",
+              "non_cdl_driver",
+              "mechanic",
+              "technician",
+              "office_staff",
+              "other"
+            ],
+            "description": "Optional. cdl_driver = CDL drivers (CDL-A OTR, reefer, flatbed, heavy haul, car hauler); non_cdl_driver = box truck, Sprinter van and no-CDL car hauler drivers; mechanic = truck and trailer mechanics; technician = field and repair technicians; office_staff = office roles such as a safety manager; other = other jobs (barbers)."
+          },
+          "equipment": {
+            "type": "string",
+            "enum": [
+              "box_truck",
+              "sprinter_van",
+              "reefer",
+              "dry_van",
+              "flatbed",
+              "heavy_haul",
+              "car_hauler",
+              "team"
+            ],
+            "description": "Optional equipment filter."
+          },
+          "state": {
+            "type": "string",
+            "description": "Optional US state where the company is based: code (IL) or name (Illinois)."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "pt-br",
+              "ru"
+            ],
+            "description": "Language of the returned case texts and link: en (default), es, pt-br or ru."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "How many cases to return, 1 to 20 (default 20)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.hire_list_hiring_cases.get"
+    },
+    {
+      "name": "calculate_cost_per_hire",
+      "title": "Calculate cost per hire",
+      "description": "Use this when someone wants to know what one hired driver costs them. Adds up ad spend, job boards and team time from the numbers they give and returns cost per application, cost per hire and monthly hiring spend. Nothing is stored.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ad_spend_per_month": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Ad spend per month in US dollars."
+          },
+          "job_boards_per_month": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Job boards and other paid listings per month, US dollars (default 0)."
+          },
+          "team_hours_per_month": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Hours the team spends on applicants per month (default 0)."
+          },
+          "cost_per_team_hour": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Cost of one hour of that time, US dollars (default 0)."
+          },
+          "checks_per_hire": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Checks and onboarding per hired driver (drug test, MVR, physical), US dollars (default 0)."
+          },
+          "applications_per_month": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Applications per month."
+          },
+          "hires_per_month": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Drivers hired per month."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "pt-br"
+            ],
+            "description": "Language of the result: en (default), es or pt-br."
+          }
+        },
+        "required": [
+          "ad_spend_per_month"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "ad_spend_per_month": 0
+      },
+      "key": "tools.hire_calculate_cost_per_hire.get"
+    },
+    {
+      "name": "calculate_driver_pay",
+      "title": "Calculate driver pay for a job ad",
+      "description": "Use this when a carrier pays drivers a percent of the truck's gross and wants a weekly and monthly pay figure for a job ad. Returns weekly, monthly and yearly pay before taxes, plus a ready line for the ad. Nothing is stored.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "weekly_gross": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The truck's weekly gross in a normal week, US dollars."
+          },
+          "good_week_gross": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional: the gross in a good week, to show a range."
+          },
+          "driver_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "The driver's percent of the gross, for example 30."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "pt-br"
+            ],
+            "description": "Language of the result: en (default), es or pt-br."
+          }
+        },
+        "required": [
+          "weekly_gross",
+          "driver_percent"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "weekly_gross": 0,
+        "driver_percent": 0
+      },
+      "key": "tools.hire_calculate_driver_pay.get"
+    },
+    {
+      "name": "check_driver_job_ad",
+      "title": "Check a driver job ad",
+      "description": "Use this when someone pastes a driver job ad and asks what to improve. Checks for pay as a number, exact home time, route, equipment, requirements, how to apply and location; flags vague phrases and words a job ad must not use. Nothing is stored.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ad_text": {
+            "type": "string",
+            "description": "The job ad text, up to 6000 characters."
+          }
+        },
+        "required": [
+          "ad_text"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "ad_text": "coffee"
+      },
+      "key": "tools.hire_check_driver_job_ad.get"
+    },
+    {
+      "name": "get_driver_hiring_checklist",
+      "title": "Get the driver hiring checklist",
+      "description": "Use this when a carrier asks what to check and file before a new driver's first trip. Returns FMCSA steps (application, driving records, previous employers, Clearinghouse, drug test, road test, medical card, qualification file) with rule links. Not legal advice. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cdl_required": {
+            "type": "boolean",
+            "description": "false for drivers who don't need a CDL: leaves out the drug test and Clearinghouse steps. Default: all steps."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.hire_get_driver_hiring_checklist.get"
+    }
+  ]
+}

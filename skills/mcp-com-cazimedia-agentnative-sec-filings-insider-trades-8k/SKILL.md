@@ -2,7 +2,7 @@
 
 dennery.ai AgentNative: SEC EDGAR filings, insider trades, 8-K, 13D/13G, XBRL, CFTC. One-cent x402.
 
-Hosted MCP server `https://agentnative.dennery.ai/mcp/sec-filings`, listed in the official MCP registry as `com.cazimedia.agentnative/sec-filings-insider-trades-8k-cftc-treasury-data`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agentnative.dennery.ai/mcp/sec-filings`, listed in the official MCP registry as `com.cazimedia.agentnative/sec-filings-insider-trades-8k-cftc-treasury-data`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

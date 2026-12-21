@@ -2,7 +2,7 @@
 
 Search and cite public ForkLog RU, EN, UA reporting and the r3al1ty feed and archive.
 
-Hosted MCP server `https://forklog.com/wp-json/fl-agent/v1/mcp/news`, listed in the official MCP registry as `com.forklog/news-ru`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://forklog.com/wp-json/fl-agent/v1/mcp/news`, listed in the official MCP registry as `com.forklog/news-ru`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

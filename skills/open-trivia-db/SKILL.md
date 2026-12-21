@@ -6,13 +6,13 @@ Free trivia quiz questions with answers on film, music, books, games, science an
 - **Website:** https://opentdb.com/api_config.php
 - **API:** https://opentdb.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-04 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List trivia categories
 
-`entertainment.open_trivia_db_categories.get` · `GET /api_category.php` · passed 3/3 live tests, ~75 ms
+`entertainment.open_trivia_db_categories.get` · `GET /api_category.php` · passed 3/3 live tests, ~103 ms
 
 Example:
 

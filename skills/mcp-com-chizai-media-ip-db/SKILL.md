@@ -2,7 +2,7 @@
 
 日本の知財データを探す：侵害訴訟で裁判所が認定したロイヤルティ料率と経産省調査の統計（ライセンス料・価値評価に）、拒絶理由・無効理由への反論が認められた／退けられた判決・審決（意見書・審判に）
 
-Hosted MCP server `https://mcp.chizai-media.com/mcp`, listed in the official MCP registry as `com.chizai-media/ip-db`. Screened 2026-12-15: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.chizai-media.com/mcp`, listed in the official MCP registry as `com.chizai-media/ip-db`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

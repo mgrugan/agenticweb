@@ -6,13 +6,13 @@ Written questions MPs and Lords ask government departments, with the answers, an
 - **Website:** https://questions-statements-api.parliament.uk/index.html
 - **API:** https://questions-statements-api.parliament.uk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search written parliamentary questions and their answers
 
-`government.uk_parliament_writte_parliament.list` · `GET /api/writtenquestions/questions` · passed 3/3 live tests, ~601 ms
+`government.uk_parliament_writte_parliament.list` · `GET /api/writtenquestions/questions` · passed 3/3 live tests, ~1619 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -30,27 +30,11 @@ Example:
 }
 ```
 
-### Search written ministerial statements
-
-`government.uk_parliament_writte_parliament2.list` · `GET /api/writtenstatements/statements` · passed 3/3 live tests, ~442 ms
-
-| Input | Required | Type | Tested with |
-|---|---|---|---|
-| `searchTerm` | yes | string | `"procurement"` |
-| `take` | no | integer |  |
-
-Example:
-
-```json
-{
-  "action": "government.uk_parliament_writte_parliament2.list",
-  "inputs": {
-    "searchTerm": "procurement"
-  }
-}
-```
-
 ## Site map
 
-Crawled 1 page(s) on https://questions-statements-api.parliament.uk.
+Crawled 2 page(s) on https://questions-statements-api.parliament.uk.
+
+## Not used
+
+- `/api/writtenstatements/statements`: failed live test: timeout
 

@@ -1,0 +1,281 @@
+{
+  "name": "com.copyfomo/mcp",
+  "title": "copyfomo: fomo MCP server",
+  "description": "fomo MCP server: top fomo traders' PnL, trade history, live trades, hot coins and alerts.",
+  "url": "https://www.copyfomo.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "search fomo traders and coins",
+      "description": "find fomo traders and coins by name, handle, @x account, $ticker or contract address. use it to resolve a name before the other tools. pump.fun accounts are left out.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "2 to 80 characters"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.mcp_search.search"
+    },
+    {
+      "name": "get_leaderboard",
+      "title": "fomo trader leaderboard",
+      "description": "the fomo pnl leaderboard: top fomo traders ranked over 1d, 7d or 30d by realized pnl (sort total or realized; unrealized is never added), roi, win rate or copiers. roi and win rate are 30-day figures in every window. optional chain, and fair_play clean or clean_or_watch to keep only those.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "window": {
+            "type": "string",
+            "enum": [
+              "1d",
+              "7d",
+              "30d"
+            ]
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "total",
+              "realized",
+              "roi",
+              "winrate",
+              "copiers"
+            ]
+          },
+          "chain": {
+            "type": "string",
+            "enum": [
+              "robinhood",
+              "solana",
+              "base",
+              "bnb",
+              "eth",
+              "arc",
+              "elysium"
+            ],
+            "description": "chain id as the tools give it"
+          },
+          "fair_play": {
+            "type": "string",
+            "enum": [
+              "clean",
+              "clean_or_watch"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "default 10"
+          }
+        },
+        "required": [
+          "window",
+          "sort"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "window": "1d",
+        "sort": "total",
+        "limit": 3
+      },
+      "key": "tools.mcp_get_leaderboard.get"
+    },
+    {
+      "name": "get_hot_coins",
+      "title": "coins fomo traders are buying",
+      "description": "the signal feed: coins tracked traders are buying now (memecoins on solana, base, bnb, robinhood chain). window 1h or 24h, optional max market cap. each coin: how many traders and top traders bought, dollars bought and sold, minutes since the first buy, and the first fomo buyers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "window": {
+            "type": "string",
+            "enum": [
+              "1h",
+              "24h"
+            ]
+          },
+          "max_mcap_usd": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "description": "rows to return, default 15. ask for fewer to get a shorter answer"
+          }
+        },
+        "required": [
+          "window"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "window": "1h",
+        "limit": 3
+      },
+      "key": "tools.mcp_get_hot_coins.get"
+    },
+    {
+      "name": "get_live_trades",
+      "title": "live fomo trades",
+      "description": "the live tape: the latest buys and sells of fomo traders, newest first. to follow a watchlist, pass traders (up to 25 handles) and the cursor of the previous call as since, once a minute. add wait (up to 25 s) to get the next trade as soon as it lands. also side buy or sell, min_usd.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "description": "iso time, e.g. the cursor from the previous call"
+          },
+          "wait": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25,
+            "description": "with since: seconds to hold the call open when nothing is new yet. the answer comes as soon as a trade lands. 0 to 25, default 0"
+          },
+          "traders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 25,
+            "description": "only these traders: handles from search or the leaderboard, up to 25"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "min_usd": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "rows to return, default 30. ask for fewer to get a shorter answer"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_get_live_trades.get"
+    },
+    {
+      "name": "get_alerts",
+      "title": "alerts since a cursor",
+      "description": "events since a cursor, for alert bots: confluence (several top traders bought the same coin recently), big_trade (one fomo trader bought or sold a large amount) and thesis (a fomo trader posted a thesis). pass the cursor of the previous call as since; without since, the last 15 minutes. thresholds are yours.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "description": "the cursor of the previous call (iso time)"
+          },
+          "wait": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25,
+            "description": "with since: seconds to hold the call open when nothing is new yet. the answer comes as soon as a trade lands. 0 to 25, default 0"
+          },
+          "min_top_traders": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "confluence threshold, default 3"
+          },
+          "min_trade_usd": {
+            "type": "number",
+            "description": "big trade threshold in dollars, default 5000"
+          },
+          "max_mcap_usd": {
+            "type": "number",
+            "description": "ignore coins above this market cap"
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "confluence",
+                "big_trade",
+                "thesis"
+              ]
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40,
+            "description": "rows to return, default 40. ask for fewer to get a shorter answer"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.mcp_get_alerts.get"
+    },
+    {
+      "name": "get_theses",
+      "title": "fomo trader theses",
+      "description": "the latest or most popular theses (a fomo trader's written reason for holding a coin) of the last 24 h at most, with the coin and the market cap at post.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sort": {
+            "type": "string",
+            "enum": [
+              "new",
+              "popular"
+            ]
+          },
+          "hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24,
+            "description": "default 24"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "rows to return, default 10. ask for fewer to get a shorter answer"
+          }
+        },
+        "required": [
+          "sort"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "sort": "new",
+        "limit": 3
+      },
+      "key": "tools.mcp_get_theses.get"
+    }
+  ]
+}

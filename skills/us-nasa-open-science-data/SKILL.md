@@ -6,13 +6,13 @@ Search NASA's space biology and physical science experiments, such as studies of
 - **Website:** https://osdr.nasa.gov/bio/help/api.html
 - **API:** https://osdr.nasa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-15 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Search space biology studies by keyword
 
-`science.us_nasa_open_science_biology.search` · `GET /osdr/data/search` · passed 3/3 live tests, ~136 ms
+`science.us_nasa_open_science_biology.search` · `GET /osdr/data/search` · passed 3/3 live tests, ~126 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
