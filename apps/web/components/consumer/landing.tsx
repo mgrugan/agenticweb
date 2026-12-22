@@ -72,7 +72,7 @@ export function Landing() {
       {/* PROBLEM · scattered clusters */}
       <section className="m-sec m-left" data-morph="scatter" data-place="right" data-scale="0.85">
         <div className="m-copy">
-          <Head kicker="The problem" h2="Isolated services. People in the middle." />
+          <Head h2="Isolated services. People in the middle." />
           <p className="n-sub">AI understands the request, but can&rsquo;t reliably use unfamiliar services.</p>
         </div>
       </section>
@@ -80,7 +80,7 @@ export function Landing() {
       {/* LIVE TODAY · helix with floating stats */}
       <section className="m-sec m-center m-tall" data-morph="helix" data-place="center">
         <div className="m-copy m-copy-center">
-          <Head kicker="Working today" h2="Map and test the web once." />
+          <Head h2="Map and test the web once." />
           <p className="n-sub">The slow work is done in advance.</p>
         </div>
         <div className="m-helix" aria-live="polite">
@@ -117,7 +117,7 @@ export function Landing() {
       {/* COMPUTE · funnel */}
       <section id="savings" className="m-sec m-left" data-morph="funnel" data-place="right" data-scale="0.9">
         <div className="m-copy m-copy-wide">
-          <Head kicker="Compute saved" h2="The same task, a fraction of the compute." />
+          <Head h2="The same task, a fraction of the compute." />
           <p className="n-sub">Same question, with and without Tesseract. One model measured, the rest estimated.</p>
           <div className="m-panel">{stats ? <SavingsCharts stats={stats} /> : !error ? <p className="c-muted">Loading…</p> : null}</div>
           {stats ? (
@@ -134,7 +134,7 @@ export function Landing() {
       {/* ROADMAP · galaxy */}
       <section id="roadmap" className="m-sec m-center m-tall" data-morph="galaxy" data-place="center">
         <div className="m-copy m-copy-center">
-          <Head kicker="Roadmap, not live" h2="From tested actions to delegated outcomes." />
+          <Head h2="From tested actions to delegated outcomes." />
           <p className="n-sub">People set a goal and limits; agents do the rest. Roadmap, not available today.</p>
         </div>
         <div className="m-spacer" aria-hidden />
@@ -144,7 +144,7 @@ export function Landing() {
       {/* WHY NOW · horizon */}
       <section className="m-sec m-left m-top" data-morph="wave" data-place="center">
         <div className="m-copy">
-          <Head kicker="Why now" h2="The pieces exist. Few connect them." />
+          <Head h2="The pieces exist. Few connect them." />
         </div>
         <Items items={WHY_NOW} />
       </section>
@@ -152,7 +152,7 @@ export function Landing() {
       {/* FOR BUSINESSES · black hole */}
       <section className="m-sec m-center m-tall" data-morph="blackhole" data-place="center" data-scale="1.1">
         <div className="m-copy m-copy-center">
-          <Head kicker="For businesses" h2="Become a capability agents can use." />
+          <Head h2="Become a capability agents can use." />
           <p className="n-sub">Your actions, mapped, tested and open to any agent.</p>
         </div>
         <div className="m-spacer" aria-hidden />
@@ -176,7 +176,7 @@ export function Landing() {
       {/* CLOSING · back to the tesseract */}
       <section className="m-sec m-center m-closing" data-morph="tesseract" data-place="center">
         <div className="m-copy m-copy-center">
-          <Head kicker="Start now" h2="Build an internet that can act." />
+          <Head h2="Build an internet that can act." />
           <p className="n-sub">Get a key and run your first action.</p>
           <div className="n-cta center">
             <LiquidMetal href="/app/business#connect" size="lg">
@@ -192,13 +192,8 @@ export function Landing() {
   );
 }
 
-function Head({ kicker, h2 }: { kicker: string; h2: string }) {
-  return (
-    <>
-      <p className="n-kicker">{kicker}</p>
-      <BlurText as="h2" className="n-h2" inView stagger={0.04} text={h2} />
-    </>
-  );
+function Head({ h2 }: { h2: string }) {
+  return <BlurText as="h2" className="n-h2" inView stagger={0.04} text={h2} />;
 }
 
 function Items({ items }: { items: { title: string; text: string; href?: string }[] }) {
