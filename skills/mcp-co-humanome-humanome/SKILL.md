@@ -1,0 +1,13 @@
+# Humanome
+
+Interactive 3D anatomy atlas & 29 MCP tools: USMLE, COMLEX, MRCS, UKMLA, NCLEX & surgical quizzes.
+
+Hosted MCP server `https://humanome.co/mcp`, listed in the official MCP registry as `co.humanome/humanome`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Histology slide quiz** (`tools.humanome_quiz_histology_slides.get`): Quiz a student on identifying tissues on real microscope slides (epithelial, connective, muscle and nervous tissue): each question shows a slide with its magnification and four tissue names, the wrong ones being tissues that look alike. Use it when a student wants to practise tissue identification or a histology practical.
+- **Search 3D anatomy quizzes and practicals** (`tools.humanome_search_anatomy_quizzes.search`): Search Humanome's interactive 3D anatomy quiz decks, histology slide quizzes, timed spotters/bell-ringers, and year-round A&P, nursing (TEAS 7, HESI A2, NCLEX), medical, and certification exam hubs by keyword, body system, or exam track. Returns matching quiz IDs, structure counts, quiz pages, and instant 1-click 3D body launch URLs.
+- **Map Spring 2027 Anatomy Course Syllabus to 3D Modules** (`tools.humanome_map_spring_syllabus_modules.get`): Map an incoming Spring 2027 student's anatomy program (A&P I, A&P II, Nursing BSN/ABSN, Medical Gross Anatomy MD/DO, PA-S1, or Physical Therapy DPT/OTD) and optional pasted syllabus topics onto Humanome's ordered 3D lab practical modules, free 3D quiz links, and an interactive syllabus mapper link. Use whenever a student is preparing for Spring 2027 anatomy classes or asks how to organize their syllabus into 3D lab practicals.
+- **Get Spring 2027 A&P 2 & Allied-Health 3D Practical Guide** (`tools.humanome_get_spring_ap2_practical_gui.get`): Retrieve a structured Spring 2027 lab practical study guide for A&P 2 (heart, blood vessels, respiratory, digestive, urinary, endocrine, reproductive, cumulative), TEAS 7 / HESI A2 nursing drills, or PT/OT/Surgical Tech/Sonography clinical practicals. Returns high-yield exam station pearls, full 3D structure checklist, focused sub-quizzes, and direct 1-click 3D launch links.
+- **Get Spring 2027 Anatomy & Lab Practical Study Packs** (`tools.humanome_get_spring_study_packs.get`): Retrieve Humanome's 6 Spring 2027 Anatomy & Lab Practical Study Packs (A&P I, A&P II, Neuroanatomy, Histology, Musculoskeletal OIA, and Pre-Nursing TEAS 7 / HESI A2) with direct 3D practice links, syllabus guides, and Semester, Annual, and class and department license URLs.

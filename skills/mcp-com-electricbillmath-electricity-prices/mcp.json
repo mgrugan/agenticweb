@@ -1,0 +1,102 @@
+{
+  "name": "com.electricbillmath/electricity-prices",
+  "title": "ElectricBillMath",
+  "description": "U.S. electricity prices from EIA data: appliance running cost, state rates and rankings. Read-only.",
+  "url": "https://electricbillmath.com/mcp",
+  "tools": [
+    {
+      "name": "appliance_cost",
+      "title": "Appliance running cost",
+      "description": "Estimate the electricity cost of running a device: per hour, month and year, from its wattage and daily hours, at a U.S. state's or the national average residential price.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "watts": {
+            "type": "number",
+            "description": "Power draw in watts (e.g. 1500 for a space heater).",
+            "minimum": 0.1,
+            "maximum": 50000
+          },
+          "hours_per_day": {
+            "type": "number",
+            "description": "Hours of use per day, 0 to 24.",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "days_per_month": {
+            "type": "number",
+            "description": "Days of use per month (default 30.4).",
+            "minimum": 0,
+            "maximum": 31
+          },
+          "state": {
+            "type": "string",
+            "description": "Two-letter U.S. state code (e.g. \"TX\"), state name, \"DC\", or \"US\" for the national average. Default \"US\".",
+            "maxLength": 40
+          },
+          "price_basis": {
+            "type": "string",
+            "enum": [
+              "latest_month",
+              "annual"
+            ],
+            "description": "latest_month (default): newest EIA monthly price; annual: last full-year average."
+          }
+        },
+        "required": [
+          "watts",
+          "hours_per_day"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "watts": 0.1,
+        "hours_per_day": 0
+      },
+      "key": "data.electricity_prices_appliance_cost.get"
+    },
+    {
+      "name": "compare_states",
+      "title": "Compare states",
+      "description": "Compare or rank U.S. states by average residential electricity price, monthly bill, usage or latest monthly price. Leave states empty to rank all 50 states and DC.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Two-letter U.S. state code (e.g. \"TX\"), state name, \"DC\", or \"US\" for the national average.",
+              "maxLength": 40
+            },
+            "maxItems": 51,
+            "description": "States to compare. Empty = all."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "price",
+              "bill",
+              "usage",
+              "latest_month"
+            ],
+            "description": "Default price (annual average ¢/kWh)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 51,
+            "description": "Return only the first n rows (default all)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.electricity_prices_compare_states.get"
+    }
+  ]
+}

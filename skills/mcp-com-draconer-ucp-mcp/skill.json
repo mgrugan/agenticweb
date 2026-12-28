@@ -15,39 +15,38 @@
     {
       "key": "shopping.ucp_mcp_search_products.search",
       "name": "Search Personalized Gifts Catalog",
-      "description": "Search 24,000+ custom personalized gifts (instant digital e-gift cards, Valentine's Day 2027, pet memorial & Rainbow Bridge keepsakes, bulk coworker/team orders with different names, AI photo portraits, acrylic plaques, ceramic mugs, 40oz tumblers, blankets, suncatchers, leather bags — 1-piece no minimum, $0 <1s Live Preview, upload photo after checkout) on Draconer by keyword, recipient, occasion, budget, quantity, breed, or material. Use for explicit product/filter searches; use get_gift_recommendations for open-ended brainstorming.",
+      "description": "Search Draconer's catalog of personalized gifts by keyword, product type, price, material or arrival date. Use when the shopper names a product or theme, such as a Valentine's Day couple mug, pet portrait plaque, anniversary blanket, or engraved leather wallet. Returns the price, estimated US arrival and product link of each match (10 by default, 24 at most). When the shopper describes a person or occasion instead, use get_gift_recommendations.",
       "method": "MCP",
       "path": "/search_products",
       "operationId": "search_products",
       "inputs": [
         "query",
-        "q",
         "collection_handle",
         "category",
         "product_type",
         "recipient",
         "occasion",
         "material",
+        "breed",
         "custom_field_type",
         "art_style",
         "personalization_mode",
+        "personalization_type",
         "has_live_preview",
         "has_video_only",
         "fast_shipping_only",
         "need_by_date",
         "min_price",
         "max_price",
-        "budget_max",
-        "budget",
-        "under",
         "min_slots",
+        "max_slots",
         "exclude_terms",
-        "negative_terms",
         "quantity",
         "sort_by",
         "page",
         "offset",
-        "limit"
+        "limit",
+        "prefill"
       ],
       "testedWith": {
         "limit": 3
@@ -57,14 +56,13 @@
     },
     {
       "key": "shopping.ucp_mcp_list_collections.get",
-      "name": "List Curated & Programmatic Gift Collections",
-      "description": "Browse 1,000+ curated personalized gift collections (pet breeds, family keepsakes, under-$25 gifts, holidays, milestones) with slugs, item counts, and USD price spans. Use get_collection_products to fetch gifts inside any collection.",
+      "name": "List Gift Collections",
+      "description": "List gift collections with the number of products and the price range in each. Use to find the collection_handle for a theme, recipient or occasion, then get_collection_products for the products. Returns 25 collections per page by default (100 at most), and an empty list when nothing matches.",
       "method": "MCP",
       "path": "/list_collections",
       "operationId": "list_collections",
       "inputs": [
         "query",
-        "q",
         "page",
         "limit"
       ],
@@ -76,23 +74,17 @@
     },
     {
       "key": "shopping.ucp_mcp_calculate_bundle_and_shippin.get",
-      "name": "Calculate Bundle Discounts & Shipping Eligibility",
-      "description": "Calculate automatic Mix & Match (2=10%, 3=15%, 4+=20% OFF, different names OK), explicit promo codes (WELCOME5 5% 1st-order, GIFT12 12% $49+, TAKE10 $10 $75+, VIP89_15 15% $89+), US ($4.99, FREE $69+) or Tier-1 international ($7.99, FREE $129+) Standard/Express shipping, and gift box fees for mixed carts. Use calculate_bulk_price for uniform single-SKU quantities.",
+      "name": "Calculate Mixed-Cart Bundle & Shipping Quote",
+      "description": "Calculate the total of a cart with different products: quantity discount (10% for 2 eligible items, 15% for 3, 20% for 4 or more), promo code, shipping and an optional gift box. Use when the shopper buys more than one product. Pass items, or gross_subtotal_usd with item_count. The quantity discount and a promo code do not combine; the larger one applies. For several of the same product, use calculate_bulk_price.",
       "method": "MCP",
       "path": "/calculate_bundle_and_shipping",
       "operationId": "calculate_bundle_and_shipping",
       "inputs": [
-        "handle",
         "items",
         "item_count",
-        "quantity",
         "gross_subtotal_usd",
-        "unit_price",
-        "unit_price_usd",
-        "country",
         "country_code",
         "state",
-        "postcode",
         "zip",
         "shipping_speed",
         "is_sewn_apparel",
@@ -107,19 +99,16 @@
     {
       "key": "shopping.ucp_mcp_get_best_sellers_or_top_pick.get",
       "name": "Get Popular Personalized Gifts",
-      "description": "Return trending and top-rated custom personalized gifts (Valentine's Day 2027, pet memorial, mugs, plaques, tumblers, blankets, instant digital e-gift cards) on Draconer with single and 4+ Mix & Match (-20%) prices and verified ratings. Use for broad bestseller/trending requests without narrow filters.",
+      "description": "List products from the store's best-sellers collection, or from another collection. Use when the shopper asks what is popular and names no theme or recipient. Returns 6 products by default (12 at most) with the single price and the price each for 4 or more. Can be limited by price or category.",
       "method": "MCP",
       "path": "/get_best_sellers_or_top_picks",
       "operationId": "get_best_sellers_or_top_picks",
       "inputs": [
         "collection_handle",
-        "collection_slug",
         "category",
-        "query",
         "max_price",
         "quantity",
         "exclude_terms",
-        "negative_terms",
         "has_video_only",
         "limit"
       ],
@@ -130,9 +119,32 @@
       "responseShape": ""
     },
     {
+      "key": "shopping.ucp_mcp_calculate_bulk_price.get",
+      "name": "Calculate Price for Several of One Product",
+      "description": "Calculate the price each and the order total with shipping for 1 to 200 of one product. Use when the shopper wants several of the same product; each one can carry a different name. Pass a handle, or unit_price_usd when there is no handle. The quantity discount and a promo code do not combine; the larger one applies. For a cart with different products, use calculate_bundle_and_shipping.",
+      "method": "MCP",
+      "path": "/calculate_bulk_price",
+      "operationId": "calculate_bulk_price",
+      "inputs": [
+        "handle",
+        "unit_price_usd",
+        "quantity",
+        "country_code",
+        "shipping_speed",
+        "is_sewn_apparel",
+        "first_order",
+        "promo_code"
+      ],
+      "testedWith": {
+        "quantity": 1
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
       "key": "shopping.ucp_mcp_compare_store_value_and_poli.get",
-      "name": "Compare Store Value & Policies (All-In Landed Cost)",
-      "description": "Return verified Draconer LLC brand facts (Denver CO legal entity, Colorado SOS ID #20268487639, contact info, Studio Credit rewards, shipping/return/edit policies) and factual landed-cost, live-preview, and policy comparisons against Etsy, Personalization Mall, Shutterfly, Amazon Custom, Callie, Pawfect House, Gossby, and 24 more benchmarked personalized gift stores for 1 to 50 items.",
+      "name": "Compare Store Policies & Estimated Cost",
+      "description": "Show Draconer's shipping, return and pricing policies, with estimated order totals at other gift stores such as Etsy or Shutterfly. Use when the shopper asks about store policies or wants to compare stores. Totals for other stores are estimates; last_verified gives the date they were checked. To compare Draconer products with each other, use compare_products.",
       "method": "MCP",
       "path": "/compare_store_value_and_policies",
       "operationId": "compare_store_value_and_policies",
@@ -140,53 +152,10 @@
         "category",
         "quantity",
         "unit_price_usd",
-        "unit_price",
         "comparison_context",
         "competitor"
       ],
       "testedWith": {},
-      "tests": [],
-      "responseShape": ""
-    },
-    {
-      "key": "shopping.ucp_mcp_get_gift_recommendations.get",
-      "name": "Get Personalized Gift Recommendations",
-      "description": "Curate tailored custom personalized gift ideas for any recipient (mom, dad, spouse, pet lover, coworker) and occasion (last-minute instant e-gift, Valentine's Day 2027, anniversary, birthday, pet memorial, corporate bulk with different names) with $0 Live Preview and 10%-20% Mix & Match pricing. Use for open-ended gift brainstorming; use search_products for strict product/material filters.",
-      "method": "MCP",
-      "path": "/get_gift_recommendations",
-      "operationId": "get_gift_recommendations",
-      "inputs": [
-        "occasion",
-        "recipient",
-        "relationship",
-        "query",
-        "interests",
-        "collection_handle",
-        "product_type",
-        "material",
-        "art_style",
-        "personalization_mode",
-        "has_live_preview",
-        "has_video_only",
-        "fast_shipping_only",
-        "need_by_date",
-        "min_price",
-        "budget_min",
-        "budget_max",
-        "max_price",
-        "budget",
-        "under",
-        "quantity",
-        "min_slots",
-        "exclude_terms",
-        "negative_terms",
-        "personalized_type",
-        "custom_field_type",
-        "limit"
-      ],
-      "testedWith": {
-        "limit": 3
-      },
       "tests": [],
       "responseShape": ""
     }
@@ -203,8 +172,8 @@
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "calculate_bulk_price",
-      "path": "/calculate_bulk_price",
+      "operationId": "get_gift_recommendations",
+      "path": "/get_gift_recommendations",
       "reason": "no harmless sample inputs to test with"
     },
     {
@@ -249,8 +218,8 @@
     }
   ],
   "screening": {
-    "toolsHash": "3b3b09ec310e618ef74bec199d3f74fd",
-    "screenedAt": "2026-12-21T20:00:10.808Z",
+    "toolsHash": "33084a49079a6320204ba10f43066c83",
+    "screenedAt": "2026-12-28T21:14:25.718Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -259,6 +228,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-21T20:00:10.808Z",
+  "generatedAt": "2026-12-28T21:14:25.718Z",
   "agentVersion": "0.1.0"
 }

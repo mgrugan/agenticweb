@@ -159,7 +159,7 @@
     {
       "name": "check_clinic_legitimacy",
       "title": "Verify Clinic Licence, Regulator ID & Fee Transparency",
-      "description": "Looks up UK & US online pharmacies and telehealth clinics by slug, trading name, dispensing pharmacy, or GPhC/NPI/LegitScript ID, returning official regulator verification URLs, drug_source_type, upfront lock-in flags, and itemised fee schedules. When to use: Use ONLY to audit a clinic or pharmacy identity, regulator registration, dispensing pharmacy, or fee/lock-in terms. When NOT to use: Do NOT use to fetch dose-by-dose medication prices (call find_dose_prices) or to compare two clinics head-to-head on pack pricing (call compare_clinics).",
+      "description": "Looks up UK & US online pharmacies and telehealth clinics by slug, trading name, dispensing pharmacy, or GPhC or NPI number, returning official regulator verification URLs, drug_source_type, upfront lock-in flags, and itemised fee schedules. When to use: Use ONLY to audit a clinic or pharmacy identity, regulator registration, dispensing pharmacy, or fee/lock-in terms. When NOT to use: Do NOT use to fetch dose-by-dose medication prices (call find_dose_prices) or to compare two clinics head-to-head on pack pricing (call compare_clinics).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -171,7 +171,7 @@
               "LillyDirect",
               "NPI-1689411712"
             ],
-            "description": "Clinic slug, trading name, dispensing pharmacy name, or official UK GPhC / US NPI / LegitScript identifier."
+            "description": "Clinic slug, trading name, dispensing pharmacy name, or official UK GPhC / US NPI number."
           }
         },
         "required": [
@@ -183,6 +183,32 @@
         "query": "uk-chemist4u"
       },
       "key": "shopping.doseprices_mcp_check_clinic_legitimacy.get"
+    },
+    {
+      "name": "check_pharmacy_website",
+      "title": "Check Whether a Pharmacy Web Address Is the Real One",
+      "description": "Compares a web address with the ones on record for listed UK pharmacies and US clinics. Returns whether it is the address on record, looks similar to one (a possible copy), or is not listed, with the GPhC number, regulator record link and latest inspection result for UK matches. It does not open the website or say whether it is safe. When to use: Use when someone gives a web address or link and asks if an online pharmacy is real, registered or a copy. When NOT to use: Do NOT use for a clinic name or registration number without a web address (call check_clinic_legitimacy) or for prices (call fi",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "examples": [
+              "pharmacy2u.co.uk",
+              "https://www.chemist-4-u.com/weight-loss"
+            ],
+            "description": "Web address or full link of the online pharmacy to check."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "url": "pharmacy2u.co.uk"
+      },
+      "key": "shopping.doseprices_mcp_check_pharmacy_website.get"
     },
     {
       "name": "list_open_studies",
@@ -274,78 +300,6 @@
         "provider_b": "uk-medexpress"
       },
       "key": "shopping.doseprices_mcp_compare_clinics.get"
-    },
-    {
-      "name": "find_switch_savings",
-      "title": "Calculate Fixed-Dose Annual Switch Savings",
-      "description": "Calculates exact per-pack and 13-pack annual savings by switching away from a named current_provider_slug to the top 3 cheapest verified_fresh alternatives at the same fixed market, drug, and dose_mg. When to use: Use ONLY for fixed-dose 12-pack/13-pack annual savings away from a named current_provider_slug. When NOT to use: Do NOT use for sequential multi-dose step-up schedules (call calculate_escalation_cost instead) or for 1-v-1 comparisons of two chosen clinics (call compare_clinics instead).",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "market": {
-            "type": "string",
-            "enum": [
-              "UK",
-              "US"
-            ],
-            "examples": [
-              "UK",
-              "US"
-            ],
-            "description": "Strict ISO market code: 'UK' or 'US'."
-          },
-          "drug": {
-            "type": "string",
-            "enum": [
-              "mounjaro",
-              "wegovy_injection",
-              "wegovy_pill",
-              "foundayo",
-              "zepbound",
-              "ozempic"
-            ],
-            "examples": [
-              "mounjaro",
-              "wegovy_injection",
-              "zepbound"
-            ],
-            "description": "Canonical medication slug."
-          },
-          "dose_mg": {
-            "type": "number",
-            "examples": [
-              2.5,
-              5,
-              10,
-              15
-            ],
-            "description": "Fixed manufacturer-licensed dose strength in mg."
-          },
-          "current_provider_slug": {
-            "type": "string",
-            "examples": [
-              "uk-voy",
-              "uk-boots-online-doctor",
-              "us-ro-body"
-            ],
-            "description": "Current clinic slug or ID to benchmark fixed-dose switch savings against."
-          }
-        },
-        "required": [
-          "market",
-          "drug",
-          "dose_mg",
-          "current_provider_slug"
-        ]
-      },
-      "verified": true,
-      "testedWith": {
-        "market": "UK",
-        "drug": "mounjaro",
-        "dose_mg": 2.5,
-        "current_provider_slug": "uk-voy"
-      },
-      "key": "shopping.doseprices_mcp_find_switch_savings.search"
     }
   ]
 }

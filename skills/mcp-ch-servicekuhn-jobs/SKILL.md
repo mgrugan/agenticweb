@@ -2,7 +2,7 @@
 
 Open jobs at Garage Kuhn, Porsche specialist in Thalwil near Zurich: job ads and how to apply.
 
-Hosted MCP server `https://servicekuhn.ch/wp-json/kuhn-jobs/v1/mcp`, listed in the official MCP registry as `ch.servicekuhn/jobs`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://servicekuhn.ch/wp-json/kuhn-jobs/v1/mcp`, listed in the official MCP registry as `ch.servicekuhn/jobs`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

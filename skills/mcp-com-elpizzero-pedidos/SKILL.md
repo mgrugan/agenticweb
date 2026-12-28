@@ -2,7 +2,7 @@
 
 Find Spanish restaurants on elpizzero open right now, read menus, prepare order and sign-up links.
 
-Hosted MCP server `https://elpizzero.com/mcp/`, listed in the official MCP registry as `com.elpizzero/pedidos`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://elpizzero.com/mcp/`, listed in the official MCP registry as `com.elpizzero/pedidos`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

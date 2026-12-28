@@ -1,0 +1,292 @@
+{
+  "name": "ch.openparldata/parliament-data",
+  "title": "OpenParlData.ch – Swiss Parliamentary Data",
+  "description": "Swiss parliaments: affairs, votes, speeches, documents. Federal, cantonal, municipal. Read-only.",
+  "url": "https://api.openparldata.ch/mcp",
+  "tools": [
+    {
+      "name": "describe_endpoint",
+      "title": "Describe Endpoint",
+      "description": "List the available data types, or describe the fields, filters, relations and groups of one data type. Call this before using names you are not sure about.",
+      "inputSchema": {
+        "properties": {
+          "endpoint": {
+            "anyOf": [
+              {
+                "enum": [
+                  "access_badges",
+                  "affairs",
+                  "agendas",
+                  "bodies",
+                  "contributors",
+                  "docs",
+                  "events",
+                  "external_links",
+                  "groups",
+                  "identities",
+                  "interests",
+                  "meetings",
+                  "memberships",
+                  "news",
+                  "person_images",
+                  "persons",
+                  "speeches",
+                  "texts",
+                  "votes",
+                  "votings"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Leave empty for an overview of all data types"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.parliament_data_describe_endpoint.get"
+    },
+    {
+      "name": "query",
+      "title": "Query",
+      "description": "List, filter or search records of any data type: affairs, persons, votings, meetings, docs, speeches and so on. Returns 25 records by default and at most 100; \"total\" is the full count and \"next_offset\" continues the list. Long texts are shortened, use get for the full text.",
+      "inputSchema": {
+        "properties": {
+          "endpoint": {
+            "description": "Data type to read",
+            "enum": [
+              "access_badges",
+              "affairs",
+              "agendas",
+              "bodies",
+              "contributors",
+              "docs",
+              "events",
+              "external_links",
+              "groups",
+              "identities",
+              "interests",
+              "meetings",
+              "memberships",
+              "news",
+              "person_images",
+              "persons",
+              "speeches",
+              "texts",
+              "votes",
+              "votings"
+            ],
+            "type": "string"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Search text. Records are in de, fr, it or rm, so choose the term accordingly."
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          }
+                        ]
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Field filters, combined with AND, e.g. {\"body_key\": \"CHE\", \"from_begin_date\": \"2026-01\"}. A list of values means OR. Date fields accept from_<field> and to_<field> with YYYY, YYYY-MM or YYYY-MM-DD."
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Fields to return, without language suffix. Keeps answers small."
+          },
+          "sort_by": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Sort fields, \"-\" prefix for descending, e.g. [\"-begin_date\"]"
+          },
+          "expand": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Relations to embed, at most 10 items each"
+          },
+          "lang": {
+            "anyOf": [
+              {
+                "enum": [
+                  "de",
+                  "fr",
+                  "it",
+                  "rm",
+                  "en"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Return texts in this language only. Where it is missing, another language is returned as {code: text}. Default: all languages."
+          },
+          "limit": {
+            "default": 25,
+            "description": "Records per call",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Records to skip, see next_offset",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "search_mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "partial",
+                  "exact",
+                  "natural",
+                  "boolean"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "partial: substring (default). exact: exact phrase. natural: full text. boolean: full text with & | ! operators."
+          },
+          "search_scope": {
+            "default": [
+              "metadata"
+            ],
+            "description": "Where to search. Beyond metadata it also searches related documents, texts or speeches, which is slower.",
+            "items": {
+              "enum": [
+                "metadata",
+                "docs",
+                "texts",
+                "speeches",
+                "all"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "search_language": {
+            "anyOf": [
+              {
+                "enum": [
+                  "de",
+                  "fr",
+                  "it",
+                  "rm",
+                  "en"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Language of the search term, for natural and boolean"
+          }
+        },
+        "required": [
+          "endpoint"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "endpoint": "access_badges",
+        "limit": 3
+      },
+      "key": "data.parliament_data_query.search"
+    }
+  ]
+}

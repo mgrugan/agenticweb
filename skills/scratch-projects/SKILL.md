@@ -6,13 +6,13 @@ Look up Scratch projects, studios and users, and search shared projects by topic
 - **Website:** https://en.scratch-wiki.info/wiki/Scratch_API
 - **API:** https://api.scratch.mit.edu
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a project's title, instructions, author and statistics
 
-`education.scratch_projects_coding.get` · `GET /projects/{projectId}` · passed 3/3 live tests, ~88 ms
+`education.scratch_projects_coding.get` · `GET /projects/{projectId}` · passed 3/3 live tests, ~117 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get a Scratch user's profile
 
-`education.scratch_projects_coding2.get` · `GET /users/{username}` · passed 3/3 live tests, ~62 ms
+`education.scratch_projects_coding2.get` · `GET /users/{username}` · passed 3/3 live tests, ~53 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Get a studio (a shared collection of projects)
 
-`education.scratch_projects_coding3.get` · `GET /studios/{studioId}` · passed 3/3 live tests, ~312 ms
+`education.scratch_projects_coding3.get` · `GET /studios/{studioId}` · passed 3/3 live tests, ~391 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Example:
 
 ### Search shared Scratch projects
 
-`education.scratch_projects_coding.search` · `GET /search/projects` · passed 3/3 live tests, ~77 ms
+`education.scratch_projects_coding.search` · `GET /search/projects` · passed 3/3 live tests, ~112 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Example:
 
 ### List the projects a user has shared
 
-`education.scratch_projects_coding4.get` · `GET /users/{username}/projects` · passed 3/3 live tests, ~99 ms
+`education.scratch_projects_coding4.get` · `GET /users/{username}/projects` · passed 3/3 live tests, ~55 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

@@ -30,33 +30,6 @@
       "responseShape": ""
     },
     {
-      "key": "search.court_delta_search_cases_by_party.search",
-      "name": "Search North Carolina (NC) court cases by party (person) name",
-      "description": "Search North Carolina (NC) court cases by a person's name. Returns (person, case) matches from the NC eCourts party-name search. Each row carries a `case_number` (the stable id) and a `portal_session_ref` — a Tyler token whose lifetime is UNSPECIFIED (it rotates every search; survives at least minutes; upper bound unmeasured). Pass it to `lookup_court_case` (as `portalSessionRef`) for a quick follow-up; for anything persisted or delayed use `case_number`. Never persist or reuse the ref. Each row also carries `portal_url` — the direct NC eCourts source record; it embeds the same short-lived tok",
-      "method": "MCP",
-      "path": "/search_cases_by_party",
-      "operationId": "search_cases_by_party",
-      "inputs": [
-        "last",
-        "first",
-        "county",
-        "case_status",
-        "case_type",
-        "soundex",
-        "file_date_start",
-        "file_date_end",
-        "limit",
-        "confirm_broad"
-      ],
-      "testedWith": {
-        "last": "SMITH",
-        "first": "JOHN",
-        "limit": 3
-      },
-      "tests": [],
-      "responseShape": ""
-    },
-    {
       "key": "search.court_delta_search_cases_by_attorney.search",
       "name": "Find an attorney's cases by North Carolina (NC) State Bar number",
       "description": "Cases where an attorney is counsel of record — by bar number OR by name. \"What's on my docket?\" for a lawyer or firm. Returns the case number, caption, filing date, case type and county for every case the register lists that attorney on. Each `case_number` goes straight into `lookup_court_case`. EVERY ROW NOW CARRIES `case_status`, with no `enrich` needed — so do not call `lookup_court_case` merely to find out whether a case is open or closed. The returned text is FINER-GRAINED than the four filter values: alongside \"Pending\" and \"Disposed\" you will see \"Disposed - Voluntary Dismissal\", \"Dispo",
@@ -74,6 +47,28 @@
         "limit"
       ],
       "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.court_delta_search_cases_by_business.search",
+      "name": "Find a company's court cases by business name",
+      "description": "Cases with a COMPANY as a party — by business name. Use this, not `search_cases_by_party`, whenever the subject is an organization: an LLC, corporation, insurer, hospital, landlord, dealership or municipality. Party search requires a first AND last name, which a business does not have, so it cannot answer this at all. FAST — about 5-45 seconds. No CAPTCHA. Do not warn about a long wait. EVERY ROW NOW CARRIES `case_status`, with no `enrich` needed — so do not call `lookup_court_case` merely to find out whether a case is open or closed. The returned text is FINER-GRAINED than the four filter val",
+      "method": "MCP",
+      "path": "/search_cases_by_business",
+      "operationId": "search_cases_by_business",
+      "inputs": [
+        "name",
+        "case_status",
+        "county",
+        "file_date_start",
+        "file_date_end",
+        "limit"
+      ],
+      "testedWith": {
+        "name": "FOOD LION, LLC",
         "limit": 3
       },
       "tests": [],
@@ -115,8 +110,8 @@
   ],
   "rejected": [
     {
-      "operationId": "search_cases_by_business",
-      "path": "/search_cases_by_business",
+      "operationId": "search_cases_by_party",
+      "path": "/search_cases_by_party",
       "reason": "no harmless sample inputs to test with"
     },
     {
@@ -147,7 +142,7 @@
   ],
   "screening": {
     "toolsHash": "1963e4bd04b2ee903a3e3674d73daffc",
-    "screenedAt": "2026-12-21T19:59:50.913Z",
+    "screenedAt": "2026-12-28T21:13:05.759Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -156,6 +151,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-21T19:59:50.913Z",
+  "generatedAt": "2026-12-28T21:13:05.759Z",
   "agentVersion": "0.1.0"
 }

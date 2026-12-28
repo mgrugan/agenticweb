@@ -1,0 +1,223 @@
+{
+  "name": "bot.aggregaat/aggregaat",
+  "title": "Aggregaat",
+  "description": "Telegram forwarding bot: live plans and prices, setup guides, troubleshooting, channel search.",
+  "url": "https://aggregaat.bot/api/mcp",
+  "tools": [
+    {
+      "name": "get_plans",
+      "title": "Plans and prices",
+      "description": "Current Aggregaat plans with live prices (USD by card, Telegram Stars), limits, the free trial, payment methods and any sale running now. Call this before quoting any price or limit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.aggregaat_get_plans.get"
+    },
+    {
+      "name": "recommend_plan",
+      "title": "Recommend a plan",
+      "description": "Recommend the cheapest Aggregaat plan that covers what the user needs, with the reasons, the setup guides to follow and a link that opens the app on the plans screen.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "use_case": {
+            "type": "string",
+            "description": "What the user wants, in their words, e.g. \"forward news posts that mention Kyiv to my channel\"."
+          },
+          "sources": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many channels they want to follow."
+          },
+          "destinations": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many of their own groups or channels should receive posts."
+          },
+          "private_channels": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many private channels (t.me/+ invite links) they need."
+          },
+          "keywords_per_rule": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Keywords to keep per group or channel."
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "skip_words",
+                "word_replacement",
+                "hide_source",
+                "group_topics",
+                "schedule",
+                "delete_sync",
+                "connect_telegram",
+                "skip_duplicates",
+                "skip_similar_posts",
+                "files_over_500mb",
+                "silent",
+                "digests"
+              ]
+            },
+            "description": "Features they need."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.aggregaat_recommend_plan.get"
+    },
+    {
+      "name": "get_setup_guide",
+      "title": "Setup guide",
+      "description": "Step-by-step setup guide for one task, with the app's screen and button names in the user's language and a link that opens the right screen. Call without a topic to list topics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "getting_started",
+              "add_channels",
+              "private_channel",
+              "forwarding",
+              "keyword_filters",
+              "group_topics",
+              "silent_forwarding",
+              "schedule",
+              "word_replacement",
+              "clean_copies",
+              "connect_telegram",
+              "digests",
+              "plans_and_payment"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "description": "User's language code, e.g. en, ru, uk, de, es, fr, it, ar, fa, uz, hi. Default en."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.aggregaat_get_setup_guide.get"
+    },
+    {
+      "name": "find_channels",
+      "title": "Find channels",
+      "description": "Search Aggregaat's catalog of public Telegram channels by name or @username. Returns channels with subscriber counts and a link that opens the app to add each one. Any public channel can also be added by @username even if it is not in the catalog.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Channel name, @username or a word in the title."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Default 5."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.aggregaat_find_channels.search"
+    },
+    {
+      "name": "test_keywords",
+      "title": "Test keyword filters",
+      "description": "Check whether a sample post would pass a keyword filter, with the same matching Aggregaat uses: any letter case, inside longer words, and word forms (stems) for Russian, Ukrainian, Armenian, Turkish and English. Use it to tune keep and skip words before the user sets them in the app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "post_text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "The post text or caption to test."
+          },
+          "keep_keywords": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "\"Only keep posts containing\" words: a post passes when any one is found."
+          },
+          "skip_keywords": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "\"Skip posts containing\" words: any hit drops the post, even if a keep word matched."
+          }
+        },
+        "required": [
+          "post_text"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "post_text": "coffee"
+      },
+      "key": "search.aggregaat_test_keywords.get"
+    },
+    {
+      "name": "explain_feature",
+      "title": "Explain a feature",
+      "description": "What one Aggregaat feature does, how it behaves, its limits and the Telegram rules that apply, with the matching setup guide. Call without a feature to list them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "feature": {
+            "type": "string",
+            "enum": [
+              "forwarding_rules",
+              "keyword_filters",
+              "word_replacement",
+              "post_footer",
+              "group_topics",
+              "schedule",
+              "silent",
+              "clean_copies",
+              "private_channels",
+              "connect_telegram",
+              "digests",
+              "media"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.aggregaat_explain_feature.get"
+    }
+  ]
+}

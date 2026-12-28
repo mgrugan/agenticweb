@@ -6,13 +6,41 @@ Open data published by fusioncenter.nhit.org: search its datasets and read their
 - **Website:** https://fusioncenter.nhit.org
 - **API:** https://fusioncenter.nhit.org
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
+### DR-4728-IL
+
+`government.fusioncenter_nhit_da_top1.get` · `GET /resource/au6i-gcx8.json` · passed 3/3 live tests, ~2637 ms
+
+Example:
+
+```json
+{
+  "action": "government.fusioncenter_nhit_da_top1.get",
+  "inputs": {}
+}
+```
+
+### CDC - Provisional COVID 19 Death Counts in the United States by County
+
+`government.fusioncenter_nhit_da_top2.get` · `GET /resource/tg9j-vqnx.json` · passed 3/3 live tests, ~2367 ms
+
+Provisional count of deaths involving coronavirus disease 2019 (COVID-19) by United States county; geocoding information is currently only available on the state-level.
+
+Example:
+
+```json
+{
+  "action": "government.fusioncenter_nhit_da_top2.get",
+  "inputs": {}
+}
+```
+
 ### CMS Medicare Monthly Enrollment Dashboard
 
-`government.fusioncenter_nhit_da_top3.get` · `GET /resource/gtgu-b3f8.json` · passed 3/3 live tests, ~1122 ms
+`government.fusioncenter_nhit_da_top3.get` · `GET /resource/gtgu-b3f8.json` · passed 3/3 live tests, ~665 ms
 
 Example:
 
@@ -23,7 +51,7 @@ Example:
 }
 ```
 
-### DR-4885-MO
+### DR-4894-Minnesota Chippewa Tribe - Leech Lake Band:IR
 
 `government.fusioncenter_nhit_da_top4.get` · `GET /resource/y2rq-m5rd.json` · passed 3/3 live tests, ~760 ms
 
@@ -38,7 +66,7 @@ Example:
 
 ### Search the datasets published on fusioncenter.nhit.org
 
-`government.fusioncenter_nhit_da_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~108 ms
+`government.fusioncenter_nhit_da_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~128 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -59,14 +87,27 @@ Example:
 }
 ```
 
+### Get rows from any dataset on fusioncenter.nhit.org
+
+`government.fusioncenter_nhit_da_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~2128 ms
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `dataset_id` | yes | string | `"au6i-gcx8"` |
+
+Example:
+
+```json
+{
+  "action": "government.fusioncenter_nhit_da_rows.get",
+  "inputs": {
+    "dataset_id": "au6i-gcx8"
+  }
+}
+```
+
 ## Site map
 
 Crawled 1 page(s) on https://fusioncenter.nhit.org.
 Forms found: 2 (2 search).
-
-## Not used
-
-- `/resource/au6i-gcx8.json`: failed live test: response exceeds 1000000 bytes
-- `/resource/tg9j-vqnx.json`: failed live test: timeout
-- `/resource/{dataset_id}.json`: failed live test: response exceeds 1000000 bytes
 

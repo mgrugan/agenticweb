@@ -1,0 +1,225 @@
+{
+  "name": "app.parfumtracker/parfumtracker",
+  "title": "ParfumTracker",
+  "description": "Compare perfume and cologne prices across vetted US stores, with price history and drops.",
+  "url": "https://mcp.parfumtracker.app/mcp",
+  "tools": [
+    {
+      "name": "search_fragrances",
+      "title": "Search fragrance prices",
+      "description": "Search perfumes and colognes by name, brand, gender, scent notes, accords, season, concentration, size or budget. Returns each fragrance's slug, lowest current US price, price per ml, number of stores and a ParfumTracker link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Fragrance name, brand or both, for example 'Dior Sauvage' or 'Baccarat Rouge 540'."
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "men",
+              "women",
+              "unisex"
+            ]
+          },
+          "niche": {
+            "type": "boolean",
+            "description": "true for niche houses only, false for designer and mass brands only."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z-]{0,39}$"
+            },
+            "minItems": 1,
+            "maxItems": 5,
+            "description": "Lowercase scent note keys that must all be present, for example ['vanilla', 'oud']."
+          },
+          "accords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "amber",
+                "aquatic",
+                "aromatic",
+                "citrus",
+                "earthy",
+                "floral",
+                "fruity",
+                "gourmand",
+                "green",
+                "leather",
+                "musky",
+                "powdery",
+                "smoky",
+                "spicy",
+                "white-floral",
+                "woody"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "seasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "spring",
+                "summer",
+                "autumn",
+                "winter"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "concentrations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "edp",
+                "edt",
+                "extrait",
+                "parfum",
+                "edc",
+                "other"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 6
+          },
+          "testers_only": {
+            "type": "boolean",
+            "description": "true to compare tester bottles only."
+          },
+          "include_out_of_stock": {
+            "type": "boolean"
+          },
+          "min_size_ml": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "max_size_ml": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "max_price_per_ml_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "popular",
+              "lowest_price",
+              "lowest_price_per_ml",
+              "best_deals",
+              "biggest_store_gap"
+            ],
+            "description": "Result order. Default popular."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Number of results, 1 to 10. Default 5."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "nextCursor from the previous call, to get the next page."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.parfumtracker_search_fragrances.search"
+    },
+    {
+      "name": "list_deals",
+      "title": "List current fragrance deals",
+      "description": "List fragrances whose current US price per ml is low compared with their own 30-day median or with other stores, and bottles (same size and packaging) at a record low price. Each item has its lowest price, store and ParfumTracker link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "niche": {
+            "type": "boolean",
+            "description": "true for niche houses only, false for designer and mass brands only."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Number of results, 1 to 10. Default 5."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.parfumtracker_list_deals.get"
+    },
+    {
+      "name": "list_price_drops",
+      "title": "List fragrance price drops",
+      "description": "List bottles (same size and packaging) whose current lowest US price is at least 15% and $10.00 below that bottle's usual price (its median over the last 30 days). Niche houses come first, then the largest drops. Each item has the usual and current price and a ParfumTracker link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "niche": {
+            "type": "boolean",
+            "description": "true for niche houses only, false for designer and mass brands only."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Number of results, 1 to 10. Default 5."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "nextCursor from the previous call, to get the next page."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.parfumtracker_list_price_drops.get"
+    },
+    {
+      "name": "list_stores",
+      "title": "List vetted US fragrance stores",
+      "description": "List the US online fragrance stores ParfumTracker compares. Every store is vetted by the ParfumTracker team before it is listed. For each store: fragrances in stock, how often it has the lowest price per ml, its median price above the lowest store, and when its prices were last checked.",
+      "inputSchema": {
+        "not": {
+          "type": "null"
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.parfumtracker_list_stores.get"
+    }
+  ]
+}

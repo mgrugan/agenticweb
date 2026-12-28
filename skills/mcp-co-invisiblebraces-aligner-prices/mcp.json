@@ -1,0 +1,347 @@
+{
+  "name": "co.invisiblebraces/aligner-prices",
+  "title": "InvisibleBraces: Invisalign and clear aligner prices",
+  "description": "2027 Invisalign & clear aligner prices (95 brands, 50 US states), 52 retainer/guard labs & FSA/HSA.",
+  "url": "https://invisiblebraces.co/api/mcp",
+  "tools": [
+    {
+      "name": "get_city_invisalign_prices",
+      "title": "Invisalign prices in a city",
+      "description": "What dental clinics in one city publish on their own websites for Invisalign (and, where they state them, other clear aligners and braces): each clinic's price in local currency with its exact words and source URL, a one-line summary, the national context (Invisalign's own word on cost there) and a link to the city's page. Covers 89 cities in Australia, the UAE, the UK, the US, Pakistan, Ireland, South Africa, Canada and the Philippines. Use it for questions like 'how much is Invisalign in London' or 'Invisalign cost New York'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "The city, as the person names it, e.g. 'New York', 'London', 'Sydney', 'Toronto'."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "The country, when the person names one; narrows cities with the same name."
+          }
+        },
+        "required": [
+          "city"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "London"
+      },
+      "key": "tools.aligner_prices_get_city_invisalign_prices.get"
+    },
+    {
+      "name": "estimate_aligner_cost",
+      "title": "Estimate 2-year clear aligner cost with insurance and HSA/FSA",
+      "description": "Estimate real 2-year and monthly out-of-pocket costs comparing in-office Invisalign against direct clear aligners across the US (including all 50 states and DC), UK, Australia, Germany, Canada, and New Zealand, factoring in crowding severity (mild, moderate, complex), dental insurance benefit, US pre-tax HSA/FSA tax bracket, and replacement retainers. Returns a direct link to the interactive estimator on invisiblebraces.co.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "string",
+            "enum": [
+              "US",
+              "UK",
+              "AU",
+              "DE",
+              "CA",
+              "NZ"
+            ],
+            "description": "Country market code: US, UK, AU, DE (Germany), CA, or NZ."
+          },
+          "crowding_severity": {
+            "type": "string",
+            "enum": [
+              "mild",
+              "moderate",
+              "complex"
+            ],
+            "description": "Case complexity: mild (spacing/relapse), moderate, or complex (bite correction). Defaults to mild."
+          },
+          "us_state": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "US state slug or name when market is US, e.g. 'california' or 'texas'. Leave out for US average."
+          },
+          "insurance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "Estimated dental insurance or extras orthodontic cover in local currency. Defaults to 0."
+          },
+          "fsa_hsa_tax_bracket_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 32,
+            "description": "US federal tax bracket percent (0, 22, 24, or 32) when paying with pre-tax HSA/FSA funds. US only; defaults to 0."
+          },
+          "extra_retainer_sets": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "Replacement retainer sets budgeted over 2 years (0 to 4). Defaults to 2."
+          }
+        },
+        "required": [
+          "market"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "market": "US"
+      },
+      "key": "tools.aligner_prices_estimate_aligner_cost.get"
+    },
+    {
+      "name": "calculate_aligner_monthly_payment",
+      "title": "Calculate monthly clear aligner payment with insurance and FSA/HSA",
+      "description": "Calculate exact monthly clear aligner payments, financing interest, and after-tax US FSA/HSA savings across crowding severity (mild, moderate, complex), daytime vs nighttime wear, orthodontic insurance max, FSA/HSA balance, term (12-36 months), and APR (0%-18%), comparing direct US aligners vs in-office clinic Invisalign.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "crowding_severity": {
+            "type": "string",
+            "enum": [
+              "mild",
+              "moderate",
+              "complex"
+            ],
+            "description": "Case complexity: mild, moderate, or complex. Defaults to mild."
+          },
+          "wear_schedule": {
+            "type": "string",
+            "enum": [
+              "daytime",
+              "nighttime"
+            ],
+            "description": "Wear schedule: daytime (22 hr/day) or nighttime (10 hr/night). Defaults to daytime."
+          },
+          "insurance_max": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3000,
+            "description": "Orthodontic insurance lifetime max in USD ($0-$3,000). Defaults to 0."
+          },
+          "fsa_hsa_balance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3500,
+            "description": "Available US FSA or HSA balance in USD ($0-$3,500). Defaults to 1000."
+          },
+          "tax_bracket_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 37,
+            "description": "Marginal US tax bracket percent (0, 22, 24, or 32). Defaults to 24."
+          },
+          "term_months": {
+            "type": "integer",
+            "minimum": 6,
+            "maximum": 48,
+            "description": "Financing term in months (e.g. 12, 18, 24, 36). Defaults to 18."
+          },
+          "apr_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 36,
+            "description": "Annual financing interest rate in percent (0, 10, or 18). Defaults to 0."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.aligner_prices_calculate_aligner_monthly_pa.get"
+    },
+    {
+      "name": "plan_aligners_by_date",
+      "title": "When to order aligners to be done by a date",
+      "description": "Which clear aligner plans ordered from home can be finished by a given day (a wedding, a graduation, a photo shoot) in the US, UK, Canada or Australia, for a small fix such as teeth that moved after braces or a lost retainer. For each brand: its published price for one row or both rows of teeth, worn all day or only at night, the months of treatment it states, the last day to order, and whether that is still in time; plus what needs less time (a short Invisalign course, bonding, whitening, clip-on veneers). Use it for 'can I straighten my teeth before my wedding in September 2027' or 'my teeth",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "UK",
+              "CA",
+              "AU"
+            ],
+            "description": "Where the person lives: US, UK, CA (Canada) or AU (Australia)."
+          },
+          "date": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "The day the teeth should be done by, as YYYY-MM-DD, or YYYY-MM for the 1st of a month. Leave out when there is none."
+          },
+          "wear": {
+            "type": "string",
+            "enum": [
+              "day",
+              "night",
+              "either"
+            ],
+            "description": "Aligners worn all day (20 to 22 hours), only at night (about 10 hours), or either. Defaults to either."
+          },
+          "rows": {
+            "type": "string",
+            "enum": [
+              "one",
+              "both",
+              "either"
+            ],
+            "description": "One row of teeth (top or bottom) or both. Defaults to either."
+          }
+        },
+        "required": [
+          "country"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "US"
+      },
+      "key": "tools.aligner_prices_plan_aligners_by_date.get"
+    },
+    {
+      "name": "stack_2027_aligner_benefits",
+      "title": "Stack 2027 US FSA/HSA, dental insurance and savings plans on clear aligners",
+      "description": "Calculate a US adult's real 2027 after-tax clear-aligner out-of-pocket cost by stacking official 2027 IRS FSA ($3,500; Rev. Proc. 2026-35), HSA ($4,500 self / $9,000 family; Rev. Proc. 2026-24), or Limited-Purpose FSA + HSA funds with employer dental insurance orthodontic maximums OR a dental savings plan (mutually exclusive on one claim) across all 50 US states and published direct aligner prices. Returns a shareable pre-filled link to invisiblebraces.co/tools/2027-fsa-hsa-benefit-stacker.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "us_state": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "US state name or slug (e.g. 'california', 'new-york'). Leave out for US national average ($5,108)."
+          },
+          "case_complexity": {
+            "type": "string",
+            "enum": [
+              "mild",
+              "moderate",
+              "complex"
+            ],
+            "description": "Case complexity: mild, moderate, or complex. Defaults to moderate."
+          },
+          "custom_clinic_quote_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 15000,
+            "description": "Optional written orthodontist quote in USD (overrides state average when >= 500)."
+          },
+          "coverage_mode": {
+            "type": "string",
+            "enum": [
+              "insurance",
+              "savings-plan",
+              "none"
+            ],
+            "description": "Primary clinic coverage: employer dental insurance, dental savings plan (no insurance), or none. Defaults to insurance."
+          },
+          "insurance_ortho_max_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4000,
+            "description": "Adult lifetime orthodontic insurance maximum in USD ($0-$4,000). Defaults to 1500."
+          },
+          "account_type": {
+            "type": "string",
+            "enum": [
+              "fsa",
+              "hsa-self",
+              "hsa-family",
+              "lpfsa-hsa",
+              "none"
+            ],
+            "description": "2027 pre-tax account: fsa ($3,500), hsa-self ($4,500), hsa-family ($9,000), lpfsa-hsa dual stack ($8,000), or none. Defaults to fsa."
+          },
+          "pretax_balance_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12000,
+            "description": "Available 2027 FSA, HSA, or LPFSA balance in USD. Defaults to 2500."
+          },
+          "federal_tax_bracket_pct": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 37,
+            "description": "2027 marginal federal tax bracket percent (12, 22, 24, 32, or 35). Defaults to 24."
+          },
+          "include_fica": {
+            "type": "boolean",
+            "description": "Whether payroll-deducted FSA/HSA also saves 7.65% FICA payroll tax. Defaults to true."
+          },
+          "state_tax_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 13,
+            "description": "Estimated state income tax percent (0, 5, or 9; use 0 for CA/NJ HSA contributions). Defaults to 5."
+          },
+          "extra_retainer_sets": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "Replacement retainer sets budgeted over 2 years (0-4). Defaults to 2."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.aligner_prices_stack_2027_aligner_benefits.get"
+    },
+    {
+      "name": "compare_retainers_and_night_guards",
+      "title": "Compare replacement retainers, night guards and anti-snoring mouthpieces",
+      "description": "Published one-time prices from direct-to-consumer dental labs and OTC sellers for replacement clear retainers (after braces or Invisalign), custom night guards for teeth grinding, or anti-snoring mouthpieces in the US, UK, Canada, Australia, or Ireland. For US and UK replacement retainers, includes same-day collection examples and verified lab timing for home kits or dental scan files where available. Prioritizes custom, local and two-arch options, then sorts by published price. Includes sources, dates and comparison links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "retainers",
+              "night-guards",
+              "snoring"
+            ],
+            "description": "Device category: 'retainers' (replacement clear retainers), 'night-guards' (teeth grinding guards), or 'snoring' (anti-snoring mouthpieces)."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "UK",
+              "CA",
+              "AU",
+              "IE"
+            ],
+            "description": "Buyer country: US, UK, CA (Canada), AU (Australia), or IE (Ireland). Defaults to US."
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "category": "retainers"
+      },
+      "key": "tools.aligner_prices_compare_retainers_and_night.get"
+    }
+  ]
+}

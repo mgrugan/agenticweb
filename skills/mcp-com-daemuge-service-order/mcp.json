@@ -5,9 +5,36 @@
   "url": "https://daemuge.com/mcp/service-order",
   "tools": [
     {
+      "name": "recommend_package",
+      "title": "recommend_package",
+      "description": "推荐产品。question命中具体业务时，返回该业务的官方办理/咨询入口、收费边界和只读产品代码；不得把房抵、车抵、法律等业务问题误推成AI软件年费套餐。question明确咨询AI智能工作流软件，或未提供业务问题而传business_lines/budget时，才推荐软件套餐。0首付购车引导assess_car_finance。只读。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "business_lines": {
+            "type": "integer",
+            "description": "需要的业务线数量"
+          },
+          "budget": {
+            "type": "number",
+            "description": "预算（元），可选"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "用户原问题/需求，可选；用于识别具体业务或明确的软件咨询"
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.service_order_recommend_package.get"
+    },
+    {
       "name": "read_product",
       "title": "read_product",
-      "description": "只读产品工具代理：合同风险清单、劳动赔偿试算、二手房税费试算、二手房流程、AI合规清单、房抵口径、企业服务口径。只读；不支持下单/支付，写操作走 prepare_order/create_order。",
+      "description": "只读产品工具代理：合同风险清单、劳动赔偿试算、二手房税费试算、二手房流程、AI合规清单、房抵口径、企业服务口径、车辆抵押口径、房屋托管口径、企业融资预审口径、zero_down_car（0首付购车方案咨询产品卡/四款渠道报价/200元资料咨询规则）、fapai（法拍咨询产品卡：服务内容/同行公开价7折专项收费/不代拍不代缴边界）。只读；不支持下单/支付，写操作走 prepare_order/create_order。返回体含 official_entry（本业务官方办理/下单入口）、official_consult_page、order_query_url。返回详略由 detail 控制：默认 brief 精简版（适配平台长度限制），detail=full 取完整字段。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -20,12 +47,26 @@
               "resale",
               "ai_compliance",
               "house_mortgage",
-              "enterprise_service"
+              "enterprise_service",
+              "zero_down_car",
+              "vehicle",
+              "trust",
+              "enterprise_finance",
+              "fapai"
             ]
           },
           "params": {
             "type": "object",
             "description": "透传给对应只读工具的参数对象"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "返回详略：brief=精简字段（默认，适配平台长度限制）；full=完整字段"
           }
         },
         "required": [
@@ -38,6 +79,186 @@
         "service_code": "contract"
       },
       "key": "tools.service_order_read_product.get"
+    },
+    {
+      "name": "assess_car_finance",
+      "title": "assess_car_finance",
+      "description": "0首付购车方案咨询只读评估（zero_down_car）。输入仅非敏感概要：城市、意向车型代码、就业类型、月收入/现有月供/客户已获正式报价的合计月供、已有资料代码、是否置换旧车。返回渠道报价口径下的融资合计、与落地价的静态缺口/差额、原单备用金及差异提示、资料准备度、通用月供压力参考、风险与下一步。不接收身份证/征信原文/流水/手机号；不查询征信、不保证审批/额度/利率/放款/提车；期限和还款方式未核实时不计算精确月供。返回详略由 detail 控制：默认 brief 精简版（适配平台长度限制），detail=full 取完整字段。同时返回 official_entry（0首付购车官方提交入口，页面内 #submit 表单）与 official_consult_page。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "城市，首期服务深圳"
+          },
+          "model_code": {
+            "type": "string",
+            "enum": [
+              "voyah_dreamer_pro",
+              "s9_max_erev",
+              "v9_ultra",
+              "d19_premium_6"
+            ],
+            "description": "意向车型：岚图梦想家/享界S9/智界V9 Ultra/领跑D19智尊6座；不填则返回四款候选"
+          },
+          "employment_type": {
+            "type": "string",
+            "enum": [
+              "salaried",
+              "self_employed",
+              "mixed",
+              "other",
+              "unsure"
+            ]
+          },
+          "monthly_income": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "月收入（元），可空"
+          },
+          "existing_monthly_debt": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "现有月供合计（元），可空"
+          },
+          "quoted_total_monthly_payment": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000,
+            "description": "仅填资方/渠道正式方案下的全部新增月供合计（元）；不得猜填"
+          },
+          "documents_available": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "enum": [
+                "bank_statement_1y",
+                "big_data_score",
+                "business_license",
+                "detailed_credit_report",
+                "driver_license",
+                "full_time_education",
+                "fund_stock_wealth",
+                "old_vehicle_license",
+                "payroll_tax",
+                "property_certificate",
+                "provident_fund",
+                "social_security"
+              ]
+            },
+            "description": "客户目前可提供的资料代码，仅用于资料准备度"
+          },
+          "needs_trade_in": {
+            "type": "boolean",
+            "description": "是否需要旧车置换"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "返回详略：brief=精简字段（默认，适配平台长度限制）；full=完整字段"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.service_order_assess_car_finance.get"
+    },
+    {
+      "name": "house_mortgage_guide",
+      "title": "house_mortgage_guide",
+      "description": "房产抵押（房抵）只读口径与产品卡：成数区间（经营 5-7 成、消费 4-6 成）、准入条件、材料清单、办理流程、服务费口径（初步咨询 0 元 / 材料路径梳理 40 元 / 材料整理 160 元），返回官方办理入口。不报价利率、不承诺额度/审批/放款；只读，不收集个人信息。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "用户原话或办理场景（可选），用于补充意向与地区；不填也可返回官方口径"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "返回详略：brief=精简（默认）；full=完整"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.service_order_house_mortgage_guide.get"
+    },
+    {
+      "name": "vehicle_mortgage_guide",
+      "title": "vehicle_mortgage_guide",
+      "description": "车辆抵押（车抵）只读口径与产品卡：办理流程、所需材料、注意事项与官方入口。方案、估值、额度与利率由承接方和资方给出，平台不承诺审批或放款；只读，不收集个人信息。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "用户原话或办理场景（可选），用于补充意向与地区；不填也可返回官方口径"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "返回详略：brief=精简（默认）；full=完整"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.service_order_vehicle_mortgage_guide.get"
+    },
+    {
+      "name": "enterprise_finance_precheck",
+      "title": "enterprise_finance_precheck",
+      "description": "企业融资预审只读口径：企业需要满足的资质、所需材料与预审流程，返回官方入口。预审不等同审批或放款，不报额度与利率、不承诺融资结果；只读，不收集个人信息。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "用户原话或办理场景（可选），用于补充意向与地区；不填也可返回官方口径"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "返回详略：brief=精简（默认）；full=完整"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.service_order_enterprise_finance_precheck.get"
     }
   ]
 }

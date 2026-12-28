@@ -1,0 +1,107 @@
+{
+  "name": "ai.cookiy/cookiy",
+  "title": "Cookiy",
+  "description": "AI user research via study creation, interviews, recruitment, and reports.",
+  "url": "https://s-api.cookiy.ai/mcp",
+  "tools": [
+    {
+      "name": "voices_studies",
+      "title": "Explore 1M Voices studies",
+      "description": "Discover what people think, feel, and experience using 1M Voices, a public collection of real human interviews conducted worldwide by Cookiy Labs. Start here to find relevant studies, explore available research topics, and understand what questions the data can answer. No sign-in required.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "description": "Reuse study_id from voices_studies. Omit for the default study.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "list",
+              "overview",
+              "questions",
+              "variables",
+              "schema",
+              "describe"
+            ],
+            "description": "Start with list. Use overview for coverage, questions for codes and wording, variables for tags, schema for SQL tables and screeners, describe for full metadata."
+          },
+          "question_codes": {
+            "description": "Required only for variables. Omit for all other views.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        },
+        "required": [
+          "view"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "view": "list"
+      },
+      "key": "tools.cookiy_voices_studies.get"
+    },
+    {
+      "name": "voices_search",
+      "title": "Search 1M Voices interviews",
+      "description": "Search real human interviews in 1M Voices by meaning to understand people's motivations, frustrations, preferences, and experiences. Use for qualitative insights, concrete examples, and quotes that illustrate why people behave or think a certain way.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "description": "Reuse study_id from voices_studies. Omit for the default study.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "question_codes": {
+            "description": "Filter by codes from voices_studies (view=questions).",
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "query": {
+            "type": "string",
+            "description": "English search phrase. Use voices_query for prevalence."
+          },
+          "keywords": {
+            "description": "Quote phrases, use OR for alternatives or -word to exclude.",
+            "type": "string"
+          },
+          "cohort_sql": {
+            "description": "Read-only SELECT returning one column of interview IDs for this cohort.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum ranked matches.",
+            "default": 20,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.cookiy_voices_search.search"
+    }
+  ]
+}

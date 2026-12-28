@@ -1,0 +1,223 @@
+{
+  "name": "com.doseshq.drugs/dose-drugs",
+  "title": "Dose Drugs",
+  "description": "Official Egyptian medicine prices, cheaper same-ingredient boxes and price history (EN/AR).",
+  "url": "https://drugs.doseshq.com/mcp",
+  "tools": [
+    {
+      "name": "search_medicines",
+      "title": "Search Egyptian medicines",
+      "description": "Find medicines sold in Egypt by brand name, active ingredient or company, in English or Arabic, or by barcode. Returns the official price in EGP and a link to each medicine page. Use this first to get medicine ids. Never guess a price: if nothing matches, say so.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Only the brand, ingredient, company or barcode, without words like \"price\" or \"Egypt\", e.g. \"panadol extra\", \"بانادول\", \"paracetamol\"."
+          },
+          "field": {
+            "default": "all",
+            "type": "string",
+            "enum": [
+              "all",
+              "name",
+              "ingredient",
+              "company"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "lang": {
+            "default": "en",
+            "description": "Answer language: \"ar\" when the user writes Arabic.",
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.dose_drugs_search_medicines.search"
+    },
+    {
+      "name": "list_conditions",
+      "title": "Conditions",
+      "description": "Everyday conditions (cold & flu, acidity, diabetes…) that Dose Drugs groups medicines under, with how many products each has.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "lang": {
+            "default": "en",
+            "description": "Answer language: \"ar\" when the user writes Arabic.",
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.dose_drugs_list_conditions.get"
+    },
+    {
+      "name": "price_changes",
+      "title": "Price changes and alerts",
+      "description": "Official Egyptian price changes across ALL medicines, newest first: what went up or down, by how much and when. Filter by date (since), direction (up/down), a brand or ingredient, or a condition slug. Use for \"what got more expensive this week\", \"did insulin prices change\", price alerts. Shows each medicine's latest change only.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "since": {
+            "description": "Only changes on or after this date.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "direction": {
+            "default": "any",
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "any"
+            ]
+          },
+          "query": {
+            "description": "Brand or active ingredient, English or Arabic.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "condition": {
+            "description": "Condition slug from list_conditions.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "limit": {
+            "default": 15,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "lang": {
+            "default": "en",
+            "description": "Answer language: \"ar\" when the user writes Arabic.",
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.dose_drugs_price_changes.get"
+    },
+    {
+      "name": "popular_medicines",
+      "title": "Widely stocked medicines",
+      "description": "Well-known medicines from the ingredients with the most brands in Egypt, and how many brands share each ingredient. Ranked by number of brands, not by sales or searches.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "lang": {
+            "default": "en",
+            "description": "Answer language: \"ar\" when the user writes Arabic.",
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.dose_drugs_popular_medicines.get"
+    },
+    {
+      "name": "top_ingredients",
+      "title": "Active ingredients with the most brands",
+      "description": "Active ingredients sold under the most brand names in Egypt. Search one with search_medicines (field \"ingredient\") to see its brands.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "default": 20,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40
+          },
+          "lang": {
+            "default": "en",
+            "description": "Answer language: \"ar\" when the user writes Arabic.",
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.dose_drugs_top_ingredients.get"
+    },
+    {
+      "name": "catalogue_info",
+      "title": "About the Dose Drugs catalogue",
+      "description": "How many products, medicines and active ingredients the catalogue holds, when it last changed, and where prices come from. Call when the user asks how current or complete the data is.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "lang": {
+            "default": "en",
+            "description": "Answer language: \"ar\" when the user writes Arabic.",
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.dose_drugs_catalogue_info.get"
+    }
+  ]
+}

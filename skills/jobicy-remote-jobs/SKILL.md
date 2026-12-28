@@ -5,14 +5,14 @@ Latest remote job listings by skill, industry or region.
 - **Category:** data
 - **Website:** https://jobicy.com/jobs-rss-feed
 - **API:** https://jobicy.com
-- **robots.txt:** 43 rules apply
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **robots.txt:** 45 rules apply
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Remote jobs matching a keyword
 
-`data.jobicy_remote_jobs_jobs.list` · `GET /api/jobs` · passed 3/3 live tests, ~83 ms
+`data.jobicy_remote_jobs_jobs.list` · `GET /api/jobs` · passed 3/3 live tests, ~78 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

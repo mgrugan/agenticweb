@@ -6,13 +6,13 @@ Quick technical checks for a website: all its DNS records in one call, its domai
 - **Website:** https://networkcalc.com/api/docs/
 - **API:** https://networkcalc.com
 - **robots.txt:** 4 rules apply
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### All DNS records (A, MX, NS, TXT...) of a domain in one call
 
-`web.networkcalc_dns.get` · `GET /api/dns/lookup/{hostname}` · passed 3/3 live tests, ~155 ms
+`web.networkcalc_dns.get` · `GET /api/dns/lookup/{hostname}` · passed 3/3 live tests, ~270 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Domain registration and expiry dates
 
-`web.networkcalc_domains.get` · `GET /api/dns/whois/{hostname}` · passed 3/3 live tests, ~295 ms
+`web.networkcalc_domains.get` · `GET /api/dns/whois/{hostname}` · passed 3/3 live tests, ~358 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### SSL certificate of a website: issuer, validity and expiry
 
-`web.networkcalc_ssl.get` · `GET /api/security/certificate/{hostname}` · passed 3/3 live tests, ~142 ms
+`web.networkcalc_ssl.get` · `GET /api/security/certificate/{hostname}` · passed 3/3 live tests, ~239 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

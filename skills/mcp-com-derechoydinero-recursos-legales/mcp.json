@@ -7,10 +7,14 @@
     {
       "name": "search_settlements",
       "title": "search_settlements",
-      "description": "Search verified US class-action settlements indexed by Derecho y Dinero by keyword, category, or no-proof-required flag. Returns official settlement administrator URLs, deadlines, payout terms, and source dates.",
+      "description": "Search US class-action settlements that are open today by state, keyword, category or no-proof-required flag. Each result has who can claim, the states it is limited to, the yes/no questions to ask the person, whether documents are needed, the official deadline text, days left and the official $0 claim link. Closed matches are listed apart, as closed.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "state_code": {
+            "type": "string",
+            "description": "Optional 2-letter US state code. Leaves out the cases limited to other states and puts the ones limited to this state first."
+          },
           "query": {
             "type": "string",
             "description": "Optional case-insensitive keyword (company, product, category, or case name)."
@@ -29,6 +33,14 @@
             "minimum": 1,
             "maximum": 50,
             "default": 15
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en"
+            ],
+            "description": "Optional. Return the texts in one language only, to save space. Default: both."
           }
         },
         "additionalProperties": false
@@ -42,15 +54,34 @@
     {
       "name": "get_closing_soon_settlements",
       "title": "get_closing_soon_settlements",
-      "description": "Retrieve upcoming US class-action settlements with approaching claim deadlines from Derecho y Dinero, with official administrator filing links.",
+      "description": "US class-action settlements still open today whose claim deadline is near, soonest first, with days left, the states each one is limited to, the questions to ask the person and official administrator filing links.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "state_code": {
+            "type": "string",
+            "description": "Optional 2-letter US state code. Leaves out the cases limited to other states and puts the ones limited to this state first."
+          },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 50,
             "default": 20
+          },
+          "within_days": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 365,
+            "default": 30,
+            "description": "How many days ahead to look."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en"
+            ],
+            "description": "Optional. Return the texts in one language only, to save space. Default: both."
           }
         },
         "additionalProperties": false
@@ -82,10 +113,15 @@
     {
       "name": "get_free_legal_aid_and_provenance",
       "title": "get_free_legal_aid_and_provenance",
-      "description": "Return free LSC-funded legal aid directory links (ES/EN), canonical Zenodo DOI 10.5281/zenodo.24617753, Hugging Face dataset, GitHub mirror, and legal-information disclaimer for Derecho y Dinero.",
+      "description": "Free LSC-funded legal aid, with the programs of one state when state_code is sent (ES/EN), plus where the data comes from: canonical Zenodo DOI 10.5281/zenodo.24617753, Hugging Face dataset, GitHub mirror and the legal-information disclaimer.",
       "inputSchema": {
         "type": "object",
-        "properties": {},
+        "properties": {
+          "state_code": {
+            "type": "string",
+            "description": "2-letter US state code (e.g. CA, TX, NY, FL), DC, or a territory such as PR."
+          }
+        },
         "additionalProperties": false
       },
       "verified": true,
@@ -95,13 +131,13 @@
     {
       "name": "list_r2_datasets",
       "title": "list_r2_datasets",
-      "description": "List and search live open-data dataset shards stored in Derecho y Dinero R2 bucket (derechoydinero-datasets: CFPB, FTC, CourtListener class actions, WA AG complaints, Census ACS).",
+      "description": "List and search the open data sets Derecho y Dinero publishes: CFPB, FTC, CourtListener class actions, Washington Attorney General complaints and Census ACS.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "description": "Optional keyword filter against shard slug or title."
+            "description": "Optional keyword to match in the name or title of a data set."
           },
           "limit": {
             "type": "integer",
@@ -121,13 +157,13 @@
     {
       "name": "verify_settlement_notice",
       "title": "verify_settlement_notice",
-      "description": "Verify whether a settlement notice domain or administrator matches a .gov/.uscourts.gov portal or one of the 16 court-appointed US settlement administrators ($0 filing), check scam red flags, and return state-specific statutory deadlines plus free $0 LSC legal aid programs first.",
+      "description": "Say whose website a notice really points to: a .gov or .uscourts.gov site, one of 14 settlement administrators, the FTC or CFPB, or the official site of a settlement we follow. Names address tricks (backslash, text before @, look-alike letters, a known name in front), returns matching cases to compare with the notice, state deadlines and free legal aid first.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "domain": {
             "type": "string",
-            "description": "Optional website domain or URL printed on the notice (e.g. krollsettlementadministration.com)."
+            "description": "Optional website address exactly as printed on the notice, tricks included (e.g. krollsettlementadministration.com)."
           },
           "state_code": {
             "type": "string",

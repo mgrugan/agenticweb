@@ -2,7 +2,7 @@
 
 Trámites DGT y vehículos clásicos e históricos en España: test gratis, precios, dudas y guías.
 
-Hosted MCP server `https://930autogest.com/mcp`, listed in the official MCP registry as `com.930autogest/tramites`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://930autogest.com/mcp`, listed in the official MCP registry as `com.930autogest/tramites`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

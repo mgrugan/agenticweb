@@ -2,7 +2,7 @@
 
 Críticas de filmes e séries em português, com recomendação por clima, gênero e streaming.
 
-Hosted MCP server `https://deveserisso.com.br/mcp`, listed in the official MCP registry as `br.com.deveserisso/deveserisso`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://deveserisso.com.br/mcp`, listed in the official MCP registry as `br.com.deveserisso/deveserisso`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

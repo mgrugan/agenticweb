@@ -1,0 +1,182 @@
+{
+  "name": "com.0dtebot/mcp",
+  "title": "0DTE Bot: Trading Bot Checker and SPY 0DTE Tools",
+  "description": "Free Trading Bot Checker: your AI checks your bot code for 26 safety issues. Plus SPY 0DTE tools.",
+  "url": "https://mcp.0dtebot.com/mcp",
+  "tools": [
+    {
+      "name": "exit_time",
+      "title": "Market close and bot exit times",
+      "description": "Market close and a bot's safe exit times for a date, from the NYSE calendar: holidays and 1:00 PM ET half days (the day after Thanksgiving, Christmas Eve, some July 3rds). Returns the close, the time exit (close minus the lead), the last sensible entry (30 minutes before the time exit) and two exit guard checks (4 and 12 minutes after the time exit), in New York, Chicago and UTC time plus an optional time zone; for today it also gives the minutes left. Alpaca's 0DTE cutoffs are included when broker = alpaca. Calendar 2016-2030; unscheduled closures cannot be known in advance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Trading date YYYY-MM-DD in New York. Default: today in New York."
+          },
+          "broker": {
+            "type": "string",
+            "enum": [
+              "generic",
+              "alpaca",
+              "custom"
+            ],
+            "default": "generic",
+            "description": "generic = 15-minute lead; alpaca = 20-minute lead (Alpaca rejects SPY/QQQ 0DTE opening orders after 3:30 PM ET and may auto-liquidate at 3:45 PM ET); custom = use lead_minutes. Use generic for any other broker and check its own cutoffs."
+          },
+          "lead_minutes": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 120,
+            "description": "Optional minutes before the close for the bot's time exit; overrides the broker default."
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64,
+            "description": "Optional IANA time zone to add to the output, e.g. Europe/London or America/Los_Angeles."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.mcp_exit_time.get"
+    },
+    {
+      "name": "search_research",
+      "title": "Search 0dtebot.com guides",
+      "description": "Keyword search over 0dtebot.com's free how-to guides and tool pages: what 0DTE options are and what happens at expiration, building a trading bot with an AI coding assistant, broker APIs (Alpaca, Interactive Brokers, Schwab, Tradier, Webull), order cutoffs, exit times and half days, exit guards and safety checks, honest backtesting methods, and the free calculators. Returns the best matches with the title, the one-paragraph short answer and the URL. It contains no strategy results, no market data and no trading signals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 300,
+            "description": "A few keywords, e.g. \"exit guard\", \"half day exit\", \"Alpaca cutoff\", \"expected move\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "How many results to return (default 5)."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "any",
+              "guide",
+              "tool"
+            ],
+            "default": "any",
+            "description": "Optional filter: guide = how-to guides, tool = free calculators and checkers."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "developer.mcp_search_research.search"
+    },
+    {
+      "name": "bot_blueprint",
+      "title": "SPY 0DTE bot blueprint",
+      "description": "A structured, honest plan for building a SPY 0DTE options bot with the user's OWN AI coding assistant: modules (data, signal, entry, risk, exit, exit guard, logging), safety rules (dry-run first, idempotent client order ids, never hold into the close, verify fills, end-of-day flat check, half days), broker notes, a rules file for the AI, a folder layout, a step-by-step build order with prompts, a testing checklist and links to free resources. Contains no trading signals and no strategy recommendations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "broker": {
+            "type": "string",
+            "enum": [
+              "alpaca",
+              "webull",
+              "ibkr",
+              "tradier",
+              "paper"
+            ],
+            "default": "paper",
+            "description": "Broker the bot will use; paper = no broker yet (simulated fills from recorded quotes)."
+          },
+          "experience": {
+            "type": "string",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "default": "beginner",
+            "description": "The user's Python and trading-automation experience."
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "alerts_only",
+              "semi_auto",
+              "full_auto"
+            ],
+            "default": "full_auto",
+            "description": "How automated the bot is: alerts_only = it only alerts, the user trades; semi_auto = it proposes entries and waits for confirmation, exits are automatic; full_auto = it enters and exits by itself (after dry-run testing)."
+          },
+          "ai_assistant": {
+            "type": "string",
+            "enum": [
+              "claude_code",
+              "claude",
+              "chatgpt",
+              "cursor",
+              "codex",
+              "copilot",
+              "other"
+            ],
+            "default": "other",
+            "description": "The AI assistant the user builds with; sets the name of the rules file (CLAUDE.md, AGENTS.md, ...)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.mcp_bot_blueprint.get"
+    },
+    {
+      "name": "trading_bot_safety_checklist",
+      "title": "Trading bot safety checklist",
+      "description": "The 26 safety checks of the free Trading Bot Checker (10 critical), written as instructions for you, the AI assistant, to apply to the user's own Python trading bot code locally: for each check, what to look for in the code, when it counts as Pass or Fail, and its severity (critical, high, medium), plus extra checks for bots that hold options overnight. Diagnosis only: it contains no fix guidance, no fix code, no strategy advice and no trading signals. The user's code is never sent to this server; never ask the user for API keys.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "broker": {
+            "type": "string",
+            "enum": [
+              "alpaca",
+              "ibkr",
+              "tradier",
+              "schwab",
+              "webull",
+              "tradestation"
+            ],
+            "description": "Optional broker the bot uses; named in the checklist header so the report records it."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "developer.mcp_trading_bot_safety_checklist.get"
+    }
+  ]
+}

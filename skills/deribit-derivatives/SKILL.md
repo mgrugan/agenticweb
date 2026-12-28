@@ -6,13 +6,13 @@ Live crypto derivatives data from Deribit, the largest crypto options exchange: 
 - **Website:** https://docs.deribit.com/
 - **API:** https://www.deribit.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Current index price
 
-`finance.deribit_derivatives_index.get` · `GET /api/v2/public/get_index_price` · passed 3/3 live tests, ~144 ms
+`finance.deribit_derivatives_index.get` · `GET /api/v2/public/get_index_price` · passed 3/3 live tests, ~173 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Quote, mark price, open interest and funding for an instrument
 
-`finance.deribit_derivatives_derivatives.get` · `GET /api/v2/public/ticker` · passed 3/3 live tests, ~133 ms
+`finance.deribit_derivatives_derivatives.get` · `GET /api/v2/public/ticker` · passed 3/3 live tests, ~188 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -48,9 +48,29 @@ Example:
 }
 ```
 
+### Summary of all futures or options on a currency
+
+`finance.deribit_derivatives_derivatives2.get` · `GET /api/v2/public/get_book_summary_by_currency` · passed 3/3 live tests, ~219 ms
+
+| Input | Required | Type | Tested with |
+|---|---|---|---|
+| `currency` | yes | string | `"BTC"` |
+| `kind` | no | string |  |
+
+Example:
+
+```json
+{
+  "action": "finance.deribit_derivatives_derivatives2.get",
+  "inputs": {
+    "currency": "BTC"
+  }
+}
+```
+
 ### Hourly realised volatility of a currency over the past two weeks
 
-`finance.deribit_derivatives_volatility.get` · `GET /api/v2/public/get_historical_volatility` · passed 3/3 live tests, ~123 ms
+`finance.deribit_derivatives_volatility.get` · `GET /api/v2/public/get_historical_volatility` · passed 3/3 live tests, ~141 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -71,8 +91,4 @@ Example:
 
 Crawled 3 page(s) on https://docs.deribit.com.
 Publishes llms.txt.
-
-## Not used
-
-- `/api/v2/public/get_book_summary_by_currency`: failed live test: response exceeds 1000000 bytes
 

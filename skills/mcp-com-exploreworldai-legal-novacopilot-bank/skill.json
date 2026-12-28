@@ -13,42 +13,6 @@
   "map": null,
   "actions": [
     {
-      "key": "tools.novacopilot_bank_novacopilot_check_bank_compl.get",
-      "name": "Analyse banking & credit institutions compliance",
-      "description": "NovaCopilot Risk Changes for Banking & credit institutions: obligations, deadlines, sanctions and change status across DORA, AML, PSD2, AI Act and GDPR, with SHA-256 receipts. Always send business_activity (plain text); nothing else is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {\"ref\":\"mcp:bank\"}. Use when the business activity is ",
-      "method": "MCP",
-      "path": "/novacopilot_check_bank_compliance",
-      "operationId": "novacopilot_check_bank_compliance",
-      "inputs": [
-        "business_activity",
-        "jurisdiction",
-        "detail_level",
-        "missing",
-        "node_id",
-        "focus"
-      ],
-      "testedWith": {
-        "business_activity": "outsourcing core banking to a cloud provider"
-      },
-      "tests": [],
-      "responseShape": ""
-    },
-    {
-      "key": "tools.novacopilot_bank_novacopilot_list_eu_articles.get",
-      "name": "List EU articles",
-      "description": "Browse article numbers, headings and permanent NC-IDs across 35 EU acts with stored article text and open receipt checks. Receipt coverage varies by article and language; unverified content stays marked not verified yet. Use the returned act and article for a source-bound follow-up. For a full register node, find its id with search and read it with fetch.",
-      "method": "MCP",
-      "path": "/novacopilot_list_eu_articles",
-      "operationId": "novacopilot_list_eu_articles",
-      "inputs": [
-        "act",
-        "lang"
-      ],
-      "testedWith": {},
-      "tests": [],
-      "responseShape": ""
-    },
-    {
       "key": "tools.novacopilot_bank_novacopilot_verify_receipt.get",
       "name": "Verify a NovaCopilot SHA-256 receipt",
       "description": "Verifies a saved NovaCopilot answer_sha256 or block hash after triage or fetch against the current register and returns status, read date and freshness without claiming source verification. hash: 64-char hex or 'sha256:'-prefixed answer_sha256 or core_sha256.",
@@ -63,23 +27,56 @@
       },
       "tests": [],
       "responseShape": ""
+    },
+    {
+      "key": "tools.novacopilot_bank_search.search",
+      "name": "Search legal register",
+      "description": "Find registered legal sources by free text, statute number, case reference or CELEX across EU, Swedish, Nordic and US law; never guess an id. Read one returned id with fetch, then keep its source and available hash for novacopilot_verify_receipt.",
+      "method": "MCP",
+      "path": "/search",
+      "operationId": "search",
+      "inputs": [
+        "query",
+        "industry"
+      ],
+      "testedWith": {
+        "query": "GDPR"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.novacopilot_bank_fetch.get",
+      "name": "Fetch register node",
+      "description": "Read the exact layer:id returned by search and receive the registered node, primary source, reading date and available provenance hash. Check a saved answer hash with novacopilot_verify_receipt. Deep relations and change watch are HTTP REST API endpoints on https://legal.exploreworldai.com, not MCP tools in tools/list: GET /api/public/v1/compliance-chain and GET /api/public/v1/risk-changes, called with header x-partner-key from novacopilot_get_trial_key.",
+      "method": "MCP",
+      "path": "/fetch",
+      "operationId": "fetch",
+      "inputs": [
+        "id"
+      ],
+      "testedWith": {
+        "id": "eu:gdpr"
+      },
+      "tests": [],
+      "responseShape": ""
     }
   ],
   "rejected": [
     {
-      "operationId": "search",
-      "path": "/search",
+      "operationId": "novacopilot_check_bank_compliance",
+      "path": "/novacopilot_check_bank_compliance",
       "reason": "no harmless sample inputs to test with"
     },
     {
-      "operationId": "fetch",
-      "path": "/fetch",
+      "operationId": "novacopilot_list_eu_articles",
+      "path": "/novacopilot_list_eu_articles",
       "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "139868f281f019ef76e99f8167c69726",
-    "screenedAt": "2026-12-21T20:01:25.132Z",
+    "toolsHash": "86457906e73d64f47127a85a363d13a0",
+    "screenedAt": "2026-12-28T21:15:53.362Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -88,6 +85,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-21T20:01:25.132Z",
+  "generatedAt": "2026-12-28T21:15:53.362Z",
   "agentVersion": "0.1.0"
 }

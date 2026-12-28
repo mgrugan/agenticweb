@@ -1,0 +1,157 @@
+{
+  "name": "com.closient/resolver",
+  "title": "Closient",
+  "description": "Validate GTINs, resolve GS1 Digital Links, search products and nearby stores, manage product data.",
+  "url": "https://www.closient.com/mcp/http",
+  "tools": [
+    {
+      "name": "ping",
+      "title": "Ping",
+      "description": "Check that the connection to Closient works; returns ``\"pong\"``. Does not check the login, permissions or data. For any real task call its tool directly.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.resolver_ping.get"
+    },
+    {
+      "name": "find_operation",
+      "title": "Find an API operation",
+      "description": "Find the Closient API operation for a task no other tool here covers: managing recalls, lots, routing rules, short links, certifications, videos, webhooks, scan reports and more. It searches the API, not products or data, and runs nothing. Give ``query``, the task in a few words, with ``limit`` 1 to 5; or an ``operation_id`` to get its full schema, with ``schema_path`` to open one part. Then run it with the tool named in ``call_with``. An operation marked ``rest_only`` is sent to https://www.closient.com instead. Deleting an account or organization, credentials, members, billing and moderation",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "type": "string"
+          },
+          "operation_id": {
+            "default": "",
+            "type": "string"
+          },
+          "schema_path": {
+            "default": "",
+            "type": "string"
+          },
+          "limit": {
+            "default": 3,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.resolver_find_operation.search"
+    },
+    {
+      "name": "search_products",
+      "title": "Search Products",
+      "description": "Search the public product catalog by words: a name, brand, category or description. Returns GTINs to use with the other tools. With a GTIN in hand use ``get_product_detail``. For the caller's own products use ``list_my_products``. ``filters`` are exact matches on ``brand``, ``category_path``, ``net_content``, ``country_of_origin`` or ``price_currency``; any other key is refused. ``geo_lat`` and ``geo_lng`` only add ``distance_km``, without limiting or reordering results: for stores near someone use ``check_availability``. ``limit`` is 1 to 100. Filters apply only to the top matches for ``query",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "geo_lat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "geo_lng": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "shopping.resolver_search_products.search"
+    },
+    {
+      "name": "check_recall_status",
+      "title": "Check whether a specific product unit is recalled",
+      "description": "Check whether one specific unit is recalled: a GTIN plus the lot, serial and other GS1 Application Identifiers (AIs) on its label. Answers ``recalled``, ``not_recalled`` or ``indeterminate``. This answers about one identity, not a product family: one lot can be recalled and another not. Pass every AI on the label. ``indeterminate`` is NOT a safety clearance. Never report it as \"not recalled\". Either the question was under-specified (``missing_ais`` names what to read off the label before asking again) or the sources could not support a clearance (``coverage``), so say that none can be given. O",
+      "inputSchema": {
+        "properties": {
+          "uri": {
+            "default": "",
+            "type": "string"
+          },
+          "gtin": {
+            "default": "",
+            "type": "string"
+          },
+          "ais": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "jurisdiction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.resolver_check_recall_status.get"
+    }
+  ]
+}

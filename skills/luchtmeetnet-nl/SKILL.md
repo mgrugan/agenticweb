@@ -6,13 +6,13 @@ Dutch air quality monitoring network: list stations, read a station's location a
 - **Website:** https://api-docs.luchtmeetnet.nl/
 - **API:** https://api.luchtmeetnet.nl
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List air quality stations
 
-`science.luchtmeetnet_nl_air_quality.list` · `GET /open_api/stations` · passed 3/3 live tests, ~300 ms
+`science.luchtmeetnet_nl_air_quality.list` · `GET /open_api/stations` · passed 3/3 live tests, ~477 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Example:
 
 ### Get one station's details
 
-`science.luchtmeetnet_nl_air_quality.get` · `GET /open_api/stations/{number}` · passed 3/3 live tests, ~471 ms
+`science.luchtmeetnet_nl_air_quality.get` · `GET /open_api/stations/{number}` · passed 3/3 live tests, ~384 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

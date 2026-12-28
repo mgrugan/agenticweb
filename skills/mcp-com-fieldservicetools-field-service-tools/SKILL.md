@@ -2,7 +2,7 @@
 
 Compare US field service software costs, filter by QuickBooks, and estimate billable hourly rates.
 
-Hosted MCP server `https://fieldservicetools.com/mcp/`, listed in the official MCP registry as `com.fieldservicetools/field-service-tools`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://fieldservicetools.com/mcp/`, listed in the official MCP registry as `com.fieldservicetools/field-service-tools`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

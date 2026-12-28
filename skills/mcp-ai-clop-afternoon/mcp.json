@@ -1,0 +1,90 @@
+{
+  "name": "ai.clop/afternoon",
+  "title": "AfterNOON 안과 찾기",
+  "description": "Eye-exam timing guidance and AfterNOON eye clinics in Korea with booking links. 읽기 전용.",
+  "url": "https://mcp.clop.ai/mcp",
+  "tools": [
+    {
+      "name": "list_exam_types",
+      "title": "애프터눈 예약 검사 항목 목록",
+      "description": "List the eye exam types that can be requested through AfterNOON Eye Clinic Finder(애프터눈 안과 찾기) in Korea. 애프터눈에서 예약 신청할 수 있는 안과 검사 항목 이름과 공개 설명을 돌려준다. find_clinics·get_clinic 의 exam_type 에는 name, aliases 의 말, 또는 사용자가 말한 진료 이름을 넣는다. 의료적 판단이나 검사 추천이 아니다.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.afternoon_list_exam_types.get"
+    },
+    {
+      "name": "find_clinics",
+      "title": "지역·검사로 참여 안과 찾기",
+      "description": "Search AfterNOON Eye Clinic Finder(애프터눈 안과 찾기) for participating eye clinics in Korea by area and eye exam, with each clinic's appointment request link (booking_link). Covers diabetic eye exams (diabetic retinopathy, dilated retina/fundus exam), medication-related eye monitoring (hydroxychloroquine/Plaquenil, tamoxifen, ethambutol, amiodarone), pediatric vision, and general eye care. 한국에서 안과·눈 검사를 받을 곳을 찾을 때 쓴다. 지역이나 지하철역 이름(예: 분당, 강남역, 포항 북구)과 선택적으로 검사·진료(당뇨 눈 검사, 소아 시력·근시(드림렌즈·아트로핀), 갑상선 눈병증, 약물(항암제·아미오다론·히드록시클로로퀸 등) 눈 검사, 노안, 백내장, 건성안 등 일반 진료)로, 애프터눈 예약 신청이 되는 참여 안과를 찾는다. 응급(화학물질·외상·갑작스런 시력",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "description": "지역 또는 지하철역 이름. 주소·좌표·문장은 넣지 않는다."
+          },
+          "exam_type": {
+            "description": "list_exam_types 의 name, 또는 사용자가 말한 진료 이름(예: 당뇨, 아트로핀, 아미오다론 복용, 건성안). 서버가 예약 항목에 잇는다. 이름·나이·병력 같은 개인 정보는 넣지 않는다. 없으면 검사 조건 없이 찾는다.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        },
+        "required": [
+          "location"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "location": "London"
+      },
+      "key": "tools.afternoon_find_clinics.search"
+    },
+    {
+      "name": "get_screening_guidance",
+      "title": "눈검사 시기·검진 지침 안내",
+      "description": "Use when a user asks whether or when routine eye screening is generally advised: diabetic eye/retina exams, hydroxychloroquine (Plaquenil) monitoring, tamoxifen, children's vision screening and school screening follow-up. Returns reviewed Korean guidance from AfterNOON Eye Clinic Finder(애프터눈 안과 찾기) with timing, exceptions, guideline sources and how guidelines differ, plus the related exam category. 당뇨병 눈 검사·안저검사 시기, 플라케닐(하이드록시클로로퀸) 복용 중 눈 검사, 타목시펜 복용 중 눈 검사, 아이 시력검사 시기, 학교 시력검진 뒤 확인할 것 같은 일반적인 눈 검사 지침과 근거를 주제 코드로 조회한다. 개인 진단, 검사결과 판독, 약 변경, 응급 증상 평가, 의원 검색·예약은 하지 않는다.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "dm_overview",
+              "dm_t2_adult",
+              "dm_t1_adult",
+              "dm_pregestational",
+              "dm_gestational_only",
+              "dm_t2_youth",
+              "dm_t1_youth",
+              "hcq_adult",
+              "tamoxifen",
+              "child_vision_overview",
+              "child_vision_preschool",
+              "child_vision_school_age",
+              "school_vision_followup"
+            ],
+            "description": "검진 안내 주제 코드 하나. 당뇨 유형을 모르면 dm_overview, 아이 나이를 모르면 child_vision_overview. 이름·나이·생년월일·복용량·검사결과는 넣지 않는다. dm_overview=당뇨병 눈 검사 — 유형별 첫 검사 시기 · dm_t2_adult=성인 2형당뇨병 눈 검사 · dm_t1_adult=성인 1형당뇨병 눈 검사 · dm_pregestational=임신 전부터 당뇨병이 있는 경우의 임신과 눈 검사 · dm_gestational_only=임신성 당뇨병만 있는 경우의 눈 검사 · dm_t2_youth=소아·청소년 2형당뇨병 눈 검사 · dm_t1_youth=소아·청소년 1형당뇨병 눈 검사 · hcq_adult=하이드록시클로로퀸(플라케닐) 복용 성인의 눈 검사 · tamoxifen=타목시펜 복용 중 눈 검사 · child_vision_overview=아이 시력검사 — 연령별 개요 · child_vision_preschool=학령 전 아이(3–5세) 시력검사 · child_vision_school_age=학령기·청소년 시력검사 · school_vision_followup=학교 시력검진에서 안과 진료를 안내받은 경우"
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "topic": "dm_overview"
+      },
+      "key": "tools.afternoon_get_screening_guidance.get"
+    }
+  ]
+}

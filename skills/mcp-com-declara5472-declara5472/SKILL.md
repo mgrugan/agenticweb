@@ -2,7 +2,7 @@
 
 Form 5472 + pro forma 1120 for foreign-owned single-member US LLCs: years due, price, order link.
 
-Hosted MCP server `https://declara5472.com/mcp`, listed in the official MCP registry as `com.declara5472/declara5472`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://declara5472.com/mcp`, listed in the official MCP registry as `com.declara5472/declara5472`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

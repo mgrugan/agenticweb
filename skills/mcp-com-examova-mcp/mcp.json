@@ -1,14 +1,15 @@
 {
   "name": "com.examova/mcp",
-  "title": "Examova — Exam Prep",
-  "description": "Exam facts, outlines, pricing, study guides and sample questions for CIPS L4, PMP and PRINCE2.",
+  "title": "Examova - Exam Prep",
+  "description": "CIPS L4, PMP, CAPM, PRINCE2 7, ITIL 5, Google GenAI Leader, PSM I, PSPO I, Lean Six Sigma Green Belt",
   "url": "https://examova.com/api/mcp",
   "tools": [
     {
       "name": "list_certifications",
       "title": "List Certifications",
-      "description": "List the professional certifications Examova prepares learners for (CIPS Level 4, PMP, PRINCE2 7 Foundation) with provider, edition and links. Call this first to see what is available.",
+      "description": "List current Examova certifications and practice tracks with subjects, providers and public pages.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {},
         "additionalProperties": false
@@ -18,22 +19,50 @@
       "key": "tools.mcp_list_certifications.get"
     },
     {
-      "name": "search_guides",
-      "title": "Search Study Guides",
-      "description": "Search Examova's free public study guides and exam-tip articles (blog). Returns titles, summaries and links; use get_guide to read one in full.",
+      "name": "get_written_practice",
+      "title": "Get CIPS Written Practice",
+      "description": "Get a short written-answer planning exercise for CIPS Level 4 module L4M1 or L4M8, with a checklist and a public guide. The exercise is for self-review and does not score a submission.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "module": {
+            "type": "string",
+            "enum": [
+              "L4M1",
+              "L4M8"
+            ],
+            "description": "CIPS Level 4 constructed-response module code."
+          }
+        },
+        "required": [
+          "module"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "module": "L4M1"
+      },
+      "key": "tools.mcp_get_written_practice.get"
+    },
+    {
+      "name": "search_guides",
+      "title": "Find Study Guides",
+      "description": "Find public Examova articles by topic, exam or module. Returns titles, brief summaries and article links.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "maxLength": 80,
-            "description": "Optional keyword, certification or module, e.g. \"L4M5\", \"PMP\", \"negotiation\""
+            "minLength": 1,
+            "maxLength": 240
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 10,
-            "description": "Max results (default 6)"
+            "maximum": 10
           }
         },
         "additionalProperties": false
@@ -47,10 +76,24 @@
     {
       "name": "get_exam_schedule",
       "title": "Get CIPS Exam Schedule",
-      "description": "CIPS Level 4 exam sessions (2026-2027): booking windows, objective and written exam dates, and results dates, plus the next upcoming session. Dates are set by CIPS and can change; confirm on the CIPS website before booking.",
+      "description": "Get CIPS Level 4 exam sittings, booking windows and results dates. Can filter by written or objective assessment and year. Includes the next listed and next bookable sitting.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {},
+        "properties": {
+          "assessment": {
+            "type": "string",
+            "enum": [
+              "objective",
+              "written"
+            ]
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2026,
+            "maximum": 2100
+          }
+        },
         "additionalProperties": false
       },
       "verified": true,
@@ -58,33 +101,23 @@
       "key": "tools.mcp_get_exam_schedule.get"
     },
     {
-      "name": "get_pricing",
-      "title": "Get Pricing",
-      "description": "Examova plans: what the free tier includes and the Pro prices (USD, billed per certification), trial and cancellation terms.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "tools.mcp_get_pricing.get"
-    },
-    {
       "name": "compare_certifications",
-      "title": "Compare Certifications",
-      "description": "Compare certifications side by side (provider, edition, exam format and pass mark where the issuer publishes one). Pass slugs, or omit to compare all. Verify high-stakes facts with the issuer.",
+      "title": "Compare Exams",
+      "description": "Compare the subject matter, edition and assessment formats of named certifications or practice tracks. Omitting names compares the current catalog.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "certifications": {
-            "type": "array",
+            "minItems": 1,
             "maxItems": 4,
+            "type": "array",
             "items": {
               "type": "string",
-              "maxLength": 80
-            },
-            "description": "Optional slugs or codes to compare"
+              "minLength": 1,
+              "maxLength": 160,
+              "description": "Certification or practice-track name, alias or slug, such as PSM I, CAPM or CIPS Level 4."
+            }
           }
         },
         "additionalProperties": false
@@ -95,26 +128,26 @@
     },
     {
       "name": "search_site",
-      "title": "Search Examova",
-      "description": "Search everything public on Examova at once: certifications, modules and study guides. Returns typed results with URLs. Good first call when the user's topic is vague.",
+      "title": "Search Examova Resources",
+      "description": "Find relevant public certification pages, sections, lesson previews, practice, guides, schedules or help using an exam-prep request in plain language.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "required": [
-          "query"
-        ],
         "properties": {
           "query": {
             "type": "string",
             "minLength": 2,
-            "maxLength": 80
+            "maxLength": 240
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 10,
-            "description": "Max results (default 8)"
+            "maximum": 10
           }
         },
+        "required": [
+          "query"
+        ],
         "additionalProperties": false
       },
       "verified": true,

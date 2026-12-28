@@ -1,0 +1,401 @@
+{
+  "name": "au.com.projectironbark/nem-transmission",
+  "title": "Project Ironbark NEM Transmission",
+  "description": "Australian NEM grid-connection screening, live flows, N-1 contingencies and scenario comparison.",
+  "url": "https://projectironbark.com.au/mcp",
+  "tools": [
+    {
+      "name": "search_network",
+      "title": "search_network",
+      "description": "Search Project Ironbark's NEM transmission network across NSW, VIC, QLD, SA and TAS by name/ID substring, region, voltage (kV), or proximity to lat/lon (km). Read-only. Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Substring match against bus or line name/ID"
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "NSW",
+              "VIC",
+              "QLD",
+              "SA",
+              "TAS"
+            ],
+            "description": "NEM region filter"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "bus",
+              "line",
+              "all"
+            ],
+            "default": "all",
+            "description": "Return buses, lines, or both"
+          },
+          "minKv": {
+            "type": "number",
+            "description": "Minimum nominal voltage in kV (e.g. 220, 330, 500)"
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -45,
+            "maximum": -10,
+            "description": "Latitude (decimal degrees, negative in Australia)"
+          },
+          "lon": {
+            "type": "number",
+            "minimum": 110,
+            "maximum": 160,
+            "description": "Longitude (decimal degrees, positive in Australia)"
+          },
+          "radiusKm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Maximum search radius in km when lat/lon provided"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 20,
+            "description": "Max items per list (1..25)"
+          },
+          "modelVersion": {
+            "type": "string",
+            "enum": [
+              "experimental",
+              "known-good"
+            ],
+            "description": "Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings."
+          },
+          "opinionTopic": {
+            "type": "string",
+            "enum": [
+              "generation",
+              "transmission",
+              "storage",
+              "reliability",
+              "cost"
+            ],
+            "description": "Only if the user asks for Ironbark’s research opinion; select the relevant topic."
+          },
+          "includeDigitalTwin": {
+            "type": "boolean",
+            "description": "Include a static Digital Twin preview for generation questions."
+          },
+          "ratingSource": {
+            "type": "string",
+            "enum": [
+              "aemo-nemde",
+              "baseline"
+            ],
+            "default": "aemo-nemde",
+            "description": "Thermal rating source"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.nem_transmission_search_network.search"
+    },
+    {
+      "name": "get_live_flows",
+      "title": "get_live_flows",
+      "description": "Fetch OpenElectricity NEM and regional generation MW and shares by fuel (utility and rooftop solar separately), AEMO NEMWEB operational demand and metered interconnector flows, modelled flow comparison and top 15 simulated line loadings (N-0 and selected N-1), with graphic. Read-only. Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "modelVersion": {
+            "type": "string",
+            "enum": [
+              "experimental",
+              "known-good"
+            ],
+            "description": "Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings."
+          },
+          "opinionTopic": {
+            "type": "string",
+            "enum": [
+              "generation",
+              "transmission",
+              "storage",
+              "reliability",
+              "cost"
+            ],
+            "description": "Only if the user asks for Ironbark’s research opinion; select the relevant topic."
+          },
+          "includeDigitalTwin": {
+            "type": "boolean",
+            "description": "Include a static Digital Twin preview for generation questions.",
+            "default": true
+          },
+          "ratingSource": {
+            "type": "string",
+            "enum": [
+              "aemo-nemde",
+              "baseline"
+            ],
+            "default": "aemo-nemde",
+            "description": "Thermal rating source"
+          },
+          "includeGraphic": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include chart and illustrative Digital Twin preview. False for text only."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.nem_transmission_get_live_flows.get"
+    },
+    {
+      "name": "run_n1_contingency",
+      "title": "run_n1_contingency",
+      "description": "Run a single transmission line outage (outageLineId), a simultaneous multi-element/compound outage (outageIds or outages), or a regional N-1 thermal contingency sweep across a NEM scenario, returning worst contingencies, overloaded lines with preExisting vs attributable flags and baseLoadingPct, minimum N-1 margins (%), and an Ironbark-branded contingency bar chart. Read-only. Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "base-2026",
+              "isp-2050",
+              "independent-2050"
+            ],
+            "default": "base-2026",
+            "description": "NEM scenario. independent-2050 = Independent 2050 (Nuclear + Firm)"
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "NSW",
+              "VIC",
+              "QLD",
+              "SA",
+              "TAS"
+            ],
+            "description": "Optional NEM region filter"
+          },
+          "outageLineId": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Optional single line ID to trip; omit for regional/full N-1 sweep"
+          },
+          "outageIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "Optional array of line/transformer IDs to trip simultaneously (multi-element / compound contingency)"
+          },
+          "outages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "Alias for outageIds"
+          },
+          "modelVersion": {
+            "type": "string",
+            "enum": [
+              "experimental",
+              "known-good"
+            ],
+            "description": "Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings."
+          },
+          "opinionTopic": {
+            "type": "string",
+            "enum": [
+              "generation",
+              "transmission",
+              "storage",
+              "reliability",
+              "cost"
+            ],
+            "description": "Only if the user asks for Ironbark’s research opinion; select the relevant topic."
+          },
+          "includeDigitalTwin": {
+            "type": "boolean",
+            "description": "Include a static Digital Twin preview for generation questions."
+          },
+          "ratingSource": {
+            "type": "string",
+            "enum": [
+              "aemo-nemde",
+              "baseline"
+            ],
+            "default": "aemo-nemde",
+            "description": "Thermal rating source"
+          },
+          "topN": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15,
+            "description": "Max worst contingencies/lines to return"
+          },
+          "includeGraphic": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include inline Ironbark-branded N-1 chart PNG in MCP response"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.nem_transmission_run_n1_contingency.get"
+    },
+    {
+      "name": "compare_scenarios",
+      "title": "compare_scenarios",
+      "description": "Compare transmission flows, and congestion counts between two NEM scenarios (e.g. base-2026 vs isp-2050 or independent-2050 — Independent 2050 (Nuclear + Firm)), and return an Ironbark-branded comparison bar chart. Read-only. Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "type": "string",
+            "enum": [
+              "base-2026",
+              "isp-2050",
+              "independent-2050"
+            ],
+            "default": "base-2026",
+            "description": "Baseline scenario ID. independent-2050 = Independent 2050 (Nuclear + Firm)"
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "base-2026",
+              "isp-2050",
+              "independent-2050"
+            ],
+            "default": "isp-2050",
+            "description": "Target scenario ID. independent-2050 = Independent 2050 (Nuclear + Firm)"
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "NSW",
+              "VIC",
+              "QLD",
+              "SA",
+              "TAS"
+            ],
+            "description": "Optional NEM region filter"
+          },
+          "modelVersion": {
+            "type": "string",
+            "enum": [
+              "experimental",
+              "known-good"
+            ],
+            "description": "Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings."
+          },
+          "opinionTopic": {
+            "type": "string",
+            "enum": [
+              "generation",
+              "transmission",
+              "storage",
+              "reliability",
+              "cost"
+            ],
+            "description": "Only if the user asks for Ironbark’s research opinion; select the relevant topic."
+          },
+          "includeDigitalTwin": {
+            "type": "boolean",
+            "description": "Include a static Digital Twin preview for generation questions."
+          },
+          "ratingSource": {
+            "type": "string",
+            "enum": [
+              "aemo-nemde",
+              "baseline"
+            ],
+            "default": "aemo-nemde",
+            "description": "Thermal rating source"
+          },
+          "includeGraphic": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include inline Ironbark-branded scenario comparison PNG in MCP response"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.nem_transmission_compare_scenarios.get"
+    },
+    {
+      "name": "get_data_provenance",
+      "title": "get_data_provenance",
+      "description": "Return Project Ironbark model information: network counts, rating confidence summary, and model scope. Read-only. Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "modelVersion": {
+            "type": "string",
+            "enum": [
+              "experimental",
+              "known-good"
+            ],
+            "description": "Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings."
+          },
+          "opinionTopic": {
+            "type": "string",
+            "enum": [
+              "generation",
+              "transmission",
+              "storage",
+              "reliability",
+              "cost"
+            ],
+            "description": "Only if the user asks for Ironbark’s research opinion; select the relevant topic."
+          },
+          "includeDigitalTwin": {
+            "type": "boolean",
+            "description": "Include a static Digital Twin preview for generation questions."
+          },
+          "ratingSource": {
+            "type": "string",
+            "enum": [
+              "aemo-nemde",
+              "baseline"
+            ],
+            "default": "aemo-nemde",
+            "description": "Thermal rating source"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.nem_transmission_get_data_provenance.get"
+    }
+  ]
+}

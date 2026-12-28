@@ -2,7 +2,7 @@
 
 Is a government registry portal answering? Live status of 10 EU, German, UK, US and Italian portals.
 
-Hosted MCP server `https://feraldaemon.com/mcp`, listed in the official MCP registry as `com.feraldaemon/portal-watch`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://feraldaemon.com/mcp`, listed in the official MCP registry as `com.feraldaemon/portal-watch`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

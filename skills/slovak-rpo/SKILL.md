@@ -6,17 +6,17 @@ Official Slovak register of legal entities and entrepreneurs: search by name or 
 - **Website:** https://susrrpo.docs.apiary.io/
 - **API:** https://api.statistics.sk
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
-### Search Slovak legal entities by name
+### Find a Slovak legal entity by company number
 
-`government.slovak_rpo_companies.get` · `GET /rpo/v1/search` · passed 3/3 live tests, ~5009 ms
+`government.slovak_rpo_companies.get` · `GET /rpo/v1/search` · passed 3/3 live tests, ~2080 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
-| `fullName` | yes | string | `"Slovnaft"` |
+| `identifier` | yes | string | `"35829052"` |
 | `onlyActive` | no | boolean |  |
 
 Example:
@@ -25,26 +25,7 @@ Example:
 {
   "action": "government.slovak_rpo_companies.get",
   "inputs": {
-    "fullName": "Slovnaft"
-  }
-}
-```
-
-### Get the full record of a Slovak legal entity
-
-`government.slovak_rpo_companies2.get` · `GET /rpo/v1/entity/{id}` · passed 3/3 live tests, ~3653 ms
-
-| Input | Required | Type | Tested with |
-|---|---|---|---|
-| `id` | yes | integer | `994963` |
-
-Example:
-
-```json
-{
-  "action": "government.slovak_rpo_companies2.get",
-  "inputs": {
-    "id": 994963
+    "identifier": "35829052"
   }
 }
 ```
@@ -55,5 +36,6 @@ Crawled 1 page(s) on https://susrrpo.docs.apiary.io.
 
 ## Not used
 
-- `/rpo/v1/search`: failed live test: HTTP 429
+- `/rpo/v1/search`: failed live test: HTTP 503
+- `/rpo/v1/entity/{id}`: failed live test: HTTP 503
 

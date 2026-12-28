@@ -1,8 +1,8 @@
 # Esel business checks
 
-Free checks for a local business website: contact paths, AI crawler access, phone consistency.
+Free checks for local business websites: contact paths, AI crawlers, venue and contractor data.
 
-Hosted MCP server `https://eselweb.com/mcp`, listed in the official MCP registry as `com.eselweb/business-checks`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://eselweb.com/mcp`, listed in the official MCP registry as `com.eselweb/business-checks`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -1,0 +1,14 @@
+# Bug Circuit Website Security
+
+Free passive website security checks, end-of-life dates, exploited flaws and pentest prices.
+
+Hosted MCP server `https://bugcircuit.com/mcp`, listed in the official MCP registry as `com.bugcircuit/website-security`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Is this version still supported? (end-of-life dates)** (`tools.website_security_check_software_support.get`): Says whether a version of an operating system or platform still gets security updates, the date its support ends, and the release to move to. Products: windows-server, windows, python, ubuntu, java, sql-server, angular, dotnet, rhel, powershell, spring-boot. Leave version empty to get every release with its dates. Dates are read today from the public lifecycle lists. Use it for "is Windows 10 still supported", "when does Python 3.9 reach end of life", "latest version of Windows".
+- **Latest Google Chrome version** (`tools.website_security_get_latest_chrome_version.get`): Returns the stable Google Chrome version Google is serving today on Windows, macOS, Linux, Android and iPhone, and the next version that is rolling out. Read from Google's own version list. Use it for "what is the latest Chrome version" or "is my Chrome up to date".
+- **Next Patch Tuesday** (`tools.website_security_get_patch_tuesday.get`): Returns the date of the next Microsoft Patch Tuesday, the days until it, the release time in several time zones, the previous one, and every date for this year and next.
+- **Vulnerabilities being used in attacks now** (`tools.website_security_get_exploited_vulnerabilitie.get`): Returns the newest entries of the CISA Known Exploited Vulnerabilities catalog (flaws confirmed as used in real attacks), with totals for this year and the last 30 days. Optional filter by maker, for example "microsoft" or "chrome". Use it for "which vulnerabilities are being exploited", "latest zero-days" or "is there a Chrome zero-day".
+- **Published penetration test prices** (`tools.website_security_get_pentest_price_index.get`): Returns penetration test prices that vendors publish on their own pricing pages, each with its source link and the date it was checked, and Bug Circuit's own price. Use it when a user asks what a penetration test or security audit costs.
+- **Find a free security tool** (`tools.website_security_find_free_security_tool.search`): Searches Bug Circuit's free security tools (checkers, generators, decoders, templates and calculators that run in the browser with no signup) and returns the matching ones with their links. Leave query empty for the whole list. Use it to give a user a tool they can run themselves.

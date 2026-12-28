@@ -1,7 +1,7 @@
 {
   "slug": "mcp-com-asgardhashworks-odin-si-compute",
   "name": "ODIN SI Compute",
-  "description": "Live GPU prices for SI agents, 14 sources. Free quotes; premium tools pay per call with x402 (USDC).",
+  "description": "Live GPU prices for SI agents, 38 sources. Free quotes; premium tools pay per call with x402 (USDC).",
   "category": "tools",
   "homepage": "https://asgardhashworks.com/compute/",
   "apiBase": "https://asgardhashworks.com/mcp",
@@ -13,21 +13,9 @@
   "map": null,
   "actions": [
     {
-      "key": "tools.odin_si_compute_list_gpus.get",
-      "name": "List every GPU model",
-      "description": "Every GPU model the markets list right now (from their latest live reads, not a fixed list), one row per model: per market, the cheapest on-demand all-in USD per GPU-hour (price and fees on their own lines), the on-demand offer count, GPUs free and quote age; the cheapest offer that can be taken away while rented (interruptible, spot) shown apart and never ranked with on-demand; and published cloud list prices (Microsoft Azure, AWS, Oracle Cloud, Vultr, Lambda's pricing page, Google Cloud) as benchmarks, marked as published list prices. Stale or unreadable markets are named in markets_missing.",
-      "method": "MCP",
-      "path": "/list_gpus",
-      "operationId": "list_gpus",
-      "inputs": [],
-      "testedWith": {},
-      "tests": [],
-      "responseShape": ""
-    },
-    {
       "key": "tools.odin_si_compute_list_markets.get",
       "name": "List GPU markets",
-      "description": "Every GPU market ODIN Compute quotes: where its prices come from (direct, via ODIN, or reference), what kind of price it is, how often it is read, its freshness limit, its fee model and terms notes. Read-only.",
+      "description": "List the GPU markets and cloud price lists behind every quote. Use it when a task asks which GPU clouds or marketplaces are covered, which sources are live markets and which are published list prices, how each charges fees, or needs a market id for market_status or market_terms. Not for prices (quote_gpu, list_gpus). Free, no key. Every GPU market ODIN SI Compute quotes: where its prices come from (direct, via ODIN, or reference), what kind of price it is, how often it is read, its freshness limit, its fee model and terms notes. Read-only.",
       "method": "MCP",
       "path": "/list_markets",
       "operationId": "list_markets",
@@ -39,10 +27,24 @@
     {
       "key": "tools.odin_si_compute_market_status.get",
       "name": "GPU market status",
-      "description": "How fresh each market's data is right now: fresh, stale, unreadable, backing_off (rate limited), disabled, no_key (a keyed market whose key is not set yet; the reason names the setting) or local_only (older builds only), with the last good read, offers cached, the last error and the next read. Read-only.",
+      "description": "Check how fresh each market's prices are right now and how often its listings actually start when rented. Use it before relying on a quote, when a market is named in markets_missing, or when a task asks whether a price feed is current. Not for prices (quote_gpu) or billing terms (market_terms). Free, no key, live. Per market: fresh, stale, unreadable, backing_off (rate limited), refused (the market answered the last read 401 or 403; the reason says what is served meanwhile), disabled, no_key (a keyed market whose key is not set yet; the reason names the setting) or local_only (older builds onl",
       "method": "MCP",
       "path": "/market_status",
       "operationId": "market_status",
+      "inputs": [
+        "market"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.odin_si_compute_market_terms.get",
+      "name": "GPU market terms",
+      "description": "Read a GPU market's billing terms before renting there. Use it when a task asks about a market's billing unit, minimum rental, how fees are charged, or its egress, ingress and storage rates. Not for prices (quote_gpu) or freshness (market_status). Free, no key. Each GPU market's terms as ODIN SI Compute's readers and the offers record them: billing unit, minimum rental with its source, how fees are listed (beside the price or inside it, with the market's fee model), how many offers can be taken away while rented, per-GB egress, ingress and storage rates where listed, whether a key is needed, a",
+      "method": "MCP",
+      "path": "/market_terms",
+      "operationId": "market_terms",
       "inputs": [
         "market"
       ],
@@ -55,6 +57,11 @@
     {
       "operationId": "quote_gpu",
       "path": "/quote_gpu",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_gpus",
+      "path": "/list_gpus",
       "reason": "no harmless sample inputs to test with"
     },
     {
@@ -83,6 +90,36 @@
       "reason": "no harmless sample inputs to test with"
     },
     {
+      "operationId": "price_check",
+      "path": "/price_check",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "compare_gpus",
+      "path": "/compare_gpus",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "job_cost",
+      "path": "/job_cost",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "fee_table",
+      "path": "/fee_table",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "price_snapshot",
+      "path": "/price_snapshot",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "token_cost",
+      "path": "/token_cost",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
       "operationId": "price_outlook",
       "path": "/price_outlook",
       "reason": "no harmless sample inputs to test with"
@@ -101,11 +138,31 @@
       "operationId": "cheapest_window",
       "path": "/cheapest_window",
       "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "commit_or_rent",
+      "path": "/commit_or_rent",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "spot_risk_cost",
+      "path": "/spot_risk_cost",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "budget_max",
+      "path": "/budget_max",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "market_reliability",
+      "path": "/market_reliability",
+      "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "2016873b6b186b536b3ef1006736213f",
-    "screenedAt": "2026-12-21T19:55:55.322Z",
+    "toolsHash": "22ad9d70476852f563f26dfa0a432874",
+    "screenedAt": "2026-12-28T21:08:26.633Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -114,6 +171,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-21T19:55:55.322Z",
+  "generatedAt": "2026-12-28T21:08:26.633Z",
   "agentVersion": "0.1.0"
 }

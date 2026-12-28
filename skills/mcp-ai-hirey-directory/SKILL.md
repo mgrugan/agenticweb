@@ -2,7 +2,7 @@
 
 Search trusted people on HiRey with no account or sign-in. Read their Pages and meeting evidence.
 
-Hosted MCP server `https://mcp.hirey.ai/mcp/directory`, listed in the official MCP registry as `ai.hirey/directory`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.hirey.ai/mcp/directory`, listed in the official MCP registry as `ai.hirey/directory`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

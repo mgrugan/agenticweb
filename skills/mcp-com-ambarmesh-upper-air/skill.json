@@ -1,0 +1,158 @@
+{
+  "slug": "mcp-com-ambarmesh-upper-air",
+  "name": "Ambar Mesh: Live Global Upper-Air & Wind Verification",
+  "description": "Live 10-35 km solar pico balloons, radiosondes, HF SDRs, 250 hPa jet stream & ECMWF/GFS errors.",
+  "category": "tools",
+  "homepage": "https://ambarmesh.com/mcp/",
+  "apiBase": "https://ambarmesh.com/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.ambarmesh%2Fupper-air"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.upper_air_get_observatory_status.get",
+      "name": "get_observatory_status",
+      "description": "Return live Ambar Mesh global upper-air observatory status: recent/24h solar pico balloon counts, airborne vs finished radiosonde counts, volunteer HF SDR listener count, native 0.25° ECMWF IFS vs. NOAA GFS wind scoreboard (with sample/craft counts, 95% CI, outliers excluded, and Vaisala RS41 validation), 250 hPa peak jet speed, global model disagreement peak, archive span, and data freshness.",
+      "method": "MCP",
+      "path": "/get_observatory_status",
+      "operationId": "get_observatory_status",
+      "inputs": [],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.upper_air_get_sky_above.get",
+      "name": "get_sky_above",
+      "description": "Answer 'What is above me right now?' for any coordinate on Earth: live native 0.25° 5-level (300–100 hPa / FL300–FL530) ECMWF IFS & NOAA GFS vertical wind/temperature/height profile, vertical wind shear & clear-air turbulence (CAT) proxy (NOT FOR NAVIGATION), nearest solar pico balloons, nearest airborne & 24h radiosondes, nearest HF SDR listeners, and open reception coverage diagnosis.",
+      "method": "MCP",
+      "path": "/get_sky_above",
+      "operationId": "get_sky_above",
+      "inputs": [
+        "lat",
+        "lon",
+        "radius_km"
+      ],
+      "testedWith": {
+        "lat": -90,
+        "lon": -180
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.upper_air_get_model_disagreement.get",
+      "name": "get_model_disagreement",
+      "description": "Return the global native 0.25° |ECMWF IFS - NOAA GFS| 250 hPa wind disagreement hotspots (>18 kt) AND live physical tie-breaker events where airborne solar pico balloons or Vaisala RS41 radiosondes settled an active ECMWF vs. GFS disagreement.",
+      "method": "MCP",
+      "path": "/get_model_disagreement",
+      "operationId": "get_model_disagreement",
+      "inputs": [
+        "limit",
+        "min_diff_kt",
+        "zone"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.upper_air_get_reception_blindspots.get",
+      "name": "get_reception_blindspots",
+      "description": "Map where open volunteer upper-air radio reception (HF WSPR SDR & SondeHub radiosonde stations) is missing across 7 India & Monsoon sub-corridors and global planetary regions, with nearest-receiver distances and RTL-SDR/Web-888 recruitment notes.",
+      "method": "MCP",
+      "path": "/get_reception_blindspots",
+      "operationId": "get_reception_blindspots",
+      "inputs": [
+        "region"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.upper_air_search_balloons.search",
+      "name": "search_balloons",
+      "description": "Search and filter global solar pico balloons riding 10 to 15 km jet streams via WSPR and SondeHub Amateur. Defaults to recent flights (last 6 hours); pass window='24h' for all 24-hour tracks or window='1h' for last hour.",
+      "method": "MCP",
+      "path": "/search_balloons",
+      "operationId": "search_balloons",
+      "inputs": [
+        "limit",
+        "min_alt_m",
+        "min_err_kt",
+        "mission",
+        "query",
+        "window",
+        "zone"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.upper_air_search_radiosondes.search",
+      "name": "search_radiosondes",
+      "description": "Search operational weather radiosondes (Vaisala RS41, Meteomodem M20, iMet-4, Meisei, Changwang). Defaults to currently airborne soundings sorted by current altitude descending; pass include_finished=true to include landed/finished 24h flights.",
+      "method": "MCP",
+      "path": "/search_radiosondes",
+      "operationId": "search_radiosondes",
+      "inputs": [
+        "include_finished",
+        "limit",
+        "manufacturer",
+        "min_alt_m",
+        "phase",
+        "query",
+        "zone"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "get_balloon_detail",
+      "path": "/get_balloon_detail",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_wind_verification_history",
+      "path": "/get_wind_verification_history",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_hf_listeners",
+      "path": "/get_hf_listeners",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_jet_stream_point",
+      "path": "/get_jet_stream_point",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "9b99d4c515da8035fb3b416ca0b4e562",
+    "screenedAt": "2026-12-28T21:07:55.834Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-28T21:07:55.834Z",
+  "agentVersion": "0.1.0"
+}

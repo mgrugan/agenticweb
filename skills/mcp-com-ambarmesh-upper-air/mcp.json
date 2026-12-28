@@ -1,0 +1,226 @@
+{
+  "name": "com.ambarmesh/upper-air",
+  "title": "Ambar Mesh: Live Global Upper-Air & Wind Verification",
+  "description": "Live 10-35 km solar pico balloons, radiosondes, HF SDRs, 250 hPa jet stream & ECMWF/GFS errors.",
+  "url": "https://ambarmesh.com/mcp",
+  "tools": [
+    {
+      "name": "get_observatory_status",
+      "title": "get_observatory_status",
+      "description": "Return live Ambar Mesh global upper-air observatory status: recent/24h solar pico balloon counts, airborne vs finished radiosonde counts, volunteer HF SDR listener count, native 0.25° ECMWF IFS vs. NOAA GFS wind scoreboard (with sample/craft counts, 95% CI, outliers excluded, and Vaisala RS41 validation), 250 hPa peak jet speed, global model disagreement peak, archive span, and data freshness.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.upper_air_get_observatory_status.get"
+    },
+    {
+      "name": "get_sky_above",
+      "title": "get_sky_above",
+      "description": "Answer 'What is above me right now?' for any coordinate on Earth: live native 0.25° 5-level (300–100 hPa / FL300–FL530) ECMWF IFS & NOAA GFS vertical wind/temperature/height profile, vertical wind shear & clear-air turbulence (CAT) proxy (NOT FOR NAVIGATION), nearest solar pico balloons, nearest airborne & 24h radiosondes, nearest HF SDR listeners, and open reception coverage diagnosis.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "lat": {
+            "description": "Latitude in decimal degrees (-90 to 90)",
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number"
+          },
+          "lon": {
+            "description": "Longitude in decimal degrees (-180 to 180)",
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number"
+          },
+          "radius_km": {
+            "description": "Search radius in km for nearby balloons, sondes, and HF listeners (default 1500)",
+            "maximum": 5000,
+            "minimum": 100,
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "lat": -90,
+        "lon": -180
+      },
+      "key": "tools.upper_air_get_sky_above.get"
+    },
+    {
+      "name": "get_model_disagreement",
+      "title": "get_model_disagreement",
+      "description": "Return the global native 0.25° |ECMWF IFS - NOAA GFS| 250 hPa wind disagreement hotspots (>18 kt) AND live physical tie-breaker events where airborne solar pico balloons or Vaisala RS41 radiosondes settled an active ECMWF vs. GFS disagreement.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Maximum hotspots and tie-breakers to return (default 10, max 30)",
+            "maximum": 30,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "min_diff_kt": {
+            "description": "Minimum |ECMWF - GFS| vector disagreement in knots (e.g. 12)",
+            "type": "number"
+          },
+          "zone": {
+            "description": "Optional substring filter on region (e.g. 'India', 'Pacific', 'Atlantic', 'North America')",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.upper_air_get_model_disagreement.get"
+    },
+    {
+      "name": "get_reception_blindspots",
+      "title": "get_reception_blindspots",
+      "description": "Map where open volunteer upper-air radio reception (HF WSPR SDR & SondeHub radiosonde stations) is missing across 7 India & Monsoon sub-corridors and global planetary regions, with nearest-receiver distances and RTL-SDR/Web-888 recruitment notes.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "region": {
+            "description": "Optional filter: 'india' (India & Monsoon 7 sectors), 'global', or substring match on sector name",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.upper_air_get_reception_blindspots.get"
+    },
+    {
+      "name": "search_balloons",
+      "title": "search_balloons",
+      "description": "Search and filter global solar pico balloons riding 10 to 15 km jet streams via WSPR and SondeHub Amateur. Defaults to recent flights (last 6 hours); pass window='24h' for all 24-hour tracks or window='1h' for last hour.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Maximum flights to return (default 10, max 50)",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "min_alt_m": {
+            "description": "Minimum cruise altitude in meters (e.g. 11000)",
+            "type": "number"
+          },
+          "min_err_kt": {
+            "description": "Minimum ECMWF 2D vector wind forecast error in knots (e.g. 15)",
+            "type": "number"
+          },
+          "mission": {
+            "description": "Filter by active mission tag",
+            "enum": [
+              "all",
+              "circumnavigator",
+              "circumnavigators",
+              "stratospheric_float",
+              "stratospheric_floats",
+              "model_divergence",
+              "data_sparse",
+              "jet_core"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "description": "Substring match on callsign, ID, hardware type, locator, or comment (e.g. 'SP2ROC', 'U4B', 'Traquito')",
+            "type": "string"
+          },
+          "window": {
+            "description": "Recency filter: 'recent'/'6h' (default, <=6h), '1h' (<=1h), or '24h' (all last 24 hours)",
+            "enum": [
+              "1h",
+              "recent",
+              "6h",
+              "24h"
+            ],
+            "type": "string"
+          },
+          "zone": {
+            "description": "Substring match on region or corridor (e.g. 'India', 'North America', 'Pacific', 'Europe')",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.upper_air_search_balloons.search"
+    },
+    {
+      "name": "search_radiosondes",
+      "title": "search_radiosondes",
+      "description": "Search operational weather radiosondes (Vaisala RS41, Meteomodem M20, iMet-4, Meisei, Changwang). Defaults to currently airborne soundings sorted by current altitude descending; pass include_finished=true to include landed/finished 24h flights.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "include_finished": {
+            "description": "If true, include landed/finished soundings from the last 24h (default false: airborne only)",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Maximum soundings to return (default 10, max 50)",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "manufacturer": {
+            "description": "Filter by manufacturer (e.g. 'Vaisala', 'Meteomodem', 'iMet')",
+            "type": "string"
+          },
+          "min_alt_m": {
+            "description": "Minimum current reported altitude in meters",
+            "type": "number"
+          },
+          "phase": {
+            "description": "Flight phase filter ('burst' and 'floating' map to 'burst_float')",
+            "enum": [
+              "ascending",
+              "descending",
+              "burst",
+              "floating",
+              "burst_float",
+              "airborne",
+              "landed",
+              "surface"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "description": "Substring match on serial, sonde type, manufacturer, uploader, or region",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Substring match on region (e.g. 'India', 'Europe', 'North America')",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.upper_air_search_radiosondes.search"
+    }
+  ]
+}

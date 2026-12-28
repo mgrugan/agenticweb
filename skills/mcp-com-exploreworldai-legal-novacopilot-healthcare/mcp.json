@@ -5,42 +5,65 @@
   "url": "https://legal.exploreworldai.com/api/public/mcp/healthcare",
   "tools": [
     {
-      "name": "novacopilot_list_eu_articles",
-      "title": "List EU articles",
-      "description": "Browse article numbers, headings and permanent NC-IDs across 35 EU acts with stored article text and open receipt checks. Receipt coverage varies by article and language; unverified content stays marked not verified yet. Use the returned act and article for a source-bound follow-up. For a full register node, find its id with search and read it with fetch.",
+      "name": "novacopilot_check_healthcare_compliance",
+      "title": "Analyse healthcare, medtech & pharma compliance",
+      "description": "NovaCopilot Risk Changes for Healthcare, MedTech & pharma: obligations, deadlines, sanctions and change status across AI Act, EHDS, GDPR and NIS2, with SHA-256 receipts. Always send business_activity (plain text); nothing else is required. jurisdiction: EU or ISO-2 (SE, DE, US); default EU. detail_level: default summary (Level 1-2, free); standard free 30/day; deep Level 3 $0.05 key/x402. node_id only from a prior answer: one rule, ignores focus, free. No company-profile inputs. Level 3-4: free trial key via novacopilot_get_trial_key {\"ref\":\"mcp:healthcare\"}. Use when the business activity is ",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
-          "act": {
-            "default": "ai-act",
-            "description": "Act name or slug, e.g. ai-act, gdpr, nis2, dora.",
-            "examples": [
-              "ai-act"
-            ],
+          "business_activity": {
             "type": "string",
-            "minLength": 2,
-            "maxLength": 60
+            "minLength": 1,
+            "maxLength": 400,
+            "description": "Required, never omit. Plain-language text saying what the business does or plans to do, 1 to 400 characters. Not a company name.",
+            "examples": [
+              "patient data in a telehealth app"
+            ]
           },
-          "lang": {
-            "default": "en",
-            "description": "Answer language.",
+          "jurisdiction": {
+            "description": "ISO-2 (SE, DE); omitted means EU-wide.",
+            "type": "string",
+            "maxLength": 40
+          },
+          "detail_level": {
+            "description": "summary free: what the law requires. standard 30/day. deep $0.05 key/x402: what it means for this business, with quote, sanction article and required action per obligation.",
             "type": "string",
             "enum": [
-              "en",
-              "sv",
-              "de",
-              "fr",
-              "da",
-              "fi",
-              "it"
+              "summary",
+              "standard",
+              "deep"
             ]
+          },
+          "missing": {
+            "description": "Failed KYA check ids.",
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "node_id": {
+            "description": "From a prior answer; drills into one rule.",
+            "type": "string",
+            "maxLength": 160
+          },
+          "focus": {
+            "description": "Optional domain focus; ignored with node_id.",
+            "type": "string",
+            "maxLength": 80
           }
-        }
+        },
+        "required": [
+          "business_activity"
+        ]
       },
       "verified": true,
-      "testedWith": {},
-      "key": "tools.novacopilot_healthca_novacopilot_list_eu_articles.get"
+      "testedWith": {
+        "business_activity": "patient data in a telehealth app"
+      },
+      "key": "tools.novacopilot_healthca_novacopilot_check_healthcare.get"
     },
     {
       "name": "novacopilot_verify_receipt",

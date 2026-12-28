@@ -1,0 +1,293 @@
+{
+  "name": "com.carrentalcosts/carrentalcosts",
+  "title": "Car Rental Costs",
+  "description": "What a rental car costs at US airports after airport charges, taxes and age fees.",
+  "url": "https://carrentalcosts.com/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search airports and guides",
+      "description": "Find US airports by city, name, state or code, and pages about rental car rules: under-25 fees, deposits, insurance, tolls, one-way fees, car classes, companies and rules in other countries. Use it first when you don't know an airport's code.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "A city, airport, state, country, company or topic, such as \"Fort Lauderdale\" or \"deposit\""
+          },
+          "limit": {
+            "default": 6,
+            "description": "How many to return, 1 to 10. 6 if left out",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "travel.carrentalcosts_search.search"
+    },
+    {
+      "name": "rank_airports",
+      "title": "Rank airports",
+      "description": "Rank US airports by what fees and tax add, by facility charge, tax, average price or under-25 fee, highest or lowest first, across the country or in one state. Airports with no confirmed figure are left out and counted.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "by": {
+            "default": "added_cost",
+            "description": "What to rank by: added_cost (airport charges and tax added to 3 days at $55), facility_charge_3_days, tax (on 3 days at $55), average_price (Avis, full-size car, a day) or under_25_fee (a day, ages 21 to 24). added_cost if left out",
+            "type": "string",
+            "enum": [
+              "added_cost",
+              "facility_charge_3_days",
+              "tax",
+              "average_price",
+              "under_25_fee"
+            ]
+          },
+          "order": {
+            "default": "highest",
+            "description": "highest or lowest dollars first. highest if left out",
+            "type": "string",
+            "enum": [
+              "highest",
+              "lowest"
+            ]
+          },
+          "state": {
+            "description": "Two-letter US state code, such as FL. The whole country if left out",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "limit": {
+            "default": 10,
+            "description": "How many to return, 1 to 25. 10 if left out",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.carrentalcosts_rank_airports.get"
+    },
+    {
+      "name": "compare_company_rules",
+      "title": "Compare rental company rules",
+      "description": "What Enterprise, National, Alamo, Avis, Budget, Payless, Hertz, Turo and Europcar each publish about one rule: under-25 fee, extra or spouse driver, deposit, debit card, late or early return, canceling, fuel, mileage, one-way, Canada and Mexico, tolls or cover. Use it to say which company suits a trip.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "enum": [
+              "lowest_age",
+              "under_25_fee",
+              "extra_driver",
+              "spouse_driver",
+              "deposit",
+              "debit_card",
+              "late_return",
+              "early_return",
+              "cancel_prepaid",
+              "fuel",
+              "mileage",
+              "one_way",
+              "canada_mexico",
+              "toll_service",
+              "cover"
+            ],
+            "description": "The rule to compare: lowest_age to rent, under_25_fee, extra_driver and spouse_driver fees, deposit, debit_card, late_return, early_return, cancel_prepaid, fuel, mileage, one_way, canada_mexico (crossing the border), toll_service or cover (insurance)"
+          },
+          "companies": {
+            "description": "Companies to include, such as [\"Hertz\", \"Avis\"]. All nine if left out",
+            "maxItems": 9,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Enterprise",
+                "National",
+                "Alamo",
+                "Avis",
+                "Budget",
+                "Payless",
+                "Hertz",
+                "Turo",
+                "Europcar"
+              ],
+              "description": "A company name, such as Hertz"
+            }
+          }
+        },
+        "required": [
+          "rule"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "rule": "lowest_age"
+      },
+      "key": "travel.carrentalcosts_compare_company_rules.get"
+    },
+    {
+      "name": "rank_rental_cars",
+      "title": "Rank rental cars",
+      "description": "Rank the cars US rental companies name for their classes by fuel cost for 500 miles, luggage space or crash rating, for all classes or one, with a minimum number of seats. Use it for the cheapest rental car to fuel or the SUV with the most luggage space.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "by": {
+            "default": "fuel_500_miles",
+            "description": "What to rank by: fuel_500_miles (dollars for 500 miles, lowest first), luggage_space (cubic feet, most first) or crash_rating (NHTSA stars, most first). fuel_500_miles if left out",
+            "type": "string",
+            "enum": [
+              "fuel_500_miles",
+              "luggage_space",
+              "crash_rating"
+            ]
+          },
+          "rental_class": {
+            "description": "Only cars named for this class, such as midsize SUV. All classes if left out",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40
+          },
+          "min_seats": {
+            "default": 1,
+            "description": "Fewest seats to accept, such as 7. 1 if left out",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "limit": {
+            "default": 10,
+            "description": "How many to return, 1 to 26. 10 if left out",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 26
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "travel.carrentalcosts_rank_rental_cars.get"
+    },
+    {
+      "name": "check_luggage_fit",
+      "title": "Will people and bags fit?",
+      "description": "Check which rental car classes take a group with suitcases, carry-ons, child seats, strollers, golf bags and ski bags, smallest class first, with how full each would be.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "people": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9,
+            "description": "Everyone in the car, children included, such as 5"
+          },
+          "child_seats": {
+            "default": 0,
+            "description": "Children who need a child seat, such as 1, 0 to 6. 0 if left out",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "large_suitcases": {
+            "default": 0,
+            "description": "Large suitcases, about 29 inches tall, such as 2, 0 to 12. 0 if left out",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "carry_ons": {
+            "default": 0,
+            "description": "Cabin bags, about 22 inches tall, such as 2, 0 to 12. 0 if left out",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "strollers": {
+            "default": 0,
+            "description": "Folded strollers, such as 1, 0 to 4. 0 if left out",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "golf_bags": {
+            "default": 0,
+            "description": "Golf bags, such as 2, 0 to 6. 0 if left out",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "ski_bags": {
+            "default": 0,
+            "description": "Ski bags with two pairs in each, such as 1, 0 to 6. 0 if left out",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          }
+        },
+        "required": [
+          "people"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "people": 1
+      },
+      "key": "travel.carrentalcosts_check_luggage_fit.get"
+    },
+    {
+      "name": "car_rental_statistics",
+      "title": "Car rental statistics",
+      "description": "Published numbers about car rental, each with who measured it, the date, the sample and a link: what renters really paid, price changes, airport fees and taxes, age rules, deposits and extras, complaints, and the size of the business. Use it for facts to quote in an article or report, not to price a trip.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "topic": {
+            "default": "price",
+            "description": "price = what rentals cost; trend = price changes; fees = airport fees and taxes; choice = company and pickup point; age = age rules; extras = deposits, cover and extra drivers; trouble = complaints; business = market size and renters. price if left out",
+            "type": "string",
+            "enum": [
+              "price",
+              "trend",
+              "fees",
+              "choice",
+              "age",
+              "extras",
+              "trouble",
+              "business"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.carrentalcosts_car_rental_statistics.get"
+    }
+  ]
+}

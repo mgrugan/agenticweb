@@ -2,7 +2,7 @@
 
 World Bank World Development Indicators: curated country-year economy, health, education and more.
 
-Hosted MCP server `https://app.daedalmap.com/mcp/world_bank_wdi`, listed in the official MCP registry as `com.daedalmap/world-development-indicators`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://app.daedalmap.com/mcp/world_bank_wdi`, listed in the official MCP registry as `com.daedalmap/world-development-indicators`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

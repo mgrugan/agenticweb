@@ -1,8 +1,8 @@
-# com.chemicalcentury/cc-intelligence
+# Chemical Century CC Intelligence
 
-CC Intelligence: regulatory, hazard and exposure data for 38,786 chemicals, US/UK/EU/CA.
+Chemical Century CC Intelligence: regulatory & hazard data for 38,786 chemicals, US/UK/EU/CA.
 
-Hosted MCP server `https://chemicalcentury.com/mcp/intelligence`, listed in the official MCP registry as `com.chemicalcentury/cc-intelligence`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://chemicalcentury.com/mcp/intelligence`, listed in the official MCP registry as `com.chemicalcentury/cc-intelligence`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

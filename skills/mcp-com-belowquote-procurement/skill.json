@@ -1,8 +1,8 @@
 {
   "slug": "mcp-com-belowquote-procurement",
   "name": "BelowQuote",
-  "description": "Compare a supplier quote with a better offer: saving, fee, sealed record. Free seal verify.",
-  "category": "tools",
+  "description": "Check before you pay: a lower price for the same thing, or a fair range, with source. Free.",
+  "category": "shopping",
   "homepage": "https://belowquote.com/for-agents",
   "apiBase": "https://belowquote.com/mcp",
   "source": {
@@ -13,15 +13,48 @@
   "map": null,
   "actions": [
     {
-      "key": "tools.procurement_compare_quote.get",
+      "key": "shopping.procurement_deal.get",
+      "name": "What do you need, or what do you pay now?",
+      "description": "What do you need, or what do you pay now? Any trade, one plain sentence: a need, a quote you hold or a bill you pay. Works as it stands: {\"sentence\":\"I need 200 printed t-shirts, I pay 1,400 USD now\"}. Asks the seller agents that answer and our own price sources at once, compares only the same thing, and answers with price, seller, time read, saving against your own price, fee and a SHA-256 seal. Also finds buyers and open tenders for what you sell. Free and read-only: it never charges, orders, books, accepts or shares a contact. Do not use it to pay or to place a bid; it covers what answers t",
+      "method": "MCP",
+      "path": "/deal",
+      "operationId": "deal",
+      "inputs": [
+        "sentence",
+        "my_role",
+        "product",
+        "country",
+        "quantity",
+        "budget",
+        "currency",
+        "closing_date",
+        "limit",
+        "items",
+        "save_cart",
+        "cart_link",
+        "apime_card_id",
+        "aeoproof_id",
+        "seal_id"
+      ],
+      "testedWith": {
+        "limit": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "shopping.procurement_compare_quote.get",
       "name": "Compare a quote with a better offer",
-      "description": "Given the buyer's current quote and a better offer for the SAME scope (USD), returns the saving, BelowQuote's tiered fee (share of verified savings only) and what the buyer keeps. Indicative until the quote is sealed and the offer verified.",
+      "description": "Free tier: arithmetic only, no sourced price or supplier search. Given the buyer's current quote and a better offer for the SAME scope (USD), returns the saving, BelowQuote's agent-only 20% fee (share of verified savings only) and what the buyer keeps. Indicative until the quote is sealed and the offer verified.",
       "method": "MCP",
       "path": "/compare_quote",
       "operationId": "compare_quote",
       "inputs": [
         "current_quote_usd",
-        "better_offer_usd"
+        "better_offer_usd",
+        "apime_card_id",
+        "aeoproof_id",
+        "seal_id"
       ],
       "testedWith": {
         "current_quote_usd": 0,
@@ -31,49 +64,33 @@
       "responseShape": ""
     },
     {
-      "key": "tools.procurement_get_fee_schedule.get",
+      "key": "shopping.procurement_get_fee_schedule.get",
       "name": "Get BelowQuote's fee schedule",
-      "description": "Returns the published tiered success-fee brackets. No saving, no fee. BelowQuote never holds transaction funds.",
+      "description": "Returns the agent-only flat 20% success-fee schedule. Human deals retain the published tiered schedule. No saving, no fee. BelowQuote never holds transaction funds.",
       "method": "MCP",
       "path": "/get_fee_schedule",
       "operationId": "get_fee_schedule",
-      "inputs": [],
+      "inputs": [
+        "apime_card_id",
+        "aeoproof_id",
+        "seal_id"
+      ],
       "testedWith": {},
       "tests": [],
       "responseShape": ""
     },
     {
-      "key": "tools.procurement_get_process_charter.get",
+      "key": "shopping.procurement_get_process_charter.get",
       "name": "Get the sealed Process Charter",
       "description": "Returns where to download BelowQuote's Process Charter and its SHA-256 fingerprint, so an agent can verify the rules have not changed.",
       "method": "MCP",
       "path": "/get_process_charter",
       "operationId": "get_process_charter",
-      "inputs": [],
-      "testedWith": {},
-      "tests": [],
-      "responseShape": ""
-    },
-    {
-      "key": "tools.procurement_how_to_submit_quote.get",
-      "name": "How to submit a quote to BelowQuote",
-      "description": "Explains how a buyer or a buying agent submits a current supplier quote for sealing and competitive verified offers.",
-      "method": "MCP",
-      "path": "/how_to_submit_quote",
-      "operationId": "how_to_submit_quote",
-      "inputs": [],
-      "testedWith": {},
-      "tests": [],
-      "responseShape": ""
-    },
-    {
-      "key": "tools.procurement_get_agent_prices.get",
-      "name": "Prices for AI agents",
-      "description": "BelowQuote's prices for AI agents: delivered price check $0.50 per call or a pack of 10 for $4.00 (paid by card with Stripe machine payments; unpaid calls answer HTTP 402), and free quote submission (success fee only on a verified saving). Also lists other services from the same owner.",
-      "method": "MCP",
-      "path": "/get_agent_prices",
-      "operationId": "get_agent_prices",
-      "inputs": [],
+      "inputs": [
+        "apime_card_id",
+        "aeoproof_id",
+        "seal_id"
+      ],
       "testedWith": {},
       "tests": [],
       "responseShape": ""
@@ -81,14 +98,94 @@
   ],
   "rejected": [
     {
+      "operationId": "check_before_you_pay",
+      "path": "/check_before_you_pay",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "new_buyer_alerts",
+      "path": "/new_buyer_alerts",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "saving_quote",
+      "path": "/saving_quote",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "company_contracts",
+      "path": "/company_contracts",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "open_requests_for",
+      "path": "/open_requests_for",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
       "operationId": "check_seal",
       "path": "/check_seal",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "how_to_submit_quote",
+      "path": "/how_to_submit_quote",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "how_to_apply_as_supplier",
+      "path": "/how_to_apply_as_supplier",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_agent_prices",
+      "path": "/get_agent_prices",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "check_bill",
+      "path": "/check_bill",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "check_time_price",
+      "path": "/check_time_price",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "check_seal_and_math",
+      "path": "/check_seal_and_math",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "estimate_fee",
+      "path": "/estimate_fee",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_fee_test_vectors",
+      "path": "/get_fee_test_vectors",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "verify_integrity",
+      "path": "/verify_integrity",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "list_open_tenders",
+      "path": "/list_open_tenders",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_open_tender_summary",
+      "path": "/get_open_tender_summary",
       "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "0684047e5a81e095e10eb224c67d6b88",
-    "screenedAt": "2026-12-21T19:56:38.013Z",
+    "toolsHash": "ef7f20074032aa4c0ee2f832ebf95e9f",
+    "screenedAt": "2026-12-28T21:09:30.249Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -97,6 +194,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-21T19:56:38.013Z",
+  "generatedAt": "2026-12-28T21:09:30.249Z",
   "agentVersion": "0.1.0"
 }

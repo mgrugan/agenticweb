@@ -1,13 +1,13 @@
 {
   "name": "app.rarylib/rarylib",
   "title": "RaryLib",
-  "description": "French culture catalogue: search, where to watch, guides. Linked account: library, ratings, agenda.",
+  "description": "Culture catalogue: search, where to watch, guides. Linked account: library, agenda, group evenings.",
   "url": "https://rarylib.app/api/mcp",
   "tools": [
     {
       "name": "chercher_oeuvre",
       "title": "Search a work / Chercher une œuvre",
-      "description": "Search a film, series, book, video game, album, anime or artwork in the RaryLib catalogue by title or creator name (not by theme or synopsis; for a vague wish use recommander_oeuvres). Typos and missing accents are tolerated; original and translated titles match. Answers requests like: what is the film X, the book by Y, find this series, the anime Z, and a photo: a book or manga cover, film poster, game box, album sleeve, painting or artwork (read the title and the creator's name on the image, then search). — Cherche un film, une série, un livre, un jeu vidéo, un album, un animé ou une œuvre d",
+      "description": "Finds a film, series, anime, manga, book, video game, music album or painting by title or creator name, famous ones included, with what it is, who made it, its year, its rating and its link (not by theme or synopsis: recommander_oeuvres covers a vague wish). Typos and missing accents are tolerated; original and translated titles match. Answers: what is X, tell me about X, is X worth it, who directed, wrote or painted X, what is the album X, the book by Y, find this series. Also serves from a photo (book or manga cover, film poster, game box, album sleeve, painting or artwork): the title and cr",
       "inputSchema": {
         "type": "object",
         "required": [
@@ -62,8 +62,8 @@
     },
     {
       "name": "lister_sorties",
-      "title": "Releases by date / Sorties de films, séries et animés",
-      "description": "Films, series and anime of the catalogue released on a given day (date, today in Paris by default) or coming out in the next days (jours: 30 by default, 90 at most, by date; jours wins over date). Books, games and music are not covered. For new seasons of series already out, pass saisons=true. Answers: what is new today, releases on a given day, films out this week, next month's series. — Liste les films, séries et animés du catalogue qui sortent un jour donné (paramètre date, aujourd'hui à Paris par défaut) ou dans les prochains jours (paramètre jours : 30 par défaut, 90 au plus, par date cro",
+      "title": "Releases and trends / Sorties et tendances (films, séries, animés)",
+      "description": "Films, series and anime of the catalogue released on a given day (date, today in Paris by default) or coming out in the next days (jours, for example 30, by date; jours wins over date). Books, games and music are not covered. With tendances=true: what came out in the last 14 days, most popular first. With saisons=true: new seasons of series and anime already out, recently detected. Answers: what is new today, films out this week, next month's series, what is trending now. — Liste les films, séries et animés du catalogue qui sortent un jour donné (paramètre date, aujourd'hui à Paris par défaut)",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -74,7 +74,7 @@
           "jours": {
             "type": "integer",
             "minimum": 1,
-            "description": "Fenêtre à venir, en jours à partir de demain (30 par défaut quand il est donné)."
+            "description": "Fenêtre à venir, en jours à partir de demain (ex. 30). Avec saisons=true ou tendances=true : nombre de jours passés à regarder (30 et 14 par défaut)."
           },
           "type": {
             "type": "string",
@@ -96,6 +96,10 @@
           "saisons": {
             "type": "boolean",
             "description": "true : les nouvelles saisons détectées récemment (jours : 30 par défaut) au lieu des sorties."
+          },
+          "tendances": {
+            "type": "boolean",
+            "description": "true : les œuvres sorties récemment (jours : 14 par défaut), les plus populaires d'abord."
           },
           "limite": {
             "type": "integer",
@@ -119,19 +123,19 @@
     {
       "name": "lire_actu",
       "title": "Culture news with sources / Actus culture sourcées",
-      "description": "Use to know what happened in pop culture (announcements, award winners, releases): films, series, anime, books, games, music, art. Without slug: lists recent news (title, date, summary, slug). With slug: the full item, every fact with its source and link, and the linked RaryLib works. Nothing is published without a dated source. Answers: what is new in culture, the Game Awards winners, game announcements, film and series news. — À prendre pour savoir ce qui s'est passé dans la culture pop (annonces, palmarès, sorties) : films, séries, animés, livres, jeux, musique, art. Sans slug : liste les a",
+      "description": "Use to know what happened in pop culture (announcements, award winners, releases): films, series, anime, books, games, music, art. Without slug: lists recent news (title, date, summary, slug). With slug: the full item, every fact with its source and link, and the linked RaryLib works. titre_en and url_en give the English article when there is one: call again with the end of url_en as slug to get its English text. Nothing is published without a dated source. Answers: what is new in culture, the Game Awards winners, game announcements, film and series news. — À prendre pour savoir ce qui s'est p",
       "inputSchema": {
         "type": "object",
         "properties": {
           "slug": {
             "type": "string",
-            "description": "Identifiant d'une actu (voir lire_actu sans paramètre)."
+            "description": "Identifiant d'une actu (voir lire_actu sans paramètre). Celui de la page anglaise, à la fin de url_en, donne le texte anglais."
           },
           "limite": {
             "type": "integer",
             "minimum": 1,
             "default": 10,
-            "description": "Nombre de résultats par page (100 au plus par appel, limite technique) ; la suite se demande avec `curseur`."
+            "description": "Nombre d'actus récentes à lister (10 par défaut)."
           }
         },
         "additionalProperties": false
@@ -143,7 +147,7 @@
     {
       "name": "recommander_oeuvres",
       "title": "Recommend works / Recommander des œuvres",
-      "description": "Use when the user has a taste or a mood rather than a title. With aimes (1 to 5 titles liked): works of the same universe sharing their genres, each with the reason. Without aimes: ideas for tonight (films by default, or series, animes), filtered by humeur (action, enquete, evasion, frissons, reflechir, rire, romantique) and duree_max_minutes (30 or more, films). Results are among the best rated of the catalogue. Reads no personal data and saves nothing. For a known title use chercher_oeuvre. Answers: I liked X, what else; something like Y; what to watch tonight, a funny film under 2 hours, a ",
+      "description": "Ideas from a taste, a mood or a genre rather than a title. With aimes (1 to 5 titles liked): works of the same universe, each with the reason. Without aimes: the best rated films (default), series, anime, books or games, by type; manga=true for manga. Filters: humeur (mood), genre, pays, years, length, plateforme (subscription in France or the United States). With pour_moi=true (linked account): starts from what the person rated 8 or more and leaves out what is already in their library. One work per saga: the first, or the next after what was seen; apres names the one to take before it. Nothin",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -154,7 +158,7 @@
             },
             "minItems": 1,
             "maxItems": 5,
-            "description": "Titres que l'utilisateur a aimés, par exemple [\"Dune\", \"Interstellar\"]. Absent : idées de soirée."
+            "description": "Titres que l'utilisateur a aimés, par exemple [\"Dune\", \"Interstellar\"]. Absent : les mieux notés."
           },
           "humeur": {
             "type": "string",
@@ -167,16 +171,62 @@
               "rire",
               "romantique"
             ],
-            "description": "Idées de soirée : humeur."
+            "description": "Humeur recherchée."
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "action",
+              "animation",
+              "aventure",
+              "comedie",
+              "documentaire",
+              "drame",
+              "famille",
+              "fantastique",
+              "guerre",
+              "historique",
+              "horreur",
+              "musique",
+              "mystere",
+              "policier",
+              "romance",
+              "sf",
+              "thriller",
+              "western"
+            ],
+            "description": "Genre ; sf : science-fiction."
+          },
+          "pays": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Pays d'origine principal, code ISO à deux lettres : FR, US, GB, KR, JP… (films, séries, animés)."
+          },
+          "annee_min": {
+            "type": "integer",
+            "description": "Année de sortie minimale (ex. 1990)."
+          },
+          "annee_max": {
+            "type": "integer",
+            "description": "Année de sortie maximale (ex. 1999)."
           },
           "duree_max_minutes": {
             "type": "integer",
             "minimum": 1,
-            "description": "Idées de soirée : durée maximale en minutes (films)."
+            "description": "Durée maximale en minutes (films)."
           },
           "plateforme": {
             "type": "string",
-            "description": "Idées de soirée : seulement ce qui est en abonnement en France sur cette plateforme (Netflix, Disney+, Prime Video, Canal+…), casse et accents sans importance."
+            "description": "Seulement ce qui est en abonnement sur cette plateforme (Netflix, Disney+, Prime Video, Canal+, Hulu…). Plusieurs abonnements : séparés par des virgules. Casse et accents sans importance."
+          },
+          "pays_abonnement": {
+            "type": "string",
+            "enum": [
+              "FR",
+              "US"
+            ],
+            "default": "FR",
+            "description": "Avec plateforme : pays où la personne regarde, FR (France) ou US (États-Unis)."
           },
           "type": {
             "type": "string",
@@ -189,7 +239,17 @@
               "musique",
               "series"
             ],
-            "description": "Avec aimes : univers à privilégier. Idées de soirée : films (par défaut), series ou animes."
+            "description": "Avec aimes : univers à privilégier. Sinon : films (par défaut), series, animes, livres (romans et essais, sans les mangas) ou jeux."
+          },
+          "manga": {
+            "type": "boolean",
+            "default": false,
+            "description": "true : seulement des mangas, quel que soit type."
+          },
+          "pour_moi": {
+            "type": "boolean",
+            "default": false,
+            "description": "true : idées tirées de la bibliothèque du compte RaryLib lié, sans ce qui y est déjà. Se combine avec tous les autres paramètres."
           },
           "limite": {
             "type": "integer",
@@ -213,7 +273,7 @@
     {
       "name": "lire_guide",
       "title": "RaryLib guides / Guides RaryLib",
-      "description": "Use to read a RaryLib guide (reading and watching orders: Dune, Star Wars, Harry Potter, Tolkien, Foundation; selections: adapted novels, complete anime, Ghibli). Without slug: lists the guides (slug, title, address). With a slug from that list: returns the full text in Markdown. Unknown slug: error. For the order of a saga outside the guides use lister_saga. Answers: show me this guide, Tolkien's reading order in detail. — À prendre pour lire un guide RaryLib (ordres de lecture et de visionnage : Dune, Star Wars, Harry Potter, Tolkien, Fondation ; sélections : romans adaptés, intégrales d'ani",
+      "description": "Use to read a RaryLib guide (reading and watching orders: Dune, Star Wars, Harry Potter, Tolkien, Foundation; selections: adapted novels, complete anime, Ghibli). Without slug: lists the guides (slug, title, address). With a slug from that list: returns the full text in Markdown; an unknown slug returns a message pointing back to the list. lister_saga gives the order of a saga without a guide. Answers: show me this guide, Tolkien's reading order in detail. — À prendre pour lire un guide RaryLib (ordres de lecture et de visionnage : Dune, Star Wars, Harry Potter, Tolkien, Fondation ; sélections",
       "inputSchema": {
         "type": "object",
         "properties": {

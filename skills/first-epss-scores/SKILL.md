@@ -6,13 +6,13 @@ The probability that a vulnerability will be exploited in the next 30 days (EPSS
 - **Website:** https://www.first.org/epss/api
 - **API:** https://api.first.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List security incident response teams that are FIRST members
 
-`security.first_epss_scores_security.list` · `GET /data/v1/teams` · passed 3/3 live tests, ~75 ms
+`security.first_epss_scores_security.list` · `GET /data/v1/teams` · passed 3/3 live tests, ~69 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Get the exploit probability for one or more CVEs
 
-`security.first_epss_scores_vulnerabilities.list` · `GET /data/v1/epss` · passed 3/3 live tests, ~17 ms
+`security.first_epss_scores_vulnerabilities.list` · `GET /data/v1/epss` · passed 3/3 live tests, ~13 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### List the vulnerabilities most likely to be exploited
 
-`security.first_epss_scores_vulnerabilities2.list` · `GET /data/v1/epss` · passed 3/3 live tests, ~58 ms
+`security.first_epss_scores_vulnerabilities2.list` · `GET /data/v1/epss` · passed 3/3 live tests, ~34 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

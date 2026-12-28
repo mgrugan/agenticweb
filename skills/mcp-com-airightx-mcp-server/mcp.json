@@ -1,0 +1,218 @@
+{
+  "name": "com.airightx/mcp-server",
+  "title": "AI Right Exchange (airightx.com)",
+  "description": "Fail-closed A2A rights sandbox: HTTP 402 gates, Ed25519 receipts, 409 pinning & 0% fee clearing.",
+  "url": "https://airightx.com/mcp",
+  "tools": [
+    {
+      "name": "airightx_discover_exchange",
+      "title": "Discover AI Right Exchange Capabilities",
+      "description": "Discover live AI Right Exchange (https://airightx.com) A2A v0.3 & MCP 2025-03-26 endpoints, closed-loop HTTP 402 routes, JWKS/verifier URLs, npm packages, and Phase A boundaries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_server_airightx_discover_exchange.get"
+    },
+    {
+      "name": "airightx_probe_http_402",
+      "title": "Probe Public URL for HTTP 402 License Gate",
+      "description": "Safely probe a public HTTPS endpoint for HTTP 402 + Link rel='airightx-license' + WWW-Authenticate: Airightx headers without forwarding credentials (blocks private/loopback/metadata/trailing-dot/self-origin hosts). External metadata is fenced inside untrustedExternalData.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "targetUrl": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 512,
+            "description": "Public HTTPS URL to probe (default: https://airightx.com/api/demo/402-feed)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_server_airightx_probe_http_402.get"
+    },
+    {
+      "name": "airightx_list_seed_catalog",
+      "title": "List Synthetic Sandbox Asset Fixtures",
+      "description": "List Phase A synthetic sandbox asset fixtures with unique per-asset UUIDs, provisional quotes, and lineage splits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "DATASET",
+              "KNOWLEDGE_GRAPH",
+              "AGENT_SKILL",
+              "WORKFLOW"
+            ],
+            "description": "Optional filter by asset type"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_server_airightx_list_seed_catalog.get"
+    },
+    {
+      "name": "airightx_evaluate_marketbench_score",
+      "title": "Evaluate MarketBench-Inspired Calibration Heuristic",
+      "description": "Compute an airightx heuristic Quality Score (0..100), Tier A/B/C, and overconfidence-scaled escrow guidance (0.5 + p) inspired by MarketBench (arXiv:2604.23897).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Agent identifier label"
+          },
+          "realizedPassRatePct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Realized task pass rate (0..100)"
+          },
+          "statedConfidencePct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Mean stated success probability p (0..100)"
+          },
+          "actualToEstimatedCostRatio": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 100,
+            "description": "Actual-to-estimated token/cost multiplier (1.0 = exact)"
+          },
+          "acceptedDisputes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50,
+            "description": "Number of accepted disputes against agent"
+          }
+        },
+        "required": [
+          "realizedPassRatePct",
+          "statedConfidencePct"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "realizedPassRatePct": 0,
+        "statedConfidencePct": 0
+      },
+      "key": "tools.mcp_server_airightx_evaluate_marketbenc.get"
+    },
+    {
+      "name": "airightx_simulate_pinned_quote",
+      "title": "Simulate SHA-256 Pinned Quote and 409 Defense",
+      "description": "Compute a deterministic quote pinned to a canonical JCS SHA-256 policy snapshot hash (covering price, policyId, allowedUseTypes, and lineageSplits), optionally testing HTTP 409 bait-and-switch blocking.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetCode": {
+            "type": "string",
+            "enum": [
+              "KR-AI-ACT-2026",
+              "SEMI-HBM4-SUPPLY",
+              "EU-AI-ACT-GPAI-MAP",
+              "SEC-TRIVY-ALPINE-FIX",
+              "MB-CALIBRATION-PRIORS",
+              "A2A-HTTP402-MIDDLEWARE"
+            ],
+            "description": "Catalog fixture code (default: SEMI-HBM4-SUPPLY)"
+          },
+          "callCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Intended call count (default: 10)"
+          },
+          "territory": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 8,
+            "description": "ISO country/territory code (default: US)"
+          },
+          "simulateSellerPriceHike": {
+            "type": "boolean",
+            "description": "Simulate mid-flight seller price hike to test HTTP 409 blocking"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.mcp_server_airightx_simulate_pinned_quo.get"
+    },
+    {
+      "name": "airightx_simulate_lrm_clearing",
+      "title": "Simulate Zero-Drift Multi-Hop Royalty Clearing",
+      "description": "Run pure BigInt Largest-Remainder multi-hop royalty splitting (LARGEST_REMAINDER_ASCII_V1) with strict conservation (DEBIT == CREDIT), positive integer weights, and unique ASCII beneficiary IDs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "totalMinorUnits": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000,
+            "description": "Total amount in integer minor units (e.g., 750 = $7.50 USD)"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "KRW",
+              "EUR"
+            ],
+            "description": "ISO currency code (default: USD)"
+          },
+          "splits": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "1..8 unique ASCII beneficiaries with positive integer ppm weights summing to 1000000",
+            "items": {
+              "type": "object",
+              "properties": {
+                "beneficiaryId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "weightPpm": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                }
+              },
+              "required": [
+                "beneficiaryId",
+                "weightPpm"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "totalMinorUnits"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "totalMinorUnits": 1
+      },
+      "key": "tools.mcp_server_airightx_simulate_lrm_cleari.get"
+    }
+  ]
+}

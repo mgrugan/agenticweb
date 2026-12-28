@@ -1,0 +1,203 @@
+{
+  "name": "com.capticker/capticker",
+  "title": "CapTicker",
+  "description": "Crypto prices from 56 exchanges, why each coin moved, whale positions, liquidations and ETF flows.",
+  "url": "https://capticker.com/mcp",
+  "tools": [
+    {
+      "name": "market_brief",
+      "title": "Ready-made market answers",
+      "description": "Live answers (recomputed every 30s) to the questions people ask first: what is the market doing today, why is it up/down, are altcoins beating Bitcoin, which sectors lead, what is unusual, what are leveraged traders doing, are ETFs buying. Each answer has a verdict, tone, reading, evidence with sources, and how the verdict changed over the last 24h.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.capticker_market_brief.get"
+    },
+    {
+      "name": "market_view",
+      "title": "Market view",
+      "description": "Today's market regime (Strong/Weak/Mixed/Conflicted) with answers to: good day for risk? strong or weak? what deserves attention? what confirms? what would invalidate it? Includes every signal with source and age, and the public track record of past views.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.capticker_market_view.get"
+    },
+    {
+      "name": "list_coins",
+      "title": "List coins",
+      "description": "Coins ranked by market cap, 24h volume or 24h change. Use to find top gainers/losers or the largest coins.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sort": {
+            "default": "market_cap",
+            "type": "string",
+            "enum": [
+              "market_cap",
+              "volume",
+              "change_24h"
+            ]
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "category": {
+            "default": "crypto",
+            "type": "string",
+            "enum": [
+              "crypto",
+              "stock",
+              "all"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.capticker_list_coins.get"
+    },
+    {
+      "name": "run_calculation",
+      "title": "Run a calculation",
+      "description": "Deterministic calculations: reconstruct (a move from percentages), compare (two coins over a window, USD or BTC), peers (coin vs sector/similar/top100), breadth (how many coins rose per window), event (before/after a timestamp).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "reconstruct",
+              "compare",
+              "peers",
+              "breadth",
+              "event"
+            ]
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "others": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "window": {
+            "type": "string",
+            "enum": [
+              "1h",
+              "4h",
+              "24h",
+              "7d"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "BTC"
+            ]
+          },
+          "universe": {
+            "type": "string",
+            "enum": [
+              "top100",
+              "similar",
+              "sector"
+            ]
+          },
+          "at": {
+            "description": "ms timestamp the window ends at; null = now",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "eventAt": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "figures": {
+            "description": "for reconstruct: percentages from a post or screenshot",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "unit": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "value",
+                "unit"
+              ]
+            }
+          }
+        },
+        "required": [
+          "op"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "op": "reconstruct"
+      },
+      "key": "finance.capticker_run_calculation.get"
+    },
+    {
+      "name": "funding_rates",
+      "title": "Funding rates",
+      "description": "Perpetual funding across 8 venues, annualised so hourly and 8-hourly venues compare. Market average, crowded longs/shorts, cross-venue gaps, and per-coin rates.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "description": "Only this coin",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.capticker_funding_rates.get"
+    },
+    {
+      "name": "liquidations",
+      "title": "Liquidations",
+      "description": "Binance liquidations in the last 24h: totals by side, hourly, by coin, largest. A floor, not a market total.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.capticker_liquidations.get"
+    }
+  ]
+}

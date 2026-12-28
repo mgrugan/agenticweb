@@ -1,8 +1,8 @@
 # Poolseg Seguros
 
-Travel insurance quotes and home insurance requests from a licensed Brazilian broker. No login.
+Travel insurance quotes and car, home, life and other insurance requests from a Brazilian broker.
 
-Hosted MCP server `https://www.poolseg.com.br/mcp`, listed in the official MCP registry as `br.com.poolseg/seguros`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.poolseg.com.br/mcp`, listed in the official MCP registry as `br.com.poolseg/seguros`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

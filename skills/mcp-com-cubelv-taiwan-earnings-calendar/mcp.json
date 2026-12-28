@@ -1,0 +1,100 @@
+{
+  "name": "com.cubelv/taiwan-earnings-calendar",
+  "title": "Taiwan Earnings Calendar",
+  "description": "Earnings, investor conference and shareholder meeting dates for Taiwan stocks.",
+  "url": "https://app-api.cubelv.com/mcp/taiwan-earnings-calendar",
+  "tools": [
+    {
+      "name": "get_calendar",
+      "title": "Get the corporate calendar",
+      "description": "Upcoming events of Taiwan-listed companies by date, for given stocks or the whole market: investor conferences, financial report dates and shareholder meetings. Use it for questions such as when a company reports or holds its next investor conference, and what is on this week. Data comes from the CubeLV Market Data API (https://cubelv.com/en/mcp/taiwan-earnings-calendar/): each call names a method and passes its arguments in args.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "args": {
+            "additionalProperties": true,
+            "description": "Arguments of the method, by name.\n- symbols: Comma-separated stock or ETF codes, up to 100, for example 2330,2317; omit for the whole market\n- market: TWSE or TPEX; omit for both (TWSE, TPEX)\n- types: Comma-separated event types: investor_conference, financial_report, shareholder_meeting; omit for all\n- from: First date, YYYYMMDD, up to 180 days ago; default today (Taipei)\n- to: Last date, YYYYMMDD, within 366 days of from; default 30 days after from, or 120 days with symbols\n- range: next_trading_day replaces from and to with today through the next trading day\n- confirmed: true leaves out estimated report dates\n- summary: true adds a one-sentence summary to each event\n- limit: Maximum events; total is the full count",
+            "type": "object"
+          },
+          "lang": {
+            "description": "Language of data labels and links; default en",
+            "enum": [
+              "en",
+              "ja",
+              "ko",
+              "vi"
+            ],
+            "type": "string"
+          },
+          "method": {
+            "description": "What to get. Arguments marked * are required.\n- earningsCalendar: Dated events of TWSE- and TPEx-listed companies in one list, nearest first: investor conferences (time, place, organized by the company or joined by invitation), financial report dates and shareholder meetings. status is confirmed (announced by the company or the exchange), published (the report is out; yearToDateEps when known) or estimated. Estimated report dates are not announced: basis last_year repeats the weekday of last year's report for the same quarter, basis deadline is the general filing deadline. topic and location are the original Chinese text. counts gives the number per type, noData lists symbols without any data. With symbols, conferenceNotAnnounced lists the companies that have not announced their next investor conference, with the date of the last one; companies usually announce one to four weeks ahead. Dates are YYYYMMDD, times Taipei. Args: symbols, market, types, from, to, range, confirmed (default false), summary (default false), limit (1-500, default 100).",
+            "enum": [
+              "earningsCalendar"
+            ],
+            "type": "string"
+          },
+          "offset": {
+            "description": "Where to start in the longest list of the response: page.nextOffset of the previous part, given when the list did not fit; default 0",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "method": "earningsCalendar"
+      },
+      "key": "tools.taiwan_earnings_cale_get_calendar.get"
+    },
+    {
+      "name": "get_published_reports",
+      "title": "Get newly published results",
+      "description": "Financial reports Taiwan-listed companies have just published, with year-to-date revenue, profit and EPS from the announcement, and the dates a company published its reports over the past year. Data comes from the CubeLV Market Data API (https://cubelv.com/en/mcp/taiwan-earnings-calendar/): each call names a method and passes its arguments in args.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "args": {
+            "additionalProperties": true,
+            "description": "Arguments of the method, by name.\n- symbols: Comma-separated stock codes, up to 100; omit for the whole market\n- market: TWSE or TPEX; omit for both (TWSE, TPEX)\n- from: Earliest publication date, YYYYMMDD, up to 460 days ago; default 7 days ago, or 460 days ago with symbols or period\n- to: Latest publication date, YYYYMMDD; default today (Taipei)\n- period: Year and quarter such as 2026Q3; Q4 is the full year\n- sort: published (newest first), eps, revenue or netIncome (highest first, only rows with that figure)\n- summary: true adds a one-sentence summary to each report\n- limit: Maximum reports; total is the full count",
+            "type": "object"
+          },
+          "lang": {
+            "description": "Language of data labels and links; default en",
+            "enum": [
+              "en",
+              "ja",
+              "ko",
+              "vi"
+            ],
+            "type": "string"
+          },
+          "method": {
+            "description": "What to get. Arguments marked * are required.\n- earningsReports: Quarterly and annual reports published by TWSE- and TPEx-listed companies, newest first: the quarter, the time it was published, the general filing deadline and, from October 2026 on, the figures in the company's announcement. yearToDate figures run from January 1 to the end of the quarter, not the single quarter: thousand TWD, EPS in TWD. Banks and insurers report netInterestIncome and netRevenue instead of revenue. Announcements of subsidiaries and monthly self-assessed results are not included. Figures usually arrive the day after publication; until then a row has no yearToDate. Args: symbols, market, from, to, period, sort (default published), summary (default false), limit (1-200, default 50).",
+            "enum": [
+              "earningsReports"
+            ],
+            "type": "string"
+          },
+          "offset": {
+            "description": "Where to start in the longest list of the response: page.nextOffset of the previous part, given when the list did not fit; default 0",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "method": "earningsReports"
+      },
+      "key": "tools.taiwan_earnings_cale_get_published_reports.get"
+    }
+  ]
+}

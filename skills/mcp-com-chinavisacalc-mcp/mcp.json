@@ -7,7 +7,7 @@
     {
       "name": "calculate_safea_work_permit_points",
       "title": "China SAFEA Category A/B/C Work Permit Points & Eligibility Scorer (120-Point Matrix)",
-      "description": "Evaluate foreign applicant eligibility across the official 9-dimension 120-point SAFEA Circular [2017] 40 matrix (110 national + 10 local encouragement, including Direct Category B-1 check), native English teacher track, or WFOE entrepreneur track.",
+      "description": "Evaluate foreign applicant eligibility across the official 9-dimension 120-point SAFEA Circular [2017] 40 matrix (110 national + 10 local encouragement, including Direct Category B-1 check; isPointsBased: true, integer totalScore), native English teacher non-points assessment (totalScore: null, isPointsBased: false, strict explicit education whitelist & strict tri-state qualification checks with zero default-positive auto-approval; routes omitted/partial inputs and nationality-relaxation exceptions such as Shenzhen STIC Q5 to MANUAL_REVIEW), or WFOE entrepreneur/investor local manual-review tr",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -121,7 +121,7 @@
               "loc_western",
               "loc_standard"
             ],
-            "description": "Dimension 6 (Max 10 pts): loc_western (Western/Northeast/Key Assistance/FTP = +10) or loc_standard (0)."
+            "description": "Dimension 6 (Max 10 pts): loc_western (Western China / Northeast Old Industrial Base / National Key Assistance Counties = +10; designated FTP policies are evaluated under Dimension 9 localIncentive and must not be double-counted) or loc_standard (0)."
           },
           "localIncentive": {
             "type": "string",
@@ -147,15 +147,27 @@
           },
           "nativeCountry": {
             "type": "boolean",
-            "description": "Teacher track: passport from US, UK, CA, AU, NZ, IE, or ZA."
+            "description": "Teacher track: passport from a country on the official MOST/SAFEA Q12 native English-speaking country list (fuwu.most.gov.cn — commonly US, UK, CA, AU, NZ, IE, ZA, plus Singapore, Jamaica, Barbados, Bahamas, Guyana, Trinidad & Tobago, and other listed nations; verify local bureau practice)."
+          },
+          "nativeCountryNationalityException": {
+            "type": "boolean",
+            "description": "Teacher track: non-MOST Q12 passport holder presenting a locally recognized nationality-relaxation credential (e.g., Shenzhen STIC Q5: PhD from a native English-speaking country, Master's in Education/Language/Teaching from a native English-speaking country, or native-country teaching qualification) — routes to MANUAL_REVIEW by the local municipal Foreign Experts Bureau (neither auto-rejected nor auto Category C)."
+          },
+          "educationLanguageDegree": {
+            "type": "boolean",
+            "description": "Teacher track: holds an accredited Bachelor's+ degree in Education, Language, or Teaching (师范类) — statutory exemption #1 waiving the 2-year language teaching experience rule."
           },
           "teflCertified": {
             "type": "boolean",
-            "description": "Teacher track: holds 120-hour accredited TEFL/TESOL/CELTA or Education/English degree."
+            "description": "Teacher track: holds an accredited 120+ hour TEFL/TESOL/CELTA certificate (legally waives the 2-year experience rule)."
+          },
+          "teacherLicense": {
+            "type": "boolean",
+            "description": "Teacher track: holds a Home-Country Teaching License / Teacher Qualification Certificate (e.g., QTS / State License), which legally waives the 2-year language teaching experience requirement."
           },
           "twoYearsTeachingExp": {
             "type": "boolean",
-            "description": "Teacher track: 2+ years verifiable post-grad teaching."
+            "description": "Teacher track: 2+ years of verifiable post-graduation relevant language teaching experience."
           },
           "registeredCapital": {
             "type": "string",
@@ -187,7 +199,7 @@
     {
       "name": "optimize_work_permit_score_deficit",
       "title": "China Work Permit Score Deficit Analyzer & Upgrade Levers",
-      "description": "Diagnose exact point gaps below Category B (60/120) or Category A (85/120) thresholds under SAFEA Circular [2017] 40 (including Direct B-1 check) and rank accurate upgrade levers (work duration, HSK max 5 pts, World Top 100 / Fortune 500 capped 5 pts, Western/FTP +10 pts, provincial encouragement, and exact salary bracket step-ups).",
+      "description": "Diagnose exact point gaps below Category B (60/120) or undisputed Category A (>85/120; exact 85 requires local FEB confirmation) thresholds under SAFEA Circular [2017] 40 (including Direct B-1 check) and rank accurate upgrade levers (work duration, HSK max 5 pts, World Top 100 / Fortune 500 capped 5 pts, Western/Northeast/Key Assistance +10 pts under Dimension 6, provincial/FTP encouragement under Dimension 9 without double-counting, and exact salary bracket step-ups).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -394,6 +406,10 @@
               "tier3_western"
             ],
             "description": "City wage benchmark group used for 6x local social average salary threshold."
+          },
+          "localAvgMonthlyRmb": {
+            "type": "number",
+            "description": "Optional official municipal monthly social average wage (RMB/mo, >= 1000) for exact 6x calculation (×72) on dynamic city groups."
           },
           "hasBachelorDegree": {
             "type": "boolean",

@@ -1,0 +1,13 @@
+# Project Ironbark NEM Transmission
+
+Australian NEM grid-connection screening, live flows, N-1 contingencies and scenario comparison.
+
+Hosted MCP server `https://projectironbark.com.au/mcp`, listed in the official MCP registry as `au.com.projectironbark/nem-transmission`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **search_network** (`tools.nem_transmission_search_network.search`): Search Project Ironbark's NEM transmission network across NSW, VIC, QLD, SA and TAS by name/ID substring, region, voltage (kV), or proximity to lat/lon (km). Read-only. Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings.
+- **get_live_flows** (`tools.nem_transmission_get_live_flows.get`): Fetch OpenElectricity NEM and regional generation MW and shares by fuel (utility and rooftop solar separately), AEMO NEMWEB operational demand and metered interconnector flows, modelled flow comparison and top 15 simulated line loadings (N-0 and selected N-1), with graphic. Read-only. Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings.
+- **run_n1_contingency** (`tools.nem_transmission_run_n1_contingency.get`): Run a single transmission line outage (outageLineId), a simultaneous multi-element/compound outage (outageIds or outages), or a regional N-1 thermal contingency sweep across a NEM scenario, returning worst contingencies, overloaded lines with preExisting vs attributable flags and baseLoadingPct, minimum N-1 margins (%), and an Ironbark-branded contingency bar chart. Read-only. Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings.
+- **compare_scenarios** (`tools.nem_transmission_compare_scenarios.get`): Compare transmission flows, and congestion counts between two NEM scenarios (e.g. base-2026 vs isp-2050 or independent-2050 — Independent 2050 (Nuclear + Firm)), and return an Ironbark-branded comparison bar chart. Read-only. Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings.
+- **get_data_provenance** (`tools.nem_transmission_get_data_provenance.get`): Return Project Ironbark model information: network counts, rating confidence summary, and model scope. Read-only. Free calculated results. Interactive model requires approved sign-in. Only administrators may override model settings.

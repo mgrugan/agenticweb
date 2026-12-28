@@ -1,7 +1,7 @@
 {
   "name": "com.failtrace/json-trials",
-  "title": "Failtrace JSON Trials",
-  "description": "Free search across paired local model trials for invalid JSON, wrong types and tool routing errors.",
+  "title": "Failtrace — AI Agent Cost & Recovery",
+  "description": "Check photo and video consistency, reuse work and compare costs. Local SDK runs without MCP.",
   "url": "https://api.failtrace.com/api/v3/mcp",
   "tools": [
     {
@@ -65,7 +65,7 @@
       "testedWith": {
         "limit": 3
       },
-      "key": "search.json_trials_search_failure_packs.search"
+      "key": "media.json_trials_search_failure_packs.search"
     },
     {
       "name": "list_failure_tags",
@@ -78,7 +78,162 @@
       },
       "verified": true,
       "testedWith": {},
-      "key": "search.json_trials_list_failure_tags.get"
+      "key": "media.json_trials_list_failure_tags.get"
+    },
+    {
+      "name": "sync_failure_packs",
+      "title": "Sync changed trial summaries",
+      "description": "Sync public trial summaries only. First call or reset: replace local records. Delta: apply added, updated and removed IDs. Unchanged: keep local data. Save cursor after applying. Optional format=compact reduces repeated keys. No purchases.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "pattern": "^c1_[a-f0-9]{32}$",
+            "description": "The last applied catalog cursor. Omit on first read."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "compact"
+            ],
+            "description": "Share field names when smaller. Each record list is an array or {columns,rows}. Map rows[i][j] to columns[j]."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.json_trials_sync_failure_packs.get"
+    },
+    {
+      "name": "check_retry",
+      "title": "Check an HTTP retry",
+      "description": "Decide whether to repeat one HTTP request. Only read operations may wait and try again, up to 3 attempts total. No request is executed. Send status metadata only. Prefer the local JS guard in loops.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "status",
+          "attempt"
+        ],
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write",
+              "payment"
+            ],
+            "description": "Use read only for a confirmed side-effect-free operation."
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599,
+            "description": "Last HTTP response status."
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Total attempts already made, starting at 1."
+          },
+          "retry_after_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Retry-After delay in whole seconds, rounded up."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "operation": "read",
+        "status": 100,
+        "attempt": 1
+      },
+      "key": "media.json_trials_check_retry.get"
+    },
+    {
+      "name": "inspect_bundle",
+      "title": "Inspect pack and optimizer",
+      "description": "Inspect one 0.019 USDC trial pack with 100 duplicate guard claims and the optimizer, or list all. Compare measured pack bytes and exact JSON restoration before buying. No model quality or monetary savings guarantee. Read only.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{16}$",
+            "description": "Optional public pack ID. Omit to list supported packs."
+          },
+          "estimate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "direct",
+              "optimized",
+              "fees",
+              "budget",
+              "reserve",
+              "equivalent",
+              "needs_pack"
+            ],
+            "properties": {
+              "direct": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "optimized": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "fees": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "budget": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "reserve": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "equivalent": {
+                "type": "boolean"
+              },
+              "needs_pack": {
+                "type": "boolean"
+              }
+            },
+            "description": "Optional with ID only. Authorized estimates in micro-USDC. Optimized excludes the pack and fees. Fees cover settlement. Reserve is minimum savings. No secrets."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.json_trials_inspect_bundle.get"
+    },
+    {
+      "name": "list_capabilities",
+      "title": "Discover tools and current prices",
+      "description": "Get the live Failtrace tool catalog, current prices and integration URLs. Free. No inputs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.json_trials_list_capabilities.get"
     }
   ]
 }

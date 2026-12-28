@@ -2,7 +2,7 @@
 
 1:1 BIFMA G1-2013 & ISO 9241-5 ergonomic desk and chair height calculator cross-checked against 22.
 
-Hosted MCP server `https://ergoatlas.com/mcp`, listed in the official MCP registry as `com.ergoatlas/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ergoatlas.com/mcp`, listed in the official MCP registry as `com.ergoatlas/mcp`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

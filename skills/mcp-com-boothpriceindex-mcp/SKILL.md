@@ -2,7 +2,7 @@
 
 Query 2026 trade show display pricing benchmarks, 2027 show deadlines, fire rules, and bleed specs.
 
-Hosted MCP server `https://boothpriceindex.com/mcp`, listed in the official MCP registry as `com.boothpriceindex/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://boothpriceindex.com/mcp`, listed in the official MCP registry as `com.boothpriceindex/mcp`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

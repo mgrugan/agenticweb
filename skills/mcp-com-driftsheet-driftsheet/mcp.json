@@ -1,0 +1,196 @@
+{
+  "name": "com.driftsheet/driftsheet",
+  "title": "Driftsheet",
+  "description": "Garden plants for the UK and north-eastern US: sizes, companion plants and designers’ gardens.",
+  "url": "https://www.driftsheet.com/mcp",
+  "tools": [
+    {
+      "name": "search_plants",
+      "title": "Search Driftsheet plants",
+      "description": "Searches the plant catalogue by name, plain-language question, appearance (visualQuery) and growing conditions. Covers the core selection by default, and scope widens it; nextScope names the next wider selection. A purpose limits results to core. Results are paged with offset and nextOffset.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "moisture": {
+            "description": "Soil moisture requirement (\"dry\", \"average\", \"moist\", or \"wet\"). Matches plants that tolerate this level.",
+            "type": "string",
+            "enum": [
+              "dry",
+              "average",
+              "moist",
+              "wet"
+            ]
+          },
+          "sunExposure": {
+            "description": "Sunlight level (\"full sun\", \"partial shade\", or \"full shade\"). Matches plants that tolerate this light.",
+            "type": "string",
+            "enum": [
+              "full sun",
+              "partial shade",
+              "full shade"
+            ]
+          },
+          "borderPosition": {
+            "description": "Border placement layer (\"back\", \"middle\", or \"front\").",
+            "type": "string",
+            "enum": [
+              "back",
+              "middle",
+              "front"
+            ]
+          },
+          "category": {
+            "description": "Plant type in the catalogue (e.g. \"Perennials\", \"Grasses\", \"Shrubs\", \"Climbers\", \"Ferns\", \"Bulbs\", \"Trees\").",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "colour": {
+            "description": "Dominant colour family from designer photographs, including foliage (e.g. \"green\", \"purple\", \"white\", \"pink\", \"yellow\").",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "deerResistant": {
+            "description": "Only plants Rutgers rates as rarely or seldom damaged by deer.",
+            "type": "boolean"
+          },
+          "evergreen": {
+            "description": "In leaf all year outdoors in southern England.",
+            "type": "boolean"
+          },
+          "flowerColour": {
+            "description": "Flower colour alone, e.g. red. Use colour for the dominant appearance including foliage.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "height": {
+            "description": "Garden height before training. Under 20 cm is ground-cover, from 20 to under 50 cm low, 50 to 120 cm medium and over 120 cm tall.",
+            "type": "string",
+            "enum": [
+              "ground-cover",
+              "low",
+              "medium",
+              "tall"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum results to return (1–30, default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "offset": {
+            "default": 0,
+            "description": "Zero-based pagination offset. Pass the previous response's nextOffset to fetch the next page.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "purpose": {
+            "description": "Editorial planting group. Restricts search to the core selection.",
+            "type": "string",
+            "enum": [
+              "Structure",
+              "Impact",
+              "Climbers",
+              "Year-round interest",
+              "Seasonal interest",
+              "Kitchen",
+              "Cutting",
+              "Wildlife"
+            ]
+          },
+          "query": {
+            "description": "A plant name, a word from its description, or a plain question (e.g. \"Salvia\", \"fragrant\", \"tall perennials for dry shade\"). Light, soil, height, plant type, evergreen and deer resistance are read from a question as filters; other words only affect the order.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "scope": {
+            "default": "core",
+            "description": "Catalogue tier to search: \"core\" (dependable UK garden staples — default), \"extended\" (core plus a second, longer list of garden plants), or \"all\" (full outdoor reference library; tender indoor houseplants are excluded unless a text query explicitly names them).",
+            "type": "string",
+            "enum": [
+              "core",
+              "extended",
+              "all"
+            ]
+          },
+          "season": {
+            "description": "Season of peak interest (\"spring\", \"summer\", \"autumn\", or \"winter\").",
+            "type": "string",
+            "enum": [
+              "spring",
+              "summer",
+              "autumn",
+              "winter"
+            ]
+          },
+          "visualQuery": {
+            "description": "Optional visual appearance phrase ranked via Voyage multimodal embeddings (e.g. \"airy purple flower heads\", \"silver feathery foliage\"). Combined with all structured filters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.driftsheet_search_plants.search"
+    },
+    {
+      "name": "find_designer_references",
+      "title": "Find designer garden references",
+      "description": "Finds credited garden photographs by designer, or by plants shown together. requestedMatches separates exact names from weaker links, and exactOnly returns exact names alone. Plant detections are estimates. Bounding boxes use [top, left, bottom, right] on a 0–1000 grid.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "designer": {
+            "description": "Partial or full garden designer name to filter by (e.g. \"Sarah Price\", \"Piet Oudolf\").",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "exactOnly": {
+            "description": "Require an exact catalogue name detection for each requested plant. This is still a photographic estimate.",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 3,
+            "description": "Maximum credited garden photographs to return (1–8, default 3).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "plantIds": {
+            "minItems": 1,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[a-z0-9]+(?:[.-]+[a-z0-9]+)*$",
+              "description": "Catalogue plant slug or UUID from search_plants."
+            },
+            "description": "Up to 6 distinct plant slugs or UUIDs that must all appear together in the same photograph."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.driftsheet_find_designer_references.search"
+    }
+  ]
+}

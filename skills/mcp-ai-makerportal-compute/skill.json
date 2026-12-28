@@ -1,0 +1,162 @@
+{
+  "slug": "mcp-ai-makerportal-compute",
+  "name": "MakerPortal compute",
+  "description": "Deterministic engineering solvers: biquad filter design, room eigenmodes, LLM VRAM fit.",
+  "category": "tools",
+  "homepage": "https://makerportal.ai/lab",
+  "apiBase": "https://makerportal.ai/api/mcp",
+  "source": {
+    "kind": "mcp-registry",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=ai.makerportal%2Fcompute"
+  },
+  "robots": "allowed",
+  "map": null,
+  "actions": [
+    {
+      "key": "tools.compute_biquaddesign.get",
+      "name": "Biquad design",
+      "description": "Design one RBJ-cookbook biquad and report its numerical behavior. The identical function behind the /lab/biquad coefficient tables. Returns coefficients at the requested sample rate, coefficients at every other rate whose Nyquist limit clears the corner, pole/zero geometry, the −3 dB points solved by bisection, a Q sweep, a gain sweep where the type uses gain, and the quantized forms. The 240-point response curve is omitted unless include=curve is passed. Non-finite values (a notch can be −∞ at f0, a low-pass at Nyquist; rounding can leave a very large negative number there instead) are encode",
+      "method": "MCP",
+      "path": "/biquadDesign",
+      "operationId": "biquadDesign",
+      "inputs": [
+        "type",
+        "freq",
+        "fs",
+        "q",
+        "gain",
+        "include"
+      ],
+      "testedWith": {
+        "type": "lowpass",
+        "freq": 0.1
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.compute_roommodes.get",
+      "name": "Room modes",
+      "description": "Solve the eigenmodes of a rectangular room. The identical function behind the /lab/room-modes instrument. Dimensions are in feet and are converted at 0.3048 m/ft. Returns every mode below maxFreq, the three axial fundamentals, mode pile-ups (three or more modes within 5 Hz, capped at 200 Hz because dense modes above the Schroeder crossover are desirable rather than a defect), the widest axial gap below 200 Hz, and Schroeder frequencies at RT60 = 0.3 s and 0.6 s. The full mode list is omitted unless include=modes is passed; counts are always present. Every result carries provenance.canonicalUrl",
+      "method": "MCP",
+      "path": "/roomModes",
+      "operationId": "roomModes",
+      "inputs": [
+        "width",
+        "length",
+        "height",
+        "maxFreq",
+        "include"
+      ],
+      "testedWith": {
+        "width": 3,
+        "length": 3,
+        "height": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.compute_llmvramfit.get",
+      "name": "LLM VRAM fit",
+      "description": "Decide whether one LLM fits one accelerator, at every quantization. The identical function behind the /lab/llm-vram instrument. Returns one row per quantization (FP16 through Q3_K_M) with weight bytes and their basis, headroom, the largest context that fits, and the bandwidth-limited decode ceiling; plus the chosen best-fitting quant, the full-precision row, and a five-state verdict. Model geometry comes from each repo’s own config.json and tensor-shape index; accelerator capacity and bandwidth come from the site’s device table. Every result carries provenance.canonicalUrl: the page that state",
+      "method": "MCP",
+      "path": "/llmVramFit",
+      "operationId": "llmVramFit",
+      "inputs": [
+        "model",
+        "gpu",
+        "context",
+        "kvBytes",
+        "batch"
+      ],
+      "testedWith": {
+        "model": "deepseek-r1-distill-llama-70b",
+        "gpu": "rtx-5090"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.compute_solenoidfield.get",
+      "name": "Solenoid field",
+      "description": "Solve the on-axis magnetic field of an air-core solenoid. The identical function behind the /lab/solenoid table. Returns the center field per amp-turn and at the requested turns and current, the on-axis profile out to three half-lengths, the span over which the field holds to within 1% and 5% of its center value, the field at the coil mouth as a fraction of the center, how far the infinite-solenoid shortcut mu0*n*I overstates the answer, and the turn count below which the closed form should not be used on this geometry. Dimensions are in millimeters. The field is exactly linear in turns x curr",
+      "method": "MCP",
+      "path": "/solenoidField",
+      "operationId": "solenoidField",
+      "inputs": [
+        "diameter",
+        "length",
+        "turns",
+        "current"
+      ],
+      "testedWith": {
+        "diameter": 0.1,
+        "length": 0.1
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.compute_roomshapeband.get",
+      "name": "Room shape band",
+      "description": "Solve the best rectangular room proportions for a given volume. The identical function that renders /lab/room-shape/{lo}-{hi}. Give a room volume in cubic feet and get the proportions to build: the length and width as multiples of the ceiling height, the exact dimensions at your volume, the widest axial gap they leave, and how far those proportions sit from a full solve at your exact volume. Also returns the band the volume falls in, that band's guarantee across its whole range, and which Bolt constraints are active at the answer. 3 bands cover 800–5,000 cubic feet; a volume outside that range",
+      "method": "MCP",
+      "path": "/roomShapeBand",
+      "operationId": "roomShapeBand",
+      "inputs": [
+        "volume"
+      ],
+      "testedWith": {
+        "volume": 800
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.compute_gaussianbeam.get",
+      "name": "Gaussian beam",
+      "description": "Solve an ideal Gaussian laser beam: Rayleigh range, divergence, radius at a distance, and the waist behind a focusing lens. The identical function behind the worked examples on /lab/gaussian-beam-calculator, built from the same q-propagation the calculator runs. Give a wavelength and a 1/e^2 waist radius to get the Rayleigh range, the far-field half-angle divergence and the depth of focus. Add `distance` (meters from the waist) for the beam radius and phase-front curvature there. Add `focal` (millimeters) to put a thin lens at the waist and get the focused waist radius, its distance behind the",
+      "method": "MCP",
+      "path": "/gaussianBeam",
+      "operationId": "gaussianBeam",
+      "inputs": [
+        "wavelength",
+        "waist",
+        "distance",
+        "focal"
+      ],
+      "testedWith": {
+        "wavelength": 100,
+        "waist": 0.0001
+      },
+      "tests": [],
+      "responseShape": ""
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "opticsResonator",
+      "path": "/opticsResonator",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "portLength",
+      "path": "/portLength",
+      "reason": "no harmless sample inputs to test with"
+    }
+  ],
+  "screening": {
+    "toolsHash": "e24926c181182c699b20289b947b7469",
+    "screenedAt": "2026-12-28T20:51:28.609Z",
+    "checks": [
+      "threat feeds",
+      "prompt injection",
+      "secret-seeking inputs",
+      "read-only tools only",
+      "live test with answer scan"
+    ]
+  },
+  "generatedAt": "2026-12-28T20:51:28.609Z",
+  "agentVersion": "0.1.0"
+}

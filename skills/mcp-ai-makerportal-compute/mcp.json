@@ -1,0 +1,403 @@
+{
+  "name": "ai.makerportal/compute",
+  "title": "MakerPortal compute",
+  "description": "Deterministic engineering solvers: biquad filter design, room eigenmodes, LLM VRAM fit.",
+  "url": "https://makerportal.ai/api/mcp",
+  "tools": [
+    {
+      "name": "biquadDesign",
+      "title": "Biquad design",
+      "description": "Design one RBJ-cookbook biquad and report its numerical behavior. The identical function behind the /lab/biquad coefficient tables. Returns coefficients at the requested sample rate, coefficients at every other rate whose Nyquist limit clears the corner, pole/zero geometry, the −3 dB points solved by bisection, a Q sweep, a gain sweep where the type uses gain, and the quantized forms. The 240-point response curve is omitted unless include=curve is passed. Non-finite values (a notch can be −∞ at f0, a low-pass at Nyquist; rounding can leave a very large negative number there instead) are encode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "lowpass",
+              "highpass",
+              "bandpass",
+              "notch",
+              "allpass",
+              "peaking",
+              "lowshelf",
+              "highshelf"
+            ],
+            "description": "Filter type."
+          },
+          "freq": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1000000,
+            "description": "Corner (or center) frequency f0 in Hz. Must be below Nyquist."
+          },
+          "fs": {
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 768000,
+            "default": 48000,
+            "description": "Sample rate in Hz. Defaults to 48000."
+          },
+          "q": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 100,
+            "description": "Filter Q. Defaults to the type’s own default. Shelves ignore it (S is fixed at 1, matching Web Audio)."
+          },
+          "gain": {
+            "type": "number",
+            "minimum": -40,
+            "maximum": 40,
+            "description": "Peak/shelf gain in dB. Ignored by types that do not use gain."
+          },
+          "include": {
+            "type": "string",
+            "enum": [
+              "curve"
+            ],
+            "description": "Optional heavy block to include, omitted by default. \"curve\": The 240-point log-spaced magnitude response, and one per sweep row."
+          }
+        },
+        "required": [
+          "type",
+          "freq"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "type": "lowpass",
+        "freq": 0.1
+      },
+      "key": "tools.compute_biquaddesign.get"
+    },
+    {
+      "name": "roomModes",
+      "title": "Room modes",
+      "description": "Solve the eigenmodes of a rectangular room. The identical function behind the /lab/room-modes instrument. Dimensions are in feet and are converted at 0.3048 m/ft. Returns every mode below maxFreq, the three axial fundamentals, mode pile-ups (three or more modes within 5 Hz, capped at 200 Hz because dense modes above the Schroeder crossover are desirable rather than a defect), the widest axial gap below 200 Hz, and Schroeder frequencies at RT60 = 0.3 s and 0.6 s. The full mode list is omitted unless include=modes is passed; counts are always present. Every result carries provenance.canonicalUrl",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "number",
+            "minimum": 3,
+            "maximum": 100,
+            "description": "Room width in feet."
+          },
+          "length": {
+            "type": "number",
+            "minimum": 3,
+            "maximum": 100,
+            "description": "Room length in feet."
+          },
+          "height": {
+            "type": "number",
+            "minimum": 3,
+            "maximum": 40,
+            "description": "Ceiling height in feet."
+          },
+          "maxFreq": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 1000,
+            "default": 300,
+            "description": "Highest mode frequency to solve for, in Hz. Defaults to 300. Mode count scales with volume × frequency³, so a large room and a high maxFreq together are refused with a 400 once the enumeration would exceed 100,000 modes; the error names the maxFreq that would have worked."
+          },
+          "include": {
+            "type": "string",
+            "enum": [
+              "modes"
+            ],
+            "description": "Optional heavy block to include, omitted by default. \"modes\": Every solved mode and the axial subset, with their (nx, ny, nz) orders."
+          }
+        },
+        "required": [
+          "width",
+          "length",
+          "height"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "width": 3,
+        "length": 3,
+        "height": 3
+      },
+      "key": "tools.compute_roommodes.get"
+    },
+    {
+      "name": "llmVramFit",
+      "title": "LLM VRAM fit",
+      "description": "Decide whether one LLM fits one accelerator, at every quantization. The identical function behind the /lab/llm-vram instrument. Returns one row per quantization (FP16 through Q3_K_M) with weight bytes and their basis, headroom, the largest context that fits, and the bandwidth-limited decode ceiling; plus the chosen best-fitting quant, the full-precision row, and a five-state verdict. Model geometry comes from each repo’s own config.json and tensor-shape index; accelerator capacity and bandwidth come from the site’s device table. Every result carries provenance.canonicalUrl: the page that state",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "deepseek-r1-distill-llama-70b",
+              "deepseek-r1-distill-llama-8b",
+              "deepseek-r1-distill-qwen-1-5b",
+              "deepseek-r1-distill-qwen-14b",
+              "deepseek-r1-distill-qwen-32b",
+              "deepseek-r1-distill-qwen-7b",
+              "dolphin-mistral-24b-venice-edition",
+              "falcon3-7b-instruct",
+              "gemma-2-27b-it",
+              "gemma-2-9b-it",
+              "gemma-3-12b-it",
+              "gemma-3-1b-it",
+              "gemma-3-27b-it",
+              "gemma-3-4b-it",
+              "gpt-oss-120b",
+              "gpt-oss-20b",
+              "granite-3-3-8b-instruct",
+              "hermes-4-3-36b",
+              "hy3",
+              "k2-horizon-7b",
+              "kat-coder-v2-5-dev",
+              "laguna-s-2-1",
+              "laguna-xs-2-1",
+              "lfm3-1-7b",
+              "llama-3-1-70b-instruct",
+              "llama-3-1-8b-instruct",
+              "llama-3-1-nemotron-70b-instruct",
+              "llama-3-2-1b-instruct",
+              "llama-3-2-3b-instruct",
+              "llama-3-3-70b-instruct",
+              "mellum2-1-12b-a2-5b-thinking",
+              "minicpm5-15b-a2-5b",
+              "minicpm5-1b",
+              "minicpm5-2b",
+              "mistral-7b-instruct-v0-3",
+              "mistral-nemo-instruct-2407",
+              "mistral-small-24b-instruct-2501",
+              "mixtral-8x7b-instruct-v0-1",
+              "nanbeige4-2-3b",
+              "nanbeige4-3-33b",
+              "nanbeige4-3-3b",
+              "nemotron-labs-cascade-3-30b-a3b",
+              "nex-n2-5-pro",
+              "nvidia-nemotron-3-ultra-550b-a55b",
+              "olmo-2-1124-13b-instruct",
+              "ornith-1-5-122b",
+              "ornith-1-5-35b-a3b",
+              "ornith-1-5-9b",
+              "phi-3-5-mini-instruct",
+              "phi-4",
+              "phi-4-mini-instruct",
+              "qwen-agentworld-35b-a3b",
+              "qwen2-5-0-5b-instruct",
+              "qwen2-5-1-5b-instruct",
+              "qwen2-5-14b-instruct",
+              "qwen2-5-32b-instruct",
+              "qwen2-5-3b-instruct",
+              "qwen2-5-72b-instruct",
+              "qwen2-5-7b-instruct",
+              "qwen2-5-coder-32b-instruct",
+              "qwen2-5-coder-7b-instruct",
+              "qwen3-0-6b",
+              "qwen3-1-7b",
+              "qwen3-14b",
+              "qwen3-30b-a3b",
+              "qwen3-32b",
+              "qwen3-4b",
+              "qwen3-8-2-4t-a95b",
+              "qwen3-8b",
+              "qwq-32b",
+              "qwythos-9b-claude-mythos-5-1m",
+              "sage-a1-5",
+              "smollm2-1-7b-instruct",
+              "smollm2-135m-instruct",
+              "smollm2-360m-instruct",
+              "smollm3-3b",
+              "spark-x2-5-4b",
+              "spark-x2-6-4b",
+              "tinyllama-1-1b-chat-v1-0",
+              "yi-1-5-34b-chat"
+            ],
+            "description": "Model slug."
+          },
+          "gpu": {
+            "type": "string",
+            "enum": [
+              "rtx-5090",
+              "rtx-5080",
+              "rtx-5070-ti",
+              "rtx-4090",
+              "rtx-4080-super",
+              "rtx-4070-ti-super",
+              "rtx-4060-ti-16gb",
+              "rtx-3090",
+              "rtx-3060-12gb",
+              "rtx-6000-ada",
+              "l40s",
+              "a100-40gb",
+              "a100-80gb",
+              "h100-sxm",
+              "h200-sxm",
+              "rx-7900-xtx",
+              "apple-m4-24gb",
+              "apple-m4-pro-48gb",
+              "apple-m4-max-128gb",
+              "apple-m3-ultra-512gb",
+              "jetson-orin-nano-super-8gb",
+              "jetson-agx-orin-64gb"
+            ],
+            "description": "Accelerator slug."
+          },
+          "context": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000,
+            "default": 8192,
+            "description": "Context length in tokens used for the headline verdict. Omit it and the solver takes its own default of 8192, which is what the published page states."
+          },
+          "kvBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 2,
+            "description": "Bytes per KV cache element: 2 for FP16/BF16 cache, 1 for an 8-bit cache. Omit it for the published page's 2."
+          },
+          "batch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024,
+            "default": 1,
+            "description": "Concurrent sequences sharing the cache. Omit it for the published page's 1."
+          }
+        },
+        "required": [
+          "model",
+          "gpu"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "model": "deepseek-r1-distill-llama-70b",
+        "gpu": "rtx-5090"
+      },
+      "key": "tools.compute_llmvramfit.get"
+    },
+    {
+      "name": "solenoidField",
+      "title": "Solenoid field",
+      "description": "Solve the on-axis magnetic field of an air-core solenoid. The identical function behind the /lab/solenoid table. Returns the center field per amp-turn and at the requested turns and current, the on-axis profile out to three half-lengths, the span over which the field holds to within 1% and 5% of its center value, the field at the coil mouth as a fraction of the center, how far the infinite-solenoid shortcut mu0*n*I overstates the answer, and the turn count below which the closed form should not be used on this geometry. Dimensions are in millimeters. The field is exactly linear in turns x curr",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diameter": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 2000,
+            "description": "Mean winding diameter in millimeters."
+          },
+          "length": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 5000,
+            "description": "Winding length along the axis, in millimeters."
+          },
+          "turns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "default": 1,
+            "description": "Number of turns. Defaults to 1, which is what the published pages state (their figures are per amp-turn). The field is exactly linear in turns x current."
+          },
+          "current": {
+            "type": "number",
+            "minimum": 0.000001,
+            "maximum": 10000,
+            "default": 1,
+            "description": "Winding current in amperes. Defaults to 1. Only the product of turns and current changes the answer."
+          }
+        },
+        "required": [
+          "diameter",
+          "length"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "diameter": 0.1,
+        "length": 0.1
+      },
+      "key": "tools.compute_solenoidfield.get"
+    },
+    {
+      "name": "roomShapeBand",
+      "title": "Room shape band",
+      "description": "Solve the best rectangular room proportions for a given volume. The identical function that renders /lab/room-shape/{lo}-{hi}. Give a room volume in cubic feet and get the proportions to build: the length and width as multiples of the ceiling height, the exact dimensions at your volume, the widest axial gap they leave, and how far those proportions sit from a full solve at your exact volume. Also returns the band the volume falls in, that band's guarantee across its whole range, and which Bolt constraints are active at the answer. 3 bands cover 800–5,000 cubic feet; a volume outside that range",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "volume": {
+            "type": "number",
+            "minimum": 800,
+            "maximum": 5000,
+            "description": "Room volume in cubic feet. 3 bands cover 800–5,000 ft³; anything outside that is a 400 naming the range, never an answer from the nearest band."
+          }
+        },
+        "required": [
+          "volume"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "volume": 800
+      },
+      "key": "tools.compute_roomshapeband.get"
+    },
+    {
+      "name": "gaussianBeam",
+      "title": "Gaussian beam",
+      "description": "Solve an ideal Gaussian laser beam: Rayleigh range, divergence, radius at a distance, and the waist behind a focusing lens. The identical function behind the worked examples on /lab/gaussian-beam-calculator, built from the same q-propagation the calculator runs. Give a wavelength and a 1/e^2 waist radius to get the Rayleigh range, the far-field half-angle divergence and the depth of focus. Add `distance` (meters from the waist) for the beam radius and phase-front curvature there. Add `focal` (millimeters) to put a thin lens at the waist and get the focused waist radius, its distance behind the",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wavelength": {
+            "type": "number",
+            "minimum": 100,
+            "maximum": 20000,
+            "description": "Vacuum wavelength in nanometers (632.8 for HeNe, 1064 for Nd:YAG)."
+          },
+          "waist": {
+            "type": "number",
+            "minimum": 0.0001,
+            "maximum": 1000,
+            "description": "1/e^2 waist RADIUS in millimeters (not the diameter). At least one wavelength: the model is paraxial."
+          },
+          "distance": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000,
+            "description": "Distance in meters, from the waist (or, when `focal` is given, from the lens, after it). Negative is upstream. When given, the result includes the beam radius and phase-front curvature there."
+          },
+          "focal": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 1000000,
+            "description": "Focal length in millimeters of a thin lens placed at the waist. When given, the result includes the focused waist."
+          }
+        },
+        "required": [
+          "wavelength",
+          "waist"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "wavelength": 100,
+        "waist": 0.0001
+      },
+      "key": "tools.compute_gaussianbeam.get"
+    }
+  ]
+}

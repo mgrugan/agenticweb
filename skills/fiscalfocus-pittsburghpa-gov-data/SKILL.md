@@ -6,13 +6,13 @@ Open data published by fiscalfocus.pittsburghpa.gov: search its datasets and rea
 - **Website:** https://fiscalfocus.pittsburghpa.gov
 - **API:** https://fiscalfocus.pittsburghpa.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Checkbook Data
 
-`government.fiscalfocus_pittsbur_top1.get` · `GET /resource/t8t2-4b5n.json` · passed 3/3 live tests, ~812 ms
+`government.fiscalfocus_pittsbur_top1.get` · `GET /resource/t8t2-4b5n.json` · passed 3/3 live tests, ~930 ms
 
 Example:
 
@@ -23,22 +23,9 @@ Example:
 }
 ```
 
-### Expenses
-
-`government.fiscalfocus_pittsbur_top2.get` · `GET /resource/f3ui-3zxw.json` · passed 3/3 live tests, ~4408 ms
-
-Example:
-
-```json
-{
-  "action": "government.fiscalfocus_pittsbur_top2.get",
-  "inputs": {}
-}
-```
-
 ### FFP Payroll 2019
 
-`government.fiscalfocus_pittsbur_top3.get` · `GET /resource/tjuk-45tm.json` · passed 3/3 live tests, ~678 ms
+`government.fiscalfocus_pittsbur_top3.get` · `GET /resource/tjuk-45tm.json` · passed 3/3 live tests, ~1292 ms
 
 City Payroll from 2017
 
@@ -53,7 +40,7 @@ Example:
 
 ### New Revenue Budget
 
-`government.fiscalfocus_pittsbur_top4.get` · `GET /resource/mk7i-weg4.json` · passed 3/3 live tests, ~1105 ms
+`government.fiscalfocus_pittsbur_top4.get` · `GET /resource/mk7i-weg4.json` · passed 3/3 live tests, ~625 ms
 
 Example:
 
@@ -66,7 +53,7 @@ Example:
 
 ### Search the datasets published on fiscalfocus.pittsburghpa.gov
 
-`government.fiscalfocus_pittsbur_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~73 ms
+`government.fiscalfocus_pittsbur_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~84 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -87,28 +74,14 @@ Example:
 }
 ```
 
-### Get rows from any dataset on fiscalfocus.pittsburghpa.gov
-
-`government.fiscalfocus_pittsbur_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~409 ms
-
-| Input | Required | Type | Tested with |
-|---|---|---|---|
-| `dataset_id` | yes | string | `"t8t2-4b5n"` |
-
-Example:
-
-```json
-{
-  "action": "government.fiscalfocus_pittsbur_rows.get",
-  "inputs": {
-    "dataset_id": "t8t2-4b5n"
-  }
-}
-```
-
 ## Site map
 
 Crawled 1 page(s) on https://fiscalfocus.pittsburghpa.gov.
 Forms found: 2 (2 search).
 OpenSearch: https://fiscalfocus.pittsburghpa.gov/opensearch.xml
+
+## Not used
+
+- `/resource/f3ui-3zxw.json`: failed live test: timeout
+- `/resource/{dataset_id}.json`: failed live test: timeout
 

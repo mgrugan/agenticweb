@@ -1,0 +1,509 @@
+{
+  "name": "com.fiberopticlinks/fiber-tether-tools",
+  "title": "OPTYRON fiber tether tools",
+  "description": "Fiber tether tools for robots and ROVs: length, link budget, battery, plugs, drag, quote request.",
+  "url": "https://www.fiberopticlinks.com/api/mcp",
+  "tools": [
+    {
+      "name": "choose_fiber_spool",
+      "title": "Choose a Fiber Spool",
+      "description": "Use this when someone needs a fiber optic spool for a ground robot, crawler, mine robot or other dry vehicle, alone or with transceivers and camera. Compares the shells for that length: size, weight, temperature and factory time, and opens the spool picker in chat. For underwater use, call recommend_tether_system.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lengthKm": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 100,
+            "description": "Fiber length in km. Convert miles or feet."
+          },
+          "shell": {
+            "type": "string",
+            "enum": [
+              "R",
+              "L",
+              "A"
+            ],
+            "description": "R = Black (−40 to +85 °C); L = Black, lighter (bracket from 10 km); A = Gray (−40 to +55 °C)"
+          },
+          "set": {
+            "type": "string",
+            "enum": [
+              "spool",
+              "link",
+              "camera"
+            ],
+            "description": "spool = spool only; link = with a transceiver pair; camera = with transceivers and camera."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Number of spools or sets. Default 1."
+          }
+        },
+        "required": [
+          "lengthKm"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "lengthKm": 0.1
+      },
+      "key": "tools.fiber_tether_tools_choose_fiber_spool.get"
+    },
+    {
+      "name": "open_optyron_workbench",
+      "title": "Open the OPTYRON Picker and Form",
+      "description": "Use this when the person shares a fiberopticlinks.com link, or wants to pick parts, calculate or fill in the quote form by hand. Shows the spool picker, calculators and quote form in chat; values in the link are filled in. Sends nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 6000,
+            "description": "A link to www.fiberopticlinks.com, unchanged."
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "spool",
+              "set",
+              "link",
+              "drag",
+              "quote",
+              "order",
+              "route",
+              "signals",
+              "cord",
+              "battery",
+              "fault",
+              "reading"
+            ],
+            "description": "What to show first when there is no link. order = how much fiber; route = drag or pay out; signals = which transceivers; cord = patch cable and plugs; fault = no link; reading = loss reading."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fiber_tether_tools_open_optyron_workbench.get"
+    },
+    {
+      "name": "recommend_tether_system",
+      "title": "Recommend a Fiber Tether Set",
+      "description": "Use this when someone needs a matched set for a civilian ROV, tunnel crawler, mining or inspection robot. One call returns the parts list (BOM) with canister or spool, transceivers, bulkhead, optional rotary joint and camera, the optical margin, a warning about plugs that do not mate, and quoteUrl, the filled-in quote form. With currentMs it also checks the load of the current on an underwater cable. Shows the drawing in chat; drawingUrl is a page where the person can change it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "subsea-rov",
+              "flooded-tunnel",
+              "port-dam",
+              "water-tank",
+              "underground-mine",
+              "industrial-robot",
+              "test-bench"
+            ],
+            "description": "Place of use. Under water: subsea-rov = open water; flooded-tunnel = flooded tunnel or penstock; port-dam = port or dam; water-tank = tank with water. Dry: underground-mine; industrial-robot = pipe crawler, tank or plant robot; test-bench = trial on a bench."
+          },
+          "lengthKm": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 100,
+            "description": "Fiber length in km. Convert miles or feet. The next standard length is matched."
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "0.50",
+              "0.65"
+            ],
+            "description": "Aramid cable diameter in mm, underwater sets only."
+          },
+          "signal": {
+            "type": "string",
+            "enum": [
+              "ethernet",
+              "hd80",
+              "analog",
+              "serial",
+              "ultralight",
+              "none"
+            ],
+            "description": "ethernet = 100M Ethernet, analog BNC video and one data channel, video together with Ethernet on request (default); hd80 = Ethernet and 1080p IP video, long range; analog = CVBS video with SBUS or CRSF; serial = RS232, RS485, UART or TTL; ultralight = smallest pair, 15 g vehicle board; none = fiber only."
+          },
+          "includeCamera": {
+            "type": "boolean",
+            "description": "Add a low-light camera. Default false."
+          },
+          "includeForj": {
+            "type": "boolean",
+            "description": "Add a fiber optic rotary joint (FORJ) for a winch or reel. Default false."
+          },
+          "connector": {
+            "type": "string",
+            "enum": [
+              "FC/UPC",
+              "FC/APC",
+              "LC/UPC",
+              "SC/UPC",
+              "SC/APC",
+              "ST/UPC",
+              "Bare pigtail"
+            ],
+            "description": "Plug at the vehicle end."
+          },
+          "surfaceConnector": {
+            "type": "string",
+            "enum": [
+              "FC/UPC",
+              "FC/APC",
+              "LC/UPC",
+              "SC/UPC",
+              "SC/APC",
+              "ST/UPC",
+              "Bare pigtail"
+            ],
+            "description": "Plug at the surface end, when it is another one."
+          },
+          "bulkhead": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Underwater only. yes = add a threaded hull bulkhead (default); no = the vehicle has one."
+          },
+          "currentMs": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Underwater only. Water speed across the cable, m/s. Adds the load check."
+          },
+          "exposedM": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60000,
+            "description": "Metres of cable in that current. Default 100, or the whole length when it is shorter."
+          },
+          "sets": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Number of sets for the quote. Default 1."
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Destination country for the quote. Optional."
+          }
+        },
+        "required": [
+          "environment",
+          "lengthKm"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "environment": "subsea-rov",
+        "lengthKm": 0.1
+      },
+      "key": "tools.fiber_tether_tools_recommend_tether_system.get"
+    },
+    {
+      "name": "calculate_optical_link_budget",
+      "title": "Optical Link Budget",
+      "description": "Use this to check whether a fiber link will work. Returns loss and margin at 1310 and 1550 nm, cautious and usual reach in km, and delay. Defaults to cautious loss, two connector pairs, two splices, one bulkhead and an assumed 18 dB budget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "distanceKm": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 120,
+            "description": "Convert miles or feet to km."
+          },
+          "connectors": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50,
+            "description": "Plug pairs in the line. Default 2."
+          },
+          "splices": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200,
+            "description": "Fusion splices in the line. Default 2."
+          },
+          "bulkheads": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "Hull bulkheads in the line. Default 1; use 0 for dry vehicles."
+          },
+          "forj": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10,
+            "description": "Number of fiber rotary joints."
+          },
+          "extraLossDb": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30,
+            "description": "Loss of any other part in the line."
+          },
+          "budgetDb": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 40,
+            "description": "Optical power budget of the transceiver pair, dB. Default 18, a planning value."
+          },
+          "rate1310": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 2,
+            "description": "Own fiber loss at 1310 nm, dB/km."
+          },
+          "rate1550": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 2,
+            "description": "Own fiber loss at 1550 nm, dB/km."
+          },
+          "connectorLossDb": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30,
+            "description": "Loss of one plug pair, dB. Left out: the value of the preset."
+          },
+          "spliceLossDb": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30,
+            "description": "Loss of one splice, dB. Left out: the value of the preset."
+          },
+          "bulkheadLossDb": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30,
+            "description": "Loss of one bulkhead, dB. Left out: the value of the preset."
+          },
+          "forjLossDb": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30,
+            "description": "Loss of one rotary joint, dB. Left out: the value of the preset."
+          },
+          "bendAllowanceDb": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30,
+            "description": "Bend allowance at 1550 nm. Half applies at 1310 nm."
+          },
+          "marginTargetDb": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40,
+            "description": "Margin to keep, dB. Default 3."
+          },
+          "txPowerDbm": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 40,
+            "description": "Minimum launch power. Supply receiver sensitivity to calculate the budget."
+          },
+          "txMaxDbm": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 40,
+            "description": "Maximum launch power for the overload check."
+          },
+          "rxSensitivityDbm": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 40,
+            "description": "Receiver sensitivity, dBm. Needs txPowerDbm."
+          },
+          "rxOverloadDbm": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 40,
+            "description": "Highest power the receiver accepts, dBm. Used with txMaxDbm for the overload check."
+          },
+          "minLossDb": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Guaranteed minimum loss across both directions. Defaults to zero."
+          },
+          "preset": {
+            "type": "string",
+            "enum": [
+              "typical",
+              "worst"
+            ],
+            "description": "worst = cautious values (default); typical = usual values."
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "spec",
+              "otdr"
+            ],
+            "description": "Older name for the preset: spec = worst, otdr = typical. Leave it out."
+          }
+        },
+        "required": [
+          "distanceKm"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "distanceKm": 0.1
+      },
+      "key": "tools.fiber_tether_tools_calculate_optical_link_budge.get"
+    },
+    {
+      "name": "calculate_subsea_buoyancy",
+      "title": "Cable Weight in Water and Drag",
+      "description": "Use this for cable weight in air and in water, and for the drag of a cable in a current, compared with a copper tether.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "variant": {
+            "type": "string",
+            "enum": [
+              "0.50",
+              "0.65"
+            ],
+            "description": "Diameter of our underwater cable, mm. Default 0.50."
+          },
+          "lengthKm": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 60,
+            "description": "Convert miles or feet to km."
+          },
+          "waterDensity": {
+            "type": "number",
+            "minimum": 0.99,
+            "maximum": 1.25,
+            "description": "In kg per liter: 1.0 fresh water, 1.025 sea water."
+          },
+          "copperOdMm": {
+            "type": "number",
+            "minimum": 3,
+            "maximum": 40,
+            "description": "Diameter of the copper tether to compare with, mm."
+          },
+          "currentMs": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Water speed across the cable, m/s."
+          },
+          "exposedM": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60000,
+            "description": "Metres of cable exposed to that current."
+          }
+        },
+        "required": [
+          "lengthKm"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "lengthKm": 0.1
+      },
+      "key": "tools.fiber_tether_tools_calculate_subsea_buoyancy.get"
+    },
+    {
+      "name": "plan_fiber_order",
+      "title": "How much fiber should you order?",
+      "description": "Use this when someone asks how much fiber or how many spools a job needs. Adds shaft, detours, the way back, reserve and spares, then names the matching spool for the place (under water, dry, hot, lightweight, rough walls) with weight, size and factory time. Leave out what the person did not say: the reply lists it under \"assumed\", so tell the person, or ask.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "type": "string",
+            "enum": [
+              "water",
+              "dry",
+              "hot",
+              "light",
+              "rough"
+            ],
+            "description": "Where will it work: water = Under water: ROV, flooded tunnel, penstock; dry = Dry: tunnel, mine, tank or pipe; hot = Dry and hot, up to +85 °C; light = Dry, and every gram counts; rough = Dry, with rough walls or sharp edges"
+          },
+          "walls": {
+            "type": "string",
+            "enum": [
+              "smooth",
+              "rough"
+            ],
+            "description": "Walls and edges: smooth = Smooth or open water; rough = Old concrete, steel or rock"
+          },
+          "routeKm": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 100,
+            "description": "Distance one way in km. Convert miles or feet"
+          },
+          "extraM": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20000,
+            "description": "Shaft, depth, detours (m)"
+          },
+          "trip": {
+            "type": "string",
+            "enum": [
+              "oneway",
+              "return"
+            ],
+            "description": "Way back: oneway = One way, or pulled back by a line; return = Drives back and keeps laying fiber"
+          },
+          "reservePct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Reserve (%)"
+          },
+          "runs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Number of runs"
+          },
+          "spares": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Spare spools"
+          },
+          "maxWeightG": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50000,
+            "description": "Heaviest spool you can carry (g), 0 = no limit"
+          }
+        },
+        "required": [
+          "place",
+          "routeKm"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "place": "water",
+        "routeKm": 0.05
+      },
+      "key": "tools.fiber_tether_tools_plan_fiber_order.get"
+    }
+  ]
+}

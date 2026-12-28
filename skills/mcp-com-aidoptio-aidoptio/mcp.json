@@ -1,0 +1,305 @@
+{
+  "name": "com.aidoptio/aidoptio",
+  "title": "Aidoptio",
+  "description": "AI adoption services: EUR prices, estimates, prepared intake links, vendor evaluation plans. EN/NL.",
+  "url": "https://aidoptio.com/api/v1/mcp.php",
+  "tools": [
+    {
+      "name": "get_catalog",
+      "title": "Get the Aidoptio catalog",
+      "description": "Returns Aidoptio services (price model and amount in EUR excl. VAT, duration, deliverables), ready-to-deploy products and published articles, with canonical English and Dutch URLs. Filter by section and language; limit caps the items per section (default 50).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "enum": [
+              "services",
+              "products",
+              "articles",
+              "topics"
+            ],
+            "description": "Return one section only. Omit for all four."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "nl"
+            ],
+            "description": "Language of the returned text: en (English) or nl (Dutch). Omit to get both."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50,
+            "description": "Maximum number of items per section."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.aidoptio_get_catalog.get"
+    },
+    {
+      "name": "search_articles",
+      "title": "Search Aidoptio articles",
+      "description": "Keyword search over the published Aidoptio articles (titles, excerpts, keywords and tags, English and Dutch). Returns the best matches with title, excerpt, date, category and EN/NL URLs. Please cite the article URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Search terms, e.g. \"private eval benchmark\" or \"EU AI Act agents\"."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "nl"
+            ],
+            "description": "Language of the returned text: en (English) or nl (Dutch). Omit to get both."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "Maximum number of results."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.aidoptio_search_articles.search"
+    },
+    {
+      "name": "benchmark_readiness",
+      "title": "Benchmark Readiness Scan",
+      "description": "Six questions about one process: is it ready for a private evaluation benchmark on your own cases? Returns a 0-100 readiness score, what is already in place, what to prepare, and the fitting first step with its starting price (EUR excl. VAT). Same rule set as the scan on aidoptio.com. A transparent heuristic, not a measurement and not a quote. Deterministic: no model is called and the answers are not stored.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "process": {
+            "type": "string",
+            "enum": [
+              "service",
+              "cases",
+              "documents",
+              "sales",
+              "internal",
+              "undecided"
+            ],
+            "description": "Which process would you benchmark first? service = Customer service: tickets, e-mail, chat; cases = Case handling: claims, applications, dossiers; documents = Document intake and back office; sales = Sales: quotes, tenders, proposals; internal = Internal helpdesk: IT, HR, knowledge questions; undecided = Several candidates, not chosen yet."
+          },
+          "history": {
+            "type": "string",
+            "enum": [
+              "lt50",
+              "50-200",
+              "200-1000",
+              "gt1000",
+              "unknown"
+            ],
+            "description": "How many historical cases with a known outcome can you pull? lt50 = Fewer than 50; 50-200 = 50 to 200; 200-1000 = 200 to 1,000; gt1000 = More than 1,000; unknown = I don't know yet."
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high-classified",
+              "high-unclear"
+            ],
+            "description": "How sensitive is the data in these cases? low = Low: mostly public or internal information; medium = Medium: customer data, can be pseudonymised; high-classified = High (health, financial, special categories), and classified; high-unclear = High, and nobody has classified it yet."
+          },
+          "redlines": {
+            "type": "string",
+            "enum": [
+              "written",
+              "tacit",
+              "none",
+              "unsure"
+            ],
+            "description": "Are there hard red-line rules the system must never break? written = Yes, written down in policies or procedures; tacit = Yes, but they live in our experts' heads; none = Not that we know of; unsure = I'm not sure."
+          },
+          "models": {
+            "type": "string",
+            "enum": [
+              "none",
+              "adhoc",
+              "pilot",
+              "production"
+            ],
+            "description": "How do you use AI models or tools in this process today? none = Not yet; adhoc = Employees use general chat assistants ad hoc; pilot = A pilot or proof of concept with one model; production = In production, and we want to compare or switch models."
+          },
+          "volume": {
+            "type": "string",
+            "enum": [
+              "lt100",
+              "100-1000",
+              "1000-10000",
+              "gt10000"
+            ],
+            "description": "What monthly volume do you want this process to handle? lt100 = Fewer than 100; 100-1000 = 100 to 1,000; 1000-10000 = 1,000 to 10,000; gt10000 = More than 10,000."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "nl"
+            ],
+            "default": "en",
+            "description": "Language of the returned text: en (English, default) or nl (Dutch)."
+          }
+        },
+        "required": [
+          "process",
+          "history",
+          "sensitivity",
+          "redlines",
+          "models",
+          "volume"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "process": "service",
+        "history": "lt50",
+        "sensitivity": "low",
+        "redlines": "written",
+        "models": "none",
+        "volume": "lt100"
+      },
+      "key": "tools.aidoptio_benchmark_readiness.get"
+    },
+    {
+      "name": "ai_act_triage",
+      "title": "EU AI Act and agent risk triage",
+      "description": "Five questions about one AI use or agent. Returns an indicative risk tier under Regulation (EU) 2024/1689 (prohibited, high-risk, transparency, minimal), whether agent risk is high, the deadlines that apply, the controls to put in place and first steps, with the EUR-Lex source and the date the status was last checked. Same rule set as the triage on aidoptio.com. Indicative triage, not legal advice. Deterministic: no model is called and the answers are not stored.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "prohibited",
+              "high",
+              "transparency",
+              "minimal"
+            ],
+            "description": "Application domain and impact on people prohibited = Manipulation, social scoring or emotion recognition at work; high = Recruitment, credit, life or health insurance, education, essential services, critical infrastructure; transparency = Chatbot or generated content facing customers or citizens; minimal = Internal knowledge search or writing assistant."
+          },
+          "autonomy": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "autonomous"
+            ],
+            "description": "Degree of autonomy of the system or agent draft = Draft proposal for an employee only; autonomous = Independently executes external actions or transactions via tools or MCP."
+          },
+          "data": {
+            "type": "string",
+            "enum": [
+              "none",
+              "eea",
+              "sensitive"
+            ],
+            "description": "Data processing and origin none = No personal data; eea = Standard business data and personal data within the EEA; sensitive = Special category data or customer data outside the EEA."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "deployer",
+              "provider"
+            ],
+            "description": "Your organisation's role under the EU AI Act deployer = Deployer of existing models or tools; provider = Provider, or substantial modification or fine-tuning under your own brand."
+          },
+          "maturity": {
+            "type": "string",
+            "enum": [
+              "solid",
+              "partial",
+              "adhoc"
+            ],
+            "description": "Current assurance and AI literacy (Art. 4) solid = Role training, AI register, DPIA and kill switch in place; partial = Partly: policy or training, but no complete register or test; adhoc = Still ad hoc."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "nl"
+            ],
+            "default": "en",
+            "description": "Language of the returned text: en (English, default) or nl (Dutch)."
+          }
+        },
+        "required": [
+          "domain",
+          "autonomy",
+          "data",
+          "role",
+          "maturity"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "domain": "prohibited",
+        "autonomy": "draft",
+        "data": "none",
+        "role": "deployer",
+        "maturity": "solid"
+      },
+      "key": "tools.aidoptio_ai_act_triage.get"
+    },
+    {
+      "name": "verify_ai_text",
+      "title": "Check whether a text came from the Aidoptio assistant",
+      "description": "Checks a text against the fingerprints of answers given by the AI assistant on aidoptio.com (AI Act Article 50(2) marking). Returns match (the whole text), partial (some sentences, with counts and dates), none or inactive. It only knows the Aidoptio assistant: \"none\" says nothing about other AI systems. The text is hashed in memory and never stored. Limit: 20 checks per hour.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000,
+            "description": "The text to check, as copied."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "nl"
+            ],
+            "default": "en",
+            "description": "Language of the returned text: en (English, default) or nl (Dutch)."
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee"
+      },
+      "key": "tools.aidoptio_verify_ai_text.get"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "name": "com.easemortgage/public-mortgage-tools",
+  "title": "Ease Mortgage Public Tools",
+  "description": "Read-only mortgage calculators, DSCR, 1-4 unit limits, PMMS, HMDA & prompts (NMLS #2273319).",
+  "url": "https://easemortgage.com/api/mcp",
+  "tools": [
+    {
+      "name": "calculate_mortgage_recast",
+      "title": "Mortgage Recast",
+      "description": "Mortgage recast using illustrative assumptions; $10,000 minimum remaining balance after lump sum.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "current_balance": {
+            "type": "number",
+            "minimum": 50000,
+            "maximum": 25000000
+          },
+          "annual_interest_rate_pct": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 15
+          },
+          "remaining_months": {
+            "type": "integer",
+            "minimum": 12,
+            "maximum": 480
+          },
+          "lump_sum_payment": {
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 24990000
+          },
+          "recast_fee": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 250
+          },
+          "refi_assumed_rate_pct": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 15,
+            "default": 6
+          },
+          "refi_closing_costs": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 4500
+          }
+        },
+        "required": [
+          "current_balance",
+          "annual_interest_rate_pct",
+          "remaining_months",
+          "lump_sum_payment"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "current_balance": 50000,
+        "annual_interest_rate_pct": 0.1,
+        "remaining_months": 12,
+        "lump_sum_payment": 1000
+      },
+      "key": "tools.public_mortgage_tool_calculate_mortgage_recast.get"
+    },
+    {
+      "name": "calculate_extra_payment",
+      "title": "Extra Payment",
+      "description": "Extra Payment using illustrative assumptions.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "loan_balance": {
+            "type": "number",
+            "minimum": 10000,
+            "maximum": 25000000
+          },
+          "annual_interest_rate_pct": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 15
+          },
+          "remaining_months": {
+            "type": "integer",
+            "minimum": 12,
+            "maximum": 480
+          },
+          "extra_monthly_payment": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0
+          },
+          "extra_annual_lump_sum": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000000,
+            "default": 0
+          }
+        },
+        "required": [
+          "loan_balance",
+          "annual_interest_rate_pct",
+          "remaining_months"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "loan_balance": 10000,
+        "annual_interest_rate_pct": 0.1,
+        "remaining_months": 12
+      },
+      "key": "tools.public_mortgage_tool_calculate_extra_payment.get"
+    },
+    {
+      "name": "calculate_arm_mortgage",
+      "title": "Calculate ARM Mortgage",
+      "description": "Calculate ARM payments using illustrative assumptions; $50,000 minimum base loan.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "home_price": {
+            "type": "number",
+            "minimum": 100000,
+            "maximum": 25000000
+          },
+          "down_payment_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 80
+          },
+          "initial_rate_pct": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 15
+          },
+          "fixed_years": {
+            "type": "number",
+            "enum": [
+              3,
+              5,
+              7,
+              10
+            ],
+            "default": 5
+          },
+          "term_years": {
+            "type": "number",
+            "enum": [
+              15,
+              30
+            ],
+            "default": 30
+          },
+          "first_adjustment_cap_pct": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 6,
+            "description": "Defaults to 5 for 7/10-year fixed periods (5/1/5), or 2 for 3/5-year fixed periods (2/1/5)."
+          },
+          "lifetime_cap_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10,
+            "default": 5
+          },
+          "compare_fixed_rate_pct": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 15
+          }
+        },
+        "required": [
+          "home_price",
+          "down_payment_pct",
+          "initial_rate_pct",
+          "compare_fixed_rate_pct"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "home_price": 100000,
+        "down_payment_pct": 0,
+        "initial_rate_pct": 0.1,
+        "compare_fixed_rate_pct": 0.1
+      },
+      "key": "tools.public_mortgage_tool_calculate_arm_mortgage.get"
+    },
+    {
+      "name": "calculate_dscr_loan",
+      "title": "Calculate DSCR Loan",
+      "description": "Calculate DSCR financing for business-purpose investment properties; $50,000 minimum base loan.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$"
+          },
+          "property_value": {
+            "type": "number",
+            "minimum": 100000,
+            "maximum": 25000000
+          },
+          "down_payment_pct": {
+            "type": "number",
+            "minimum": 15,
+            "maximum": 80,
+            "default": 25
+          },
+          "annual_interest_rate_pct": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 18,
+            "default": 7.5
+          },
+          "term_years": {
+            "type": "number",
+            "enum": [
+              30,
+              40
+            ],
+            "default": 30
+          },
+          "interest_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "gross_monthly_rent": {
+            "type": "number",
+            "minimum": 100,
+            "maximum": 500000
+          },
+          "annual_property_tax": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500000
+          },
+          "annual_homeowners_insurance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 250000
+          },
+          "monthly_hoa": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50000,
+            "default": 0
+          }
+        },
+        "required": [
+          "property_value",
+          "gross_monthly_rent"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "property_value": 100000,
+        "gross_monthly_rent": 100
+      },
+      "key": "tools.public_mortgage_tool_calculate_dscr_loan.get"
+    },
+    {
+      "name": "search_mortgage_guides",
+      "title": "Search Mortgage Guides & FAQs",
+      "description": "Search mortgage guides and frequently asked questions.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slug": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 3
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.public_mortgage_tool_search_mortgage_guides.search"
+    }
+  ]
+}

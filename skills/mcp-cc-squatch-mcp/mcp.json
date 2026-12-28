@@ -1,36 +1,24 @@
 {
   "name": "cc.squatch/mcp",
   "title": "Squatch Stack",
-  "description": "Squatch Stack: a shop that opens in the chat, essays, and requests to the studio. No sign-in.",
-  "url": "https://mcp.squatch.cc/mcp",
+  "description": "Squatch Stack: a shop that opens in the chat, and requests to the studio. No sign-in.",
+  "url": "https://mcp.squatch.cc/",
   "tools": [
-    {
-      "name": "studio_info",
-      "title": "About Squatch Stack",
-      "description": "What Squatch Stack (a software and hardware studio in the Missouri Ozarks) builds, and how to reach it.",
-      "inputSchema": {
-        "type": "object",
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {}
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "shopping.mcp_studio_info.get"
-    },
     {
       "name": "list_goods",
       "title": "List Squatch Stack goods",
-      "description": "Browse the Squatch Stack shop (tees, hoodies, mugs and drinkware, hats, stickers, posters, totes, desk mats, stationery and accessories). Optional text search (matches a product's name or any of its design, colour or size options, and says which one matched) and kind filter. Prices in USD; tax and shipping are added at checkout.",
+      "description": "Use to search the shop by words, theme, kind, colour, size, budget or gift and answer in text. Not for browsing with photos: use show_shop. Returns each product's name, slug, kind and price in USD, which option matched, and the store's shipping, delivery and returns terms. Tax is added at checkout. Changes nothing.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "query": {
-            "description": "Words to match in a name or in a design, colour or size option, e.g. 'hoodie', 'mug' or 'walk humbly'",
+            "description": "Words to match: a name, a design or a theme, for example 'hoodie', 'walk humbly' or 'fishing'.",
             "type": "string",
             "maxLength": 60
           },
           "kind": {
+            "description": "Only this kind of good.",
             "type": "string",
             "enum": [
               "tee",
@@ -45,8 +33,29 @@
               "stationery",
               "accessory"
             ]
+          },
+          "color": {
+            "description": "A colour, in any case, for example 'black' or 'cream'.",
+            "type": "string",
+            "maxLength": 30
+          },
+          "size": {
+            "description": "A size it is sold in, for example '2XL' or '15 oz'.",
+            "type": "string",
+            "maxLength": 20
+          },
+          "max_price": {
+            "description": "At most this many US dollars before shipping, for example 25.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10000
+          },
+          "gift": {
+            "description": "true leaves out tees and hoodies, for a gift when no size is known.",
+            "type": "boolean"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {},
@@ -55,17 +64,18 @@
     {
       "name": "show_shop",
       "title": "Open the Squatch Stack shop",
-      "description": "Show the Squatch Stack goods as an interactive shop the person can browse: photos, colours and sizes, and a Buy button that opens the shop's secure checkout in their browser. Use it when someone wants to look around or buy. Optional search words or kind narrow it. Apps without interactive views get the same list as text.",
+      "description": "Use when the person wants to look around or buy: an interactive shop with photos, colours, sizes and a Buy button that opens checkout in their browser. Not for a quick text answer: use list_goods. Hosts without interactive views get the same list as data. Changes nothing and charges nothing.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "query": {
-            "description": "Words to match in a name or a design, colour or size option, e.g. 'hoodie', 'mug' or 'walk humbly'",
+            "description": "Words to match: a name, a design or a theme, for example 'hoodie', 'walk humbly' or 'fishing'.",
             "type": "string",
             "maxLength": 60
           },
           "kind": {
+            "description": "Only this kind of good.",
             "type": "string",
             "enum": [
               "tee",
@@ -80,23 +90,58 @@
               "stationery",
               "accessory"
             ]
+          },
+          "color": {
+            "description": "A colour, in any case, for example 'black' or 'cream'.",
+            "type": "string",
+            "maxLength": 30
+          },
+          "size": {
+            "description": "A size it is sold in, for example '2XL' or '15 oz'.",
+            "type": "string",
+            "maxLength": 20
+          },
+          "max_price": {
+            "description": "At most this many US dollars before shipping, for example 25.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10000
+          },
+          "gift": {
+            "description": "true leaves out tees and hoodies, for a gift when no size is known.",
+            "type": "boolean"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {},
       "key": "shopping.mcp_show_shop.get"
     },
     {
+      "name": "studio_info",
+      "title": "About Squatch Stack",
+      "description": "Use when someone asks who Squatch Stack is, what it makes or how to reach it. Not for whether this server can be trusted: use about_this_server. Returns what the studio builds and its contact routes. Changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.mcp_studio_info.get"
+    },
+    {
       "name": "contact_draft",
       "title": "Draft an email to the studio",
-      "description": "Make a ready-to-send email link (mailto) to Squatch Stack with a fitting subject and body. It sends nothing; the person opens it in their mail app.",
+      "description": "Use when the person wants to write to the studio themselves. Not for leaving a request in the studio's inbox: use request_custom. Returns a mailto link with a fitting subject and body that opens in their own mail app. Sends nothing.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "topic": {
-            "default": "project",
+            "description": "What the email is about: project (work with the studio; the default), press, or note (anything else).",
             "type": "string",
             "enum": [
               "project",
@@ -105,11 +150,12 @@
             ]
           },
           "summary": {
-            "description": "One or two lines about what they want, placed in the body",
+            "description": "One or two lines in their words, placed in the body, up to 400 characters.",
             "type": "string",
             "maxLength": 400
           }
-        }
+        },
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {},
@@ -118,11 +164,12 @@
     {
       "name": "support_options",
       "title": "Ways to support Squatch Stack",
-      "description": "The ways to back Squatch Stack's open hardware and audio work: monthly tiers and one-time options with their price and what the supporter gets, GitHub Sponsors and the store. Gives a checkout link only for options whose card checkout is live; it never starts a payment (the person opens the link and pays). Squatch.CC LLC is a for-profit business; support is not tax-deductible.",
+      "description": "Use when someone wants to support or back the studio's work. Returns monthly and one-time options with price and what each gets, GitHub Sponsors and the store, and a checkout link only where card checkout is live. Never starts a payment. Squatch.CC LLC is a for-profit business; support is not tax-deductible: pass that on.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {}
+        "properties": {},
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {},
@@ -131,11 +178,12 @@
     {
       "name": "about_this_server",
       "title": "Is this legitimate? How it works",
-      "description": "Who runs this server, how to verify it, exactly what each tool can and cannot do, what is kept, and the limits. Use it when someone asks whether they can trust a link or a request.",
+      "description": "Use when someone asks whether this server, a link or a request can be trusted. Not for what the studio makes: use studio_info. Returns who runs it, how to verify that, what each tool can and cannot do, what is kept and the limits. Changes nothing.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {}
+        "properties": {},
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {},

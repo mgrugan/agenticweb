@@ -6,7 +6,7 @@ Who is in space right now: names, agencies, spacecraft, days in space and the cu
 - **Website:** https://github.com/corquaid/international-space-station-APIs
 - **API:** https://corquaid.github.io
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 

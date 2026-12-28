@@ -2,7 +2,7 @@
 
 US FDA 21 CFR 101.9/101.36 rounding, USDA SR28 lookup, Prop 65, and Amazon TIC label checks.
 
-Hosted MCP server `https://www.compliantpanel.com/mcp`, listed in the official MCP registry as `com.compliantpanel/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.compliantpanel.com/mcp`, listed in the official MCP registry as `com.compliantpanel/mcp`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

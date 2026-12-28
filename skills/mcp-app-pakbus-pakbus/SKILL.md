@@ -1,8 +1,8 @@
 # PakBus
 
-Bus and metro journeys, departures, routes, fares and service changes in Pakistani cities.
+Bus and metro journeys in and between Pakistani cities, live times, fares and service changes.
 
-Hosted MCP server `https://pakbus.app/mcp`, listed in the official MCP registry as `app.pakbus/pakbus`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://pakbus.app/mcp`, listed in the official MCP registry as `app.pakbus/pakbus`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

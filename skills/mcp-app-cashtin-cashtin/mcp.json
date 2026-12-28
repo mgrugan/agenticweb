@@ -1,0 +1,110 @@
+{
+  "name": "app.cashtin/cashtin",
+  "title": "Cashtin",
+  "description": "Find paid x402 APIs, compare prices and check ERC-8004 agent identities. Read-only, no wallet.",
+  "url": "https://cashtin.app/mcp",
+  "tools": [
+    {
+      "name": "search_lanes",
+      "title": "Search paid APIs",
+      "description": "Search paid x402 APIs from many providers by keyword (the data calls them lanes): matching Cashtin endpoints first, then up to 20 matches from the public x402 Bazaar index. Without a query it lists the most active APIs. Use it to find an API for a job or to compare prices. list_booths covers only the endpoints on Cashtin itself, and lane_report_host checks one provider you already know. Returns the URL, lowest listed price in USD, networks, paying wallets and calls over 30 days, and walletOffers with network, asset and price for each offer the Cashtin wallet understands (USDC on Base only if i",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword of 2 or more characters, e.g. weather, search, price feed. Leave it out for the most active APIs."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15,
+            "description": "How many results to return, a whole number from 1 to 50. Default 15. Values outside the range are moved to the nearest end. A keyword search can return fewer."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.cashtin_search_lanes.search"
+    },
+    {
+      "name": "x402_market_scan",
+      "title": "x402 market numbers",
+      "description": "Totals for the wider x402 market, not for Cashtin: numbers for the 500 most active APIs in the public Bazaar index. Returns the total listings in the index, paid calls and payer/API pairs over 30 days, median price in USD, how many APIs are concentrated (few wallets, many calls each), APIs per network and the ones listed on Robinhood Chain. Use it for an overview; use search_lanes for single APIs and network_stats for Cashtin's own totals. Takes no arguments. fetchedAt says when the index was read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.cashtin_x402_market_scan.get"
+    },
+    {
+      "name": "list_booths",
+      "title": "Cashtin endpoints",
+      "description": "List the active payment endpoints on Cashtin itself, up to 50 (the data calls them booths). Returns name, what each one sells, price in USD, method, accepted networks and assets, payee address and the URL to call. Use it to see what can be bought through Cashtin now; use search_lanes to look across all x402 providers. Takes no arguments. It only lists; it does not call or pay an endpoint.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.cashtin_list_booths.get"
+    },
+    {
+      "name": "network_stats",
+      "title": "Cashtin stats",
+      "description": "Cashtin's own usage: the number of active endpoints and payment totals per whole past week (UTC). Use it for how much Cashtin is used; use network_status for whether it works now and x402_market_scan for the wider market. A week and asset is listed only when at least 10 independent wallets paid; published:false means held back or empty, which is not the same as zero. There are no live counts and no single payments here. Takes no arguments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.cashtin_network_stats.get"
+    },
+    {
+      "name": "network_status",
+      "title": "Cashtin uptime",
+      "description": "Whether Cashtin works now: the last check of the API, the payment gateway, the x402 facilitators, the chain nodes and the x402 index, with uptime over 24 hours and 7 days, median response time and up to 10 recent incidents. Checked every 5 minutes; generatedAt and each check carry their time. Use it for outages and reliability; use network_stats for payment totals. Takes no arguments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.cashtin_network_status.get"
+    },
+    {
+      "name": "lookup_agent",
+      "title": "ERC-8004 agents",
+      "description": "Look up AI agents in the public ERC-8004 identity registry on Robinhood Chain by agent id, owner address, or part of a name or host. Returns the match count and up to 20 agents, newest first, with id, name, owner, registration time and whether their card could be read. indexedAt says how fresh the copy is. matched:0 means not found in this registry; an agent may be registered on another chain. A registration shows who holds the id. It is not a safety check or an endorsement.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Agent id such as 28832, a full owner address starting with 0x, or part of a name or host."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "search.cashtin_lookup_agent.search"
+    }
+  ]
+}

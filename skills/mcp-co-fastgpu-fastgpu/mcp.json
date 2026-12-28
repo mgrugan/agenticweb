@@ -1,7 +1,7 @@
 {
   "name": "co.fastgpu/fastgpu",
   "title": "FastGPU",
-  "description": "Live GPU rental prices, VRAM fit, fine-tune costs, and reserved GPU cluster prices with quotes.",
+  "description": "Measured vLLM tok/s per GPU, Model-to-GPU $/1M-token & fine-tune matrix, live GPU prices & quotes.",
   "url": "https://fastgpu.co/api/mcp",
   "tools": [
     {
@@ -62,6 +62,40 @@
       "verified": true,
       "testedWith": {},
       "key": "tools.fastgpu_list_gpu_prices.get"
+    },
+    {
+      "name": "list_llm_serving_speeds",
+      "title": "List measured LLM serving speeds per GPU",
+      "description": "How many tokens per second each rented GPU serves with vLLM, timed by FastGPU on real machines for 1, 16, 64 and 256 people asking at once: total output tokens/s, tokens/s per user, median time to first token, inter-token latency, and power draw, with each card's live on-demand rental price, $/1M answer tokens, and direct rental link beside each run. Measured rows only, nothing estimated. No key required. This tool does not rent, reserve or launch GPUs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "One model, by slug (gpt-oss-20b, gpt-oss-120b, qwen3-8b, qwen3-32b, qwen4-35b-a3b, muse-glimmer-1-5-30b) or Hugging Face repo. Leave out for all."
+          },
+          "gpu": {
+            "type": "string",
+            "description": "One GPU, by slug (rtx-4090, rtx-5090, a100-80gb, rtx-pro-6000, h100-sxm). Leave out for all."
+          },
+          "users": {
+            "type": "integer",
+            "description": "People asking at once: 1, 16, 64 or 256. Leave out for all."
+          },
+          "format": {
+            "type": "string",
+            "description": "REST only: json (default), csv or markdown.",
+            "enum": [
+              "json",
+              "csv",
+              "markdown"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fastgpu_list_llm_serving_speeds.get"
     },
     {
       "name": "estimate_finetune_cost",
@@ -142,6 +176,256 @@
       "verified": true,
       "testedWith": {},
       "key": "tools.fastgpu_estimate_finetune_cost.get"
+    },
+    {
+      "name": "plan_gpu_job",
+      "title": "Plan GPU job cost, wall-clock runtime, and spot tradeoffs",
+      "description": "Compare exact total job cost, wall-clock runtime, multi-GPU scaling efficiency (1x H100/H200 vs 2x/4x/8x A100/L40S/RTX 4090/RTX 5090), target deadline fit, and on-demand vs spot/interruptible checkpoint tradeoffs across live cloud GPUs. Supports LLM fine-tuning (lora, qlora, full), GRPO reasoning fine-tuning (grpo), Flux/image/video LoRA (image-lora), offline batch LLM inference (batch-inference), and batch document embeddings (batch-embed). Each configuration returns on-demand and spot totals, break-even interruption counts, and direct launch links. Read-only: it does not rent, reserve or lau",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workload": {
+            "type": "string",
+            "description": "Workload type (default qlora).",
+            "enum": [
+              "lora",
+              "qlora",
+              "full",
+              "grpo",
+              "image-lora",
+              "batch-inference",
+              "batch-embed"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Open LLM name or Hugging Face repo id (used for lora, qlora, full, grpo, batch-inference)."
+          },
+          "params_b": {
+            "type": "number",
+            "description": "Explicit parameter count in billions when no model is named."
+          },
+          "tokens": {
+            "type": "number",
+            "description": "Total training tokens for lora, qlora, or full fine-tuning (default 50000000)."
+          },
+          "prompts": {
+            "type": "integer",
+            "description": "Number of prompts for GRPO reasoning fine-tuning (default 5000)."
+          },
+          "group": {
+            "type": "integer",
+            "description": "GRPO rollouts generated per prompt (default 8)."
+          },
+          "completion_tokens": {
+            "type": "integer",
+            "description": "Average GRPO completion length in tokens (default 1024)."
+          },
+          "grpo_base": {
+            "type": "string",
+            "description": "Adapter precision for GRPO (default lora).",
+            "enum": [
+              "lora",
+              "qlora"
+            ]
+          },
+          "image_model": {
+            "type": "string",
+            "description": "Image or video model for image-lora.",
+            "enum": [
+              "flux-2-klein-4b",
+              "flux-1-dev",
+              "z-image-turbo",
+              "wan-2-2-14b"
+            ]
+          },
+          "images": {
+            "type": "integer",
+            "description": "Number of training images or video clips for image-lora (default 25)."
+          },
+          "repeats": {
+            "type": "integer",
+            "description": "Repeats per image for image-lora (default 10)."
+          },
+          "epochs": {
+            "type": "integer",
+            "description": "Training epochs (used for image-lora or dataset sizing)."
+          },
+          "steps": {
+            "type": "integer",
+            "description": "Optional explicit step override for image-lora."
+          },
+          "precision": {
+            "type": "string",
+            "description": "Model precision for batch-inference (default fp8).",
+            "enum": [
+              "fp8",
+              "bf16",
+              "int4"
+            ]
+          },
+          "input_tokens": {
+            "type": "number",
+            "description": "Total input/prompt tokens for batch-inference (default 50000000)."
+          },
+          "output_tokens": {
+            "type": "number",
+            "description": "Total generated output tokens for batch-inference (default 20000000)."
+          },
+          "embed_model": {
+            "type": "string",
+            "description": "Embedding model for batch-embed.",
+            "enum": [
+              "bge-m3",
+              "e5-large",
+              "qwen3-embedding-4b",
+              "qwen3-embedding-8b",
+              "nv-embed-v2"
+            ]
+          },
+          "docs": {
+            "type": "integer",
+            "description": "Total documents or chunks for batch-embed (default 2000000)."
+          },
+          "tokens_per_doc": {
+            "type": "integer",
+            "description": "Average tokens per document for batch-embed (default 512)."
+          },
+          "deadline": {
+            "type": "number",
+            "description": "Optional target wall-clock deadline in hours. Filters and ranks configurations that finish within this time."
+          },
+          "checkpoint_min": {
+            "type": "integer",
+            "description": "Minutes between checkpoint saves on spot runs (default 30)."
+          },
+          "interruptions": {
+            "type": "integer",
+            "description": "Simulated spot preemptions for expected cost stress test (default 1)."
+          },
+          "region": {
+            "type": "string",
+            "description": "Optional region filter.",
+            "enum": [
+              "US",
+              "EU",
+              "ASIA"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fastgpu_plan_gpu_job.get"
+    },
+    {
+      "name": "plan_monthly_inference",
+      "title": "Plan 24/7 monthly GPU inference and generation costs",
+      "description": "Compare exact monthly cloud GPU cost, VRAM fit (weights plus KV cache), throughput, unit economics ($/1M tokens, $/clip, $/1K images, $/audio-hr), and flexible hourly clouds vs flat-rate monthly GPU servers across live self-serve providers. Supports always-on open-weight LLM serving (vLLM / SGLang), ComfyUI image and video generation farms (backed by measured Wan 2.2, LTX 2.5, and Z-Image Turbo timings), Whisper audio transcription pipelines, and continuous embedding services. Returns direct launch links, break-even hours for flat monthly servers, and verified commercial API savings. Read-only",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workload": {
+            "type": "string",
+            "description": "Continuous serving workload type (default llm).",
+            "enum": [
+              "llm",
+              "comfyui",
+              "audio",
+              "embed"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Open-weight LLM name or Hugging Face repo id (used when workload is llm)."
+          },
+          "params_b": {
+            "type": "number",
+            "description": "Explicit parameter count in billions when no model name is supplied."
+          },
+          "precision": {
+            "type": "string",
+            "description": "Serving weight quantization for llm (default fp8).",
+            "enum": [
+              "fp8",
+              "int4",
+              "bf16"
+            ]
+          },
+          "concurrency": {
+            "type": "integer",
+            "description": "Concurrent active streams for llm KV-cache and throughput sizing (default 8)."
+          },
+          "context": {
+            "type": "integer",
+            "description": "Context window in tokens per stream for llm (default 8192)."
+          },
+          "monthly_tokens": {
+            "type": "number",
+            "description": "Optional target monthly output tokens for llm to auto-size replica count."
+          },
+          "media_model": {
+            "type": "string",
+            "description": "ComfyUI workflow when workload is comfyui.",
+            "enum": [
+              "wan-2-2-720p-4step",
+              "wan-2-2-480p-4step",
+              "ltx-2-5-720p-5s",
+              "ltx-2-5-1080p-5s",
+              "z-image-turbo",
+              "flux-1-dev"
+            ]
+          },
+          "daily_units": {
+            "type": "integer",
+            "description": "Daily clips or images generated when workload is comfyui."
+          },
+          "audio_model": {
+            "type": "string",
+            "description": "Speech-to-text model when workload is audio.",
+            "enum": [
+              "whisper-large-v3",
+              "whisper-large-v3-turbo",
+              "distil-whisper-large-v3"
+            ]
+          },
+          "audio_hours_day": {
+            "type": "integer",
+            "description": "Audio hours transcribed per day when workload is audio (default 1000)."
+          },
+          "embed_model": {
+            "type": "string",
+            "description": "Embedding model when workload is embed.",
+            "enum": [
+              "bge-m3",
+              "e5-large",
+              "qwen3-embedding-4b",
+              "qwen3-embedding-8b",
+              "nv-embed-v2"
+            ]
+          },
+          "embed_tokens_day": {
+            "type": "number",
+            "description": "Tokens embedded per day when workload is embed (default 500000000)."
+          },
+          "hours": {
+            "type": "integer",
+            "description": "Active hours per month (default 730 for 24/7 always-on)."
+          },
+          "region": {
+            "type": "string",
+            "description": "Optional region filter.",
+            "enum": [
+              "US",
+              "EU",
+              "ASIA"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.fastgpu_plan_monthly_inference.get"
     }
   ]
 }

@@ -1,0 +1,235 @@
+{
+  "name": "app.fourtothefloor/mcp",
+  "title": "fourtothefloor",
+  "description": "Make dance music: search 28,000+ free samples and write full songs to play, edit and share",
+  "url": "https://fourtothefloor.app/mcp",
+  "tools": [
+    {
+      "name": "get_library_overview",
+      "title": "Get library overview",
+      "description": "What the sample library holds: its categories with how many loops and one-shots each has, and its packs with what's in them.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.mcp_get_library_overview.get"
+    },
+    {
+      "name": "search_samples",
+      "title": "Search samples",
+      "description": "Search the sample library by words, category, loop or one-shot, key, note and pack. All are optional and combine. Answers sample IDs with key, length, chord roots and tags, best match first. A sound that comes in many keys is listed once, in the key asked for, and an instrument's single notes are listed as one. For a key, answers what fits it, in this order: that key and notes in its scale, its relative, and sounds with no known pitch, such as drums and speech.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Words from a sample's name or tags, such as \"rolling bass\" or \"clap backbeat\". Every word, or one that means the same, must match, so one to three work best"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "drums",
+              "perc",
+              "bass",
+              "stabs",
+              "keys",
+              "pads",
+              "arps",
+              "leads",
+              "orch",
+              "vocals",
+              "fx"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "loop",
+              "oneshot"
+            ],
+            "description": "loop: a phrase that repeats in time. oneshot: a single hit, note or effect"
+          },
+          "key": {
+            "type": "string",
+            "enum": [
+              "Cm",
+              "C#m",
+              "Dm",
+              "Ebm",
+              "Em",
+              "Fm",
+              "F#m",
+              "Gm",
+              "G#m",
+              "Am",
+              "Bbm",
+              "Bm",
+              "C",
+              "Db",
+              "D",
+              "Eb",
+              "E",
+              "F",
+              "F#",
+              "G",
+              "Ab",
+              "A",
+              "Bb",
+              "B"
+            ],
+            "description": "Only what fits this key"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 4,
+            "description": "Only single notes at this pitch, such as \"F1\" or \"C#3\". Middle C is C4"
+          },
+          "pack": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{1,20}$",
+            "description": "Only this pack, such as tr808. get_library_overview lists them"
+          },
+          "all_keys": {
+            "type": "boolean",
+            "description": "List every key of a sound separately. Default false"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Default 20"
+          },
+          "cursor": {
+            "type": "string",
+            "pattern": "^\\d{1,6}$",
+            "description": "next_cursor from the page before"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_search_samples.search"
+    },
+    {
+      "name": "suggest_layers",
+      "title": "Suggest layers",
+      "description": "Sounds for each layer of a dance track (kick, clap, hats, bass, chords, melody, percussion, FX, vocals), chosen to fit together: same key, same chords, same style. The drums layer has whole drum loops, to use in place of a separate kick, clap and hats: grooves, and tops, which have no kick. For a new song, give a key and style. For a song or samples already chosen, it follows their key and chords and fills in the layers they lack.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "song": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 200,
+            "description": "A song to add to: its link or ID"
+          },
+          "samples": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,80}$",
+              "description": "A sample ID"
+            },
+            "description": "Samples already chosen, to fit with"
+          },
+          "key": {
+            "type": "string",
+            "enum": [
+              "Cm",
+              "C#m",
+              "Dm",
+              "Ebm",
+              "Em",
+              "Fm",
+              "F#m",
+              "Gm",
+              "G#m",
+              "Am",
+              "Bbm",
+              "Bm",
+              "C",
+              "Db",
+              "D",
+              "Eb",
+              "E",
+              "F",
+              "F#",
+              "G",
+              "Ab",
+              "A",
+              "Bb",
+              "B"
+            ],
+            "description": "The key to work in. Default: the song's, else Am"
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "One or two words, such as house, deep, tech, techno, trance, acid, disco, garage, electro, minimal, tribal, afro, breaks, dub, rave, dnb, dubstep or hiphop"
+          },
+          "progression": {
+            "type": "string",
+            "enum": [
+              "i-i-VI-VI",
+              "i-VI-III-VII",
+              "i-iv-v-i",
+              "i-VII-VI-VII",
+              "i-iv-i-iv",
+              "I-I-IV-IV",
+              "I-vi-IV-V",
+              "vi-IV-I-V",
+              "ii-V-I-vi",
+              "I-iii-IV-V"
+            ],
+            "description": "The chords to follow, one a bar. Those that start with i are for minor keys, the rest for major. Default: the song's"
+          },
+          "layers": {
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "drums",
+                "kick",
+                "clap",
+                "hats",
+                "bass",
+                "chords",
+                "melody",
+                "perc",
+                "fx",
+                "vocals"
+              ]
+            },
+            "description": "Only these layers. Default: all the song lacks"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Sounds for each layer. Default 4"
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_suggest_layers.get"
+    }
+  ]
+}

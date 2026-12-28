@@ -7,7 +7,7 @@
     {
       "name": "search_equipment",
       "title": "Search Commercial Equipment Rental Catalog",
-      "description": "Browse and filter Fast Ice Rentals' live commercial equipment catalog (ice machines, back-of-house reach-in refrigerators/freezers, customer-facing glass-door display merchandisers, back-bar coolers, sandwich/pizza prep tables, undercounter and worktop refrigerators/freezers, milk coolers) with real all-inclusive monthly rental rates, installation fees, specs, storage bin upgrades, and direct quote URLs.",
+      "description": "Browse and filter Fast Ice Rentals' live commercial equipment catalog (ice machines, back-of-house reach-in refrigerators/freezers, customer-facing glass-door display merchandisers, back-bar coolers, sandwich/pizza prep tables, undercounter and worktop refrigerators/freezers, milk coolers) with real all-inclusive monthly rental rates, specs, storage bin upgrades, and direct quote URLs. Delivery, setup and end-of-lease removal are free; the early_setup_charge and early_removal_charge amounts apply only if the customer leaves before the term ends.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -16,7 +16,7 @@
             "type": "string"
           },
           "category": {
-            "description": "Equipment category to filter by. `reach_in` covers back-of-house food-storage reach-ins and customer-facing display merchandisers; `merchandiser` returns only the display merchandisers.",
+            "description": "Equipment category to filter by. `reach_in` covers back-of-house food-storage reach-ins and customer-facing display merchandisers; `merchandiser` returns only the display merchandisers; `back_bar` is bottle and can coolers only (no kegerators or draft beer dispensers).",
             "enum": [
               "ice_machine",
               "reach_in",
@@ -28,9 +28,22 @@
             "type": "string"
           },
           "city": {
-            "description": "Optional installation city (e.g. 'Phoenix') for location-based installation and removal pricing. Requires state.",
+            "description": "Optional delivery city (e.g. 'Phoenix') for local early-leave charges. Requires state.",
             "maxLength": 100,
             "type": "string"
+          },
+          "cooling": {
+            "description": "Ice machine cooling type. The list only holds instantly priced machines, so `remote` usually returns none: remote-cooled machines are quoted by email.",
+            "enum": [
+              "air",
+              "water",
+              "remote"
+            ],
+            "type": "string"
+          },
+          "dispenses_water": {
+            "description": "Floor-standing hotel dispensers only: true for ice and water, false for ice only (default).",
+            "type": "boolean"
           },
           "door_style": {
             "description": "Door style for reach-in, merchandiser, back-bar, prep table, or undercounter units.",
@@ -80,6 +93,14 @@
             "minimum": 1,
             "type": "integer"
           },
+          "phase": {
+            "description": "Power phase for 208-230V: 1 (default) or 3. 3-phase machines are only offered when this is 3.",
+            "enum": [
+              1,
+              3
+            ],
+            "type": "integer"
+          },
           "placement": {
             "description": "Placement for refrigeration units: kitchen upright, back-bar, or customer-facing display merchandiser.",
             "enum": [
@@ -94,12 +115,13 @@
             "type": "string"
           },
           "style": {
-            "description": "Ice machine placement style; prep table style (sandwich, pizza); or undercounter-category style (undercounter, worktop, milk_cooler).",
+            "description": "Ice machine placement style (the list only holds instantly priced machines, so `beverage_dispenser`, on top of a soda fountain machine, returns none: those are quoted by email); prep table style (sandwich, pizza); or undercounter-category style (undercounter, worktop, milk_cooler).",
             "enum": [
               "undercounter",
               "modular",
               "countertop",
               "hotel_dispenser",
+              "beverage_dispenser",
               "sandwich",
               "pizza",
               "worktop",
@@ -134,89 +156,21 @@
       "key": "shopping.rentals_search_equipment.search"
     },
     {
-      "name": "recommend_ice_machine",
-      "title": "Recommend & Price a Commercial Ice Machine",
-      "description": "Size and price a commercial ice machine from business workload (restaurant seats, hotel rooms, daily iced drinks, or target lb/day) and site preferences. Returns matching all-inclusive monthly rental options and a pre-filled quote_url for the business owner to review and e-sign.",
+      "name": "get_quote_options",
+      "title": "List the Options Behind a Quote",
+      "description": "List every question that shapes a quote, per equipment type: the field to send in get_instant_quote, a short question for the customer, the choices, the default, when the question applies, and whether each choice is priced instantly or by email right now. Use it before get_instant_quote to know what to ask.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
-          "city": {
-            "description": "Optional installation city (e.g. 'Dallas') for location-based installation and removal pricing.",
-            "type": "string"
-          },
-          "daily_capacity_lbs": {
-            "description": "Target daily ice production in lb/day (if already known).",
-            "maximum": 2000,
-            "minimum": 20,
-            "type": "integer"
-          },
-          "daily_drinks": {
-            "description": "Estimated iced drinks served per day (cafes, boba, coffee bars, cocktail bars).",
-            "maximum": 10000,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "hot_kitchen": {
-            "default": false,
-            "description": "True if ambient kitchen temperature regularly exceeds ~85°F (adds sizing buffer).",
-            "type": "boolean"
-          },
-          "hotel_rooms": {
-            "description": "Number of hotel guest rooms (used to estimate daily ice demand).",
-            "maximum": 10000,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "ice_type": {
-            "description": "Preferred ice shape/type.",
+          "category": {
+            "description": "Optional equipment type. Leave out for all of them.",
             "enum": [
-              "half_dice",
-              "full_dice",
-              "nugget",
-              "crescent",
-              "flake",
-              "gourmet",
-              "large_cube",
-              "sphere"
-            ],
-            "type": "string"
-          },
-          "quantity": {
-            "default": 1,
-            "description": "Number of identical ice machines needed.",
-            "maximum": 20,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "requested_brand": {
-            "description": "Optional preferred commercial brand (e.g. Manitowoc, Hoshizaki, Scotsman).",
-            "type": "string"
-          },
-          "seat_count": {
-            "description": "Restaurant/bar dining seat count (used to estimate daily ice demand when daily_capacity_lbs is omitted).",
-            "maximum": 10000,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "state": {
-            "description": "Optional 2-letter US state code (e.g. 'TX'), paired with city.",
-            "type": "string"
-          },
-          "style": {
-            "description": "Preferred machine placement style.",
-            "enum": [
+              "ice_machine",
+              "reach_in",
+              "back_bar",
+              "prep_table",
               "undercounter",
-              "modular",
-              "countertop",
-              "hotel_dispenser"
-            ],
-            "type": "string"
-          },
-          "voltage": {
-            "description": "Electrical voltage available at the install location.",
-            "enum": [
-              "115V",
-              "208-230V"
+              "walk_in"
             ],
             "type": "string"
           }
@@ -225,12 +179,12 @@
       },
       "verified": true,
       "testedWith": {},
-      "key": "shopping.rentals_recommend_ice_machine.get"
+      "key": "shopping.rentals_get_quote_options.get"
     },
     {
       "name": "get_leasing_terms",
       "title": "Get Fast Ice Rentals Terms, Inclusions & Coverage",
-      "description": "Return authoritative facts on Fast Ice Rentals' nationwide coverage (48 contiguous U.S. states & D.C.), what is included in monthly rent, live starting monthly rates by category, hookup requirements, and the online e-sign & autopay process.",
+      "description": "Return authoritative facts on Fast Ice Rentals' nationwide coverage (48 contiguous U.S. states & D.C.), what monthly rent includes and what is equipment-only, when rent starts, free removal at the end, early termination charges, damage charges, live starting monthly rates by category, hookup requirements, and the online e-sign & autopay process.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {},

@@ -1,0 +1,109 @@
+{
+  "name": "app.alphaextract/alpha-extract",
+  "title": "Alpha Extract",
+  "description": "Read and search ranked daily picks on AI, startups, dev, science and design. Watch competitors.",
+  "url": "https://alphaextract.app/mcp",
+  "tools": [
+    {
+      "name": "list_feeds",
+      "title": "List public editions",
+      "description": "List the six public Alpha Extract editions with their topic, the date of the latest one and its page address.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.alpha_extract_list_feeds.get"
+    },
+    {
+      "name": "get_edition",
+      "title": "Get a daily edition",
+      "description": "Get the ranked picks of one public edition: rank, title, original link, source and why it matters, plus how many posts were read and the permanent page. Returns the latest completed day unless a date is given.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "feed": {
+            "type": "string",
+            "enum": [
+              "mix",
+              "ai",
+              "startups",
+              "dev",
+              "science",
+              "design"
+            ],
+            "description": "Public edition: mix (AI & startups), ai (Artificial intelligence), startups (Startups), dev (Developer tools), science (Science), design (Design)."
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "UTC day as YYYY-MM-DD. Omit it for the latest edition."
+          }
+        },
+        "required": [
+          "feed"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "feed": "mix"
+      },
+      "key": "search.alpha_extract_get_edition.get"
+    },
+    {
+      "name": "search_picks",
+      "title": "Search past picks",
+      "description": "Search picks from recent public editions, newest first. Matching is literal: every word must appear in the title, source name or reason, so use one or two distinctive words rather than a question.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Words that must all appear."
+          },
+          "feed": {
+            "type": "string",
+            "enum": [
+              "mix",
+              "ai",
+              "startups",
+              "dev",
+              "science",
+              "design"
+            ],
+            "description": "Public edition: mix (AI & startups), ai (Artificial intelligence), startups (Startups), dev (Developer tools), science (Science), design (Design). Omit it to search all six."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 14,
+            "description": "How many UTC days to look back."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "Most picks to return."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.alpha_extract_search_picks.search"
+    }
+  ]
+}

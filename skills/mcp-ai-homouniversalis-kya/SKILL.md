@@ -2,7 +2,7 @@
 
 Zero-auth KYA & Mandate Charter MCP: W3C VC 2.0, PSD3/AP2 Exact-Q caps, MTL/1 & 53-mod EU CRA SBOM.
 
-Hosted MCP server `https://homouniversalis.ai/mcp/diamond?pillar=kya`, listed in the official MCP registry as `ai.homouniversalis/kya`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://homouniversalis.ai/mcp/diamond?pillar=kya`, listed in the official MCP registry as `ai.homouniversalis/kya`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

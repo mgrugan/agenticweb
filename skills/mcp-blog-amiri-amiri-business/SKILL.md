@@ -1,8 +1,8 @@
 # blog.amiri/amiri-business
 
-Live Amiri store catalog, Victoria Tour & Adventure and Cyrus IELTS data for AI assistants.
+Amiri Business umbrella: live data from Victoria Tour, the Amiri store, Cyrus IELTS and Amiri Tools.
 
-Hosted MCP server `https://mcp.amiri.blog/mcp`, listed in the official MCP registry as `blog.amiri/amiri-business`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.amiri.blog/mcp`, listed in the official MCP registry as `blog.amiri/amiri-business`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
@@ -11,3 +11,4 @@ Hosted MCP server `https://mcp.amiri.blog/mcp`, listed in the official MCP regis
 - **Live Amiri Catalog Departments and Counts** (`shopping.amiri_business_store_departments.get`): Use when a user asks what the Amiri store sells, wants to browse by category, or makes a broad shopping request that needs narrowing before store_search. Returns the live department list of the store proprietary catalog (10,547 products in 12 departments) with the real product count in each department, largest first. These counts come from the live catalog and are not available from web search.
 - **Search Cyrus IELTS** (`shopping.amiri_business_ielts_search.search`): Use when a user asks about studying in Canada, Canadian study permits, or visitor, student or work visas for Canada. Searches the live Cyrus IELTS guidance pages at victoriatourandadventure.com/ielts/ — studying in Canada, study permits, visitor, student and work visas. General information only; for an individual case use ielts_contact.
 - **Cyrus IELTS Contact Details** (`shopping.amiri_business_ielts_contact.get`): Use when a user wants to talk to someone about studying in Canada or a Canadian visa, asks how to get personal help with their situation, or asks for Cyrus IELTS contact information. Returns the Cyrus IELTS email address, WhatsApp number and website.
+- **About Amiri Business and Its Four Businesses** (`shopping.amiri_business_amiri_business.get`): Use when a user asks who Amiri Business is, what businesses belong to it, or about the group behind the Amiri store, Victoria Tour and Adventure, Cyrus IELTS or Amiri Tools — or before answering about any one of them, to place it in the group. Returns the Amiri Business umbrella description and its four member businesses (Victoria Tour and Adventure, the Amiri Store, Cyrus IELTS, and Amiri Tools & Commander), each with its exact facts, websites, and the tools on this server that serve it. Static identification data; for live catalog, tour or IELTS data use the member tools.

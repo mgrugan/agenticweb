@@ -2,7 +2,7 @@
 
 Published Houston (3,173) & San Antonio (582) commercial asking-rent suites & submarket medians.
 
-Hosted MCP server `https://factlease.com/mcp`, listed in the official MCP registry as `com.factlease/factlease`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://factlease.com/mcp`, listed in the official MCP registry as `com.factlease/factlease`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -1,8 +1,8 @@
 {
   "slug": "mcp-cc-cyberjobs-mcp",
   "name": "CyberJobs.cc",
-  "description": "US, UK & EU cybersecurity jobs, stated pay, cleared roles & hourly AI red-teaming (3,769 live).",
-  "category": "tools",
+  "description": "US, UK & EU cybersecurity jobs with stated pay: search by city, state, level or date, or read one.",
+  "category": "search",
   "homepage": "https://cyberjobs.cc",
   "apiBase": "https://cyberjobs.cc/api/mcp",
   "source": {
@@ -13,9 +13,9 @@
   "map": null,
   "actions": [
     {
-      "key": "tools.mcp_search_cybersecurity_jobs.search",
+      "key": "search.mcp_search_cybersecurity_jobs.search",
       "name": "Search cybersecurity jobs",
-      "description": "Search open cybersecurity roles (SOC and incident response, security engineering, cloud security, application security, identity and access, penetration testing and red team, threat intelligence, GRC and compliance, security architecture and consulting and security leadership) read from the hiring systems of 867 employers. Returns each role's title, employer, specialty, stated salary, where it hires and a link to the role. Every filter is optional.",
+      "description": "Search open cybersecurity roles (SOC and incident response, security engineering, cloud security, application security, identity and access, penetration testing and red team, threat intelligence, GRC and compliance, security architecture and consulting and security leadership) read from employers' own hiring systems. Returns each role's title, employer, specialty, stated salary, where it hires and a link to the role. Every filter is optional. When nothing fits, it says how many roles each filter keeps out and lists the open roles closest to what was asked.",
       "method": "MCP",
       "path": "/search_cybersecurity_jobs",
       "operationId": "search_cybersecurity_jobs",
@@ -25,8 +25,14 @@
         "track",
         "platform",
         "country",
+        "place",
+        "remote",
+        "level",
+        "since",
+        "sort",
         "min_salary_usd",
-        "limit"
+        "limit",
+        "offset"
       ],
       "testedWith": {
         "limit": 3
@@ -35,7 +41,7 @@
       "responseShape": ""
     },
     {
-      "key": "tools.mcp_get_cybersecurity_salaries.get",
+      "key": "search.mcp_get_cybersecurity_salaries.get",
       "name": "Cybersecurity salaries by specialty",
       "description": "The yearly salaries open security postings state today, per specialty: the middle salary and the typical band, with how many stated ranges and employers each figure rests on. A specialty is included once at least three employers state ranges for it.",
       "method": "MCP",
@@ -47,9 +53,9 @@
       "responseShape": ""
     },
     {
-      "key": "tools.mcp_get_cybersecurity_job_market.get",
+      "key": "search.mcp_get_cybersecurity_job_market.get",
       "name": "Cybersecurity job market",
-      "description": "How many security roles are open today, how many first appeared in the last 7 days, and the open roles per specialty and per employer (with each employer's slug for search_cybersecurity_jobs). Can be limited to the roles open to applicants in one country.",
+      "description": "How many security roles are open today, how many were posted in the last 7 days, and the open roles per specialty and per employer (with each employer's slug for search_cybersecurity_jobs). Can be limited to the roles open to applicants in one country.",
       "method": "MCP",
       "path": "/get_cybersecurity_job_market",
       "operationId": "get_cybersecurity_job_market",
@@ -59,18 +65,90 @@
       "testedWith": {},
       "tests": [],
       "responseShape": ""
+    },
+    {
+      "key": "search.mcp_get_certification_practice_q.get",
+      "name": "Certification practice questions",
+      "description": "Practice questions for security certification exams (Security+, CISSP, CISM, CISA, CCSP, CySA+, AWS Security Specialty, SC-200, CRISC), written by us with AI and mixed in the exam's own proportions. Returns each question with its options, the right one, the reason for every option and the public document that states the answer, so a quiz can ask one at a time and explain each answer. For Security+ and CySA+ it returns the exam owner's rule on practice questions written with AI and the page, no questions. Also returns what the exam's owner publishes about the exam, and links to the whole test, ",
+      "method": "MCP",
+      "path": "/get_certification_practice_questions",
+      "operationId": "get_certification_practice_questions",
+      "inputs": [
+        "certification",
+        "area",
+        "count",
+        "skip"
+      ],
+      "testedWith": {
+        "certification": "security-plus",
+        "count": 3
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.mcp_get_certification_renewal.get",
+      "name": "What a security certification still needs",
+      "description": "For somebody who already holds a security certification (CISA, CISM, CRISC, CISSP, CCSP, SSCP, CGRC, Security+, CySA+, PenTest+, SecurityX, Network+): how many CPE hours or CEUs they still owe and by which day to keep it, by the issuer's own rules, what happens when the date passes, what proof the issuer asks for, and free places to earn hours. Without a date it returns the rule and what to ask the holder. Only the issuer decides whether an hour counts.",
+      "method": "MCP",
+      "path": "/get_certification_renewal",
+      "operationId": "get_certification_renewal",
+      "inputs": [
+        "certification",
+        "period_ends",
+        "hours_earned",
+        "hours_earlier_years",
+        "group_b_credits"
+      ],
+      "testedWith": {
+        "certification": "cisa"
+      },
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "search.mcp_get_certification_roi.get",
+      "name": "2027 cybersecurity certification ROI and salary benchmark",
+      "description": "Compare 2027 exam cost, live employer-stated salary bands, payback period in months, and 3-year net return for CISSP, OSCP, CISM, CloudSec (AWS SCS-C03, CCSP, SC-200, CKS), AI Red-Teaming, Security+, and CySA+ against a current salary.",
+      "method": "MCP",
+      "path": "/get_certification_roi",
+      "operationId": "get_certification_roi",
+      "inputs": [
+        "certification",
+        "current_salary_usd",
+        "target_band",
+        "employer_reimbursed"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
     }
   ],
   "rejected": [
     {
+      "operationId": "get_cybersecurity_job",
+      "path": "/get_cybersecurity_job",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
       "operationId": "get_cybersecurity_employer",
       "path": "/get_cybersecurity_employer",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_certification_demand",
+      "path": "/get_certification_demand",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "search_security_hiring_companies",
+      "path": "/search_security_hiring_companies",
       "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "e852d40a03dc4999fcd60005b2b64ef2",
-    "screenedAt": "2026-12-21T19:52:19.686Z",
+    "toolsHash": "c37ad27ba6aace7474de652c5510e15a",
+    "screenedAt": "2026-12-28T21:03:12.552Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -79,6 +157,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-21T19:52:19.686Z",
+  "generatedAt": "2026-12-28T21:03:12.552Z",
   "agentVersion": "0.1.0"
 }

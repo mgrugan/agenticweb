@@ -6,13 +6,13 @@ Search thousands of free, openly licensed picture books for children in many lan
 - **Website:** https://storyweaver.org.in/
 - **API:** https://storyweaver.org.in
 - **robots.txt:** 10 rules apply
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one story: title, language, reading level, authors, download links
 
-`education.storyweaver_children_stories.get` · `GET /api/v1/stories/{storyId}` · passed 3/3 live tests, ~317 ms
+`education.storyweaver_children_stories.get` · `GET /api/v1/stories/{storyId}` · passed 3/3 live tests, ~499 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Search free children's stories
 
-`education.storyweaver_children_stories.search` · `GET /api/v1/books-search` · passed 3/3 live tests, ~403 ms
+`education.storyweaver_children_stories.search` · `GET /api/v1/books-search` · passed 3/3 live tests, ~381 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

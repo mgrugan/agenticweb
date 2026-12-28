@@ -2,7 +2,7 @@
 
 Portable context store: recover decisions on another machine/model. Free trial, no signup.
 
-Hosted MCP server `https://origin.chandlercoven.com/mcp`, listed in the official MCP registry as `com.chandlercoven.origin/context-memory`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://origin.chandlercoven.com/mcp`, listed in the official MCP registry as `com.chandlercoven.origin/context-memory`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

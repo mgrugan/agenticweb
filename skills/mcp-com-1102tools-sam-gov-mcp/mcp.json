@@ -41,7 +41,7 @@
             "items": {
               "type": "string"
             },
-            "maxItems": 20,
+            "maxItems": 50,
             "description": "NAICS codes or prefixes (2 to 6 digits); a prefix such as 5415 matches every code under it."
           },
           "psc_codes": {
@@ -49,7 +49,7 @@
             "items": {
               "type": "string"
             },
-            "maxItems": 20,
+            "maxItems": 50,
             "description": "Product and service codes or prefixes, e.g. D3 or R425."
           },
           "set_aside_codes": {
@@ -155,7 +155,7 @@
           "offset": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 10000,
+            "maximum": 25000,
             "default": 0
           }
         },
@@ -220,7 +220,7 @@
             "items": {
               "type": "string"
             },
-            "maxItems": 20,
+            "maxItems": 50,
             "description": "NAICS codes or prefixes (2 to 6 digits); a prefix such as 5415 matches every code under it."
           },
           "psc_codes": {
@@ -228,7 +228,7 @@
             "items": {
               "type": "string"
             },
-            "maxItems": 20,
+            "maxItems": 50,
             "description": "Product and service codes or prefixes, e.g. D3 or R425."
           },
           "set_aside_codes": {
@@ -359,6 +359,16 @@
             "pattern": "^[A-Za-z0-9]{12}$",
             "description": "Exact 12-character UEI."
           },
+          "ueis": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$"
+            },
+            "minItems": 1,
+            "maxItems": 50,
+            "description": "Several exact UEIs in one call (up to 50); each is looked up separately, inactive included, and answered in order under lookups. Use instead of uei."
+          },
           "cage_code": {
             "type": "string",
             "pattern": "^[A-Za-z0-9]{5}$",
@@ -368,6 +378,16 @@
             "type": "string",
             "maxLength": 200,
             "description": "Partial legal or DBA name; punctuation, spacing, ampersands and common company suffixes are normalized. Zero results include separately labeled possible name matches; names alone do not confirm identity."
+          },
+          "legal_business_names": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "Several company names in one call (up to 10); each is searched like legal_business_name and answered in order under lookups, with the other filters applied to every name. Use instead of legal_business_name."
           },
           "primary_naics": {
             "anyOf": [
@@ -455,7 +475,7 @@
           "size": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 10,
+            "maximum": 50,
             "default": 10
           }
         },
@@ -468,7 +488,7 @@
     {
       "name": "search_exclusions",
       "title": "Search Exclusions",
-      "description": "Check SAM.gov public exclusion/debarment records by UEI, CAGE, or name. Filters combine. Searches the dated public extract, which is not a complete exclusion history; inactive or terminated historical records may be absent. Every result identifies the source file and date. No matches in the extract is not a live clearance or eligibility determination; confirm current status on SAM.gov.",
+      "description": "Check SAM.gov public exclusion/debarment records by UEI, CAGE, or name. To check a vendor list, pass ueis (up to 50) or entity_names (up to 10) in one call instead of one call per vendor. Filters combine. Searches the dated public extract, which is not a complete exclusion history; inactive or terminated historical records may be absent. Every result identifies the source file and date. No matches in the extract is not a live clearance or eligibility determination; confirm current status on SAM.gov.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -476,6 +496,16 @@
             "type": "string",
             "pattern": "^[A-Za-z0-9]{12}$",
             "description": "12-character Unique Entity ID; exact match."
+          },
+          "ueis": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$"
+            },
+            "minItems": 1,
+            "maxItems": 50,
+            "description": "Several UEIs in one call (up to 50), e.g. a vendor list; each is checked separately and answered in order under lookups. Use instead of uei."
           },
           "cage_code": {
             "type": "string",
@@ -486,6 +516,16 @@
             "type": "string",
             "maxLength": 200,
             "description": "Partial firm or individual name; punctuation, spacing, ampersands and common company suffixes are normalized, including first/middle/last names. totalRecords counts records whose own name has every word of the query as a whole word, in any order (as SAM.gov counts). Partial-word matches (a short name or acronym matches at the start of a word) and records matching only through cross-reference (\"also\") names are listed after them, marked matchedOn, and counted in partialWordMatches and crossReferenceMatches; listedRecords counts the whole list that page and size walk. A person's name may be written last name first (\"Doe, John\" or \"Doe John\"). Zero results include separately labeled possible name matches; names alone do not confirm identity."
+          },
+          "entity_names": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "Several names in one call (up to 10); each is searched like entity_name and answered in order under lookups, with the other filters applied to every name. Use instead of entity_name."
           },
           "classification": {
             "type": "string",

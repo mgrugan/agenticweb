@@ -2,7 +2,7 @@
 
 Mac app deals, lifetime deals and launches: search Mac apps and get checkout links.
 
-Hosted MCP server `https://bestmacapps.app/mcp`, listed in the official MCP registry as `app.bestmacapps/best-mac-apps`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://bestmacapps.app/mcp`, listed in the official MCP registry as `app.bestmacapps/best-mac-apps`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

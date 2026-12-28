@@ -37,15 +37,26 @@
     {
       "name": "tarot_draw",
       "title": "Tarot reading (Waite-Smith draw)",
-      "description": "Draws 1 to 10 distinct cards at random from the 78-card Waite-Smith (1909) tarot deck and returns the reading of each, in the order drawn: a card of the day, or a free spread whose positions you assign in that order. Cards are shown from the 1909 Waite-Smith deck (with preview in Vitraux and 1713 Marseille in the interactive view). Returns each card's meaning, key sentence and deterministic table signals (tonality, dominants, fate balance, dominant suit & pace, Waite recurrences, quintessence): synthesizing the draw as a whole for the person's question is left to the assistant, from these text",
+      "description": "Draws 1 to 10 distinct cards at random from the 78-card Waite-Smith (1909) tarot deck or the 22 major arcana. Use for one card, a free draw or a custom spread with ordered `positions`. For a yes-or-no question use tarot_yes_no. Each drawn card includes an image_url for the 1909 Waite-Smith deck. The interactive view also previews Vitraux and 1713 Marseille. Synthesize the draw for the person's question using only the card readings and the table signals returned for multi-card draws.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "positions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "description": "Ordered, nonblank, single-line labels for a custom spread. Omit count or match the number of labels."
+          },
           "count": {
             "type": "integer",
             "minimum": 1,
             "maximum": 10,
-            "description": "How many cards to draw (default 1)."
+            "description": "How many cards to draw (default 1 or the number of positions)."
           },
           "deck": {
             "type": "string",
@@ -74,6 +85,15 @@
           "language": {
             "type": "string",
             "description": "Language of the readings: native Asteria texts in en, fr, es, pt-BR, de, ja or zh-Hant (default en; variants like pt-PT, zh-TW or fr-CA normalize automatically; any other language code falls back to English texts with a translation note)."
+          },
+          "grammatical_gender": {
+            "type": "string",
+            "enum": [
+              "feminine",
+              "masculine",
+              "neutral"
+            ],
+            "description": "Optional grammatical agreement for the assistant's synthesis. Only pass an explicit preference. Original Asteria quotations remain unchanged."
           }
         }
       },
@@ -86,7 +106,7 @@
     {
       "name": "tarot_yes_no",
       "title": "Tarot yes or no",
-      "description": "Answers a yes-or-no question with the Waite-Smith tarot, by the app's rule: major arcana are turned over one by one until a card decides (Judgement says yes, The Hanged Man says no, The Fool asks to rephrase the question). Supports optional deck cutting (`cut: true`). Returns the answer, the deciding card with its reading, and the cards turned before it, which tell why. Cards are shown from the 1909 Waite-Smith deck (with preview in Vitraux and 1713 Marseille in the interactive view). Returns each card's meaning, key sentence and deterministic table signals (tonality, dominants, fate balance, ",
+      "description": "Answers a yes-or-no question with the Waite-Smith tarot, by the app's rule: cards are turned over one by one until a card decides (Judgement says yes, The Hanged Man says no, The Fool asks to rephrase the question). Supports optional deck cutting (`cut: true`). Returns the answer, the deciding card with its reading, and the cards turned before it, which tell why. Each drawn card includes an image_url for the 1909 Waite-Smith deck. The interactive view also previews Vitraux and 1713 Marseille.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -109,6 +129,15 @@
           "language": {
             "type": "string",
             "description": "Language of the readings: native Asteria texts in en, fr, es, pt-BR, de, ja or zh-Hant (default en; variants like pt-PT, zh-TW or fr-CA normalize automatically; any other language code falls back to English texts with a translation note)."
+          },
+          "grammatical_gender": {
+            "type": "string",
+            "enum": [
+              "feminine",
+              "masculine",
+              "neutral"
+            ],
+            "description": "Optional grammatical agreement for the assistant's synthesis. Only pass an explicit preference. Original Asteria quotations remain unchanged."
           }
         }
       },
@@ -119,7 +148,7 @@
     {
       "name": "tarot_spread",
       "title": "Tarot spread reading",
-      "description": "Lays out one of the app's multi-card tarot spreads (Three cards, Lunation arc, Relationship mirror, Decision fork, Grand spread of 7 majors, Celtic Cross, Twelve houses) using the 1909 Waite-Smith deck and draws a card for each position. Returns the spread, every position's name, meaning and card reading, plus deterministic table signals (tonality, dominants, fate balance, suit pace, Waite recurrences, quintessence). For `three_card`, pass `lens: \"intentions\"` when reading what two people think, feel and want. By default only the 22 major arcana are drawn, as in the app; deck \"full\" draws from",
+      "description": "Lays out one of the app's multi-card tarot spreads (Three cards, Lunation arc, The trial, Relationship mirror, Decision fork, Grand spread of 7 majors, Celtic Cross, Twelve houses) using the 1909 Waite-Smith deck and draws a card for each position. Returns the spread, every position's name, meaning and card reading, plus deterministic table signals (tonality, dominants, fate balance, suit pace, Waite recurrences, quintessence). For `three_card`, pass `lens: \"intentions\"` to explore someone's intentions. For user-defined positions use tarot_draw. By default only the 22 major arcana are drawn, a",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -128,6 +157,7 @@
             "enum": [
               "three_card",
               "lunation_arc",
+              "trial",
               "relationship_mirror",
               "decision_fork",
               "seven_card",
@@ -136,13 +166,21 @@
             ],
             "description": "Which multi-card spread to lay out."
           },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "short",
+              "full"
+            ],
+            "description": "short: opening meaning for each position (default). full: full reading for each upright card. Reversed cards use their shadow meaning."
+          },
           "lens": {
             "type": "string",
             "enum": [
               "general",
               "intentions"
             ],
-            "description": "For `three_card`: `general` (Past / Present / Direction, default) or `intentions` (Head / Heart / Desire — someone's intentions)."
+            "description": "Only for `three_card`. Choose `general` (default) to explore a situation and its course, or `intentions` to compare outward behavior with underlying intentions and direction."
           },
           "deck": {
             "type": "string",
@@ -163,6 +201,15 @@
           "language": {
             "type": "string",
             "description": "Language of the readings: native Asteria texts in en, fr, es, pt-BR, de, ja or zh-Hant (default en; variants like pt-PT, zh-TW or fr-CA normalize automatically; any other language code falls back to English texts with a translation note)."
+          },
+          "grammatical_gender": {
+            "type": "string",
+            "enum": [
+              "feminine",
+              "masculine",
+              "neutral"
+            ],
+            "description": "Optional grammatical agreement for the assistant's synthesis. Only pass an explicit preference. Original Asteria quotations remain unchanged."
           }
         },
         "required": [
@@ -270,6 +317,15 @@
           "language": {
             "type": "string",
             "description": "Language of the readings: native Asteria texts in en, fr, es, pt-BR, de, ja or zh-Hant (default en; variants like pt-PT, zh-TW or fr-CA normalize automatically; any other language code falls back to English texts with a translation note)."
+          },
+          "grammatical_gender": {
+            "type": "string",
+            "enum": [
+              "feminine",
+              "masculine",
+              "neutral"
+            ],
+            "description": "Optional grammatical agreement for the assistant's synthesis. Only pass an explicit preference. Original Asteria quotations remain unchanged."
           }
         }
       },

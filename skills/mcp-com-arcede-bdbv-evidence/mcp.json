@@ -38,14 +38,14 @@
     {
       "name": "lovs_get_claims",
       "title": "Get cited figures",
-      "description": "PRIMARY tool for outbreak figures. Returns cited count claims (confirmed/deaths/suspected/recovered, national and per-zone) each with value, dataDate, confidence, citations, limitations. Each claim also carries an `aggregation` label telling you how to read the value across dates: cumulative (the latest IS the running total; never sum) | stock (a point-in-time census; read the latest, never sum) | period_flow (a per-SitRep count; SUM across dates for an outbreak total — e.g. isolation_escapes is per-period, not a running total) | rate (a %, never sum) | static (non-temporal context). For conta",
+      "description": "PRIMARY tool for outbreak figures. Returns cited count claims (confirmed/deaths/suspected/recovered, national, per province and per zone, and the operational figures) each with value, dataDate, confidence, citations, limitations. Each claim also carries an `aggregation` label telling you how to read the value across dates: cumulative (the latest IS the running total; never sum) | stock (a point-in-time census; read the latest, never sum) | period_flow (a count for one report; for an outbreak total use the cumulative metric. Some days have no report, so add days only over a stated period, one r",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "subject": {
             "type": "string",
-            "description": "Subject id to filter by. Reconciled DRC + Uganda count = 'COD|UGA'; the DRC's own count = 'COD'; SitRep national (counts + operational indicators) = 'COD'; reconciled/display zones = lowercase slugs (e.g. 'bunia', 'mongbwalu'); SitRep per-zone = the raw zone name (e.g. 'Bunia'); province = 'Ituri'/'Nord-Kivu'/'Sud-Kivu'. Omit for all subjects."
+            "description": "Subject id to filter by. Reconciled DRC + Uganda count = 'COD|UGA'; the DRC's own count = 'COD'; SitRep national (counts + operational indicators) = 'COD'; reconciled/display zones = lowercase slugs (e.g. 'bunia', 'mongbwalu'); SitRep per-zone = the raw zone name (e.g. 'Bunia'); province = its French name (e.g. 'Nord-Kivu', 'Haut-Uele'); neighbour = ISO code (e.g. 'UGA'). Case, accents and common English names are accepted. Omit for all subjects."
           },
           "metric": {
             "type": "string",
@@ -81,6 +81,19 @@
               "samples_tested",
               "samples_positive",
               "lab_positivity_rate",
+              "new_samples_tested",
+              "new_samples_positive",
+              "new_samples_positivity_rate",
+              "repeat_samples_tested",
+              "repeat_samples_positive",
+              "repeat_samples_positivity_rate",
+              "death_samples_tested",
+              "death_samples_positive",
+              "death_samples_positivity_rate",
+              "follow_up_samples_tested",
+              "follow_up_samples_positive",
+              "follow_up_samples_positivity_rate",
+              "bed_occupancy_rate",
               "patients_in_isolation",
               "isolation_admissions",
               "isolation_deaths",
@@ -113,7 +126,7 @@
               "cross_border_surveillance_system_target",
               "lab_capacity_target"
             ],
-            "description": "Metric to filter by. COUNTS: 'confirmed'/'deaths'/'suspected'/'recovered' (reconciled DRC + Uganda), 'confirmed_deaths' (per-zone deaths). INCIDENCE (daily): 'new_confirmed'/'new_confirmed_deaths'/'new_suspected'; death setting (daily reported flow): 'community_deaths_24h'/'cte_deaths_24h'. BURDEN: 'probable', 'cfr' (published case-fatality %). CONTACT TRACING: 'contacts_under_followup'/'contacts_seen'/'contact_followup_rate' (%) and zone-level 'new_contacts_listed' (period flow, not current roster/coverage). ALERTS: 'alerts'/'alerts_investigated'/'alerts_verified'/'alerts_validated'/'suspects_investigated', plus 'alert_investigation_rate'/'alert_verification_rate'/'suspect_investigation_rate' (%). LABORATORY: 'samples_tested'/'samples_positive'/'lab_positivity_rate' (%). ISOLATION: 'patients_in_isolation'/'isolation_admissions'/'isolation_deaths'/'isolation_escapes'. POINT-OF-ENTRY: 'travelers_screened'/'travelers_passed'. VACCINATION (subjectKind 'province', as INSP prints it, from SitRep 189): 'vaccinated_cumulative'/'vaccinated_daily', 'vaccine_doses_administered_daily'/'vaccine_doses_received'/'vaccine_doses_used'/'vaccine_doses_remaining', 'vaccination_pre_registered', 'vaccination_coverage_printed' (%, INSP's own denominator), 'vaccination_aefi_nonserious_cumulative'/'vaccination_aefi_serious_cumulative', and 'vaccination_line' (value 'not_printed', no figure: the reviewed reading says the edition prints no vaccination line for a province that had one earlier; an edition with no such record and no row for a province printed a line without a count or states nothing about it); the product is not named, provinces count different groups, and there is no national total. CONTINENTAL PLAN: 'priority_tiers', 'pillar10_actions', budget_*_usd, 'alert_investigation_24h_target', 'cross_border_surveillance_system_target', 'lab_capacity_target'. The operational indicators are primary per-SitRep observations (subjectKind 'sitrep_national', 'province' for per-province, or 'sitrep_zone' for partial zone flows); rate metrics carry unit 'percent'. Per-source claims may carry aggregation: 'stock' (latest only), 'period_flow' (per reporting period), 'cumulative' (latest cumulative total), or 'rate' (never additive). contact-follow-up limitations must be preserved: unavailable/not-reported zone data are reporting incompleteness, not proof that contacts were unmonitored. key variants (e.g. confirmed_deaths_total, followup_rate_percent) are normalized. Omit for all metrics."
+            "description": "Metric to filter by. COUNTS: 'confirmed'/'deaths'/'suspected'/'recovered' (subjectKind 'country', subject 'COD|UGA' = DRC + Uganda; subjectKind 'sitrep_national', subject 'COD' = the DRC alone), 'confirmed_deaths' (per-zone deaths). INCIDENCE (daily): 'new_confirmed'/'new_confirmed_deaths'/'new_suspected'; death setting (daily reported flow): 'community_deaths_24h'/'cte_deaths_24h'. BURDEN: 'probable', 'cfr' (published case-fatality %). CONTACT TRACING: 'contacts_under_followup'/'contacts_seen'/'contact_followup_rate' (%) and zone-level 'new_contacts_listed' (period flow, not current roster/coverage). ALERTS: 'alerts'/'alerts_investigated'/'alerts_verified'/'alerts_validated'/'suspects_investigated', plus 'alert_investigation_rate'/'alert_verification_rate'/'suspect_investigation_rate' (%). LABORATORY: 'samples_tested'/'samples_positive'/'lab_positivity_rate' (%); INSP has printed no national line since 5 December 2026, so for the testing picture now use subjectKind 'province' with 'new_samples_positivity_rate' (%, first tests) and its counts 'new_samples_tested'/'new_samples_positive', and the same three for 'repeat_samples_', 'death_samples_' and 'follow_up_samples_'. Never average or add sample types. BY PROVINCE (subjectKind 'province'): contact tracing, 'alerts', 'suspects_investigated', laboratory, 'patients_in_isolation' and 'bed_occupancy_rate' (%). ISOLATION: 'patients_in_isolation'/'isolation_admissions'/'isolation_deaths'/'isolation_escapes'. POINT-OF-ENTRY: 'travelers_screened'/'travelers_passed'. VACCINATION (subjectKind 'province', as INSP prints it, from SitRep 189): 'vaccinated_cumulative'/'vaccinated_daily', 'vaccine_doses_administered_daily'/'vaccine_doses_received'/'vaccine_doses_used'/'vaccine_doses_remaining', 'vaccination_pre_registered', 'vaccination_coverage_printed' (%, INSP's own denominator), 'vaccination_aefi_nonserious_cumulative'/'vaccination_aefi_serious_cumulative', and 'vaccination_line' (value 'not_printed', no figure: the reviewed reading says the edition prints no vaccination line for a province that had one earlier; an edition with no such record and no row for a province printed a line without a count or states nothing about it); the product is not named, provinces count different groups, and there is no national total. CONTINENTAL PLAN: 'priority_tiers', 'pillar10_actions', budget_*_usd, 'alert_investigation_24h_target', 'cross_border_surveillance_system_target', 'lab_capacity_target'. The operational indicators are primary per-SitRep observations (subjectKind 'sitrep_national', 'province' for per-province, or 'sitrep_zone' for partial zone flows); rate metrics carry unit 'percent'. Per-source claims may carry aggregation: 'stock' (latest only), 'period_flow' (per reporting period), 'cumulative' (latest cumulative total), or 'rate' (never additive). contact-follow-up limitations must be preserved: unavailable/not-reported zone data are reporting incompleteness, not proof that contacts were unmonitored. key variants (e.g. confirmed_deaths_total, followup_rate_percent) are normalized. Omit for all metrics."
           },
           "subjectKind": {
             "type": "string",
@@ -233,7 +246,7 @@
               "transmission_signal",
               "cross_border"
             ],
-            "description": "Narrative category: 'access_constraint', 'community_response', 'capacity_strain', 'safety_security', 'transmission_signal', 'cross_border'. Omit for all."
+            "description": "Narrative category: 'access_constraint', 'community_response', 'capacity_strain', 'safety_security', 'transmission_signal', 'cross_border'. SitRep attacks, threats, strikes and closures are under 'access_constraint', or filter disruption_class ('insecurity', 'attack_on_responders', 'strike_or_non_payment'); 'safety_security' holds partner and media records and the earliest SitReps. Omit for all."
           },
           "scope": {
             "type": "string",

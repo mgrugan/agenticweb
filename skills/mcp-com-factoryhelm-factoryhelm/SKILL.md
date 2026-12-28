@@ -2,7 +2,7 @@
 
 Guides on AI governance, OT security, EU AI Act and ISO 42001 for manufacturers.
 
-Hosted MCP server `https://factoryhelm.com/mcp`, listed in the official MCP registry as `com.factoryhelm/factoryhelm`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://factoryhelm.com/mcp`, listed in the official MCP registry as `com.factoryhelm/factoryhelm`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -6,7 +6,7 @@ Trace ties between US companies, executives, lobbyists, donors and officials: bo
 - **Website:** https://littlesis.org/api
 - **API:** https://littlesis.org
 - **robots.txt:** 0 rules apply, crawl delay 10s
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -31,7 +31,7 @@ Example:
 
 ### Get a person or organisation by id
 
-`business.littlesis_power_netw_influence.get` · `GET /api/entities/{entityId}` · passed 3/3 live tests, ~128 ms
+`business.littlesis_power_netw_influence.get` · `GET /api/entities/{entityId}` · passed 3/3 live tests, ~152 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### List an entity's relationships
 
-`business.littlesis_power_netw_influence2.get` · `GET /api/entities/{entityId}/relationships` · passed 3/3 live tests, ~781 ms
+`business.littlesis_power_netw_influence2.get` · `GET /api/entities/{entityId}/relationships` · passed 3/3 live tests, ~740 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

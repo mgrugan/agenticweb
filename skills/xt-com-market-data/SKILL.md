@@ -6,13 +6,13 @@ XT.COM crypto exchange: prices, 24-hour statistics and order books.
 - **Website:** https://doc.xt.com/
 - **API:** https://sapi.xt.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### 24-hour price statistics for a pair
 
-`finance.xt_market_data_prices.get` · `GET /v4/public/ticker/24h` · passed 3/3 live tests, ~222 ms
+`finance.xt_market_data_prices.get` · `GET /v4/public/ticker/24h` · passed 3/3 live tests, ~299 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Latest price of a pair
 
-`finance.xt_market_data_prices2.get` · `GET /v4/public/ticker/price` · passed 3/3 live tests, ~226 ms
+`finance.xt_market_data_prices2.get` · `GET /v4/public/ticker/price` · passed 3/3 live tests, ~363 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Order book for a pair
 
-`finance.xt_market_data_orderbook.get` · `GET /v4/public/depth` · passed 3/3 live tests, ~267 ms
+`finance.xt_market_data_orderbook.get` · `GET /v4/public/depth` · passed 3/3 live tests, ~282 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

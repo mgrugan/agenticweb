@@ -2,7 +2,7 @@
 
 Simulate physician scheduling, on-call handoffs and radiology workload in 15 fictional cases.
 
-Hosted MCP server `https://momentum-mcp-preview.biosked.workers.dev/mcp`, listed in the official MCP registry as `com.biosked/momentum-preview`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://momentum-mcp-preview.biosked.workers.dev/mcp`, listed in the official MCP registry as `com.biosked/momentum-preview`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

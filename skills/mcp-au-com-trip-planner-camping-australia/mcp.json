@@ -7,7 +7,7 @@
     {
       "name": "search_campsites",
       "title": "Search campsites",
-      "description": "Search campsites, caravan parks, free camps and other accommodation by place name, region, state, map coordinates, listing type and features. Returns matching listings with name, location, rating, features and images. Coverage: Australia (the default), the United States (federal, BLM and national-forest campgrounds plus free camping), Canada, New Zealand, Argentina and Chile. The country parameter selects one country per search; results from different countries are not mixed. Feature filtering: the features array takes exact feature names, and only listings that have every listed feature are r",
+      "description": "Search campsites, caravan parks, free camps and other accommodation by place name, region, state, map coordinates, listing type and features. Returns matching listings with name, location, rating, features and images. A place name returns the listings with that name and then what is closest to the place; matched_place says which place and state was used, and total is the number of matches. A drive such as 'Cairns to Cape Tribulation' returns the camps along the road, each with km_along_route and off_route_km. When a name fits more than one place, needs_answer is true and place_options lists th",
       "inputSchema": {
         "properties": {
           "country": {
@@ -23,7 +23,7 @@
             "type": "string"
           },
           "entity_type": {
-            "description": "Restrict results to one listing type:\n- 'free_camping': free bush camps and rest areas with overnight stays\n- 'caravan_park': caravan parks with powered/unpowered sites\n- 'campground': managed campgrounds (national parks etc.)\n- 'accom': accommodation (cabins, lodges, holiday parks)\n- 'campsite': individual campsites\n- 'tours': tours and activities\n- 'poi': points of interest, day-use areas, lookouts and picnic spots (no overnight camping)\nOmit to search all types.",
+            "description": "Restrict results to one listing type:\n- 'free_camping': free bush camps and rest areas with overnight stays\n- 'caravan_park': caravan parks with powered/unpowered sites\n- 'campground': managed campgrounds (national parks etc.)\n- 'accom': accommodation (cabins, lodges, holiday parks)\n- 'campsite': individual campsites\n- 'tours': tours and activities\n- 'day_rest_area': day-use rest areas and picnic grounds (no overnight camping)\n- 'poi': points of interest, day-use areas, lookouts and picnic spots (no overnight camping)\nOmit to search all types.",
             "enum": [
               "free_camping",
               "caravan_park",
@@ -31,7 +31,8 @@
               "accom",
               "campsite",
               "tours",
-              "poi"
+              "poi",
+              "day_rest_area"
             ],
             "type": "string"
           },
@@ -54,8 +55,12 @@
             "description": "Longitude for proximity search. AU: 151.2093 Sydney. US: -109.5498 Moab, -119.5383 Yosemite Valley. CA: -115.5708 Banff, -123.1207 Vancouver. NZ: 168.6626 Queenstown, 176.2497 Rotorua, 172.6362 Christchurch, 174.7633 Auckland. AR: -71.31 Bariloche, -68.84 Mendoza, -72.28 El Calafate. CL: -72.99 Puerto Varas, -71.98 Pucón, -72.51 Puerto Natales / Torres del Paine. Set 'country' to match.",
             "type": "number"
           },
+          "offset": {
+            "description": "How many results to skip, for the next page (default 0). When has_more is true the result carries next_offset: pass it here with the same arguments.",
+            "type": "integer"
+          },
           "query": {
-            "description": "Free-text campsite name or place (e.g. 'Byron Bay', 'Moab', 'Banff', 'Queenstown', 'Bariloche', 'Torres del Paine', 'Central Coast'). Facility requirements are matched by the features parameter, not here.",
+            "description": "Free-text campsite name or place (e.g. 'Byron Bay', 'Moab', 'Banff', 'Queenstown', 'Bariloche', 'Torres del Paine', 'Central Coast'). Part of a name works, and a sentence such as 'dog friendly near Bright with showers' is split into the place and the facilities. 'A to B', or 'A to B via C', searches along that drive.",
             "type": "string"
           },
           "radius_km": {
@@ -67,7 +72,7 @@
             "type": "string"
           },
           "state": {
-            "description": "Australian state or territory abbreviation (e.g. 'NSW', 'VIC', 'QLD'). Applies to Australian searches only; for other countries use query or near_latitude/near_longitude.",
+            "description": "Australian state or territory abbreviation (e.g. 'NSW', 'VIC', 'QLD'). Also decides which place is meant when a name exists in several states. Applies to Australian searches only; for other countries use query or near_latitude/near_longitude.",
             "enum": [
               "NSW",
               "VIC",
@@ -121,11 +126,15 @@
     {
       "name": "get_features",
       "title": "List campsite features",
-      "description": "List every feature and amenity a campsite listing can have, optionally filtered by category. These are the exact names search_campsites accepts in its features filter.",
+      "description": "List the features and amenities campsite listings share, most used first, with how many listings have each. search looks through all of them, including rare ones. These are the exact names search_campsites accepts in its features filter.",
       "inputSchema": {
         "properties": {
           "feature_type": {
             "description": "Filter by feature category (e.g. 'Campsite Type', 'Amenities')",
+            "type": "string"
+          },
+          "search": {
+            "description": "Find feature names containing this text, e.g. 'horse' or 'shower'. Without it, only the features most listings share are returned.",
             "type": "string"
           }
         },
@@ -139,7 +148,7 @@
     {
       "name": "search_products",
       "title": "Search camping gear store",
-      "description": "Search camping gear, outdoor products and accessories sold in the Camping Australia store, by keyword and/or product category. Returns matching products with name, brand, price, image and stock details.",
+      "description": "Search camping gear, outdoor products and accessories sold in the Camping Australia store, by keyword and/or product category. Returns matching products, best match first, with name, brand, price, image and stock_status: in_stock, low_stock or out_of_stock.",
       "inputSchema": {
         "properties": {
           "limit": {

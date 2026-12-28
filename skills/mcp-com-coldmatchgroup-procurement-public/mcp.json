@@ -1,0 +1,477 @@
+{
+  "name": "com.coldmatchgroup/procurement-public",
+  "title": "ColdMatch Group (public)",
+  "description": "Read-only cold storage planning tools: cost benchmarks, sizing, cooling load, RFQ brief dry run.",
+  "url": "https://coldmatchgroup.com/api/public/mcp",
+  "tools": [
+    {
+      "name": "get_cold_storage_cost_benchmarks",
+      "title": "Cold storage cost benchmarks (2026)",
+      "description": "Public 2026 planning benchmarks for industrial cold storage: CAPEX in USD per m³ and per pallet position by region, annual energy use in kWh/m³ by temperature regime, and typical build timelines. Indicative ranges, not quotations.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "region": {
+            "description": "Optional region filter, e.g. 'Gulf', 'Sub-Saharan Africa', 'Europe'.",
+            "type": "string"
+          },
+          "dataset": {
+            "description": "Which table to return. Defaults to all.",
+            "type": "string",
+            "enum": [
+              "all",
+              "capex",
+              "energy",
+              "timelines"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.procurement_public_get_cold_storage_cost_benchm.get"
+    },
+    {
+      "name": "estimate_cooling_load",
+      "title": "Estimate cold-room cooling load",
+      "description": "Component-based planning estimate of the refrigeration duty for one cold room, using the same engine as the ColdMatch cooling-load calculator. WHEN TO USE: an agent or buyer knows the room geometry and temperatures and needs an indicative kW/TR duty before asking suppliers to quote. REQUIRED: floor_area_m2, height_m, room_temp_c, ambient_temp_c. OPTIONAL: u_value_w_m2k, product_kg_per_day, product_inlet_temp_c, door_area_m2, door_openings_per_day, door_open_seconds, infiltration_control, run_hours_per_day, safety_margin, context. UNITS: metric only (m, m2, °C, kg/day, W/m2K, kW). RETURNS: desi",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "floor_area_m2": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Internal floor area in m² (1–100000)."
+          },
+          "height_m": {
+            "type": "number",
+            "minimum": 1.5,
+            "maximum": 40,
+            "description": "Internal clear height in metres (1.5–40)."
+          },
+          "room_temp_c": {
+            "type": "number",
+            "minimum": -60,
+            "maximum": 25,
+            "description": "Room set-point in °C (−60…+25)."
+          },
+          "ambient_temp_c": {
+            "type": "number",
+            "minimum": -40,
+            "maximum": 60,
+            "description": "Ambient design temperature outside the envelope in °C (−40…+60)."
+          },
+          "u_value_w_m2k": {
+            "description": "Envelope U-value in W/m²K. Default 0.22 (typical 100–150 mm PIR panel).",
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 1.5
+          },
+          "product_kg_per_day": {
+            "description": "Daily product intake to be cooled, in kg.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000000
+          },
+          "product_inlet_temp_c": {
+            "description": "Product entry temperature in °C. Defaults to the room temperature (no product pull-down load).",
+            "type": "number",
+            "minimum": -60,
+            "maximum": 60
+          },
+          "pull_down_hours": {
+            "description": "Hours available to pull the daily intake down to set-point. Default 24.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "door_area_m2": {
+            "description": "Door open area in m². Default 6.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "door_openings_per_day": {
+            "description": "Door openings per day. Default 40.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "door_open_seconds": {
+            "description": "Average seconds a door stays open per opening. Default 30.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "infiltration_control": {
+            "description": "Infiltration reduction from air/strip curtain or anteroom, 0–0.95. Default 0.4.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.95
+          },
+          "run_hours_per_day": {
+            "description": "Compressor design running hours per day. Default 18.",
+            "type": "number",
+            "minimum": 8,
+            "maximum": 24
+          },
+          "safety_margin": {
+            "description": "Engineering safety margin on the design duty, 0–0.5. Default 0.15.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5
+          },
+          "context": {
+            "description": "Project context, preserved in the result so downstream tools keep the application in view.",
+            "type": "string",
+            "enum": [
+              "food_chilled",
+              "food_frozen",
+              "pharma",
+              "industrial"
+            ]
+          }
+        },
+        "required": [
+          "floor_area_m2",
+          "height_m",
+          "room_temp_c",
+          "ambient_temp_c"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "floor_area_m2": 1,
+        "height_m": 1.5,
+        "room_temp_c": -60,
+        "ambient_temp_c": -40
+      },
+      "key": "tools.procurement_public_estimate_cooling_load.get"
+    },
+    {
+      "name": "list_country_cold_chain_guides",
+      "title": "List country cold chain guides",
+      "description": "Public directory of ColdMatch Group country hubs for industrial cold storage and cold chain projects, with the guide URL, the local RFQ page and the sizing calculator for each market.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Optional country name filter, e.g. 'Kenya' or 'Saudi'.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum results (default 30).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.procurement_public_list_country_cold_chain_guid.get"
+    },
+    {
+      "name": "get_coldmatch_overview",
+      "title": "ColdMatch Group overview and resources",
+      "description": "What ColdMatch Group does and where its public cold chain resources live — informational buyer request form, cost benchmarks, calculators, engineering guides, compliance and financing pages.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "topic": {
+            "description": "Optional topic filter, e.g. 'benchmarks', 'financing', 'calculators'.",
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.procurement_public_get_coldmatch_overview.get"
+    },
+    {
+      "name": "prepare_rfq_brief",
+      "title": "Preview a cold-chain RFQ brief (no submission)",
+      "description": "Preview only. Maps closed technical inputs for a cold-storage or refrigeration project to a project-brief outline and lists which core fields are absent. INPUTS: project_category and country (ISO 3166-1 alpha-2 code) are required; all other inputs are optional fixed-list values, bounded numbers or booleans. The tool takes no free text, place names, personal names or contact details; a call carrying any undeclared field is rejected. UNITS: °C, pallet positions, m³, m², tonnes/day, kW. RETURNS: a completeness percentage, the outline built from the supplied values, and the absent fields. EFFECT: ",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "project_category": {
+            "type": "string",
+            "enum": [
+              "cold_room",
+              "freezer",
+              "blast_freezer",
+              "ice_plant",
+              "refrigerated_warehouse",
+              "processing_facility",
+              "distribution_center",
+              "cold_chain",
+              "turnkey",
+              "other"
+            ],
+            "description": "Project category, one of the website request form's fixed categories."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "AE",
+              "AF",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "AZ",
+              "BA",
+              "BD",
+              "BE",
+              "BG",
+              "BH",
+              "BO",
+              "BR",
+              "BW",
+              "BY",
+              "CA",
+              "CD",
+              "CH",
+              "CI",
+              "CL",
+              "CM",
+              "CN",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "ET",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "HK",
+              "HN",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IN",
+              "IQ",
+              "IS",
+              "IT",
+              "JM",
+              "JO",
+              "JP",
+              "KE",
+              "KH",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LK",
+              "LR",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MD",
+              "ME",
+              "MG",
+              "MK",
+              "MM",
+              "MN",
+              "MT",
+              "MU",
+              "MW",
+              "MX",
+              "MY",
+              "MZ",
+              "NA",
+              "NG",
+              "NI",
+              "NL",
+              "NO",
+              "NP",
+              "NZ",
+              "OM",
+              "PA",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PT",
+              "PY",
+              "QA",
+              "RO",
+              "RS",
+              "RW",
+              "SA",
+              "SC",
+              "SD",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SL",
+              "SN",
+              "SV",
+              "TH",
+              "TN",
+              "TR",
+              "TW",
+              "TZ",
+              "UA",
+              "UG",
+              "US",
+              "UY",
+              "UZ",
+              "VE",
+              "VN",
+              "ZA",
+              "ZM",
+              "ZW"
+            ],
+            "description": "Country of the site as an ISO 3166-1 alpha-2 code, e.g. KE."
+          },
+          "context": {
+            "description": "Application context.",
+            "type": "string",
+            "enum": [
+              "food_chilled",
+              "food_frozen",
+              "pharma",
+              "industrial"
+            ]
+          },
+          "product_group": {
+            "description": "Stored product group, one of the website request form's fixed groups.",
+            "type": "string",
+            "enum": [
+              "food",
+              "meat",
+              "bakery",
+              "fish",
+              "dairy",
+              "fruit_veg",
+              "agriculture",
+              "pharma",
+              "logistics",
+              "other"
+            ]
+          },
+          "target_temperature_c": {
+            "description": "Target storage temperature in °C (−60…+25); the lower bound when a range is given.",
+            "type": "number",
+            "minimum": -60,
+            "maximum": 25
+          },
+          "target_temperature_max_c": {
+            "description": "Upper bound of the target temperature range in °C (−60…+25). Not lower than target_temperature_c.",
+            "type": "number",
+            "minimum": -60,
+            "maximum": 25
+          },
+          "pallet_positions": {
+            "description": "Pallet positions (1–500000).",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 500000
+          },
+          "volume_m3": {
+            "description": "Gross volume in m³ (1–2000000).",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 2000000
+          },
+          "floor_area_m2": {
+            "description": "Floor area in m² (1–500000).",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 500000
+          },
+          "throughput_tonnes_per_day": {
+            "description": "Daily throughput in tonnes (0–100000).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "estimated_duty_kw": {
+            "description": "Planning cooling duty in kW (0–100000), such as the figure estimate_cooling_load returns.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "backup_power_required": {
+            "description": "Whether standby generation / backup power is in scope.",
+            "type": "boolean"
+          },
+          "installation_required": {
+            "description": "Whether installation is in scope.",
+            "type": "boolean"
+          },
+          "maintenance_required": {
+            "description": "Whether maintenance is in scope.",
+            "type": "boolean"
+          },
+          "financing_required": {
+            "description": "Whether the buyer is interested in external financing information.",
+            "type": "boolean"
+          },
+          "budget_band": {
+            "description": "Indicative budget band in USD. ColdMatch reviews projects from USD 250,000.",
+            "type": "string",
+            "enum": [
+              "usd_250k_500k",
+              "usd_500k_1m",
+              "usd_1m_5m",
+              "usd_5m_20m",
+              "usd_over_20m",
+              "usd_under_250k",
+              "undecided"
+            ]
+          },
+          "timeline_band": {
+            "description": "Indicative timeline band.",
+            "type": "string",
+            "enum": [
+              "immediate",
+              "within_1_3_months",
+              "within_3_6_months",
+              "within_6_12_months",
+              "researching"
+            ]
+          }
+        },
+        "required": [
+          "project_category",
+          "country"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "project_category": "cold_room",
+        "country": "AE"
+      },
+      "key": "tools.procurement_public_prepare_rfq_brief.get"
+    }
+  ]
+}

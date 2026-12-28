@@ -1,0 +1,197 @@
+{
+  "name": "com.breeznode/breez-node-public-tools",
+  "title": "Breez Node VLESS & Pay-As-You-Go VPN Utility Tools",
+  "description": "VLESS-REALITY inspector, Sing-box/Clash converter, deep-link checkout & pay-as-you-go VPN tools.",
+  "url": "https://breeznode.com/mcp",
+  "tools": [
+    {
+      "name": "estimate_travel_vpn_gb",
+      "title": "estimate_travel_vpn_gb",
+      "description": "Calculate estimated per-trip and annual VPN traffic consumption (in GB) from travel frequency and daily usage habits (browsing, video calls, HD streaming), and suggest a matching never-expiring Breez Node data pack size. Use compare_vpn_payg_cost for subscription price comparisons and start_breez_trial_or_checkout for live trial or checkout links.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "trips_per_year": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 52,
+            "default": 4,
+            "description": "Number of international or remote trips taken per year (1-52)."
+          },
+          "days_per_trip": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 365,
+            "default": 7,
+            "description": "Average length of each trip in days (1-365)."
+          },
+          "video_call_hours_per_day": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 1,
+            "description": "Average daily hours spent on encrypted video calls (Zoom, Meet, Teams; 0-16)."
+          },
+          "browse_hours_per_day": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24,
+            "default": 3,
+            "description": "Average daily hours spent on web browsing, messaging, and email (0-24)."
+          },
+          "hd_stream_hours_per_day": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0.5,
+            "description": "Average daily hours spent streaming HD video over the VPN (0-16)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.breez_node_public_to_estimate_travel_vpn_gb.get"
+    },
+    {
+      "name": "compare_vpn_payg_cost",
+      "title": "compare_vpn_payg_cost",
+      "description": "Compare 1-year and 3-year total spending of a recurring monthly VPN subscription (including year-1 promo vs renewal rate hikes) against one-time never-expiring Breez Node pay-as-you-go data packs for a known monthly GB volume. Use estimate_travel_vpn_gb to estimate GB from trip habits, or start_breez_trial_or_checkout for live onboarding links.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "monthly_gb": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 10,
+            "description": "Estimated monthly VPN traffic usage in gigabytes (1-2000)."
+          },
+          "subscription_monthly_usd": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 11.99,
+            "description": "Standard recurring monthly VPN renewal price in USD after any promo period (1-50)."
+          },
+          "promo_year1_monthly_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50,
+            "default": 3.99,
+            "description": "Introductory year-1 promotional monthly VPN price in USD (0-50)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.breez_node_public_to_compare_vpn_payg_cost.get"
+    },
+    {
+      "name": "list_breez_data_packs",
+      "title": "list_breez_data_packs",
+      "description": "List current public Breez Node never-expiring VLESS-REALITY pay-as-you-go VPN data packs (USDT-TRC20), free 1 GB / 24h trial info, supported clients, and browser-local free tools.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.breez_node_public_to_list_breez_data_packs.get"
+    },
+    {
+      "name": "start_breez_trial_or_checkout",
+      "title": "start_breez_trial_or_checkout",
+      "description": "Generate live, ready-to-open onboarding deep links for the free 1 GB / 24h Breez Node trial (@UseBreezBot & web) and direct USDT-TRC20 checkout after validating regional availability (excluding CN, IR, and OFAC-embargoed jurisdictions), selecting the optimal never-expiring pack, and attaching tailored VLESS-REALITY client import instructions (Happ, V2Box, v2rayTun, Shadowrocket, v2rayNG, Sing-box, Hiddify, Clash Meta).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intent": {
+            "type": "string",
+            "enum": [
+              "trial",
+              "checkout",
+              "both"
+            ],
+            "default": "both",
+            "description": "Desired onboarding action: 'trial' (free 1 GB / 24h), 'checkout' (one-time USDT-TRC20 data pack), or 'both' (trial-first plus checkout)."
+          },
+          "pack_tier": {
+            "type": "string",
+            "enum": [
+              "Starter",
+              "Standard",
+              "Plus",
+              "Power"
+            ],
+            "description": "Optional Breez Node data pack tier: Starter (50 GB / 6 USDT), Standard (100 GB / 11 USDT), Plus (210 GB / 21 USDT), or Power (575 GB / 51 USDT)."
+          },
+          "estimated_gb": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "Optional estimated data need in GB used to auto-select the best never-expiring pack when pack_tier is omitted."
+          },
+          "country_code": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "Optional ISO 3166-1 alpha-2 country code (e.g., 'TR', 'DE', 'RU', 'US', 'JP') to pre-check regional availability before opening trial or checkout links."
+          },
+          "client_app": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "happ",
+              "v2box",
+              "v2raytun",
+              "shadowrocket",
+              "v2rayng",
+              "sing-box",
+              "hiddify",
+              "clash-meta"
+            ],
+            "default": "auto",
+            "description": "Preferred VLESS-REALITY client app for tailored import instructions."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "ios",
+              "android",
+              "macos",
+              "windows",
+              "linux"
+            ],
+            "default": "auto",
+            "description": "Optional device OS to recommend compatible VLESS-REALITY clients."
+          },
+          "preferred_channel": {
+            "type": "string",
+            "enum": [
+              "telegram",
+              "web",
+              "both"
+            ],
+            "default": "both",
+            "description": "Preferred onboarding channel: 'telegram' (@UseBreezBot fastest instant trial & in-chat USDT-TRC20 checkout), 'web' (breeznode.com), or 'both'."
+          },
+          "language": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 10,
+            "default": "en",
+            "description": "Optional UI language code (e.g., 'en', 'tr', 'ru', 'de', 'pt', 'ja', 'es')."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.breez_node_public_to_start_breez_trial_or_checkou.get"
+    }
+  ]
+}

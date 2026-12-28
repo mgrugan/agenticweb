@@ -1,0 +1,214 @@
+{
+  "name": "com.davidcelekli/revops",
+  "title": "RevOps calculators and simulations",
+  "description": "RevOps calculators, seeded simulations and a health check, on the RevOps wiki's formulas.",
+  "url": "https://davidcelekli.com/mcp/revops",
+  "tools": [
+    {
+      "name": "calc_arr_bridge",
+      "title": "ARR bridge",
+      "description": "Walk ARR from the start to the end of a period (new, expansion, resurrected, contraction, churn) and get net new ARR, the growth rate and the SaaS quick ratio, with wiki benchmarks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "starting_arr": {
+            "type": "number",
+            "description": "ARR at the start of the period.",
+            "minimum": 0,
+            "maximum": 10000000000000
+          },
+          "new_arr": {
+            "type": "number",
+            "description": "ARR from new customers (default 0).",
+            "minimum": 0,
+            "maximum": 10000000000000
+          },
+          "expansion": {
+            "type": "number",
+            "description": "Expansion ARR from existing customers (default 0).",
+            "minimum": 0,
+            "maximum": 10000000000000
+          },
+          "resurrected": {
+            "type": "number",
+            "description": "ARR from returning former customers (default 0).",
+            "minimum": 0,
+            "maximum": 10000000000000
+          },
+          "contraction": {
+            "type": "number",
+            "description": "Downgrades (default 0).",
+            "minimum": 0,
+            "maximum": 10000000000000
+          },
+          "churned": {
+            "type": "number",
+            "description": "ARR lost to customers who left (default 0).",
+            "minimum": 0,
+            "maximum": 10000000000000
+          },
+          "period_months": {
+            "type": "integer",
+            "description": "Length of the period in months (default 12). The growth rate is only compared with benchmarks for 12.",
+            "minimum": 1,
+            "maximum": 36
+          }
+        },
+        "required": [
+          "starting_arr"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "starting_arr": 0
+      },
+      "key": "tools.revops_calc_arr_bridge.get"
+    },
+    {
+      "name": "calc_rule_of_40",
+      "title": "Rule of 40",
+      "description": "Growth rate plus profit margin, over the same 12 months, compared with the rule's 40 and the wiki's survey median.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "growth_pct": {
+            "type": "number",
+            "description": "Revenue or ARR growth over 12 months, as a percent (can be negative).",
+            "minimum": -100,
+            "maximum": 10000
+          },
+          "profit_margin_pct": {
+            "type": "number",
+            "description": "Profit margin (EBITDA or free cash flow margin) over the same 12 months, as a percent.",
+            "minimum": -1000,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "growth_pct",
+          "profit_margin_pct"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "growth_pct": -100,
+        "profit_margin_pct": -1000
+      },
+      "key": "tools.revops_calc_rule_of_40.get"
+    },
+    {
+      "name": "calc_sales_velocity",
+      "title": "Sales velocity",
+      "description": "Revenue the pipeline produces per day: (qualified opportunities × win rate × average deal size) ÷ average sales cycle in days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "opportunities": {
+            "type": "integer",
+            "description": "Qualified opportunities in the pipeline.",
+            "minimum": 1,
+            "maximum": 10000000
+          },
+          "win_rate_pct": {
+            "type": "number",
+            "description": "Win rate, as a percent.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "average_deal_size": {
+            "type": "number",
+            "description": "Average deal size.",
+            "minimum": 0,
+            "maximum": 10000000000000
+          },
+          "cycle_days": {
+            "type": "number",
+            "description": "Average sales cycle in days.",
+            "minimum": 1,
+            "maximum": 3650
+          }
+        },
+        "required": [
+          "opportunities",
+          "win_rate_pct",
+          "average_deal_size",
+          "cycle_days"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "opportunities": 1,
+        "win_rate_pct": 0,
+        "average_deal_size": 0,
+        "cycle_days": 1
+      },
+      "key": "tools.revops_calc_sales_velocity.get"
+    },
+    {
+      "name": "estimate_win_rate",
+      "title": "Estimate a win rate with uncertainty (Bayesian)",
+      "description": "Bayesian estimate of a win rate from won and lost counts: the posterior mean and a credible interval, and optionally the chance that one segment's or rep's win rate beats another's. Exact (no random draws). Small samples get honest, wide intervals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "won": {
+            "type": "integer",
+            "description": "Deals won.",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "lost": {
+            "type": "integer",
+            "description": "Deals lost.",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "compare_won": {
+            "type": "integer",
+            "description": "Won deals for a second group to compare (optional).",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "compare_lost": {
+            "type": "integer",
+            "description": "Lost deals for the second group.",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "prior": {
+            "type": "string",
+            "enum": [
+              "uniform",
+              "jeffreys",
+              "benchmark"
+            ],
+            "description": "uniform = Beta(1,1); jeffreys = Beta(0.5,0.5); benchmark = centred on the wiki's new-business win rate (19%) with the weight of 10 deals. Default uniform."
+          },
+          "credible_pct": {
+            "type": "integer",
+            "enum": [
+              80,
+              90,
+              95
+            ],
+            "description": "Width of the credible interval (default 90)."
+          }
+        },
+        "required": [
+          "won",
+          "lost"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "won": 0,
+        "lost": 0
+      },
+      "key": "tools.revops_estimate_win_rate.get"
+    }
+  ]
+}

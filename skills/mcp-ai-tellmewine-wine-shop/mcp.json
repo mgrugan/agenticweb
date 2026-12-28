@@ -7,7 +7,7 @@
     {
       "name": "recommend_wines",
       "title": "Recommend wines",
-      "description": "Nora picks wines in stock at Singapore shops for an occasion, a dish or a budget, with the reason for each pick. Returns up to 5 wines with price (SGD) and a page link.",
+      "description": "Nora picks wines in stock at Singapore shops for an occasion, a dish or a budget, with the reason for each pick. Returns up to 5 wines (more for a party) with price (SGD) and a page link. Give whatever the user said: occasion or food, budget per bottle or a total for several bottles, wine type, taste. With bottles, also returns bottle_plan: which wines and how many, adding up within the total. When the user gave little, the reply includes ask_user: a question worth asking before the final pick.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -27,6 +27,31 @@
             "type": "number",
             "exclusiveMinimum": 0,
             "maximum": 100000
+          },
+          "total_budget_sgd": {
+            "description": "Budget for all the bottles together in SGD, e.g. 500 for 10 bottles",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000
+          },
+          "bottles": {
+            "description": "How many bottles in all, e.g. 10 for a party",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "wine_type": {
+            "description": "Only this type of wine",
+            "type": "string",
+            "enum": [
+              "red",
+              "white",
+              "rose",
+              "sparkling",
+              "champagne",
+              "dessert",
+              "orange"
+            ]
           },
           "preferences": {
             "description": "Style, grape, region or taste, e.g. [\"not too sweet\", \"Pinot Noir\"]",
@@ -55,7 +80,7 @@
     {
       "name": "search_wines",
       "title": "Search wines",
-      "description": "Find wines sold in Singapore by name, type, country, region, grape or price range (SGD). Returns up to 10 wines, in-stock first.",
+      "description": "Find wines sold in Singapore by name, type, country, region, grape or price range (SGD). Returns up to 10 wines, in-stock first; sort by price for the cheapest or the dearest.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -110,6 +135,16 @@
             "minimum": 1,
             "maximum": 10
           },
+          "sort": {
+            "default": "relevance",
+            "description": "'price_asc' for the cheapest first (e.g. \"as cheap as possible\"), 'price_desc' for the dearest first",
+            "type": "string",
+            "enum": [
+              "relevance",
+              "price_asc",
+              "price_desc"
+            ]
+          },
           "language": {
             "default": "en",
             "description": "Reply language: 'en' English or 'zh' Simplified Chinese.",
@@ -126,6 +161,34 @@
         "limit": 3
       },
       "key": "finance.wine_shop_search_wines.search"
+    },
+    {
+      "name": "get_weekly_tasting_calendar",
+      "title": "Weekly tasting calendar / 本週品飲週曆",
+      "description": "This week's biodynamic wine-tasting calendar for Singapore: which days are fruit, flower, leaf or root days, computed from the moon's position against the constellations, with a calendar image. Published every Sunday 18:00 SGT for the coming week. 生物動力法品飲週曆：本週哪天是果日、花日、葉日、根日，依月亮在星座中的位置計算，附週曆圖；每週日 18:00（新加坡時間）發布下一週。",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "date": {
+            "description": "YYYY-MM-DD; returns the Monday–Sunday week containing it. Default: today in Singapore.",
+            "type": "string",
+            "maxLength": 10
+          },
+          "language": {
+            "default": "zh",
+            "description": "'zh' Traditional Chinese (default) or 'en' English.",
+            "type": "string",
+            "enum": [
+              "zh",
+              "en"
+            ]
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.wine_shop_get_weekly_tasting_calendar.get"
     }
   ]
 }

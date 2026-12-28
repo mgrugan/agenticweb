@@ -6,13 +6,13 @@ Open data published by dashboard.plano.gov: search its datasets and read their r
 - **Website:** https://dashboard.plano.gov
 - **API:** https://dashboard.plano.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### PD - Annual Citizen Survey
 
-`government.dashboard_plano_data_top1.get` · `GET /resource/26i3-3s7m.json` · passed 3/3 live tests, ~263 ms
+`government.dashboard_plano_data_top1.get` · `GET /resource/26i3-3s7m.json` · passed 3/3 live tests, ~1820 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### PD - Monthly Satisfaction w/ Police
 
-`government.dashboard_plano_data_top2.get` · `GET /resource/kpry-m7ac.json` · passed 3/3 live tests, ~357 ms
+`government.dashboard_plano_data_top2.get` · `GET /resource/kpry-m7ac.json` · passed 3/3 live tests, ~3408 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Lead & Copper Samples Data
 
-`government.dashboard_plano_data_top3.get` · `GET /resource/fgnq-6nd3.json` · passed 3/3 live tests, ~272 ms
+`government.dashboard_plano_data_top3.get` · `GET /resource/fgnq-6nd3.json` · passed 3/3 live tests, ~579 ms
 
 Lead & Copper Samples Data.
 
@@ -53,7 +53,7 @@ Example:
 
 ### Plano PSC Data
 
-`government.dashboard_plano_data_top4.get` · `GET /resource/rtky-7573.json` · passed 3/3 live tests, ~450 ms
+`government.dashboard_plano_data_top4.get` · `GET /resource/rtky-7573.json` · passed 3/3 live tests, ~696 ms
 
 Example:
 
@@ -66,7 +66,7 @@ Example:
 
 ### Search the datasets published on dashboard.plano.gov
 
-`government.dashboard_plano_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~90 ms
+`government.dashboard_plano_data_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~84 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -89,7 +89,7 @@ Example:
 
 ### Get rows from any dataset on dashboard.plano.gov
 
-`government.dashboard_plano_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~243 ms
+`government.dashboard_plano_data_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~2904 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

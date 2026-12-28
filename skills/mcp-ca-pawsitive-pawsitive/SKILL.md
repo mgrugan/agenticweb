@@ -2,7 +2,7 @@
 
 6,614 sourced pet answers for dogs, cats and more species. 7 universal MCP tools, CC BY 4.0.
 
-Hosted MCP server `https://pawsitive.ca/mcp`, listed in the official MCP registry as `ca.pawsitive/pawsitive`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://pawsitive.ca/mcp`, listed in the official MCP registry as `ca.pawsitive/pawsitive`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

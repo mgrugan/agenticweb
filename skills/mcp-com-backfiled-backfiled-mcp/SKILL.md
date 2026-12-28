@@ -1,0 +1,14 @@
+# Backfiled: Sovereign AI Data & Verifiable RL Exchange
+
+12 ungated tools for AI archive valuation, local PII redaction, RLVR specs, and deal intake.
+
+Hosted MCP server `https://backfiled.com/mcp`, listed in the official MCP registry as `com.backfiled/backfiled-mcp`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Estimate what an archive is worth** (`shopping.backfiled_mcp_estimate_dataset_value.get`): Estimate what a company's operating records could license for. Returns modelled USD ranges for one lab, four labs, a timed exclusive and a permanent exclusive, the seller's share after Backfiled's 30% midpoint commission, what moves the price, and a link that opens the same estimate on the website. Modelled ranges, not offers.
+- **Check rights and privacy risk** (`shopping.backfiled_mcp_assess_legal_and_pii_risk.get`): Ask eight questions about who owns the records, client NDAs, HR and privileged files, patient data and bankruptcy before anything is packaged. Ask the person. Do not guess an answer for them. Returns the questions still open, and a red, yellow or green rating once all eight are answered. An answer that rules a sale out is reported at once. Based on US law. Triage, not legal advice.
+- **See what buyers look for** (`shopping.backfiled_mcp_browse_buyer_demand_rfps.get`): List the kinds of archives AI teams look for in Q1 2027: the records needed, how many linked systems, what must be removed, and Backfiled's modelled price range. These are categories. They are not named buyers, signed contracts or open RFPs.
+- **Search public AI data deals** (`shopping.backfiled_mcp_search_public_deal_benchmark.search`): Search public records of AI data deals, such as Spirit Airlines, Wiley, Reddit and News Corp, and a few funding rounds. A figure appears only when a linked page shows it, with what it measures, the words quoted from that page and the day they were last found there. Backfiled was not a party to any of these deals.
+- **Inspect a sample RL task** (`shopping.backfiled_mcp_inspect_rl_trajectory_schema.get`): Get a complete sample RL task: the starting files, the expert's steps, the expected result and the grader's output. Samples are illustrative and exist for construction, hardware BOM, property tax and HVACR.
+- **Draft a request for training data** (`shopping.backfiled_mcp_draft_data_request.get`): For AI teams. Turn what a team needs into a one-page request: a modelled budget, the size of the sample to test first, how many tasks to check before accepting a delivery, and which proof comes with it. Returns the text and a private link that opens it. Ask the person. Do not guess an answer for them. Call it with what you know to get the questions that are left. Nothing is sent or stored.

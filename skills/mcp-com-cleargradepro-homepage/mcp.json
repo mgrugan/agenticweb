@@ -1,0 +1,283 @@
+{
+  "name": "com.cleargradepro/homepage",
+  "title": "Clear Grade",
+  "description": "Clear Grade site work, local costs, material quantities and private project updates in WA.",
+  "url": "https://cleargradepro.com/mcp",
+  "tools": [
+    {
+      "name": "find_similar_projects",
+      "title": "Find related work and photos",
+      "description": "Search public project descriptions and photo captions by work type, material or feature. Gallery photos alone do not establish the contractor, job location, date or cost.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9 &'(),./+-]{2,100}$",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Short English search terms. Omit customer details, addresses and links."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 3,
+            "description": "Maximum number of matching results to return, from 1 to 5. Defaults to 3."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.homepage_find_similar_projects.search"
+    },
+    {
+      "name": "get_estimate_range",
+      "title": "Estimate a project budget",
+      "description": "Estimate a local market budget. For driveways give area or dimensions, for French drains length, for mulching acres. Other services use project benchmarks. USD only. Never promise a final price. Do not include contact details.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "service"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "land-clearing",
+              "forestry-mulching",
+              "stump-removal",
+              "stump-grinding",
+              "excavation",
+              "yard-leveling",
+              "yard-drainage",
+              "french-drain",
+              "gravel-driveway-installation",
+              "concrete-driveway-removal"
+            ],
+            "description": "One service. Use gravel-driveway-installation only for an installation."
+          },
+          "length_ft": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 100000,
+            "description": "Length in feet."
+          },
+          "width_ft": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 100000,
+            "description": "Width in feet."
+          },
+          "area_sq_ft": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 10000000,
+            "description": "Area in square feet instead of length and width."
+          },
+          "acres": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 10000,
+            "description": "Acres for forestry-mulching only."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "service": "land-clearing"
+      },
+      "key": "tools.homepage_get_estimate_range.get"
+    },
+    {
+      "name": "check_availability",
+      "title": "Check visit request dates",
+      "description": "Check which dates can be requested in the next 60 days, Pacific time. No live availability or guaranteed appointment times.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "Desired date in Pacific time. Use YYYY-MM-DD."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.homepage_check_availability.get"
+    },
+    {
+      "name": "get_required_measurements",
+      "title": "What to measure and photograph",
+      "description": "Get the dimensions, photo views and scope questions useful for this job. Ask only for missing information. Do not provide names, contact details or photos to this lookup.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "land-clearing",
+              "forestry-mulching",
+              "stump-removal",
+              "stump-grinding",
+              "excavation",
+              "yard-leveling",
+              "yard-drainage",
+              "french-drain",
+              "gravel-driveway-installation",
+              "concrete-driveway-removal",
+              "other"
+            ],
+            "description": "Work type. Use other to clarify an unlisted job."
+          }
+        },
+        "required": [
+          "service"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "service": "land-clearing"
+      },
+      "key": "tools.homepage_get_required_measurements.get"
+    },
+    {
+      "name": "compare_service_options",
+      "title": "Compare two approaches to a project",
+      "description": "Start with a service for a suggested comparison. Or name a second service in compare_with. Use parameters and compare_parameters for separate cost scenarios. Keep each scope and pricing basis together. Never total or promise these figures.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "land-clearing",
+              "forestry-mulching",
+              "stump-removal",
+              "stump-grinding",
+              "excavation",
+              "yard-leveling",
+              "yard-drainage",
+              "french-drain",
+              "gravel-driveway-installation",
+              "concrete-driveway-removal",
+              "other"
+            ],
+            "description": "Work type. Use other to clarify an unlisted job."
+          },
+          "compare_with": {
+            "type": "string",
+            "enum": [
+              "land-clearing",
+              "forestry-mulching",
+              "stump-removal",
+              "stump-grinding",
+              "excavation",
+              "yard-leveling",
+              "yard-drainage",
+              "french-drain",
+              "gravel-driveway-installation",
+              "concrete-driveway-removal"
+            ],
+            "description": "Optional second service. Repeat the first only to compare different inputs."
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "length_ft": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 100000,
+                "description": "Length in feet."
+              },
+              "width_ft": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 100000,
+                "description": "Width in feet."
+              },
+              "area_sq_ft": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 10000000,
+                "description": "Area in square feet instead of length and width."
+              },
+              "acres": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 10000,
+                "description": "Acres for forestry-mulching only."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional get_estimate_range inputs for this option only. Omit the service field."
+          },
+          "compare_parameters": {
+            "type": "object",
+            "properties": {
+              "length_ft": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 100000,
+                "description": "Length in feet."
+              },
+              "width_ft": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 100000,
+                "description": "Width in feet."
+              },
+              "area_sq_ft": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 10000000,
+                "description": "Area in square feet instead of length and width."
+              },
+              "acres": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 10000,
+                "description": "Acres for forestry-mulching only."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional get_estimate_range inputs for this option only. Omit the service field."
+          }
+        },
+        "required": [
+          "service"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "service": "land-clearing"
+      },
+      "key": "tools.homepage_compare_service_options.get"
+    },
+    {
+      "name": "get_financing_options",
+      "title": "Check payment and financing options",
+      "description": "Read published payment information for this company. Never collect financial details, apply for a loan or imply approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.homepage_get_financing_options.get"
+    }
+  ]
+}

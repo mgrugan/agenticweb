@@ -2,7 +2,7 @@
 
 US and Canadian campgrounds and RV parks that fit a trip, as cards and a map, every fact sourced.
 
-Hosted MCP server `https://camplore.co/mcp`, listed in the official MCP registry as `co.camplore/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://camplore.co/mcp`, listed in the official MCP registry as `co.camplore/mcp`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

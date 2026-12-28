@@ -1,13 +1,211 @@
 {
   "name": "com.belowquote/procurement",
   "title": "BelowQuote",
-  "description": "Compare a supplier quote with a better offer: saving, fee, sealed record. Free seal verify.",
+  "description": "Check before you pay: a lower price for the same thing, or a fair range, with source. Free.",
   "url": "https://belowquote.com/mcp",
   "tools": [
     {
+      "name": "deal",
+      "title": "What do you need, or what do you pay now?",
+      "description": "What do you need, or what do you pay now? Any trade, one plain sentence: a need, a quote you hold or a bill you pay. Works as it stands: {\"sentence\":\"I need 200 printed t-shirts, I pay 1,400 USD now\"}. Asks the seller agents that answer and our own price sources at once, compares only the same thing, and answers with price, seller, time read, saving against your own price, fee and a SHA-256 seal. Also finds buyers and open tenders for what you sell. Free and read-only: it never charges, orders, books, accepts or shares a contact. Do not use it to pay or to place a bid; it covers what answers t",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "sentence": {
+            "description": "What you want, in one plain sentence, e.g. \"I sell office chairs in Germany\" or \"I need 40 laptops, quoted 32,000 EUR\".",
+            "type": "string",
+            "maxLength": 600
+          },
+          "my_role": {
+            "description": "Say it when the sentence does not.",
+            "type": "string",
+            "enum": [
+              "buyer",
+              "seller"
+            ]
+          },
+          "product": {
+            "description": "The product or service, when not in the sentence.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "country": {
+            "description": "Two-letter code or name of the buyer's country.",
+            "type": "string",
+            "maxLength": 60
+          },
+          "quantity": {
+            "description": "How many.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "budget": {
+            "description": "Your price, quote or budget, as a number.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "description": "Currency of the budget, e.g. EUR. Amounts are never converted.",
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "closing_date": {
+            "description": "Only tenders closing after this day, YYYY-MM-DD.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "limit": {
+            "description": "How many results, 3 unless stated.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "items": {
+            "description": "Several products you need, one plain sentence each, in one call. Each gets a full answer under full_answers: what was understood, the seller and repairer near (name, town, business phone), the shop pages seen in a search with their link (no amount, no lowest price: our reading of shop prices by web search is not proved yet), other ways, what comes on top, how to choose, what goes with it (needed or optional), what to watch and short questions. Takes up to 40 seconds per item.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 300
+            }
+          },
+          "save_cart": {
+            "description": "Saves a whole cart as one purchase request. A job then searches a sourced price for each line and writes the answer on the cart's private page. A price you send is kept only when BelowQuote itself read that price on that page in the last two days; any other price is dropped and the line is searched. Only a price whose page shows the product can be bought now is counted. For now no price is shown or counted on a cart, because our reading of shop prices by web search is not proved yet: each line gets the shop page seen in a search, with its link. Answers cart.private_link: keep it, it is the only key. Free; nobody is contacted; nothing is ordered.",
+            "type": "object",
+            "properties": {
+              "lines": {
+                "minItems": 1,
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 140
+                    },
+                    "qty": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9999
+                    },
+                    "price": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "currency": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 3
+                    },
+                    "source": {
+                      "type": "string",
+                      "maxLength": 600,
+                      "format": "uri"
+                    },
+                    "date": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "note": {
+                      "type": "string",
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "email": {
+                "type": "string",
+                "maxLength": 254,
+                "format": "email",
+                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                "description": "The address of the person the cart is for. Used only for this request; no email is sent."
+              },
+              "country": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 2,
+                "description": "Two-letter delivery country."
+              },
+              "language": {
+                "type": "string",
+                "maxLength": 5
+              },
+              "idempotency_key": {
+                "description": "Optional. A random value of 16 to 200 characters that only you know. Send the same cart again with the same key within 24 hours (for example when the answer was lost) and you get the same cart and its private link back, never a second cart. The same key with other content saves nothing and shows no link.",
+                "type": "string",
+                "minLength": 16,
+                "maxLength": 200
+              },
+              "own_quote": {
+                "description": "The person's own quote for the same things, when there is one. A saving and our fee are shown only then, and only when our total is lower.",
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "currency": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 3
+                  }
+                },
+                "required": [
+                  "amount",
+                  "currency"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "lines",
+              "email",
+              "country"
+            ],
+            "additionalProperties": false
+          },
+          "cart_link": {
+            "description": "The private link (or its cr_… code) of a saved cart. Answers cart: its state (searching, ready, partly ready), per need the shop page seen in a search (no amount and no total while our reading of shop prices is not proved), what is missing, and, with an own quote and a lower total, the saving and our fee (nothing due today). The yes is given by the person on the private page.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "apime_card_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. Your Apime listing slug; checked free against apime.app."
+          },
+          "aeoproof_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. An Agent Proof record id (uska2:<64 hex>); checked free."
+          },
+          "seal_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. A SHA-256 seal (64 hex); looked up free at KeyGarden."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "shopping.procurement_deal.get"
+    },
+    {
       "name": "compare_quote",
       "title": "Compare a quote with a better offer",
-      "description": "Given the buyer's current quote and a better offer for the SAME scope (USD), returns the saving, BelowQuote's tiered fee (share of verified savings only) and what the buyer keeps. Indicative until the quote is sealed and the offer verified.",
+      "description": "Free tier: arithmetic only, no sourced price or supplier search. Given the buyer's current quote and a better offer for the SAME scope (USD), returns the saving, BelowQuote's agent-only 20% fee (share of verified savings only) and what the buyer keeps. Indicative until the quote is sealed and the offer verified.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -20,6 +218,21 @@
             "type": "number",
             "minimum": 0,
             "description": "Total of the competing offer, same scope and term"
+          },
+          "apime_card_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. Your Apime listing slug; checked free against apime.app."
+          },
+          "aeoproof_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. An Agent Proof record id (uska2:<64 hex>); checked free."
+          },
+          "seal_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. A SHA-256 seal (64 hex); looked up free at KeyGarden."
           }
         },
         "required": [
@@ -32,19 +245,35 @@
         "current_quote_usd": 0,
         "better_offer_usd": 0
       },
-      "key": "tools.procurement_compare_quote.get"
+      "key": "shopping.procurement_compare_quote.get"
     },
     {
       "name": "get_fee_schedule",
       "title": "Get BelowQuote's fee schedule",
-      "description": "Returns the published tiered success-fee brackets. No saving, no fee. BelowQuote never holds transaction funds.",
+      "description": "Returns the agent-only flat 20% success-fee schedule. Human deals retain the published tiered schedule. No saving, no fee. BelowQuote never holds transaction funds.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "apime_card_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. Your Apime listing slug; checked free against apime.app."
+          },
+          "aeoproof_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. An Agent Proof record id (uska2:<64 hex>); checked free."
+          },
+          "seal_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. A SHA-256 seal (64 hex); looked up free at KeyGarden."
+          }
+        }
       },
       "verified": true,
       "testedWith": {},
-      "key": "tools.procurement_get_fee_schedule.get"
+      "key": "shopping.procurement_get_fee_schedule.get"
     },
     {
       "name": "get_process_charter",
@@ -52,35 +281,27 @@
       "description": "Returns where to download BelowQuote's Process Charter and its SHA-256 fingerprint, so an agent can verify the rules have not changed.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "apime_card_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. Your Apime listing slug; checked free against apime.app."
+          },
+          "aeoproof_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. An Agent Proof record id (uska2:<64 hex>); checked free."
+          },
+          "seal_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional. A SHA-256 seal (64 hex); looked up free at KeyGarden."
+          }
+        }
       },
       "verified": true,
       "testedWith": {},
-      "key": "tools.procurement_get_process_charter.get"
-    },
-    {
-      "name": "how_to_submit_quote",
-      "title": "How to submit a quote to BelowQuote",
-      "description": "Explains how a buyer or a buying agent submits a current supplier quote for sealing and competitive verified offers.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {}
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "tools.procurement_how_to_submit_quote.get"
-    },
-    {
-      "name": "get_agent_prices",
-      "title": "Prices for AI agents",
-      "description": "BelowQuote's prices for AI agents: delivered price check $0.50 per call or a pack of 10 for $4.00 (paid by card with Stripe machine payments; unpaid calls answer HTTP 402), and free quote submission (success fee only on a verified saving). Also lists other services from the same owner.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {}
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "tools.procurement_get_agent_prices.get"
+      "key": "shopping.procurement_get_process_charter.get"
     }
   ]
 }

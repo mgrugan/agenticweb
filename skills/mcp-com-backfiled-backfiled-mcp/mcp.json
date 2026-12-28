@@ -1,0 +1,501 @@
+{
+  "name": "com.backfiled/backfiled-mcp",
+  "title": "Backfiled: Sovereign AI Data & Verifiable RL Exchange",
+  "description": "12 ungated tools for AI archive valuation, local PII redaction, RLVR specs, and deal intake.",
+  "url": "https://backfiled.com/mcp",
+  "tools": [
+    {
+      "name": "estimate_dataset_value",
+      "title": "Estimate what an archive is worth",
+      "description": "Estimate what a company's operating records could license for. Returns modelled USD ranges for one lab, four labs, a timed exclusive and a permanent exclusive, the seller's share after Backfiled's 30% midpoint commission, what moves the price, and a link that opens the same estimate on the website. Modelled ranges, not offers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vertical": {
+            "type": "string",
+            "enum": [
+              "construction",
+              "hardware_bom",
+              "hvacr_industrial",
+              "bankruptcy_363",
+              "real_estate_tax",
+              "accounting_erp",
+              "software_repos",
+              "logistics_freight",
+              "field_service",
+              "legal_ops_non_privileged",
+              "healthcare_admin_non_phi",
+              "enterprise_support",
+              "biotech_cro_assay",
+              "aerospace_automotive",
+              "generic_marketing_raw"
+            ],
+            "description": "Industry the records come from."
+          },
+          "desk_headcount": {
+            "type": "number",
+            "description": "People who work in these systems day to day, 1 to 500 (alias: staff). Default 45."
+          },
+          "staff": {
+            "type": "number",
+            "description": "Alias for desk_headcount."
+          },
+          "years_history": {
+            "type": "number",
+            "description": "Years of records, 1 to 20 (alias: years). Default 8."
+          },
+          "years": {
+            "type": "number",
+            "description": "Alias for years_history."
+          },
+          "linked_systems_count": {
+            "type": "number",
+            "description": "Systems that share job, PO or ticket numbers, 1 to 10 (alias: systems). Default 5. Linked and RL pricing needs at least 3."
+          },
+          "systems": {
+            "type": "number",
+            "description": "Alias for linked_systems_count."
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "raw_scrubbed",
+              "linked_archive",
+              "rl_env"
+            ],
+            "description": "Format sold: raw_scrubbed is one cleaned system, linked_archive is several joined, rl_env adds tasks with automatic graders. Default rl_env."
+          },
+          "outcome_paired": {
+            "type": "boolean",
+            "description": "Whether records show how things ended, such as final invoices, approvals or test results. Default true."
+          },
+          "clean_title": {
+            "type": "boolean",
+            "description": "Whether ownership is confirmed and a local redaction report is clean. Default true."
+          },
+          "exclusivity": {
+            "type": "string",
+            "enum": [
+              "non_exclusive",
+              "timed_exclusive",
+              "exclusive"
+            ],
+            "description": "License structure (alias: license). Default non_exclusive."
+          },
+          "license": {
+            "type": "string",
+            "enum": [
+              "non_exclusive",
+              "timed_exclusive",
+              "exclusive"
+            ],
+            "description": "Alias for exclusivity."
+          }
+        },
+        "required": [
+          "vertical"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "vertical": "construction"
+      },
+      "key": "shopping.backfiled_mcp_estimate_dataset_value.get"
+    },
+    {
+      "name": "assess_legal_and_pii_risk",
+      "title": "Check rights and privacy risk",
+      "description": "Ask eight questions about who owns the records, client NDAs, HR and privileged files, patient data and bankruptcy before anything is packaged. Ask the person. Do not guess an answer for them. Returns the questions still open, and a red, yellow or green rating once all eight are answered. An answer that rules a sale out is reported at once. Based on US law. Triage, not legal advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q1_dataOwnership": {
+            "type": "string",
+            "enum": [
+              "sole_work_product",
+              "mixed_client_deliverables",
+              "third_party_licensed_mostly",
+              "prior_exclusive_grant"
+            ],
+            "description": "Who owns the records you want to license? sole_work_product: Our company made them in the course of its own work; mixed_client_deliverables: Mostly ours, with some files that clients gave us; third_party_licensed_mostly: Mostly files that clients or vendors own; prior_exclusive_grant: We already gave another buyer exclusive rights to them."
+          },
+          "q2_clientNdaExposure": {
+            "type": "string",
+            "enum": [
+              "none",
+              "selective_nda_clients",
+              "blanket_all_clients_nda"
+            ],
+            "description": "Do client contracts or NDAs limit what you can do with these records? none: No, nothing covers these records; selective_nda_clients: Yes, for some clients, and we can list them; blanket_all_clients_nda: Yes, for every client."
+          },
+          "q3_employeeHrOverlap": {
+            "type": "string",
+            "enum": [
+              "none",
+              "mixed_in_exports",
+              "hr_payroll_primary"
+            ],
+            "description": "Are there HR, payroll or medical-leave files in the export, or personal messages? none: No, those are already left out; mixed_in_exports: Some are mixed in with email, chat or shared drives; hr_payroll_primary: Yes, that is most of what we have."
+          },
+          "q4_privilegedOrLawFirmClientFiles": {
+            "type": "string",
+            "enum": [
+              "none",
+              "incidental_inhouse_counsel_threads",
+              "law_firm_client_matter_files"
+            ],
+            "description": "Are there messages with lawyers, or a law firm's client files? none: No; incidental_inhouse_counsel_threads: Some messages with our own lawyers; law_firm_client_matter_files: Yes, a law firm's client matter files."
+          },
+          "q5_regulatedPhiOrPci": {
+            "type": "string",
+            "enum": [
+              "none",
+              "non_phi_admin_only",
+              "contains_hipaa_phi_or_glba_raw"
+            ],
+            "description": "Is there patient data, or raw consumer financial data? none: No; non_phi_admin_only: We work in healthcare, but these are supply or facilities records; contains_hipaa_phi_or_glba_raw: Yes, patient records or consumer financial files."
+          },
+          "q6_thirdPartyVendorIp": {
+            "type": "string",
+            "enum": [
+              "none",
+              "isolated_folders",
+              "embedded_proprietary_binaries"
+            ],
+            "description": "Are licensed software, SDKs or stock libraries saved in the same folders? none: No; isolated_folders: Yes, in folders we can leave out; embedded_proprietary_binaries: Yes, mixed in throughout."
+          },
+          "q7_bankruptcyOrUnionStatus": {
+            "type": "string",
+            "enum": [
+              "operating_non_union",
+              "operating_unionized",
+              "section_363_non_union",
+              "section_363_unionized"
+            ],
+            "description": "Is the business operating or in a Chapter 7 or 11 case, and is there a union? operating_non_union: Operating, no union; operating_unionized: Operating, with a union; section_363_non_union: In bankruptcy, no union; section_363_unionized: In bankruptcy, with a union."
+          },
+          "q8_redactionDeployment": {
+            "type": "string",
+            "enum": [
+              "local_zero_upload_cli",
+              "internal_scripts_only",
+              "cloud_broker_upload"
+            ],
+            "description": "Where will names and account numbers be removed? local_zero_upload_cli: On our own machines, with the open-source tool; internal_scripts_only: On our own machines, with our own scripts; cloud_broker_upload: On a broker's servers, after we upload the files."
+          },
+          "data_sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Systems the records come from, such as procore, quickbooks or email. This and the yes/no fields below settle some of the questions. They never settle all eight."
+          },
+          "has_client_ndas": {
+            "type": "boolean",
+            "description": "Whether any client contract or NDA covers the records."
+          },
+          "has_employee_hr": {
+            "type": "boolean",
+            "description": "Whether HR, payroll or medical-leave files are in the export."
+          },
+          "has_law_firm_client_files": {
+            "type": "boolean",
+            "description": "Whether a law firm's client files are in the export."
+          },
+          "has_hipaa_phi": {
+            "type": "boolean",
+            "description": "Whether patient information is in the export."
+          },
+          "bankruptcy_estate": {
+            "type": "boolean",
+            "description": "Whether the business is in a Chapter 7 or 11 case."
+          },
+          "unionized": {
+            "type": "boolean",
+            "description": "Whether any staff are in a union."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.backfiled_mcp_assess_legal_and_pii_risk.get"
+    },
+    {
+      "name": "browse_buyer_demand_rfps",
+      "title": "See what buyers look for",
+      "description": "List the kinds of archives AI teams look for in Q1 2027: the records needed, how many linked systems, what must be removed, and Backfiled's modelled price range. These are categories. They are not named buyers, signed contracts or open RFPs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vertical": {
+            "type": "string",
+            "enum": [
+              "construction",
+              "hardware_bom",
+              "hvacr_industrial",
+              "bankruptcy_363",
+              "real_estate_tax",
+              "accounting_erp",
+              "software_repos",
+              "logistics_freight",
+              "field_service",
+              "legal_ops_non_privileged",
+              "healthcare_admin_non_phi",
+              "enterprise_support",
+              "biotech_cro_assay",
+              "aerospace_automotive",
+              "generic_marketing_raw"
+            ],
+            "description": "Industry the records come from."
+          },
+          "buyer_segment": {
+            "type": "string",
+            "enum": [
+              "rl_gym",
+              "frontier_lab",
+              "vertical_ai"
+            ]
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "rl_environment",
+              "linked_multi_system",
+              "cad_bim_structured",
+              "telemetry_work_orders",
+              "financial_reconciliation"
+            ]
+          },
+          "min_budget_usd": {
+            "type": "number",
+            "description": "Hide categories modelled below this amount."
+          },
+          "linked_systems_count": {
+            "type": "number",
+            "description": "Show only categories an archive with this many linked systems can meet."
+          },
+          "requires_verifier": {
+            "type": "boolean"
+          },
+          "search_query": {
+            "type": "string"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.backfiled_mcp_browse_buyer_demand_rfps.get"
+    },
+    {
+      "name": "search_public_deal_benchmarks",
+      "title": "Search public AI data deals",
+      "description": "Search public records of AI data deals, such as Spirit Airlines, Wiley, Reddit and News Corp, and a few funding rounds. A figure appears only when a linked page shows it, with what it measures, the words quoted from that page and the day they were last found there. Backfiled was not a party to any of these deals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to look for, such as a company, a publisher or a kind of record."
+          },
+          "vertical": {
+            "type": "string",
+            "description": "Kind of business, such as media_archive or academic_technical."
+          },
+          "year": {
+            "type": "number",
+            "description": "Year the deal was announced or reported."
+          },
+          "with_figure_only": {
+            "type": "boolean",
+            "description": "Leave out deals whose price nobody has published. Default false."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.backfiled_mcp_search_public_deal_benchmark.search"
+    },
+    {
+      "name": "inspect_rl_trajectory_schema",
+      "title": "Inspect a sample RL task",
+      "description": "Get a complete sample RL task: the starting files, the expert's steps, the expected result and the grader's output. Samples are illustrative and exist for construction, hardware BOM, property tax and HVACR.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vertical": {
+            "type": "string",
+            "enum": [
+              "construction",
+              "hardware_bom",
+              "real_estate_tax",
+              "hvacr_industrial"
+            ],
+            "description": "Industry of the sample task."
+          },
+          "trajectory_id": {
+            "type": "string",
+            "enum": [
+              "construction_change_order",
+              "hardware_bom_compliance",
+              "property_tax_equity_comp",
+              "industrial_hvacr_fault"
+            ]
+          },
+          "run_sample_verifier": {
+            "type": "boolean",
+            "description": "Also run the grader on a correct answer. Default true."
+          }
+        },
+        "required": [
+          "vertical"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "vertical": "construction"
+      },
+      "key": "shopping.backfiled_mcp_inspect_rl_trajectory_schema.get"
+    },
+    {
+      "name": "draft_data_request",
+      "title": "Draft a request for training data",
+      "description": "For AI teams. Turn what a team needs into a one-page request: a modelled budget, the size of the sample to test first, how many tasks to check before accepting a delivery, and which proof comes with it. Returns the text and a private link that opens it. Ask the person. Do not guess an answer for them. Call it with what you know to get the questions that are left. Nothing is sent or stored.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "industries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "construction",
+                "hardware_bom",
+                "hvacr_industrial",
+                "field_service",
+                "accounting_erp",
+                "logistics_freight",
+                "real_estate_tax",
+                "software_repos",
+                "enterprise_support",
+                "legal_ops_non_privileged",
+                "healthcare_admin_non_phi",
+                "bankruptcy_363",
+                "biotech_cro_assay",
+                "aerospace_automotive"
+              ]
+            },
+            "description": "Which kinds of business should the records come from? construction: Construction and estimating; hardware_bom: Making electronics or machines; hvacr_industrial: Heating, cooling and plant maintenance; field_service: Repairs and service calls; accounting_erp: Accounting and month-end close; logistics_freight: Freight and dispatch; real_estate_tax: Property valuation and tax appeals; software_repos: Software and incident history; enterprise_support: Customer support; legal_ops_non_privileged: A company's own legal department; healthcare_admin_non_phi: Healthcare supplies and facilities; bankruptcy_363: Companies in bankruptcy; biotech_cro_assay: Biotech, CRO and wet-lab assays; aerospace_automotive: Aerospace and automotive engineering."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "rl_env",
+              "linked_archive",
+              "raw_scrubbed"
+            ],
+            "description": "In what form are the records needed? rl_env: Practice tasks with graders; linked_archive: Linked records; raw_scrubbed: Cleaned files."
+          },
+          "tasks": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 5000,
+            "description": "How many tasks. Only for rl_env."
+          },
+          "frameworks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "harbor",
+                "verifiers",
+                "inspect",
+                "canonical"
+              ]
+            },
+            "description": "Which frameworks the tasks have to run in. Only for rl_env. harbor: Harbor; verifiers: Prime Intellect verifiers; inspect: UK AISI Inspect; canonical: Plain JSON files."
+          },
+          "wrong_tasks_limit_pct": {
+            "type": "integer",
+            "enum": [
+              0,
+              2,
+              5,
+              10
+            ],
+            "description": "Largest share of wrong tasks the team could live with, in percent. 0 means no limit. Only for rl_env."
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "reinforcement_learning",
+                "post_training",
+                "evaluation",
+                "pre_training"
+              ]
+            },
+            "description": "What the records will be used for. reinforcement_learning: Reinforcement learning; post_training: Post-training and fine-tuning; evaluation: Testing a model; pre_training: Pre-training."
+          },
+          "min_systems": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Fewest systems the records must cover."
+          },
+          "min_years": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Fewest years of history."
+          },
+          "outcomes": {
+            "type": "string",
+            "enum": [
+              "required",
+              "preferred"
+            ],
+            "description": "Must every record show how the job ended? required: Yes, every one; preferred: Where they exist."
+          },
+          "license": {
+            "type": "string",
+            "enum": [
+              "non_exclusive",
+              "timed_exclusive",
+              "exclusive"
+            ],
+            "description": "Does the team need the records to itself? non_exclusive: Non-exclusive; timed_exclusive: Exclusive for 6 to 12 months; exclusive: Exclusive for good."
+          },
+          "proofs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "file_hashes",
+                "self_test",
+                "set_aside_list",
+                "ownership",
+                "grader_source",
+                "certificate"
+              ]
+            },
+            "description": "Proof that has to come with the records. May be empty. file_hashes: A hash of every file; self_test: The redaction tool's self-test; set_aside_list: What was set aside, and why; ownership: A signed statement of ownership; grader_source: The source of every grader; certificate: SOC 2 or ISO 27001."
+          },
+          "needed_by": {
+            "type": "string",
+            "enum": [
+              "asap",
+              "three_months",
+              "six_months",
+              "open"
+            ],
+            "description": "When they are needed. asap: As soon as possible; three_months: Within 3 months; six_months: Within 6 months; open: No deadline."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "shopping.backfiled_mcp_draft_data_request.get"
+    }
+  ]
+}

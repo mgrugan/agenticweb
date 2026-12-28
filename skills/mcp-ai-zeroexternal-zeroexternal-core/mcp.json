@@ -1,0 +1,171 @@
+{
+  "name": "ai.zeroexternal/zeroexternal-core",
+  "title": "ZeroExternal MCP Core (curated 14 tools)",
+  "description": "Curated ZeroExternal MCP core: 14 tools for prices, fees, risk, prompt scan and data utils.",
+  "url": "https://zeroexternal.ai/mcp/core",
+  "tools": [
+    {
+      "name": "zeroexternal_token_price",
+      "title": "Token Price Lookup",
+      "description": "Live USD spot price for crypto token tickers (BTC, ETH, SOL and others) from public exchange feeds, with bid/ask and 24h change. Use this when you only need token prices. For Bitcoin mempool fees use zeroexternal_btc_fees; for EVM gas use zeroexternal_gas_price. Paid x402 endpoint GET https://zeroexternal.ai/v1/x402/token-price ($0.001 USDC on Base or Solana).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbols": {
+            "type": "string",
+            "description": "Comma-separated token tickers, e.g. \"BTC,ETH,SOL\". Default \"BTC,ETH,SOL\". Up to 8 symbols."
+          },
+          "payment_signature": {
+            "type": "string",
+            "description": "Optional base64 x402 PAYMENT-SIGNATURE value. Omit it to receive the HTTP 402 payment requirements (price, network, payTo) for this endpoint; this MCP facade never charges by itself."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.zeroexternal_core_zeroexternal_token_price.get"
+    },
+    {
+      "name": "zeroexternal_btc_fees",
+      "title": "Bitcoin Fees",
+      "description": "Current Bitcoin mainnet mempool fee rates in sat/vB for fastest, half-hour, one-hour, economy and minimum confirmation, plus tip height and BTC spot price. Use this to choose a Bitcoin transaction fee. Paid x402 endpoint GET https://zeroexternal.ai/v1/x402/btc-fees ($0.001 USDC).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payment_signature": {
+            "type": "string",
+            "description": "Optional base64 x402 PAYMENT-SIGNATURE value. Omit it to receive the HTTP 402 payment requirements (price, network, payTo) for this endpoint; this MCP facade never charges by itself."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.zeroexternal_core_zeroexternal_btc_fees.get"
+    },
+    {
+      "name": "zeroexternal_gas_price",
+      "title": "Gas Price",
+      "description": "Live Base and Ethereum gas price in gwei, current block numbers and ETH spot price, for estimating EVM transaction fees. Use this for EVM gas; for Bitcoin fees use zeroexternal_btc_fees. Paid x402 endpoint GET https://zeroexternal.ai/v1/x402/gas-price ($0.001 USDC).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payment_signature": {
+            "type": "string",
+            "description": "Optional base64 x402 PAYMENT-SIGNATURE value. Omit it to receive the HTTP 402 payment requirements (price, network, payTo) for this endpoint; this MCP facade never charges by itself."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.zeroexternal_core_zeroexternal_gas_price.get"
+    },
+    {
+      "name": "zeroexternal_prompt_scan",
+      "title": "Prompt Injection Scan",
+      "description": "Scan untrusted text, web excerpts or tool output for prompt injection, secret-exfiltration instructions, hidden Unicode or base64 obfuscation, and malware/RCE patterns. Returns a verdict and findings. Use this before passing third-party content to a model. Paid x402 endpoint https://zeroexternal.ai/v1/x402/prompt-scan ($0.001 USDC).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Untrusted text to scan."
+          },
+          "payment_signature": {
+            "type": "string",
+            "description": "Optional base64 x402 PAYMENT-SIGNATURE value. Omit it to receive the HTTP 402 payment requirements (price, network, payTo) for this endpoint; this MCP facade never charges by itself."
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee"
+      },
+      "key": "data.zeroexternal_core_zeroexternal_prompt_scan.get"
+    },
+    {
+      "name": "zeroexternal_regex_extract",
+      "title": "Regex Extract",
+      "description": "ReDoS-safe extraction of emails, URLs, EVM/Solana/Bitcoin addresses, SHA-256 hashes, ISO dates and numbers from text. Use this to pull structured entities out of text. Paid x402 endpoint https://zeroexternal.ai/v1/x402/util/regex-extract ($0.001 USDC).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to scan."
+          },
+          "types": {
+            "type": "string",
+            "description": "Optional comma-separated list: emails, urls, evm_addresses, solana_addresses, bitcoin_addresses, sha256_hashes, iso_dates, numbers."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum matches per type (default 200)."
+          },
+          "payment_signature": {
+            "type": "string",
+            "description": "Optional base64 x402 PAYMENT-SIGNATURE value. Omit it to receive the HTTP 402 payment requirements (price, network, payTo) for this endpoint; this MCP facade never charges by itself."
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "text": "coffee",
+        "limit": 3
+      },
+      "key": "data.zeroexternal_core_zeroexternal_regex_extract.get"
+    },
+    {
+      "name": "zeroexternal_btc_verify",
+      "title": "Bitcoin Address Verify",
+      "description": "Verify Bitcoin Bech32 / Bech32m address checksums (bc1q, bc1p, tb1), check a 64-hex txid, and verify a Merkle branch. Use this to validate Bitcoin identifiers; to build a Merkle tree from leaves use zeroexternal_merkle_hash. Paid x402 endpoint https://zeroexternal.ai/v1/x402/util/btc-verify ($0.002 USDC).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Bitcoin address to verify."
+          },
+          "txid": {
+            "type": "string",
+            "description": "Optional 64-hex transaction id to check."
+          },
+          "leaf": {
+            "type": "string",
+            "description": "Optional Merkle leaf (64 hex) for branch verification."
+          },
+          "root": {
+            "type": "string",
+            "description": "Optional Merkle root (64 hex)."
+          },
+          "branch": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional Merkle branch of sibling hashes."
+          },
+          "payment_signature": {
+            "type": "string",
+            "description": "Optional base64 x402 PAYMENT-SIGNATURE value. Omit it to receive the HTTP 402 payment requirements (price, network, payTo) for this endpoint; this MCP facade never charges by itself."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.zeroexternal_core_zeroexternal_btc_verify.get"
+    }
+  ]
+}

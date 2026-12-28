@@ -1,0 +1,114 @@
+{
+  "name": "com.biomarkrs/mcp",
+  "title": "BioMarkrs",
+  "description": "Biotech news plus drug, company and condition lookups. Free, read-only, no API key.",
+  "url": "https://biomarkrs.com/mcp",
+  "tools": [
+    {
+      "name": "searchNewsArticles",
+      "title": "Search news articles",
+      "description": "Search BioMarkrs' own published news articles (algorithmically synthesized from public sources such as company releases and regulatory filings, with no human editorial review; stored in BioMarkrs' database), optionally filtered by company, condition, drug, and/or category. Returns published articles only — each with a headline, a short (~200-char) summary, an ISO publication date, the `ticker` and `companyName` of the company the article is mainly about (null when it names none), a pagePath to its BioMarkrs article page (exposed as an absolute url over MCP), and an `origin` naming the source r",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Optional: a company's stock ticker symbol (e.g. \"URGN\"). Case-insensitive exact match."
+          },
+          "conditionName": {
+            "type": "string",
+            "description": "Optional: a disease/condition name (e.g. \"ulcerative colitis\"). Partial match against condition names."
+          },
+          "drugName": {
+            "type": "string",
+            "description": "Optional: a drug name, brand or generic (e.g. \"obefazimod\", \"Imbruvica\"). Partial match against drug names; falls back to the articles of the companies the drug resolves to (see resolvedCompanies in the result)."
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional: restrict to articles whose source content is classified in this topic category. MUST be one of the exact enum values. Common mappings: \"regulatory approvals\"/\"FDA approvals\" → regulatory_approval; \"regulatory filings\"/\"submissions\" → regulatory_filing; \"CRLs\"/\"rejections\" → regulatory_rejection; \"executive/management changes\" → management_change; \"trial data/readouts\" → clinical_trial_results. There is no \"legal\", \"fda_approval\", or \"guidance\" alias — use these exact names. Counts as a filter on its own.",
+            "enum": [
+              "clinical_trial_results",
+              "clinical_trial_initiation",
+              "clinical_trial_enrollment",
+              "regulatory_approval",
+              "regulatory_filing",
+              "regulatory_update",
+              "regulatory_rejection",
+              "partnership",
+              "acquisition",
+              "financing",
+              "earnings",
+              "guidance_update",
+              "management_change",
+              "conference_presentation",
+              "pre_clinical",
+              "manufacturing",
+              "general_corporate",
+              "other"
+            ]
+          },
+          "fromDate": {
+            "type": "string",
+            "description": "Optional: INCLUSIVE earliest publication day, ISO YYYY-MM-DD (e.g. \"2026-11-01\"). Counts as a filter on its own."
+          },
+          "toDate": {
+            "type": "string",
+            "description": "Optional: INCLUSIVE latest publication day, ISO YYYY-MM-DD. Pair with fromDate to bound a window."
+          },
+          "offset": {
+            "type": "number",
+            "description": "Optional: rows to skip for the next page (0-200) — pass the previous result's `nextOffset`."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max articles to return (1-25, default 10 when filtered / 5 when unfiltered)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.mcp_searchnewsarticles.search"
+    },
+    {
+      "name": "getReportSummary",
+      "title": "Get a report summary",
+      "description": "Get the public executive summary teaser for one BioMarkrs company, drug, or condition research report, along with entity metadata, report date/age, and canonical `pagePath` (exposed as an absolute `url` over MCP). Returns strictly the public `executiveSummary` teaser (no gated deep-dive sections). Resolve names with `lookupCompany`, `lookupDrug`, or `lookupCondition` first when needed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "type": "string",
+            "description": "Which kind of BioMarkrs report to summarize.",
+            "enum": [
+              "company",
+              "drug",
+              "condition"
+            ],
+            "examples": [
+              "company"
+            ]
+          },
+          "identifier": {
+            "type": "string",
+            "description": "For `company`: stock ticker (e.g. \"URGN\") or numeric company ID. For `drug` or `condition`: canonical name (e.g. \"obefazimod\", \"ulcerative colitis\") or numeric canonical ID.",
+            "examples": [
+              "GILD"
+            ]
+          }
+        },
+        "required": [
+          "entityType",
+          "identifier"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "entityType": "company",
+        "identifier": "GILD"
+      },
+      "key": "media.mcp_getreportsummary.get"
+    }
+  ]
+}

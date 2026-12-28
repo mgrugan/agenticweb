@@ -7,7 +7,7 @@
     {
       "name": "search_asia",
       "title": "Find shops by destination and language",
-      "description": "Finds shops and public listings by destination, city and language. Coverage includes Korea, Thailand and Shanghai. Other cities may have only map links.",
+      "description": "Find shops, restaurants or Korean car rental offices. Use destination KR and q such as \"양남돈까스\", \"Jeju car rental\", \"釜山租車\" or \"ソウル レンタカー\". Rental offices provide addresses and public phones only. Thailand and Shanghai coverage varies.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -110,7 +110,11 @@
               "skincare",
               "duty_free",
               "other",
-              "dining"
+              "dining",
+              "cafe",
+              "market",
+              "workshop",
+              "hotel"
             ]
           },
           "q": {
@@ -145,7 +149,7 @@
     {
       "name": "search_stores",
       "title": "Search the Korean directory",
-      "description": "Searches public Korean shop listings by city, area, category or keyword. Directory entries do not guarantee availability or constitute medical advice.",
+      "description": "Find Korean nail salons, beauty shops or a named restaurant by area or branch. Examples: 釜山西面美甲, 弘大美甲, Hongdae nails. Check availability only for a selected store_id. Directory entries do not guarantee availability or constitute medical advice.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -161,11 +165,13 @@
               "gyeonggi",
               "daegu",
               "ulsan",
-              "gangwon"
+              "gangwon",
+              "jeonbuk",
+              "jeonnam"
             ]
           },
           "area": {
-            "description": "Hongdae = seogyo, Seomyeon = bujeon, Jeju Yeon-dong = yeon",
+            "description": "Hongdae = seogyo, Seomyeon = bujeon, Jeju Yeon-dong = yeon, Myeongdong = myeongdong",
             "type": "string",
             "enum": [
               "gyeongju",
@@ -176,7 +182,10 @@
               "sokcho",
               "seogyo",
               "bujeon",
-              "yeon"
+              "yeon",
+              "myeongdong",
+              "jeonju",
+              "yeosu"
             ]
           },
           "category": {
@@ -202,7 +211,12 @@
               "makeup",
               "skincare",
               "duty_free",
-              "other"
+              "other",
+              "dining",
+              "cafe",
+              "market",
+              "workshop",
+              "hotel"
             ]
           },
           "booking_link_only": {
@@ -245,6 +259,146 @@
         "limit": 3
       },
       "key": "travel.pinnori_search_stores.search"
+    },
+    {
+      "name": "plan_korea_day",
+      "title": "Plan a day in Korea",
+      "description": "Plan a day from a hotel in Seoul, Busan or Jeju with nails, food or shopping and a return deadline. Use the public hotel name as base and return_by in local time. Check the return margin. Ambiguous starting points may yield a selection of branches.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "enum": [
+              "busan",
+              "seoul",
+              "jeju"
+            ]
+          },
+          "lang": {
+            "default": "zh-TW",
+            "type": "string",
+            "enum": [
+              "zh-TW",
+              "zh-CN",
+              "ko",
+              "en",
+              "th",
+              "es",
+              "ja"
+            ]
+          },
+          "beauty": {
+            "type": "string",
+            "enum": [
+              "nails",
+              "cosmetics",
+              "lashes",
+              "hair"
+            ]
+          },
+          "interests": {
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "dining",
+                "market",
+                "cafe",
+                "ticket",
+                "water",
+                "culture",
+                "workshop"
+              ]
+            }
+          },
+          "max_leg_minutes": {
+            "default": 90,
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 90
+          },
+          "catalog": {
+            "default": false,
+            "type": "boolean"
+          },
+          "base": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 70,
+            "pattern": "^[^@:/\\\\\\n]+$"
+          },
+          "start": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 70,
+                "pattern": "^[^@:/\\\\\\n]+$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "address": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "query",
+              "name",
+              "address"
+            ],
+            "additionalProperties": false
+          },
+          "stops": {
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 50
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "car",
+              "walk"
+            ]
+          },
+          "geometry": {
+            "default": false,
+            "type": "boolean"
+          },
+          "date": {
+            "type": "string"
+          },
+          "departure": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "return_by": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "city": "busan"
+      },
+      "key": "travel.pinnori_plan_korea_day.get"
     },
     {
       "name": "shanghai_guide",

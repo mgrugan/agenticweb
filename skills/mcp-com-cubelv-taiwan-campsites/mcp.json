@@ -1,0 +1,102 @@
+{
+  "name": "com.cubelv/taiwan-campsites",
+  "title": "Taiwan Campsites",
+  "description": "Find legal campsites in Taiwan, check if a campsite is legal, and see where it will stay dry.",
+  "url": "https://app-api.cubelv.com/mcp/taiwan-campsites",
+  "tools": [
+    {
+      "name": "find_campsites",
+      "title": "Find legal campsites",
+      "description": "Finds campsites in Taiwan that comply with regulations, by area, distance from a point, keyword and kind, and counts compliant and non-compliant campsites by county or township. Data comes from CubeLV's Taiwan open data service (https://cubelv.com/en/mcp/taiwan-campsites/): each call names a method and passes its arguments in args.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "args": {
+            "additionalProperties": true,
+            "description": "Arguments of the method, by name.\n- area: County, city, district or township in Taiwan, in English, Chinese, Japanese, Korean or Vietnamese, such as Miaoli, Nantou County or Ren'ai Township, Nantou\n- lat: Latitude of a point to search around, together with lon\n- lon: Longitude, together with lat\n- radius: Search radius around lat and lon in meters\n- q: Keywords matched against the name and address, mostly in Traditional Chinese, so translate words such as hot spring or farm first. Several words must all match\n- kind: Comma-separated codes, any of them: registered (registered under the campground rules), leisure_farm (leisure farms supervised by the Ministry of Agriculture), public (publicly owned)\n- status: compliant, not_compliant or all. Campsites that are not compliant come with the reason and without contact details\n- hasContact: true for only campsites with a phone number or website\n- limit: Maximum campsites",
+            "type": "object"
+          },
+          "lang": {
+            "description": "Language of data labels and links; default en",
+            "enum": [
+              "en",
+              "ja",
+              "ko",
+              "vi"
+            ],
+            "type": "string"
+          },
+          "method": {
+            "description": "What to get. Arguments marked * are required.\n- campsites: Campsites in Taiwan that the government list marks as compliant with regulations, by area, distance from a point, keyword and kind. Most campsites in Taiwan are not compliant, so only compliant ones are returned unless status says otherwise. Each has why it is legal (kind, registration date), address, phone numbers, website or booking page, a map link and coordinates. The list is the Tourism Administration's nationwide campground data, updated about every three months (data.listDate is its date), plus Tainan City's list of registered campsites with pitch counts. Names and addresses are in Traditional Chinese as published. Prices, vacancies and facilities are not in the data; bookings are made with the campsite. With lat and lon the nearest come first; otherwise campsites with more contact details come first. Args: area, lat (-90 to 90), lon (-180 to 180), radius (1-100000, default 30000), q, kind, status (default compliant), hasContact, limit (1-50, default 10).\n- campsiteAreas: How many campsites are compliant and not compliant with regulations in each county, or in each township when area is a county, most compliant ones first, with the number of each kind. Args: area.",
+            "enum": [
+              "campsites",
+              "campsiteAreas"
+            ],
+            "type": "string"
+          },
+          "offset": {
+            "description": "Where to start in the longest list of the response: page.nextOffset of the previous part, given when the list did not fit; default 0",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "method": "campsites"
+      },
+      "key": "search.taiwan_campsites_find_campsites.search"
+    },
+    {
+      "name": "find_dry_campsites",
+      "title": "Find campsites without rain",
+      "description": "Ranks legal campsites by the forecast for the nights of a camping trip in the next few days, driest townships first and strong wind last, with temperatures, wind and active weather warnings, and shows which of the coming days are dry in an area. Data comes from CubeLV's Taiwan open data service (https://cubelv.com/en/mcp/taiwan-campsites/): each call names a method and passes its arguments in args.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "args": {
+            "additionalProperties": true,
+            "description": "Arguments of the method, by name.\n- area: County, city, district or township in Taiwan, in English, Chinese, Japanese, Korean or Vietnamese, such as Miaoli, Nantou County or Ren'ai Township, Nantou. Omit to compare all of Taiwan\n- date: Check-in date YYYY-MM-DD, Taiwan time; default the coming Saturday, or today when today is Saturday\n- nights: Number of nights\n- kind: Comma-separated codes, any of them: registered (registered under the campground rules), leisure_farm (leisure farms supervised by the Ministry of Agriculture), public (publicly owned)\n- limit: Maximum campsites in total\n- within: Check-in within this many days from today",
+            "type": "object"
+          },
+          "lang": {
+            "description": "Language of data labels and links; default en",
+            "enum": [
+              "en",
+              "ja",
+              "ko",
+              "vi"
+            ],
+            "type": "string"
+          },
+          "method": {
+            "description": "What to get. Arguments marked * are required.\n- campsiteWeather: Compares the forecast for the nights of a camping trip across every township with a legal campsite, driest first and those with strong wind (force 6 or more) after calmer ones, and lists the legal campsites in each. The stay runs from noon on date to noon on the check-out day. Forecasts are the Central Weather Administration's township forecasts, so stays must end within the next 6 days. activeWarnings are the weather warnings in effect now in that county; null means warnings could not be checked, not that there are none. Args: area, date, nights (1-3, default 1), kind, limit (1-50, default 10).\n- campsiteDays: For each of the coming days, a one-night stay from noon to noon: in how many townships of the area with legal campsites the forecast has neither rain nor strong wind (force 6 or more), how many legal campsites those townships have, and which they are. Use it to choose the day, then campsiteWeather for the campsites on that day. Args: area, kind, within (1-5, default 5).",
+            "enum": [
+              "campsiteWeather",
+              "campsiteDays"
+            ],
+            "type": "string"
+          },
+          "offset": {
+            "description": "Where to start in the longest list of the response: page.nextOffset of the previous part, given when the list did not fit; default 0",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "method": "campsiteWeather"
+      },
+      "key": "search.taiwan_campsites_find_dry_campsites.search"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Buy Apple, Steam, PlayStation, Xbox gift cards & game top-ups via RUB SBP with instant PIN codes.
 
-Hosted MCP server `https://cards.cards/api/mcp`, listed in the official MCP registry as `cards.cards/gift-cards`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://cards.cards/api/mcp`, listed in the official MCP registry as `cards.cards/gift-cards`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

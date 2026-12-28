@@ -1,0 +1,12 @@
+# Ribassi: Italian Bankruptcy Auction Lots
+
+Open goods lots of Italian bankruptcy auctions on a repeat sale attempt, with all-in cost. No key.
+
+Hosted MCP server `https://ribassi.feraldaemon.com/mcp`, listed in the official MCP registry as `com.feraldaemon/italian-bankruptcy-auctions`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Open lots on a repeat sale attempt** (`tools.italian_bankruptcy_a_repeat_lots.get`): The open goods lots of Italian bankruptcy auctions on industrialdiscount.it that are on a 2nd or later sale attempt (esperimento), with the minimum offer, the portal's fee line quoted word for word, the all-in cost at the minimum offer, the bid count and the closing time. Filter by category, region, province, town, attempt number, all-in cost, bids and closing day. A lot that failed to sell is listed again at a lower base price, so a high attempt number with no bid is the signal this tool exists for.
+- **Lots that closed with no bid** (`tools.italian_bankruptcy_a_unsold_register.get`): The lots of industrialdiscount.it that closed with no bid (asta deserta) in the last 60 days and wait to be listed again, with the attempt number and the last minimum offer, plus every re-listing Ribassi has observed: the same lot seen on two nights with a higher attempt number, with the minimum offer before and after. Filter by category, region, province, town and attempt number.
+- **Towns where lots close together** (`tools.italian_bankruptcy_a_one_trip.get`): Towns in Italy where three or more re-listed lots close on the same day (Rome time): the number of lots, how many have no bid, the number of different sales, the attempt numbers, the sum of the minimum offers and the all-in sum. One inspection and one transport can serve several lots in one town. Filter by region, province, town and how soon the group closes.
+- **Where to get every lot** (`tools.italian_bankruptcy_a_lot_data_sources.get`): Where to get every lot of both portals (Industrial Discount and the FallcoAste regional court portals) as JSON records, with the description, the photos and the appraisal (perizia) PDF links that Ribassi does not publish. The answer names the official portals (free) and a paid Apify actor by the publisher of this server, and gives the actor input for the filters that you name.

@@ -1,7 +1,7 @@
 {
   "slug": "mcp-co-fastgpu-fastgpu",
   "name": "FastGPU",
-  "description": "Live GPU rental prices, VRAM fit, fine-tune costs, and reserved GPU cluster prices with quotes.",
+  "description": "Measured vLLM tok/s per GPU, Model-to-GPU $/1M-token & fine-tune matrix, live GPU prices & quotes.",
   "category": "tools",
   "homepage": "https://fastgpu.co/gpu-pricing?utm_source=mcp-registry&utm_medium=listing&utm_campaign=q1-2027",
   "apiBase": "https://fastgpu.co/api/mcp",
@@ -32,6 +32,23 @@
       "responseShape": ""
     },
     {
+      "key": "tools.fastgpu_list_llm_serving_speeds.get",
+      "name": "List measured LLM serving speeds per GPU",
+      "description": "How many tokens per second each rented GPU serves with vLLM, timed by FastGPU on real machines for 1, 16, 64 and 256 people asking at once: total output tokens/s, tokens/s per user, median time to first token, inter-token latency, and power draw, with each card's live on-demand rental price, $/1M answer tokens, and direct rental link beside each run. Measured rows only, nothing estimated. No key required. This tool does not rent, reserve or launch GPUs.",
+      "method": "MCP",
+      "path": "/list_llm_serving_speeds",
+      "operationId": "list_llm_serving_speeds",
+      "inputs": [
+        "model",
+        "gpu",
+        "users",
+        "format"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
       "key": "tools.fastgpu_estimate_finetune_cost.get",
       "name": "Estimate what a fine-tune costs on every GPU",
       "description": "For a LoRA, QLoRA or full fine-tune of an open language model on a dataset: the GPU memory it needs, and for every GPU that can hold it, how many of that GPU, how long the run takes and what the whole job costs at that GPU's cheapest rentable live price, billed under its provider's meter, cheapest job first. Time = 8 (full) or 6 (LoRA) x active parameters x tokens / (GPUs x the card's dense 16-bit peak x mfu); mfu is an assumption the caller picks. Each row carries page_url (the GPU's live prices) and rent_url (opens the provider at its own price through a FastGPU redirect that counts the clic",
@@ -53,6 +70,70 @@
       "testedWith": {},
       "tests": [],
       "responseShape": ""
+    },
+    {
+      "key": "tools.fastgpu_plan_gpu_job.get",
+      "name": "Plan GPU job cost, wall-clock runtime, and spot tradeoffs",
+      "description": "Compare exact total job cost, wall-clock runtime, multi-GPU scaling efficiency (1x H100/H200 vs 2x/4x/8x A100/L40S/RTX 4090/RTX 5090), target deadline fit, and on-demand vs spot/interruptible checkpoint tradeoffs across live cloud GPUs. Supports LLM fine-tuning (lora, qlora, full), GRPO reasoning fine-tuning (grpo), Flux/image/video LoRA (image-lora), offline batch LLM inference (batch-inference), and batch document embeddings (batch-embed). Each configuration returns on-demand and spot totals, break-even interruption counts, and direct launch links. Read-only: it does not rent, reserve or lau",
+      "method": "MCP",
+      "path": "/plan_gpu_job",
+      "operationId": "plan_gpu_job",
+      "inputs": [
+        "workload",
+        "model",
+        "params_b",
+        "tokens",
+        "prompts",
+        "group",
+        "completion_tokens",
+        "grpo_base",
+        "image_model",
+        "images",
+        "repeats",
+        "epochs",
+        "steps",
+        "precision",
+        "input_tokens",
+        "output_tokens",
+        "embed_model",
+        "docs",
+        "tokens_per_doc",
+        "deadline",
+        "checkpoint_min",
+        "interruptions",
+        "region"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
+    },
+    {
+      "key": "tools.fastgpu_plan_monthly_inference.get",
+      "name": "Plan 24/7 monthly GPU inference and generation costs",
+      "description": "Compare exact monthly cloud GPU cost, VRAM fit (weights plus KV cache), throughput, unit economics ($/1M tokens, $/clip, $/1K images, $/audio-hr), and flexible hourly clouds vs flat-rate monthly GPU servers across live self-serve providers. Supports always-on open-weight LLM serving (vLLM / SGLang), ComfyUI image and video generation farms (backed by measured Wan 2.2, LTX 2.5, and Z-Image Turbo timings), Whisper audio transcription pipelines, and continuous embedding services. Returns direct launch links, break-even hours for flat monthly servers, and verified commercial API savings. Read-only",
+      "method": "MCP",
+      "path": "/plan_monthly_inference",
+      "operationId": "plan_monthly_inference",
+      "inputs": [
+        "workload",
+        "model",
+        "params_b",
+        "precision",
+        "concurrency",
+        "context",
+        "monthly_tokens",
+        "media_model",
+        "daily_units",
+        "audio_model",
+        "audio_hours_day",
+        "embed_model",
+        "embed_tokens_day",
+        "hours",
+        "region"
+      ],
+      "testedWith": {},
+      "tests": [],
+      "responseShape": ""
     }
   ],
   "rejected": [
@@ -65,11 +146,26 @@
       "operationId": "price_gpu_cluster",
       "path": "/price_gpu_cluster",
       "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "check_gpu_quote",
+      "path": "/check_gpu_quote",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "estimate_creative_gpu_cost",
+      "path": "/estimate_creative_gpu_cost",
+      "reason": "no harmless sample inputs to test with"
+    },
+    {
+      "operationId": "get_model_gpu_matrix",
+      "path": "/get_model_gpu_matrix",
+      "reason": "no harmless sample inputs to test with"
     }
   ],
   "screening": {
-    "toolsHash": "55d091cf527993143fb9c216e02e471a",
-    "screenedAt": "2026-12-21T19:53:44.164Z",
+    "toolsHash": "ffdfd7e2b23234edb7a7d3867be53be8",
+    "screenedAt": "2026-12-28T21:05:14.126Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -78,6 +174,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-21T19:53:44.164Z",
+  "generatedAt": "2026-12-28T21:05:14.126Z",
   "agentVersion": "0.1.0"
 }

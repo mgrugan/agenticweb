@@ -1,0 +1,54 @@
+{
+  "name": "com.cubelv/taiwan-dividends",
+  "title": "Taiwan Dividends",
+  "description": "Taiwan ex-dividend and payment dates: dividend per share, last day to buy, and reminders.",
+  "url": "https://app-api.cubelv.com/mcp/taiwan-dividends",
+  "tools": [
+    {
+      "name": "get_ex_dividend_calendar",
+      "title": "Get the ex-dividend calendar",
+      "description": "Which day Taiwan stocks and ETFs go ex-dividend, the dividend per share, the last day to buy, the payment date and the yield, for given codes or the whole market. Use it for questions such as when 0056 goes ex-dividend, when a stock pays its dividend, how much it pays this time, and what goes ex-dividend or is paid this week. Data comes from the CubeLV Market Data API (https://cubelv.com/en/mcp/taiwan-dividends/): each call names a method and passes its arguments in args.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "args": {
+            "additionalProperties": true,
+            "description": "Arguments of the method, by name.\n- symbols: Comma-separated stock or ETF codes, up to 100, for example 2330,0056; omit for the whole market\n- market: Market; omit for both (TWSE, TPEX)\n- type: Security type; omit for all\n- on: exDate or paymentDate: which date from, to and tradingDays apply to, and the order of the rows\n- from: First date, YYYYMMDD; default today (Taipei)\n- to: Last date, YYYYMMDD, within 400 days of from; default 90 days after from\n- tradingDays: Instead of from and to: today through this many trading days ahead\n- minYield: Only payments whose yield (this payment divided by the latest close) is at least this percentage\n- sort: date (nearest first) or yield (highest yield of the payment first)\n- summary: true adds a one-sentence summary to each row in the language of lang\n- limit: Maximum rows; total is the full count",
+            "type": "object"
+          },
+          "lang": {
+            "description": "Language of data labels and links; default en",
+            "enum": [
+              "en",
+              "ja",
+              "ko",
+              "vi"
+            ],
+            "type": "string"
+          },
+          "method": {
+            "description": "What to get. Arguments marked * are required.\n- exDividends: Ex-dividend dates of TWSE and TPEx stocks and ETFs with the cash per share, lastBuyDate (the last trading day on which a purchase still receives the dividend) and paymentDate, the day the cash is paid. Covers the whole market or given codes. Dates come from the exchanges' schedule and from company announcements, which often name the date and amount months before the exchanges list them, so a stock without a row has no announced date yet. amountPending means the date is announced and the amount is not (common for ETFs). paymentDate comes from the company's announcement, or for ETFs from the fund's distribution record some weeks after the ex-dividend date; it is empty until announced. on=paymentDate selects and sorts rows by paymentDate instead of exDate. yield is this one payment divided by the latest close; annualYield is the yearly dividend yield published by the exchanges, for companies only. With symbols the result also has decided (dividends approved by the board or shareholders whose ex-dividend date is not announced yet), latest (the most recent ex-dividend of codes with none in the range), lastDecided (for codes whose ex-dividend is older than the records, the last approved dividend), noRecord (no dividend in the records, which does not mean they pay none) and unknownSymbols (codes not on TWSE or TPEx). Records with amounts start in August 2026, company payment dates with announcements from October 2026. Amounts are TWD per share or unit before tax, dates YYYYMMDD. Args: symbols, market, type, on (default exDate), from, to, tradingDays (1-20), minYield, sort (default date), summary (default false), limit (1-1000, default 200).",
+            "enum": [
+              "exDividends"
+            ],
+            "type": "string"
+          },
+          "offset": {
+            "description": "Where to start in the longest list of the response: page.nextOffset of the previous part, given when the list did not fit; default 0",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "verified": true,
+      "testedWith": {
+        "method": "exDividends"
+      },
+      "key": "tools.taiwan_dividends_get_ex_dividend_calendar.get"
+    }
+  ]
+}

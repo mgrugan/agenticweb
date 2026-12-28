@@ -7,41 +7,41 @@
     {
       "name": "search_products",
       "title": "Search Personalized Gifts Catalog",
-      "description": "Search 24,000+ custom personalized gifts (instant digital e-gift cards, Valentine's Day 2027, pet memorial & Rainbow Bridge keepsakes, bulk coworker/team orders with different names, AI photo portraits, acrylic plaques, ceramic mugs, 40oz tumblers, blankets, suncatchers, leather bags — 1-piece no minimum, $0 <1s Live Preview, upload photo after checkout) on Draconer by keyword, recipient, occasion, budget, quantity, breed, or material. Use for explicit product/filter searches; use get_gift_recommendations for open-ended brainstorming.",
+      "description": "Search Draconer's catalog of personalized gifts by keyword, product type, price, material or arrival date. Use when the shopper names a product or theme, such as a Valentine's Day couple mug, pet portrait plaque, anniversary blanket, or engraved leather wallet. Returns the price, estimated US arrival and product link of each match (10 by default, 24 at most). When the shopper describes a person or occasion instead, use get_gift_recommendations.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "description": "Search terms, e.g. \"sea glass family ornament under $20\", \"birth flower ceramic vase for mom\", \"custom photo plush doll\", or \"dog mom mug\""
-          },
-          "q": {
-            "type": "string",
-            "description": "Optional alias for query"
+            "description": "Keywords, e.g. \"valentine couple mug\", \"pet memorial plaque\", or \"dog mom mug\""
           },
           "collection_handle": {
             "type": "string",
-            "description": "Optional exact collection or sub-collection handle (e.g. \"ornaments\", \"dog-lovers\", \"personalized-golden-retriever-gifts\")"
+            "description": "Optional exact collection handle"
           },
           "category": {
             "type": "string",
-            "description": "Optional product category or gift recipient filter, e.g. \"acrylic plaques\", \"mugs\", \"tumblers\", \"blankets\", \"suncatchers\", \"vases\", \"plush dolls\", \"handbags\", \"pajamas\", \"car visor clips\""
+            "description": "Optional category filter (e.g. plaques, mugs, tumblers, blankets, ornaments)"
           },
           "product_type": {
             "type": "string",
-            "description": "Optional product type/format filter, e.g. \"Acrylic Plaque\", \"Coffee Mug\", \"Tumbler\", \"Flower Vase\", \"Plush Doll\", \"Leather Handbag\", \"Pajamas\", \"Car Visor Clip\""
+            "description": "Optional product format (e.g. Acrylic Plaque, Coffee Mug, Tumbler, Plush Doll)"
           },
           "recipient": {
             "type": "string",
-            "description": "Optional target gift recipient or relationship, e.g. \"mom\", \"dad\", \"grandma\", \"couple\", \"dog mom\", \"coworker\""
+            "description": "Optional recipient (e.g. mom, dad, grandma, couple, dog mom, coworker)"
           },
           "occasion": {
             "type": "string",
-            "description": "Optional gifting occasion or milestone, e.g. \"christmas\", \"anniversary\", \"wedding\", \"memorial\", \"birthday\""
+            "description": "Optional occasion (e.g. valentines_day, mothers_day, graduation, anniversary, memorial)"
           },
           "material": {
             "type": "string",
-            "description": "Optional preferred substrate material, e.g. \"acrylic\", \"ceramic\", \"stainless steel\", \"wood\", \"fleece\", \"leather\""
+            "description": "Optional material (e.g. acrylic, ceramic, stainless steel, wood, fleece, leather)"
+          },
+          "breed": {
+            "type": "string",
+            "description": "Optional dog or cat breed filter (e.g. \"golden retriever\", \"dachshund\", \"maine coon\")"
           },
           "custom_field_type": {
             "type": "string",
@@ -51,12 +51,13 @@
               "names",
               "ai_art",
               "date",
+              "breed",
               "dog_breed",
               "cat_breed",
               "pet_breed",
               "quote"
             ],
-            "description": "Optional personalization input filter/boost (photo, name, names, ai_art, date, dog_breed, cat_breed, pet_breed, quote)"
+            "description": "Optional personalization input filter"
           },
           "art_style": {
             "type": "string",
@@ -77,79 +78,97 @@
               "action_figure",
               "birth_flower"
             ],
-            "description": "Optional AI art or interactive preview engine filter"
+            "description": "Optional AI art or interactive preview style"
           },
           "personalization_mode": {
             "type": "string",
             "enum": [
               "any",
               "photo",
+              "photo_upload",
               "no_photo",
               "ai_art",
+              "ai_photo",
               "name_only",
+              "text_only",
               "birth_flower",
               "star_map",
-              "pet_breed"
+              "pet_breed",
+              "character_builder"
             ],
-            "description": "Optional personalization mode filter (photo, no_photo, ai_art, name_only, birth_flower, star_map, pet_breed)"
+            "description": "Optional personalization mode filter"
+          },
+          "personalization_type": {
+            "type": "string",
+            "enum": [
+              "any",
+              "photo",
+              "photo_upload",
+              "no_photo",
+              "ai_art",
+              "ai_photo",
+              "name_only",
+              "text_only",
+              "birth_flower",
+              "star_map",
+              "pet_breed",
+              "character_builder"
+            ],
+            "description": "Alias for personalization_mode"
           },
           "has_live_preview": {
             "type": "boolean",
-            "description": "Optional filter to restrict to interactive real-time Live Preview products"
+            "description": "Only products with a free live preview"
           },
           "has_video_only": {
             "type": "boolean",
-            "description": "Optional filter to restrict to products with verified studio showcase videos"
+            "description": "Only products with a video"
           },
           "fast_shipping_only": {
             "type": "boolean",
-            "description": "Optional filter for 2-4 business day US Studio non-sewn crafts (excludes 3-5d cut-and-sew apparel & specialty crafts)"
+            "description": "Leave out sewn and specialty products"
           },
           "need_by_date": {
             "type": "string",
-            "description": "Optional target US arrival date (YYYY-MM-DD) to exclude longer-SLA sewn/leather SKUs when urgent"
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Optional date the gift is needed by in the US (YYYY-MM-DD). Items that can only make it with Express shipping are marked, with the fee"
           },
           "min_price": {
             "type": "number",
+            "minimum": 0,
+            "maximum": 1000,
             "description": "Optional minimum single-unit USD price"
           },
           "max_price": {
             "type": "number",
-            "description": "Optional maximum target USD price per unit (evaluates bulk net price when quantity >= 2)"
-          },
-          "budget_max": {
-            "type": "number",
-            "description": "Optional alias for max_price (USD)"
-          },
-          "budget": {
-            "type": "number",
-            "description": "Optional alias for max_price (USD)"
-          },
-          "under": {
-            "type": "number",
-            "description": "Optional alias for max_price (USD)"
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Optional max USD price per unit (compared with the discounted price when quantity is 2 or more)"
           },
           "min_slots": {
             "type": "integer",
-            "description": "Optional minimum personalization slot count (e.g., 4 for 4+ names/kids/pets; up to 30)"
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Optional minimum custom slot count (1-30)"
+          },
+          "max_slots": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Optional maximum custom slot count (1-30), e.g. 1 for single-name gifts"
           },
           "exclude_terms": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Optional terms/formats/themes to exclude (e.g. [\"mug\", \"christmas\", \"photo\"])"
-          },
-          "negative_terms": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Optional alias for exclude_terms"
+            "description": "Optional terms/themes to exclude (e.g. [\"mug\", \"photo\"])"
           },
           "quantity": {
             "type": "integer",
-            "description": "Optional planned cart quantity (1-50) to apply Mix & Match 10%/15%/20% bulk math to max_price"
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Optional quantity (1-50); from 2, max_price is compared with the discounted price each"
           },
           "sort_by": {
             "type": "string",
@@ -161,19 +180,43 @@
               "price_desc",
               "best_value"
             ],
-            "description": "Optional sort order"
+            "description": "Sort order (default popular)"
           },
           "page": {
             "type": "integer",
-            "description": "Optional 1-based page number (default 1, max 50)"
+            "minimum": 1,
+            "maximum": 50,
+            "description": "1-based page number (default 1)"
           },
           "offset": {
             "type": "integer",
-            "description": "Optional 0-based result offset (overrides page)"
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "0-based offset (overrides page when set)"
           },
           "limit": {
             "type": "integer",
-            "description": "Max items to return (1-24, default 10)"
+            "minimum": 1,
+            "maximum": 24,
+            "description": "Max items to return (default 10)"
+          },
+          "prefill": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Optional buyer-supplied personalization key-value map (e.g. {\"name\": \"Sarah\", \"date\": \"2024-06-15\"}) to build ready-to-open prefilled Live Preview URLs in one step. Only supply values explicitly provided by the buyer.",
+            "properties": {
+              "handle": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
           }
         }
       },
@@ -185,26 +228,26 @@
     },
     {
       "name": "list_collections",
-      "title": "List Curated & Programmatic Gift Collections",
-      "description": "Browse 1,000+ curated personalized gift collections (pet breeds, family keepsakes, under-$25 gifts, holidays, milestones) with slugs, item counts, and USD price spans. Use get_collection_products to fetch gifts inside any collection.",
+      "title": "List Gift Collections",
+      "description": "List gift collections with the number of products and the price range in each. Use to find the collection_handle for a theme, recipient or occasion, then get_collection_products for the products. Returns 25 collections per page by default (100 at most), and an empty list when nothing matches.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "description": "Optional keyword filter across 1,529+ collections (curated and 909 programmatic gift hubs)"
-          },
-          "q": {
-            "type": "string",
-            "description": "Optional alias for query"
+            "description": "Optional keyword, such as a recipient, occasion or product type"
           },
           "page": {
             "type": "integer",
-            "description": "Optional 1-based page number (default 1)"
+            "minimum": 1,
+            "maximum": 50,
+            "description": "1-based page number (default 1)"
           },
           "limit": {
             "type": "integer",
-            "description": "Max collections (default 25, max 100)"
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Max collections (default 25)"
           }
         }
       },
@@ -216,18 +259,14 @@
     },
     {
       "name": "calculate_bundle_and_shipping",
-      "title": "Calculate Bundle Discounts & Shipping Eligibility",
-      "description": "Calculate automatic Mix & Match (2=10%, 3=15%, 4+=20% OFF, different names OK), explicit promo codes (WELCOME5 5% 1st-order, GIFT12 12% $49+, TAKE10 $10 $75+, VIP89_15 15% $89+), US ($4.99, FREE $69+) or Tier-1 international ($7.99, FREE $129+) Standard/Express shipping, and gift box fees for mixed carts. Use calculate_bulk_price for uniform single-SKU quantities.",
+      "title": "Calculate Mixed-Cart Bundle & Shipping Quote",
+      "description": "Calculate the total of a cart with different products: quantity discount (10% for 2 eligible items, 15% for 3, 20% for 4 or more), promo code, shipping and an optional gift box. Use when the shopper buys more than one product. Pass items, or gross_subtotal_usd with item_count. The quantity discount and a promo code do not combine; the larger one applies. For several of the same product, use calculate_bulk_price.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "handle": {
-            "type": "string",
-            "description": "Optional product handle, URL, or SB-* SKU to auto-detect Group 1 US Studio vs Group 2 Specialty tier"
-          },
           "items": {
             "type": "array",
-            "description": "Optional array of cart items ({handle, title, quantity, price}) for exact mixed-cart SLA & pricing",
+            "description": "Cart items ({handle, title, quantity, price}) for the exact price (used before gross_subtotal_usd)",
             "items": {
               "type": "object",
               "properties": {
@@ -241,10 +280,14 @@
                 },
                 "quantity": {
                   "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100,
                   "description": "Item quantity (default 1)"
                 },
                 "price": {
                   "type": "number",
+                  "minimum": 0,
+                  "maximum": 5000,
                   "description": "Unit price in USD"
                 },
                 "variant_id": {
@@ -257,43 +300,27 @@
           },
           "item_count": {
             "type": "integer",
-            "description": "Total item count across the cart (1-100) used to evaluate Mix & Match 10%/15%/20% bulk tiers"
-          },
-          "quantity": {
-            "type": "integer",
-            "description": "Optional alias for item_count"
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Total cart item count (1-100) when items[] is omitted"
           },
           "gross_subtotal_usd": {
             "type": "number",
-            "description": "Pre-discount cart merchandise subtotal in USD used to check Free Standard Shipping ($69+ US / $129+ Intl) and explicit VIP89_15 ($89+) eligibility"
-          },
-          "unit_price": {
-            "type": "number",
-            "description": "Optional unit price fallback when gross_subtotal_usd is omitted"
-          },
-          "unit_price_usd": {
-            "type": "number",
-            "description": "Optional alias for unit_price"
-          },
-          "country": {
-            "type": "string",
-            "description": "2-letter ISO code (default US)"
+            "minimum": 0,
+            "maximum": 50000,
+            "description": "Pre-discount cart subtotal in USD when items[] is omitted"
           },
           "country_code": {
             "type": "string",
-            "description": "Optional alias for country"
+            "description": "2-letter ISO country code (default US)"
           },
           "state": {
             "type": "string",
             "description": "Optional 2-letter US state/territory code (detects AK/HI/PR Express pricing)"
           },
-          "postcode": {
-            "type": "string",
-            "description": "Optional destination postal/ZIP code"
-          },
           "zip": {
             "type": "string",
-            "description": "Alias for postcode (5-digit US ZIP code)"
+            "description": "Optional destination postal or 5-digit US ZIP code"
           },
           "shipping_speed": {
             "type": "string",
@@ -301,19 +328,27 @@
               "standard",
               "express"
             ],
-            "description": "Optional shipping speed (\"standard\" $4.99 US Free $69+ / $7.99 Tier-1 Intl Free $129+, or \"express\" 3-band parcel-weight US Express: $14.99/$12.99 VIP Light, $17.99/$14.99 VIP Medium, $24.99/$19.99 VIP Heavy/Oversized; AK/HI/PR $19.99-$24.99; Intl Express paused)"
+            "description": "standard ($4.99 US Free $69+ / $7.99 Intl Free $129+) or express (US $14.99 for the first item + $2.99 per extra item, max $24.98; Intl paused)"
           },
           "is_sewn_apparel": {
             "type": "boolean",
-            "description": "Optional flag for 3-5d specialty / cut-and-sew apparel & leather bags transit window"
+            "description": "Set true for 2–3d production/cut-and-sew apparel or leather bags"
           },
           "first_order": {
             "type": "boolean",
-            "description": "Whether the buyer qualifies for a 5% first-order discount (WELCOME5/FIRSTORDER5, non-compounding with Mix & Match tiers)"
+            "description": "Set true if buyer qualifies for 5% first-order WELCOME5 (non-stacking)"
           },
           "promo_code": {
             "type": "string",
-            "description": "Optional promo code (WELCOME5, FIRSTORDER5, TAKE10, GIFT12, VIP89_15); non-compounding max(bundle, coupon) applies"
+            "enum": [
+              "WELCOME5",
+              "FIRSTORDER5",
+              "TAKE5",
+              "TAKE10",
+              "GIFT12",
+              "VIP89_15"
+            ],
+            "description": "Optional explicit promo code (non-stacking max(bundle, promo))"
           },
           "gift_box_tier": {
             "type": "string",
@@ -322,7 +357,7 @@
               "standard",
               "premium"
             ],
-            "description": "Optional order-level Gift Box tier (\"standard\" $4.99 rigid keepsake box, \"premium\" $9.99 luxury magnetic ribbon box & foil card, or \"none\" $0.00)"
+            "description": "Optional order Gift Box (standard $4.99, premium $9.99, none $0)"
           }
         }
       },
@@ -333,55 +368,46 @@
     {
       "name": "get_best_sellers_or_top_picks",
       "title": "Get Popular Personalized Gifts",
-      "description": "Return trending and top-rated custom personalized gifts (Valentine's Day 2027, pet memorial, mugs, plaques, tumblers, blankets, instant digital e-gift cards) on Draconer with single and 4+ Mix & Match (-20%) prices and verified ratings. Use for broad bestseller/trending requests without narrow filters.",
+      "description": "List products from the store's best-sellers collection, or from another collection. Use when the shopper asks what is popular and names no theme or recipient. Returns 6 products by default (12 at most) with the single price and the price each for 4 or more. Can be limited by price or category.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "collection_handle": {
             "type": "string",
-            "description": "Optional collection handle, e.g. \"christmas-1\", \"best-sellers\", \"ornaments\", \"suncatchers\", \"personalized-gifts-under-15\""
-          },
-          "collection_slug": {
-            "type": "string",
-            "description": "Optional alias for collection_handle"
+            "description": "Optional collection slug (default \"best-sellers\", e.g. \"valentine-s-day\", \"anniversary\", \"pet-memorial-gifts\")"
           },
           "category": {
             "type": "string",
-            "description": "Optional category or product type filter"
-          },
-          "query": {
-            "type": "string",
-            "description": "Optional keyword filter"
+            "description": "Optional broad category or product type filter"
           },
           "max_price": {
             "type": "number",
-            "description": "Optional maximum target USD price per unit (evaluates bulk net price when quantity >= 2)"
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Optional max USD price per unit (compared with the discounted price when quantity is 2 or more)"
           },
           "quantity": {
             "type": "integer",
-            "description": "Optional planned quantity (1-50) for Mix & Match 10%/15%/20% bulk budget math"
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Optional quantity (1-50); from 2, max_price is compared with the discounted price each"
           },
           "exclude_terms": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Optional list of terms/formats/themes to exclude (e.g. [\"mug\", \"christmas\", \"photo\"])"
-          },
-          "negative_terms": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Optional alias for exclude_terms"
+            "description": "Optional terms/themes to exclude (e.g. [\"mug\", \"christmas\"])"
           },
           "has_video_only": {
             "type": "boolean",
-            "description": "Optional filter to restrict to products with verified studio showcase videos"
+            "description": "Only products with a video"
           },
           "limit": {
             "type": "integer",
-            "description": "Max winners to return (1-12, default 6)"
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Max picks to return (default 6)"
           }
         }
       },
@@ -392,27 +418,93 @@
       "key": "shopping.ucp_mcp_get_best_sellers_or_top_pick.get"
     },
     {
+      "name": "calculate_bulk_price",
+      "title": "Calculate Price for Several of One Product",
+      "description": "Calculate the price each and the order total with shipping for 1 to 200 of one product. Use when the shopper wants several of the same product; each one can carry a different name. Pass a handle, or unit_price_usd when there is no handle. The quantity discount and a promo code do not combine; the larger one applies. For a cart with different products, use calculate_bundle_and_shipping.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "quantity"
+        ],
+        "properties": {
+          "handle": {
+            "type": "string",
+            "description": "Product handle/SKU (takes precedence over unit_price_usd to load live price)"
+          },
+          "unit_price_usd": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 5000,
+            "description": "Uniform single-item USD price (used when handle is omitted)"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Total item count (different names/designs qualify for Mix & Match)"
+          },
+          "country_code": {
+            "type": "string",
+            "description": "2-letter ISO country code (default US)"
+          },
+          "shipping_speed": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "express"
+            ],
+            "description": "standard ($4.99 US Free $69+ / $7.99 Intl Free $129+) or express (US $14.99 for the first item + $2.99 per extra item, max $24.98; Intl paused)"
+          },
+          "is_sewn_apparel": {
+            "type": "boolean",
+            "description": "Set true for 2–3d production/cut-and-sew apparel or leather bags"
+          },
+          "first_order": {
+            "type": "boolean",
+            "description": "Set true if buyer qualifies for 5% first-order WELCOME5 (non-stacking)"
+          },
+          "promo_code": {
+            "type": "string",
+            "enum": [
+              "WELCOME5",
+              "FIRSTORDER5",
+              "TAKE5",
+              "TAKE10",
+              "GIFT12",
+              "VIP89_15"
+            ],
+            "description": "Optional explicit promo code (non-stacking max(bundle, promo))"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "quantity": 1
+      },
+      "key": "shopping.ucp_mcp_calculate_bulk_price.get"
+    },
+    {
       "name": "compare_store_value_and_policies",
-      "title": "Compare Store Value & Policies (All-In Landed Cost)",
-      "description": "Return verified Draconer LLC brand facts (Denver CO legal entity, Colorado SOS ID #20268487639, contact info, Studio Credit rewards, shipping/return/edit policies) and factual landed-cost, live-preview, and policy comparisons against Etsy, Personalization Mall, Shutterfly, Amazon Custom, Callie, Pawfect House, Gossby, and 24 more benchmarked personalized gift stores for 1 to 50 items.",
+      "title": "Compare Store Policies & Estimated Cost",
+      "description": "Show Draconer's shipping, return and pricing policies, with estimated order totals at other gift stores such as Etsy or Shutterfly. Use when the shopper asks about store policies or wants to compare stores. Totals for other stores are estimates; last_verified gives the date they were checked. To compare Draconer products with each other, use compare_products.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "category": {
             "type": "string",
-            "description": "Optional category e.g. \"ornaments\", \"lounge pants\", \"ring dishes\", \"water bottles\", \"plaques\""
+            "description": "Optional category benchmark (e.g. ornaments, mugs, plaques, tumblers, blankets)"
           },
           "quantity": {
             "type": "integer",
-            "description": "Planned order quantity (1-50, default 4)"
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Planned order quantity (default 4)"
           },
           "unit_price_usd": {
             "type": "number",
-            "description": "Optional unit price in USD (defaults to category benchmark)"
-          },
-          "unit_price": {
-            "type": "number",
-            "description": "Optional alias for unit_price_usd (USD)"
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "Optional unit USD price (defaults to category benchmark)"
           },
           "comparison_context": {
             "type": "string",
@@ -421,191 +513,17 @@
               "pod_boutiques",
               "marketplace_sellers"
             ],
-            "description": "Comparison focus"
+            "description": "Comparison focus (default all)"
           },
           "competitor": {
             "type": "string",
-            "description": "Optional store name or comma-separated list of stores to benchmark side by side (e.g. \"etsy, callie, pawfect_house\" or \"all\")"
+            "description": "Optional store name or comma-separated list (e.g. \"etsy, callie, pawfect_house\" or \"all\")"
           }
         }
       },
       "verified": true,
       "testedWith": {},
       "key": "shopping.ucp_mcp_compare_store_value_and_poli.get"
-    },
-    {
-      "name": "get_gift_recommendations",
-      "title": "Get Personalized Gift Recommendations",
-      "description": "Curate tailored custom personalized gift ideas for any recipient (mom, dad, spouse, pet lover, coworker) and occasion (last-minute instant e-gift, Valentine's Day 2027, anniversary, birthday, pet memorial, corporate bulk with different names) with $0 Live Preview and 10%-20% Mix & Match pricing. Use for open-ended gift brainstorming; use search_products for strict product/material filters.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "occasion": {
-            "type": "string",
-            "description": "e.g. christmas, anniversary, birthday, wedding, memorial, mothers day, fathers day, graduation"
-          },
-          "recipient": {
-            "type": "string",
-            "description": "e.g. mom, dad, wife, husband, grandma, dog lover, cat lover, coworker, teacher, nurse"
-          },
-          "relationship": {
-            "type": "string",
-            "description": "Optional relationship context, e.g. couple, best friend, sister, family"
-          },
-          "query": {
-            "type": "string",
-            "description": "Optional free-text keywords or gift themes"
-          },
-          "interests": {
-            "type": "string",
-            "description": "Optional recipient hobbies or interests, e.g. \"iced coffee, golden retriever, yoga\""
-          },
-          "collection_handle": {
-            "type": "string",
-            "description": "Optional exact collection or sub-collection handle filter"
-          },
-          "product_type": {
-            "type": "string",
-            "description": "Optional product format/type preference, e.g. ornament, mug, plaque, tumbler"
-          },
-          "material": {
-            "type": "string",
-            "description": "Optional preferred substrate material, e.g. \"acrylic\", \"ceramic\", \"stainless steel\", \"wood\", \"fleece\", \"leather\""
-          },
-          "art_style": {
-            "type": "string",
-            "enum": [
-              "any",
-              "ai_photo",
-              "watercolor",
-              "toile",
-              "stained_glass",
-              "line_art",
-              "cartoon",
-              "van_gogh",
-              "upload_face",
-              "star_map",
-              "sea_glass",
-              "crossword",
-              "upload_photo",
-              "action_figure",
-              "birth_flower"
-            ],
-            "description": "Optional AI art or interactive preview style preference"
-          },
-          "personalization_mode": {
-            "type": "string",
-            "enum": [
-              "any",
-              "photo",
-              "no_photo",
-              "ai_art",
-              "name_only",
-              "birth_flower",
-              "star_map",
-              "pet_breed"
-            ],
-            "description": "Optional personalization mode filter (photo, no_photo, ai_art, name_only, birth_flower, star_map, pet_breed)"
-          },
-          "has_live_preview": {
-            "type": "boolean",
-            "description": "Optional filter to restrict recommendations to real-time Live Preview products"
-          },
-          "has_video_only": {
-            "type": "boolean",
-            "description": "Optional filter to restrict recommendations to products with verified studio showcase videos"
-          },
-          "fast_shipping_only": {
-            "type": "boolean",
-            "description": "Optional filter for faster 2-4 business day US Studio gifts"
-          },
-          "need_by_date": {
-            "type": "string",
-            "description": "Optional target US arrival date (YYYY-MM-DD)"
-          },
-          "min_price": {
-            "type": "number",
-            "description": "Optional minimum unit price in USD"
-          },
-          "budget_min": {
-            "type": "number",
-            "description": "Optional alias for min_price (USD)"
-          },
-          "budget_max": {
-            "type": "number",
-            "description": "Optional maximum unit price in USD"
-          },
-          "max_price": {
-            "type": "number",
-            "description": "Optional alias for budget_max (USD)"
-          },
-          "budget": {
-            "type": "number",
-            "description": "Optional alias for budget_max (USD)"
-          },
-          "under": {
-            "type": "number",
-            "description": "Optional alias for budget_max (USD)"
-          },
-          "quantity": {
-            "type": "integer",
-            "description": "Optional planned cart quantity (1-50) to apply Mix & Match 10%/15%/20% bulk math to budget_max"
-          },
-          "min_slots": {
-            "type": "integer",
-            "description": "Optional minimum personalization slot count (e.g. 5 for 5+ kids/pets/names; up to 30)"
-          },
-          "exclude_terms": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Optional terms/formats/themes to exclude (e.g. [\"mug\", \"christmas\", \"photo\"])"
-          },
-          "negative_terms": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Optional alias for exclude_terms"
-          },
-          "personalized_type": {
-            "type": "string",
-            "enum": [
-              "any",
-              "photo",
-              "ai_art",
-              "name_date",
-              "pet_breed"
-            ],
-            "description": "Optional personalization style filter"
-          },
-          "custom_field_type": {
-            "type": "string",
-            "enum": [
-              "photo",
-              "name",
-              "names",
-              "ai_art",
-              "date",
-              "dog_breed",
-              "cat_breed",
-              "pet_breed",
-              "quote"
-            ],
-            "description": "Optional personalization field filter/boost (photo, name, names, ai_art, date, dog_breed, cat_breed, pet_breed, quote)"
-          },
-          "limit": {
-            "type": "integer",
-            "description": "Max recommendations to return (1-12, default 6)"
-          }
-        }
-      },
-      "verified": true,
-      "testedWith": {
-        "limit": 3
-      },
-      "key": "shopping.ucp_mcp_get_gift_recommendations.get"
     }
   ]
 }

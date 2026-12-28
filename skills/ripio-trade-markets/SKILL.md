@@ -6,13 +6,13 @@ Ripio Trade, a Latin American crypto exchange: prices for every pair, including 
 - **Website:** https://apidocs.ripiotrade.co/
 - **API:** https://api.ripio.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Latest price, bid, ask and volume for every pair
 
-`finance.ripio_trade_markets_prices.list` · `GET /trade/public/tickers` · passed 3/3 live tests, ~270 ms
+`finance.ripio_trade_markets_prices.list` · `GET /trade/public/tickers` · passed 3/3 live tests, ~658 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### All trading pairs with their rules
 
-`finance.ripio_trade_markets_reference.list` · `GET /trade/public/pairs` · passed 3/3 live tests, ~122 ms
+`finance.ripio_trade_markets_reference.list` · `GET /trade/public/pairs` · passed 3/3 live tests, ~93 ms
 
 Example:
 

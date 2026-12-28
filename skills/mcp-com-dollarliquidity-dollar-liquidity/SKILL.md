@@ -2,7 +2,7 @@
 
 US dollar liquidity MCP (11 tools): DLI, 35 macro series, FOMC, yield curve, QT & maturities.
 
-Hosted MCP server `https://dollarliquidity.com/mcp`, listed in the official MCP registry as `com.dollarliquidity/dollar-liquidity`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://dollarliquidity.com/mcp`, listed in the official MCP registry as `com.dollarliquidity/dollar-liquidity`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

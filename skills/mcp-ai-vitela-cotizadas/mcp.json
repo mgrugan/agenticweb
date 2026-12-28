@@ -6,18 +6,18 @@
   "tools": [
     {
       "name": "buscar_empresas",
-      "title": "Buscar empresas",
-      "description": "Busca emisores por nombre (sin distinguir acentos ni mayúsculas) y devuelve su identificador (LEI; si no lo hay, el del supervisor con su tipo, p. ej. CIK:… o CNPJ:…; ISIN en BME Growth y Scaleup), país, mercado, sector estimado y ejercicios disponibles. Sin texto, lista todas (hasta 500; filtra por país para acotar).",
+      "title": "Find companies · Buscar empresas",
+      "description": "Find companies by name, brand or ticker (accents, case and legal form do not matter), or list those of a country, market or sector, largest first. Returns their identifier, country, market, years available and public page. Busca empresas por nombre, marca o ticker, o lista las de un país, mercado o sector.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "texto": {
             "type": "string",
-            "description": "Parte del nombre, p. ej. 'inditex' o 'banco'"
+            "description": "Name, brand or ticker, or part of it, e.g. «inditex», «banco»; without it, lists all"
           },
           "pais": {
             "type": "string",
-            "description": "Filtrar por país: código ISO de dos letras (ES, US, BR, FR…) o su nombre en español. Ver la herramienta paises"
+            "description": "Country: ISO code (ES, US, DE…) or name in any language («Germany», «Alemania»)"
           },
           "sector": {
             "type": "string",
@@ -26,11 +26,26 @@
               "banca",
               "seguros"
             ],
-            "description": "Filtrar por sector estimado"
+            "description": "Sector filter: general, banca (banks) or seguros (insurers)"
           },
           "mercado": {
             "type": "string",
-            "description": "Filtrar por mercado: regulado (mercados regulados europeos, cuentas ESEF; con pais ES, el Mercado Continuo y la renta fija), BME Growth, BME Scaleup o el nombre de la bolsa (NYSE, Nasdaq, B3, Borsa Istanbul, BMV, BRVM…)"
+            "description": "Market filter: the exchange name as returned by the other tools (NYSE, Nasdaq, SSE, SZSE, B3, Borsa Istanbul, BMV, BRVM…), «regulado» (European regulated markets; with pais ES, the Spanish main market), «BME Growth», «BME Scaleup» or «No cotiza» (unlisted)"
+          },
+          "solo_cotizadas": {
+            "type": "boolean",
+            "description": "Only companies listed on an exchange (default: false; in rankings by ratio or growth, true)"
+          },
+          "limite": {
+            "type": "integer",
+            "description": "Companies to return (default 50)",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "desde": {
+            "type": "integer",
+            "description": "How many to skip, to go on with a long list (default 0)",
+            "minimum": 0
           }
         }
       },
@@ -40,11 +55,12 @@
     },
     {
       "name": "paises",
-      "title": "Países disponibles",
-      "description": "Lista los países de la base (código ISO y nombre) con su número de empresas y el primer y último ejercicio con informes.",
+      "title": "Countries covered · Países disponibles",
+      "description": "Countries in the database (ISO code and name) with their number of companies and first and last fiscal year. Países con su número de empresas y ejercicios.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {},
@@ -52,15 +68,38 @@
     },
     {
       "name": "metricas_disponibles",
-      "title": "Partidas y ratios disponibles",
-      "description": "Lista las partidas unificadas (con los conceptos de los que salen), los ratios calculados y la cobertura de la base (empresas, países, ejercicios, fuente, monedas y fecha de actualización).",
+      "title": "Line items and ratios · Partidas y ratios disponibles",
+      "description": "Line items and ratios available, with their definition, and the coverage of the database (companies, countries, years, update date). Partidas y ratios con su definición y la cobertura de la base.",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "additionalProperties": false
       },
       "verified": true,
       "testedWith": {},
       "key": "tools.cotizadas_metricas_disponibles.get"
+    },
+    {
+      "name": "search",
+      "title": "Search",
+      "description": "Search the annual accounts of 25,000+ companies worldwide by company name, brand, ticker, ISIN or LEI (a full question also works: «Inditex revenue 2025»). Returns id, title and citable URL; use fetch with the id to get the figures.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Company name, brand, ticker or identifier, or a question that names it"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "tools.cotizadas_search.search"
     }
   ]
 }

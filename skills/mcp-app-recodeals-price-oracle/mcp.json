@@ -7,7 +7,7 @@
     {
       "name": "check_fair_price",
       "title": "Check a Fair Price",
-      "description": "Looks up current market prices or checks a seller's asking price for a phone, laptop, appliance, car, motorcycle or tyre set across 17 markets (MD, RO, BG, IE, AE, DE, AT, NL, PL, LT, IT, EE, LV, PT, AM, SK, CZ; excludes real estate). Returns prices in EUR as a range (25th, 50th and 75th percentile of comparable listings), reporting used listings, new sealed items on classifieds sites and new items in stores separately because their prices differ. When asking_price is omitted, returns an open price lookup; when asking_price is provided, returns a verdict for each channel (verdict_by_channel). ",
+      "description": "Looks up current market prices or checks a seller's asking price for a phone, laptop, appliance, car, motorcycle or tyre set in one of 17 markets (MD, RO, BG, IE, AE, DE, AT, NL, PL, LT, IT, EE, LV, PT, AM, SK, CZ); homes are not covered. Returns a price range in EUR (25th, 50th and 75th percentile of comparable listings) and, separately, prices of used listings, of new sealed items on classifieds sites and of new items in stores. With asking_price it also returns a verdict for each of them (verdict_by_channel). Accepts a model name, barcode (EAN, UPC or GTIN) or manufacturer part number; an a",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -38,13 +38,13 @@
             "type": "string",
             "minLength": 2,
             "maxLength": 120,
-            "description": "Product model name, canonical key, GS1 GTIN-14 / EAN-13 / UPC-A / EAN-8 barcode, or OEM MPN."
+            "description": "Model name, barcode (EAN, UPC or GTIN) or manufacturer part number, for example 'iPhone 16 128GB'."
           },
           "asking_price": {
             "type": "number",
             "exclusiveMinimum": 0,
             "maximum": 1000000000000,
-            "description": "Optional seller or store asking price to evaluate; omit for an open market and retail price lookup."
+            "description": "Price the seller or store asks; leave out to look up current prices."
           },
           "currency": {
             "type": "string",
@@ -58,7 +58,7 @@
               "AED"
             ],
             "default": "EUR",
-            "description": "Currency of asking_price when provided (defaults to EUR; normalized to canonical EUR; BG uses EUR)."
+            "description": "Currency of asking_price; EUR when omitted. Bulgaria uses EUR."
           },
           "condition": {
             "type": "string",
@@ -69,12 +69,12 @@
               "used_fair"
             ],
             "default": "used_good",
-            "description": "Physical condition grade used for depreciation-adjusted corridor comparison."
+            "description": "Condition of the item; the price range is adjusted to it."
           },
           "region_slug": {
             "type": "string",
             "maxLength": 64,
-            "description": "Optional sub-national city or region slug (e.g. 'bucuresti', 'warsaw', 'berlin')."
+            "description": "Optional city or region, for example 'bucuresti'; country-wide prices are used when there are none for it."
           },
           "manufacture_year": {
             "type": "integer",
@@ -97,127 +97,9 @@
       "key": "shopping.price_oracle_check_fair_price.get"
     },
     {
-      "name": "search_catalog_and_batch_check",
-      "title": "Search Catalog Models & Batch-Evaluate Candidate Offers",
-      "description": "Searches catalog models with verified EUR market corridors and evaluates up to 10 candidate offers in a single request across 17 markets (MD, RO, BG, IE, AE, DE, AT, NL, PL, LT, IT, EE, LV, PT, AM, SK, CZ), ranking candidate listings by percentage delta versus observed market medians while enforcing cohort disclosure thresholds. General market information only; not professional advice.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "market": {
-            "type": "string",
-            "enum": [
-              "MD",
-              "RO",
-              "BG",
-              "IE",
-              "AE",
-              "DE",
-              "AT",
-              "NL",
-              "PL",
-              "LT",
-              "IT",
-              "EE",
-              "LV",
-              "PT",
-              "AM",
-              "SK",
-              "CZ"
-            ],
-            "description": "Two-letter country code of the market (MD, RO, BG, IE, AE, DE, AT, NL, PL, LT, IT, EE, LV, PT, AM, SK, CZ)."
-          },
-          "query": {
-            "type": "string",
-            "maxLength": 120,
-            "description": "Optional search keywords, brand, model family, or category name."
-          },
-          "vertical": {
-            "type": "string",
-            "enum": [
-              "tech",
-              "auto",
-              "real_estate"
-            ],
-            "description": "Optional vertical filter for catalog discovery."
-          },
-          "limit": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 15,
-            "default": 8,
-            "description": "Number of catalog matches to return (1..15)."
-          },
-          "offers": {
-            "type": "array",
-            "maxItems": 10,
-            "description": "Optional batch of up to 10 candidate listings to compare and rank in one call.",
-            "items": {
-              "type": "object",
-              "properties": {
-                "query_or_sku": {
-                  "type": "string",
-                  "minLength": 2,
-                  "maxLength": 120
-                },
-                "asking_price": {
-                  "type": "number",
-                  "exclusiveMinimum": 0,
-                  "maximum": 1000000000000
-                },
-                "currency": {
-                  "type": "string",
-                  "enum": [
-                    "EUR",
-                    "MDL",
-                    "RON",
-                    "PLN",
-                    "CZK",
-                    "AMD",
-                    "AED"
-                  ],
-                  "default": "EUR"
-                },
-                "condition": {
-                  "type": "string",
-                  "enum": [
-                    "new_sealed",
-                    "like_new",
-                    "used_good",
-                    "fair_defective"
-                  ],
-                  "default": "used_good"
-                },
-                "manufacture_year": {
-                  "type": "integer",
-                  "minimum": 1995,
-                  "maximum": 2027,
-                  "description": "Cars and motorcycles only: the year the vehicle was made (1995..2027). Prices are compared with vehicles of this year; without it an asking price gets no verdict and no counteroffer. Ignored for other goods."
-                }
-              },
-              "required": [
-                "query_or_sku",
-                "asking_price"
-              ],
-              "additionalProperties": false
-            }
-          }
-        },
-        "required": [
-          "market"
-        ],
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {
-        "market": "MD",
-        "limit": 3
-      },
-      "key": "shopping.price_oracle_search_catalog_and_batch_che.search"
-    },
-    {
       "name": "inspect_vehicle_and_tire_compliance",
-      "title": "Inspect Country Vehicle, Parallel-Import & Statutory Tire Rules",
-      "description": "Inspects country-specific vehicle, motorcycle, quad, and tyre regulatory flags across 17 markets (MD, RO, BG, IE, AE, DE, AT, NL, PL, LT, IT, EE, LV, PT, AM, SK, CZ), including Chinese parallel-import GB/T charging and WVTA type-approval status, mandatory 3PMSF alpine versus M+S winter tyre rules, UAE 5-year DOT age limits, and off-road ATV road-homologation checks. General regulatory and market reference only; not legal advice and not professional advice.",
+      "title": "Check Vehicle and Tyre Rules",
+      "description": "Returns general rules a buyer of a car, motorcycle, quad or tyres should know in one of 17 countries (MD, RO, BG, IE, AE, DE, AT, NL, PL, LT, IT, EE, LV, PT, AM, SK, CZ): when winter tyres are required, which marking they need (the snowflake symbol 3PMSF or M+S), the minimum tread depth and the age limit for tyres where one exists. Marks models imported from China without EU approval that charge through a Chinese GB/T port (outside the EU), and quads in the UAE not approved for public roads. Ends with a short checklist before paying. It does not look up a particular vehicle by plate or VIN. Ge",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -248,19 +130,19 @@
             "type": "string",
             "minLength": 2,
             "maxLength": 120,
-            "description": "Vehicle, motorcycle, quad/ATV, or tyre model/dimension query."
+            "description": "Car, motorcycle or quad model, or a tyre size such as '205/55 R16'."
           },
           "manufacture_year": {
             "type": "integer",
             "minimum": 1995,
             "maximum": 2027,
-            "description": "Cars and motorcycles only: the year the vehicle was made (1995..2027). Prices are compared with vehicles of this year; without it an asking price gets no verdict and no counteroffer. Ignored for other goods."
+            "description": "Optional year the vehicle was made; adds a reminder to compare its price only with vehicles of that year."
           },
           "dot_manufacture_year": {
             "type": "integer",
             "minimum": 2005,
             "maximum": 2028,
-            "description": "Optional tyre DOT production year (4-digit year, e.g. 2022) for statutory age checks."
+            "description": "Optional year the tyres were made: the last two digits of the DOT code on the sidewall, as a 4-digit year."
           },
           "lang": {
             "type": "string",
@@ -282,7 +164,7 @@
               "cs"
             ],
             "default": "en",
-            "description": "Language for localized statutory badges and buyer warnings."
+            "description": "Language of the labels and summaries."
           }
         },
         "required": [

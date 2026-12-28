@@ -6,13 +6,13 @@ Browse the Library of Congress's digital collections, including its free-to-use 
 - **Website:** https://www.loc.gov/apis/json-and-yaml/
 - **API:** https://www.loc.gov
 - **robots.txt:** 12 rules apply, crawl delay 5s
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List the Library's free-to-use and reuse picture sets
 
-`education.us_library_of_congre_images.get` · `GET /free-to-use/` · passed 3/3 live tests, ~78 ms
+`education.us_library_of_congre_images.get` · `GET /free-to-use/` · passed 3/3 live tests, ~74 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### List items in a Library of Congress digital collection
 
-`education.us_library_of_congre_collections.search` · `GET /collections/{collection}/` · passed 3/3 live tests, ~1428 ms
+`education.us_library_of_congre_collections.search` · `GET /collections/{collection}/` · passed 3/3 live tests, ~1117 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -57,6 +57,6 @@ Example:
 ## Site map
 
 Crawled 3 page(s) on https://www.loc.gov.
-Forms found: 3 (3 search).
+Forms found: 2 (2 search).
 OpenSearch: https://www.loc.gov/search/opensearch.xml
 

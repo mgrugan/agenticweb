@@ -2,7 +2,7 @@
 
 Search property for sale and rent in Phuket and Pattaya, Thailand, and request a viewing.
 
-Hosted MCP server `https://cmp-realty-chatgpt.vercel.app/mcp`, listed in the official MCP registry as `app.vercel.cmp-realty-chatgpt/cmp-realty`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://cmp-realty-chatgpt.vercel.app/mcp`, listed in the official MCP registry as `app.vercel.cmp-realty-chatgpt/cmp-realty`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

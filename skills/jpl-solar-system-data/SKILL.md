@@ -6,13 +6,13 @@ Look up asteroids and comets, see which ones are passing close to Earth soon, an
 - **Website:** https://ssd-api.jpl.nasa.gov/
 - **API:** https://ssd-api.jpl.nasa.gov
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List asteroids passing close to Earth in the next 60 days
 
-`science.jpl_solar_system_dat_space.get` · `GET /cad.api` · passed 3/3 live tests, ~110 ms
+`science.jpl_solar_system_dat_space.get` · `GET /cad.api` · passed 3/3 live tests, ~119 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get the orbit and details of an asteroid or comet
 
-`science.jpl_solar_system_dat_space2.get` · `GET /sbdb.api` · passed 3/3 live tests, ~115 ms
+`science.jpl_solar_system_dat_space2.get` · `GET /sbdb.api` · passed 3/3 live tests, ~122 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Example:
 
 ### List the most recent fireballs (bright meteors) recorded
 
-`science.jpl_solar_system_dat_space3.get` · `GET /fireball.api` · passed 3/3 live tests, ~94 ms
+`science.jpl_solar_system_dat_space3.get` · `GET /fireball.api` · passed 3/3 live tests, ~73 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

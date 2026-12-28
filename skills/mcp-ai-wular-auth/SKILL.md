@@ -2,7 +2,7 @@
 
 Read the docs and test mode, and manage workspaces, members, apps and agents.
 
-Hosted MCP server `https://auth.wular.ai/mcp`, listed in the official MCP registry as `ai.wular/auth`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://auth.wular.ai/mcp`, listed in the official MCP registry as `ai.wular/auth`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

@@ -2,7 +2,7 @@
 
 Free PDF & document-to-Markdown extraction MCP (zero auth): 13 $0 CPU engines + verified routing.
 
-Hosted MCP server `https://evalmatch.com/mcp`, listed in the official MCP registry as `com.evalmatch/document-markdown-extract`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://evalmatch.com/mcp`, listed in the official MCP registry as `com.evalmatch/document-markdown-extract`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

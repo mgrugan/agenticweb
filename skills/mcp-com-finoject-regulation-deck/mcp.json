@@ -1,0 +1,278 @@
+{
+  "name": "com.finoject/regulation-deck",
+  "title": "finoject Financial Regulation Deck",
+  "description": "Japanese financial laws with delegated provisions, FSA guidelines, fintech glossary and site search.",
+  "url": "https://www.finoject.com/mcp/",
+  "tools": [
+    {
+      "name": "list_laws",
+      "title": "法令一覧 / List Laws",
+      "description": "収録法令・指針の一覧(既定は主要86件、include_referenced=trueで全195件)。条文検索はsearch_articles / List covered laws (86 or 195). Use search_articles to search text.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "種別: 法律,政令,内閣府令,省令,命令,規則,監督指針,事務ガイドライン,ガイドライン,FAQ (Act, Ordinance ok)"
+          },
+          "group": {
+            "type": "string",
+            "description": "分野: 金商法,資金決済,犯収法,銀行法,金サ法,信託業法,貸金業法,割賦販売,外為法,振替法,会社法,個人情報,ガイドライン (PSA, FIEA, AML ok)"
+          },
+          "detail": {
+            "type": "string",
+            "description": "full adds law number, revision and source URL",
+            "enum": [
+              "compact",
+              "full"
+            ],
+            "default": "compact"
+          },
+          "include_referenced": {
+            "type": "boolean",
+            "description": "trueで参照政省令109件を加え全195件対象 / All 195 docs",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 250,
+            "description": "最大件数(既定:compact200/full40) / Max rows",
+            "default": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "次頁位置(next_offset) / Page offset",
+            "default": 0
+          },
+          "generation": {
+            "type": "string",
+            "description": "版固定ID / Snapshot token"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.regulation_deck_list_laws.get"
+    },
+    {
+      "name": "search_articles",
+      "title": "条文検索 / Search Articles",
+      "description": "条文検索はこれを最初に使う(自然文・数値・略称・英語・引用)。用語はsearch_glossary / Primary statute search. Use search_glossary for terms, search_site for web pages.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "検索文・語句・条項 (3号電子決済手段 信託 / 暗号資産 5% / A OR B / \"完全一致\")",
+            "maxLength": 300
+          },
+          "law": {
+            "type": "string",
+            "description": "法令ID・名称・略称・番号 (資金決済法, PSA)"
+          },
+          "group": {
+            "type": "string",
+            "description": "分野名はlist_lawsと同じ / Same family names as list_laws (資金決済, PSA)"
+          },
+          "include_referenced": {
+            "type": "boolean",
+            "description": "trueで参照政省令109件を加え全195件対象 / All 195 docs",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "最大件数(既定10) / Max rows (10)",
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "次頁位置(next_offset) / Page offset",
+            "default": 0
+          },
+          "generation": {
+            "type": "string",
+            "description": "版固定ID / Snapshot token"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.regulation_deck_search_articles.search"
+    },
+    {
+      "name": "get_recent_amendments",
+      "title": "改正差分 / Recent Amendments",
+      "description": "前回収録版との改正差分(主要86件のみ)。現行文はget_article / Diffs between editions, 86 core documents only. Use get_article for current text.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "law": {
+            "type": "string",
+            "description": "主要86件のいずれか。省略時は変化のあった法令一覧 / Core law; omit to list changed laws"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "最大件数(既定15) / Max rows (15)",
+            "default": 15
+          },
+          "text_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "新旧全文の文字位置 / Read full old and new texts from here"
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 500,
+            "maximum": 60000,
+            "description": "最大文字数(既定3000) / Max chars (3000)",
+            "default": 3000
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "次頁位置(next_offset) / Page offset",
+            "default": 0
+          },
+          "generation": {
+            "type": "string",
+            "description": "版固定ID / Snapshot token"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.regulation_deck_get_recent_amendments.get"
+    },
+    {
+      "name": "search_glossary",
+      "title": "用語検索 / Search Glossary",
+      "description": "約5,000語の用語集を検索。条文はsearch_articles / Search terms. Use get_glossary_term for the full entry, search_articles for statutes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "用語・英名・根拠条項 (stablecoin, 特定信託受益権, 資金決済法 第2条第5項)",
+            "maxLength": 300
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "最大件数(既定10) / Max rows (10)",
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "次頁位置(next_offset) / Page offset",
+            "default": 0
+          },
+          "generation": {
+            "type": "string",
+            "description": "版固定ID / Snapshot token"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.regulation_deck_search_glossary.search"
+    },
+    {
+      "name": "search_regulatory_updates",
+      "title": "規制動向 / Regulatory Updates",
+      "description": "週報が解説した国内外の規制動向を検索。当局の新着はlist_new_publications / Search curated briefs. Use list_new_publications for raw notices.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "週報記事ID直接指定(カンマ区切り30件迄)"
+          },
+          "query": {
+            "type": "string",
+            "description": "検索語(日英対訳展開: travel rule, MiCA, GENIUS)",
+            "maxLength": 300
+          },
+          "region": {
+            "type": "string",
+            "description": "地域: 日本,米国,英国,EU,シンガポール,香港,韓国,中国,ルクセンブルク (US, UK ok)"
+          },
+          "issuer": {
+            "type": "string",
+            "description": "公表機関 (金融庁, BOJ, SEC, OCC, ESMA, FCA, MAS, HKMA)"
+          },
+          "status": {
+            "type": "string",
+            "description": "published: final or in force; proposed: bills and consultations",
+            "enum": [
+              "published",
+              "proposed"
+            ]
+          },
+          "since": {
+            "type": "string",
+            "description": "対象日下限(YYYY-MM-DD) / Since date",
+            "format": "date"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "最大件数(既定10) / Max rows (10)",
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "次頁位置(next_offset) / Page offset",
+            "default": 0
+          },
+          "generation": {
+            "type": "string",
+            "description": "版固定ID / Snapshot token"
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.regulation_deck_search_regulatory_updates.search"
+    }
+  ]
+}

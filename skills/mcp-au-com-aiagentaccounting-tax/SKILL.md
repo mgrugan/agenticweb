@@ -2,7 +2,7 @@
 
 Australian tax, GST and BAS: take-home pay, sole trader tax, super, award rates and ATO benchmarks.
 
-Hosted MCP server `https://www.aiagentaccounting.com.au/mcp`, listed in the official MCP registry as `au.com.aiagentaccounting/tax`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://www.aiagentaccounting.com.au/mcp`, listed in the official MCP registry as `au.com.aiagentaccounting/tax`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

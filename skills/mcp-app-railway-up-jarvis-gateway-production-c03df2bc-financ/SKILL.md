@@ -1,8 +1,8 @@
 # DJO2 IA finance checks
 
-Check invoices, project cash flow, compute risk figures and audit agent setups. Fixed rules.
+Checks for invoices, cash flow, risk, agent setups, translations and tables edited by an AI.
 
-Hosted MCP server `https://jarvis-gateway-production-c03df2bc.up.railway.app/mcp`, listed in the official MCP registry as `app.railway.up.jarvis-gateway-production-c03df2bc/finance-checks`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://jarvis-gateway-production-c03df2bc.up.railway.app/mcp`, listed in the official MCP registry as `app.railway.up.jarvis-gateway-production-c03df2bc/finance-checks`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

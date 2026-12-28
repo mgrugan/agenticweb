@@ -1,0 +1,150 @@
+{
+  "name": "app.escuchame/escuchame",
+  "title": "Escúchame — Spanish Listening",
+  "description": "Spanish listening practice: graded audio clips, numbers drills and AP/IB/DELE-style exam tasks.",
+  "url": "https://api.escuchame.app/mcp",
+  "tools": [
+    {
+      "name": "practice_spanish_listening",
+      "title": "Spanish Listening Clip (Gist or Dictation)",
+      "description": "Loads one fresh leveled Spanish speaker video (or audio) clip for open comprehension (mode: \"gist\") or exact transcription (mode: \"dictation\"), with blind-first playback, 0.7x slow replay, and phrase-by-phrase reveal inside the player. Also supports replaying a previous clip focused on a specific phrase via replay_attempt_id + focus_phrase_id. Present ONLY a short prompt asking what the learner understood (never guess the Spanish text), wait for their reply, then call check_listening_answer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "gist",
+              "dictation"
+            ],
+            "description": "Defaults to \"gist\" (open comprehension). Use \"dictation\" when the learner wants to type the exact Spanish."
+          },
+          "level": {
+            "type": "string",
+            "description": "Optional CEFR level: a1, a2, a2+, b1, b1+, b2, b2+, c1, c1+, c2."
+          },
+          "topic": {
+            "type": "string",
+            "description": "Optional topic keyword (e.g., travel, food, family, weather, work)."
+          },
+          "replay_attempt_id": {
+            "type": "string",
+            "description": "Optional prior attempt_id to reopen for targeted phrase replay without advancing the round."
+          },
+          "focus_phrase_id": {
+            "type": "number",
+            "description": "Optional 1-based phrase number to highlight and replay when replay_attempt_id is set."
+          },
+          "exclude_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Prior attempt_ids to avoid repeating."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque continuation cursor returned by the previous listening tool call."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.escuchame_practice_spanish_listening.get"
+    },
+    {
+      "name": "practice_exam_listening",
+      "title": "Exam-Style Spanish Listening Question",
+      "description": "Loads one reviewed exam-style Spanish listening video clip (AP, IB Spanish B, GCSE, DELE, SIELE, or general CEFR) with an A/B/C/D comprehension question and progressive reveal player. Present ONLY the question and A/B/C/D options without guessing the Spanish transcript, wait for the learner to reply, then call check_listening_answer. Never claim official exam-board affiliation or predict exam scores.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exam": {
+            "type": "string",
+            "enum": [
+              "ap",
+              "ib",
+              "gcse",
+              "dele",
+              "siele",
+              "cefr"
+            ],
+            "description": "Exam style: ap, ib, gcse, dele, siele, or cefr."
+          },
+          "level": {
+            "type": "string",
+            "description": "Optional exact CEFR level filter (e.g., a2, b1, b2, c1)."
+          },
+          "replay_attempt_id": {
+            "type": "string",
+            "description": "Optional prior attempt_id to reopen for targeted phrase replay."
+          },
+          "focus_phrase_id": {
+            "type": "number",
+            "description": "Optional 1-based phrase number to focus when replaying."
+          },
+          "exclude_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Prior attempt_ids to avoid repeating."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque continuation cursor returned by the previous call."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.escuchame_practice_exam_listening.get"
+    },
+    {
+      "name": "practice_spanish_numbers",
+      "title": "Spanish Numbers Sprint (Prices, Times & Travel)",
+      "description": "Loads a compact batch of 1 to 3 spoken Spanish number clips (default 3) for prices, clock times, travel codes/phones, large numbers, or 1–100. Ask the learner to reply with all amounts in order, then call check_listening_answer with indexed answers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "prices",
+              "times",
+              "travel",
+              "large",
+              "basic"
+            ],
+            "description": "Number category to practice (defaults to travel)."
+          },
+          "count": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "How many clips in this batch (1–3, defaults to 3 for low-latency sprints)."
+          },
+          "exclude_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Prior attempt_ids to avoid repeating."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque continuation cursor returned by the previous call."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "count": 3
+      },
+      "key": "tools.escuchame_practice_spanish_numbers.get"
+    }
+  ]
+}

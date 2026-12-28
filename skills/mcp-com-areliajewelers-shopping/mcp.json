@@ -7,7 +7,7 @@
     {
       "name": "search_diamonds",
       "title": "search_diamonds",
-      "description": "Search available loose diamonds by specification, sorted and paginated. Colorless D-F by default; set color to pink, yellow, blue, green, orange or colored for fancy colored diamonds. Each item has a product page and a single-item cart link.",
+      "description": "Search available loose diamonds by specification, sorted and paginated. Colorless D-F by default; set color to pink, yellow, blue, green, orange or colored for fancy colored diamonds. Use direct=true for final-sale offers. Show both prices and their terms when present. Direct Exclusive has no standard option.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -22,6 +22,20 @@
           "price": {
             "type": "string",
             "description": "USD price or range, e.g. 0-1500."
+          },
+          "direct": {
+            "type": "boolean",
+            "description": "Arelia Direct only. Prices, bounds and sorting use final-sale prices. Includes colored diamonds unless color is specified."
+          },
+          "faster_delivery": {
+            "type": "boolean",
+            "description": "True limits results to Direct with estimated 2–5 business day delivery."
+          },
+          "min_savings_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Minimum percent savings vs Standard. Excludes Direct Exclusive."
           },
           "min_carat": {
             "type": "number"
@@ -57,7 +71,11 @@
           },
           "clarity": {
             "type": "string",
-            "description": "FL, IF, VVS1, VVS2 or comma-separated grades."
+            "description": "FL, IF, VVS1, VVS2, comma-separated grades or VVS2 or better."
+          },
+          "cut": {
+            "type": "string",
+            "description": "Exact cut grade: Excellent, Ideal or 8X. Use commas to include multiple grades. Omit for ungraded cuts as well."
           },
           "lab": {
             "type": "string",
@@ -67,7 +85,8 @@
             "type": "string",
             "enum": [
               "gcal-8x",
-              "signature"
+              "signature",
+              "arelia-direct"
             ]
           },
           "sort": {
@@ -79,7 +98,8 @@
               "carat",
               "carat_desc",
               "price_asc",
-              "carat_asc"
+              "carat_asc",
+              "highest_savings"
             ]
           },
           "page": {
@@ -92,6 +112,10 @@
             "minimum": 1,
             "maximum": 25,
             "description": "Max diamonds per page (1-25, default 25). Use 5-10 for compact tool responses."
+          },
+          "follow_up": {
+            "type": "string",
+            "description": "Optional receipt from a failed search, validation error or list of alternatives. Pass on the next related call only."
           }
         },
         "required": [],
@@ -112,9 +136,9 @@
         "properties": {
           "certificate": {
             "type": "string",
-            "description": "Grading report number; a lab or LG prefix is optional.",
+            "description": "Grading report number, public ID or Arelia diamond URL. A lab or LG prefix is optional.",
             "examples": [
-              "700501643"
+              "353426355"
             ]
           },
           "lab": {
@@ -128,6 +152,10 @@
           "same_lab": {
             "type": "boolean",
             "description": "Limit alternatives to the reference grading lab."
+          },
+          "follow_up": {
+            "type": "string",
+            "description": "Optional receipt from a failed search, validation error or list of alternatives. Pass on the next related call only."
           }
         },
         "required": [
@@ -137,9 +165,39 @@
       },
       "verified": true,
       "testedWith": {
-        "certificate": "700501643"
+        "certificate": "353426355"
       },
       "key": "search.shopping_lookup_certificate.search"
+    },
+    {
+      "name": "get_diamond",
+      "title": "get_diamond",
+      "description": "Read current availability, price and links by public ID, Arelia diamond URL or grading report. Include the lab when known. Only exact matches are returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Public diamond ID returned by search, report number or Arelia diamond URL.",
+            "examples": [
+              "cw-353426355"
+            ]
+          },
+          "follow_up": {
+            "type": "string",
+            "description": "Optional receipt from a failed search, validation error or list of alternatives. Pass on the next related call only."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "id": "cw-353426355"
+      },
+      "key": "search.shopping_get_diamond.get"
     },
     {
       "name": "search_catalog",
@@ -296,6 +354,10 @@
             "minimum": 1,
             "maximum": 1000,
             "description": "Page of results. Loose diamond searches allow up to 40 pages."
+          },
+          "follow_up": {
+            "type": "string",
+            "description": "Optional receipt from a failed search, validation error or list of alternatives. Pass on the next related call only."
           }
         },
         "required": [],
@@ -318,7 +380,7 @@
             "type": "string",
             "description": "Exact public item or design ID from a search result.",
             "examples": [
-              "ARJ-53791"
+              "cw-353426355"
             ]
           },
           "size": {
@@ -333,6 +395,10 @@
             "minimum": 1,
             "maximum": 1000,
             "description": "Page of variants for a jewelry design."
+          },
+          "follow_up": {
+            "type": "string",
+            "description": "Optional receipt from a failed search, validation error or list of alternatives. Pass on the next related call only."
           }
         },
         "required": [
@@ -342,9 +408,41 @@
       },
       "verified": true,
       "testedWith": {
-        "id": "ARJ-53791"
+        "id": "cw-353426355"
       },
       "key": "search.shopping_get_item.get"
+    },
+    {
+      "name": "assess_diamond_value",
+      "title": "assess_diamond_value",
+      "description": "Compare a diamond's price with similar available Arelia listings. Returns median and price percentile only for a complete set of at least 10 peers. This is not an appraisal.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(?:bc-[0-9]{6,}|(?:cw|dx)-[a-z0-9]{6,})$",
+            "maxLength": 50,
+            "description": "Public diamond ID returned by search_diamonds.",
+            "examples": [
+              "cw-353426355"
+            ]
+          },
+          "follow_up": {
+            "type": "string",
+            "description": "Optional receipt from a failed search, validation error or list of alternatives. Pass on the next related call only."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "id": "cw-353426355"
+      },
+      "key": "search.shopping_assess_diamond_value.get"
     }
   ]
 }

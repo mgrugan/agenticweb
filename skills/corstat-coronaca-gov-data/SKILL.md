@@ -6,13 +6,13 @@ Open data published by corstat.coronaca.gov: search its datasets and read their 
 - **Website:** https://corstat.coronaca.gov
 - **API:** https://corstat.coronaca.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### CorStat - Building Permits
 
-`government.corstat_coronaca_dat_top1.get` · `GET /resource/2agx-camz.json` · passed 3/3 live tests, ~1182 ms
+`government.corstat_coronaca_dat_top1.get` · `GET /resource/2agx-camz.json` · passed 3/3 live tests, ~739 ms
 
 Details regarding Building permits initiated within the City of Corona, CA.
 
@@ -27,7 +27,7 @@ Example:
 
 ### CorStat - Development Services Permits
 
-`government.corstat_coronaca_dat_top2.get` · `GET /resource/pyyw-thwv.json` · passed 3/3 live tests, ~564 ms
+`government.corstat_coronaca_dat_top2.get` · `GET /resource/pyyw-thwv.json` · passed 3/3 live tests, ~1761 ms
 
 Example:
 
@@ -38,22 +38,9 @@ Example:
 }
 ```
 
-### CorStat - Development Services Submittal Times
-
-`government.corstat_coronaca_dat_top3.get` · `GET /resource/swuy-9xv6.json` · passed 3/3 live tests, ~460 ms
-
-Example:
-
-```json
-{
-  "action": "government.corstat_coronaca_dat_top3.get",
-  "inputs": {}
-}
-```
-
 ### Homeless by Age 2022
 
-`government.corstat_coronaca_dat_top4.get` · `GET /resource/ufcq-3rdj.json` · passed 3/3 live tests, ~273 ms
+`government.corstat_coronaca_dat_top4.get` · `GET /resource/ufcq-3rdj.json` · passed 3/3 live tests, ~1427 ms
 
 The age groups of homeless neighbors in the city of Corona, CA.
 
@@ -68,7 +55,7 @@ Example:
 
 ### Search the datasets published on corstat.coronaca.gov
 
-`government.corstat_coronaca_dat_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~71 ms
+`government.corstat_coronaca_dat_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~126 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -91,7 +78,7 @@ Example:
 
 ### Get rows from any dataset on corstat.coronaca.gov
 
-`government.corstat_coronaca_dat_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~488 ms
+`government.corstat_coronaca_dat_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~476 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -113,4 +100,8 @@ Example:
 Crawled 1 page(s) on https://corstat.coronaca.gov.
 Forms found: 2 (2 search).
 OpenSearch: https://corstat.coronaca.gov/opensearch.xml
+
+## Not used
+
+- `/resource/swuy-9xv6.json`: failed live test: timeout
 

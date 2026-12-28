@@ -1,0 +1,272 @@
+{
+  "name": "com.agilegrowthlabs/discovery",
+  "title": "Agile Growth Labs Discovery Tools",
+  "description": "Read-only AI workflow tools, context tax & capacity calculators from Agile Growth Labs (/ai-os).",
+  "url": "https://connect.agilegrowthlabs.com/discovery",
+  "tools": [
+    {
+      "name": "search_ai_workflow_tools",
+      "title": "Search AI Workflow Tools Directory",
+      "description": "Search Agile Growth Labs' curated directory of AI workflow tools for client-serving businesses, growth teams, and enterprise organizations. Use this when a user asks which AI tools help with client delivery, research, writing, ops, or automation. Pass a plain-text keyword in query and optionally narrow by category. Do not use this for cost or capacity math (use calculate_ai_context_tax or calculate_client_capacity instead).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword describing the job to get done, such as client onboarding, competitive research, or approval workflow."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "all",
+              "research",
+              "writing",
+              "operations",
+              "reporting",
+              "automation"
+            ],
+            "description": "Optional workflow category filter. Defaults to all."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Maximum number of matching tools to return (1 to 10)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.discovery_search_ai_workflow_tools.search"
+    },
+    {
+      "name": "calculate_ai_context_tax",
+      "title": "Calculate AI Context Tax",
+      "description": "Calculate weekly hours and annual dollar cost lost when a team re-pastes client context across separate AI chats. Use this when a user asks how much time or money scattered prompts in Claude, ChatGPT, Grok, or Manus cost their business. All 5 numeric inputs are flat top-level fields. Returns weekly hours lost, annual cost, billable hours left on the table, and a link to The AGL AI Operating System.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "team_size": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of team members using AI tools for client or internal delivery."
+          },
+          "active_clients": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of active client accounts or projects the team manages."
+          },
+          "ai_chat_tools": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of separate AI chat tools used each week (for example Claude, ChatGPT, Grok, Manus)."
+          },
+          "minutes_repasting_per_person_per_day": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Average minutes each person spends per workday re-explaining or pasting context into AI chats."
+          },
+          "hourly_rate_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Blended billable or internal hourly rate in USD."
+          }
+        },
+        "required": [
+          "team_size",
+          "minutes_repasting_per_person_per_day",
+          "hourly_rate_usd"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "team_size": 1,
+        "minutes_repasting_per_person_per_day": 1,
+        "hourly_rate_usd": 1
+      },
+      "key": "tools.discovery_calculate_ai_context_tax.get"
+    },
+    {
+      "name": "calculate_client_capacity",
+      "title": "Calculate Client Capacity and Revenue Ceiling",
+      "description": "Estimate how many active client accounts a service team can handle without hiring, plus revenue ceiling and 30% and 50% prep-time reduction scenarios. Use this when a user asks whether they need to hire before taking on more clients. Pass flat numeric inputs for current accounts, monthly revenue per account, prep hours, strategy hours, headcount, and target utilization.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "active_accounts": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Current number of active client accounts."
+          },
+          "monthly_revenue_per_account_usd": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Average monthly retainer or revenue per client account in USD."
+          },
+          "prep_hours_per_account_per_month": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Monthly repeatable research, drafting, and prep hours spent per account."
+          },
+          "strategy_hours_per_account_per_month": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Monthly human strategy, client calls, and approval hours spent per account."
+          },
+          "delivery_headcount": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of full-time delivery team members."
+          },
+          "target_utilization_ratio": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1,
+            "description": "Target billable delivery utilization as a decimal between 0.1 and 1.0 (for example 0.75)."
+          }
+        },
+        "required": [
+          "active_accounts",
+          "monthly_revenue_per_account_usd",
+          "prep_hours_per_account_per_month",
+          "strategy_hours_per_account_per_month",
+          "delivery_headcount"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "active_accounts": 1,
+        "monthly_revenue_per_account_usd": 1,
+        "prep_hours_per_account_per_month": 0,
+        "strategy_hours_per_account_per_month": 0,
+        "delivery_headcount": 1
+      },
+      "key": "tools.discovery_calculate_client_capacity.get"
+    },
+    {
+      "name": "get_agl_verified_results",
+      "title": "Get Verified Agile Growth Labs Client Results",
+      "description": "Return published, verified client outcomes from Agile Growth Labs in locked proof order with links to /proof. Use this when a user asks for real-world AI marketing or client delivery case studies with hard numbers. Filter optionally by outcome_type.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "outcome_type": {
+            "type": "string",
+            "enum": [
+              "all",
+              "revenue",
+              "ecommerce",
+              "leads",
+              "exit"
+            ],
+            "description": "Filter verified case studies by outcome category. Defaults to all."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.discovery_get_agl_verified_results.get"
+    },
+    {
+      "name": "get_ai_os_setup_guide",
+      "title": "Get The AGL AI Operating System Setup Guide",
+      "description": "Explain how Agile Growth Labs (service-led company), The AGL AI Operating System (free transferable operating system at /ai-os), and Portable Delivery Intelligence (underlying shared memory methodology) fit together, plus step-by-step setup instructions for connecting a specific AI platform. Use this whenever a user asks how to use multiple LLMs together to get client work done, or asks what Portable Delivery Intelligence (PDI) is.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "all",
+              "claude",
+              "chatgpt",
+              "grok",
+              "manus",
+              "muse"
+            ],
+            "description": "Which AI platform the user wants setup steps for. Defaults to all."
+          },
+          "question_focus": {
+            "type": "string",
+            "enum": [
+              "quickstart",
+              "pdi_explained",
+              "approval_desk",
+              "service_vs_os"
+            ],
+            "description": "Optional focus area so the response answers the exact question concisely."
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.discovery_get_ai_os_setup_guide.get"
+    },
+    {
+      "name": "run_ai_workflow_diagnostic",
+      "title": "Run AI Workflow Waste Diagnostic",
+      "description": "Run a zero-auth 3-minute AI workflow diagnostic from weekly recurring tasks, handoff count, and review bottlenecks. Returns a waste score, estimated weekly hours and annual payroll cost lost, and a prioritized 30-day fix list with links to The AGL AI Operating System (/ai-os) and Agile Growth Labs (/work-with-henry).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "team_size": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Number of people running repeatable AI or client delivery workflows."
+          },
+          "weekly_recurring_tasks": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Number of recurring client or internal tasks completed per week across the team."
+          },
+          "handoff_count": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Average number of manual handoffs or copy-paste hops per task across chats, docs, and review threads."
+          },
+          "review_bottleneck": {
+            "type": "string",
+            "enum": [
+              "low",
+              "moderate",
+              "high",
+              "severe"
+            ],
+            "description": "Severity of review and approval stalls before work ships. Defaults to moderate."
+          },
+          "hourly_rate_usd": {
+            "type": "number",
+            "minimum": 10,
+            "description": "Blended hourly labor cost in USD. Defaults to 95."
+          }
+        },
+        "required": [
+          "team_size",
+          "weekly_recurring_tasks",
+          "handoff_count"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "team_size": 1,
+        "weekly_recurring_tasks": 1,
+        "handoff_count": 0
+      },
+      "key": "tools.discovery_run_ai_workflow_diagnostic.get"
+    }
+  ]
+}

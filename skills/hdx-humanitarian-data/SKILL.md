@@ -6,13 +6,13 @@ Search and read humanitarian datasets: population statistics, administrative bou
 - **Website:** https://data.humdata.org/faq-devs
 - **API:** https://data.humdata.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get one dataset with its files
 
-`data.hdx_humanitarian_dat_catalogue.get` · `GET /api/3/action/package_show` · passed 3/3 live tests, ~162 ms
+`data.hdx_humanitarian_dat_catalogue.get` · `GET /api/3/action/package_show` · passed 3/3 live tests, ~152 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Example:
 
 ### Search humanitarian datasets
 
-`data.hdx_humanitarian_dat_catalogue.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~146 ms
+`data.hdx_humanitarian_dat_catalogue.search` · `GET /api/3/action/package_search` · passed 3/3 live tests, ~136 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

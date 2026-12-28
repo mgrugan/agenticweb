@@ -6,13 +6,13 @@ Get US learning standards documents, such as the Common Core State Standards, as
 - **Website:** http://www.achievementstandards.org
 - **API:** https://asn.desire2learn.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Get a standards document's description and top-level statements
 
-`education.us_achievement_stand_standards.get` · `GET /resources/{documentFile}` · passed 3/3 live tests, ~130 ms
+`education.us_achievement_stand_standards.get` · `GET /resources/{documentFile}` · passed 3/3 live tests, ~136 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

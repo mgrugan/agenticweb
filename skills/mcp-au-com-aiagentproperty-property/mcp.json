@@ -1,0 +1,327 @@
+{
+  "name": "au.com.aiagentproperty/property",
+  "title": "AgentProperty",
+  "description": "Australian stamp duty, first home help, borrowing power, repayments, investment and suburb rents.",
+  "url": "https://www.aiagentproperty.com.au/mcp",
+  "tools": [
+    {
+      "name": "calculate_stamp_duty",
+      "title": "Stamp duty calculator",
+      "description": "Work out Australian stamp duty (transfer duty) on buying a home or an investment property in any state or territory, with the rates in force in 2026-27 taken from each state revenue office. Applies the home buyer and first home buyer concessions and any foreign purchaser surcharge, and says whether the first home owner grant could apply. Use it for any stamp duty figure instead of working it out from memory. Residential homes only: vacant land and commercial property are not modelled.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Australian state or territory the property is in: NSW, VIC, QLD, WA, SA, TAS, ACT or NT (the full name also works).",
+            "enum": [
+              "NSW",
+              "VIC",
+              "QLD",
+              "WA",
+              "SA",
+              "TAS",
+              "ACT",
+              "NT"
+            ]
+          },
+          "price": {
+            "type": "number",
+            "description": "Purchase price in Australian dollars, e.g. 750000.",
+            "minimum": 10000,
+            "maximum": 50000000
+          },
+          "buyer": {
+            "type": "string",
+            "description": "home = buying a home to live in (not a first home buyer); first = first home buyer who will live in it; invest = investment property. Default home.",
+            "enum": [
+              "home",
+              "first",
+              "invest"
+            ]
+          },
+          "new_home": {
+            "type": "boolean",
+            "description": "true for a brand new home or off the plan (some first home help applies only to new homes). Default false."
+          },
+          "foreign": {
+            "type": "boolean",
+            "description": "true if a foreign purchaser surcharge applies. Default false."
+          }
+        },
+        "required": [
+          "state",
+          "price"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "state": "NSW",
+        "price": 10000
+      },
+      "key": "tools.property_calculate_stamp_duty.get"
+    },
+    {
+      "name": "compare_stamp_duty_by_state",
+      "title": "Stamp duty in every state",
+      "description": "The stamp duty on the same purchase in all eight states and territories side by side, cheapest first, with each state's concession and (for a first home buyer) whether the first home owner grant applies. Use it for questions like 'which state has the lowest stamp duty?' or 'how much more is duty in NSW than Queensland?'. Duty is set by the state the property is in, not where the buyer lives.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "price": {
+            "type": "number",
+            "description": "Purchase price in Australian dollars, e.g. 750000.",
+            "minimum": 10000,
+            "maximum": 50000000
+          },
+          "buyer": {
+            "type": "string",
+            "description": "home = buying a home to live in (not a first home buyer); first = first home buyer who will live in it; invest = investment property. Default home.",
+            "enum": [
+              "home",
+              "first",
+              "invest"
+            ]
+          },
+          "new_home": {
+            "type": "boolean",
+            "description": "true for a brand new home or off the plan (some first home help applies only to new homes). Default false."
+          },
+          "foreign": {
+            "type": "boolean",
+            "description": "true if a foreign purchaser surcharge applies. Default false."
+          }
+        },
+        "required": [
+          "price"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "price": 10000
+      },
+      "key": "tools.property_compare_stamp_duty_by_state.get"
+    },
+    {
+      "name": "first_home_buyer_support",
+      "title": "First home buyer help",
+      "description": "Everything a first home buyer can get for one purchase, in one call: the state's stamp duty concession (with the duty they pay and what it saves), the first home owner grant (amount, new homes only or not, price cap, end date), and the Australian Government 5% Deposit Scheme (deposit, no lenders mortgage insurance, the state's price caps and whether this price is under them). Also lists the essential eligibility conditions from the official sources. Use it whenever someone buying their first home asks about grants, concessions, schemes or how much help they get.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Australian state or territory the property is in: NSW, VIC, QLD, WA, SA, TAS, ACT or NT (the full name also works).",
+            "enum": [
+              "NSW",
+              "VIC",
+              "QLD",
+              "WA",
+              "SA",
+              "TAS",
+              "ACT",
+              "NT"
+            ]
+          },
+          "price": {
+            "type": "number",
+            "description": "Purchase price in Australian dollars, e.g. 750000.",
+            "minimum": 10000,
+            "maximum": 50000000
+          },
+          "new_home": {
+            "type": "boolean",
+            "description": "true for a brand new home or off the plan (some first home help applies only to new homes). Default false."
+          },
+          "area": {
+            "type": "string",
+            "description": "For the 5% Deposit Scheme price cap: capital_or_regional_centre (a capital city or a listed regional centre such as Newcastle, Geelong or the Gold Coast) or rest_of_state. Leave out if unknown: both caps are given.",
+            "enum": [
+              "capital_or_regional_centre",
+              "rest_of_state"
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "price"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "state": "NSW",
+        "price": 10000
+      },
+      "key": "tools.property_first_home_buyer_support.get"
+    },
+    {
+      "name": "calculate_buying_costs",
+      "title": "Cash needed to buy",
+      "description": "The total cash needed to buy a property: deposit, stamp duty (same engine as calculate_stamp_duty) and the usual fees (the site's typical figures unless given: conveyancing $2,000, building and pest $700, loan fees $600, government fees $1,000). Also gives the loan amount and the loan-to-value ratio (LVR), and flags lenders mortgage insurance above 80% LVR. Give deposit in dollars or deposit_percent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Australian state or territory the property is in: NSW, VIC, QLD, WA, SA, TAS, ACT or NT (the full name also works).",
+            "enum": [
+              "NSW",
+              "VIC",
+              "QLD",
+              "WA",
+              "SA",
+              "TAS",
+              "ACT",
+              "NT"
+            ]
+          },
+          "price": {
+            "type": "number",
+            "description": "Purchase price in Australian dollars, e.g. 750000.",
+            "minimum": 10000,
+            "maximum": 50000000
+          },
+          "deposit": {
+            "type": "number",
+            "description": "Deposit in Australian dollars (not a percentage).",
+            "minimum": 0,
+            "maximum": 50000000
+          },
+          "deposit_percent": {
+            "type": "number",
+            "description": "Deposit as a % of the price, if deposit in dollars is not known. Default 20.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "buyer": {
+            "type": "string",
+            "description": "home = buying a home to live in (not a first home buyer); first = first home buyer who will live in it; invest = investment property. Default home.",
+            "enum": [
+              "home",
+              "first",
+              "invest"
+            ]
+          },
+          "new_home": {
+            "type": "boolean",
+            "description": "true for a brand new home or off the plan (some first home help applies only to new homes). Default false."
+          },
+          "foreign": {
+            "type": "boolean",
+            "description": "true if a foreign purchaser surcharge applies. Default false."
+          },
+          "conveyancing": {
+            "type": "number",
+            "description": "Conveyancer or solicitor, AUD. Default 2000.",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "building_and_pest": {
+            "type": "number",
+            "description": "Building and pest inspection, AUD. Default 700.",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "loan_fees": {
+            "type": "number",
+            "description": "Lender's application and settlement fees, AUD. Default 600.",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "government_fees": {
+            "type": "number",
+            "description": "Transfer and mortgage registration fees, AUD. Default 1000.",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "moving": {
+            "type": "number",
+            "description": "Removalist and connections, AUD. Default 0.",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "state",
+          "price"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "state": "NSW",
+        "price": 10000
+      },
+      "key": "tools.property_calculate_buying_costs.get"
+    },
+    {
+      "name": "calculate_repayments",
+      "title": "Home loan repayments",
+      "description": "Home loan repayments: principal and interest, or interest-only for a period then principal and interest. Gives the repayment per period, the repayment after an interest-only period and the total interest over the term. With extra_per_period and/or offset_balance (principal and interest loans) it also gives the interest saved and how much sooner the loan is paid off.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "loan": {
+            "type": "number",
+            "description": "Loan amount, AUD.",
+            "minimum": 1000,
+            "maximum": 50000000
+          },
+          "rate": {
+            "type": "number",
+            "description": "Interest rate, % a year, e.g. 6.2. Use the person's rate or one you can name the source of; otherwise say it is an example rate.",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "years": {
+            "type": "number",
+            "description": "Loan term in years. Default 30.",
+            "minimum": 1,
+            "maximum": 40
+          },
+          "frequency": {
+            "type": "string",
+            "description": "monthly, fortnightly or weekly. Default monthly.",
+            "enum": [
+              "monthly",
+              "fortnightly",
+              "weekly"
+            ]
+          },
+          "interest_only_years": {
+            "type": "number",
+            "description": "Years of interest-only at the start, 0 to 10. Default 0.",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "extra_per_period": {
+            "type": "number",
+            "description": "Extra paid on top of each repayment, AUD per period (same frequency). Default 0.",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "offset_balance": {
+            "type": "number",
+            "description": "Money kept in an offset account against the loan, AUD. Default 0.",
+            "minimum": 0,
+            "maximum": 50000000
+          }
+        },
+        "required": [
+          "loan",
+          "rate"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "loan": 1000,
+        "rate": 0
+      },
+      "key": "tools.property_calculate_repayments.get"
+    }
+  ]
+}

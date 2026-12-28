@@ -6,13 +6,13 @@ Open data published by performance.fultoncountyga.gov: search its datasets and r
 - **Website:** https://performance.fultoncountyga.gov
 - **API:** https://performance.fultoncountyga.gov
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Jail Report: Bookings and Releases
 
-`government.performance_fultonco_top1.get` · `GET /resource/8qau-g5ub.json` · passed 3/3 live tests, ~141 ms
+`government.performance_fultonco_top1.get` · `GET /resource/8qau-g5ub.json` · passed 3/3 live tests, ~148 ms
 
 The number of monthly inmate bookings into and releases from Fulton County detention facilities including the main jail.
 
@@ -27,7 +27,7 @@ Example:
 
 ### Fulton Department Performance Measures 2
 
-`government.performance_fultonco_top2.get` · `GET /resource/9gsj-dpqe.json` · passed 3/3 live tests, ~243 ms
+`government.performance_fultonco_top2.get` · `GET /resource/9gsj-dpqe.json` · passed 3/3 live tests, ~249 ms
 
 Example:
 
@@ -40,7 +40,7 @@ Example:
 
 ### Crime Rate By Jurisdiction
 
-`government.performance_fultonco_top3.get` · `GET /resource/umjm-w44k.json` · passed 3/3 live tests, ~110 ms
+`government.performance_fultonco_top3.get` · `GET /resource/umjm-w44k.json` · passed 3/3 live tests, ~612 ms
 
 Violent crime rate for each jurisdiction in Fulton County, Georgia (2014 and 2015)
 
@@ -55,7 +55,7 @@ Example:
 
 ### Strategic Performance Measures
 
-`government.performance_fultonco_top4.get` · `GET /resource/a6cv-kztp.json` · passed 3/3 live tests, ~434 ms
+`government.performance_fultonco_top4.get` · `GET /resource/a6cv-kztp.json` · passed 3/3 live tests, ~275 ms
 
 Complete set of strategic-level performance measures with current and historic metric values.
 
@@ -70,7 +70,7 @@ Example:
 
 ### Search the datasets published on performance.fultoncountyga.gov
 
-`government.performance_fultonco_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~58 ms
+`government.performance_fultonco_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~69 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Example:
 
 ### Get rows from any dataset on performance.fultoncountyga.gov
 
-`government.performance_fultonco_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~202 ms
+`government.performance_fultonco_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~1775 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

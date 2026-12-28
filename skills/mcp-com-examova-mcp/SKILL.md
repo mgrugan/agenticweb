@@ -1,14 +1,14 @@
-# Examova — Exam Prep
+# Examova - Exam Prep
 
-Exam facts, outlines, pricing, study guides and sample questions for CIPS L4, PMP and PRINCE2.
+CIPS L4, PMP, CAPM, PRINCE2 7, ITIL 5, Google GenAI Leader, PSM I, PSPO I, Lean Six Sigma Green Belt
 
-Hosted MCP server `https://examova.com/api/mcp`, listed in the official MCP registry as `com.examova/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://examova.com/api/mcp`, listed in the official MCP registry as `com.examova/mcp`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
-- **List Certifications** (`tools.mcp_list_certifications.get`): List the professional certifications Examova prepares learners for (CIPS Level 4, PMP, PRINCE2 7 Foundation) with provider, edition and links. Call this first to see what is available.
-- **Search Study Guides** (`tools.mcp_search_guides.search`): Search Examova's free public study guides and exam-tip articles (blog). Returns titles, summaries and links; use get_guide to read one in full.
-- **Get CIPS Exam Schedule** (`tools.mcp_get_exam_schedule.get`): CIPS Level 4 exam sessions (2026-2027): booking windows, objective and written exam dates, and results dates, plus the next upcoming session. Dates are set by CIPS and can change; confirm on the CIPS website before booking.
-- **Get Pricing** (`tools.mcp_get_pricing.get`): Examova plans: what the free tier includes and the Pro prices (USD, billed per certification), trial and cancellation terms.
-- **Compare Certifications** (`tools.mcp_compare_certifications.get`): Compare certifications side by side (provider, edition, exam format and pass mark where the issuer publishes one). Pass slugs, or omit to compare all. Verify high-stakes facts with the issuer.
-- **Search Examova** (`tools.mcp_search_site.search`): Search everything public on Examova at once: certifications, modules and study guides. Returns typed results with URLs. Good first call when the user's topic is vague.
+- **List Certifications** (`tools.mcp_list_certifications.get`): List current Examova certifications and practice tracks with subjects, providers and public pages.
+- **Get CIPS Written Practice** (`tools.mcp_get_written_practice.get`): Get a short written-answer planning exercise for CIPS Level 4 module L4M1 or L4M8, with a checklist and a public guide. The exercise is for self-review and does not score a submission.
+- **Find Study Guides** (`tools.mcp_search_guides.search`): Find public Examova articles by topic, exam or module. Returns titles, brief summaries and article links.
+- **Get CIPS Exam Schedule** (`tools.mcp_get_exam_schedule.get`): Get CIPS Level 4 exam sittings, booking windows and results dates. Can filter by written or objective assessment and year. Includes the next listed and next bookable sitting.
+- **Compare Exams** (`tools.mcp_compare_certifications.get`): Compare the subject matter, edition and assessment formats of named certifications or practice tracks. Omitting names compares the current catalog.
+- **Search Examova Resources** (`tools.mcp_search_site.search`): Find relevant public certification pages, sections, lesson previews, practice, guides, schedules or help using an exam-prep request in plain language.

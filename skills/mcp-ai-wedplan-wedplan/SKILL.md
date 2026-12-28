@@ -2,7 +2,7 @@
 
 Search wedding venues and vendors; sign in to plan a wedding: guests, budget, timeline, layouts.
 
-Hosted MCP server `https://wedplan.ai/mcp`, listed in the official MCP registry as `ai.wedplan/wedplan`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://wedplan.ai/mcp`, listed in the official MCP registry as `ai.wedplan/wedplan`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

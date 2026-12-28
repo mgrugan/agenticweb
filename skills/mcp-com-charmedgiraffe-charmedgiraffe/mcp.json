@@ -1,0 +1,352 @@
+{
+  "name": "com.charmedgiraffe/charmedgiraffe",
+  "title": "Charmed Giraffe",
+  "description": "Find local events, venues, things to do, and itineraries in Charmed Giraffe cities.",
+  "url": "https://charmedgiraffe.com/api/agent/mcp",
+  "tools": [
+    {
+      "name": "search_events",
+      "title": "Search events",
+      "description": "Search dated (one_time/multi_day) events. Deterministic filters; returns up to 8 rows by default with total_matches and next_cursor. Permanent/undated experiences (Viator-style) are NOT included here — use list_things_to_do for those. Dates are ISO-8601; `start_date`/`end_date` are true UTC, `start_date_local`/`end_date_local` are the SAME instants pre-converted into the event's own city timezone (with UTC offset) — never derive one from the other yourself. An unresolvable `category` slug returns an EMPTY page, never every event.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City slug, see get_place/catalog."
+          },
+          "date_from": {
+            "type": "string",
+            "description": "First day (inclusive). A date (YYYY-MM-DD) is a whole day on the city's own calendar: date_from=2026-12-20&date_to=2026-12-20 lists what is on in that city on 20 December, local time. A date-time without an offset is the city's local clock; one with an offset (Z, +01:00) is that exact instant. Without `city` the local calendar is Europe/Lisbon's."
+          },
+          "date_to": {
+            "type": "string",
+            "description": "Last day (inclusive). A date (YYYY-MM-DD) is a whole day on the city's own calendar: date_from=2026-12-20&date_to=2026-12-20 lists what is on in that city on 20 December, local time. A date-time without an offset is the city's local clock; one with an offset (Z, +01:00) is that exact instant. Without `city` the local calendar is Europe/Lisbon's."
+          },
+          "category": {
+            "type": "string",
+            "description": "Event category slug."
+          },
+          "free": {
+            "type": "boolean",
+            "description": "true: only events confirmed free (price_min is 0). An event whose price is unknown (price_min null, is_free null) is not listed."
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "family",
+              "kids",
+              "children"
+            ],
+            "description": "family: only events for children and families (the Family & Kids category and its subcategories). 'kids' and 'children' are accepted for the same list."
+          },
+          "time_of_day": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon",
+              "evening",
+              "night"
+            ],
+            "description": "Start time on the city's clock: morning 05:00-12:00, afternoon 12:00-17:00, evening 17:00-21:00, night 21:00-05:00. Only events with a known start time (has_start_time true) are listed."
+          },
+          "country": {
+            "description": "City's country name or two-letter country code.",
+            "title": "Country",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[\\x09\\x0a\\x0b\\x0c\\x0d\\x1c\\x1d\\x1e\\x1f\\x20\\x85\\xa0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u200b-\\u200f\\u2060\\ufeff]*[^\\x09\\x0a\\x0b\\x0c\\x0d\\x1c\\x1d\\x1e\\x1f\\x20\\x85\\xa0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u200b-\\u200f\\u2060\\ufeff\\x00][^\\x00]*$",
+            "type": "string"
+          },
+          "area": {
+            "description": "Name of the event's tagged neighborhood.",
+            "title": "Area",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[\\x09\\x0a\\x0b\\x0c\\x0d\\x1c\\x1d\\x1e\\x1f\\x20\\x85\\xa0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u200b-\\u200f\\u2060\\ufeff]*[^\\x09\\x0a\\x0b\\x0c\\x0d\\x1c\\x1d\\x1e\\x1f\\x20\\x85\\xa0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u200b-\\u200f\\u2060\\ufeff\\x00][^\\x00]*$",
+            "type": "string"
+          },
+          "near": {
+            "description": "Match events whose stored coordinates are within the given radius. Supply {\"lat\": number, \"lon\": number, \"radius_km\": number} as an MCP object or REST JSON query value. The radius must be positive and at most 1000 km.",
+            "additionalProperties": false,
+            "properties": {
+              "lat": {
+                "maximum": 90,
+                "minimum": -90,
+                "title": "Lat",
+                "type": "number"
+              },
+              "lon": {
+                "maximum": 180,
+                "minimum": -180,
+                "title": "Lon",
+                "type": "number"
+              },
+              "radius_km": {
+                "exclusiveMinimum": 0,
+                "maximum": 1000,
+                "title": "Radius Km",
+                "type": "number"
+              }
+            },
+            "required": [
+              "lat",
+              "lon",
+              "radius_km"
+            ],
+            "title": "NearPoint",
+            "type": "object"
+          },
+          "time_match": {
+            "default": "overlaps",
+            "description": "Match events overlapping the requested window or starting within it.",
+            "enum": [
+              "overlaps",
+              "starts_within"
+            ],
+            "title": "Time Match",
+            "type": "string"
+          },
+          "child_age": {
+            "description": "Age in years, matched against stated age bands.",
+            "title": "Child Age",
+            "maximum": 17,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "max_price": {
+            "description": "Maximum starting price. Supply currency with this filter. Unknown prices are excluded.",
+            "title": "Max Price",
+            "minimum": 0,
+            "type": "number",
+            "requires": [
+              "currency"
+            ]
+          },
+          "currency": {
+            "description": "Three-letter currency code, any case. Matches stated currency without conversion.",
+            "title": "Currency",
+            "pattern": "^[A-Za-z]{3}$",
+            "type": "string"
+          },
+          "query": {
+            "description": "Keyword search over event text, venue name and category.",
+            "title": "Query",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[\\x09\\x0a\\x0b\\x0c\\x0d\\x1c\\x1d\\x1e\\x1f\\x20\\x85\\xa0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u200b-\\u200f\\u2060\\ufeff]*[^\\x09\\x0a\\x0b\\x0c\\x0d\\x1c\\x1d\\x1e\\x1f\\x20\\x85\\xa0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u200b-\\u200f\\u2060\\ufeff\\x00][^\\x00]*$",
+            "type": "string"
+          },
+          "setting": {
+            "description": "Stated indoor or outdoor setting.",
+            "title": "Setting",
+            "enum": [
+              "indoor",
+              "outdoor"
+            ],
+            "type": "string"
+          },
+          "event_language": {
+            "description": "Match any listed language of the event itself, by language code. Supply one code or an MCP array. In REST repeat the query parameter for multiple codes.",
+            "title": "Event Language",
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 35,
+                  "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+                  "type": "string"
+                },
+                "maxItems": 10,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "maxLength": 35,
+                "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+                "type": "string"
+              }
+            ],
+            "type": [
+              "array",
+              "string"
+            ]
+          },
+          "accessibility": {
+            "description": "Require every requested accessibility code to be stated, e.g. wheelchair_accessible. Supply one code or an MCP array. In REST repeat the query parameter for multiple codes.",
+            "title": "Accessibility",
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 60,
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+                  "type": "string"
+                },
+                "maxItems": 10,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "maxLength": 60,
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+                "type": "string"
+              }
+            ],
+            "type": [
+              "array",
+              "string"
+            ]
+          },
+          "exclude_sold_out": {
+            "default": true,
+            "description": "Exclude events marked sold out. Defaults to true.",
+            "title": "Exclude Sold Out",
+            "type": "boolean"
+          },
+          "sort": {
+            "default": "default",
+            "description": "Result order: default listing rank, earliest start, existing rating rank, or existing price rank.",
+            "enum": [
+              "default",
+              "start_asc",
+              "rating",
+              "price_asc"
+            ],
+            "title": "Sort",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Rows per page, 1-25. Default 8. Use either limit or page_size.",
+            "title": "Limit",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer",
+            "default": 8,
+            "mustAgreeWith": [
+              "page_size"
+            ]
+          },
+          "cursor": {
+            "description": "The next_cursor from the previous reply. Repeat the same filters and page size. Use either cursor or page.",
+            "title": "Cursor",
+            "pattern": "^(?:[1-9][0-9]{0,4}|100000)$",
+            "type": "string",
+            "mustAgreeWith": [
+              "page"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "mustAgreeWith": [
+              "cursor"
+            ]
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 8,
+            "mustAgreeWith": [
+              "limit"
+            ]
+          },
+          "lang": {
+            "type": "string",
+            "description": "Resolve title/description/category-name text to this locale server-side (optional, additive -- mirrors the REST agent API's `lang`, charmedgiraffe-docs/reference/api-locale-resolution-spec.md). Omitted -> today's unchanged English-only text. An unsupported value reports isError=true (same rejection GET /api/agent/venues' `lang` 422s on)."
+          }
+        },
+        "dependentRequired": {
+          "max_price": [
+            "currency"
+          ]
+        },
+        "x-mustAgreeWhenBothGiven": [
+          [
+            "limit",
+            "page_size"
+          ],
+          [
+            "cursor",
+            "page"
+          ]
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3,
+        "page_size": 3
+      },
+      "key": "search.charmedgiraffe_search_events.search"
+    },
+    {
+      "name": "list_things_to_do",
+      "title": "List things to do",
+      "description": "List permanent/undated experiences (event_type == 'permanent' — Viator-style bookable activities), ranked highest-value first (affiliate tier, then rating). Same compact row shape as search_events. An unresolvable `category` slug returns an EMPTY page. `lang`: most rows here are affiliate-sourced -- an affiliate provider not ToS-permitted to translate (all four live providers today) never has translated columns to resolve, so `lang` only ever returns that row's own supplied copy, never a machine translation of it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "lang": {
+            "type": "string",
+            "description": "Resolve title/description/category-name text to this locale server-side (optional, additive -- mirrors the REST agent API's `lang`, charmedgiraffe-docs/reference/api-locale-resolution-spec.md). Omitted -> today's unchanged English-only text. An unsupported value reports isError=true (same rejection GET /api/agent/venues' `lang` 422s on)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "search.charmedgiraffe_list_things_to_do.get"
+    },
+    {
+      "name": "search_venues",
+      "title": "Search venues",
+      "description": "Search active venues that clear the public content-completeness floor (a photo AND a description AND an address) — the SAME floor GET /venues applies; an incomplete venue is never returned here, not merely ranked lower. An unresolvable `category` slug returns an EMPTY page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "description": "Venue category slug (venue-kind taxonomy)."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "lang": {
+            "type": "string",
+            "description": "Resolve title/description/category-name text to this locale server-side (optional, additive -- mirrors the REST agent API's `lang`, charmedgiraffe-docs/reference/api-locale-resolution-spec.md). Omitted -> today's unchanged English-only text. An unsupported value reports isError=true (same rejection GET /api/agent/venues' `lang` 422s on)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "page_size": 3
+      },
+      "key": "search.charmedgiraffe_search_venues.search"
+    }
+  ]
+}

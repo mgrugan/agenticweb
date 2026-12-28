@@ -6,33 +6,13 @@ Search biomedical papers with genes, diseases and chemicals already tagged, and 
 - **Website:** https://www.ncbi.nlm.nih.gov/research/pubtator3/api
 - **API:** https://www.ncbi.nlm.nih.gov
 - **robots.txt:** 77 rules apply, crawl delay 5s
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
-### Search PubMed papers by text or entity
-
-`science.us_pubtator3_literature.search` · `GET /research/pubtator3-api/search/` · passed 3/3 live tests, ~203 ms
-
-| Input | Required | Type | Tested with |
-|---|---|---|---|
-| `text` | yes | string | `"telehealth"` |
-| `page` | no | integer |  |
-
-Example:
-
-```json
-{
-  "action": "science.us_pubtator3_literature.search",
-  "inputs": {
-    "text": "telehealth"
-  }
-}
-```
-
 ### Find the standard id of a gene, disease or chemical
 
-`science.us_pubtator3_entities.search` · `GET /research/pubtator3-api/entity/autocomplete/` · passed 3/3 live tests, ~122 ms
+`science.us_pubtator3_entities.search` · `GET /research/pubtator3-api/entity/autocomplete/` · passed 3/3 live tests, ~871 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -52,4 +32,8 @@ Example:
 ## Site map
 
 Crawled 1 page(s) on https://www.ncbi.nlm.nih.gov.
+
+## Not used
+
+- `/research/pubtator3-api/search/`: failed live test: HTTP 400
 

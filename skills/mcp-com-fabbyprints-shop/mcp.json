@@ -1,0 +1,268 @@
+{
+  "name": "com.fabbyprints/shop",
+  "title": "FabbyPrints — 3D prints and 3D printing",
+  "description": "Ready-made 3D prints and custom 3D printing: prices, materials, cart totals, delivery (EU studio)",
+  "url": "https://fabbyprints.com/mcp",
+  "tools": [
+    {
+      "name": "search_products",
+      "title": "Search ready-made 3D prints",
+      "description": "Search the FabbyPrints catalogue of ready-made 3D prints (figurines, articulated animals, keychains, décor, desk organisers, boxes, planters) with prices for the delivery country. Use it when someone looks for a 3D printed gift or gadget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "What to look for, e.g. \"dragon\", \"phone stand\", \"kot\". Leave empty to browse."
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Category or theme id from list_categories."
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Highest price including VAT, in the currency of the country."
+          },
+          "country": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Delivery country (ISO 3166-1 alpha-2, e.g. PL, DE, FR). Decides the currency, VAT and delivery price. Without it: PL for language pl, DE otherwise."
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 5,
+            "pattern": "^[A-Za-z]{2}([-_][A-Za-z]{2})?$",
+            "description": "Language of texts and links: pl or en. Use pl for Polish-speaking customers, en for everyone else."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24,
+            "description": "How many products to return (default 8)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "tools.shop_search_products.search"
+    },
+    {
+      "name": "list_categories",
+      "title": "Catalogue categories and themes",
+      "description": "Categories and gift themes of the catalogue with the number of products and links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "maxLength": 5,
+            "pattern": "^[A-Za-z]{2}([-_][A-Za-z]{2})?$",
+            "description": "Language of texts and links: pl or en. Use pl for Polish-speaking customers, en for everyone else."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.shop_list_categories.get"
+    },
+    {
+      "name": "choose_material",
+      "title": "Choose a 3D printing material",
+      "description": "Materials (PLA, PLA Matte/Silk, PETG, ASA, ABS, TPU, PA-CF), print qualities and a recommendation for the intended use. Use it for questions such as \"which filament for outdoor use?\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "general",
+              "figurine",
+              "functional",
+              "prototype",
+              "outdoor",
+              "flexible",
+              "technical"
+            ],
+            "description": "What the print is for."
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 5,
+            "pattern": "^[A-Za-z]{2}([-_][A-Za-z]{2})?$",
+            "description": "Language of texts and links: pl or en. Use pl for Polish-speaking customers, en for everyone else."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.shop_choose_material.get"
+    },
+    {
+      "name": "estimate_custom_print",
+      "title": "Estimate the price of a custom 3D print",
+      "description": "Indicative price and dispatch time for printing a customer’s own model, based on its dimensions in millimetres, material, quality and quantity. The exact price needs the STL, 3MF or OBJ file: send the customer to the calculator link in the answer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "width_mm": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "depth_mm": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "height_mm": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "volume_cm3": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 100000,
+            "description": "Volume of the solid model, if known. Without it the answer is a price range."
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "general",
+              "figurine",
+              "functional",
+              "prototype",
+              "outdoor",
+              "flexible",
+              "technical"
+            ],
+            "description": "Picks the material and quality when they are not given."
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "PLA",
+              "PLA Matte/Silk",
+              "PETG",
+              "ASA",
+              "ABS",
+              "TPU",
+              "PA-CF"
+            ]
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "eco",
+              "standard",
+              "strong",
+              "detail"
+            ]
+          },
+          "pace": {
+            "type": "string",
+            "enum": [
+              "eco",
+              "standard",
+              "express"
+            ],
+            "description": "eco 7–10, standard 3–5, express 1–2 business days to dispatch."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "colours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "country": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Delivery country (ISO 3166-1 alpha-2, e.g. PL, DE, FR). Decides the currency, VAT and delivery price. Without it: PL for language pl, DE otherwise."
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 5,
+            "pattern": "^[A-Za-z]{2}([-_][A-Za-z]{2})?$",
+            "description": "Language of texts and links: pl or en. Use pl for Polish-speaking customers, en for everyone else."
+          }
+        },
+        "required": [
+          "width_mm",
+          "depth_mm",
+          "height_mm"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "width_mm": 1,
+        "depth_mm": 1,
+        "height_mm": 1
+      },
+      "key": "tools.shop_estimate_custom_print.get"
+    },
+    {
+      "name": "get_delivery_info",
+      "title": "Delivery prices and times",
+      "description": "Courier prices by parcel weight (EU countries, VAT included), dispatch and delivery times for a country. Outside the EU the courier cost is quoted after the order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Delivery country (ISO 3166-1 alpha-2, e.g. PL, DE, FR). Decides the currency, VAT and delivery price. Without it: PL for language pl, DE otherwise."
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 5,
+            "pattern": "^[A-Za-z]{2}([-_][A-Za-z]{2})?$",
+            "description": "Language of texts and links: pl or en. Use pl for Polish-speaking customers, en for everyone else."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.shop_get_delivery_info.get"
+    },
+    {
+      "name": "get_company_info",
+      "title": "About FabbyPrints",
+      "description": "Facts about the studio: services, printers, materials, largest print size, minimum order, volume pricing, returns, payments, privacy of files, contact and links to the FAQ and guides.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "maxLength": 5,
+            "pattern": "^[A-Za-z]{2}([-_][A-Za-z]{2})?$",
+            "description": "Language of texts and links: pl or en. Use pl for Polish-speaking customers, en for everyone else."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.shop_get_company_info.get"
+    }
+  ]
+}

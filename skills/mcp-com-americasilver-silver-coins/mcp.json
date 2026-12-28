@@ -7,7 +7,7 @@
     {
       "name": "search",
       "title": "Search America Silver",
-      "description": "Search every page of AmericaSilver.com (coins, key dates, guides, history, tools). Returns JSON {results:[{id,title,url}]}; pass an id to fetch to read the page.",
+      "description": "Full-text search across every AmericaSilver.com page: coin series, key dates, guides, history and tools. Use it to find which page covers a topic; then call fetch with a result id to read it. For one coin's specifications use get_coin; for a quoted one-sentence answer use ask_americasilver. Returns JSON {results:[{id,title,url}]}, best match first.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -31,7 +31,7 @@
     {
       "name": "search_coins",
       "title": "Find coin pages",
-      "description": "List AmericaSilver.com coin pages, by words and/or filters. Leave query empty to browse a region or era.",
+      "description": "List AmericaSilver.com coin pages (not guides) by words and/or filters for region, era and kind. Leave query empty to browse a whole region or era. Returns titles, years and links; call get_coin for details. For guides and other pages use search.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -74,15 +74,71 @@
       "key": "tools.silver_coins_search_coins.search"
     },
     {
+      "name": "junk_silver_by_face_value",
+      "title": "Junk silver by face value",
+      "description": "Pure silver in U.S. 90%, 40% and 35% silver coins counted by face value or number of coins (\"$10 face of 90% dimes\"), the same figures as the site's junk silver calculator. Kinds: d90 dimes, q90 quarters, h90 halves, s90 Morgan/Peace dollars, h40 1965-1970 Kennedy halves, e40 silver Eisenhower dollars, n35 wartime nickels. Optional melt estimate with 40-100% of melt figures. Call with no coins to list the kinds. For named coins of any country use silver_content.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coins": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "d90",
+                    "q90",
+                    "h90",
+                    "s90",
+                    "h40",
+                    "e40",
+                    "n35"
+                  ],
+                  "description": "Coin kind key."
+                },
+                "face_value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Total face value in U.S. dollars, e.g. 10 for $10 in dimes. Rounded to whole coins."
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Number of coins (use instead of face_value)."
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "include_melt_estimate": {
+            "type": "boolean",
+            "description": "Add a melt estimate from the live silver spot price (default false)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.silver_coins_junk_silver_by_face_value.get"
+    },
+    {
       "name": "convert_silver_weight",
       "title": "Convert silver weights",
-      "description": "Convert between grams, kilograms, troy ounces, ordinary ounces, grains, pennyweights and troy pounds (NIST exact factors); optionally work out pure silver at a fineness, and an optional melt estimate (pure silver x live spot) with percentage-of-melt figures (40/60/80/90/100%), labeled as estimates, not offers or coin values.",
+      "description": "Convert a weight between grams, kilograms, troy ounces, ordinary ounces, grains, pennyweights and troy pounds (NIST exact factors); optionally work out the pure silver at a fineness, and an optional melt estimate with 40-100% of melt figures, labeled as estimates. Use for bars, jewelry or any weight; for coins by name use silver_content.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "value": {
             "type": "number",
-            "minimum": 0
+            "minimum": 0,
+            "description": "The weight to convert."
           },
           "unit": {
             "type": "string",
@@ -119,25 +175,6 @@
         "unit": "g"
       },
       "key": "tools.silver_coins_convert_silver_weight.get"
-    },
-    {
-      "name": "series_checklist",
-      "title": "Series checklist",
-      "description": "Every date and mint of a U.S. silver coin series with business-strike and proof mintages from the verified year-by-mint tables. Leave series empty to list the series available.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "series": {
-            "type": "string",
-            "description": "e.g. \"Morgan dollar\", \"Mercury dime\", \"Walking Liberty half dollar\".",
-            "maxLength": 80
-          }
-        },
-        "additionalProperties": false
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "tools.silver_coins_series_checklist.get"
     }
   ]
 }

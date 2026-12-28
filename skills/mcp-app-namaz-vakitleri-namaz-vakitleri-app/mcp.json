@@ -1,0 +1,198 @@
+{
+  "name": "app.namaz-vakitleri/namaz-vakitleri-app",
+  "title": "Namaz Vakitleri",
+  "description": "Prayer times for any town: what is on now, timetables, Ramadan, qibla and Hijri dates.",
+  "url": "https://namaz-vakitleri.app/api/mcp",
+  "tools": [
+    {
+      "name": "list_islamic_dates",
+      "title": "Eid and Islamic dates",
+      "description": "Lists the ten main days of the Islamic year with their expected dates: Ramadan, Eid al-Fitr, Eid al-Adha, Arafah, Ashura, Mawlid, Shab-e-Barat, Isra and Mi'raj, Laylat al-Qadr and the New Year. With a town it adds the hours in which the Eid prayer may be prayed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2076,
+            "description": "Gregorian year. Default the next occurrence of each day."
+          },
+          "occasion": {
+            "type": "string",
+            "enum": [
+              "islamic-new-year",
+              "ashura",
+              "mawlid",
+              "isra-and-miraj",
+              "shab-e-barat",
+              "ramadan",
+              "laylat-al-qadr",
+              "eid-al-fitr",
+              "day-of-arafah",
+              "eid-al-adha"
+            ],
+            "description": "Only this day of the year."
+          },
+          "moonSighting": {
+            "type": "string",
+            "enum": [
+              "saudi-date",
+              "one-day-later"
+            ],
+            "description": "Months by the Saudi calendar, also followed in Turkey and much of Europe, or one day later, as is usual in Pakistan, India and Bangladesh. Default: the usual one of the country."
+          },
+          "place": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "description": "City or town."
+              },
+              "country": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60,
+                "description": "Country of the city, as an English name or a two-letter code."
+              },
+              "region": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 40,
+                "description": "State or province, for a town in the United States or Canada."
+              },
+              "latitude": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90,
+                "description": "Latitude in degrees, north positive. For a town the list does not have."
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Longitude in degrees, east positive."
+              },
+              "timeZone": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 60,
+                "description": "IANA time zone of the coordinates, such as Europe/London."
+              }
+            },
+            "required": [
+              "city"
+            ],
+            "additionalProperties": false,
+            "description": "The town the times are for. Most towns over 15,000 people are found by name; any other place works with its name, latitude, longitude and timeZone."
+          },
+          "clock": {
+            "type": "string",
+            "enum": [
+              "12-hour",
+              "24-hour"
+            ],
+            "description": "How the times are written. Default 12-hour."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.namaz_vakitleri_app_list_islamic_dates.get"
+    },
+    {
+      "name": "convert_islamic_date",
+      "title": "Hijri date converter",
+      "description": "Converts a Gregorian date to the Islamic (Hijri) calendar or a Hijri date to the Gregorian one, for the years 1900 to 2076. Without a date it gives today's Hijri date.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "Gregorian date as YYYY-MM-DD."
+          },
+          "hijriDay": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Day of the Hijri month."
+          },
+          "hijriMonth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Hijri month: 1 Muharram, 8 Sha'ban, 9 Ramadan, 10 Shawwal, 12 Dhu al-Hijjah."
+          },
+          "hijriYear": {
+            "type": "integer",
+            "minimum": 1317,
+            "maximum": 1500,
+            "description": "Hijri year."
+          },
+          "moonSighting": {
+            "type": "string",
+            "enum": [
+              "saudi-date",
+              "one-day-later"
+            ],
+            "description": "Months by the Saudi calendar, also followed in Turkey and much of Europe, or one day later, as is usual in Pakistan, India and Bangladesh. Default: the usual one of the country."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.namaz_vakitleri_app_convert_islamic_date.get"
+    },
+    {
+      "name": "show_rakat_chart",
+      "title": "Namaz rakat chart",
+      "description": "Shows how many rakats each of the five daily prayers has, farz, sunnat, nafl and witr in the order they are prayed, for the Hanafi or the Shafi and Hanbali schools, at home or on a journey. Returns the chart as a PDF.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "school": {
+            "type": "string",
+            "enum": [
+              "hanafi",
+              "shafi-hanbali"
+            ],
+            "description": "School of the chart. Default hanafi."
+          },
+          "amount": {
+            "type": "string",
+            "enum": [
+              "full",
+              "short",
+              "farz-only"
+            ],
+            "description": "All rakats; farz, firm sunnats and witr; or farz alone. Default full."
+          },
+          "travelling": {
+            "type": "boolean",
+            "description": "True gives the shortened prayers of a journey."
+          },
+          "paper": {
+            "type": "string",
+            "enum": [
+              "a4",
+              "letter"
+            ],
+            "description": "Paper size. Default letter in the US and Canada, a4 elsewhere."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "tools.namaz_vakitleri_app_show_rakat_chart.get"
+    }
+  ]
+}

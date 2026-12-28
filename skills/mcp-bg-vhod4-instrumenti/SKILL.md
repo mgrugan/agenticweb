@@ -2,7 +2,7 @@
 
 Free tools for Bulgarian condominium managers: ideal shares, snow rota, house rules draft.
 
-Hosted MCP server `https://vhod4.bg/mcp`, listed in the official MCP registry as `bg.vhod4/instrumenti`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://vhod4.bg/mcp`, listed in the official MCP registry as `bg.vhod4/instrumenti`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

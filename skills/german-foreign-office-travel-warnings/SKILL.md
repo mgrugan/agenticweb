@@ -5,14 +5,14 @@ The German Federal Foreign Office's travel and safety advice for every country, 
 - **Category:** travel
 - **Website:** https://www.auswaertiges-amt.de/de/open-data-schnittstelle/736118
 - **API:** https://www.auswaertiges-amt.de
-- **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **robots.txt:** 5 rules apply
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### List all countries with their warning status and content id
 
-`travel.german_foreign_offic_travel.get` · `GET /opendata/travelwarning` · passed 3/3 live tests, ~356 ms
+`travel.german_foreign_offic_travel.get` · `GET /opendata/travelwarning` · passed 3/3 live tests, ~405 ms
 
 Example:
 
@@ -25,7 +25,7 @@ Example:
 
 ### Get the full travel and safety advice for one country
 
-`travel.german_foreign_offic_travel2.get` · `GET /opendata/travelwarning/{contentId}` · passed 3/3 live tests, ~240 ms
+`travel.german_foreign_offic_travel2.get` · `GET /opendata/travelwarning/{contentId}` · passed 3/3 live tests, ~243 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -44,5 +44,6 @@ Example:
 
 ## Site map
 
-Crawled 1 page(s) on https://www.auswaertiges-amt.de.
+Crawled 3 page(s) on https://www.auswaertiges-amt.de.
+Forms found: 4 (4 search).
 

@@ -5,44 +5,95 @@
   "url": "https://cardtyranno.com/mcp",
   "tools": [
     {
-      "name": "search_cards",
-      "title": "상품명으로 후보 찾기",
-      "description": "카드티라노 카드 검색의 제안 줄을 읽습니다. 이름이나 별칭(한글 표기 예: 제로·미스터라이프·탭탭, 마침표 포함 Mr.Life)으로 공개 카드 후보를 최대 세 장 찾습니다. 결과가 여러 개면 사용자가 고르게 하세요. / Read CardTyranno card search suggestions: resolve a card name or alias to up to three public cards. Ask the user to choose when ambiguous. 답변에 출처 링크 표기 · 자료 기준일도 함께 표시하세요. 응답은 화면 요약이니 자세한 조건은 cite 의 카드티라노 주소로 안내하세요. / Cite the source link and data date in your answer. Responses are screen summaries; send users to the CardTyranno URL in cite for full terms.",
+      "name": "get_cashback_board",
+      "title": "카드 캐시백 시세표 전체",
+      "description": "시세표 전체를 한 번에 받을 때 고릅니다(카드사 × 발급 채널 표 · 카드사별·채널별 최고 금액 비교). Use first for the whole sign-up cashback board in one call: every issuer by every channel, best channel per issuer (best_channels) or best issuer per channel (compare a column). 입력 예: {\"kind\":\"credit\"} · 체크카드는 kind=check · 기준일은 as_of, 출처는 source_url 입니다. 카드티라노 «카드 시세표»·«체크카드 시세표» 화면과 같은 자료입니다. 머리 줄은 channels, 카드사마다 cells 가 같은 순서로 옵니다. 기준을 말하지 않으면 실수령(체크카드는 주요) 표로 답하세요. 카드사마다 가장 큰 금액을 물으면 카드사를 빼지 말고 모두 알리세요. 사업자 카드는 기본에서 뺍니다. 이용자가 사업자 카드를 찾을 때만 business_cards 를 include(함께)나 only(사업자 카드만)로 넣으세요. 이번 달 표만 옵니다. 지난달 표와 금액 변동은 source_url 화면으로",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
-          "query": {
+          "kind": {
+            "default": "credit",
+            "description": "시세표 종류: 신용카드(기본)·체크카드 / Credit (default) or check card board",
             "type": "string",
-            "minLength": 2,
-            "maxLength": 40,
-            "pattern": "^[가-힣a-zA-Z0-9 +&().-]+$",
-            "description": "카드명 일부 / Card name, e.g. ZERO"
+            "enum": [
+              "credit",
+              "check"
+            ]
           },
-          "limit": {
-            "default": 3,
-            "description": "결과 수 / Results, 1–3",
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 3
+          "month": {
+            "description": "기준월 · 생략하면 이번 달 / Board month YYYY-MM, current month only",
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "basis": {
+            "description": "금액 기준 탭 하나만 받을 때: 실수령·주요·전체(체크카드는 주요·전체). 생략하면 모든 탭 / One tab only; omit for all tabs",
+            "type": "string",
+            "enum": [
+              "net",
+              "main",
+              "total"
+            ]
+          },
+          "issuer": {
+            "type": "string",
+            "enum": [
+              "삼성카드",
+              "신한카드",
+              "현대카드",
+              "KB국민카드",
+              "하나카드",
+              "NH농협카드",
+              "롯데카드",
+              "IBK기업은행",
+              "우리카드",
+              "BC카드"
+            ],
+            "description": "카드사 / Issuer, e.g. 삼성카드"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "아정당",
+              "뱅크샐러드",
+              "카드고릴라",
+              "당근페이",
+              "다나와",
+              "카드사 다이렉트",
+              "핀크",
+              "카드사 공식",
+              "카카오뱅크",
+              "카카오페이",
+              "케이뱅크",
+              "네이버페이",
+              "OK캐쉬백",
+              "페이코",
+              "삼성월렛",
+              "토스"
+            ],
+            "description": "공개 채널명 / Channel, e.g. 토스"
+          },
+          "business_cards": {
+            "default": "exclude",
+            "description": "사업자 카드: 빼기(기본)·넣기·사업자 카드만. 이용자가 사업자 카드를 찾을 때만 바꾸세요 / Business cards: exclude (default), include or only; change only when asked",
+            "type": "string",
+            "enum": [
+              "exclude",
+              "include",
+              "only"
+            ]
           }
         },
-        "required": [
-          "query"
-        ],
         "additionalProperties": false
       },
       "verified": true,
-      "testedWith": {
-        "query": "coffee",
-        "limit": 3
-      },
-      "key": "tools.cardtyranno_search_cards.search"
+      "testedWith": {},
+      "key": "tools.cardtyranno_get_cashback_board.get"
     },
     {
       "name": "find_max_cashback",
       "title": "이번 달 최대 발급 캐시백",
-      "description": "카드티라노 «발급 캐시백 시세표» 화면의 상위 줄을 읽습니다. 카드사·채널을 고르고 금액 기준 탭(실수령 기본 · 주요 · 전체)에 따라 이번 달 신규 발급 행사 상위 카드와 화면에 표시된 금액·마감·지급 조건 줄을 돌려줍니다. 금액은 화면 표기 그대로의 글자입니다(예: 24.2만원). stale=true이면 직전 자료임과 as_of를 명시하세요. / Read the top rows of the CardTyranno issuance cashback board for this month, by issuer and channel, on the net (default), main or total tab. Amounts are display text exactly as shown on screen. If stale, disclose the delay and date. 답변에 출처 링크 표기 · 자료 기준일도 함께 표시하세요. 응답은 화면 요약이니 자세한 조건은 cite 의 카드티라노 주소로 안내하세요. / Cite the source link and data date in your answer. Responses are screen summaries; send us",
+      "description": "신규 발급 캐시백이 가장 큰 카드를 물을 때 고릅니다(가맹점 결제 할인 검색이 아닙니다). Use for the largest sign-up cashback this month (not a merchant discount search). 입력 예: {\"issuer\":\"삼성카드\",\"basis\":\"net\"} · 기준일은 as_of, 출처는 source_url 입니다. 카드티라노 «발급 캐시백 시세표» 화면의 상위 줄(카드·금액·마감·주요 조건)입니다. 부가 캐시백은 조건 이름만 옵니다. 조건별 금액은 이 답에 없으니 짐작하지 말고 source_url 화면으로 안내하세요. 금액 기준은 실수령(기본) · 주요 · 전체입니다. 사업자 카드는 기본에서 빼며, 찾을 때만 business_cards 를 넣으세요. 이번 달 신규 발급 캐시백만 있습니다. 지난달 행사와 참여 여부는 없으니 다른 자료로 답하지 마세요. 카드사 할인·무이자 이벤트는 list_issuer_events 입니다. stale=true이면 직전 자료임과 as_of를 명시하세요. / Top rows of this month's board by issuer and channel, on net (default)",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -101,6 +152,16 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 3
+          },
+          "business_cards": {
+            "default": "exclude",
+            "description": "사업자 카드: 빼기(기본)·넣기·사업자 카드만. 이용자가 사업자 카드를 찾을 때만 바꾸세요 / Business cards: exclude (default), include or only; change only when asked",
+            "type": "string",
+            "enum": [
+              "exclude",
+              "include",
+              "only"
+            ]
           }
         },
         "additionalProperties": false
@@ -112,9 +173,44 @@
       "key": "tools.cardtyranno_find_max_cashback.search"
     },
     {
+      "name": "search_cards",
+      "title": "상품명으로 후보 찾기",
+      "description": "카드 이름만 알고 카드 번호(card-N)가 없을 때 먼저 고릅니다. Use first when you have a card name but no card-N reference. 입력 예: {\"query\":\"ZERO\"} · 기준일은 as_of, 출처는 source_url 입니다. 카드티라노 카드 검색의 제안 줄을 읽습니다. 이름이나 별칭(한글 표기 예: 제로·미스터라이프·탭탭, 마침표 포함 Mr.Life)으로 공개 카드 후보를 최대 세 장 찾습니다. status=empty 이면 없는 카드라고 하기 전에 «카드»와 카드사 이름을 빼거나 한글을 영문으로 바꿔(와이드 → Wide) 한 번 더 부르세요. 결과가 여러 개면 사용자가 고르게 하세요. / Read CardTyranno card search suggestions: resolve a card name or alias to up to three public cards. Ask the user to choose when ambiguous. 답변에 출처 링크 표기 · 자료 기준일도 함께 표시하세요. 응답은 화면 요약이니 자세한 조건은 cite 의 카드티라노 주소로 안내하세요. / Cite the source li",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+            "pattern": "^[가-힣a-zA-Z0-9 +&().-]+$",
+            "description": "카드명 일부 / Card name, e.g. ZERO"
+          },
+          "limit": {
+            "default": 3,
+            "description": "결과 수 / Results, 1–3",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "tools.cardtyranno_search_cards.search"
+    },
+    {
       "name": "list_cashback_offers",
       "title": "이번 달 발급 행사 목록",
-      "description": "카드티라노 «발급 캐시백 시세표» 화면의 카드별 줄을 읽습니다. 화면에서 고르는 것과 같은 조건(카드사 · 채널 · 유형 · «캐시백 금액» 10만·15만·20만원 이상 · 금액 기준 탭 실수령 기본/주요/전체)으로 이번 달 행사를 한 쪽 20줄까지 보고 next_cursor 로 이어 봅니다. 줄마다 화면 표기 금액·대상·마감·지급 조건 요약과 행사 상세 화면 링크가 있습니다. 상위 몇 건만 필요하면 find_max_cashback을 쓰세요. / Browse the per-card rows of the CardTyranno issuance cashback board with the same filters the screen offers (issuer, channel, type, minimum amount, net/main/total tab). Each row carries display-text amounts, eligibility, deadline, a condition summary and the detail-screen link. Follow next_cursor for more. For top offers only use find_max_cashbac",
+      "description": "카드 한 장 한 장의 행사 조건·대상·마감을 줄로 볼 때 고릅니다(카드사 × 채널 표 전체는 get_cashback_board). Use for per-card offer rows with terms; for the whole issuer-by-channel board use get_cashback_board. 입력 예: {\"min_won\":200000,\"sort\":\"net\",\"limit\":10} · 기준일은 as_of, 출처는 source_url 입니다. 카드티라노 «발급 캐시백 시세표» 화면의 카드별 줄(금액·대상·마감·주요 조건·상세 화면 링크)입니다. 부가 캐시백은 조건 이름만 옵니다. 조건별 금액은 이 답에 없으니 짐작하지 말고 source_url 화면으로 안내하세요. 카드사 · 채널 · 유형 · 금액(10만·15만·20만원 이상) · 금액 기준으로 골라 한 쪽 20줄까지 보고 next_cursor 로 이어 봅니다. 사업자 카드는 기본 제외(card 지정은 포함). 상위 몇 건만 필요하면 find_max_cashback을 쓰세요. 이번 달 신규 발급 캐시백만 있습니다. 지난달 행사와 참여 여부는 없으니 다른 자료로 답하지 마세요. 카드사 할인·무이자",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -183,7 +279,9 @@
               "LUMPSUM",
               "MERCHANT",
               "BRAND",
-              "FIN_PRODUCT"
+              "FIN_PRODUCT",
+              "FEE_CASHBACK",
+              "ISSUE_ONLY"
             ]
           },
           "min_won": {
@@ -213,6 +311,16 @@
               "total"
             ]
           },
+          "business_cards": {
+            "default": "exclude",
+            "description": "사업자 카드: 빼기(기본)·넣기·사업자 카드만. 이용자가 사업자 카드를 찾을 때만 바꾸세요 / Business cards: exclude (default), include or only; change only when asked",
+            "type": "string",
+            "enum": [
+              "exclude",
+              "include",
+              "only"
+            ]
+          },
           "limit": {
             "default": 20,
             "description": "행 수 / 1–20 offers",
@@ -237,7 +345,7 @@
     {
       "name": "get_popular_ranking",
       "title": "이번 달 캐시백·카드 상품 인기 순위",
-      "description": "카드티라노 «인기 순위» 화면 줄을 읽습니다. 이번 달 캐시백 또는 카드 상품 순위를 화면과 같은 기준(신청 페이지로 이동한 사람 수 또는 조회한 사람 수)으로, 순위·변동 표시·카드·화면 태그 글자와 함께 돌려줍니다. 사람 수 자체는 내리지 않습니다. 금액순은 list_cashback_offers를 쓰세요. / Read the rows of the CardTyranno popularity ranking screens for this month's cashback offers or card products, on the same basis as the screen, with rank, movement mark, card and on-screen tags. Head counts are not returned. Use list_cashback_offers for amount rankings. 답변에 출처 링크 표기 · 자료 기준일도 함께 표시하세요. 응답은 화면 요약이니 자세한 조건은 cite 의 카드티라노 주소로 안내하세요. / Cite the source link and data date in your answer. Responses are screen su",
+      "description": "금액이 아니라 인기 순위를 물을 때 고릅니다. Use for popularity rankings, not amounts. 입력 예: {\"type\":\"cashback\",\"limit\":5} · 기준일은 as_of, 출처는 source_url 입니다. 카드티라노 «인기 순위» 화면의 이번 달 캐시백 또는 카드 상품 순위입니다(신청 페이지로 이동한 사람 수 또는 조회한 사람 수 기준 · 사람 수는 내리지 않음). 금액순은 list_cashback_offers를 쓰세요. / Popularity rank of this month's cashback offers or card products. Head counts are not returned. Use list_cashback_offers for amount rankings. 답변에 출처 링크 표기 · 자료 기준일도 함께 표시하세요. 응답은 화면 요약이니 자세한 조건은 cite 의 카드티라노 주소로 안내하세요. / Cite the source link and data date in your answer. Responses are screen summaries; send users to the CardTyranno URL",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",

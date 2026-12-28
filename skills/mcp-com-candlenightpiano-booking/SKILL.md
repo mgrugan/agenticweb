@@ -2,7 +2,7 @@
 
 Check rates and live availability of pianist Litus Piano (Barcelona) and book with a SumUp deposit.
 
-Hosted MCP server `https://mcp.candlenightpiano.com/mcp`, listed in the official MCP registry as `com.candlenightpiano/booking`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.candlenightpiano.com/mcp`, listed in the official MCP registry as `com.candlenightpiano/booking`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

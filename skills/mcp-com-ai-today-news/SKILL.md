@@ -2,7 +2,7 @@
 
 Free AI news for agents: latest posts, search, topics, ticker and full articles with sources.
 
-Hosted MCP server `https://ai-today.com/mcp`, listed in the official MCP registry as `com.ai-today/news`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://ai-today.com/mcp`, listed in the official MCP registry as `com.ai-today/news`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

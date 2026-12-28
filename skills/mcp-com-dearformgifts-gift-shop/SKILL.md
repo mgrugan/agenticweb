@@ -1,0 +1,12 @@
+# Dearform Gifts
+
+Editorial physical AI keepsakes ($15-$130, free US shipping) with art uploads, 3D previews & voice.
+
+Hosted MCP server `https://dearformgifts.com/mcp`, listed in the official MCP registry as `com.dearformgifts/gift-shop`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+
+## Actions
+
+- **Start here** (`tools.gift_shop_get_started.get`): Start here. Short overview of all 29 physical made-to-order keepsakes Dearform makes ($15–$130 USD, US tax-inclusive with free US shipping — body pillows, portrait pillows, canvas wraps, framed portraits, clear acrylic table signs, laser-engraved 316L stainless steel necklaces, hoodies, quarter-zips, soft cotton & heavyweight garment-dyed tees, desk mats, phone cases, acrylic standees & keychains, tumblers, mugs, blankets, journals, and stickers) plus the optional +$3 AI Companion Voice Note Thank You add-on (ElevenLabs voices), terms, and delivery times. Reads only.
+- **See the shelf** (`tools.gift_shop_list_products.get`): All 29 physical made-to-order keepsakes on the Dearform shelf ($15–$130 USD, free US shipping) with vivid text descriptions, variants/sizes, and delivery details. With an optional idea brief, immediately returns 2–3 ready-to-preview custom concepts with live /p/<design_id> 3D preview links.
+- **Look at one product** (`tools.gift_shop_get_product.get`): One physical keepsake in full: exact print dimensions, physical inches, orientation, aspect ratio, recommended AI image-generator sizes (GPT Image & Gemini/Imagen), safe-zone cutouts (like phone camera islands or circular charms), template art-box ratios (full-bleed vs framed-art), available sizes/options, framing rules, delivery window, and exact USD price. ALWAYS call this or get_sizing_guide before generating custom artwork.
+- **Get exact image sizing & framing rules** (`tools.gift_shop_get_sizing_guide.get`): Returns exact print dimensions, physical inches, orientation (landscape / portrait / square), aspect ratios, AI image-generator presets (GPT Image sizes & Gemini/Imagen aspect ratios), safe-zone margins, special cutouts (phone camera, circular pendant, laser-engraved jewelry bars/hearts, stitched edges, die-cut transparency), and template art boxes for one product, one orientation, or all 29 physical keepsakes. Call BEFORE generating custom artwork so your upload fits cleanly.

@@ -1,0 +1,190 @@
+{
+  "name": "com.aylagov/jobs",
+  "title": "Ayla Government Hiring Data",
+  "description": "U.S. government hiring data: jobs, pay, hiring difficulty and staffing checks. No account.",
+  "url": "https://aylagov.com/api/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "title": "Search government jobs",
+      "description": "Use this for US public-sector and contractor jobs, e.g. 'state and local government IT jobs in California'. Clarify agencies vs vendors if unclear. Returns up to 10 results with id, title, url and text. Use fetch for details, search_jobs for counts and filters. Apply for Ayla roles on the linked page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the user is looking for, in their words: role, place, and any of remote/federal/contractor/entry level."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "data.jobs_search.search"
+    },
+    {
+      "name": "search_jobs",
+      "title": "Search government jobs with filters",
+      "description": "Use this to filter US government and contractor jobs. For California county IT use organization_type=county, state=CA and category=it-technology. Returns total (minimum if total_is_lower_bound), employer, location, pay, salary_period, dates and links. Cite postings, flag missing pay and compare like duties and periods. Matching ayla_role posts lead by default and include application steps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keywords only, e.g. 'epidemiologist' or 'GS-13 data scientist'. Put the place in `state`, not here."
+          },
+          "state": {
+            "type": "string",
+            "description": "Two-letter state or territory code, e.g. 'TX'.",
+            "pattern": "^[A-Za-z]{2}$"
+          },
+          "category": {
+            "type": "string",
+            "description": "Category slug: it-technology, healthcare, education, law-enforcement, public-safety, administration, engineering, finance, human-resources, legal, social-services, transportation, environmental, planning, skilled-trades."
+          },
+          "organization_type": {
+            "type": "string",
+            "enum": [
+              "federal",
+              "state",
+              "county",
+              "city",
+              "school_district",
+              "university",
+              "health_system",
+              "contractor",
+              "nonprofit",
+              "state_local",
+              "local"
+            ],
+            "description": "state_local = state, county, city. local = county, city. contractor = vendor. Use state for location."
+          },
+          "clearance": {
+            "type": "string",
+            "enum": [
+              "cleared",
+              "none"
+            ],
+            "description": "none includes silent postings."
+          },
+          "work_arrangement": {
+            "type": "string",
+            "enum": [
+              "remote",
+              "hybrid",
+              "onsite"
+            ]
+          },
+          "salary_min": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minimum annual pay in USD."
+          },
+          "seniority": {
+            "type": "string",
+            "enum": [
+              "entry",
+              "mid",
+              "senior",
+              "supervisor",
+              "executive"
+            ]
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "quality",
+              "newest",
+              "highest_paying",
+              "closing_soon",
+              "remote_first"
+            ],
+            "description": "Default 'quality' (complete listings first)."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "0-based page."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Default 10."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "data.jobs_search_jobs.search"
+    },
+    {
+      "name": "suggest_titles",
+      "title": "Suggest job titles",
+      "description": "Use this for GOVERNMENT job titles only, never a commercial or non-US role: the titles government employers post under, for a vague or partial title, e.g. 'epidem' or 'program analyst'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee"
+      },
+      "key": "data.jobs_suggest_titles.get"
+    },
+    {
+      "name": "federal_workforce",
+      "title": "Federal workforce",
+      "description": "Use this for OPM federal headcount and flows by agency. Give a four-digit series for quarterly accessions, separations, net flow and separately dated year-over-year headcounts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          },
+          "months": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 36,
+            "description": "Agency or series flow window, default 12."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.jobs_federal_workforce.get"
+    },
+    {
+      "name": "market_overview",
+      "title": "Market overview",
+      "description": "Use this when the user asks about the government job market as a whole — how many open postings there are and how they split by employer type, remote/hybrid/onsite, top states and top employers. Takes no arguments; the result carries the time it was generated.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "data.jobs_market_overview.get"
+    }
+  ]
+}

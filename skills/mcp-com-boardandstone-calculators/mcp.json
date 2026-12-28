@@ -1,0 +1,939 @@
+{
+  "name": "com.boardandstone/calculators",
+  "title": "Board & Stone building calculators",
+  "description": "Free calculators for decks, fences, roofs, concrete, patios, rooms: materials, cost, code checks",
+  "url": "https://boardandstone.com/mcp",
+  "tools": [
+    {
+      "name": "calculate_deck_materials",
+      "title": "Deck materials and code check",
+      "description": "Works out a shopping list for a rectangular wood-framed deck: decking boards by stock length, joists, beam, posts, footings, bags of concrete, hangers and fasteners, with sample prices, and checks spans and footings against the 2021 IRC tables. Use it for \"what do I need to build a 12x16 deck\" or \"how much does a deck cost in materials\". It does not include railings or stairs and handles rectangles only.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "width_ft": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 40,
+            "description": "Deck width along the house, feet."
+          },
+          "depth_ft": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 24,
+            "description": "How far the deck reaches out from the house, feet."
+          },
+          "height_ft": {
+            "default": 3,
+            "description": "Deck surface above the ground, feet.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "attached_to_house": {
+            "default": true,
+            "description": "true = one side hangs on a ledger board on the house; false = freestanding.",
+            "type": "boolean"
+          },
+          "decking": {
+            "default": "composite",
+            "description": "Deck boards.",
+            "type": "string",
+            "enum": [
+              "composite",
+              "pressure_treated_5_4x6",
+              "pressure_treated_2x6",
+              "cedar_5_4x6"
+            ]
+          },
+          "board_layout": {
+            "default": "straight",
+            "description": "Boards parallel to the house, or at 45 degrees.",
+            "type": "string",
+            "enum": [
+              "straight",
+              "diagonal"
+            ]
+          },
+          "joist_spacing_in": {
+            "default": 16,
+            "description": "Joist spacing on center, inches.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 12
+              },
+              {
+                "type": "number",
+                "const": 16
+              },
+              {
+                "type": "number",
+                "const": 24
+              }
+            ]
+          },
+          "joist_size": {
+            "default": "auto",
+            "description": "auto = the smallest joist the IRC table allows.",
+            "type": "string",
+            "enum": [
+              "auto",
+              "2x6",
+              "2x8",
+              "2x10",
+              "2x12"
+            ]
+          },
+          "lumber": {
+            "default": "douglas_fir_hem_fir_spf",
+            "description": "Species of the pressure-treated framing lumber. The default is the weaker of the two common groups, so it is the safe choice when unknown.",
+            "type": "string",
+            "enum": [
+              "douglas_fir_hem_fir_spf",
+              "southern_pine",
+              "redwood_or_cedar"
+            ]
+          },
+          "joist_overhang_ft": {
+            "default": 1,
+            "description": "Joist overhang past the beam, feet.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "max_post_spacing_ft": {
+            "default": 8,
+            "description": "Widest spacing between posts along the beam, feet.",
+            "type": "number",
+            "minimum": 3,
+            "maximum": 14
+          },
+          "load_psf": {
+            "default": 40,
+            "description": "Design load, psf: 40 = the normal residential live load (ground snow 40 psf or less); 50, 60 or 70 = the local ground snow load.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 40
+              },
+              {
+                "type": "number",
+                "const": 50
+              },
+              {
+                "type": "number",
+                "const": 60
+              },
+              {
+                "type": "number",
+                "const": 70
+              }
+            ]
+          },
+          "soil_psf": {
+            "default": 1500,
+            "description": "Soil bearing capacity, psf. 1500 is the usual assumption when the soil has not been tested.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1500
+              },
+              {
+                "type": "number",
+                "const": 2000
+              },
+              {
+                "type": "number",
+                "const": 3000
+              }
+            ]
+          },
+          "footing_depth_in": {
+            "default": 36,
+            "description": "Bottom of the footings below the ground, inches: at least the local frost depth.",
+            "type": "number",
+            "minimum": 12,
+            "maximum": 72
+          },
+          "concrete_bag_lb": {
+            "default": 80,
+            "description": "Size of the concrete bags to count, lb.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 40
+              },
+              {
+                "type": "number",
+                "const": 50
+              },
+              {
+                "type": "number",
+                "const": 60
+              },
+              {
+                "type": "number",
+                "const": 80
+              }
+            ]
+          },
+          "waste_percent": {
+            "default": 10,
+            "description": "Spare decking boards, percent.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "fascia_boards": {
+            "default": true,
+            "description": "Boards that cover the rim joists.",
+            "type": "boolean"
+          },
+          "picture_frame_border": {
+            "default": false,
+            "description": "A border board around the open edges.",
+            "type": "boolean"
+          },
+          "output_units": {
+            "default": "feet_inches",
+            "description": "Units of the answer. Sizes are always given to the tool in feet and inches, as the field names say.",
+            "type": "string",
+            "enum": [
+              "feet_inches",
+              "metric"
+            ]
+          },
+          "page_language": {
+            "default": "en",
+            "description": "Language of the linked 3D page.",
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "ru"
+            ]
+          }
+        },
+        "required": [
+          "width_ft",
+          "depth_ft"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "width_ft": 4,
+        "depth_ft": 4
+      },
+      "key": "developer.calculators_calculate_deck_materials.get"
+    },
+    {
+      "name": "calculate_deck_stairs",
+      "title": "Deck stairs: steps, stringers, materials",
+      "description": "Lays out straight wood stairs from a deck to the ground: number of steps, riser height, tread run, stringer length and count, treads, landing concrete and fasteners, checked against IRC R311.7. Use it for \"how many steps for a 4 ft high deck\". It does not design railings, turns or landings part way up.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "deck_height_ft": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 14,
+            "description": "Deck surface above the ground where the stairs start, feet."
+          },
+          "stair_width_ft": {
+            "default": 4,
+            "description": "Stair width (the tread length), feet.",
+            "type": "number",
+            "minimum": 2,
+            "maximum": 12
+          },
+          "ground_slope_percent": {
+            "default": 0,
+            "description": "Slope of the ground along the stairs, percent: positive = it falls away from the deck.",
+            "type": "number",
+            "minimum": -25,
+            "maximum": 25
+          },
+          "tread_material": {
+            "default": "pressure_treated_5_4x6",
+            "description": "Tread boards.",
+            "type": "string",
+            "enum": [
+              "pressure_treated_5_4x6",
+              "pressure_treated_2x6",
+              "cedar_5_4x6",
+              "composite"
+            ]
+          },
+          "boards_per_tread": {
+            "default": 2,
+            "description": "Boards side by side in each tread.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 3
+              }
+            ]
+          },
+          "nosing_in": {
+            "default": 1,
+            "description": "Tread overhang past the riser below, inches.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "closed_risers": {
+            "default": false,
+            "description": "Boards that close the front of each step.",
+            "type": "boolean"
+          },
+          "riser_count": {
+            "default": 0,
+            "description": "Number of risers; 0 = choose the most comfortable count.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "concrete_landing": {
+            "default": true,
+            "description": "Pour a concrete landing at the bottom.",
+            "type": "boolean"
+          },
+          "footing_depth_in": {
+            "default": 12,
+            "description": "Bottom of the post footings below the ground, inches: at least the local frost depth.",
+            "type": "number",
+            "minimum": 12,
+            "maximum": 72
+          },
+          "waste_percent": {
+            "default": 10,
+            "description": "Spare boards, percent.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "output_units": {
+            "default": "feet_inches",
+            "description": "Units of the answer. Sizes are always given to the tool in feet and inches, as the field names say.",
+            "type": "string",
+            "enum": [
+              "feet_inches",
+              "metric"
+            ]
+          },
+          "page_language": {
+            "default": "en",
+            "description": "Language of the linked 3D page.",
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "ru"
+            ]
+          }
+        },
+        "required": [
+          "deck_height_ft"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "deck_height_ft": 1
+      },
+      "key": "developer.calculators_calculate_deck_stairs.get"
+    },
+    {
+      "name": "calculate_deck_footings",
+      "title": "Deck footings and concrete",
+      "description": "Sizes the concrete footing under every post of a rectangular deck from IRC 2021 Table R507.3.1 (deck area carried, load, soil), and counts form tubes and bags of concrete. Use it for \"what size footings for a 12x16 deck\" or \"how many bags of concrete for deck posts\". The local frost depth is not looked up: it comes from the building department.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "deck_width_ft": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 40,
+            "description": "Deck width along the house, feet."
+          },
+          "deck_depth_ft": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 24,
+            "description": "How far the deck reaches out from the house, feet."
+          },
+          "deck_height_ft": {
+            "default": 3,
+            "description": "Deck surface above the ground, feet.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "attached_to_house": {
+            "default": true,
+            "description": "true = one side hangs on the house; false = freestanding.",
+            "type": "boolean"
+          },
+          "joist_overhang_ft": {
+            "default": 1,
+            "description": "Joist overhang past the beam, feet.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "max_post_spacing_ft": {
+            "default": 8,
+            "description": "Widest spacing between posts along the beam, feet.",
+            "type": "number",
+            "minimum": 3,
+            "maximum": 14
+          },
+          "load_psf": {
+            "default": 40,
+            "description": "Design load, psf: 40 = the normal residential live load (ground snow 40 psf or less); 50, 60 or 70 = the local ground snow load.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 40
+              },
+              {
+                "type": "number",
+                "const": 50
+              },
+              {
+                "type": "number",
+                "const": 60
+              },
+              {
+                "type": "number",
+                "const": 70
+              }
+            ]
+          },
+          "soil_psf": {
+            "default": 1500,
+            "description": "Soil bearing capacity, psf. 1500 is the usual assumption when the soil has not been tested.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1500
+              },
+              {
+                "type": "number",
+                "const": 2000
+              },
+              {
+                "type": "number",
+                "const": 3000
+              }
+            ]
+          },
+          "footing_depth_in": {
+            "default": 36,
+            "description": "Bottom of the footings below the ground, inches: at least the local frost depth.",
+            "type": "number",
+            "minimum": 12,
+            "maximum": 72
+          },
+          "footing_shape": {
+            "default": "round",
+            "description": "Shape of the footing pad.",
+            "type": "string",
+            "enum": [
+              "round",
+              "square"
+            ]
+          },
+          "size_each_post": {
+            "default": true,
+            "description": "true = each footing for its own post; false = all alike, sized for the busiest post.",
+            "type": "boolean"
+          },
+          "concrete_bag_lb": {
+            "default": 80,
+            "description": "Size of the concrete bags to count, lb.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 40
+              },
+              {
+                "type": "number",
+                "const": 50
+              },
+              {
+                "type": "number",
+                "const": 60
+              },
+              {
+                "type": "number",
+                "const": 80
+              }
+            ]
+          },
+          "output_units": {
+            "default": "feet_inches",
+            "description": "Units of the answer. Sizes are always given to the tool in feet and inches, as the field names say.",
+            "type": "string",
+            "enum": [
+              "feet_inches",
+              "metric"
+            ]
+          },
+          "page_language": {
+            "default": "en",
+            "description": "Language of the linked 3D page.",
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "ru"
+            ]
+          }
+        },
+        "required": [
+          "deck_width_ft",
+          "deck_depth_ft"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "deck_width_ft": 4,
+        "deck_depth_ft": 4
+      },
+      "key": "developer.calculators_calculate_deck_footings.get"
+    },
+    {
+      "name": "check_deck_joist_span",
+      "title": "Deck joist span check",
+      "description": "Finds the smallest deck joist (2x6 to 2x12) that spans a distance, or checks a size, from IRC 2021 Table R507.6, with the allowed overhang. Use it for \"how far can a 2x8 deck joist span\" or \"what joists for a 12 ft span\". It is for deck joists only, not for house floors, ceilings or rafters.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "span_ft": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 22,
+            "description": "Joist span from support to support (house to beam, or beam to beam), feet."
+          },
+          "overhang_ft": {
+            "default": 0,
+            "description": "Joist overhang past the beam, feet; 0 = none.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "joist_size": {
+            "default": "auto",
+            "description": "auto = find the smallest that works.",
+            "type": "string",
+            "enum": [
+              "auto",
+              "2x6",
+              "2x8",
+              "2x10",
+              "2x12"
+            ]
+          },
+          "joist_spacing_in": {
+            "default": 16,
+            "description": "Joist spacing on center, inches.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 12
+              },
+              {
+                "type": "number",
+                "const": 16
+              },
+              {
+                "type": "number",
+                "const": 24
+              }
+            ]
+          },
+          "lumber": {
+            "default": "douglas_fir_hem_fir_spf",
+            "description": "Species of the pressure-treated framing lumber. The default is the weaker of the two common groups, so it is the safe choice when unknown.",
+            "type": "string",
+            "enum": [
+              "douglas_fir_hem_fir_spf",
+              "southern_pine",
+              "redwood_or_cedar"
+            ]
+          },
+          "load_psf": {
+            "default": 40,
+            "description": "Design load, psf: 40 = the normal residential live load (ground snow 40 psf or less); 50, 60 or 70 = the local ground snow load.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 40
+              },
+              {
+                "type": "number",
+                "const": 50
+              },
+              {
+                "type": "number",
+                "const": 60
+              },
+              {
+                "type": "number",
+                "const": 70
+              }
+            ]
+          },
+          "decking": {
+            "default": "composite",
+            "description": "Deck boards: they limit the joist spacing too.",
+            "type": "string",
+            "enum": [
+              "composite",
+              "pressure_treated_5_4x6",
+              "pressure_treated_2x6",
+              "cedar_5_4x6"
+            ]
+          },
+          "board_layout": {
+            "default": "straight",
+            "description": "Boards across the joists, or at 45 degrees.",
+            "type": "string",
+            "enum": [
+              "straight",
+              "diagonal"
+            ]
+          },
+          "output_units": {
+            "default": "feet_inches",
+            "description": "Units of the answer. Sizes are always given to the tool in feet and inches, as the field names say.",
+            "type": "string",
+            "enum": [
+              "feet_inches",
+              "metric"
+            ]
+          },
+          "page_language": {
+            "default": "en",
+            "description": "Language of the linked 3D page.",
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "ru"
+            ]
+          }
+        },
+        "required": [
+          "span_ft"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "span_ft": 4
+      },
+      "key": "developer.calculators_check_deck_joist_span.get"
+    },
+    {
+      "name": "calculate_roof",
+      "title": "Roof pitch, rafters, area and shingles",
+      "description": "Works out a gable, hip or shed roof from its pitch: angle, rafter lengths and count, roof area in squares, shingle bundles or other roofing, underlayment, drip edge and sheathing, and whether the roofing is allowed at that slope (IRC R905). Give the pitch in one of three ways: pitch_rise_per_12, roof_angle_degrees, or measured_rise_in with measured_run_in. Use it for \"how many bundles of shingles for a 24x40 roof\" or \"how long are the rafters\". It gives rafter lengths, not rafter sizes for a load, and has no prices.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "building_width_ft": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 80,
+            "description": "Building width across the slope, outside to outside, feet."
+          },
+          "building_length_ft": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 120,
+            "description": "Building length along the ridge, feet."
+          },
+          "pitch_rise_per_12": {
+            "description": "Rise in inches for every 12 inches of run (6 means 6/12). Used when no angle or measured rise is given; 6 when nothing is given.",
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 24
+          },
+          "roof_angle_degrees": {
+            "description": "Roof angle from level, degrees, instead of the pitch.",
+            "type": "number",
+            "minimum": 1.2,
+            "maximum": 63.4
+          },
+          "measured_rise_in": {
+            "description": "A measured rise, inches, together with measured_run_in, instead of the pitch.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 300
+          },
+          "measured_run_in": {
+            "description": "The level distance over which that rise was measured, inches.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "roof_shape": {
+            "default": "gable",
+            "description": "Roof shape.",
+            "type": "string",
+            "enum": [
+              "gable",
+              "hip",
+              "shed"
+            ]
+          },
+          "eave_overhang_in": {
+            "default": 12,
+            "description": "Overhang at the eaves, measured level, inches.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 36
+          },
+          "gable_overhang_in": {
+            "default": 12,
+            "description": "Overhang at the gable ends, inches (gable and shed roofs).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "rafter_spacing_in": {
+            "default": 16,
+            "description": "Rafter spacing on center, inches.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 12
+              },
+              {
+                "type": "number",
+                "const": 16
+              },
+              {
+                "type": "number",
+                "const": 24
+              }
+            ]
+          },
+          "rafter_size": {
+            "default": "2x8",
+            "description": "Rafter lumber: it sets the length to buy. It is not checked for strength.",
+            "type": "string",
+            "enum": [
+              "2x4",
+              "2x6",
+              "2x8",
+              "2x10",
+              "2x12"
+            ]
+          },
+          "roofing": {
+            "default": "asphalt",
+            "description": "Roofing material.",
+            "type": "string",
+            "enum": [
+              "asphalt",
+              "metal-shingle",
+              "metal-panel",
+              "metal-panel-sealed",
+              "standing-seam",
+              "tile",
+              "slate",
+              "wood-shingle",
+              "wood-shake",
+              "roll",
+              "membrane"
+            ]
+          },
+          "waste_percent": {
+            "description": "Waste allowance, percent. Leave it out to use the usual figure for the roof shape.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "ice_barrier": {
+            "default": false,
+            "description": "The building department asks for an ice barrier at the eaves (snow country).",
+            "type": "boolean"
+          },
+          "output_units": {
+            "default": "feet_inches",
+            "description": "Units of the answer. Sizes are always given to the tool in feet and inches, as the field names say.",
+            "type": "string",
+            "enum": [
+              "feet_inches",
+              "metric"
+            ]
+          },
+          "page_language": {
+            "default": "en",
+            "description": "Language of the linked 3D page.",
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "ru"
+            ]
+          }
+        },
+        "required": [
+          "building_width_ft",
+          "building_length_ft"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "building_width_ft": 4,
+        "building_length_ft": 4
+      },
+      "key": "developer.calculators_calculate_roof.get"
+    },
+    {
+      "name": "calculate_concrete_slab",
+      "title": "Concrete slab: bags or yards, base, rebar",
+      "description": "Works out concrete for a rectangular slab (patio, walk, shed pad, garage floor) in bags and in ready-mix cubic yards, with the gravel base in tons, rebar or wire mesh, form boards, stakes and control joints. Use it for \"how many bags of concrete for a 10x10 slab\". It does not size foundations or thickened edges.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "length_ft": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 60,
+            "description": "Slab length, feet."
+          },
+          "width_ft": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 60,
+            "description": "Slab width, feet."
+          },
+          "thickness_in": {
+            "default": 4,
+            "description": "Slab thickness, inches (4 for patios and walks, 5 to 6 for vehicles).",
+            "type": "number",
+            "minimum": 3.5,
+            "maximum": 8
+          },
+          "gravel_base_in": {
+            "default": 4,
+            "description": "Compacted gravel under the slab, inches; 0 = none.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "reinforcement": {
+            "default": "rebar_3",
+            "description": "Steel in the slab: rebar_3 = #3 (3/8 in), rebar_4 = #4 (1/2 in).",
+            "type": "string",
+            "enum": [
+              "none",
+              "wire_mesh",
+              "rebar_3",
+              "rebar_4"
+            ]
+          },
+          "rebar_spacing_in": {
+            "default": 18,
+            "description": "Rebar grid spacing each way, inches.",
+            "type": "number",
+            "minimum": 12,
+            "maximum": 24
+          },
+          "buy_as": {
+            "default": "bags",
+            "description": "Which one the shopping list buys; the other is given too.",
+            "type": "string",
+            "enum": [
+              "bags",
+              "ready_mix"
+            ]
+          },
+          "concrete_bag_lb": {
+            "default": 80,
+            "description": "Size of the concrete bags to count, lb.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 40
+              },
+              {
+                "type": "number",
+                "const": 50
+              },
+              {
+                "type": "number",
+                "const": 60
+              },
+              {
+                "type": "number",
+                "const": 80
+              }
+            ]
+          },
+          "extra_percent": {
+            "default": 5,
+            "description": "Extra concrete for uneven ground and spillage, percent.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "form_boards": {
+            "default": true,
+            "description": "Count form boards and stakes.",
+            "type": "boolean"
+          },
+          "output_units": {
+            "default": "feet_inches",
+            "description": "Units of the answer. Sizes are always given to the tool in feet and inches, as the field names say.",
+            "type": "string",
+            "enum": [
+              "feet_inches",
+              "metric"
+            ]
+          },
+          "page_language": {
+            "default": "en",
+            "description": "Language of the linked 3D page.",
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "ru"
+            ]
+          }
+        },
+        "required": [
+          "length_ft",
+          "width_ft"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "length_ft": 2,
+        "width_ft": 2
+      },
+      "key": "developer.calculators_calculate_concrete_slab.get"
+    }
+  ]
+}

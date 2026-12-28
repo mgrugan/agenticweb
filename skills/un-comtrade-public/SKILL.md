@@ -6,7 +6,7 @@ Get headline international trade values between countries by HS product code, an
 - **Website:** https://comtradedeveloper.un.org/
 - **API:** https://comtradeapi.un.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -25,7 +25,7 @@ Example:
 
 ### List all available reference code tables
 
-`data.un_comtrade_public_reference2.get` · `GET /files/v1/app/reference/ListofReferences.json` · passed 3/3 live tests, ~170 ms
+`data.un_comtrade_public_reference2.get` · `GET /files/v1/app/reference/ListofReferences.json` · passed 3/3 live tests, ~120 ms
 
 Example:
 
@@ -38,7 +38,7 @@ Example:
 
 ### Get annual goods trade for a reporter, partner and product
 
-`data.un_comtrade_public_trade.get` · `GET /public/v1/preview/C/A/HS` · passed 3/3 live tests, ~258 ms
+`data.un_comtrade_public_trade.get` · `GET /public/v1/preview/C/A/HS` · passed 3/3 live tests, ~184 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

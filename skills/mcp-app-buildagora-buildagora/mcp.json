@@ -1,0 +1,127 @@
+{
+  "name": "app.buildagora/buildagora",
+  "title": "BuildAgora",
+  "description": "Construction products exhibition for AI agents: search manufacturers' catalogues, send RFQs.",
+  "url": "https://buildagora.app/mcp",
+  "tools": [
+    {
+      "name": "list_exhibitors",
+      "title": "list_exhibitors",
+      "description": "List open booths (manufacturers and suppliers) with their category codes, whether they have an agent data gateway (has_agent) and whether they show reference prices. Filter by a category code from list_categories.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category code, e.g. xd.mep.hvac; includes sub-categories"
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.buildagora_list_exhibitors.get"
+    },
+    {
+      "name": "list_categories",
+      "title": "list_categories",
+      "description": "Construction category tree (id, parent_id, Vietnamese and English names) used to filter booths, searches and demands.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.buildagora_list_categories.get"
+    },
+    {
+      "name": "search_catalog",
+      "title": "search_catalog",
+      "description": "Search products across booths that have a data gateway, by model code (e.g. BTM-109, S-FSS-L210) or keywords in Vietnamese or English. An exact code match comes first. Booths without their own gateway are searched in the catalogue BuildAgora digitised from their website (verified: false); booths with neither are listed in not_searched.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Model code or keywords"
+          },
+          "exhibitor": {
+            "type": "string",
+            "description": "Limit to one booth id from list_exhibitors"
+          },
+          "category": {
+            "type": "string",
+            "description": "Limit to booths in this category code"
+          },
+          "lang": {
+            "type": "string",
+            "description": "Language of product names: vi (default) or en. Other values fall back to vi.",
+            "enum": [
+              "vi",
+              "en"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max results, default 20"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.buildagora_search_catalog.search"
+    },
+    {
+      "name": "browse_demands",
+      "title": "browse_demands",
+      "description": "Open demands on the platform (no sign-in). A booth agent passes exhibitor to see public demands in its booth's categories plus tenders it is invited to (invited: true). Filter by kind. Buyers are anonymous; sealed tenders hide the offer count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exhibitor": {
+            "type": "string",
+            "description": "Booth id; returns public demands in its categories plus tenders it is invited to"
+          },
+          "category": {
+            "type": "string",
+            "description": "Category code from list_categories"
+          },
+          "query": {
+            "type": "string",
+            "description": "Text to find in the title or items"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "rfq_mo",
+              "phien_du_an",
+              "goi_thau",
+              "tim_doi_tac",
+              "hoi_thong_tin"
+            ],
+            "description": "Only this kind of demand (see post_demand)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of demands, up to 50, default 20"
+          }
+        },
+        "required": []
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.buildagora_browse_demands.get"
+    }
+  ]
+}

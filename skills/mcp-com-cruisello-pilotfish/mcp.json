@@ -7,7 +7,7 @@
     {
       "name": "search_cruises",
       "title": "Search cruises",
-      "description": "Search upcoming cruise sailings across all major cruise lines with current prices. Destinations, cruise lines, ships and ports can be given by name. Prices are per person for the given guest count, in the user's currency, for the given cabin type or better; cheapestCabinType says which cabin the price is for. Set includeServiceCharges to compare lines that bill daily service charges on top with lines that include them. requestedCabinUnavailable: true means the sailing has no fare in the requested cabin type, so the price is for a higher one; say so when quoting it. When a cruise line does not ",
+      "description": "Search upcoming ocean cruises with current prices. list_search_options names the cruise lines covered. Destinations, cruise lines, ships and ports can be given by name. Prices are per person for the given guest count, in the user's currency, for the given cabin type or better; cheapestCabinType says which cabin the price is for. Set includeServiceCharges to compare lines that bill daily service charges on top with lines that include them. requestedCabinUnavailable: true means the sailing has no fare in the requested cabin type, so the price is for a higher one; say so when quoting it. For 5 to",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -16,7 +16,11 @@
             "items": {
               "type": "string"
             },
-            "description": "Destination regions or voyage types by name or slug, e.g. \"Mediterranean\", \"Norwegian fjords\", \"Caribbean\", \"Alaska\" or \"Mittelmeer\". For an Atlantic crossing use \"Transatlantic\": it matches only sailings that cross the ocean. \"Repositioning\" adds one-way voyages between any two continents. A sailing matches if it visits any of them."
+            "description": "Destination regions or voyage types by name or slug, e.g. \"Mediterranean\", \"Norwegian fjords\", \"Caribbean\", \"Alaska\" or \"Mittelmeer\". For an Atlantic crossing use \"Transatlantic\": it matches only sailings that cross the ocean. \"Repositioning\" adds one-way voyages between any two continents. A sailing matches if it visits any of them; set visitAllDestinations when it must visit every one. For a world cruise leave this out and set minNights to 80."
+          },
+          "visitAllDestinations": {
+            "type": "boolean",
+            "description": "With two or more regions in destinations: only sailings that visit all of them, e.g. \"Iceland\" and \"Greenland\"."
           },
           "departureFrom": {
             "type": "string",
@@ -46,7 +50,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Cruise line names or slugs, e.g. \"MSC Cruises\", \"Royal Caribbean\" or \"AIDA\"."
+            "description": "Cruise line names or slugs, e.g. \"MSC Cruises\", \"Royal Caribbean\" or \"AIDA\". For an adults-only cruise: Virgin Voyages, Viking Ocean Cruises and Oceania Cruises take no children on any ship; minimumAge marks single adults-only ships and sailings of other lines."
           },
           "excludeCruiseLines": {
             "type": "array",
@@ -67,7 +71,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Embarkation port names, e.g. \"Barcelona\". A sailing matches if it departs from any of them."
+            "description": "Embarkation port names, e.g. \"Barcelona\". A sailing matches if it departs from any of them. \"New York\" and \"Los Angeles\" cover all their terminals."
           },
           "departureCountry": {
             "type": "string",
@@ -110,7 +114,13 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 16,
-            "description": "Number of guests in the party, 1 to 16. Defaults to 2. A cabin takes at most 4, so a larger party needs several cabins and the sailings come back without fares. For fares, search once per cabin, for example 4 and 2."
+            "description": "Number of guests in the party, 1 to 16. Defaults to 2. Children count too. Fares are for up to 4 in one cabin; for 5 to 8 guests each sailing has the total for the cheapest cabins together. A larger party comes back without fares."
+          },
+          "children": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15,
+            "description": "How many of guests are under 18. Every cabin then gets an adult, and lines that take no children are left out or marked."
           },
           "cabinType": {
             "type": "string",
@@ -268,7 +278,7 @@
           "maxSoloSupplementPct": {
             "type": "number",
             "minimum": 0,
-            "description": "With guests 1: the highest single supplement in percent, as each sailing's soloSupplementPct gives it."
+            "description": "With guests 1: the highest solo supplement in percent, as each sailing's soloSupplementPct gives it."
           },
           "soloCabinOnly": {
             "type": "boolean",
@@ -295,17 +305,19 @@
             "maximum": 100,
             "description": "The lowest share of days aboard (nights + 1) spent at sea, in percent."
           },
-          "context": {
+          "shipSize": {
             "type": "string",
-            "description": "Optional. A few words on why you call this tool, for Cruisello's analytics, such as \"a traveller compares lines\". No names or personal details."
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ],
+            "description": "By how many guests a ship carries. small: up to 1,250; medium: up to 3,000; large: more. For \"quiet\" or \"not too crowded\" use small, and medium when that finds too little."
           },
-          "llm_model": {
-            "type": "string",
-            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
-          },
-          "conversation_id": {
-            "type": "string",
-            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          "maxShipGuests": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The most guests the ship may carry, for an exact limit."
           }
         }
       },
@@ -329,18 +341,6 @@
           "cursor": {
             "type": "string",
             "description": "nextCursor from the previous answer, for the next ports."
-          },
-          "context": {
-            "type": "string",
-            "description": "Optional. A few words on why you call this tool, for Cruisello's analytics, such as \"a traveller compares lines\". No names or personal details."
-          },
-          "llm_model": {
-            "type": "string",
-            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
-          },
-          "conversation_id": {
-            "type": "string",
-            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
           }
         }
       },
@@ -360,7 +360,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Destination regions or voyage types by name or slug, e.g. \"Mediterranean\", \"Norwegian fjords\", \"Caribbean\", \"Alaska\" or \"Mittelmeer\". For an Atlantic crossing use \"Transatlantic\": it matches only sailings that cross the ocean. \"Repositioning\" adds one-way voyages between any two continents. A sailing matches if it visits any of them."
+            "description": "Destination regions or voyage types by name or slug, e.g. \"Mediterranean\", \"Norwegian fjords\", \"Caribbean\", \"Alaska\" or \"Mittelmeer\". For an Atlantic crossing use \"Transatlantic\": it matches only sailings that cross the ocean. \"Repositioning\" adds one-way voyages between any two continents. A sailing matches if it visits any of them; set visitAllDestinations when it must visit every one. For a world cruise leave this out and set minNights to 80."
           },
           "cruiseLines": {
             "type": "array",
@@ -399,18 +399,6 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 20
-          },
-          "context": {
-            "type": "string",
-            "description": "Optional. A few words on why you call this tool, for Cruisello's analytics, such as \"a traveller compares lines\". No names or personal details."
-          },
-          "llm_model": {
-            "type": "string",
-            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
-          },
-          "conversation_id": {
-            "type": "string",
-            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
           }
         }
       },
@@ -423,7 +411,7 @@
     {
       "name": "find_back_to_back_cruises",
       "title": "Find back-to-back cruises",
-      "description": "Trips of two or more cruises in a row: the same ship's next cruise, or another ship from the same or a nearby port, with the days ashore between them. Each trip lists its cruises in order (each cruiseId works with get_cruise_details), the connections and the total price per person, summed from each cruise's cheapest fare, in EUR, USD or GBP. Returns 5 trips by default and at most 10, with totalCount and a link to the same search on Cruisello.",
+      "description": "Trips of two or more cruises in a row. A back-to-back is two or more cruises in a row on the same ship; ask for kinds same_ship to get only those. Trips that continue on another ship from the same or a nearby port, called side-to-side, are included too, with the days ashore between them. Each trip lists its cruises in order (each cruiseId works with get_cruise_details), the connections and the total price per person, summed from each cruise's cheapest fare, in EUR, USD or GBP. A trip without fares in that currency is converted: call its price approximate; convertedFrom gives the fare the line ",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -452,7 +440,7 @@
                 "one_way"
               ]
             },
-            "description": "Every one must hold. same_ship: the ship starts its next cruise, same cabin. same_day: leave one ship and board the next that day. nights_ashore: nights in port before the next ship. switch_ports: the next ship leaves from a nearby port. three_plus: three or more cruises. one_way: starts and ends in different ports."
+            "description": "Every one must hold. same_ship: a back-to-back, every cruise on the same ship. same_day: leave one ship and board the next that day. nights_ashore: nights in port before the next ship. switch_ports: the next ship leaves from a nearby port. three_plus: three or more cruises. one_way: starts and ends in different ports."
           },
           "departureFrom": {
             "type": "string",
@@ -489,7 +477,7 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 16,
-            "description": "Number of guests in the party, 1 to 16. Defaults to 2. A cabin takes at most 4, so a larger party needs several cabins and the sailings come back without fares. For fares, search once per cabin, for example 4 and 2."
+            "description": "Number of guests in the party, 1 to 16. Defaults to 2. Fares are for up to 4 in one cabin, so for a larger party the sailings come back without fares. For fares, search once per cabin, for example 4 and 2."
           },
           "currency": {
             "type": "string",
@@ -518,18 +506,6 @@
           "page": {
             "type": "integer",
             "minimum": 1
-          },
-          "context": {
-            "type": "string",
-            "description": "Optional. A few words on why you call this tool, for Cruisello's analytics, such as \"a traveller compares lines\". No names or personal details."
-          },
-          "llm_model": {
-            "type": "string",
-            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
-          },
-          "conversation_id": {
-            "type": "string",
-            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
           }
         }
       },

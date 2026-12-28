@@ -5,6 +5,118 @@
   "url": "https://esimdata.app/mcp",
   "tools": [
     {
+      "name": "search_plans",
+      "title": "Search travel eSIM plans",
+      "description": "Find travel eSIM data plans for a destination from every provider esimdata tracks, ranked neutrally by price (or price per GB, or validity). Filter by trip length, data, unlimited, needs (hotspot, 5G, phone number, top-up, no ID check) and budget. By default the list has one plan per provider (its best match), so it compares providers rather than one shop's variants; set one_per_provider to false for every plan. Each result has a buy_url to the provider's page and the time the price was checked.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Destination: a country name (\"Japan\"), ISO code (\"JP\") or alias (\"UK\"), a city or island (\"Bali\") or a region (\"Europe\")."
+          },
+          "also_countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "More destinations on the same trip; only plans covering all of them are returned."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Trip length: the plan must last at least this many days."
+          },
+          "gb": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1000,
+            "description": "Data needed in GB (unlimited plans always qualify)."
+          },
+          "unlimited": {
+            "type": "boolean",
+            "description": "true = unlimited plans only, false = no unlimited plans."
+          },
+          "needs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "hotspot",
+                "five_g",
+                "phone_number",
+                "topup",
+                "no_kyc"
+              ]
+            },
+            "description": "Plans must state these; plans that don't say are left out."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Budget in US dollars."
+          },
+          "single_country_only": {
+            "type": "boolean",
+            "description": "Leave out regional and global plans."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "price",
+              "price_per_gb",
+              "validity"
+            ],
+            "description": "price (default), price_per_gb or validity (longest first)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many plans to return (default 10)."
+          },
+          "one_per_provider": {
+            "type": "boolean",
+            "description": "true (default): each provider's best matching plan only. false: every matching plan."
+          }
+        },
+        "required": [
+          "country"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "London",
+        "limit": 3
+      },
+      "key": "travel.esimdata_search_plans.search"
+    },
+    {
+      "name": "country_overview",
+      "title": "eSIM market for a country",
+      "description": "A destination at a glance: how many plans and providers, best picks (cheapest, cheapest per GB, cheapest unlimited, cheapest week with 5 GB+, and that week with 5G or hotspot stated), which mobile networks the providers say they use there, and pay-as-you-go eSIMs billed per MB (no bundle).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Destination: a country name (\"Japan\"), ISO code (\"JP\") or alias (\"UK\"), a city or island (\"Bali\") or a region (\"Europe\")."
+          }
+        },
+        "required": [
+          "country"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "country": "London"
+      },
+      "key": "travel.esimdata_country_overview.get"
+    },
+    {
       "name": "list_providers",
       "title": "eSIM providers tracked",
       "description": "Every eSIM provider esimdata compares, with its website and whether esimdata earns a commission when a traveller buys through it (ranking never depends on it).",

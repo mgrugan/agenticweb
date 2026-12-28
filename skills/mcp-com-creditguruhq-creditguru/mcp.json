@@ -7,7 +7,7 @@
     {
       "name": "search_articles",
       "title": "Search Credit Guru articles",
-      "description": "Search Credit Guru guides and news about credit cards, points and miles, bank bonuses and credit scores. Returns titles, summaries, links and TL;DR bullets when available.",
+      "description": "Search Credit Guru guides and news on cards, points and miles, bank bonuses and credit scores. Returns summaries, links and available TL;DRs. Use card_rules first for card eligibility or ITIN questions.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -58,7 +58,7 @@
     {
       "name": "find_cards",
       "title": "Find credit cards",
-      "description": "Filter the Credit Guru card catalog by type, annual fee, credit level and foreign fee. Returns issuer facts, our rating and review links, best rated first.",
+      "description": "Filter cards by type, annual fee, credit level and foreign fee. Returns issuer facts, ratings and review links, ordered by rating from highest to lowest.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -118,9 +118,74 @@
       "key": "travel.creditguru_find_cards.search"
     },
     {
+      "name": "card_rules",
+      "title": "Look up card rules",
+      "description": "Check application eligibility, bonus eligibility, approval rules and ITIN options for applicants without an SSN. Filter verified rules by issuer or card slug. Coverage may be empty.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issuer": {
+            "type": "string",
+            "description": "Exact issuer name from find_cards, ignoring case."
+          },
+          "slug": {
+            "type": "string",
+            "description": "Card slug from find_cards. Includes issuer-wide rules."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "travel.creditguru_card_rules.get"
+    },
+    {
+      "name": "recommend_cards",
+      "title": "Recommend cards by category",
+      "description": "Get ranked card recommendations by reward type, spending category, need or credit level. Choose a list from the input schema.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "string",
+            "enum": [
+              "cash-back",
+              "travel",
+              "no-annual-fee",
+              "balance-transfer",
+              "student",
+              "flat-rate",
+              "gas-groceries",
+              "airline",
+              "hotel",
+              "business",
+              "premium",
+              "gas",
+              "groceries",
+              "dining",
+              "streaming",
+              "0-percent-apr",
+              "no-foreign-transaction-fee",
+              "credit-building",
+              "credit-fair",
+              "credit-good",
+              "credit-excellent"
+            ]
+          }
+        },
+        "required": [
+          "list"
+        ]
+      },
+      "verified": true,
+      "testedWith": {
+        "list": "cash-back"
+      },
+      "key": "travel.creditguru_recommend_cards.get"
+    },
+    {
       "name": "get_best_cards",
-      "title": "Get a best-of card list",
-      "description": "A ranked Credit Guru best-of list: by reward type (cash back, travel, premium, airline, hotel), by spending (gas, groceries, dining, streaming), by need (0% intro APR, balance transfer, no annual fee, no foreign transaction fee, student, business) or by credit level.",
+      "title": "Card rankings (deprecated)",
+      "description": "Deprecated alias for recommend_cards. Use recommend_cards for rankings by category or credit level.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -160,42 +225,6 @@
         "list": "cash-back"
       },
       "key": "travel.creditguru_get_best_cards.get"
-    },
-    {
-      "name": "list_calculators",
-      "title": "List free calculators",
-      "description": "Credit Guru calculators and quizzes (debt payoff, balance transfer, utilization and more) with links.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {}
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "travel.creditguru_list_calculators.get"
-    },
-    {
-      "name": "list_hotel_programs",
-      "title": "List card hotel programs",
-      "description": "Hotel booking programs that come with cards (Amex Fine Hotels + Resorts and The Hotel Collection, Capital One Premier and Lifestyle Collection, The Edit by Chase): perks, which cards unlock them, how to book, FAQ and issuer sources.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "program": {
-            "type": "string",
-            "enum": [
-              "amex-fine-hotels-resorts",
-              "amex-the-hotel-collection",
-              "capital-one-premier-collection",
-              "capital-one-lifestyle-collection",
-              "chase-the-edit"
-            ],
-            "description": "One program by slug; leave out for all."
-          }
-        }
-      },
-      "verified": true,
-      "testedWith": {},
-      "key": "travel.creditguru_list_hotel_programs.get"
     }
   ]
 }

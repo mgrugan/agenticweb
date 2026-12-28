@@ -6,7 +6,7 @@ Look up universities and research institutions worldwide: official name, other n
 - **Website:** https://ror.readme.io/
 - **API:** https://api.ror.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -31,7 +31,7 @@ Example:
 
 ### Get one institution by ROR id
 
-`education.ror_research_organiz_universities.get` · `GET /v2/organizations/{rorId}` · passed 3/3 live tests, ~200 ms
+`education.ror_research_organiz_universities.get` · `GET /v2/organizations/{rorId}` · passed 3/3 live tests, ~177 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

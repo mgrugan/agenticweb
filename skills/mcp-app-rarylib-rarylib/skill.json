@@ -1,7 +1,7 @@
 {
   "slug": "mcp-app-rarylib-rarylib",
   "name": "RaryLib",
-  "description": "French culture catalogue: search, where to watch, guides. Linked account: library, ratings, agenda.",
+  "description": "Culture catalogue: search, where to watch, guides. Linked account: library, agenda, group evenings.",
   "category": "search",
   "homepage": "https://rarylib.app",
   "apiBase": "https://rarylib.app/api/mcp",
@@ -15,7 +15,7 @@
     {
       "key": "search.rarylib_chercher_oeuvre.get",
       "name": "Search a work / Chercher une œuvre",
-      "description": "Search a film, series, book, video game, album, anime or artwork in the RaryLib catalogue by title or creator name (not by theme or synopsis; for a vague wish use recommander_oeuvres). Typos and missing accents are tolerated; original and translated titles match. Answers requests like: what is the film X, the book by Y, find this series, the anime Z, and a photo: a book or manga cover, film poster, game box, album sleeve, painting or artwork (read the title and the creator's name on the image, then search). — Cherche un film, une série, un livre, un jeu vidéo, un album, un animé ou une œuvre d",
+      "description": "Finds a film, series, anime, manga, book, video game, music album or painting by title or creator name, famous ones included, with what it is, who made it, its year, its rating and its link (not by theme or synopsis: recommander_oeuvres covers a vague wish). Typos and missing accents are tolerated; original and translated titles match. Answers: what is X, tell me about X, is X worth it, who directed, wrote or painted X, what is the album X, the book by Y, find this series. Also serves from a photo (book or manga cover, film poster, game box, album sleeve, painting or artwork): the title and cr",
       "method": "MCP",
       "path": "/chercher_oeuvre",
       "operationId": "chercher_oeuvre",
@@ -35,8 +35,8 @@
     },
     {
       "key": "search.rarylib_lister_sorties.get",
-      "name": "Releases by date / Sorties de films, séries et animés",
-      "description": "Films, series and anime of the catalogue released on a given day (date, today in Paris by default) or coming out in the next days (jours: 30 by default, 90 at most, by date; jours wins over date). Books, games and music are not covered. For new seasons of series already out, pass saisons=true. Answers: what is new today, releases on a given day, films out this week, next month's series. — Liste les films, séries et animés du catalogue qui sortent un jour donné (paramètre date, aujourd'hui à Paris par défaut) ou dans les prochains jours (paramètre jours : 30 par défaut, 90 au plus, par date cro",
+      "name": "Releases and trends / Sorties et tendances (films, séries, animés)",
+      "description": "Films, series and anime of the catalogue released on a given day (date, today in Paris by default) or coming out in the next days (jours, for example 30, by date; jours wins over date). Books, games and music are not covered. With tendances=true: what came out in the last 14 days, most popular first. With saisons=true: new seasons of series and anime already out, recently detected. Answers: what is new today, films out this week, next month's series, what is trending now. — Liste les films, séries et animés du catalogue qui sortent un jour donné (paramètre date, aujourd'hui à Paris par défaut)",
       "method": "MCP",
       "path": "/lister_sorties",
       "operationId": "lister_sorties",
@@ -46,6 +46,7 @@
         "type",
         "tri",
         "saisons",
+        "tendances",
         "limite",
         "curseur"
       ],
@@ -56,7 +57,7 @@
     {
       "key": "search.rarylib_lire_actu.get",
       "name": "Culture news with sources / Actus culture sourcées",
-      "description": "Use to know what happened in pop culture (announcements, award winners, releases): films, series, anime, books, games, music, art. Without slug: lists recent news (title, date, summary, slug). With slug: the full item, every fact with its source and link, and the linked RaryLib works. Nothing is published without a dated source. Answers: what is new in culture, the Game Awards winners, game announcements, film and series news. — À prendre pour savoir ce qui s'est passé dans la culture pop (annonces, palmarès, sorties) : films, séries, animés, livres, jeux, musique, art. Sans slug : liste les a",
+      "description": "Use to know what happened in pop culture (announcements, award winners, releases): films, series, anime, books, games, music, art. Without slug: lists recent news (title, date, summary, slug). With slug: the full item, every fact with its source and link, and the linked RaryLib works. titre_en and url_en give the English article when there is one: call again with the end of url_en as slug to get its English text. Nothing is published without a dated source. Answers: what is new in culture, the Game Awards winners, game announcements, film and series news. — À prendre pour savoir ce qui s'est p",
       "method": "MCP",
       "path": "/lire_actu",
       "operationId": "lire_actu",
@@ -71,16 +72,23 @@
     {
       "key": "search.rarylib_recommander_oeuvres.get",
       "name": "Recommend works / Recommander des œuvres",
-      "description": "Use when the user has a taste or a mood rather than a title. With aimes (1 to 5 titles liked): works of the same universe sharing their genres, each with the reason. Without aimes: ideas for tonight (films by default, or series, animes), filtered by humeur (action, enquete, evasion, frissons, reflechir, rire, romantique) and duree_max_minutes (30 or more, films). Results are among the best rated of the catalogue. Reads no personal data and saves nothing. For a known title use chercher_oeuvre. Answers: I liked X, what else; something like Y; what to watch tonight, a funny film under 2 hours, a ",
+      "description": "Ideas from a taste, a mood or a genre rather than a title. With aimes (1 to 5 titles liked): works of the same universe, each with the reason. Without aimes: the best rated films (default), series, anime, books or games, by type; manga=true for manga. Filters: humeur (mood), genre, pays, years, length, plateforme (subscription in France or the United States). With pour_moi=true (linked account): starts from what the person rated 8 or more and leaves out what is already in their library. One work per saga: the first, or the next after what was seen; apres names the one to take before it. Nothin",
       "method": "MCP",
       "path": "/recommander_oeuvres",
       "operationId": "recommander_oeuvres",
       "inputs": [
         "aimes",
         "humeur",
+        "genre",
+        "pays",
+        "annee_min",
+        "annee_max",
         "duree_max_minutes",
         "plateforme",
+        "pays_abonnement",
         "type",
+        "manga",
+        "pour_moi",
         "limite",
         "curseur"
       ],
@@ -91,7 +99,7 @@
     {
       "key": "search.rarylib_lire_guide.get",
       "name": "RaryLib guides / Guides RaryLib",
-      "description": "Use to read a RaryLib guide (reading and watching orders: Dune, Star Wars, Harry Potter, Tolkien, Foundation; selections: adapted novels, complete anime, Ghibli). Without slug: lists the guides (slug, title, address). With a slug from that list: returns the full text in Markdown. Unknown slug: error. For the order of a saga outside the guides use lister_saga. Answers: show me this guide, Tolkien's reading order in detail. — À prendre pour lire un guide RaryLib (ordres de lecture et de visionnage : Dune, Star Wars, Harry Potter, Tolkien, Fondation ; sélections : romans adaptés, intégrales d'ani",
+      "description": "Use to read a RaryLib guide (reading and watching orders: Dune, Star Wars, Harry Potter, Tolkien, Foundation; selections: adapted novels, complete anime, Ghibli). Without slug: lists the guides (slug, title, address). With a slug from that list: returns the full text in Markdown; an unknown slug returns a message pointing back to the list. lister_saga gives the order of a saga without a guide. Answers: show me this guide, Tolkien's reading order in detail. — À prendre pour lire un guide RaryLib (ordres de lecture et de visionnage : Dune, Star Wars, Harry Potter, Tolkien, Fondation ; sélections",
       "method": "MCP",
       "path": "/lire_guide",
       "operationId": "lire_guide",
@@ -131,8 +139,8 @@
     }
   ],
   "screening": {
-    "toolsHash": "ec33e43628af7f93ecb9783c0a3464af",
-    "screenedAt": "2026-12-21T19:49:27.724Z",
+    "toolsHash": "80765b87038865177784d160dbac142f",
+    "screenedAt": "2026-12-28T20:58:42.155Z",
     "checks": [
       "threat feeds",
       "prompt injection",
@@ -141,6 +149,6 @@
       "live test with answer scan"
     ]
   },
-  "generatedAt": "2026-12-21T19:49:27.724Z",
+  "generatedAt": "2026-12-28T20:58:42.155Z",
   "agentVersion": "0.1.0"
 }

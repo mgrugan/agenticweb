@@ -7,7 +7,7 @@
     {
       "name": "catalog",
       "title": "Free: find tools and prices",
-      "description": "Free: pass query for up to three matching tools, free preview examples and USDC prices. Omit query for the complete service catalog. No execution or payment.",
+      "description": "Free: pass query for up to three matching tools, free preview examples and USDC prices. With a tool name and maxUsdPrice=\"0\", read help.freeExample and help.note. Pass maxUsdPrice alone for all tools within that cap. Omit both for the complete service catalog. No execution or payment.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -17,6 +17,11 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 256
+          },
+          "maxUsdPrice": {
+            "description": "Inclusive USDC cap per result as a decimal string, up to 6 fractional digits. Not payment approval.",
+            "type": "string",
+            "pattern": "^(?:0|[1-9]\\d{0,8})(?:\\.\\d{1,6})?$"
           }
         },
         "additionalProperties": false
@@ -28,11 +33,25 @@
     {
       "name": "preview_market",
       "title": "Free: seller payout and market coverage",
-      "description": "Free x402 demand sample and price bands. For a seller's Base USDC payout and coverage pass host OR service, then use selection.service and edition with x402_scout. For all categories use the unfiltered edition with x402_market. Not verified sales or identity.",
+      "description": "Free x402 demand sample and price bands. For a category scout pass category; for one seller's Base USDC payout and coverage pass host or service instead. Use the returned offer's mcpArguments with x402_scout. For x402_market omit filters. Not verified sales or identity.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "All",
+              "AI",
+              "Blockchain",
+              "Compute",
+              "Content",
+              "Data",
+              "Finance",
+              "Other",
+              "Verification"
+            ]
+          },
           "service": {
             "description": "x402-list.com service slug for repeat sender analysis. Omit category when using service.",
             "type": "string",
@@ -53,18 +72,18 @@
     {
       "name": "preview_gpu",
       "title": "Free: GPU sample and historical coverage",
-      "description": "Free GPU rental sample, coverage, dates, edition and checksums. Select purchaseByTask.rentalComparison for workload costs, weeklySeries for one family or fullArchive for all models. Each lists mcpTool, usdc and pinned GET path. Missing key means unavailable. Check history.series for gaps. No hardware reservations.",
+      "description": "Free GPU rental sample, coverage, dates, edition and checksums. Use requireDaily for daily UTC closes; check dailyIndex.dates. No model in mind? Use model=any with minVram for familyEstimates. Compare lowestTotalUsd and secondProviderTotalUsd (null if fewer than two providers) with your compute cap. To size a fleet use model, hours and budgetUsd instead of gpus for budgetEstimates. Call preview_gpu with one row's previewArguments. For a fixed workload choose purchaseByTask.rentalComparison for workload costs, weeklySeries for one family or fullArchive for all models. Each lists mcpTool, usdc a",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "model": {
-            "description": "GPU family or exact variant, e.g. h100, h100-sxm, a100-80, rtx-4090. Archive IDs like nvidia-h100 work where rates cover the family. Default h100.",
+            "description": "GPU family or variant, e.g. h100 (default) or h100-sxm.",
             "type": "string",
             "maxLength": 64
           },
           "gpus": {
-            "description": "Number of GPUs needed concurrently, 1-1024. Default 1. Whole nodes are billed.",
+            "description": "Concurrent GPUs: 1-1024, default 1.",
             "anyOf": [
               {
                 "type": "integer",
@@ -78,7 +97,7 @@
             ]
           },
           "hours": {
-            "description": "Elapsed whole hours, 1-8760. Default 24.",
+            "description": "Whole hours: 1-8760, default 24.",
             "anyOf": [
               {
                 "type": "integer",
@@ -92,20 +111,28 @@
             ]
           },
           "market": {
-            "description": "on_demand (default) or spot (interruptible); markets are ranked separately.",
+            "description": "on_demand (default), spot or both (two rankings).",
             "type": "string",
             "maxLength": 64
           },
           "placement": {
-            "description": "any (default) permits multiple units; single_node requires one listed unit with enough GPUs.",
+            "description": "any (default) or single_node.",
             "type": "string",
             "enum": [
               "any",
               "single_node"
             ]
           },
+          "area": {
+            "description": "Listed location only. Omit for worldwide.",
+            "type": "string",
+            "enum": [
+              "eu",
+              "us"
+            ]
+          },
           "minVram": {
-            "description": "Minimum memory per GPU in GB, 1-1024. No filter by default.",
+            "description": "Minimum GB per GPU: 1-1024.",
             "anyOf": [
               {
                 "type": "integer",
@@ -118,10 +145,29 @@
               }
             ]
           },
-          "edition": {
-            "description": "Optional 64-character hash from the free preview. A mismatch prevents settlement.",
+          "requireDaily": {
+            "description": "1, UTC date or YYYY-MM-DD..YYYY-MM-DD (all closes, max 90). One worldwide on-demand GPU.",
             "type": "string",
             "maxLength": 64
+          },
+          "edition": {
+            "description": "Pin the preview hash.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "budgetUsd": {
+            "description": "Free sizing only: total rental USD (0.01-999999999.99), not the API fee. Supply model, hours and one market (default on_demand); omit gpus and requireDaily.",
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 999999999.99
+              },
+              {
+                "type": "string",
+                "pattern": "^(?:0[.](?:0[1-9]|[1-9][0-9]?)|[1-9][0-9]{0,8}(?:[.][0-9]{1,2})?)$"
+              }
+            ]
           }
         },
         "additionalProperties": false

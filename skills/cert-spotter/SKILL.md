@@ -6,13 +6,13 @@ See the SSL certificates that have been issued for a domain and its subdomains -
 - **Website:** https://sslmate.com/help/reference/ct_search_api_v1
 - **API:** https://api.certspotter.com
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### SSL certificates issued for a domain
 
-`web.cert_spotter_ssl.list` · `GET /v1/issuances` · passed 3/3 live tests, ~48 ms
+`web.cert_spotter_ssl.list` · `GET /v1/issuances` · passed 3/3 live tests, ~44 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

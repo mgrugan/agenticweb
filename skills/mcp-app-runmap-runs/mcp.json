@@ -1,0 +1,299 @@
+{
+  "name": "app.runmap/runs",
+  "title": "Runmap: running route planner",
+  "description": "Plan runs on a live map in the chat: loops by distance or time, splits, water on the way, GPX/FIT.",
+  "url": "https://runmap.app/mcp",
+  "tools": [
+    {
+      "name": "search_races",
+      "title": "Find running races",
+      "description": "Use this when the user looks for a running race to enter: \"half marathons near Kraków in May\", \"a trail 50K in Italy this summer\", \"any 10K next weekend\". Searches future road races, trails, ultras, cross-country and other running events around the world by place, date, distance and type. Returns races with date, town, distances, types and a page link. total is how many match; use offset for more. Entry fees and free places are not known: send the user to the race website.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "type": "string",
+            "description": "Town, region centre or address to search around, with its country (\"Kraków, Poland\"), or coordinates \"50.06,19.94\"."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 2000,
+            "description": "How far from place. Default 150."
+          },
+          "country": {
+            "type": "string",
+            "description": "Two-letter ISO code of the country, for example \"DE\". Not needed with place."
+          },
+          "query": {
+            "type": "string",
+            "description": "Words from the name of the race or the town."
+          },
+          "distances": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "5k",
+                "10k",
+                "15k",
+                "half_marathon",
+                "30k",
+                "marathon",
+                "50k",
+                "100k",
+                "100_miles"
+              ]
+            },
+            "description": "Any of these distances. On trails the nearest step counts: 12 km is found as 10k."
+          },
+          "min_km": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max_km": {
+            "type": "number",
+            "maximum": 1000
+          },
+          "surface": {
+            "type": "string",
+            "enum": [
+              "road",
+              "trail"
+            ]
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "mountain",
+                "vertical",
+                "cross",
+                "ultra",
+                "timed",
+                "backyard",
+                "relay",
+                "track",
+                "obstacle",
+                "stairs",
+                "night",
+                "women"
+              ]
+            },
+            "description": "Any of these: ultra is longer than a marathon; timed is 3 hours or more on laps; backyard is a lap every hour until one runner is left; cross is cross-country; women is a race for women."
+          },
+          "date_from": {
+            "type": "string",
+            "description": "First day, YYYY-MM-DD. Default today."
+          },
+          "date_to": {
+            "type": "string",
+            "description": "Last day, YYYY-MM-DD."
+          },
+          "when": {
+            "type": "string",
+            "enum": [
+              "this_weekend",
+              "next_weekend"
+            ],
+            "description": "Instead of dates."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "date",
+              "nearest",
+              "longest"
+            ],
+            "description": "Default date."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Default 15."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "places.runs_search_races.search"
+    },
+    {
+      "name": "race_calendar",
+      "title": "Race calendar by month",
+      "description": "Use this when the user plans a season or asks when to race: \"what marathons are there in Spain this year\", \"help me plan my autumn\". Takes the same filters as a race search and groups the races by month. Returns for every month how many races match and a few of them, the best confirmed first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "type": "string",
+            "description": "Town, region centre or address to search around, with its country (\"Kraków, Poland\"), or coordinates \"50.06,19.94\"."
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 2000,
+            "description": "How far from place. Default 150."
+          },
+          "country": {
+            "type": "string",
+            "description": "Two-letter ISO code of the country, for example \"DE\". Not needed with place."
+          },
+          "query": {
+            "type": "string",
+            "description": "Words from the name of the race or the town."
+          },
+          "distances": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "5k",
+                "10k",
+                "15k",
+                "half_marathon",
+                "30k",
+                "marathon",
+                "50k",
+                "100k",
+                "100_miles"
+              ]
+            },
+            "description": "Any of these distances. On trails the nearest step counts: 12 km is found as 10k."
+          },
+          "min_km": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max_km": {
+            "type": "number",
+            "maximum": 1000
+          },
+          "surface": {
+            "type": "string",
+            "enum": [
+              "road",
+              "trail"
+            ]
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "mountain",
+                "vertical",
+                "cross",
+                "ultra",
+                "timed",
+                "backyard",
+                "relay",
+                "track",
+                "obstacle",
+                "stairs",
+                "night",
+                "women"
+              ]
+            },
+            "description": "Any of these: ultra is longer than a marathon; timed is 3 hours or more on laps; backyard is a lap every hour until one runner is left; cross is cross-country; women is a race for women."
+          },
+          "date_from": {
+            "type": "string",
+            "description": "First day, YYYY-MM-DD. Default today."
+          },
+          "date_to": {
+            "type": "string",
+            "description": "Last day, YYYY-MM-DD."
+          },
+          "when": {
+            "type": "string",
+            "enum": [
+              "this_weekend",
+              "next_weekend"
+            ],
+            "description": "Instead of dates."
+          },
+          "per_month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Races to show for a month. Default 4."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.runs_race_calendar.get"
+    },
+    {
+      "name": "find_shoes",
+      "title": "Find running shoes",
+      "description": "Use this when the user is looking through current running shoes by type, brand, price, weight or plate: \"carbon racers under $280\", \"what is new from Saucony\", \"which shoes come out in 2027\". Covers road shoes released in 2026 and announced for 2027. Returns short facts for each shoe and a link. An empty list means nothing in the catalogue fits, not that no such shoe exists.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words from the name or a technology: \"Endorphin\", \"PEBA\", \"Air Zoom\"."
+          },
+          "use": {
+            "type": "string",
+            "enum": [
+              "race",
+              "fast",
+              "daily",
+              "stability"
+            ],
+            "description": "race: racing shoes. fast: tempo and speed sessions. daily: everyday and easy runs. stability: steadier support."
+          },
+          "brand": {
+            "type": "string",
+            "description": "For example \"ASICS\"."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max_weight_g": {
+            "type": "number",
+            "minimum": 0,
+            "description": "One men's shoe."
+          },
+          "max_heel_mm": {
+            "type": "number",
+            "minimum": 0,
+            "description": "40 for shoes allowed in road races under World Athletics rules."
+          },
+          "plate": {
+            "type": "boolean",
+            "description": "true: only with a plate. false: only without."
+          },
+          "not_out_yet": {
+            "type": "boolean",
+            "description": "true: only announced shoes. false: only shoes on sale."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "lightest",
+              "cheapest"
+            ],
+            "description": "Default newest."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "places.runs_find_shoes.search"
+    }
+  ]
+}

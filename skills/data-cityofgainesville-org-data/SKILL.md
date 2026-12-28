@@ -6,13 +6,13 @@ Open data published by data.cityofgainesville.org: search its datasets and read 
 - **Website:** https://data.cityofgainesville.org
 - **API:** https://data.cityofgainesville.org
 - **robots.txt:** 54 rules apply, crawl delay 1s
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Crime Responses
 
-`government.data_cityofgainesvil_top1.get` · `GET /resource/gvua-xt9q.json` · passed 3/3 live tests, ~420 ms
+`government.data_cityofgainesvil_top1.get` · `GET /resource/gvua-xt9q.json` · passed 3/3 live tests, ~1363 ms
 
 Disclaimer: Crime Responses is provided by the Gainesville Police Department (GPD) to document initial details surrounding an incident to which GPD officers respond. This dataset contains crime incidents from 2011 to present and includes a reduced set of fields focused on capturing the type of incident as well when and where an incident occurred. The Incident location addresse…
 
@@ -27,7 +27,7 @@ Example:
 
 ### Active and Inactive Businesses
 
-`government.data_cityofgainesvil_top2.get` · `GET /resource/hk2b-em59.json` · passed 3/3 live tests, ~1079 ms
+`government.data_cityofgainesvil_top2.get` · `GET /resource/hk2b-em59.json` · passed 3/3 live tests, ~318 ms
 
 Businesses licensed to operate in the City of Gainesville.
 
@@ -40,9 +40,24 @@ Example:
 }
 ```
 
+### Building Permits
+
+`government.data_cityofgainesvil_top3.get` · `GET /resource/p798-x3nx.json` · passed 3/3 live tests, ~591 ms
+
+Building permits issued and closed for all permit types.
+
+Example:
+
+```json
+{
+  "action": "government.data_cityofgainesvil_top3.get",
+  "inputs": {}
+}
+```
+
 ### Search the datasets published on data.cityofgainesville.org
 
-`government.data_cityofgainesvil_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~74 ms
+`government.data_cityofgainesvil_datasets.search` · `GET /api/catalog/v1` · passed 3/3 live tests, ~81 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -65,7 +80,7 @@ Example:
 
 ### Get rows from any dataset on data.cityofgainesville.org
 
-`government.data_cityofgainesvil_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~280 ms
+`government.data_cityofgainesvil_rows.get` · `GET /resource/{dataset_id}.json` · passed 3/3 live tests, ~425 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -90,6 +105,5 @@ OpenSearch: https://data.cityofgainesville.org/opensearch.xml
 
 ## Not used
 
-- `/resource/p798-x3nx.json`: failed live test: unstable response shape
 - `/resource/iecn-3sxx.json`: failed live test: unstable response shape
 

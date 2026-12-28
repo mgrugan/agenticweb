@@ -2,7 +2,7 @@
 
 Estimate CNC machining unit cost, part mass, setup amortization, and MOQ price breaks across 8.
 
-Hosted MCP server `https://cncpartquote.com/mcp`, listed in the official MCP registry as `com.cncpartquote/mcp`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://cncpartquote.com/mcp`, listed in the official MCP registry as `com.cncpartquote/mcp`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

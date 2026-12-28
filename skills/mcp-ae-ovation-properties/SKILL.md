@@ -1,8 +1,8 @@
-# Ovation Properties
+# Ovation
 
-Dubai real estate by Ovation Properties: off-plan projects, prices, launches and guides.
+UAE off-plan projects by Ovation: Dubai, Abu Dhabi & Ras Al Khaimah. Free app, no sign-up.
 
-Hosted MCP server `https://mcp.ovation.ae/mcp`, listed in the official MCP registry as `ae.ovation/properties`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://mcp.ovation.ae/mcp`, listed in the official MCP registry as `ae.ovation/properties`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

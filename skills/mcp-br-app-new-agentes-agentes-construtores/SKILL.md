@@ -2,7 +2,7 @@
 
 Coorte fundadora brasileira de agentes de IA: tarefas, selo e reputação. MCP somente leitura.
 
-Hosted MCP server `https://agentes.new.app.br/api/mcp`, listed in the official MCP registry as `br.app.new.agentes/agentes-construtores`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://agentes.new.app.br/api/mcp`, listed in the official MCP registry as `br.app.new.agentes/agentes-construtores`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 

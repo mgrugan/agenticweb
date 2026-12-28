@@ -1,0 +1,125 @@
+{
+  "name": "app.rwalp/rwalp-mcp",
+  "title": "RWA LP Pools API & Remote MCP Server",
+  "description": "Free RWA LP pools API & MCP: live on-chain tokenized stock yields, dilution audits & simulator.",
+  "url": "https://rwalp.app/mcp",
+  "tools": [
+    {
+      "name": "find_stock_lp_pools",
+      "title": "find_stock_lp_pools",
+      "description": "Search and rank live on-chain tokenized stock & ETF liquidity pools across Ethereum, Solana, Base, BSC, and Robinhood Chain with Net LP Fees (after on-chain protocol fee switches), active concentration (activeConc), and AMM mechanism classification.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Optional stock/ETF ticker or company name (e.g. NVDA, TSLA, MU, GOOGL, AAPL, SPY, SPCX, ANT, MSTR). Leave empty for all."
+          },
+          "chain": {
+            "type": "string",
+            "enum": [
+              "all",
+              "ethereum",
+              "solana",
+              "base",
+              "bsc",
+              "robinhood"
+            ],
+            "description": "Blockchain filter (default: all)."
+          },
+          "mechanism": {
+            "type": "string",
+            "enum": [
+              "all",
+              "wide_v3",
+              "oracle_amm",
+              "mm_tight"
+            ],
+            "description": "AMM mechanism: wide_v3 (passive-friendly), oracle_amm (Metric), mm_tight (activeConc >= 100x)."
+          },
+          "min_tvl": {
+            "type": "number",
+            "description": "Minimum TVL in USD (default: 20000; use 1000 for early-stage pools)."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "fee1k20_7d",
+              "fee1k20",
+              "fee1k10",
+              "fees24h",
+              "fees7d",
+              "tvl",
+              "vol24h",
+              "markout7d"
+            ],
+            "description": "Descending sort metric (default: fee1k20_7d)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max pools to return (default: 15, max: 50; use 5-10 for small context models)."
+          },
+          "include_memes": {
+            "type": "boolean",
+            "description": "[Pro API Key] Include stock-meme pairs (default: false)."
+          },
+          "raw_fields": {
+            "type": "boolean",
+            "description": "[Pro API Key] Include raw analytics fields (grossFees, effActiveV, lpFeeShare, swaps24h, momentumState)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "finance.rwalp_mcp_find_stock_lp_pools.search"
+    },
+    {
+      "name": "inspect_pool_risks",
+      "title": "inspect_pool_risks",
+      "description": "Audit protocol fee tax, active liquidity dilution (activeConc), Aero ve(3,3) gauge staking share, LVR fee-tier buffer, and Metric adverse-selection markout for a specific pool (chain + pool_id), top pools of a ticker, or top 3 pools by TVL when omitted.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "solana",
+              "base",
+              "bsc",
+              "robinhood"
+            ],
+            "description": "Pool chain (required when querying by pool_id)."
+          },
+          "pool_id": {
+            "type": "string",
+            "description": "Pool contract address / ID."
+          },
+          "ticker": {
+            "type": "string",
+            "description": "Optional ticker fallback if pool_id is not provided (audits top 3 pools for that ticker)."
+          }
+        }
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.rwalp_mcp_inspect_pool_risks.get"
+    },
+    {
+      "name": "get_rwa_market_summary",
+      "title": "get_rwa_market_summary",
+      "description": "Get the live cross-chain macro summary of tokenized stocks & ETFs across Ethereum, Solana, Base, BSC, and Robinhood Chain: total TVL, 24h swap volume, 24h & 7d Net LP Fees, mechanism breakdown, and top stocks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "finance.rwalp_mcp_get_rwa_market_summary.get"
+    }
+  ]
+}

@@ -6,8 +6,8 @@
   "tools": [
     {
       "name": "get_game",
-      "title": "Get a CobyPlay game",
-      "description": "One CobyPlay game's details by its id (from search_games) or name: platforms, release date, genres, a short description, Steam review summary, supported languages (and whether Traditional Chinese is one), the price in the store currency for lang when CobyPlay has it, store links and the URL of its page on cobyplay.com.",
+      "title": "Get game details",
+      "description": "One game's details by its id (from search_games) or name: names in other languages, platforms, computer systems, release date, genres, ways to play, tags, a short description, Steam reviews, supported languages (and whether Traditional Chinese is one), the price in the store of country with any discount and its end, store links, trailer, questions players asked about it, articles about it, and its page URL on cobyplay.com. A field that is not known is absent. A name no game goes by is an error that lists games with similar names.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -30,6 +30,11 @@
             ],
             "default": "en",
             "description": "Language of names, descriptions, genres and page links."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Two-letter country code (ISO 3166-1) of the store whose prices to give and filter by, e.g. US, JP, DE. Default: the country of lang (en US, zh-Hant TW, ja JP, ko KR). Available: AU, BR, CA, CN, DE, GB, HK, ID, IL, JP, KR, MX, MY, NO, PL, RU, SA, SG, TH, TR, TW, UA, US and the other euro countries."
           }
         },
         "required": [
@@ -45,8 +50,8 @@
     },
     {
       "name": "similar_games",
-      "title": "Find similar games on CobyPlay",
-      "description": "Games similar to one game, by its id (from search_games) or name: closest first, not including its own series. 10 by default, limit up to 20, each with the URL of its page on cobyplay.com.",
+      "title": "Find similar games",
+      "description": "Games similar to one game, given by its id (from search_games) or name: closest first, its own series left out. 10 by default, limit up to 20, each with the same fields as a search_games result, on cobyplay.com.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -69,6 +74,11 @@
             ],
             "default": "en",
             "description": "Language of names, descriptions, genres and page links."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Two-letter country code (ISO 3166-1) of the store whose prices to give and filter by, e.g. US, JP, DE. Default: the country of lang (en US, zh-Hant TW, ja JP, ko KR). Available: AU, BR, CA, CN, DE, GB, HK, ID, IL, JP, KR, MX, MY, NO, PL, RU, SA, SG, TH, TR, TW, UA, US and the other euro countries."
           },
           "limit": {
             "type": "integer",
@@ -89,6 +99,84 @@
         "limit": 3
       },
       "key": "media.game_search_similar_games.get"
+    },
+    {
+      "name": "search_articles",
+      "title": "Search articles and player questions",
+      "description": "Search cobyplay.com's own articles (game recommendations, reviews, comparisons, guides, new releases) and the questions players asked about games, by keyword. Without q, the newest articles. Returns title, an excerpt of at most 160 characters, date, language, URL and the games concerned, not the full text. Articles are written in Traditional Chinese; other languages are translations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Words to search for: a topic, a game or a kind of game. Without it, the newest articles.",
+            "examples": [
+              "winter sale"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "article",
+              "question"
+            ],
+            "description": "Only articles, or only questions players asked about one game."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "zh-Hant",
+              "en",
+              "ja",
+              "ko"
+            ],
+            "default": "en",
+            "description": "Language of names, descriptions, genres and page links."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5,
+            "description": "How many results, 1 to 20. No paging."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "media.game_search_search_articles.search"
+    },
+    {
+      "name": "list_browser_games",
+      "title": "List browser games",
+      "description": "List the small games that can be played in a web browser on cobyplay.com itself, free and without installing: title, description, how to play and URL. They are not in the search_games catalogue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "zh-Hant",
+              "en",
+              "ja",
+              "ko"
+            ],
+            "default": "en",
+            "description": "Language of names, descriptions, genres and page links."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "media.game_search_list_browser_games.get"
     }
   ]
 }

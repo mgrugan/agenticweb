@@ -1,0 +1,77 @@
+{
+  "name": "com.arcflashmap/arc-flash-tools",
+  "title": "ArcFlashMap",
+  "description": "Read-only IEEE 1584-2018 arc flash, NFPA 70E-2027 shock, PPE, glove and fault current tools.",
+  "url": "https://arcflashmap.com/api/mcp",
+  "tools": [
+    {
+      "name": "lookup_voltage_rated_glove_and_ppe",
+      "title": "Look up rubber glove class, retest date and arc-rated PPE",
+      "description": "Returns the lowest rubber insulating glove class for an AC or DC voltage, with label color and proof test voltages. With an incident energy it adds the clothing, head and hand protection of NFPA 70E-2027 Table 130.5(G) and checks a garment rating (the lower of ATPV and EBT). With a test date and a date to check against it adds the OSHA retest date. The server never uses its own clock.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "type": "string",
+            "enum": [
+              "AC",
+              "DC"
+            ],
+            "description": "AC (phase-to-phase voltage) or DC"
+          },
+          "voltage_v": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 54000,
+            "description": "Nominal system voltage, V, not kV. AC up to 36000, DC up to 54000"
+          },
+          "incident_energy_cal_cm2": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000,
+            "description": "Incident energy at the working distance, cal/cm2. Leave out if unknown"
+          },
+          "atpv_cal_cm2": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200,
+            "description": "ATPV printed on the garment label, cal/cm2. Needs incident_energy_cal_cm2"
+          },
+          "ebt_cal_cm2": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 200,
+            "description": "EBT printed on the garment label, cal/cm2. Needs incident_energy_cal_cm2"
+          },
+          "last_test_date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Date of the last electrical test of the gloves, YYYY-MM-DD. Needs as_of"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Date to check the retest interval against, YYYY-MM-DD. Needs last_test_date"
+          },
+          "in_service": {
+            "type": "boolean",
+            "description": "True for gloves in service (6 months), false for tested gloves still in stock (12 months). Defaults to true"
+          }
+        },
+        "required": [
+          "system",
+          "voltage_v"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "system": "AC",
+        "voltage_v": 50
+      },
+      "key": "tools.arc_flash_tools_lookup_voltage_rated_glove_a.search"
+    }
+  ]
+}

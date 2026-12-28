@@ -6,13 +6,13 @@ Get daily temperature, rain and snow records for US weather stations and find th
 - **Website:** https://www.rcc-acis.org/docs_webservices.html
 - **API:** https://data.rcc-acis.org
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
 ### Stations in a county
 
-`weather.us_acis_climate_data_climate.get` · `GET /StnMeta` · passed 3/3 live tests, ~562 ms
+`weather.us_acis_climate_data_climate.get` · `GET /StnMeta` · passed 3/3 live tests, ~830 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Example:
 
 ### Daily climate records for one station
 
-`weather.us_acis_climate_data_climate2.get` · `GET /StnData` · passed 3/3 live tests, ~477 ms
+`weather.us_acis_climate_data_climate2.get` · `GET /StnData` · passed 3/3 live tests, ~129 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

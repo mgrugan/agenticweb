@@ -1,0 +1,487 @@
+{
+  "name": "co.assetra/assetra",
+  "title": "Assetra: graded trading card prices & portfolio",
+  "description": "PSA/BGS/CGC comps across 8 venues, batch pricing, cert lookup, live auctions & OAuth portfolio.",
+  "url": "https://assetra.co/mcp",
+  "tools": [
+    {
+      "name": "search_cards",
+      "title": "Find a card",
+      "description": "Find graded cards (Pokémon, Sports, One Piece, Magic, Disney, Marvel, Star Wars, Riftbound, More TCG & Pop Culture) and sealed products in Assetra's catalog by name, player, character, set, number or year (e.g. \"Charizard base set 1st edition\", \"Moonbreon\", \"Luffy OP05-119\", \"Michael Jordan Fleer\", \"Topps Chrome Marvel Spider-Man\"). Returns card ids, printings, how many sales Assetra has recorded for each, and a reference sale. Each printing (edition, language, parallel, variety) is its own card: check set, year and variety match what the user means, and expect the most-traded printing to have",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Card keywords: name, set, card number, year, variety, language."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Results (default 10)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "query": "coffee",
+        "limit": 3
+      },
+      "key": "search.assetra_search_cards.search"
+    },
+    {
+      "name": "search_sales",
+      "title": "Search sold comps",
+      "description": "Recorded graded-card sales (sold comps) across Assetra's catalog, 20 per page: sale date, card, grade, USD price, venue and source links. Default sort is date_price (newest first); pass sort='price_desc' for highest/top sales, 'price_asc' for lowest, or 'newest' for most recently recorded. Filter by keywords, grader + grade, exact set, year, game, venue, format (auction/buy_now), language, price range or date window. Pass serialized=true for numbered printings only (e.g. 45/77), or subgrades for BGS slabs with exact subgrades (\"10\" = quad 10).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Card keywords, e.g. \"Charizard\" or \"Umbreon VMAX alt art\". A grader and grade inside the query (\"PSA 10\") are recognised."
+          },
+          "grader": {
+            "type": "string",
+            "description": "Grading company: PSA, BGS, CGC, SGC or TAG."
+          },
+          "grade": {
+            "type": "string",
+            "description": "Numeric grade such as 10, 9.5 or 9. For premium tiers use grader BGS with grade \"10 Black Label\", or CGC with \"10 Pristine\". TAG sales do not separate Pristine 10, so use 10."
+          },
+          "set_key": {
+            "type": "string",
+            "description": "Exact catalog set key, as in a /sets/{key} URL, e.g. pokemon-game for Base Set. Limits to that set exactly."
+          },
+          "set": {
+            "type": "string",
+            "description": "Set name as free text (looser than set_key)."
+          },
+          "year": {
+            "type": "string",
+            "description": "Four-digit year."
+          },
+          "brand": {
+            "type": "string",
+            "description": "Optional category, game or sport key: pokemon, sports (all sports) or individual sport keys (basketball, baseball, football, soccer, hockey, racing, tennis, golf, boxing-wrestling-mma), one-piece, magic-the-gathering, disney-lorcana, yu-gi-oh, dragon-ball, weiss-schwarz, union-arena, gundam, riftbound, digimon, naruto, star-wars, disney (Disney cards and Lorcana), marvel, more-tcg, or pop-culture (SpongeBob, Garbage Pail Kids, DC, VeeFriends, Fortnite, Nintendo)."
+          },
+          "marketplace": {
+            "type": "string",
+            "enum": [
+              "ebay",
+              "goldin",
+              "fanatics",
+              "heritage",
+              "alt",
+              "snkrdunk",
+              "cardova",
+              "pokecolor"
+            ],
+            "description": "Limit to one venue."
+          },
+          "min_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum USD price or bid filter."
+          },
+          "max_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum USD price or bid filter."
+          },
+          "subgrades": {
+            "type": "string",
+            "description": "BGS only: exact subgrades on the label as name:value pairs, e.g. \"centering:10,corners:9.5\" (centering, corners, edges, surface). One value means all four, so \"10\" finds quad 10s. Limits results to BGS. Rows show the subgrades."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Result page, starting at 1. Results link the next page when there is one."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "date_price",
+              "price_desc",
+              "price_asc",
+              "newest"
+            ],
+            "description": "date_price = newest sales first (default); price_desc = highest USD sale price first; price_asc = lowest price; newest = most recently recorded."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "auction",
+              "buy_now"
+            ],
+            "description": "Limit to auction sales or fixed-price (buy_now) sales."
+          },
+          "language": {
+            "type": "string",
+            "description": "Card language, e.g. English, Japanese, Chinese."
+          },
+          "serialized": {
+            "type": "boolean",
+            "description": "True = only serialized cards: numbered printings such as 45/77. Rows show the copy's serial when it is known."
+          },
+          "sold_after": {
+            "type": "string",
+            "description": "Only sales on or after YYYY-MM-DD."
+          },
+          "sold_before": {
+            "type": "string",
+            "description": "Only sales on or before YYYY-MM-DD."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.assetra_search_sales.search"
+    },
+    {
+      "name": "search_live_listings",
+      "title": "Search open auctions and listings",
+      "description": "Graded cards for sale right now: auctions (format=auction) and fixed-price listings (format=buy_now), 20 per page, with current bid or ask, end time, venue and links. Pass sort='price_high' for highest-bid / most expensive live lots, sort='delta_low' (or deal=true) for best value deals below comps, sort='most_bids' for most active auctions, sort='ending_soon' for soonest closing (default for auctions), sort='price_low' for cheapest, or sort='newest' for newly listed. Pass cert to find listings by full or partial cert number (is this exact slab for sale, or certs containing 888), serialized=tru",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Card keywords, e.g. \"Charizard\" or \"Umbreon VMAX alt art\". A grader and grade inside the query (\"PSA 10\") are recognised."
+          },
+          "grader": {
+            "type": "string",
+            "description": "Grading company: PSA, BGS, CGC, SGC or TAG."
+          },
+          "grade": {
+            "type": "string",
+            "description": "Numeric grade such as 10, 9.5 or 9. For premium tiers use grader BGS with grade \"10 Black Label\", or CGC with \"10 Pristine\". TAG sales do not separate Pristine 10, so use 10."
+          },
+          "set_key": {
+            "type": "string",
+            "description": "Exact catalog set key, as in a /sets/{key} URL, e.g. pokemon-game for Base Set. Limits to that set exactly."
+          },
+          "set": {
+            "type": "string",
+            "description": "Set name as free text (looser than set_key)."
+          },
+          "year": {
+            "type": "string",
+            "description": "Four-digit year."
+          },
+          "brand": {
+            "type": "string",
+            "description": "Optional category, game or sport key: pokemon, sports (all sports) or individual sport keys (basketball, baseball, football, soccer, hockey, racing, tennis, golf, boxing-wrestling-mma), one-piece, magic-the-gathering, disney-lorcana, yu-gi-oh, dragon-ball, weiss-schwarz, union-arena, gundam, riftbound, digimon, naruto, star-wars, disney (Disney cards and Lorcana), marvel, more-tcg, or pop-culture (SpongeBob, Garbage Pail Kids, DC, VeeFriends, Fortnite, Nintendo)."
+          },
+          "marketplace": {
+            "type": "string",
+            "enum": [
+              "ebay",
+              "goldin",
+              "fanatics",
+              "heritage",
+              "alt",
+              "snkrdunk",
+              "cardova",
+              "pokecolor"
+            ],
+            "description": "Limit to one venue."
+          },
+          "min_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum USD price or bid filter."
+          },
+          "max_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Maximum USD price or bid filter."
+          },
+          "subgrades": {
+            "type": "string",
+            "description": "BGS only: exact subgrades on the label as name:value pairs, e.g. \"centering:10,corners:9.5\" (centering, corners, edges, surface). One value means all four, so \"10\" finds quad 10s. Limits results to BGS. Rows show the subgrades."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Result page, starting at 1. Results link the next page when there is one."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "auction",
+              "buy_now"
+            ],
+            "description": "auction = open auctions; buy_now = fixed price. Omit for both."
+          },
+          "language": {
+            "type": "string",
+            "description": "Optional card language filter, e.g. English, Japanese, Chinese."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "ending_soon",
+              "price_high",
+              "price_low",
+              "delta_low",
+              "most_bids",
+              "newest"
+            ],
+            "description": "price_high = highest bid/price first (use for 'top / most expensive' live auctions); delta_low = best value (% under comps); most_bids = most bids; ending_soon = closing soonest (default for auctions); price_low = lowest price; newest = newly listed."
+          },
+          "ends_within_hours": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Only auctions closing within the next N hours (e.g. 2, 12, 24, 168)."
+          },
+          "deal": {
+            "type": "boolean",
+            "description": "True = only best-value listings priced below recent comps."
+          },
+          "pop_min": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minimum graded population at this grade."
+          },
+          "pop_max": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum graded population at this grade (e.g. 10 for low-pop slabs)."
+          },
+          "autograph": {
+            "type": "boolean",
+            "description": "True = autographed slabs only."
+          },
+          "mba": {
+            "type": "boolean",
+            "description": "True = MBA-verified slabs only."
+          },
+          "authenticity_guarantee": {
+            "type": "boolean",
+            "description": "True = eBay Authenticity Guarantee lots only."
+          },
+          "serialized": {
+            "type": "boolean",
+            "description": "True = only single slabs of a serialized card: a numbered printing such as 45/77. Rows show the copy's serial when it is known. Not combinable with sequential_certs."
+          },
+          "cert": {
+            "type": "string",
+            "description": "Cert number search: a full number (\"63571961\") or any part of one (\"888\"). Up to 5 comma-separated parts, which one cert must all contain (\"888,777\"). Rows name the matching cert. Searches open listings only, not the grader's record or past sales."
+          },
+          "sequential_certs": {
+            "type": "boolean",
+            "description": "True = only multi-card lots holding two or more consecutive cert numbers. Consecutive certs sold as separate listings are not included."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.assetra_search_live_listings.search"
+    },
+    {
+      "name": "get_auction_events",
+      "title": "Closing and recent major house auctions",
+      "description": "Closing and recent major house auctions. Pass house and event_slug for one event. For counts, comparisons or rankings, filter that event with search, set, brand, phase, price or sort. This checks all tracked lots including open bids, pending closes and recorded results. Returns counts before display limits and ranked examples by status. Without filters you get a recap with highlights only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "house": {
+            "type": "string",
+            "enum": [
+              "heritage",
+              "goldin",
+              "fanatics",
+              "alt",
+              "cardova"
+            ],
+            "description": "Optional auction house filter."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "all",
+              "closing",
+              "ended"
+            ],
+            "description": "Filter by closing now vs settled. Default all (closing first)."
+          },
+          "event_slug": {
+            "type": "string",
+            "description": "Specific event slug from /just-ended/{house}/{event_slug} (requires house)."
+          },
+          "search": {
+            "type": "string",
+            "description": "Keywords for the target group only. Use a singular phrase, optionally with a subject or grade. Checks house titles and catalog fields. Omit words such as lots or cards."
+          },
+          "set": {
+            "type": "string",
+            "description": "Optional set name filter inside one event (e.g. 'Skyridge' or 'Carddass')."
+          },
+          "brand": {
+            "type": "string",
+            "description": "Optional category, game or sport filter inside one event (e.g. pokemon, sports, basketball, baseball, football, soccer, hockey, one-piece, magic-the-gathering, disney-lorcana, yu-gi-oh, dragon-ball, riftbound, star-wars, disney, marvel, more-tcg, pop-culture)."
+          },
+          "min_price": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional minimum USD filter on the current bid or realized price."
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Optional maximum USD filter on the current bid or realized price."
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "all",
+              "open",
+              "pending",
+              "sold"
+            ],
+            "description": "Lot status within an event. Default all. Use all for an event-wide count."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "price_desc",
+              "price_asc",
+              "gainers",
+              "drops",
+              "bids"
+            ],
+            "description": "Rank separately by status. Prices use bids before premium for unresolved lots. Gainers and drops cover recorded results with comps only."
+          },
+          "limit_lots": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 25,
+            "description": "Examples to show per status, default 10. Does not limit the count or ranking."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {},
+      "key": "search.assetra_get_auction_events.get"
+    },
+    {
+      "name": "get_market_pulse",
+      "title": "Live market pulse across all auction houses",
+      "description": "Live cross-house market snapshot: hottest bidding wars (48h), soonest high-value endings (24h), best all-in deals below recent comps, rare low-pop / Black Label live lots, top 30-day realized sales, and 30-day rising/falling card sets. Ideal for questions like 'which cards are hot right now across all auction houses?' or 'what sets moved most this month?'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand": {
+            "type": "string",
+            "description": "Optional category, game or sport filter (e.g. pokemon, sports, basketball, baseball, football, soccer, hockey, one-piece, magic-the-gathering, disney-lorcana, yu-gi-oh, dragon-ball, riftbound, star-wars, disney, marvel, more-tcg, pop-culture)."
+          },
+          "grader": {
+            "type": "string",
+            "enum": [
+              "PSA",
+              "BGS",
+              "CGC",
+              "SGC",
+              "TAG"
+            ],
+            "description": "Optional grader filter."
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "all",
+              "hot_bids",
+              "ending_soon",
+              "best_value",
+              "rare_air",
+              "set_movers",
+              "top_sales"
+            ],
+            "description": "Which pulse slice to return. Default all (compact summary of each)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 12,
+            "description": "Rows per section (default 6)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.assetra_get_market_pulse.get"
+    },
+    {
+      "name": "get_slab_stories",
+      "title": "Live Instagram Slab Stories (private-market asks)",
+      "description": "Search live Instagram Story slab listings tracked on Slabstory (slabstory.co): active private-market seller asks from graded-card dealers and collectors, with seller handle, country, grade, asking price, Assetra estimate, time remaining, and comps link. Note: these are active private-market asks, NOT completed comps. Filter by card id/URL, keywords, game, grader, grade, country, or max_price.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "card": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Optional Assetra card id, slug, or assetra.co/comps/... URL to find active IG stories for one card."
+          },
+          "query": {
+            "type": "string",
+            "description": "Keywords matching card name, set, year, or seller handle."
+          },
+          "brand": {
+            "type": "string",
+            "description": "Optional category, game or sport filter (e.g. pokemon, sports, basketball, baseball, football, soccer, hockey, one-piece, magic-the-gathering, disney-lorcana, yu-gi-oh, dragon-ball, riftbound, star-wars, disney, marvel, more-tcg, pop-culture)."
+          },
+          "grader": {
+            "type": "string",
+            "enum": [
+              "PSA",
+              "BGS",
+              "CGC",
+              "SGC",
+              "TAG"
+            ],
+            "description": "Optional grader filter."
+          },
+          "grade": {
+            "type": "string",
+            "description": "Optional grade filter (e.g. '10', '9', '10 Black Label')."
+          },
+          "country": {
+            "type": "string",
+            "description": "Optional 2-letter country code or country name (e.g. 'SG', 'US', 'JP')."
+          },
+          "max_price": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Optional max USD asking/estimated price."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Max items to return (default 10)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "verified": true,
+      "testedWith": {
+        "limit": 3
+      },
+      "key": "search.assetra_get_slab_stories.get"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Work out algebra and calculus answers: simplify, factor, differentiate, integrat
 - **Website:** https://github.com/aunyks/newton-api
 - **API:** https://newton.vercel.app
 - **robots.txt:** no robots.txt (allowed)
-- **Learned:** 2026-12-21 by site-agent 0.1.0. No login or API key needed.
+- **Learned:** 2026-12-28 by site-agent 0.1.0. No login or API key needed.
 
 ## Actions
 
@@ -31,7 +31,7 @@ Example:
 
 ### Integrate an expression
 
-`education.newton_maths_maths2.get` · `GET /api/v2/integrate/{expression}` · passed 3/3 live tests, ~179 ms
+`education.newton_maths_maths2.get` · `GET /api/v2/integrate/{expression}` · passed 3/3 live tests, ~198 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Example:
 
 ### Apply a maths operation to an expression
 
-`education.newton_maths_maths3.get` · `GET /api/v2/{operation}/{expression}` · passed 3/3 live tests, ~245 ms
+`education.newton_maths_maths3.get` · `GET /api/v2/{operation}/{expression}` · passed 3/3 live tests, ~220 ms
 
 | Input | Required | Type | Tested with |
 |---|---|---|---|

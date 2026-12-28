@@ -2,7 +2,7 @@
 
 Zero-auth KYA & Mandate Verifier: W3C VC 2.0, AP2/PSD3 spend, ROS 2 bounds, MTL/1 & 53-mod CRA SBOM.
 
-Hosted MCP server `https://homouniversalis.ai/mcp/diamond?pillar=kya-mandate-charter`, listed in the official MCP registry as `ai.homouniversalis/kya-know-your-agent-mandate-charter-w3c-vc-eu-ai-act-cra-sbom-ros2-shadow-mcp-firewall`. Screened 2026-12-21: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
+Hosted MCP server `https://homouniversalis.ai/mcp/diamond?pillar=kya-mandate-charter`, listed in the official MCP registry as `ai.homouniversalis/kya-know-your-agent-mandate-charter-w3c-vc-eu-ai-act-cra-sbom-ros2-shadow-mcp-firewall`. Screened 2026-12-28: not on malware or phishing blocklists, no instructions aimed at the AI, no requests for secrets, read-only tools only, each tool below called live and its answer scanned.
 
 ## Actions
 
