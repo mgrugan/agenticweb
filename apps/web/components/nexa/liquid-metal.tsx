@@ -5,8 +5,8 @@ import Link from "next/link";
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
 /**
- * Liquid-metal button: a WebGL liquid-metal shader (Paper Shaders) that shows only as a 2px
- * rim around a matte black pill, with a click ripple and speed-up on hover/press.
+ * Pill button. By default it is one solid colour. With `chrome` it gets a WebGL liquid-metal
+ * shader (Paper Shaders) that shows as a 2px rim, with a speed-up on hover/press.
  * Renders a Next <Link> when `href` is set, otherwise a <button>. Sizes to its label.
  */
 export function LiquidMetal({
@@ -18,6 +18,7 @@ export function LiquidMetal({
   icon = false,
   size = "md",
   className = "",
+  chrome = false,
   "aria-label": ariaLabel,
 }: {
   children: ReactNode;
@@ -29,6 +30,8 @@ export function LiquidMetal({
   icon?: boolean;
   size?: "sm" | "md" | "lg";
   className?: string;
+  /** Liquid-chrome rim. Off by default: the button is one solid colour. */
+  chrome?: boolean;
   "aria-label"?: string;
 }) {
   const shaderRef = useRef<HTMLSpanElement>(null);
@@ -40,7 +43,7 @@ export function LiquidMetal({
 
   useEffect(() => {
     const el = shaderRef.current;
-    if (!el) return;
+    if (!chrome || !el) return;
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     try {
       mount.current = new ShaderMount(
@@ -83,7 +86,7 @@ export function LiquidMetal({
       mount.current?.dispose();
       mount.current = null;
     };
-  }, []);
+  }, [chrome]);
 
   const speed = (v: number) => {
     if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) mount.current?.setSpeed(v);
@@ -114,10 +117,10 @@ export function LiquidMetal({
     onMouseUp: () => setPressed(false),
   };
 
-  const cls = `lm lm-${size} ${icon ? "lm-icon" : ""} ${pressed ? "pressed" : ""} ${className}`;
+  const cls = `lm lm-${size} ${chrome ? "" : "lm-solid"} ${icon ? "lm-icon" : ""} ${pressed ? "pressed" : ""} ${className}`;
   const inner = (
     <>
-      <span ref={shaderRef} className="lm-shader" aria-hidden />
+      {chrome ? <span ref={shaderRef} className="lm-shader" aria-hidden /> : null}
       <span className="lm-body" aria-hidden />
       <span className="lm-label">{children}</span>
       {ripples.map((r) => (

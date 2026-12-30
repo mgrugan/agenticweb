@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#ececec" },
-    { media: "(prefers-color-scheme: light)", color: "#ececec" },
+    { media: "(prefers-color-scheme: dark)", color: "#040404" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
   ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${grotesk.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${grotesk.variable} dark`} suppressHydrationWarning>
       <body>
         {children}
       </body>

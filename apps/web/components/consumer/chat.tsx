@@ -209,7 +209,7 @@ export function ChatApp() {
           <button className="chat-icon-btn chat-menu" onClick={() => setDrawer(true)} aria-label="Open menu">
             <Menu size={18} />
           </button>
-          <LiquidMetal href="/app/business#connect" size="sm">
+          <LiquidMetal href="/app/business#connect" size="sm" chrome>
             Get API key
           </LiquidMetal>
         </header>
