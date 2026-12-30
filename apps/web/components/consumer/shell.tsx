@@ -58,7 +58,7 @@ export function ConsumerShell({ children, wide = false }: { children: ReactNode;
               </Link>
             ))}
           </nav>
-          <LiquidMetal href="/app/business#connect" size="sm" className="c-bar-cta">
+          <LiquidMetal href="/app/business#connect" size="sm" chrome className="c-bar-cta">
             Get API key
           </LiquidMetal>
         </div>
